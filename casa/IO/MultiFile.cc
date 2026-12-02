@@ -225,8 +225,7 @@ void MultiFile::writeHeader() {
   todo = mio->length();
   CanonicalConversion::fromLocal(buf + 32, todo);  // header size
   if (itsUseCRC) {
-    unsigned int crc = calcCRC(buf, todo);
-    crc = calcCRC(buf, todo);
+    const unsigned int crc = calcCRC(buf, todo);
     CanonicalConversion::fromLocal(buf + 28, crc);
   }
   writeHeaderTest();  // hook for tMultiFileLarge.cc
