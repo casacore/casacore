@@ -3889,7 +3889,7 @@ double MeasTable::dUT1(double utc) {
 #else
   static bool msgDone;
 #endif
-  Double res = 0.0;
+  double res = 0.0;
   if (!MeasIERS::get(res, MeasIERS::MEASURED, MeasIERS::dUT1, utc)) {
     // It is harmless if the message accidentally appears multiple times.
     if (!msgDone) {
