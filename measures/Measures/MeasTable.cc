@@ -3889,23 +3889,13 @@ double MeasTable::dUT1(double utc) {
 #else
   static bool msgDone;
 #endif
-
-  /// #if defined(USE_THREADS) && !defined(__APPLE__)
-  static thread_local double res = 0.0;
-  static thread_local double checkT = -1e6;
-  /// #else // !USE_THREADS (empty Mutex impl) or __APPLE__
-  ///   std::lock_guard<std::mutex> lock(theirdUT1Mutex); // Pity. Try to narrow blunt __APPLE__
-  ///   cond. static Double res = 0.0; static Double checkT = -1e6;
-  /// #endif
-  if (!nearAbs(utc, checkT, 0.04)) {
-    checkT = utc;
-    if (!MeasIERS::get(res, MeasIERS::MEASURED, MeasIERS::dUT1, utc)) {
-      // It is harmless if the message accidentally appears multiple times.
-      if (!msgDone) {
-        LogIO os(LogOrigin("MeasTable", "dUT1(Double)", WHERE));
-        os << LogIO::NORMAL3 << "High precision dUT1 information not available." << LogIO::POST;
-        msgDone = true;
-      }
+  Double res = 0.0;
+  if (!MeasIERS::get(res, MeasIERS::MEASURED, MeasIERS::dUT1, utc)) {
+    // It is harmless if the message accidentally appears multiple times.
+    if (!msgDone) {
+      LogIO os(LogOrigin("MeasTable", "dUT1(Double)", WHERE));
+      os << LogIO::NORMAL3 << "High precision dUT1 information not available." << LogIO::POST;
+      msgDone = true;
     }
   }
   ///  cout << "dutc1 " << res << endl;
