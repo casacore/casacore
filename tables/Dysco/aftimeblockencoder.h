@@ -51,6 +51,7 @@ class AFTimeBlockEncoder : public TimeBlockEncoder {
     return nPol * (nChannels + nAntennae);
   }
 
+  // (Function is currently unused)
   void Normalize(const dyscostman::StochasticEncoder<float> &gausEncoder,
                  TimeBlockBuffer<std::complex<float>> &buffer, size_t antennaCount);
 
@@ -65,8 +66,8 @@ class AFTimeBlockEncoder : public TimeBlockEncoder {
   void changeAntennaFactor(std::vector<DBufferRow> &data, float *metaBuffer, size_t antennaIndex,
                            size_t antennaCount, size_t polIndex, double factor);
 
-  void fitToMaximum(std::vector<DBufferRow> &data, float *metaBuffer,
-                    const dyscostman::StochasticEncoder<float> &gausEncoder, size_t antennaCount);
+  void fitToMaximum(std::vector<DBufferRow> &data, float *metaBuffer, double max_level,
+                    size_t antennaCount);
 
   size_t _nPol, _nChannels;
   bool _fitToMaximum;
