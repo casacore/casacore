@@ -40,7 +40,7 @@ class TimeBlockEncoder {
 
   typedef unsigned symbol_t;
 
-  virtual ~TimeBlockEncoder() {}
+  virtual ~TimeBlockEncoder() = default;
 
   virtual void EncodeWithDithering(const dyscostman::StochasticEncoder<float> &gausEncoder,
                                    FBuffer &buffer, float *metaBuffer, symbol_t *symbolBuffer,
@@ -66,7 +66,7 @@ class TimeBlockEncoder {
                                size_t nAntennae) const = 0;
 
  protected:
-  TimeBlockEncoder() {}
+  TimeBlockEncoder() = default;
 };
 
 #endif
