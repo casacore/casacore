@@ -586,6 +586,9 @@ void ISMBase::deleteManager() {
     delete file_p;
     file_p = nullptr;
   }
+  // Remove the file holding the indirect arrays (it might not exist).
+  // BucketFile::remove takes care of a possible MultiFile.
+  BucketFile(fileName() + 'i', false, 0, false, multiFile()).remove();
 }
 
 void ISMBase::init() {
