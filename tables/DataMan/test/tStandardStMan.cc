@@ -42,6 +42,8 @@
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/casa/OS/File.h>
+#include <casacore/casa/IO/MultiFileBase.h>
+#include <casacore/tables/Tables/StorageOption.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>
@@ -163,6 +165,61 @@ void testInd2() {
   }
 }
 
+// Check if the file holding indirect arrays exists, either as a regular
+// file or as a logical file in a MultiFile.
+bool hasArrayFile(const String& tabName, bool useMultiFile) {
+  if (useMultiFile) {
+    return MultiFileBase::openMF(tabName + "/table.mf")->fileId("table.f1i", false) >= 0;
+  }
+  return File(tabName + "/table.f1i").exists();
+}
+
+// Test that removing the data manager also removes its indirect array file.
+void testRemoveIndArrayFile(StorageOption::Option option) {
+  const String tabName("tStandardStMan_tmp.rmind");
+  const bool useMultiFile = (option == StorageOption::MultiFile);
+  {
+    TableDesc td;
+    td.addColumn(ScalarColumnDesc<int>("keep"));
+    td.addColumn(ArrayColumnDesc<float>("ind1"));
+    td.addColumn(ArrayColumnDesc<float>("ind2"));
+    SetupNewTable newtab(tabName, td, Table::New, StorageOption(option));
+    StandardStMan stman1("stman1");
+    StandardStMan stman2("stman2");
+    newtab.bindColumn("keep", stman1);
+    newtab.bindColumn("ind1", stman2);
+    newtab.bindColumn("ind2", stman2);
+    Table tab(newtab, 10);
+    ArrayColumn<float> ind1(tab, "ind1");
+    ArrayColumn<float> ind2(tab, "ind2");
+    for (rownr_t i = 0; i < tab.nrow(); i++) {
+      ind1.put(i, Vector<float>(100, 1));
+      ind2.put(i, Vector<float>(100, 2));
+    }
+  }
+  AlwaysAssertExit(hasArrayFile(tabName, useMultiFile));
+  {
+    // The data manager is still in use, so its array file must be kept.
+    Table tab(tabName, Table::Update);
+    tab.removeColumn("ind1");
+  }
+  AlwaysAssertExit(hasArrayFile(tabName, useMultiFile));
+  {
+    Table tab(tabName, Table::Update);
+    ArrayColumn<float> ind2(tab, "ind2");
+    AlwaysAssertExit(allEQ(ind2(9), Vector<float>(100, 2)));
+    tab.removeColumn("ind2");
+  }
+  AlwaysAssertExit(!hasArrayFile(tabName, useMultiFile));
+  {
+    // The table must still be usable.
+    Table tab(tabName);
+    AlwaysAssertExit(tab.nrow() == 10);
+    ScalarColumn<int>(tab, "keep")(9);
+  }
+  Table(tabName, Table::Update).markForDelete();
+}
+
 int main(int argc, const char* argv[]) {
   /// DataManager::MAXROWNR32 = 0;
   unsigned int aNr = 250;
@@ -210,6 +267,9 @@ int main(int argc, const char* argv[]) {
     // increase the file size.
     testInd();
     testInd2();
+
+    testRemoveIndArrayFile(StorageOption::SepFile);
+    testRemoveIndArrayFile(StorageOption::MultiFile);
 
   } catch (std::exception& x) {
     cout << "Caught an exception: " << x.what() << endl;

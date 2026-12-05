@@ -964,6 +964,9 @@ void SSMBase::deleteManager() {
     delete itsFile;
     itsFile = nullptr;
   }
+  // Remove the file holding the indirect arrays (it might not exist).
+  // BucketFile::remove takes care of a possible MultiFile.
+  BucketFile(fileName() + 'i', false, 0, false, multiFile()).remove();
 }
 
 void SSMBase::init() {
