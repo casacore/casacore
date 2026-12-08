@@ -49,6 +49,15 @@ Table& getTable(void*, bool) { return theTable; }
 std::shared_ptr<HDF5File> theHDF5File;
 const std::shared_ptr<HDF5File>& getHDF5File(void*) { return theHDF5File; }
 
+// Close the global table and HDF5 file. This must be done before main()
+// returns: the HDF5 library terminates itself in an atexit handler that runs
+// before the destructors of these globals, so closing the HDF5 file during
+// static destruction would call into an already terminated library.
+void closeGlobals() {
+  theHDF5File.reset();
+  theTable = Table();
+}
+
 void doIt(RegionHandler& reghand) {
   IPosition shape(2, 32, 8);
   LCSlicer box1(IPosition(2, 0), shape - 1);
@@ -151,8 +160,10 @@ int main() {
       RegionHandlerHDF5 reghdf5(getHDF5File, nullptr);
       doIt(reghdf5);
     }
+    closeGlobals();
   } catch (std::exception& x) {
     cerr << "Unexpected exception: " << x.what() << endl;
+    closeGlobals();
     return 1;
   }
   cout << "ok" << endl;
