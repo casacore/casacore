@@ -12,7 +12,6 @@ tIBMConversion
 tLECanonicalConversion
 tMemoryTrace
 tModcompConversion
-tPath
 tPrecTimer
 tRegularFile
 tSymLink

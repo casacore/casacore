@@ -26,226 +26,272 @@
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/OS/EnvVar.h>
 #include <casacore/casa/BasicSL/String.h>
-#include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/Exceptions.h>
-#include <casacore/casa/iostream.h>
+#include <casacore/casa/Exceptions/Error.h>
+
+#include <boost/test/unit_test.hpp>
+
+#include <filesystem>
+#include <optional>
+#include <string>
+
+#include <pwd.h>
+#include <stdlib.h>
 #include <unistd.h>
 
-#include <casacore/casa/namespace.h>
-// <summary>
-// Test program for class Path.
-// </summary>
+using casacore::Path;
+using casacore::String;
 
-// This program tests the class Path.
-// The results are written to stdout. The script executing this program,
-// compares the results with the reference output file.
-// <p>
-// When an argument is given, no exceptions will be thrown.
-// This can be used to check if no memory leaks occur in normal operation.
+namespace {
 
-void check(const String& path, const String& expanded, const String& absolute, bool& success) {
-  cout << ">>> testing path = " << path << endl;
-  cout << "<<<" << endl;
-  Path test(path);
-  const String& ov = test.originalName();
-  if (ov != path) {
-    cout << "original: " << ov << endl;
-    cout << "expected: " << path << endl;
-    success = false;
+std::string getHome() {
+  const char* home = std::getenv("HOME");
+  BOOST_REQUIRE(home != nullptr);
+  BOOST_REQUIRE(*home != '\0');
+  return home;
+}
+
+struct UserInfo {
+  std::string name;
+  std::string home;  // home directory as returned by getpwnam (used for ~user)
+};
+
+UserInfo getUser() {
+  const passwd* pw = getpwuid(getuid());
+  BOOST_REQUIRE(pw != nullptr);
+  return UserInfo{pw->pw_name, pw->pw_dir};
+}
+
+std::string getCurrentDir() { return std::filesystem::current_path().string(); }
+
+/// Sets an environment variable for the lifetime of the object and restores
+/// the previous state afterwards.
+class ScopedEnv {
+ public:
+  ScopedEnv(const std::string& name, const std::string& value) : name_(name) {
+    if (const char* old = std::getenv(name.c_str())) old_value_ = old;
+    ::setenv(name.c_str(), value.c_str(), 1);
   }
-  const String& ev = test.expandedName();
-  if (ev != expanded) {
-    cout << "expanded: " << ev << endl;
-    cout << "expected: " << expanded << endl;
-    success = false;
+  ~ScopedEnv() {
+    if (old_value_)
+      ::setenv(name_.c_str(), old_value_->c_str(), 1);
+    else
+      ::unsetenv(name_.c_str());
   }
-  const String& av = test.absoluteName();
-  if (av != absolute) {
-    cout << "absolute: " << av << endl;
-    cout << "expected: " << absolute << endl;
-    success = false;
+  ScopedEnv(const ScopedEnv&) = delete;
+  ScopedEnv& operator=(const ScopedEnv&) = delete;
+
+ private:
+  std::string name_;
+  std::optional<std::string> old_value_;
+};
+
+void checkNames(const String& path, const String& expanded, const String& absolute) {
+  BOOST_TEST_CONTEXT("path = " << path) {
+    const Path test(path);
+    BOOST_CHECK_EQUAL(test.originalName(), path);
+    BOOST_CHECK_EQUAL(test.expandedName(), expanded);
+    BOOST_CHECK_EQUAL(test.absoluteName(), absolute);
   }
 }
 
-void checkDirBase(const String& path, const String& dir, const String& base, bool& success) {
-  cout << "testing dirbase path = " << path << endl;
-  Path test(path);
-  String dv = test.dirName();
-  if (dv != dir) {
-    cout << "dir:      " << dv << endl;
-    cout << "expected: " << dir << endl;
-    success = false;
-  }
-  String bv = test.baseName();
-  if (bv != base) {
-    cout << "base:     " << bv << endl;
-    cout << "expected: " << base << endl;
-    success = false;
+void checkDirBase(const std::string& path, const String& dir, const String& base) {
+  BOOST_TEST_CONTEXT("path = " << path) {
+    const Path test(path);
+    BOOST_CHECK_EQUAL(test.dirName(), dir);
+    BOOST_CHECK_EQUAL(test.baseName(), base);
   }
 }
 
-void doIt(bool doExcp, bool& success) {
-  // Get the home directory.
-  String home(EnvironmentVariable::get("HOME"));
-  AlwaysAssertExit(!home.empty());
-  // Get the current working directory (set in tPath.exec).
-  String curr(EnvironmentVariable::get("tPath_Env_Curr"));
-  AlwaysAssertExit(!curr.empty());
-  // Get the user name.
-  String user(EnvironmentVariable::get("tPath_Env_Username"));
-  AlwaysAssertExit(!user.empty());
+}  // namespace
 
-  // Define all kind of path names (relative, absolute, with and
-  // without environment variables and tilde).
-  // Test the resulting expanded and absolute name.
-  check("~", home, home, success);
-  check("$HOME", home, home, success);
-  check("/$HOME/", "/" + home + "/", home, success);
-  check("~/testx", home + "/testx", home + "/testx", success);
-  check("$HOME/testx", home + "/testx", home + "/testx", success);
-  check("~" + user, home, home, success);
-  check("~" + user + "/test/test2", home + "/test/test2", home + "/test/test2", success);
-  check("$tPath_Env_User/test", home + "/test", home + "/test", success);
-  check("${tPath_Env_User}/test", home + "/test", home + "/test", success);
-  check("/aa$HOME/test", "/aa" + home + "/test", "/aa" + home + "/test", success);
-  check("/aa${HOME}bb/test", "/aa" + home + "bb/test", "/aa" + home + "bb/test", success);
-  check("/aa${HOME}bb${HOME}cc/test", "/aa" + home + "bb" + home + "cc/test",
-        "/aa" + home + "bb" + home + "cc/test", success);
-  check("/testx", "/testx", "/testx", success);
-  check("testx", "testx", curr + "/testx", success);
-  check("/testx.", "/testx.", "/testx.", success);
-  check("testx.", "testx.", curr + "/testx.", success);
-  check("/.dotfile", "/.dotfile", "/.dotfile", success);
-  check(".dotfile", ".dotfile", curr + "/.dotfile", success);
-  check(user, user, curr + "/" + user, success);
-  check("$tPath_Env_Test1/$HOME", home + "/" + home, home + home, success);
+BOOST_AUTO_TEST_SUITE(path)
 
-  // Check resolvedName.
-  String tpDir = Path("$tPath_Env_Curr/tPath_tmpdir").absoluteName();
-  AlwaysAssertExit(Path("$tPath_Env_Curr/tPath_tmpdir//d1/../d1/.//d2/").resolvedName() ==
-                   tpDir + "/d1/d2");
-  if (doExcp) {
-    bool ok = true;
-    try {
-      Path("/a/b").resolvedName();
-    } catch (std::exception& x) {
-      cout << ">>> " << x.what() << endl << "<<<" << endl;
-      ok = false;
-    }
-    AlwaysAssertExit(!ok);
-  }
+BOOST_AUTO_TEST_CASE(home_expansion) {
+  const std::string home = getHome();
+  checkNames("~", home, home);
+  checkNames("$HOME", home, home);
+  checkNames("/$HOME/", "/" + home + "/", home);
+  checkNames("~/testx", home + "/testx", home + "/testx");
+  checkNames("$HOME/testx", home + "/testx", home + "/testx");
+}
 
-  // Check copy ctor and assignment (also self-assignment).
-  String str;
-  Path test1("~");
-  Path test2(test1);
-  AlwaysAssertExit(test1.originalName() == test2.originalName());
-  AlwaysAssertExit(test1.expandedName() == test2.expandedName());
-  AlwaysAssertExit(test1.absoluteName() == test2.absoluteName());
+BOOST_AUTO_TEST_CASE(user_expansion) {
+  const UserInfo user = getUser();
+  const std::string& uhome = user.home;
+  checkNames("~" + user.name, uhome, uhome);
+  checkNames("~" + user.name + "/test/test2", uhome + "/test/test2", uhome + "/test/test2");
+
+  const ScopedEnv env_user("tPath_Env_User", "~" + user.name);
+  checkNames("$tPath_Env_User/test", uhome + "/test", uhome + "/test");
+  checkNames("${tPath_Env_User}/test", uhome + "/test", uhome + "/test");
+}
+
+BOOST_AUTO_TEST_CASE(environment_variables) {
+  const std::string home = getHome();
+  checkNames("/aa$HOME/test", "/aa" + home + "/test", "/aa" + home + "/test");
+  checkNames("/aa${HOME}bb/test", "/aa" + home + "bb/test", "/aa" + home + "bb/test");
+  checkNames("/aa${HOME}bb${HOME}cc/test", "/aa" + home + "bb" + home + "cc/test",
+             "/aa" + home + "bb" + home + "cc/test");
+
+  // A variable whose value contains another variable is expanded recursively.
+  const ScopedEnv env_test1("tPath_Env_Test1", "$HOME");
+  checkNames("$tPath_Env_Test1/$HOME", home + "/" + home, home + home);
+}
+
+BOOST_AUTO_TEST_CASE(recursive_environment_variable) {
+  const ScopedEnv env1("tPath_Env_Rec1", "$tPath_Env_Rec2");
+  const ScopedEnv env2("tPath_Env_Rec2", "$tPath_Env_Rec1");
+  const Path test("$tPath_Env_Rec1");
+  BOOST_CHECK_THROW(test.expandedName(), casacore::AipsError);
+}
+
+BOOST_AUTO_TEST_CASE(plain_names) {
+  const std::string curr = getCurrentDir();
+  const UserInfo user = getUser();
+  checkNames("/testx", "/testx", "/testx");
+  checkNames("testx", "testx", curr + "/testx");
+  checkNames("/testx.", "/testx.", "/testx.");
+  checkNames("testx.", "testx.", curr + "/testx.");
+  checkNames("/.dotfile", "/.dotfile", "/.dotfile");
+  checkNames(".dotfile", ".dotfile", curr + "/.dotfile");
+  checkNames(user.name, user.name, curr + "/" + user.name);
+}
+
+BOOST_AUTO_TEST_CASE(resolved_name) {
+  namespace fs = std::filesystem;
+  const fs::path tmpdir = fs::current_path() / "tPath_tmpdir";
+  fs::remove_all(tmpdir);
+  fs::create_directories(tmpdir / "d1" / "d2");
+
+  const String tp_dir = Path("tPath_tmpdir").absoluteName();
+  BOOST_CHECK_EQUAL(Path("tPath_tmpdir//d1/../d1/.//d2/").resolvedName(), tp_dir + "/d1/d2");
+
+  fs::remove_all(tmpdir);
+
+  BOOST_CHECK_THROW(Path("/a/b").resolvedName(), casacore::AipsError);
+}
+
+BOOST_AUTO_TEST_CASE(copy_and_assignment) {
+  const Path test1("~");
+  const Path test2(test1);
+  BOOST_CHECK_EQUAL(test1.originalName(), test2.originalName());
+  BOOST_CHECK_EQUAL(test1.expandedName(), test2.expandedName());
+  BOOST_CHECK_EQUAL(test1.absoluteName(), test2.absoluteName());
+
   Path test3("~/test");
-  str = test3.expandedName();
-  str = test3.absoluteName();
+  // Fill the cached expanded and absolute names before assigning.
+  BOOST_CHECK(!test3.expandedName().empty());
+  BOOST_CHECK(!test3.absoluteName().empty());
   test3 = test2;
-  AlwaysAssertExit(test3.originalName() == test2.originalName());
-  AlwaysAssertExit(test3.expandedName() == test2.expandedName());
-  AlwaysAssertExit(test3.absoluteName() == test2.absoluteName());
+  BOOST_CHECK_EQUAL(test3.originalName(), test2.originalName());
+  BOOST_CHECK_EQUAL(test3.expandedName(), test2.expandedName());
+  BOOST_CHECK_EQUAL(test3.absoluteName(), test2.absoluteName());
+
+  // Self-assignment.
   const Path& test3ref(test3);
   test3 = test3ref;
-  AlwaysAssertExit(test3.originalName() == test2.originalName());
-  AlwaysAssertExit(test3.expandedName() == test2.expandedName());
-  AlwaysAssertExit(test3.absoluteName() == test2.absoluteName());
+  BOOST_CHECK_EQUAL(test3.originalName(), test2.originalName());
+  BOOST_CHECK_EQUAL(test3.expandedName(), test2.expandedName());
+  BOOST_CHECK_EQUAL(test3.absoluteName(), test2.absoluteName());
+}
 
-  // Testing exception because of recursive environment variables.
-  EnvironmentVariable::set("TEST1", "$TEST2");
-  EnvironmentVariable::set("TEST2", "$TEST1");
-  test1 = Path("$TEST1");
-  if (doExcp) {
-    try {
-      test1.expandedName();
-    } catch (std::exception& x) {
-      cout << x.what() << endl;
-    }
-  }
+BOOST_AUTO_TEST_CASE(validity) {
+  const Path double_slash("HOME//test");
+  const Path empty("");
+  const Path control_char("\033");
+  BOOST_CHECK(!double_slash.isValid());
+  BOOST_CHECK(empty.isValid());
+  BOOST_CHECK(!control_char.isValid());
+  BOOST_CHECK(!double_slash.isStrictlyPosix());
+  BOOST_CHECK(empty.isStrictlyPosix());
+  BOOST_CHECK(!control_char.isStrictlyPosix());
 
-  // Tests for isValid and isStrictlyPosix
-  test1 = Path("HOME//test");
-  test2 = Path("");
-  test3 = Path("\033");
-  AlwaysAssertExit(!test1.isValid());
-  AlwaysAssertExit(test2.isValid());
-  AlwaysAssertExit(!test3.isValid());
-  AlwaysAssertExit(!test1.isStrictlyPosix());
-  AlwaysAssertExit(test2.isStrictlyPosix());
-  AlwaysAssertExit(!test3.isStrictlyPosix());
-  test1 = Path("$HOME/test");
-  AlwaysAssertExit(test1.isValid());
-  AlwaysAssertExit(test1.isStrictlyPosix());
+  const Path valid("$HOME/test");
+  BOOST_CHECK(valid.isValid());
+  BOOST_CHECK(valid.isStrictlyPosix());
+  BOOST_CHECK_EQUAL(valid.length(), 10u);
+  BOOST_CHECK_GT(valid.maxLength(), 0u);
+}
 
-  cout << test1.length() << endl;
-  cout << ">>> ";
-  cout << test1.maxLength() << endl;
-  cout << "<<<" << endl;
+BOOST_AUTO_TEST_CASE(dir_and_base_name) {
+  const std::string home = getHome();
+  checkDirBase(".", ".", ".");
+  checkDirBase("..", ".", "..");
+  checkDirBase("a", ".", "a");
+  checkDirBase("a/", ".", "a");
+  checkDirBase("/b", "/", "b");
+  checkDirBase("/b/", "/", "b");
+  checkDirBase("/", "/", "");
+  checkDirBase("a/b", "a", "b");
+  checkDirBase("a/b/", "a", "b");
+  checkDirBase("~/test/test1", home + "/test", "test1");
+  checkDirBase("/home/", "/", "home");
+  checkDirBase("test/test1/..", "test/test1", "..");
+  checkDirBase("harry", ".", "harry");
+  checkDirBase("/home", "/", "home");
+  checkDirBase("$HOME/test/ha./test", home + "/test/ha.", "test");
+}
 
-  // Tests for dir- and baseName.
-  checkDirBase(".", ".", ".", success);
-  checkDirBase("..", ".", "..", success);
-  checkDirBase("a", ".", "a", success);
-  checkDirBase("a/", ".", "a", success);
-  checkDirBase("/b", "/", "b", success);
-  checkDirBase("/b/", "/", "b", success);
-  checkDirBase("/", "/", "", success);
-  checkDirBase("a/b", "a", "b", success);
-  checkDirBase("a/b/", "a", "b", success);
-  checkDirBase("~/test/test1", home + "/test", "test1", success);
-  checkDirBase("/home/", "/", "home", success);
-  checkDirBase("test/test1/..", "test/test1", "..", success);
-  checkDirBase("harry", ".", "harry", success);
-  checkDirBase("/home", "/", "home", success);
-  checkDirBase("$HOME/test/ha./test", home + "/test/ha.", "test", success);
-
+BOOST_AUTO_TEST_CASE(append) {
   Path tpath;
-  AlwaysAssertExit(tpath.originalName() == ".");
+  BOOST_CHECK_EQUAL(tpath.originalName(), ".");
   tpath = Path("");
-  AlwaysAssertExit(tpath.originalName() == ".");
+  BOOST_CHECK_EQUAL(tpath.originalName(), ".");
   tpath = Path("/");
-  AlwaysAssertExit(tpath.originalName() == "/");
+  BOOST_CHECK_EQUAL(tpath.originalName(), "/");
   tpath.append("abc/");
-  AlwaysAssertExit(tpath.originalName() == "/abc/");
+  BOOST_CHECK_EQUAL(tpath.originalName(), "/abc/");
   tpath.append("/abc");
-  AlwaysAssertExit(tpath.originalName() == "/abc//abc");
-  AlwaysAssertExit(tpath.absoluteName() == "/abc/abc");
+  BOOST_CHECK_EQUAL(tpath.originalName(), "/abc//abc");
+  BOOST_CHECK_EQUAL(tpath.absoluteName(), "/abc/abc");
   tpath.append("abc");
-  AlwaysAssertExit(tpath.originalName() == "/abc//abc/abc");
+  BOOST_CHECK_EQUAL(tpath.originalName(), "/abc//abc/abc");
   tpath.append("/abc");
-  AlwaysAssertExit(tpath.originalName() == "/abc//abc/abc/abc");
-  AlwaysAssertExit(tpath.absoluteName() == "/abc/abc/abc/abc");
-
-  // Test the strip/addDirectory functionality.
-  AlwaysAssertExit(Path::stripDirectory("././abc", "././././abc/de") == "de/.");
-  AlwaysAssertExit(Path::stripDirectory("././abc", "././././abd/de") == "abc");
-  AlwaysAssertExit(Path::stripDirectory("abc", "abc/de") == "de/.");
-  AlwaysAssertExit(Path::stripDirectory("././abc/de/ef", "././././abc/de") == "././ef");
-  const std::string result = Path::stripDirectory("abc/ef", "abc/de");
-  AlwaysAssertExit(Path::stripDirectory("abc/ef", "abc/de") == "./ef");
-  AlwaysAssertExit(Path::stripDirectory("ef", "de") == "./ef");
-  AlwaysAssertExit(Path::stripDirectory("$HOME/ef", "de") == "$HOME/ef");
-  AlwaysAssertExit(Path::stripDirectory("/de/abc/ab/ef", "/de/abc/de") == "./ab/ef");
-  AlwaysAssertExit(Path::stripDirectory("/de/abc/ab/ef", "/de/abc/ab") == "././ef");
-  AlwaysAssertExit(Path::addDirectory("de/ab", "/ghi/a") == "de/ab");
-  AlwaysAssertExit(Path::addDirectory("./de/ab", "/ghi/a") == "/ghi/de/ab");
-  AlwaysAssertExit(Path::addDirectory("././de/ab", "/ghi/a") == "/ghi/a/de/ab");
+  BOOST_CHECK_EQUAL(tpath.originalName(), "/abc//abc/abc/abc");
+  BOOST_CHECK_EQUAL(tpath.absoluteName(), "/abc/abc/abc/abc");
 }
 
-int main(int argc, const char*[]) {
-  bool success = true;
-  try {
-    doIt((argc < 2), success);
-  } catch (std::exception& x) {
-    cout << "Caught an exception: " << x.what() << endl;
-    return 1;
-  }
-  if (success) {
-    cout << "OK" << endl;
-    return 0;  // exit with success status
-  }
+BOOST_AUTO_TEST_CASE(strip_directory) {
+  BOOST_CHECK_EQUAL(Path::stripDirectory("././abc", "././././abc/de"), "de/.");
+  BOOST_CHECK_EQUAL(Path::stripDirectory("././abc", "././././abd/de"), "abc");
+  BOOST_CHECK_EQUAL(Path::stripDirectory("abc", "abc/de"), "de/.");
+  BOOST_CHECK_EQUAL(Path::stripDirectory("././abc/de/ef", "././././abc/de"), "././ef");
+  BOOST_CHECK_EQUAL(Path::stripDirectory("abc/ef", "abc/de"), "./ef");
+  BOOST_CHECK_EQUAL(Path::stripDirectory("ef", "de"), "./ef");
+  BOOST_CHECK_EQUAL(Path::stripDirectory("$HOME/ef", "de"), "$HOME/ef");
+  BOOST_CHECK_EQUAL(Path::stripDirectory("/de/abc/ab/ef", "/de/abc/de"), "./ab/ef");
+  BOOST_CHECK_EQUAL(Path::stripDirectory("/de/abc/ab/ef", "/de/abc/ab"), "././ef");
 }
+
+BOOST_AUTO_TEST_CASE(add_directory) {
+  BOOST_CHECK_EQUAL(Path::addDirectory("de/ab", "/ghi/a"), "de/ab");
+  BOOST_CHECK_EQUAL(Path::addDirectory("./de/ab", "/ghi/a"), "/ghi/de/ab");
+  BOOST_CHECK_EQUAL(Path::addDirectory("././de/ab", "/ghi/a"), "/ghi/a/de/ab");
+}
+
+// Regression test: a name ending in "/." refers to an ancestor of otherName.
+// addDirectory must return the parent part of otherName, not the child suffix.
+BOOST_AUTO_TEST_CASE(add_directory_parent_reference) {
+  BOOST_CHECK_EQUAL(Path::addDirectory("SORTED_TABLE/.", "/tmp/compat.ms/SORTED_TABLE"),
+                    "/tmp/compat.ms");
+  BOOST_CHECK_EQUAL(Path::addDirectory("de/.", "abc/de"), "abc");
+  BOOST_CHECK_EQUAL(Path::addDirectory("b/c/.", "/a/b/c"), "/a");
+  // No match with the end of otherName: the name is returned unchanged.
+  BOOST_CHECK_EQUAL(Path::addDirectory("xy/.", "abc/de"), "xy/.");
+}
+
+BOOST_AUTO_TEST_CASE(strip_add_directory_round_trip) {
+  const String base = "/tmp/compat.ms";
+  const String child = base + "/SORTED_TABLE";
+  const String relative = Path::stripDirectory(base, child);
+  BOOST_CHECK_EQUAL(relative, "SORTED_TABLE/.");
+  BOOST_CHECK_EQUAL(Path::addDirectory(relative, child), base);
+
+  // Sibling and nested children round-trip as well.
+  const String sibling = "/tmp/other.ms";
+  BOOST_CHECK_EQUAL(Path::addDirectory(Path::stripDirectory(sibling, child), child), sibling);
+  const String nested = child + "/SUB";
+  BOOST_CHECK_EQUAL(Path::addDirectory(Path::stripDirectory(nested, child), child), nested);
+}
+
+BOOST_AUTO_TEST_SUITE_END()
