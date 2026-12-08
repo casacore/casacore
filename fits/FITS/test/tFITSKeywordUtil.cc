@@ -66,10 +66,7 @@ Matrix<double> makeMatrix() {
 }
 
 Vector<String> makeStringArray() {
-  return Vector<String> sarray(2);
-  sarray(0) = "Hello";
-  sarray(1) = "World";
-  return sarray;
+  return Vector<String>{"Hello", "World"};
 }
 
 // Converts a record to a FITS keyword list and reads it back into a record,
@@ -79,7 +76,7 @@ bool roundTrip(const Record& input, Record& output) {
   FitsKeywordList list = FITSKeywordUtil::makeKeywordList();
   const bool add_ok = FITSKeywordUtil::addKeywords(list, input);
   ConstFitsKeywordList list_ro(list);
-  const Vector<String> ignore(1, "simple");
+  const Vector<String> ignore{"simple"};
   BOOST_REQUIRE(FITSKeywordUtil::getKeywords(output, list_ro, ignore));
   return add_ok;
 }
@@ -160,9 +157,9 @@ BOOST_AUTO_TEST_CASE(round_trip) {
   // long keywords are truncated to 8 characters
   keywords.define("alongname", short(-1));
   // other scalar types to round out the testing of the code
-  keywords.define("a", static_cast<unsigned int>(10));
-  keywords.define("b", int(-10));
-  keywords.define("c", float(10.0));
+  keywords.define("a", 10u);
+  keywords.define("b", -10);
+  keywords.define("c", 10.0f);
   keywords.define("d", "I like dogs");
   // Array types
   Vector<bool> flags(2);
@@ -203,9 +200,7 @@ BOOST_AUTO_TEST_CASE(round_trip) {
 
   // Fetch the keywords into another Record, suppressing "simple" and "world".
   Record new_keywords;
-  Vector<String> ignore(2);
-  ignore(0) = "world";
-  ignore(1) = "simple";
+  const Vector<String> ignore{"world", "simple"};
   ConstFitsKeywordList native_list_ro(native_list);
   BOOST_REQUIRE(FITSKeywordUtil::getKeywords(new_keywords, native_list_ro, ignore));
 
@@ -234,7 +229,7 @@ BOOST_AUTO_TEST_CASE(remove_keywords) {
   keywords.define("tarray", Vector<double>{1.0, 2.0});
   keywords.define("tarray2", 3.0);
   keywords.define("other", 4.0);
-  const Vector<String> remove(1, "tarray.*");
+  const Vector<String> remove{"tarray.*"};
   FITSKeywordUtil::removeKeywords(keywords, remove);
   BOOST_CHECK_EQUAL(keywords.nfields(), 1u);
   BOOST_CHECK_GE(keywords.fieldNumber("other"), 0);
@@ -306,8 +301,7 @@ BOOST_AUTO_TEST_CASE(array_name_too_long) {
 }
 
 BOOST_AUTO_TEST_CASE(illegal_array_type) {
-  Vector<casacore::Complex> cvec(1);
-  cvec = 1.0;
+  Vector<casacore::Complex> cvec{1.0};
   Record keywords;
   keywords.define("cvec", cvec);
   Record result;
@@ -344,7 +338,7 @@ BOOST_AUTO_TEST_CASE(modern_matrix_keywords) {
 
 // Regression test: keywords such as the FITS-IDI keywords NO_BAND, NO_STKD and
 // NO_IF match the matrix keyword pattern, but have no row/column number. They
-// used to throw std::out_of_range and must be read as scalar keywords.
+// must be read as scalar keywords.
 BOOST_AUTO_TEST_CASE(underscore_keywords_without_indices) {
   FitsKeywordList keywords;
   keywords.mk("NO_BAND", 1);

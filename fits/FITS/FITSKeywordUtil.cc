@@ -83,7 +83,7 @@ static void splitKW1D(String &name, int &num, String &fullName) {
 // Names like NO_BAND or NO_IF, that match the matrix keyword regular expression
 // but have no row number, are scalar keywords.
 static bool hasMatrixIndices(const String &fullName) {
-  const String::size_type underscore = fullName.find('_');
+  const size_t underscore = fullName.find('_');
   return underscore == String::npos ||
          (underscore > 0 && isdigit(static_cast<unsigned char>(fullName[underscore - 1])));
 }
