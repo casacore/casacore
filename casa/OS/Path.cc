@@ -508,7 +508,7 @@ String Path::addDirectory(const String& name, const String& otherName) {
       String oName(otherName);
       int oleng = oName.length();
       if (oleng >= leng + 2 && '/' + tName.substr(0, leng) == oName.substr(oleng - leng - 1)) {
-        return oName.substr(oleng - leng - 1);
+        return oName.substr(0, oleng - leng - 1);
       }
     }
   }
