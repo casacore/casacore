@@ -65,9 +65,7 @@ Matrix<double> makeMatrix() {
   return mat;
 }
 
-Vector<String> makeStringArray() {
-  return Vector<String>{"Hello", "World"};
-}
+Vector<String> makeStringArray() { return Vector<String>{"Hello", "World"}; }
 
 // Converts a record to a FITS keyword list and reads it back into a record,
 // ignoring the SIMPLE keyword that is added by makeKeywordList().
