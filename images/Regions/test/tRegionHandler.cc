@@ -43,11 +43,6 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
-Table theTable;
-Table& getTable(void*, bool) { return theTable; }
-
-std::shared_ptr<HDF5File> theHDF5File;
-const std::shared_ptr<HDF5File>& getHDF5File(void*) { return theHDF5File; }
 
 void doIt(RegionHandler& reghand) {
   IPosition shape(2, 32, 8);
@@ -137,18 +132,27 @@ void doIt(RegionHandler& reghand) {
 
 int main() {
   try {
+    const auto get_table = [](void* ptr, bool writeable) -> Table& {
+      return *static_cast<Table*>(ptr);
+    };
     RegionHandlerMemory regmem;
     doIt(regmem);
 
     SetupNewTable newtab("tRegionHandler_tmp.data", TableDesc(), Table::New);
-    theTable = Table(newtab);
-    RegionHandlerTable regtab(getTable, nullptr);
+    Table theTable(newtab);
+    RegionHandlerTable regtab(get_table, &theTable);
     doIt(regtab);
     AlwaysAssertExit(!File("tRegionHandler_tmp.lat/reg2n").exists());
+
+    std::shared_ptr<HDF5File> theHDF5File;
+    auto get_hdf5_file = [](void* ptr) -> const std::shared_ptr<HDF5File>& {
+      return *static_cast<std::shared_ptr<HDF5File>*>(ptr);
+    };
+
     // Test regions in HDF5 only if supported.
     if (HDF5Object::hasHDF5Support()) {
       theHDF5File = std::make_shared<HDF5File>("tRegionHandler_tmp.hdf5", ByteIO::New);
-      RegionHandlerHDF5 reghdf5(getHDF5File, nullptr);
+      RegionHandlerHDF5 reghdf5(get_hdf5_file, &theHDF5File);
       doIt(reghdf5);
     }
   } catch (std::exception& x) {
