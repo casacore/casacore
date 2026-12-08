@@ -77,26 +77,40 @@ static void splitKW1D(String &name, int &num, String &fullName) {
   num = atol(snum.c_str());
 }
 
+// Returns true if fullName has the form of a matrix keyword, i.e. if it does
+// not contain an underscore (old syntax, checked by splitKW2D), or if the
+// underscore is directly preceded by a (row) number, like in PC1_2.
+// Names like NO_BAND or NO_IF, that match the matrix keyword regular expression
+// but have no row number, are scalar keywords.
+static bool hasMatrixIndices(const String &fullName) {
+  const String::size_type underscore = fullName.find('_');
+  return underscore == String::npos ||
+         (underscore > 0 && isdigit(static_cast<unsigned char>(fullName[underscore - 1])));
+}
+
 static bool splitKW2D(String &name, int &nrow, int &ncol, String &fullName) {
   name = "";
 
-  if (fullName.find('_') != std::string::npos) {  // assume new matrix syntax  ii_jj or i_j
-    unsigned int where = 0;                       // Where the frst number starts
-    while (where++ < fullName.length() && !isdigit(fullName[where])) {
-      ;  // Nothing
-    }
-    name = fullName.substr(0, where);
-    // found first non-digit
-    String::size_type where2 = fullName.find('_');
-    if (where2 == String::npos || where2 == fullName.length() - 1) {
+  const size_t where2 = fullName.find('_');
+  if (where2 != std::string::npos) {  // assume new matrix syntax  ii_jj or i_j
+    // There must be a row number directly before and a column number
+    // directly after the underscore.
+    if (where2 + 1 >= fullName.length() ||
+        !isdigit(static_cast<unsigned char>(fullName[where2 + 1]))) {
       return false;
     }
-    String snum1 = fullName.substr(where, where2 - where);
-    int nc = 2;  // don't use the last digit if there are three
-    if (fullName.length() - where2 < 2) {
-      nc = 1;
+    // Find the start of the row number.
+    size_t where = where2;
+    while (where > 0 && isdigit(static_cast<unsigned char>(fullName[where - 1]))) {
+      --where;
     }
-    String snum2 = fullName.substr(where2 + 1, nc);
+    if (where == where2) {
+      return false;
+    }
+    name = fullName.substr(0, where);
+    String snum1 = fullName.substr(where, where2 - where);
+    // don't use the last digit if there are three
+    String snum2 = fullName.substr(where2 + 1, 2);
     nrow = atol(snum1.c_str());
     ncol = atol(snum2.c_str());
   } else {  // old matrix syntax
@@ -507,7 +521,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
 
     if ((std::regex_search(name, kw2Dstandard) || std::regex_search(name, kw2D) ||
          std::regex_search(name, kw2Dmodern)) &&
-        !std::regex_search(name, cd)) {
+        !std::regex_search(name, cd) && hasMatrixIndices(name)) {
       int nrow, ncol;
       String base;
       if (!splitKW2D(base, nrow, ncol, name)) {
@@ -578,7 +592,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
     // OK, it's a keyword we have to process
     if ((std::regex_search(fullName, kw2Dstandard) || std::regex_search(fullName, kw2D) ||
          std::regex_search(fullName, kw2Dmodern)) &&
-        !std::regex_search(fullName, cd)) {
+        !std::regex_search(fullName, cd) && hasMatrixIndices(fullName)) {
       int thisRow, thisCol;
       String base;
       splitKW2D(base, thisRow, thisCol, fullName);
