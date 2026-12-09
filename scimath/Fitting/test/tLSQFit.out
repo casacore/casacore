@@ -66,6 +66,9 @@ Sol3: 0, 0, 0
 Sol4: 0, 0, 0
 Sol5: 0, 0, 0
 ---------------------------------------------------
+Record round trip after invert ---
+ok: 1; state: 2 -> 2; nnc: 4 -> 4
+---------------------------------------------------
 Real -- 6 unknowns --- float ---  aipsio ----
 Invert = 1, rank=6
 Sol0: 1, 0, 0

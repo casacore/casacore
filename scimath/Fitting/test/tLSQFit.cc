@@ -334,6 +334,31 @@ int main() {
       }
     }
     cout << "---------------------------------------------------" << endl;
+    cout << "Record round trip after invert ---" << endl;
+    {
+      LSQFit fit(4);
+      double ce[4];
+      for (unsigned int r = 0; r < 5; r++) {
+        for (unsigned int i = 0; i < 4; i++) ce[i] = (r == i) ? 2.0 : 0.5;
+        fit.makeNorm(&ce[0], 1.0, 1.0 + r);
+      }
+      unsigned int rank;
+      fit.invert(rank);
+      Record rec1;
+      Record rec2;
+      String error;
+      LSQFit restored;
+      bool ok = fit.toRecord(error, rec1) && restored.fromRecord(error, rec1) &&
+                restored.toRecord(error, rec2);
+      int state1, state2, nnc1, nnc2;
+      rec1.get(RecordFieldId("state"), state1);
+      rec2.get(RecordFieldId("state"), state2);
+      rec1.get(RecordFieldId("nnc"), nnc1);
+      rec2.get(RecordFieldId("nnc"), nnc2);
+      cout << "ok: " << ok << "; state: " << state1 << " -> " << state2 << "; nnc: " << nnc1
+           << " -> " << nnc2 << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
 
     cout << "Real -- 6 unknowns --- float ---  aipsio ----" << endl;
     {

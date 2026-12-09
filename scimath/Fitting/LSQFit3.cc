@@ -117,7 +117,7 @@ bool LSQFit::fromRecord(String &error, const RecordInterface &in) {
     in.get(RecordFieldId(state), tmp);
     state_p = tmp;
     in.get(RecordFieldId(nnc), tmp);
-    state_p = tmp;
+    nnc_p = tmp;
     if (!norm_p->fromRecord(error, in)) return false;
     if (in.isDefined(piv) && !LSQMatrix::getCArray(error, in, piv, n_p, piv_p)) return false;
     if (in.isDefined(constr) && !LSQMatrix::getCArray(error, in, constr, 0, constr_p)) return false;
