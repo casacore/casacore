@@ -791,6 +791,12 @@ void LSQFit::extendConstraints(unsigned int n) {
   ncon_p = n;
   n_p = nun_p + ncon_p;
   r_p = n_p;
+  delete[] lar_p;
+  lar_p = nullptr;
+  delete[] wsol_p;
+  wsol_p = nullptr;
+  delete[] wcov_p;
+  wcov_p = nullptr;
 }
 
 void LSQFit::createNCEQ() {

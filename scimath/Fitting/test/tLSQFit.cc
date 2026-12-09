@@ -1755,6 +1755,35 @@ int main() {
            << Y(ref[1], 1e-12) << ", " << Y(ref[2], 1e-12) << "; rank again: " << again << endl;
     }
     cout << "---------------------------------------------------" << endl;
+    cout << "Real -- 2 unknowns --- second constraint after invert ---" << endl;
+    {
+      double ce0[2] = {1, 0};
+      double ce1[2] = {0, 1};
+      double con1[2] = {1, -1};
+      double con2[2] = {1, 1};
+      LSQFit fit(2, 1);
+      LSQFit fresh(2, 2);
+      fit.setConstraint(0, &con1[0], 0.0);
+      fresh.setConstraint(0, &con1[0], 0.0);
+      fresh.setConstraint(1, &con2[0], 4.0);
+      fit.makeNorm(&ce0[0], 1.0, 1.0);
+      fit.makeNorm(&ce1[0], 1.0, 3.0);
+      fresh.makeNorm(&ce0[0], 1.0, 1.0);
+      fresh.makeNorm(&ce1[0], 1.0, 3.0);
+      unsigned int rank;
+      double sol[2];
+      double ref[2];
+      fit.invert(rank);
+      fit.solve(sol);
+      fit.addConstraint(&con2[0], 4.0);
+      bool inv = fit.invert(rank);
+      fit.solve(sol);
+      fresh.invert(rank);
+      fresh.solve(ref);
+      cout << "invert " << inv << "; Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12)
+           << "; fresh fit: " << Y(ref[0], 1e-12) << ", " << Y(ref[1], 1e-12) << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
     cout << "Real -- 3 unknowns --- full rank after a rank-deficient SVD invert ---" << endl;
     {
       double ce[3][3] = {{1, 1, 0}, {0, 0, 1}, {1, -1, 0}};
