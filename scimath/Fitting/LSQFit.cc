@@ -653,7 +653,7 @@ bool LSQFit::invertRect() {
   // invert cholesky
   for (unsigned int i = 0; i < r_p; i++) {
     for (unsigned int i1 = 0; i1 < r_p; i1++) {  // all unknowns
-      if (i == piv_p[i1]) {
+      if (i == i1) {
         sol_p[i1] = 1;
       } else {
         sol_p[i1] = 0;

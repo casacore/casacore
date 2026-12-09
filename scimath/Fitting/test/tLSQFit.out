@@ -569,6 +569,10 @@ sd: 0; mu: 0
 Real -- 2 unknowns --- rank 1 SVD --- solve after getCovariance ---
 rank: 1; Sol: 1, 1; sd: 0
 ---------------------------------------------------
+Real -- 3 unknowns --- rank 2 SVD, pivoted --- covariance ---
+rank: 2; Sol: 1, 1, 3
+cov diag: 0.25, 0.25, 1; cov01: 0.25
+---------------------------------------------------
 Non-linear------------
 Iterations: 15
 Ready:      Incremental solution too small
