@@ -36,6 +36,33 @@
 
 namespace casacore {
 
+struct CacheValue {
+  std::vector<char> data;
+  std::uint64_t used;
+};
+
+struct BlockRange { 
+  rownr_t start; 
+  rownr_t rows; 
+};
+
+class Adios2StManCache {
+  public:
+    Adios2StManCache(std::vector<BlockRange> blocks, std::size_t budgetBytes);
+
+    bool readFromCache(rownr_t rownr, ArrayBase &data);
+    void writeToCache(rownr_t rownr, std::vector<char> &&chunk);
+    BlockRange getBlock(rownr_t rownr) const;
+
+  private:
+    std::vector<BlockRange> itsBlocks;                   
+    std::unordered_map<rownr_t, CacheValue> itsCache;
+    std::uint64_t itsTick = 0;     
+    std::size_t itsBudgetBytes;
+    std::size_t currentCacheSize = 0;
+    void evictLRU();
+};
+
 class Adios2StManColumn : public StManColumnBase {
  public:
   Adios2StManColumn(Adios2StMan::impl *aParent, int aDataType, std::string aColName,
@@ -155,6 +182,7 @@ class Adios2StManColumn : public StManColumnBase {
   adios2::Dims itsAdiosShape = {std::numeric_limits<rownr_t>::max()};
   adios2::Dims itsAdiosStart = {0};
   adios2::Dims itsAdiosCount = {1};
+  std::unique_ptr<Adios2StManCache> itsCache = nullptr;
 };  // class Adios2StManColumn
 
 template <class T>
