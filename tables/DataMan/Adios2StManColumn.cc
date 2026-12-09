@@ -105,6 +105,13 @@ void Adios2StManCache::evictLRU() {
 void Adios2StManCache::writeToCache(rownr_t rownr, std::vector<char> &&chunk) {
   // Evict least recently used items if necessary
   while (!itsCache.empty() && currentCacheSize + chunk.size() > itsBudgetBytes){
+    if (chunk.size() > itsBudgetBytes && !itsWarnedOversize) {
+      itsWarnedOversize = true;
+      std::cerr << "Warning: a block of " << chunk.size() << " bytes is larger than the cache budget of "
+              << itsBudgetBytes << " bytes, so only one block is cached at a time. Raise "
+              << "table.adios2.maxcachesizemb (in MiB) in a casarc file, or call "
+              << "setMaximumCacheSize, to cache more." << std::endl;
+    }
     this->evictLRU();
   }
 
