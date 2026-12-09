@@ -29,6 +29,88 @@
 
 namespace casacore {
 
+Adios2StManCache::Adios2StManCache(std::vector<BlockRange> blocks, std::size_t budgetBytes): 
+  itsBlocks(std::move(blocks)), itsBudgetBytes(budgetBytes) {
+    // sort and check the table here
+    std::sort(itsBlocks.begin(), itsBlocks.end(), [](const BlockRange &a, const BlockRange &b) {
+      return a.start < b.start;
+    });
+    // Do some basic checks on the blocks to ensure they are valid and non-overlapping
+    for (std::size_t i = 0; i < itsBlocks.size(); ++i) {
+      if(itsBlocks[i].rows == 0) {
+        std::cerr << "Warning: Block " << i << " has zero rows. Cache can't be used." << std::endl;
+        itsBlocks.clear();
+        break;
+      }
+      if (itsBlocks[i].start > itsBlocks[i].start + itsBlocks[i].rows) {
+        std::cerr << "Warning: Block " << i << " has an invalid range. Cache can't be used." << std::endl;
+        itsBlocks.clear();
+        break;
+      }
+      if (i > 0 && itsBlocks[i].start < itsBlocks[i - 1].start + itsBlocks[i - 1].rows) {
+        std::cerr << "Warning: Block " << i << " overlaps with the previous block. Cache can't be used." << std::endl;
+        itsBlocks.clear();
+        break;
+      }
+    }
+    itsCache = {};
+    std::cout << "Adios2StManCache initialized with " << itsBlocks.size() << " blocks and budget of "
+              << itsBudgetBytes << " bytes." << std::endl;
+}
+
+BlockRange Adios2StManCache::getBlock(rownr_t rownr) const {
+  for (const auto &block : itsBlocks) {
+    if (rownr >= block.start && rownr < block.start + block.rows) {
+      return block;
+    }
+  }
+  return {0, 0}; // Not found
+}
+
+bool Adios2StManCache::readFromCache(rownr_t rownr, ArrayBase &data) {
+  BlockRange itsBlock = this->getBlock(rownr);
+  if (itsBlock.rows == 0) {
+    return false; // Not found in any block
+  }
+  auto block = this->itsCache.find(itsBlock.start);
+  if (block != this->itsCache.end()) {
+    // Cache hit
+    bool deleteIt;
+    const std::size_t rowBytes = block->second.data.size() / itsBlock.rows;
+    void *dataPtr = data.getVStorage(deleteIt);
+    std::memcpy(dataPtr, block->second.data.data() + (rownr - itsBlock.start) * rowBytes, rowBytes);
+    block->second.used = ++this->itsTick; // Update usage for LRU
+    data.putVStorage(dataPtr, deleteIt);
+    return true;
+  }
+  return false;
+}
+
+void Adios2StManCache::evictLRU() {
+  if (itsCache.empty()) {
+    return;
+  }
+  auto lru = std::min_element(itsCache.begin(), itsCache.end(),
+                              [](const auto &a, const auto &b) { return a.second.used < b.second.used; });
+  if (lru != itsCache.end()) {
+    this->currentCacheSize -= lru->second.data.size();
+    itsCache.erase(lru);
+  }
+}
+
+void Adios2StManCache::writeToCache(rownr_t rownr, std::vector<char> &&chunk) {
+  // Evict least recently used items if necessary
+  while (!itsCache.empty() && currentCacheSize + chunk.size() > itsBudgetBytes){
+    this->evictLRU();
+  }
+
+  // Insert the new chunk into the cache
+  CacheValue value{std::move(chunk), ++this->itsTick};
+  this->currentCacheSize += value.data.size();
+  const rownr_t blockStart = this->getBlock(rownr).start;
+  this->itsCache[blockStart] = std::move(value);
+}
+
 Adios2StManColumn::Adios2StManColumn(Adios2StMan::impl *aParent, int aDataType,
                                      std::string aColName, std::shared_ptr<adios2::IO> aAdiosIO)
     : StManColumnBase(aDataType),
