@@ -59,6 +59,9 @@ Adios2StManCache::Adios2StManCache(std::vector<BlockRange> blocks, std::size_t b
 }
 
 BlockRange Adios2StManCache::getBlock(rownr_t rownr) const {
+  if (this->itsLastBlock.rows != 0 && rownr >= this->itsLastBlock.start && rownr < this->itsLastBlock.start + this->itsLastBlock.rows) {
+    return this->itsLastBlock;
+  }
   for (const auto &block : itsBlocks) {
     if (rownr >= block.start && rownr < block.start + block.rows) {
       return block;
@@ -72,6 +75,7 @@ bool Adios2StManCache::readFromCache(rownr_t rownr, ArrayBase &data) {
   if (itsBlock.rows == 0) {
     return false; // Not found in any block
   }
+  this->itsLastBlock = itsBlock; // Cache the last block for faster lookups
   auto block = this->itsCache.find(itsBlock.start);
   if (block != this->itsCache.end()) {
     // Cache hit

@@ -60,6 +60,7 @@ class Adios2StManCache {
     std::uint64_t itsTick = 0;     
     std::size_t itsBudgetBytes;
     std::size_t currentCacheSize = 0;
+    BlockRange itsLastBlock = {0, 0}; // Cache the last block start for faster lookups
     void evictLRU();
 };
 
