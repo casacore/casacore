@@ -189,6 +189,18 @@ void Adios2StManColumn::arrayVToSelection(rownr_t rownr) {
   }
 }
 
+void Adios2StManColumn::chunkToSelection(rownr_t rownr, rownr_t nRows) {
+  if (!isShapeFixed) {
+    throw std::runtime_error("chunkToSelection requires fixed shape");
+  }
+  itsAdiosStart[0] = rownr;
+  itsAdiosCount[0] = nRows;
+  for (size_t i = 1; i < itsAdiosShape.size(); ++i) {
+    itsAdiosStart[i] = 0;
+    itsAdiosCount[i] = itsAdiosShape[i];
+  }
+}
+
 void Adios2StManColumn::arrayColumnVToSelection() {
   itsAdiosStart[0] = 0;
   itsAdiosCount[0] = itsStManPtr->getNrRows();

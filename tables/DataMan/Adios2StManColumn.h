@@ -163,6 +163,7 @@ class Adios2StManColumn : public StManColumnBase {
   void scalarColumnVToSelection();
   void scalarColumnCellsVToSelection(const RefRows &rownrs);
   void arrayVToSelection(rownr_t rownr);
+  void chunkToSelection(rownr_t rownr, rownr_t nRows);
   void arrayColumnVToSelection();
   void sliceVToSelection(rownr_t rownr, const Slicer &ns);
   void columnSliceVToSelection(const Slicer &ns);
