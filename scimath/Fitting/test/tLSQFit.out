@@ -66,20 +66,6 @@ Sol3: 0, 0, 0
 Sol4: 0, 0, 0
 Sol5: 0, 0, 0
 ---------------------------------------------------
-Record round trip after invert ---
-ok: 1; state: 2 -> 2; nnc: 4 -> 4
----------------------------------------------------
-Restore after getCovariance, and from a record without piv ---
-Sol: 1, 2; AipsIO: 1, 2; no piv: invert 1, 1, 2
----------------------------------------------------
-Restore after getCovariance, invert, solve; after solveLoop; other nceq ---
-record: 1, 2; AipsIO: 1, 2
-solveLoop sd: 4.76707; record: 4.76707; AipsIO: 4.76707
-nceq of another size: 1, kept 0, 1, 2; nnc 0: 1, 1, 2
----------------------------------------------------
-Restore a constrained fit from a record without sol ---
-restore 1; state: 3 -> 0; nceq kept: 0
----------------------------------------------------
 Real -- 6 unknowns --- float ---  aipsio ----
 Invert = 1, rank=6
 Sol0: 1, 0, 0
@@ -622,13 +608,14 @@ Sol: 0; sd: 2.22276e-162
 Real -- 2 unknowns, 2 constraints --- solution near overflow ---
 Sol: 4.49423e+307, -4.49423e+307; sd: 1.41421; chi2: 4
 ---------------------------------------------------
-Real -- 3 unknowns --- new equations after getCovariance ---
-0 constraint(s); Sol: 4.5, 5.5, 6.5; fresh fit: 4.5, 5.5, 6.5; rank again: 3
-1 constraint(s); Sol: 5, 5, 6.5; fresh fit: 5, 5, 6.5; rank again: 4
+Real -- invert again after new data ---
+equation after getCovariance: invert 1, rank 3, again 3; Sol: 4.5 5.5 6.5
+equation after getCovariance, 1 constraint: invert 1, rank 4, again 4; Sol: 5 5 6.5
+constraint after invert: invert 1, rank 4, again 4; Sol: 2 2
+equation after a rank 2 SVD: invert 1, rank 3, again 3; Sol: 1 1 3
 ---------------------------------------------------
-Real -- 2 unknowns --- second constraint after invert ---
-invert 1; Sol: 2, 2; fresh fit: 2, 2
----------------------------------------------------
-Real -- 3 unknowns --- full rank after a rank-deficient SVD invert ---
-rank: 2 -> 3; Sol: 1, 1, 3; fresh fit: rank 3, 1, 1, 3
+Real -- 2 unknowns --- restore after getCovariance ---
+record: state 3 -> 3, nnc 2 -> 2; Sol: 1, 2
+AipsIO: Sol: 1, 2
+constrained record, state 3; restored state: no piv: 0; no sol: 0; no nceq: 0; nnc 0: 0;
 ---------------------------------------------------

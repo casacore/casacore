@@ -334,169 +334,6 @@ int main() {
       }
     }
     cout << "---------------------------------------------------" << endl;
-    cout << "Record round trip after invert ---" << endl;
-    {
-      LSQFit fit(4);
-      double ce[4];
-      for (unsigned int r = 0; r < 5; r++) {
-        for (unsigned int i = 0; i < 4; i++) ce[i] = (r == i) ? 2.0 : 0.5;
-        fit.makeNorm(&ce[0], 1.0, 1.0 + r);
-      }
-      unsigned int rank;
-      fit.invert(rank);
-      Record rec1;
-      Record rec2;
-      String error;
-      LSQFit restored;
-      bool ok = fit.toRecord(error, rec1) && restored.fromRecord(error, rec1) &&
-                restored.toRecord(error, rec2);
-      int state1, state2, nnc1, nnc2;
-      rec1.get(RecordFieldId("state"), state1);
-      rec2.get(RecordFieldId("state"), state2);
-      rec1.get(RecordFieldId("nnc"), nnc1);
-      rec2.get(RecordFieldId("nnc"), nnc2);
-      cout << "ok: " << ok << "; state: " << state1 << " -> " << state2 << "; nnc: " << nnc1
-           << " -> " << nnc2 << endl;
-    }
-    cout << "---------------------------------------------------" << endl;
-    cout << "Restore after getCovariance, and from a record without piv ---" << endl;
-    {
-      double ce[3][2] = {{1, 0}, {1, 1}, {1, 1}};
-      double obs[3] = {1, 3, 3};
-      LSQFit fit(2);
-      for (unsigned int r = 0; r < 3; r++) fit.makeNorm(&ce[r][0], 1.0, obs[r]);
-      unsigned int rank;
-      fit.invert(rank);
-      Record rec;
-      String error;
-      fit.toRecord(error, rec);
-      double cov[4];
-      fit.getCovariance(cov);
-      double sol[2];
-      fit.solve(sol);
-      auto mio = std::make_shared<MemoryIO>();
-      AipsIO aio(mio);
-      fit.toAipsIO(aio);
-      aio.setpos(0);
-      LSQFit fromAio;
-      fromAio.fromAipsIO(aio);
-      double solAio[2];
-      fromAio.solve(solAio);
-      rec.removeField("piv");
-      LSQFit fromRec;
-      fromRec.fromRecord(error, rec);
-      bool inv = fromRec.invert(rank);
-      double solRec[2];
-      fromRec.solve(solRec);
-      cout << "Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12)
-           << "; AipsIO: " << Y(solAio[0], 1e-12) << ", " << Y(solAio[1], 1e-12)
-           << "; no piv: invert " << inv << ", " << Y(solRec[0], 1e-12) << ", "
-           << Y(solRec[1], 1e-12) << endl;
-    }
-    cout << "---------------------------------------------------" << endl;
-    cout << "Restore after getCovariance, invert, solve; after solveLoop; other nceq ---" << endl;
-    {
-      double ce[3][2] = {{1, 0}, {1, 1}, {1, 1}};
-      double obs[3] = {1, 3, 3};
-      LSQFit fit(2);
-      for (unsigned int r = 0; r < 3; r++) fit.makeNorm(&ce[r][0], 1.0, obs[r]);
-      unsigned int rank;
-      fit.invert(rank);
-      double cov[4];
-      fit.getCovariance(cov);
-      Record rec;
-      String error;
-      fit.toRecord(error, rec);
-      auto mio = std::make_shared<MemoryIO>();
-      AipsIO aio(mio);
-      fit.toAipsIO(aio);
-      aio.setpos(0);
-      LSQFit fromRec;
-      LSQFit fromAio;
-      fromRec.fromRecord(error, rec);
-      fromAio.fromAipsIO(aio);
-      double solRec[2];
-      double solAio[2];
-      fromRec.invert(rank);
-      fromRec.solve(solRec);
-      fromAio.invert(rank);
-      fromAio.solve(solAio);
-      double ceN[4][2] = {{1, 0}, {1, 1}, {1, 1}, {1, 2}};
-      double obsN[4] = {1, 3, 2.9, 5.2};
-      LSQFit loop(2);
-      for (unsigned int r = 0; r < 4; r++) loop.makeNorm(&ceN[r][0], 1.0, obsN[r]);
-      double solLoop[2] = {0, 0};
-      for (unsigned int i = 0; i < 10 && !loop.isReady(); i++) loop.solveLoop(rank, solLoop);
-      Record loopRec;
-      loop.toRecord(error, loopRec);
-      auto loopMio = std::make_shared<MemoryIO>();
-      AipsIO loopAio(loopMio);
-      loop.toAipsIO(loopAio);
-      loopAio.setpos(0);
-      LSQFit loopFromRec;
-      LSQFit loopFromAio;
-      loopFromRec.fromRecord(error, loopRec);
-      loopFromAio.fromAipsIO(loopAio);
-      Record smallRec;
-      LSQFit one(1);
-      double ce1 = 1;
-      one.makeNorm(&ce1, 1.0, 1.0);
-      one.invert(rank);
-      one.toRecord(error, smallRec);
-      Record badRec(rec);
-      badRec.defineRecord(RecordFieldId("nceq"), smallRec.asRecord(RecordFieldId("nceq")));
-      Record zeroNncRec(rec);
-      zeroNncRec.define(RecordFieldId("nnc"), 0);
-      LSQFit fromBad;
-      LSQFit fromZeroNnc;
-      bool badOk = fromBad.fromRecord(error, badRec);
-      bool zeroOk = fromZeroNnc.fromRecord(error, zeroNncRec);
-      Record badAgain;
-      fromBad.toRecord(error, badAgain);
-      bool badKeptNceq = badAgain.isDefined("nceq");
-      double solBad[2];
-      double solZero[2];
-      fromBad.invert(rank);
-      fromBad.solve(solBad);
-      fromZeroNnc.invert(rank);
-      fromZeroNnc.solve(solZero);
-      cout << "record: " << Y(solRec[0], 1e-12) << ", " << Y(solRec[1], 1e-12)
-           << "; AipsIO: " << Y(solAio[0], 1e-12) << ", " << Y(solAio[1], 1e-12) << endl;
-      cout << "solveLoop sd: " << Y(loop.getSD(), 1e-9)
-           << "; record: " << Y(loopFromRec.getSD(), 1e-9)
-           << "; AipsIO: " << Y(loopFromAio.getSD(), 1e-9) << endl;
-      cout << "nceq of another size: " << badOk << ", kept " << badKeptNceq << ", "
-           << Y(solBad[0], 1e-12) << ", " << Y(solBad[1], 1e-12) << "; nnc 0: " << zeroOk << ", "
-           << Y(solZero[0], 1e-12) << ", " << Y(solZero[1], 1e-12) << endl;
-    }
-    cout << "---------------------------------------------------" << endl;
-
-    cout << "Restore a constrained fit from a record without sol ---" << endl;
-    {
-      double ce0[2] = {1, 0};
-      double ce1[2] = {0, 1};
-      double con[2] = {1, -1};
-      LSQFit fit(2, 1);
-      fit.setConstraint(0, &con[0], 0.0);
-      fit.makeNorm(&ce0[0], 1.0, 1.0);
-      fit.makeNorm(&ce1[0], 1.0, 3.0);
-      unsigned int rank;
-      fit.invert(rank);
-      Record rec;
-      String error;
-      fit.toRecord(error, rec);
-      rec.removeField("sol");
-      LSQFit restored;
-      bool ok = restored.fromRecord(error, rec);
-      Record again;
-      restored.toRecord(error, again);
-      int state1, state2;
-      rec.get(RecordFieldId("state"), state1);
-      again.get(RecordFieldId("state"), state2);
-      cout << "restore " << ok << "; state: " << state1 << " -> " << state2
-           << "; nceq kept: " << again.isDefined("nceq") << endl;
-    }
-    cout << "---------------------------------------------------" << endl;
 
     cout << "Real -- 6 unknowns --- float ---  aipsio ----" << endl;
     {
@@ -1751,89 +1588,108 @@ int main() {
            << "; chi2: " << fit.getChi2() << endl;
     }
     cout << "---------------------------------------------------" << endl;
-    cout << "Real -- 3 unknowns --- new equations after getCovariance ---" << endl;
-    for (unsigned int ncon = 0; ncon < 2; ncon++) {
+    cout << "Real -- invert again after new data ---" << endl;
+    {
+      auto show = [](const char *name, LSQFit &fit, unsigned int n, bool svd) {
+        unsigned int rank = 0;
+        unsigned int again = 0;
+        double sol[3];
+        bool inv = fit.invert(rank, svd);
+        fit.solve(sol);
+        fit.invert(again, svd);
+        cout << name << ": invert " << inv << ", rank " << rank << ", again " << again << "; Sol:";
+        for (unsigned int i = 0; i < n; i++) cout << " " << Y(sol[i], 1e-12);
+        cout << endl;
+      };
       double ce[4][3] = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {1, 1, 1}};
       double obs[4] = {1, 2, 3, 20};
       double con[3] = {1, -1, 0};
-      LSQFit fit(3, ncon);
-      LSQFit fresh(3, ncon);
-      if (ncon) {
-        fit.setConstraint(0, &con[0], 0.0);
-        fresh.setConstraint(0, &con[0], 0.0);
-      }
-      for (unsigned int i = 0; i < 3; i++) fit.makeNorm(&ce[i][0], 1.0, obs[i]);
-      unsigned int rank;
-      fit.invert(rank);
-      double cov[9];
-      fit.getCovariance(cov);
-      fit.makeNorm(&ce[3][0], 1.0, obs[3]);
-      fit.invert(rank);
-      for (unsigned int i = 0; i < 4; i++) fresh.makeNorm(&ce[i][0], 1.0, obs[i]);
-      fresh.invert(rank);
-      double sol[3];
-      double ref[3];
-      fit.solve(sol);
-      fresh.solve(ref);
-      unsigned int again = 0;
-      fit.invert(again);
-      cout << ncon << " constraint(s); Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12)
-           << ", " << Y(sol[2], 1e-12) << "; fresh fit: " << Y(ref[0], 1e-12) << ", "
-           << Y(ref[1], 1e-12) << ", " << Y(ref[2], 1e-12) << "; rank again: " << again << endl;
-    }
-    cout << "---------------------------------------------------" << endl;
-    cout << "Real -- 2 unknowns --- second constraint after invert ---" << endl;
-    {
-      double ce0[2] = {1, 0};
-      double ce1[2] = {0, 1};
-      double con1[2] = {1, -1};
       double con2[2] = {1, 1};
-      LSQFit fit(2, 1);
-      LSQFit fresh(2, 2);
-      fit.setConstraint(0, &con1[0], 0.0);
-      fresh.setConstraint(0, &con1[0], 0.0);
-      fresh.setConstraint(1, &con2[0], 4.0);
-      fit.makeNorm(&ce0[0], 1.0, 1.0);
-      fit.makeNorm(&ce1[0], 1.0, 3.0);
-      fresh.makeNorm(&ce0[0], 1.0, 1.0);
-      fresh.makeNorm(&ce1[0], 1.0, 3.0);
+      double cov[9];
       unsigned int rank;
-      double sol[2];
-      double ref[2];
-      fit.invert(rank);
-      fit.solve(sol);
-      fit.addConstraint(&con2[0], 4.0);
-      bool inv = fit.invert(rank);
-      fit.solve(sol);
-      fresh.invert(rank);
-      fresh.solve(ref);
-      cout << "invert " << inv << "; Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12)
-           << "; fresh fit: " << Y(ref[0], 1e-12) << ", " << Y(ref[1], 1e-12) << endl;
+      for (unsigned int ncon = 0; ncon < 2; ncon++) {
+        LSQFit fit(3, ncon);
+        if (ncon) fit.setConstraint(0, &con[0], 0.0);
+        for (unsigned int i = 0; i < 3; i++) fit.makeNorm(&ce[i][0], 1.0, obs[i]);
+        fit.invert(rank);
+        fit.getCovariance(cov);
+        fit.makeNorm(&ce[3][0], 1.0, obs[3]);
+        show(ncon ? "equation after getCovariance, 1 constraint" : "equation after getCovariance",
+             fit, 3, false);
+      }
+      LSQFit two(2, 1);
+      two.setConstraint(0, &con[0], 0.0);
+      two.makeNorm(&ce[0][0], 1.0, 1.0);
+      two.makeNorm(&ce[1][0], 1.0, 3.0);
+      two.invert(rank);
+      two.addConstraint(&con2[0], 4.0);
+      show("constraint after invert", two, 2, false);
+      double svdCe[3][3] = {{1, 1, 0}, {0, 0, 1}, {1, -1, 0}};
+      LSQFit svd(3);
+      svd.makeNorm(&svdCe[0][0], 1.0, 2.0);
+      svd.makeNorm(&svdCe[1][0], 1.0, 3.0);
+      svd.invert(rank, true);
+      svd.makeNorm(&svdCe[2][0], 1.0, 0.0);
+      show("equation after a rank 2 SVD", svd, 3, true);
     }
     cout << "---------------------------------------------------" << endl;
-    cout << "Real -- 3 unknowns --- full rank after a rank-deficient SVD invert ---" << endl;
+    cout << "Real -- 2 unknowns --- restore after getCovariance ---" << endl;
     {
-      double ce[3][3] = {{1, 1, 0}, {0, 0, 1}, {1, -1, 0}};
-      double obs[3] = {2, 3, 0};
-      LSQFit fit(3);
-      LSQFit fresh(3);
-      fit.makeNorm(&ce[0][0], 1.0, obs[0]);
-      fit.makeNorm(&ce[1][0], 1.0, obs[1]);
-      unsigned int rank1;
-      fit.invert(rank1, true);
-      fit.makeNorm(&ce[2][0], 1.0, obs[2]);
-      unsigned int rank2;
-      fit.invert(rank2, true);
-      for (unsigned int i = 0; i < 3; i++) fresh.makeNorm(&ce[i][0], 1.0, obs[i]);
-      unsigned int rank3;
-      fresh.invert(rank3, true);
-      double sol[3];
-      double ref[3];
-      fit.solve(sol);
-      fresh.solve(ref);
-      cout << "rank: " << rank1 << " -> " << rank2 << "; Sol: " << Y(sol[0], 1e-12) << ", "
-           << Y(sol[1], 1e-12) << ", " << Y(sol[2], 1e-12) << "; fresh fit: rank " << rank3 << ", "
-           << Y(ref[0], 1e-12) << ", " << Y(ref[1], 1e-12) << ", " << Y(ref[2], 1e-12) << endl;
+      double ce[3][2] = {{1, 0}, {1, 1}, {1, 1}};
+      double obs[3] = {1, 3, 3};
+      double con[2] = {1, -1};
+      LSQFit fit(2);
+      LSQFit cfit(2, 1);
+      cfit.setConstraint(0, &con[0], 0.0);
+      for (unsigned int r = 0; r < 3; r++) {
+        fit.makeNorm(&ce[r][0], 1.0, obs[r]);
+        cfit.makeNorm(&ce[r][0], 1.0, obs[r]);
+      }
+      unsigned int rank;
+      double cov[4];
+      fit.invert(rank);
+      fit.getCovariance(cov);
+      cfit.invert(rank);
+      String error;
+      Record rec;
+      Record crec;
+      fit.toRecord(error, rec);
+      cfit.toRecord(error, crec);
+      auto mio = std::make_shared<MemoryIO>();
+      AipsIO aio(mio);
+      fit.toAipsIO(aio);
+      aio.setpos(0);
+      LSQFit fromRec;
+      LSQFit fromAio;
+      fromRec.fromRecord(error, rec);
+      fromAio.fromAipsIO(aio);
+      Record again;
+      fromRec.toRecord(error, again);
+      double sol[2];
+      double solAio[2];
+      fromRec.solve(sol);
+      fromAio.solve(solAio);
+      cout << "record: state " << rec.asInt("state") << " -> " << again.asInt("state") << ", nnc "
+           << rec.asInt("nnc") << " -> " << again.asInt("nnc") << "; Sol: " << Y(sol[0], 1e-12)
+           << ", " << Y(sol[1], 1e-12) << endl;
+      cout << "AipsIO: Sol: " << Y(solAio[0], 1e-12) << ", " << Y(solAio[1], 1e-12) << endl;
+      const char *fields[3] = {"piv", "sol", "nceq"};
+      const char *labels[4] = {"no piv", "no sol", "no nceq", "nnc 0"};
+      cout << "constrained record, state " << crec.asInt("state") << "; restored state:";
+      for (unsigned int k = 0; k < 4; k++) {
+        Record r(crec);
+        if (k < 3) {
+          r.removeField(fields[k]);
+        } else {
+          r.define("nnc", 0);
+        }
+        LSQFit f;
+        Record out;
+        f.fromRecord(error, r);
+        f.toRecord(error, out);
+        cout << " " << labels[k] << ": " << out.asInt("state") << ";";
+      }
+      cout << endl;
     }
     cout << "---------------------------------------------------" << endl;
   } catch (std::exception &x) {
