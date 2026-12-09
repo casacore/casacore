@@ -43,7 +43,7 @@ tVSCEngine
 )
 
 if (USE_ADIOS2)
-    list(APPEND tests tAdios2StMan)
+    list(APPEND tests tAdios2StMan tAdios2StManCache)
 endif()
 
 # Some test sources include a test .h file.
