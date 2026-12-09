@@ -471,6 +471,33 @@ int main() {
     }
     cout << "---------------------------------------------------" << endl;
 
+    cout << "Restore a constrained fit from a record without sol ---" << endl;
+    {
+      double ce0[2] = {1, 0};
+      double ce1[2] = {0, 1};
+      double con[2] = {1, -1};
+      LSQFit fit(2, 1);
+      fit.setConstraint(0, &con[0], 0.0);
+      fit.makeNorm(&ce0[0], 1.0, 1.0);
+      fit.makeNorm(&ce1[0], 1.0, 3.0);
+      unsigned int rank;
+      fit.invert(rank);
+      Record rec;
+      String error;
+      fit.toRecord(error, rec);
+      rec.removeField("sol");
+      LSQFit restored;
+      bool ok = restored.fromRecord(error, rec);
+      Record again;
+      restored.toRecord(error, again);
+      int state1, state2;
+      rec.get(RecordFieldId("state"), state1);
+      again.get(RecordFieldId("state"), state2);
+      cout << "restore " << ok << "; state: " << state1 << " -> " << state2
+           << "; nceq kept: " << again.isDefined("nceq") << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
+
     cout << "Real -- 6 unknowns --- float ---  aipsio ----" << endl;
     {
       LSQFit lsq5(6);

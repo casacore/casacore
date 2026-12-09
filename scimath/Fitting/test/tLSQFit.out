@@ -77,6 +77,9 @@ record: 1, 2; AipsIO: 1, 2
 solveLoop sd: 4.76707; record: 4.76707; AipsIO: 4.76707
 nceq of another size: 1, kept 0, 1, 2; nnc 0: 1, 1, 2
 ---------------------------------------------------
+Restore a constrained fit from a record without sol ---
+restore 1; state: 3 -> 0; nceq kept: 0
+---------------------------------------------------
 Real -- 6 unknowns --- float ---  aipsio ----
 Invert = 1, rank=6
 Sol0: 1, 0, 0
