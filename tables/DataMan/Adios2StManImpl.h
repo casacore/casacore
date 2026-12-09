@@ -71,6 +71,10 @@ class Adios2StMan::impl {
   static DataManager *makeObject(const std::string &aDataManType, const Record &spec);
   Record dataManagerSpec() const;
   rownr_t getNrRows();
+  // The cache budget in bytes. 0 MiB means no explicit limit: a quarter of the
+  // machine's memory, as in the tiled manager.
+  std::size_t cacheBudgetBytes() const;
+  void setMaximumCacheSize(unsigned int nMiB) { itsMaxCacheMiB = nMiB; }
 
  private:
   Adios2StMan &parent;
@@ -97,6 +101,11 @@ class Adios2StMan::impl {
   std::vector<adios2::Params> itsAdiosOperatorParamsVec;
   // The ADIOS2 XML configuration file
   std::string itsAdiosConfigFile;
+  // Default budget for the decoded-block cache, in MiB
+  static constexpr unsigned int DEFAULT_CACHE_MIB = 100;
+  // Budget for the decoded-block cache, in MiB. Set from the aipsrc key
+  // table.adios2.maxcachesizemb when the manager is created.
+  unsigned int itsMaxCacheMiB{DEFAULT_CACHE_MIB};
 
   // The type of this storage manager
   static constexpr const char *DATA_MANAGER_TYPE = "Adios2StMan";

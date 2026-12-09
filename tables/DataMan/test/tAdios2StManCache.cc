@@ -199,6 +199,45 @@ static void TestEviction(const std::string &name) {
   CheckRow(col, 25, cell);
 }
 
+// 5. A small budget set with setMaximumCacheSize. A row is 1 MiB and a block is 2 rows
+//    (2 MiB), so a 3 MiB budget holds one block: loading each new block evicts the last.
+//    The test cannot see the evictions; it checks that every row is still right after
+//    blocks have been evicted and loaded again. The "initialized" line the cache prints
+//    shows the budget that was used (3145728 bytes).
+static void TestSmallBudget(const std::string &name) {
+  std::cout << "TestSmallBudget: 3 MiB budget, blocks of 2 MiB" << std::endl;
+  const IPosition cell(2, 512, 512);
+  const rownr_t rows = 6, block = 2;
+  {
+    Table tab = MakeTable(name, rows, cell);
+    WriteBlocks(tab, rows, block, cell);
+  }
+  Table tab(name);
+  TableColumn limit(tab, "DATA");
+  limit.setMaximumCacheSize(3);  // in MiB; must come before the first read
+  ArrayColumn<float> col(tab, "DATA");
+  for (rownr_t r = 0; r < rows; ++r) {
+    CheckRow(col, r, cell);  // blocks 0, 1, 2 in turn
+  }
+  CheckRow(col, 1, cell);  // block 0 again: it was evicted, so it is loaded again
+  CheckRow(col, 4, cell);  // block 2 again
+  CheckRow(col, 3, cell);  // block 1 again
+}
+
+// 6. A budget of 0 means "no explicit limit": the cache may use up to a quarter of the
+//    machine's memory, as in the tiled manager. Check that reads are still right. The
+//    "initialized" line shows the budget, which should be about MemTotal / 4.
+static void TestZeroBudget(const std::string &name, rownr_t rows, const IPosition &cell) {
+  std::cout << "TestZeroBudget: no explicit limit" << std::endl;
+  Table tab(name);
+  TableColumn limit(tab, "DATA");
+  limit.setMaximumCacheSize(0);  // in MiB; must come before the first read
+  ArrayColumn<float> col(tab, "DATA");
+  for (rownr_t r = 0; r < rows; ++r) {
+    CheckRow(col, r, cell);
+  }
+}
+
 int main(int argc, char **argv) {
 #ifdef HAVE_MPI
   MPI_Init(&argc, &argv);
@@ -213,6 +252,8 @@ int main(int argc, char **argv) {
   TestSequential("cache_blocks7.table", rows, 7, cell);
   TestShuffled("cache_blocks7.table", rows, cell);
   TestUnwrittenRows("cache_unwritten.table", 50, 60, cell);
+  TestSmallBudget("cache_smallbudget.table");
+  TestZeroBudget("cache_blocks10.table", rows, cell);
 
   if (argc > 1 && std::string(argv[1]) == "evict") {
     TestEviction("cache_evict.table");

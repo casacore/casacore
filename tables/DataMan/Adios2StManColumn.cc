@@ -274,8 +274,8 @@ void Adios2StManColumn::getArrayV(rownr_t rownr, ArrayBase &data) {
   }
   if (Adios2StManColumn::itsCache == nullptr) {
     const std::vector<BlockRange> blocks = getBlocks();
-    // 100MB budget for cache, can be adjusted based on available memory, would be best to be a compile-time option or a runtime parameter later
-    const std::size_t budgetBytes = std::size_t{100} * 1024 * 1024;
+    // 100MB budget is the default, but can be overridden by the aipsrc key table.adios2.maxcachesizemb
+    const std::size_t budgetBytes = itsStManPtr->cacheBudgetBytes();
     Adios2StManColumn::itsCache = std::make_unique<Adios2StManCache>(blocks, budgetBytes);
   }
   // Do a cache lookup first, if not found, read the chunk from ADIOS2 and store it in the cache
@@ -293,6 +293,7 @@ void Adios2StManColumn::getArrayV(rownr_t rownr, ArrayBase &data) {
     if (itsCache->readFromCache(rownr, data)) {
       return;
     }
+    std::cerr << "Adios2StManColumn::getArrayV: Failed to read from cache after writing." << std::endl;
   }
   // If all else fails, fall back to reading directly from ADIOS2.
   // Will read the entire chunk from ADIOS2, but will not store it in the cache.
