@@ -38,6 +38,7 @@
 #include <casacore/casa/iostream.h>
 
 #include <algorithm>
+#include <vector>
 
 #include <casacore/casa/namespace.h>
 double Y(const double x, const double y = 3e-15) { return (abs(x) < y) ? 0 : x; }
@@ -1485,91 +1486,56 @@ int main() {
       fit.setConstraint(0, &con[0], 0.0);
       fit.makeNorm(&ce0[0], 1.0, 1.0);
       fit.makeNorm(&ce1[0], 1.0, 3.0);
-      Record rec;
+      auto show = [](const char *name, bool ok, LSQFit &f) {
+        unsigned int rank;
+        double sol[2];
+        cout << name << ": " << ok;
+        if (ok && f.invert(rank)) {
+          f.solve(sol);
+          cout << "; Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12);
+        }
+        cout << endl;
+      };
       String error;
+      Record rec;
       fit.toRecord(error, rec);
-      Vector<double> coef;
-      rec.get(RecordFieldId("constr"), coef);
-      Vector<double> oldCoef(coef.nelements() + 1, 0.0);
-      for (unsigned int i = 0; i < coef.nelements(); i++) oldCoef[i] = coef[i];
-      Record oldRec(rec);
-      oldRec.define(RecordFieldId("constr"), oldCoef);
+      Record older(rec);
+      older.define("constr", Vector<double>({1, -1, 0}));
+      Record shortRec(rec);
+      shortRec.define("constr", Vector<double>({1}));
+      Record intRec(rec);
+      intRec.removeField("constr");
+      intRec.define("constr", Vector<int>({1, -1}));
+      const Record *recs[4] = {&rec, &older, &shortRec, &intRec};
+      const char *names[4] = {"record", "record with 3 coefficients", "record with 1 coefficient",
+                              "record with int coefficients"};
+      cout << "coefficients in record: " << rec.asArrayDouble("constr").nelements() << endl;
+      for (unsigned int k = 0; k < 4; k++) {
+        LSQFit f;
+        show(names[k], f.fromRecord(error, *recs[k]), f);
+      }
       auto mio = std::make_shared<MemoryIO>();
       AipsIO aio(mio);
       fit.toAipsIO(aio);
-      long long aioBytes = mio->length();
-      aio.setpos(0);
-      LSQFit fromRec;
-      LSQFit fromOldRec;
-      LSQFit fromAio;
-      bool ok = fromRec.fromRecord(error, rec) && fromOldRec.fromRecord(error, oldRec);
-      fromAio.fromAipsIO(aio);
-      unsigned int rank;
-      double sol[4][2];
-      LSQFit *fits[4] = {&fit, &fromRec, &fromOldRec, &fromAio};
-      cout << "ok: " << ok << "; constr length: " << coef.nelements()
-           << "; AipsIO bytes: " << aioBytes << "; Sol";
-      for (unsigned int k = 0; k < 4; k++) {
-        bool inv = fits[k]->invert(rank);
-        cout << (k ? "; " : ": ") << inv;
-        if (inv) {
-          fits[k]->solve(sol[k]);
-          cout << " " << Y(sol[k][0], 1e-12) << ", " << Y(sol[k][1], 1e-12);
-        }
-      }
-      cout << endl;
-      static const unsigned char oldStream[] = {
-          190, 190, 190, 190, 0,   0,  0,   197, 0,  0,  0,   4,   108, 102, 105, 116, 0,
-          0,   0,   1,   0,   0,   0,  0,   0,   0,  0,  2,   0,   0,   0,   1,   61,  113,
-          151, 153, 129, 45,  234, 17, 63,  80,  98, 77, 210, 241, 169, 252, 63,  240, 0,
-          0,   0,   0,   0,   0,   0,  0,   0,   3,  0,  0,   0,   0,   1,   0,   0,   0,
-          2,   1,   0,   0,   0,   3,  63,  240, 0,  0,  0,   0,   0,   0,   0,   0,   0,
-          0,   0,   0,   0,   0,   63, 240, 0,   0,  0,  0,   0,   0,   0,   1,   0,   0,
-          0,   3,   63,  240, 0,   0,  0,   0,   0,  0,  191, 240, 0,   0,   0,   0,   0,
-          0,   0,   0,   0,   0,   0,  0,   0,   0,  1,  0,   0,   0,   3,   63,  240, 0,
-          0,   0,   0,   0,   0,   64, 8,   0,   0,  0,  0,   0,   0,   0,   0,   0,   0,
-          0,   0,   0,   0,   1,   0,  0,   0,   4,  64, 0,   0,   0,   0,   0,   0,   0,
-          64,  0,   0,   0,   0,   0,  0,   0,   64, 36, 0,   0,   0,   0,   0,   0,   0,
-          0,   0,   0,   0,   0,   0,  0,   0,   0,  0,  0,   0,   0,   0};
-      auto oldMio = std::make_shared<MemoryIO>(oldStream, sizeof(oldStream));
-      AipsIO oldAio(oldMio);
-      LSQFit fromOldAio;
-      fromOldAio.fromAipsIO(oldAio);
-      bool oldInv = fromOldAio.invert(rank);
-      double oldSol[2] = {0, 0};
-      if (oldInv) fromOldAio.solve(oldSol);
-      Record shortRec(rec);
-      shortRec.define(RecordFieldId("constr"), Vector<double>(1, 1.0));
-      LSQFit fromShort;
-      String shortError;
-      bool shortOk = fromShort.fromRecord(shortError, shortRec);
-      Record intRec(rec);
-      intRec.removeField("constr");
-      intRec.define(RecordFieldId("constr"), Vector<int>(2, 1));
-      LSQFit fromInt;
-      String intError;
-      bool intOk = fromInt.fromRecord(intError, intRec);
-      Vector<unsigned char> bytes(mio->length());
-      std::copy_n(mio->getBuffer(), mio->length(), bytes.data());
-      const unsigned char count[12] = {0, 0, 0, 2, 0x3f, 0xf0, 0, 0, 0, 0, 0, 0};
-      unsigned char *at =
-          std::search(bytes.data(), bytes.data() + bytes.nelements(), count, count + 12);
-      bool badRejected = false;
-      if (at != bytes.data() + bytes.nelements()) {
-        at[3] = 9;
-        auto badMio = std::make_shared<MemoryIO>(bytes.data(), bytes.nelements());
-        AipsIO badAio(badMio);
-        LSQFit fromBadAio;
+      const unsigned char two[12] = {0, 0, 0, 2, 0x3f, 0xf0, 0, 0, 0, 0, 0, 0};
+      for (unsigned char count : {2, 3, 9}) {
+        std::vector<unsigned char> b(mio->getBuffer(), mio->getBuffer() + mio->length());
+        auto at = std::search(b.begin(), b.end(), two, two + 12);
+        if (at == b.end()) break;
+        at[3] = count;
+        b.insert(at + 20, 8 * (count - 2), 0);
+        b[7] += 8 * (count - 2);
+        auto in = std::make_shared<MemoryIO>(b.data(), b.size());
+        AipsIO ain(in);
+        LSQFit f;
+        cout << "stream of " << b.size() << " bytes, " << int(count) << " coefficients";
         try {
-          fromBadAio.fromAipsIO(badAio);
+          f.fromAipsIO(ain);
+          show("", true, f);
         } catch (const AipsError &x) {
-          badRejected = String(x.getMesg()).contains("constraint coefficients");
+          cout << ": " << x.getMesg() << endl;
         }
       }
-      cout << "stream from an older build: " << oldInv << " " << Y(oldSol[0], 1e-12) << ", "
-           << Y(oldSol[1], 1e-12) << "; record with 1 constraint coefficient: " << shortOk
-           << "; int constr: " << intOk << "; stream with 9 coefficients rejected: " << badRejected
-           << endl;
     }
     cout << "---------------------------------------------------" << endl;
     cout << "Real -- 1 unknown --- values near overflow ---" << endl;

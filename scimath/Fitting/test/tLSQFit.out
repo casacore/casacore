@@ -588,8 +588,14 @@ Sol:       20, 25, 4
 me:        3.2312e-08, 0
 ---------------------------------------------------
 Real -- 2 unknowns, 1 constraint --- record and AipsIO round trip ---
-ok: 1; constr length: 2; AipsIO bytes: 193; Sol: 1 2, 2; 1 2, 2; 1 2, 2; 1 2, 2
-stream from an older build: 1 2, 2; record with 1 constraint coefficient: 0; int constr: 0; stream with 9 coefficients rejected: 1
+coefficients in record: 2
+record: 1; Sol: 2, 2
+record with 3 coefficients: 1; Sol: 2, 2
+record with 1 coefficient: 0
+record with int coefficients: 0
+stream of 193 bytes, 2 coefficients: 1; Sol: 2, 2
+stream of 201 bytes, 3 coefficients: 1; Sol: 2, 2
+stream of 249 bytes, 9 coefficients: LSQFit::fromAipsIO: 9 constraint coefficients in stream, 2 expected
 ---------------------------------------------------
 Real -- 1 unknown --- values near overflow ---
 Sol: 1; sd: 4.74038e+153
