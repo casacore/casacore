@@ -31,7 +31,6 @@
 #include <casacore/casa/Containers/RecordFieldId.h>
 #include <casacore/casa/Containers/RecordInterface.h>
 #include <casacore/casa/IO/AipsIO.h>
-#include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <algorithm>
@@ -125,11 +124,16 @@ bool LSQFit::fromRecord(String &error, const RecordInterface &in) {
     state_p = tmp;
     if (!norm_p->fromRecord(error, in)) return false;
     if (in.isDefined(piv) && !LSQMatrix::getCArray(error, in, piv, n_p, piv_p)) return false;
-    if (in.isDefined(constr) && in.type(in.idToNumber(RecordFieldId(constr))) == TpArrayDouble) {
+    if (in.isDefined(constr)) {
+      if (in.type(in.idToNumber(RecordFieldId(constr))) != TpArrayDouble) {
+        error += String("Field constr of the fitting record is not a double array");
+        return false;
+      }
       Vector<double> coef;
       in.get(RecordFieldId(constr), coef);
       if (coef.nelements() < nun_p * ncon_p) {
-        error += String("Too few constraint coefficients in record");
+        error += String("Fitting record has ") + String::toString(coef.nelements()) +
+                 " constraint coefficients, " + String::toString(nun_p * ncon_p) + " needed";
         return false;
       }
       std::copy_n(coef.data(), nun_p * ncon_p, constr_p);
@@ -216,9 +220,13 @@ void LSQFit::fromAipsIO(AipsIO &in) {
   if (flag) {
     unsigned int len;
     in >> len;
+    if (len != nun_p * ncon_p && len != n_p * ncon_p) {
+      throw AipsError("LSQFit::fromAipsIO: " + String::toString(len) +
+                      " constraint coefficients in stream, " + String::toString(nun_p * ncon_p) +
+                      " expected");
+    }
     std::vector<double> coef(len);
-    if (len > 0) in.get(len, coef.data());
-    AlwaysAssert(len >= nun_p * ncon_p, AipsError);
+    in.get(len, coef.data());
     std::copy_n(coef.data(), nun_p * ncon_p, constr_p);
   }
   LSQMatrix::getCArray(in, n_p, known_p);

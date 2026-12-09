@@ -589,7 +589,7 @@ me:        3.2312e-08, 0
 ---------------------------------------------------
 Real -- 2 unknowns, 1 constraint --- record and AipsIO round trip ---
 ok: 1; constr length: 2; AipsIO bytes: 193; Sol: 1 2, 2; 1 2, 2; 1 2, 2; 1 2, 2
-stream from an older build: 1 2, 2; record with 1 constraint coefficient: 0
+stream from an older build: 1 2, 2; record with 1 constraint coefficient: 0; int constr: 0; stream with 9 coefficients rejected: 1
 ---------------------------------------------------
 Real -- 1 unknown --- values near overflow ---
 Sol: 1; sd: 4.74038e+153

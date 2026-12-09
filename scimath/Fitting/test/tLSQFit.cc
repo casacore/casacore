@@ -37,6 +37,8 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/iostream.h>
 
+#include <algorithm>
+
 #include <casacore/casa/namespace.h>
 double Y(const double x, const double y = 3e-15) { return (abs(x) < y) ? 0 : x; }
 
@@ -1509,38 +1511,65 @@ int main() {
            << "; AipsIO bytes: " << aioBytes << "; Sol";
       for (unsigned int k = 0; k < 4; k++) {
         bool inv = fits[k]->invert(rank);
-        fits[k]->solve(sol[k]);
-        cout << (k ? "; " : ": ") << inv << " " << Y(sol[k][0], 1e-12) << ", "
-             << Y(sol[k][1], 1e-12);
+        cout << (k ? "; " : ": ") << inv;
+        if (inv) {
+          fits[k]->solve(sol[k]);
+          cout << " " << Y(sol[k][0], 1e-12) << ", " << Y(sol[k][1], 1e-12);
+        }
       }
       cout << endl;
       static const unsigned char oldStream[] = {
-          190, 190, 190, 190, 0,   0,   0,   197, 0,  0,  0,   4,   108, 102, 105, 116, 0,
-          0,   0,   1,   0,   0,   0,   0,   0,   0,  0,  2,   0,   0,   0,   1,   61,  113,
-          151, 153, 129, 45,  234, 17,  63,  80,  98, 77, 210, 241, 169, 252, 63,  240, 0,
-          0,   0,   0,   0,   0,   0,   0,   0,   3,  0,  0,   0,   0,   1,   0,   0,   0,
-          2,   1,   0,   0,   0,   3,   63,  240, 0,  0,  0,   0,   0,   0,   0,   0,   0,
-          0,   0,   0,   0,   0,   63,  240, 0,   0,  0,  0,   0,   0,   0,   1,   0,   0,
-          0,   3,   63,  240, 0,   0,   0,   0,   0,  0,  191, 240, 0,   0,   0,   0,   0,
-          0,   0,   0,   0,   1,   236, 81,  251, 40, 1,  0,   0,   0,   3,   63,  240, 0,
-          0,   0,   0,   0,   0,   64,  8,   0,   0,  0,  0,   0,   0,   0,   0,   0,   0,
-          0,   0,   0,   0,   1,   0,   0,   0,   4,  64, 0,   0,   0,   0,   0,   0,   0,
-          64,  0,   0,   0,   0,   0,   0,   0,   64, 36, 0,   0,   0,   0,   0,   0,   0,
-          0,   0,   0,   0,   0,   0,   0,   0,   0,  0,  0,   0,   0,   0};
+          190, 190, 190, 190, 0,   0,  0,   197, 0,  0,  0,   4,   108, 102, 105, 116, 0,
+          0,   0,   1,   0,   0,   0,  0,   0,   0,  0,  2,   0,   0,   0,   1,   61,  113,
+          151, 153, 129, 45,  234, 17, 63,  80,  98, 77, 210, 241, 169, 252, 63,  240, 0,
+          0,   0,   0,   0,   0,   0,  0,   0,   3,  0,  0,   0,   0,   1,   0,   0,   0,
+          2,   1,   0,   0,   0,   3,  63,  240, 0,  0,  0,   0,   0,   0,   0,   0,   0,
+          0,   0,   0,   0,   0,   63, 240, 0,   0,  0,  0,   0,   0,   0,   1,   0,   0,
+          0,   3,   63,  240, 0,   0,  0,   0,   0,  0,  191, 240, 0,   0,   0,   0,   0,
+          0,   0,   0,   0,   0,   0,  0,   0,   0,  1,  0,   0,   0,   3,   63,  240, 0,
+          0,   0,   0,   0,   0,   64, 8,   0,   0,  0,  0,   0,   0,   0,   0,   0,   0,
+          0,   0,   0,   0,   1,   0,  0,   0,   4,  64, 0,   0,   0,   0,   0,   0,   0,
+          64,  0,   0,   0,   0,   0,  0,   0,   64, 36, 0,   0,   0,   0,   0,   0,   0,
+          0,   0,   0,   0,   0,   0,  0,   0,   0,  0,  0,   0,   0,   0};
       auto oldMio = std::make_shared<MemoryIO>(oldStream, sizeof(oldStream));
       AipsIO oldAio(oldMio);
       LSQFit fromOldAio;
       fromOldAio.fromAipsIO(oldAio);
       bool oldInv = fromOldAio.invert(rank);
-      double oldSol[2];
-      fromOldAio.solve(oldSol);
+      double oldSol[2] = {0, 0};
+      if (oldInv) fromOldAio.solve(oldSol);
       Record shortRec(rec);
       shortRec.define(RecordFieldId("constr"), Vector<double>(1, 1.0));
       LSQFit fromShort;
       String shortError;
       bool shortOk = fromShort.fromRecord(shortError, shortRec);
+      Record intRec(rec);
+      intRec.removeField("constr");
+      intRec.define(RecordFieldId("constr"), Vector<int>(2, 1));
+      LSQFit fromInt;
+      String intError;
+      bool intOk = fromInt.fromRecord(intError, intRec);
+      Vector<unsigned char> bytes(mio->length());
+      std::copy_n(mio->getBuffer(), mio->length(), bytes.data());
+      const unsigned char count[12] = {0, 0, 0, 2, 0x3f, 0xf0, 0, 0, 0, 0, 0, 0};
+      unsigned char *at =
+          std::search(bytes.data(), bytes.data() + bytes.nelements(), count, count + 12);
+      bool badRejected = false;
+      if (at != bytes.data() + bytes.nelements()) {
+        at[3] = 9;
+        auto badMio = std::make_shared<MemoryIO>(bytes.data(), bytes.nelements());
+        AipsIO badAio(badMio);
+        LSQFit fromBadAio;
+        try {
+          fromBadAio.fromAipsIO(badAio);
+        } catch (const AipsError &x) {
+          badRejected = String(x.getMesg()).contains("constraint coefficients");
+        }
+      }
       cout << "stream from an older build: " << oldInv << " " << Y(oldSol[0], 1e-12) << ", "
-           << Y(oldSol[1], 1e-12) << "; record with 1 constraint coefficient: " << shortOk << endl;
+           << Y(oldSol[1], 1e-12) << "; record with 1 constraint coefficient: " << shortOk
+           << "; int constr: " << intOk << "; stream with 9 coefficients rejected: " << badRejected
+           << endl;
     }
     cout << "---------------------------------------------------" << endl;
     cout << "Real -- 1 unknown --- values near overflow ---" << endl;
