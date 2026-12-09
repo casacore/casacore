@@ -1303,6 +1303,42 @@ int main() {
     }
     cout << "---------------------------------------------------" << endl;
 
+    cout << "Real -- 2 unknowns --- rank 1 SVD --- solve after getCovariance ---" << endl;
+    {
+      LSQFit fit(2);
+      double ce[2] = {1, 1};
+      for (unsigned int i = 0; i < 4; i++) fit.makeNorm(&ce[0], 1.0, 2.0);
+      unsigned int rank;
+      fit.invert(rank, true);
+      double sol[2];
+      double cov[4];
+      fit.getCovariance(cov);
+      fit.solve(sol);
+      cout << "rank: " << rank << "; Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12)
+           << "; sd: " << Y(fit.getSD(), 1e-4) << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
+
+    cout << "Real -- 3 unknowns --- rank 2 SVD, pivoted --- covariance ---" << endl;
+    {
+      LSQFit fit(3);
+      double ce1[3] = {1, 1, 0};
+      double ce2[3] = {0, 0, 1};
+      fit.makeNorm(&ce1[0], 1.0, 2.0);
+      fit.makeNorm(&ce2[0], 1.0, 3.0);
+      unsigned int rank;
+      fit.invert(rank, true);
+      double sol[3];
+      double cov[9];
+      fit.getCovariance(cov);
+      fit.solve(sol);
+      cout << "rank: " << rank << "; Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12) << ", "
+           << Y(sol[2], 1e-12) << endl;
+      cout << "cov diag: " << Y(cov[0], 1e-12) << ", " << Y(cov[4], 1e-12) << ", "
+           << Y(cov[8], 1e-12) << "; cov01: " << Y(cov[1], 1e-12) << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
+
     cout << "Non-linear------------" << endl;
     {
       LSQFit lnl(3);
