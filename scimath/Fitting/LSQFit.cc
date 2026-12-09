@@ -296,7 +296,10 @@ void LSQFit::copy(const LSQFit &other, bool all) {
 
 bool LSQFit::invert(unsigned int &nRank, bool doSVD) {
   // Already done
-  if ((n_p != nun_p) && (state_p & INVERTED) && (state_p & TRIANGLE)) return true;
+  if ((n_p != nun_p) && (state_p & INVERTED) && (state_p & TRIANGLE)) {
+    nRank = r_p;
+    return true;
+  }
   // Copy the data for solution equations
   createNCEQ();
   double d0(0);  // collinearity test
@@ -813,6 +816,7 @@ void LSQFit::createNCEQ() {
   }
   // Initialise pivot table ///
   for (unsigned int i = 0; i < nnc_p; ++i) piv_p[i] = i;
+  r_p = n_p;
   state_p &= ~INVERTED;
   state_p |= TRIANGLE;
 }

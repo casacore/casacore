@@ -1612,9 +1612,36 @@ int main() {
       double ref[3];
       fit.solve(sol);
       fresh.solve(ref);
+      unsigned int again = 0;
+      fit.invert(again);
       cout << ncon << " constraint(s); Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12) << ", "
            << Y(sol[2], 1e-12) << "; fresh fit: " << Y(ref[0], 1e-12) << ", " << Y(ref[1], 1e-12)
-           << ", " << Y(ref[2], 1e-12) << endl;
+           << ", " << Y(ref[2], 1e-12) << "; rank again: " << again << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
+    cout << "Real -- 3 unknowns --- full rank after a rank-deficient SVD invert ---" << endl;
+    {
+      double ce[3][3] = {{1, 1, 0}, {0, 0, 1}, {1, -1, 0}};
+      double obs[3] = {2, 3, 0};
+      LSQFit fit(3);
+      LSQFit fresh(3);
+      fit.makeNorm(&ce[0][0], 1.0, obs[0]);
+      fit.makeNorm(&ce[1][0], 1.0, obs[1]);
+      unsigned int rank1;
+      fit.invert(rank1, true);
+      fit.makeNorm(&ce[2][0], 1.0, obs[2]);
+      unsigned int rank2;
+      fit.invert(rank2, true);
+      for (unsigned int i = 0; i < 3; i++) fresh.makeNorm(&ce[i][0], 1.0, obs[i]);
+      unsigned int rank3;
+      fresh.invert(rank3, true);
+      double sol[3];
+      double ref[3];
+      fit.solve(sol);
+      fresh.solve(ref);
+      cout << "rank: " << rank1 << " -> " << rank2 << "; Sol: " << Y(sol[0], 1e-12) << ", "
+           << Y(sol[1], 1e-12) << ", " << Y(sol[2], 1e-12) << "; fresh fit: rank " << rank3 << ", "
+           << Y(ref[0], 1e-12) << ", " << Y(ref[1], 1e-12) << ", " << Y(ref[2], 1e-12) << endl;
     }
     cout << "---------------------------------------------------" << endl;
   } catch (std::exception &x) {
