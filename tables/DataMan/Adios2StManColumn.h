@@ -106,6 +106,8 @@ class Adios2StManColumn : public StManColumnBase {
   virtual void fromAdios(ArrayBase *arrayPtr) = 0;
   virtual void toAdios(const void *dataPtr, std::size_t offset = 0) = 0;
   virtual void fromAdios(void *dataPtr, std::size_t offset = 0) = 0;
+  virtual std::vector<BlockRange> getBlocks() const = 0;
+  virtual std::size_t elemSize() const = 0;
 
  protected:
   /// Iterates over a RefRows object, adjusting an Adios2StManColumn's
@@ -198,6 +200,17 @@ class Adios2StManColumnT : public Adios2StManColumn {
     fromAdios(data, 0);
     arrayPtr->putVStorage(data, deleteIt);
   }
+
+  std::vector<BlockRange> getBlocks() const {
+    const auto blockInfo = itsAdiosEngine->BlocksInfo(itsAdiosVariable, 0);
+    std::vector<BlockRange> blocks;
+    for (const auto &block : blockInfo) {
+      blocks.push_back({block.Start[0], block.Count[0]});
+    }
+    return blocks;
+  }
+
+  std::size_t elemSize() const { return sizeof(T); }
 
 };  // class Adios2StManColumnT
 
