@@ -133,6 +133,11 @@ bool LSQFit::fromRecord(String &error, const RecordInterface &in) {
       if (!nceq_p->fromRecord(error, in.asRecord(RecordFieldId(nceq)))) {
         return false;
       }
+      if (nceq_p->nrows() != nnc_p) {
+        delete nceq_p;
+        nceq_p = nullptr;
+        state_p &= ~(INVERTED | TRIANGLE);
+      }
     }
     if (in.isDefined(nar)) {
       if (!nar_p) nar_p = new LSQFit;

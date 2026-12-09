@@ -388,9 +388,86 @@ int main() {
       bool inv = fromRec.invert(rank);
       double solRec[2];
       fromRec.solve(solRec);
-      cout << "Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12) << "; AipsIO: "
-           << Y(solAio[0], 1e-12) << ", " << Y(solAio[1], 1e-12) << "; no piv: invert " << inv
-           << ", " << Y(solRec[0], 1e-12) << ", " << Y(solRec[1], 1e-12) << endl;
+      cout << "Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12)
+           << "; AipsIO: " << Y(solAio[0], 1e-12) << ", " << Y(solAio[1], 1e-12)
+           << "; no piv: invert " << inv << ", " << Y(solRec[0], 1e-12) << ", "
+           << Y(solRec[1], 1e-12) << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
+    cout << "Restore after getCovariance, invert, solve; after solveLoop; other nceq ---" << endl;
+    {
+      double ce[3][2] = {{1, 0}, {1, 1}, {1, 1}};
+      double obs[3] = {1, 3, 3};
+      LSQFit fit(2);
+      for (unsigned int r = 0; r < 3; r++) fit.makeNorm(&ce[r][0], 1.0, obs[r]);
+      unsigned int rank;
+      fit.invert(rank);
+      double cov[4];
+      fit.getCovariance(cov);
+      Record rec;
+      String error;
+      fit.toRecord(error, rec);
+      auto mio = std::make_shared<MemoryIO>();
+      AipsIO aio(mio);
+      fit.toAipsIO(aio);
+      aio.setpos(0);
+      LSQFit fromRec;
+      LSQFit fromAio;
+      fromRec.fromRecord(error, rec);
+      fromAio.fromAipsIO(aio);
+      double solRec[2];
+      double solAio[2];
+      fromRec.invert(rank);
+      fromRec.solve(solRec);
+      fromAio.invert(rank);
+      fromAio.solve(solAio);
+      double ceN[4][2] = {{1, 0}, {1, 1}, {1, 1}, {1, 2}};
+      double obsN[4] = {1, 3, 2.9, 5.2};
+      LSQFit loop(2);
+      for (unsigned int r = 0; r < 4; r++) loop.makeNorm(&ceN[r][0], 1.0, obsN[r]);
+      double solLoop[2] = {0, 0};
+      for (unsigned int i = 0; i < 10 && !loop.isReady(); i++) loop.solveLoop(rank, solLoop);
+      Record loopRec;
+      loop.toRecord(error, loopRec);
+      auto loopMio = std::make_shared<MemoryIO>();
+      AipsIO loopAio(loopMio);
+      loop.toAipsIO(loopAio);
+      loopAio.setpos(0);
+      LSQFit loopFromRec;
+      LSQFit loopFromAio;
+      loopFromRec.fromRecord(error, loopRec);
+      loopFromAio.fromAipsIO(loopAio);
+      Record smallRec;
+      LSQFit one(1);
+      double ce1 = 1;
+      one.makeNorm(&ce1, 1.0, 1.0);
+      one.invert(rank);
+      one.toRecord(error, smallRec);
+      Record badRec(rec);
+      badRec.defineRecord(RecordFieldId("nceq"), smallRec.asRecord(RecordFieldId("nceq")));
+      Record zeroNncRec(rec);
+      zeroNncRec.define(RecordFieldId("nnc"), 0);
+      LSQFit fromBad;
+      LSQFit fromZeroNnc;
+      bool badOk = fromBad.fromRecord(error, badRec);
+      bool zeroOk = fromZeroNnc.fromRecord(error, zeroNncRec);
+      Record badAgain;
+      fromBad.toRecord(error, badAgain);
+      bool badKeptNceq = badAgain.isDefined("nceq");
+      double solBad[2];
+      double solZero[2];
+      fromBad.invert(rank);
+      fromBad.solve(solBad);
+      fromZeroNnc.invert(rank);
+      fromZeroNnc.solve(solZero);
+      cout << "record: " << Y(solRec[0], 1e-12) << ", " << Y(solRec[1], 1e-12)
+           << "; AipsIO: " << Y(solAio[0], 1e-12) << ", " << Y(solAio[1], 1e-12) << endl;
+      cout << "solveLoop sd: " << Y(loop.getSD(), 1e-9)
+           << "; record: " << Y(loopFromRec.getSD(), 1e-9)
+           << "; AipsIO: " << Y(loopFromAio.getSD(), 1e-9) << endl;
+      cout << "nceq of another size: " << badOk << ", kept " << badKeptNceq << ", "
+           << Y(solBad[0], 1e-12) << ", " << Y(solBad[1], 1e-12) << "; nnc 0: " << zeroOk << ", "
+           << Y(solZero[0], 1e-12) << ", " << Y(solZero[1], 1e-12) << endl;
     }
     cout << "---------------------------------------------------" << endl;
 
@@ -1673,9 +1750,9 @@ int main() {
       fresh.solve(ref);
       unsigned int again = 0;
       fit.invert(again);
-      cout << ncon << " constraint(s); Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12) << ", "
-           << Y(sol[2], 1e-12) << "; fresh fit: " << Y(ref[0], 1e-12) << ", " << Y(ref[1], 1e-12)
-           << ", " << Y(ref[2], 1e-12) << "; rank again: " << again << endl;
+      cout << ncon << " constraint(s); Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12)
+           << ", " << Y(sol[2], 1e-12) << "; fresh fit: " << Y(ref[0], 1e-12) << ", "
+           << Y(ref[1], 1e-12) << ", " << Y(ref[2], 1e-12) << "; rank again: " << again << endl;
     }
     cout << "---------------------------------------------------" << endl;
     cout << "Real -- 3 unknowns --- full rank after a rank-deficient SVD invert ---" << endl;

@@ -72,6 +72,11 @@ ok: 1; state: 2 -> 2; nnc: 4 -> 4
 Restore after getCovariance, and from a record without piv ---
 Sol: 1, 2; AipsIO: 1, 2; no piv: invert 1, 1, 2
 ---------------------------------------------------
+Restore after getCovariance, invert, solve; after solveLoop; other nceq ---
+record: 1, 2; AipsIO: 1, 2
+solveLoop sd: 4.76707; record: 4.76707; AipsIO: 4.76707
+nceq of another size: 1, kept 0, 1, 2; nnc 0: 1, 1, 2
+---------------------------------------------------
 Real -- 6 unknowns --- float ---  aipsio ----
 Invert = 1, rank=6
 Sol0: 1, 0, 0
