@@ -263,6 +263,35 @@ void Adios2StManColumn::putArrayV(rownr_t rownr, const ArrayBase &data) {
 }
 
 void Adios2StManColumn::getArrayV(rownr_t rownr, ArrayBase &data) {
+  if (!isShapeFixed) {
+    arrayVToSelection(rownr);
+    fromAdios(&data);
+    return;
+  }
+  if (Adios2StManColumn::itsCache == nullptr) {
+    const std::vector<BlockRange> blocks = getBlocks();
+    // 100MB budget for cache, can be adjusted based on available memory, would be best to be a compile-time option or a runtime parameter later
+    const std::size_t budgetBytes = std::size_t{100} * 1024 * 1024;
+    Adios2StManColumn::itsCache = std::make_unique<Adios2StManCache>(blocks, budgetBytes);
+  }
+  // Do a cache lookup first, if not found, read the chunk from ADIOS2 and store it in the cache
+  if (itsCache->readFromCache(rownr, data)) {
+    return;
+  }
+  const BlockRange block = itsCache->getBlock(rownr);
+  if (block.rows != 0) {
+    const size_t cellElems = itsCasaShape.product();
+    // elemSize() gets the size of the data type in bytes
+    std::vector<char> chunk(block.rows * cellElems * elemSize());
+    chunkToSelection(block.start, block.rows);
+    fromAdios(static_cast<void *>(chunk.data()), 0);
+    itsCache->writeToCache(rownr, std::move(chunk));
+    if (itsCache->readFromCache(rownr, data)) {
+      return;
+    }
+  }
+  // If all else fails, fall back to reading directly from ADIOS2.
+  // Will read the entire chunk from ADIOS2, but will not store it in the cache.
   arrayVToSelection(rownr);
   fromAdios(&data);
 }
