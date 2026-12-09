@@ -608,3 +608,7 @@ Sol: 0; sd: 2.22276e-162
 Real -- 2 unknowns, 2 constraints --- solution near overflow ---
 Sol: 4.49423e+307, -4.49423e+307; sd: 1.41421; chi2: 4
 ---------------------------------------------------
+Real -- 3 unknowns --- new equations after getCovariance ---
+0 constraint(s); Sol: 4.5, 5.5, 6.5; fresh fit: 4.5, 5.5, 6.5
+1 constraint(s); Sol: 5, 5, 6.5; fresh fit: 5, 5, 6.5
+---------------------------------------------------

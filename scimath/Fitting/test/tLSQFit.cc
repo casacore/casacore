@@ -1588,6 +1588,35 @@ int main() {
            << "; chi2: " << fit.getChi2() << endl;
     }
     cout << "---------------------------------------------------" << endl;
+    cout << "Real -- 3 unknowns --- new equations after getCovariance ---" << endl;
+    for (unsigned int ncon = 0; ncon < 2; ncon++) {
+      double ce[4][3] = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {1, 1, 1}};
+      double obs[4] = {1, 2, 3, 20};
+      double con[3] = {1, -1, 0};
+      LSQFit fit(3, ncon);
+      LSQFit fresh(3, ncon);
+      if (ncon) {
+        fit.setConstraint(0, &con[0], 0.0);
+        fresh.setConstraint(0, &con[0], 0.0);
+      }
+      for (unsigned int i = 0; i < 3; i++) fit.makeNorm(&ce[i][0], 1.0, obs[i]);
+      unsigned int rank;
+      fit.invert(rank);
+      double cov[9];
+      fit.getCovariance(cov);
+      fit.makeNorm(&ce[3][0], 1.0, obs[3]);
+      fit.invert(rank);
+      for (unsigned int i = 0; i < 4; i++) fresh.makeNorm(&ce[i][0], 1.0, obs[i]);
+      fresh.invert(rank);
+      double sol[3];
+      double ref[3];
+      fit.solve(sol);
+      fresh.solve(ref);
+      cout << ncon << " constraint(s); Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12) << ", "
+           << Y(sol[2], 1e-12) << "; fresh fit: " << Y(ref[0], 1e-12) << ", " << Y(ref[1], 1e-12)
+           << ", " << Y(ref[2], 1e-12) << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
   } catch (std::exception &x) {
     cout << x.what() << endl;
   }
