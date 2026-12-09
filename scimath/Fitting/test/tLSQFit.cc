@@ -1303,6 +1303,22 @@ int main() {
     }
     cout << "---------------------------------------------------" << endl;
 
+    cout << "Real -- 2 unknowns --- rank 1 SVD --- solve after getCovariance ---" << endl;
+    {
+      LSQFit fit(2);
+      double ce[2] = {1, 1};
+      for (unsigned int i = 0; i < 4; i++) fit.makeNorm(&ce[0], 1.0, 2.0);
+      unsigned int rank;
+      fit.invert(rank, true);
+      double sol[2];
+      double cov[4];
+      fit.getCovariance(cov);
+      fit.solve(sol);
+      cout << "rank: " << rank << "; Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12)
+           << "; sd: " << Y(fit.getSD(), 1e-4) << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
+
     cout << "Non-linear------------" << endl;
     {
       LSQFit lnl(3);

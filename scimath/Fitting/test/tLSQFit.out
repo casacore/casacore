@@ -566,6 +566,9 @@ ok? 1; rank: 2
 Sol0: (1,0.5)
 sd: 0; mu: 0
 ---------------------------------------------------
+Real -- 2 unknowns --- rank 1 SVD --- solve after getCovariance ---
+rank: 1; Sol: 1, 1; sd: 0
+---------------------------------------------------
 Non-linear------------
 Iterations: 15
 Ready:      Incremental solution too small
