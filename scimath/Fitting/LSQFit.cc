@@ -795,7 +795,7 @@ void LSQFit::extendConstraints(unsigned int n) {
 
 void LSQFit::createNCEQ() {
   if (nun_p == 0) return;
-  if (!(state_p & TRIANGLE) || !nceq_p || nnc_p != n_p) {
+  if (!(state_p & TRIANGLE) || !nceq_p || !piv_p || !sol_p || nnc_p != n_p) {
     delete nceq_p;
     nnc_p = n_p;
     nceq_p = new LSQMatrix(nnc_p);

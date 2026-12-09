@@ -359,6 +359,40 @@ int main() {
            << " -> " << nnc2 << endl;
     }
     cout << "---------------------------------------------------" << endl;
+    cout << "Restore after getCovariance, and from a record without piv ---" << endl;
+    {
+      double ce[3][2] = {{1, 0}, {1, 1}, {1, 1}};
+      double obs[3] = {1, 3, 3};
+      LSQFit fit(2);
+      for (unsigned int r = 0; r < 3; r++) fit.makeNorm(&ce[r][0], 1.0, obs[r]);
+      unsigned int rank;
+      fit.invert(rank);
+      Record rec;
+      String error;
+      fit.toRecord(error, rec);
+      double cov[4];
+      fit.getCovariance(cov);
+      double sol[2];
+      fit.solve(sol);
+      auto mio = std::make_shared<MemoryIO>();
+      AipsIO aio(mio);
+      fit.toAipsIO(aio);
+      aio.setpos(0);
+      LSQFit fromAio;
+      fromAio.fromAipsIO(aio);
+      double solAio[2];
+      fromAio.solve(solAio);
+      rec.removeField("piv");
+      LSQFit fromRec;
+      fromRec.fromRecord(error, rec);
+      bool inv = fromRec.invert(rank);
+      double solRec[2];
+      fromRec.solve(solRec);
+      cout << "Sol: " << Y(sol[0], 1e-12) << ", " << Y(sol[1], 1e-12) << "; AipsIO: "
+           << Y(solAio[0], 1e-12) << ", " << Y(solAio[1], 1e-12) << "; no piv: invert " << inv
+           << ", " << Y(solRec[0], 1e-12) << ", " << Y(solRec[1], 1e-12) << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
 
     cout << "Real -- 6 unknowns --- float ---  aipsio ----" << endl;
     {

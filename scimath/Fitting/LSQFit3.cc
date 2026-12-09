@@ -190,8 +190,10 @@ void LSQFit::toAipsIO(AipsIO &out) const {
 void LSQFit::fromAipsIO(AipsIO &in) {
   bool flag;
   in.getstart(ident());
-  in >> state_p >> nun_p >> ncon_p;
+  unsigned int savedState;
+  in >> savedState >> nun_p >> ncon_p;
   set(nun_p, ncon_p);
+  state_p = savedState;
   in >> prec_p >> startnon_p >> nonlin_p >> r_p >> nnc_p;
   in >> flag;
   if (flag) {

@@ -69,6 +69,9 @@ Sol5: 0, 0, 0
 Record round trip after invert ---
 ok: 1; state: 2 -> 2; nnc: 4 -> 4
 ---------------------------------------------------
+Restore after getCovariance, and from a record without piv ---
+Sol: 1, 2; AipsIO: 1, 2; no piv: invert 1, 1, 2
+---------------------------------------------------
 Real -- 6 unknowns --- float ---  aipsio ----
 Invert = 1, rank=6
 Sol0: 1, 0, 0
