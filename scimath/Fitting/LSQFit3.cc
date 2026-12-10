@@ -31,6 +31,10 @@
 #include <casacore/casa/Containers/RecordFieldId.h>
 #include <casacore/casa/Containers/RecordInterface.h>
 #include <casacore/casa/IO/AipsIO.h>
+#include <casacore/casa/Exceptions/Error.h>
+
+#include <algorithm>
+#include <vector>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -67,7 +71,7 @@ bool LSQFit::toRecord(String &error, RecordInterface &out) const {
   out.define(RecordFieldId(nnc), static_cast<int>(nnc_p));
   if (!norm_p->toRecord(error, out)) return false;
   if (piv_p && !LSQMatrix::putCArray(error, out, piv, n_p, piv_p)) return false;
-  if (constr_p && !LSQMatrix::putCArray(error, out, constr, n_p * ncon_p, constr_p)) return false;
+  if (constr_p && !LSQMatrix::putCArray(error, out, constr, nun_p * ncon_p, constr_p)) return false;
   if (known_p && !LSQMatrix::putCArray(error, out, known, n_p, known_p)) return false;
   if (error_p && !LSQMatrix::putCArray(error, out, errors, N_ErrorField, error_p)) return false;
   if (sol_p && !LSQMatrix::putCArray(error, out, sol, n_p, sol_p)) return false;
@@ -120,7 +124,20 @@ bool LSQFit::fromRecord(String &error, const RecordInterface &in) {
     state_p = tmp;
     if (!norm_p->fromRecord(error, in)) return false;
     if (in.isDefined(piv) && !LSQMatrix::getCArray(error, in, piv, n_p, piv_p)) return false;
-    if (in.isDefined(constr) && !LSQMatrix::getCArray(error, in, constr, 0, constr_p)) return false;
+    if (in.isDefined(constr)) {
+      if (in.type(in.idToNumber(RecordFieldId(constr))) != TpArrayDouble) {
+        error += String("Field constr of the fitting record is not a double array");
+        return false;
+      }
+      Vector<double> coef;
+      in.get(RecordFieldId(constr), coef);
+      if (coef.nelements() < nun_p * ncon_p) {
+        error += String("Fitting record has ") + String::toString(coef.nelements()) +
+                 " constraint coefficients, " + String::toString(nun_p * ncon_p) + " needed";
+        return false;
+      }
+      std::copy_n(coef.data(), nun_p * ncon_p, constr_p);
+    }
     if (in.isDefined(known) && !LSQMatrix::getCArray(error, in, known, n_p, known_p)) return false;
     if (in.isDefined(errors) && !LSQMatrix::getCArray(error, in, errors, N_ErrorField, error_p))
       return false;
@@ -164,7 +181,7 @@ void LSQFit::toAipsIO(AipsIO &out) const {
     out << false;
   }
   LSQMatrix::putCArray(out, n_p, piv_p);
-  LSQMatrix::putCArray(out, n_p * ncon_p, constr_p);
+  LSQMatrix::putCArray(out, nun_p * ncon_p, constr_p);
   LSQMatrix::putCArray(out, n_p, known_p);
   LSQMatrix::putCArray(out, N_ErrorField, error_p);
   LSQMatrix::putCArray(out, n_p, sol_p);
@@ -199,7 +216,19 @@ void LSQFit::fromAipsIO(AipsIO &in) {
     norm_p->fromAipsIO(in);
   }
   LSQMatrix::getCArray(in, n_p, piv_p);
-  LSQMatrix::getCArray(in, n_p * ncon_p, constr_p);
+  in >> flag;
+  if (flag) {
+    unsigned int len;
+    in >> len;
+    if (len != nun_p * ncon_p && len != n_p * ncon_p) {
+      throw AipsError("LSQFit::fromAipsIO: " + String::toString(len) +
+                      " constraint coefficients in stream, " + String::toString(nun_p * ncon_p) +
+                      " expected");
+    }
+    std::vector<double> coef(len);
+    in.get(len, coef.data());
+    std::copy_n(coef.data(), nun_p * ncon_p, constr_p);
+  }
   LSQMatrix::getCArray(in, n_p, known_p);
   LSQMatrix::getCArray(in, N_ErrorField, error_p);
   LSQMatrix::getCArray(in, n_p, sol_p);
