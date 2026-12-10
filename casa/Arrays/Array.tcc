@@ -955,6 +955,11 @@ void Array<T>::freeVStorage(const void *&storage, bool deleteAndCopy) const {
 
 template <class T>
 void Array<T>::takeStorage(const IPosition &shape, T *storage, StorageInitPolicy policy) {
+  if (policy == COPY) {
+    takeStorage(shape, static_cast<const T *>(storage));
+    return;
+  }
+
   preTakeStorage(shape);
 
   size_t new_nels = shape.product();
@@ -988,9 +993,28 @@ void Array<T>::takeStorage(const IPosition &shape, T *storage, StorageInitPolicy
 
 template <class T>
 void Array<T>::takeStorage(const IPosition &shape, const T *storage) {
-  // This cast is safe since a copy will be made
-  T *storagefake = const_cast<T *>(storage);
-  takeStorage(shape, storagefake, COPY);
+  if constexpr (std::is_copy_constructible_v<T>) {
+    preTakeStorage(shape);
+
+    const size_t new_nels = shape.product();
+    const bool reuse = std::is_copy_assignable_v<T> && data_p && isUnique() &&
+                       data_p->size() == new_nels;
+    if (!reuse) {
+      data_p = std::make_shared<arrays_internal::Storage<T>>(storage, storage + new_nels);
+    } else if constexpr (std::is_copy_assignable_v<T>) {
+      if (storage != data_p->data()) {
+        std::copy_n(storage, new_nels, data_p->data());
+      }
+    }
+
+    ArrayBase::assign(ArrayBase(shape));
+    begin_p = data_p->data();
+    setEndIter();
+    assert(ok());
+    postTakeStorage();
+  } else {
+    throw ArrayError("Cannot copy storage for a non-copyable element type");
+  }
 }
 
 template <class T>
