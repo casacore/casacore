@@ -27,7 +27,12 @@ casacore::Record GetDyscoSpec() {
 }
 
 struct TestTableFixture {
-  explicit TestTableFixture(size_t nAnt, size_t nTimesteps = 2, bool readBeforeClose = false) {
+  /**
+   * @param secondColumn If true, a second Dysco column "MODEL_DATA" is bound
+   * to the same storage manager, but no data is written to it.
+   */
+  explicit TestTableFixture(size_t nAnt, size_t nTimesteps = 2, bool readBeforeClose = false,
+                            bool secondColumn = false) {
     casacore::TableDesc tableDesc;
     IPosition shape(2, 1, 1);
     casacore::ArrayColumnDesc<casacore::Complex> columnDesc("DATA", "", "DyscoStMan", "", shape);
@@ -36,6 +41,12 @@ struct TestTableFixture {
         fieldDesc("FIELD_ID"), dataDescIdDesc("DATA_DESC_ID");
     casacore::ScalarColumnDesc<double> timeDesc("TIME");
     tableDesc.addColumn(columnDesc);
+    if (secondColumn) {
+      casacore::ArrayColumnDesc<casacore::Complex> modelDesc("MODEL_DATA", "", "DyscoStMan", "",
+                                                            shape);
+      modelDesc.setOptions(casacore::ColumnDesc::Direct | casacore::ColumnDesc::FixedShape);
+      tableDesc.addColumn(modelDesc);
+    }
     tableDesc.addColumn(ant1Desc);
     tableDesc.addColumn(ant2Desc);
     tableDesc.addColumn(fieldDesc);
@@ -47,6 +58,7 @@ struct TestTableFixture {
     DataManagerCtor dyscoConstructor = DataManager::getCtor("DyscoStMan");
     std::unique_ptr<DataManager> dysco(dyscoConstructor("DATA_dm", GetDyscoSpec()));
     setupNewTable.bindColumn("DATA", *dysco);
+    if (secondColumn) setupNewTable.bindColumn("MODEL_DATA", *dysco);
     casacore::Table newTable(setupNewTable);
 
     size_t a1 = 0, a2 = 1;
@@ -152,7 +164,8 @@ BOOST_AUTO_TEST_CASE(single_timestep) {
   BOOST_REQUIRE_EQUAL(table.nrow(), nAnt * (nAnt - 1) / 2);
   casacore::ArrayColumn<casacore::Complex> dataCol(table, "DATA");
   for (size_t i = 0; i != table.nrow(); ++i) {
-    // 10-bit compression is quite lossy, hence the larger tolerance.
+    // With more than 3 antennas, the 10-bit compression is no longer
+    // near-lossless for these values, hence the larger tolerance.
     BOOST_CHECK_CLOSE_FRACTION((*dataCol(i).cbegin()).real(), float(i), 1e-2);
   }
 }
@@ -166,6 +179,34 @@ BOOST_AUTO_TEST_CASE(single_timestep_read_before_close) {
   casacore::ArrayColumn<casacore::Complex> dataCol(table, "DATA");
   for (size_t i = 0; i != table.nrow(); ++i) {
     BOOST_CHECK_CLOSE_FRACTION((*dataCol(i).cbegin()).real(), float(i), 1e-4);
+  }
+}
+
+BOOST_AUTO_TEST_CASE(single_timestep_unwritten_second_column) {
+  // Only DATA is written; MODEL_DATA, which follows it inside each block, is
+  // not. The file must still contain a complete block so that DATA can be
+  // read back after reopening.
+  const size_t nAnt = 3;
+  TestTableFixture fixture(nAnt, 1, false, true);
+  casacore::Table table("TestTable");
+  casacore::ArrayColumn<casacore::Complex> dataCol(table, "DATA");
+  casacore::ArrayColumn<casacore::Complex> modelCol(table, "MODEL_DATA");
+  for (size_t i = 0; i != table.nrow(); ++i) {
+    BOOST_CHECK_CLOSE_FRACTION((*dataCol(i).cbegin()).real(), float(i), 1e-4);
+    BOOST_CHECK_EQUAL(*modelCol(i).cbegin(), casacore::Complex(0.0, 0.0));
+  }
+}
+
+BOOST_AUTO_TEST_CASE(multiple_timesteps_unwritten_second_column) {
+  // Same situation for the last block of a multi-timestep table.
+  const size_t nAnt = 3;
+  TestTableFixture fixture(nAnt, 3, false, true);
+  casacore::Table table("TestTable");
+  casacore::ArrayColumn<casacore::Complex> dataCol(table, "DATA");
+  casacore::ArrayColumn<casacore::Complex> modelCol(table, "MODEL_DATA");
+  for (size_t i = 0; i != table.nrow(); ++i) {
+    BOOST_CHECK_CLOSE_FRACTION((*dataCol(i).cbegin()).real(), float(i), 1e-4);
+    BOOST_CHECK_EQUAL(*modelCol(i).cbegin(), casacore::Complex(0.0, 0.0));
   }
 }
 

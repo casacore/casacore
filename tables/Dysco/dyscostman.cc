@@ -297,8 +297,11 @@ casacore::rownr_t DyscoStMan::open64(casacore::rownr_t nRow, casacore::AipsIO &)
   _fStream->seekg(0, std::ios_base::end);
   if (_fStream->fail()) throw DyscoStManError("I/O error: error reading file '" + fileName());
   std::streampos size = _fStream->tellg();
-  if (size > _headerSize)
-    _nBlocksInFile = (size_t(size) - _headerSize) / _blockSize;
+  if (size > _headerSize && _blockSize != 0)
+    // Round up: files written by older versions may end with an incomplete
+    // block when one of the columns was not written in the last block.
+    // readCompressedData() handles reading past the end of the last block.
+    _nBlocksInFile = (size_t(size) - _headerSize + _blockSize - 1) / _blockSize;
   else
     _nBlocksInFile = 0;
   return nRow;
@@ -422,12 +425,25 @@ void DyscoStMan::readCompressedData(size_t blockIndex, const DyscoStManColumn *c
 void DyscoStMan::writeCompressedData(size_t blockIndex, const DyscoStManColumn *column,
                                      const unsigned char *data, size_t size) {
   std::lock_guard<std::mutex> lock(_mutex);
+  const bool isLastBlock = _nBlocksInFile <= blockIndex + 1;
   if (_nBlocksInFile <= blockIndex) {
     _nBlocksInFile = blockIndex + 1;
   }
   size_t fileOffset = getFileOffset(blockIndex);
   _fStream->seekp(fileOffset + column->OffsetInBlock(), std::ios_base::beg);
   _fStream->write(reinterpret_cast<const char *>(data), size);
+  if (isLastBlock && !_fStream->fail()) {
+    // Other columns may never write their part of this block (e.g. when they
+    // are not used). Make sure that the file nevertheless contains the full
+    // block: otherwise, the block is not counted when the file is reopened.
+    // The padding is zero, which unwritten columns decode as zero.
+    const std::streampos blockEnd = fileOffset + _blockSize;
+    _fStream->seekp(0, std::ios_base::end);
+    if (_fStream->tellp() < blockEnd) {
+      _fStream->seekp(blockEnd - std::streamoff(1), std::ios_base::beg);
+      _fStream->put('\0');
+    }
+  }
   if (_fStream->fail())
     throw DyscoStManError("I/O error: error while writing file '" + fileName() + "'");
 }
