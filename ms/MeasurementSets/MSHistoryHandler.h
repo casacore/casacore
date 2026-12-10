@@ -30,6 +30,8 @@
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/ms/MeasurementSets/MSHistory.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class MSHistoryColumns;
@@ -51,7 +53,7 @@ class LogSinkInterface;
 class MSHistoryHandler {
  public:
   // Construct the history handler from an ms
-  MSHistoryHandler(MeasurementSet& ms, const String& app = "");
+  MSHistoryHandler(MeasurementSet& ms, const std::string& app = "");
 
   MSHistoryHandler& operator=(const MSHistoryHandler& other);
   // Destructor
@@ -61,18 +63,18 @@ class MSHistoryHandler {
 
   // This method does not need construction ...can be called explicitly
   // it flushes the history table of the ms
-  static void addMessage(MeasurementSet& ms, const String& message, const String& app = "",
-                         const String& cliComm = "", const String& origin = "");
+  static void addMessage(MeasurementSet& ms, const std::string& message, const std::string& app = "",
+                         const std::string& cliComm = "", const std::string& origin = "");
 
   // Add message and/or CLI command to the history table. It does not flush the table (the
   // destructor will flush).
-  void addMessage(const String& message, const String& cliComm = "", const String& origin = "");
+  void addMessage(const std::string& message, const std::string& cliComm = "", const std::string& origin = "");
   // In this version the LogIO object need to have a valid LogSink with
   // messages in it.
-  void addMessage(LogIO& message, const String& cliComm = "");
-  void addMessage(LogSinkInterface& sink, const String& cliComm = "");
+  void addMessage(LogIO& message, const std::string& cliComm = "");
+  void addMessage(LogSinkInterface& sink, const std::string& cliComm = "");
 
-  void cliCommand(const String& cliComm);
+  void cliCommand(const std::string& cliComm);
   void cliCommand(LogIO& cliComm);
   void cliCommand(LogSinkInterface& sink);
 
@@ -82,7 +84,7 @@ class MSHistoryHandler {
 
   MSHistoryColumns* msHistCol_p;
   MSHistory histTable_p;
-  String application_p;
+  std::string application_p;
 };
 
 }  // namespace casacore

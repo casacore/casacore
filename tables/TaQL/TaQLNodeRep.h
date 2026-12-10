@@ -32,6 +32,7 @@
 #include <casacore/tables/TaQL/TaQLStyle.h>
 #include <casacore/casa/BasicSL/String.h>
 #include <iosfwd>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -145,10 +146,10 @@ class TaQLNodeRep {
   virtual void save(AipsIO& aio) const = 0;
 
   // Check the data type string and return its standard form.
-  static String checkDataType(const String&);
+  static std::string checkDataType(const std::string&);
 
   // Add escape characters to a table name where needed.
-  String addEscape(const String& str) const;
+  std::string addEscape(const std::string& str) const;
 
  private:
   char itsNodeType;

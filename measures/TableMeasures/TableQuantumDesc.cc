@@ -35,25 +35,27 @@
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Exceptions.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const String& column) : itsColName(column) {
+TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column) : itsColName(column) {
   checkColumn(td);
 }
 
-TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const String& column, const Unit& u)
+TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column, const Unit& u)
     : itsColName(column), itsUnitsName(1) {
   checkColumn(td);
   itsUnitsName(0) = u.getName();
 }
 
-TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const String& column,
-                                   const Vector<String>& unitNames)
+TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column,
+                                   const Vector<std::string>& unitNames)
     : itsColName(column), itsUnitsName(unitNames) {
   checkColumn(td);
 }
 
-TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const String& column, const Vector<Unit>& u)
+TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column, const Vector<Unit>& u)
     : itsColName(column), itsUnitsName(u.nelements()) {
   checkColumn(td);
   for (unsigned int i = 0; i < u.nelements(); i++) {
@@ -61,14 +63,14 @@ TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const String& column, co
   }
 }
 
-TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const String& column,
-                                   const String& unitsCol)
+TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column,
+                                   const std::string& unitsCol)
     : itsColName(column), itsUnitsColName(unitsCol) {
   checkColumn(td);
   checkUnitsColumn(td);
 }
 
-TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const String& column, const char* unitsCol)
+TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column, const char* unitsCol)
     : itsColName(column), itsUnitsColName(unitsCol) {
   checkColumn(td);
   checkUnitsColumn(td);
@@ -91,23 +93,23 @@ TableQuantumDesc& TableQuantumDesc::operator=(const TableQuantumDesc& that) {
   return *this;
 }
 
-TableQuantumDesc* TableQuantumDesc::reconstruct(const TableDesc& td, const String& columnName) {
+TableQuantumDesc* TableQuantumDesc::reconstruct(const TableDesc& td, const std::string& columnName) {
   TableQuantumDesc* p = nullptr;
   const TableRecord& columnKeyset = td[columnName].keywordSet();
-  String refString;
+  std::string refString;
   int fnr = columnKeyset.fieldNumber("VariableUnits");
   if (fnr >= 0) {
-    String unitColName = columnKeyset.asString(fnr);
+    std::string unitColName = columnKeyset.asString(fnr);
     p = new TableQuantumDesc(td, columnName, unitColName);
   } else {
     fnr = columnKeyset.fieldNumber("QuantumUnits");
     if (fnr >= 0) {
-      Vector<String> unitNames = columnKeyset.asArrayString(fnr);
+      Vector<std::string> unitNames = columnKeyset.asArrayString(fnr);
       p = new TableQuantumDesc(td, columnName, unitNames);
     } else {
       // A measure such as Doppler does not have units, but uses
       // a single empty unit for easier processing in other classes.
-      p = new TableQuantumDesc(td, columnName, Vector<String>(1));
+      p = new TableQuantumDesc(td, columnName, Vector<std::string>(1));
     }
   }
   return p;

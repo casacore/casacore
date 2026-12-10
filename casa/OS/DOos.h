@@ -30,10 +30,11 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 
 // <summary>
 // DO for accessing os-specific functions
@@ -76,14 +77,14 @@ class DOos {
  public:
   // Are the given path names valid?
   // I.e. does a file with the given name exist or can it be created?
-  static Vector<bool> isValidPathName(const Vector<String>& pathName);
+  static Vector<bool> isValidPathName(const Vector<std::string>& pathName);
 
   // Do the given files exist?
   // If follow is false, symbolic links are not followed.
-  static Vector<bool> fileExists(const Vector<String>& fileName, bool follow = true);
+  static Vector<bool> fileExists(const Vector<std::string>& fileName, bool follow = true);
 
   // Give the type of the given files.
-  static Vector<String> fileType(const Vector<String>& fileName, bool follow = true);
+  static Vector<std::string> fileType(const Vector<std::string>& fileName, bool follow = true);
 
   // Give all file names in the directory matching the given pattern
   // and file types.
@@ -102,59 +103,59 @@ class DOos {
   // </dl>
   // The all flag determines if file names starting with a . will also
   // be selected.
-  static Vector<String> fileNames(const String& directoryName, const String& fileNamePattern,
-                                  const String& fileTypes, bool all = false, bool follow = true);
+  static Vector<std::string> fileNames(const std::string& directoryName, const std::string& fileNamePattern,
+                                  const std::string& fileTypes, bool all = false, bool follow = true);
 
   // Make directories. It throws an exception if a file with that
   // name already exists.
-  static void makeDirectory(const Vector<String>& directoryNames, bool makeParent = false);
+  static void makeDirectory(const Vector<std::string>& directoryNames, bool makeParent = false);
 
   // Return the full absolute names for the given names.
-  static Vector<String> fullName(const Vector<String>& fileName);
+  static Vector<std::string> fullName(const Vector<std::string>& fileName);
 
   // Return the full directory names of the given files.
-  static Vector<String> dirName(const Vector<String>& fileName);
+  static Vector<std::string> dirName(const Vector<std::string>& fileName);
 
   // Return the base names of the given files.
-  static Vector<String> baseName(const Vector<String>& fileName);
+  static Vector<std::string> baseName(const Vector<std::string>& fileName);
 
   // Get the time of the given files.
   // <src>whichTime</src> determines which time to return:
   // <br>1 = time of last access
   // <br>2 = time of last modification
   // <br>3 = time of last status change
-  static Vector<double> fileTime(const Vector<String>& fileName, int whichTime = 1,
+  static Vector<double> fileTime(const Vector<std::string>& fileName, int whichTime = 1,
                                  bool follow = true);
 
   // Return the total size (in bytes) for each file or directory given.
   // For a directory the size of all files (recursively) in it is given.
   // If follow is false, symbolic links are not followed.
   // <group>
-  static Vector<double> totalSize(const Vector<String>& fileName, bool follow = true);
-  static double totalSize(const String& fileName, bool follow = true);
+  static Vector<double> totalSize(const Vector<std::string>& fileName, bool follow = true);
+  static double totalSize(const std::string& fileName, bool follow = true);
   // </group>
 
   // Return the total size on the devices the given directories are on.
   // If follow is false, symbolic links are not followed.
-  static Vector<double> freeSpace(const Vector<String>& fileName, bool follow = true);
+  static Vector<double> freeSpace(const Vector<std::string>& fileName, bool follow = true);
 
   // Copy the file (or directory recursively).
   // If from is a symbolic link and follow is false, only the
   // symbolic link is copied.
-  static void copy(const String& to, const String& from, bool overwrite = true, bool follow = true);
+  static void copy(const std::string& to, const std::string& from, bool overwrite = true, bool follow = true);
 
   // Move the file or directory.
   // If from is a symbolic link and follow is false, only the
   // symbolic link is moved.
-  static void move(const String& to, const String& from, bool overwrite = true, bool follow = true);
+  static void move(const std::string& to, const std::string& from, bool overwrite = true, bool follow = true);
 
   // Remove the files (or directories recursively).
   // If fileName is a symbolic link and follow is false, only the
   // symbolic link is removed.
   // <group>
-  static void remove(const String& fileName, bool recursive, bool mustExist = true,
+  static void remove(const std::string& fileName, bool recursive, bool mustExist = true,
                      bool follow = true);
-  static void remove(const Vector<String>& fileNames, bool recursive, bool mustExist = true,
+  static void remove(const Vector<std::string>& fileNames, bool recursive, bool mustExist = true,
                      bool follow = true);
   // </group>
 
@@ -164,7 +165,7 @@ class DOos {
   // See <linkto class=LockFile>LockFile</linkto>\::showLock for details.
   // The second one gives the pid of the process using/locking the table.
   // The third one tells if the table is permanently locked (0 = not).
-  static Vector<int> lockInfo(const String& tableName);
+  static Vector<int> lockInfo(const std::string& tableName);
 };
 
 }  // namespace casacore

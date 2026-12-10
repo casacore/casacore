@@ -32,6 +32,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Array.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations.
@@ -144,8 +146,8 @@ class SSMStringHandler {
   // If <src>handleShape</src> is true (for variable shaped arrays), the
   // shape will be put first.
   // <group>
-  void put(int& bucketNr, int& offset, int& length, const String& string);
-  void put(int& bucketNr, int& offset, int& length, const Array<String>& string, bool handleShape);
+  void put(int& bucketNr, int& offset, int& length, const std::string& string);
+  void put(int& bucketNr, int& offset, int& length, const Array<std::string>& string, bool handleShape);
   // </group>
 
   // Put a single string or an array of strings into a bucket.
@@ -171,8 +173,8 @@ class SSMStringHandler {
   // <src>handleShape</src> will be true for variable shaped arrays
   // indicating that the data are preceeded by the shape.
   // <group>
-  void get(String& string, int bucket, int offset, int length);
-  void get(Array<String>& string, int bucket, int offset, int length, bool handleShape);
+  void get(std::string& string, int bucket, int offset, int length);
+  void get(Array<std::string>& string, int bucket, int offset, int length, bool handleShape);
   // </group>
 
   // Flush the currently used string bucket.
@@ -214,9 +216,9 @@ class SSMStringHandler {
   // new length does not exceed the current one.
   // It follows continuation buckets as needed.
   // <group>
-  void replace(int bucketNr, int offset, int length, const String& string);
+  void replace(int bucketNr, int offset, int length, const std::string& string);
   void replace(int bucketNr, int offset, int length, int totalLength, const IPosition& aShape);
-  void replace(int bucketNr, int offset, int length, int totalLength, const Array<String>& string,
+  void replace(int bucketNr, int offset, int length, int totalLength, const Array<std::string>& string,
                bool handleShape);
   void replaceData(int& offset, int length, const char* data);
   // </group>

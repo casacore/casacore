@@ -42,6 +42,8 @@
 #include <casacore/tables/Tables/ScalarColumn.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class MSFeed;
@@ -99,7 +101,7 @@ class MSFeedColumns {
   ScalarQuantColumn<double>& intervalQuant() { return intervalQuant_p; }
   ScalarColumn<int>& numReceptors() { return numReceptors_p; }
   ArrayColumn<Complex>& polResponse() { return polResponse_p; }
-  ArrayColumn<String>& polarizationType() { return polarizationType_p; }
+  ArrayColumn<std::string>& polarizationType() { return polarizationType_p; }
   ArrayColumn<double>& position() { return position_p; }
   ArrayQuantColumn<double>& positionQuant() { return positionQuant_p; }
   ScalarMeasColumn<MPosition>& positionMeas() { return positionMeas_p; }
@@ -123,7 +125,7 @@ class MSFeedColumns {
   const ScalarQuantColumn<double>& intervalQuant() const { return intervalQuant_p; }
   const ScalarColumn<int>& numReceptors() const { return numReceptors_p; }
   const ArrayColumn<Complex>& polResponse() const { return polResponse_p; }
-  const ArrayColumn<String>& polarizationType() const { return polarizationType_p; }
+  const ArrayColumn<std::string>& polarizationType() const { return polarizationType_p; }
   const ArrayColumn<double>& position() const { return position_p; }
   const ArrayQuantColumn<double>& positionQuant() const { return positionQuant_p; }
   const ScalarMeasColumn<MPosition>& positionMeas() const { return positionMeas_p; }
@@ -185,7 +187,7 @@ class MSFeedColumns {
   int64_t matchFeed(Quantum<double>& newTimeQ, Quantum<double>& newIntervalQ, int antId, int feedId,
                     int spwId, const Quantum<double>& timeQ, const Quantum<double>& intervalQ,
                     int numReceptor, const Array<Quantum<double>>& beamOffsetQ,
-                    const Array<String>& polType, const Array<Complex>& polResp,
+                    const Array<std::string>& polType, const Array<Complex>& polResp,
                     const Array<Quantum<double>>& positionQ,
                     const Array<Quantum<double>>& receptorAngleQ, const RowNumbers& ignoreRows,
                     const Quantum<double>& focusLengthQ = Quantum<double>());
@@ -215,7 +217,7 @@ class MSFeedColumns {
   ScalarColumn<double> interval_p;
   ScalarColumn<int> numReceptors_p;
   ArrayColumn<Complex> polResponse_p;
-  ArrayColumn<String> polarizationType_p;
+  ArrayColumn<std::string> polarizationType_p;
   ArrayColumn<double> position_p;
   ArrayColumn<double> receptorAngle_p;
   ScalarColumn<int> spectralWindowId_p;

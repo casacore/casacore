@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <optional>
+#include <string>
 
 #include <casacore/msfits/MSFits/FitsIDItoMS.h>
 #include <casacore/casa/IO/ArrayIO.h>
@@ -119,7 +120,7 @@ mydebug = 1;
 // Returns the 0-based position of the key string in the map,
 // which is a list of strings.  Looks for the "Which" occurrance
 // of the key.
-static int getIndex(Vector<String>& map, const String& key, unsigned int which = 0) {
+static int getIndex(Vector<std::string>& map, const std::string& key, unsigned int which = 0) {
   unsigned int count = 0;
   const unsigned int nMap = map.nelements();
   for (unsigned int i = 0; i < nMap; i++) {
@@ -135,7 +136,7 @@ static int getIndex(Vector<String>& map, const String& key, unsigned int which =
 }
 
 // Like getIndex, but only checks for containment, not exact identity
-static int getIndexContains(Vector<String>& map, const String& key, unsigned int which = 0) {
+static int getIndexContains(Vector<std::string>& map, const std::string& key, unsigned int which = 0) {
   unsigned int count = 0;
   const unsigned int nMap = map.nelements();
   for (unsigned int i = 0; i < nMap; i++) {
@@ -157,7 +158,7 @@ bool FITSIDItoMS1::firstGainCurve = true;      // initialize the class variable 
 bool FITSIDItoMS1::firstPhaseCal = true;       // initialize the class variable firstPhaseCal
 bool FITSIDItoMS1::firstEOP = true;            // initialize the class variable firstEOP
 double FITSIDItoMS1::rdate = 0.;               // initialize the class variable rdate
-String FITSIDItoMS1::array_p = "";             // initialize the class variable array_p
+std::string FITSIDItoMS1::array_p = "";             // initialize the class variable array_p
 std::map<int, int> FITSIDItoMS1::antIdFromNo;  // initialize the class variable antIdFromNo
 std::map<int, int> FITSIDItoMS1::digiLevels;   // initialize the class variable digiLevels
 Vector<double> FITSIDItoMS1::effChBw;
@@ -165,7 +166,7 @@ Vector<double> FITSIDItoMS1::effChBw;
 //
 // Constructor
 //
-FITSIDItoMS1::FITSIDItoMS1(FitsInput& fitsin, const String& correlat, const int& obsType,
+FITSIDItoMS1::FITSIDItoMS1(FitsInput& fitsin, const std::string& correlat, const int& obsType,
                            const bool& initFirstMain, const float& vanVleck, const float& corVer)
     : BinaryTableExtension(fitsin),
       itsNrMSKs(10),
@@ -279,7 +280,7 @@ FITSIDItoMS1::FITSIDItoMS1(FitsInput& fitsin, const String& correlat, const int&
 
   // cout << "Created " << itsCurRowTab.tableName() << endl;
 
-  String extname(FITSIDItoMS1::extname());
+  std::string extname(FITSIDItoMS1::extname());
   RTrimInPlace(extname, ' ');
 
   if (extname != "UV_DATA") {
@@ -361,10 +362,10 @@ void FITSIDItoMS1::fillRow() {
           //
           IPosition shp(tabcol.shapeColumn());
           unsigned int nr = shp.product();
-          istringstream istr(String(cptr, length));
-          Vector<String> vec;
+          istringstream istr(std::string(cptr, length));
+          Vector<std::string> vec;
           istr >> vec;
-          ArrayColumn<String> arrcol(tabcol);
+          ArrayColumn<std::string> arrcol(tabcol);
           if (vec.nelements() != nr) {
             //
             // Whitespace is too much; use newspace as separator.
@@ -378,8 +379,8 @@ void FITSIDItoMS1::fillRow() {
               cptr++;
               length -= 2;
             }
-            String str = String(cptr, length);
-            Vector<String> strvec = stringToVector(str, '\n');
+            std::string str = std::string(cptr, length);
+            Vector<std::string> strvec = stringToVector(str, '\n');
             vec.reference(strvec);
             if (vec.nelements() != nr) {
               cerr << "**Error: " << vec.nelements() << " values expected for column "
@@ -395,7 +396,7 @@ void FITSIDItoMS1::fillRow() {
           while (length > 0 && (cptr[length - 1] == '\0' || cptr[length - 1] == ' ')) {
             length--;
           }
-          String str = String(cptr, length);
+          std::string str = std::string(cptr, length);
           tabcol.putScalar(0, str);
         }
       } break;
@@ -561,7 +562,7 @@ FITSIDItoMS1::~FITSIDItoMS1() {
   delete itsLog;
 }
 
-Table FITSIDItoMS1::oldfullTable(const String& tabname) {
+Table FITSIDItoMS1::oldfullTable(const std::string& tabname) {
   //
   // Prepare for the creation of a new table with the name requested
   // and with the same table description as itsCurRowTab.
@@ -645,7 +646,7 @@ void FITSIDItoMS1::convertKeywords() {
   ConstFitsKeywordList& kwl = kwlist();
   kwl.first();
   const FitsKeyword* kw;
-  String kwname;
+  std::string kwname;
 
   //
   // Buffer for storing the MSK's, MS-specific FITS keywords.
@@ -703,7 +704,7 @@ void FITSIDItoMS1::convertKeywords() {
           // String values shorter than 8 characters are
           // padded with blanks. Remove those.
           //
-          String val = kw->asString();
+          std::string val = kw->asString();
           RTrimInPlace(val, ' ');
           if (kwname.substr(3, 1) == "C") {
             itsMSKC(iMSK - 1) = val;
@@ -796,13 +797,13 @@ void FITSIDItoMS1::describeColumns() {
   // Get shape vector from MAXISn fields for UV_DATA extensions
   // and determine if there are WEIGHTS in the UV data
   //
-  String extname(FITSIDItoMS1::extname());
+  std::string extname(FITSIDItoMS1::extname());
   RTrimInPlace(extname, ' ');
 
   Vector<int> maxis(0);
   if (extname == "UV_DATA") {
     const FitsKeyword* kw;
-    String kwname;
+    std::string kwname;
     kwl.first();
     unsigned int ctr = 0;
 
@@ -864,7 +865,7 @@ void FITSIDItoMS1::describeColumns() {
     // Get the name of the field. (Names shorter than 8 characters
     // are padded with blanks. Remove those.)
     //
-    String colname(ttype(icol));
+    std::string colname(ttype(icol));
     RTrimInPlace(colname, ' ');
     ///	cout << "Doing field " << icol << " with name " << colname << endl;
 
@@ -899,7 +900,7 @@ void FITSIDItoMS1::describeColumns() {
       // Yes, as a keyword name.  Rename the offending keyword;
       // the column name takes precedence!
       //
-      String newname = colname + "-keyword";
+      std::string newname = colname + "-keyword";
       ///	    cout << "Duplicate name (keyword&  column) : " << ttype(icol)
       ///		 << " keyword will be renamed " << newname << endl;
       itsTableDesc.rwKeywordSet().renameField(newname, colname);
@@ -909,7 +910,7 @@ void FITSIDItoMS1::describeColumns() {
     // Get a shorthand Bool for array versus scalar.
     //
     bool isSHAPEd = false;
-    String SHAPEstr = "()";
+    std::string SHAPEstr = "()";
     //	cout << colname << " is";
     if (field(icol).fieldtype() == FITS::CHAR || field(icol).fieldtype() == FITS::STRING) {
       //	    cout << " a String-type column";
@@ -975,8 +976,8 @@ void FITSIDItoMS1::describeColumns() {
       }
 
       else {
-        String dimstr(tdim(icol));
-        String formstr(tform(icol));
+        std::string dimstr(tdim(icol));
+        std::string formstr(tform(icol));
         if (dimstr.substr(0, 1) == "(") {
           //
           // TDIM key given as a string (dim1,dim2,...). Decode
@@ -986,7 +987,7 @@ void FITSIDItoMS1::describeColumns() {
           //
           RTrimInPlace(dimstr, ' ');
           dimstr = dimstr.substr(1, dimstr.length() - 2);
-          Vector<String> dimvec(stringToVector(dimstr));
+          Vector<std::string> dimvec(stringToVector(dimstr));
           ndim = dimvec.nelements();
           shape.resize(ndim);
           for (int id = 0; id < ndim; id++) {
@@ -1091,9 +1092,9 @@ void FITSIDItoMS1::describeColumns() {
       case FITS::STRING:
         // was: A CHAR and STRING type is always a string, never an array.
         if (itsIsArray(icol)) {
-          itsTableDesc.addColumn(ArrayColumnDesc<String>(colname, "", shape, option));
+          itsTableDesc.addColumn(ArrayColumnDesc<std::string>(colname, "", shape, option));
         } else {
-          itsTableDesc.addColumn(ScalarColumnDesc<String>(colname, ""));
+          itsTableDesc.addColumn(ScalarColumnDesc<std::string>(colname, ""));
         }
         break;
 
@@ -1157,7 +1158,7 @@ void FITSIDItoMS1::describeColumns() {
     // Units. Again, strings shorter than 8 characters were padded
     // with blanks; remove those.
     //
-    String unitstr(tunit(icol));
+    std::string unitstr(tunit(icol));
     RTrimInPlace(unitstr, ' ');
     itsTableDesc.rwColumnDesc(colname).rwKeywordSet().define("UNIT", unitstr);
 
@@ -1232,7 +1233,7 @@ void FITSIDItoMS1::getAxisInfo() {
   // Get shape vector from MAXISn fields for UV_DATA extensions
   // Also, get associated CTYPEn CRPIXn CRVALn CDELTn values
   //
-  String extname(FITSIDItoMS1::extname());
+  std::string extname(FITSIDItoMS1::extname());
   RTrimInPlace(extname, ' ');
   Vector<int> maxis(0);
 
@@ -1242,7 +1243,7 @@ void FITSIDItoMS1::getAxisInfo() {
     unsigned int idx = 0;
     //    bool setMAXIS = false;
     const FitsKeyword* kw;
-    String kwname;
+    std::string kwname;
     kwl.first();
 
     // while((kw = kwl.next())&& setMAXIS == false)
@@ -1464,7 +1465,7 @@ void FITSIDItoMS1::getAxisInfo() {
   freqsys_p = MFrequency::TOPO;
   restfreq_p = 0.0;
   Record header;
-  Vector<String> ignore;
+  Vector<std::string> ignore;
   bool ok = FITSKeywordUtil::getKeywords(header, kwlist(), ignore);
   if (ok) {
     int spectralAxis;
@@ -1479,14 +1480,14 @@ void FITSIDItoMS1::getAxisInfo() {
   }
 }
 
-void FITSIDItoMS1::setupMeasurementSet(const String& MSFileName, bool useTSM, bool mainTbl,
+void FITSIDItoMS1::setupMeasurementSet(const std::string& MSFileName, bool useTSM, bool mainTbl,
                                        bool addCorrMod, bool addSyscal, bool addWeather,
                                        bool addGainCurve, bool addPhaseCal, bool addEOP) {
   int nCorr = 0;
   int nChan = 0;
   int nIF_p = 0;
 
-  String telescop;
+  std::string telescop;
 
   if (mainTbl) {
     nCorr = nPixel_p(getIndex(coordType_p, "STOKES"));
@@ -1507,8 +1508,8 @@ void FITSIDItoMS1::setupMeasurementSet(const String& MSFileName, bool useTSM, bo
   // still create a column that has a variable shape as this will permit MS's
   // with other shapes to be appended.
   MS::addColumnToDesc(td, MS::DATA, 2);
-  Vector<String> tiledDataNames;
-  String hcolName = String("Tiled") + String("DATA");
+  Vector<std::string> tiledDataNames;
+  std::string hcolName = std::string("Tiled") + std::string("DATA");
   td.defineHypercolumn(hcolName, 3, stringToVector("DATA"));
   tiledDataNames.resize(1);
   tiledDataNames[0] = hcolName;
@@ -1658,7 +1659,7 @@ void FITSIDItoMS1::setupMeasurementSet(const String& MSFileName, bool useTSM, bo
 
   if (addGainCurve) {
     TableDesc td;
-    String name = "GAIN_CURVE";
+    std::string name = "GAIN_CURVE";
 
     td.comment() = "Gain curve table";
     td.addColumn(ScalarColumnDesc<int>("ANTENNA_ID", "Antenna identifier"));
@@ -1668,7 +1669,7 @@ void FITSIDItoMS1::setupMeasurementSet(const String& MSFileName, bool useTSM, bo
         "TIME", "Midpoint of time for which this set of parameters is accurate"));
     td.addColumn(ScalarColumnDesc<double>("INTERVAL",
                                           "Interval for which this set of parameters is accurate"));
-    td.addColumn(ScalarColumnDesc<String>("TYPE", "Gain curve type"));
+    td.addColumn(ScalarColumnDesc<std::string>("TYPE", "Gain curve type"));
     td.addColumn(ScalarColumnDesc<int>("NUM_POLY", "Number of terms in polynomial"));
     td.addColumn(ArrayColumnDesc<float>("GAIN", "Gain polynomial"));
     td.addColumn(ArrayColumnDesc<float>("SENSITIVITY", "Antenna sensitivity"));
@@ -1687,7 +1688,7 @@ void FITSIDItoMS1::setupMeasurementSet(const String& MSFileName, bool useTSM, bo
 
   if (addPhaseCal) {
     TableDesc td;
-    String name = "PHASE_CAL";
+    std::string name = "PHASE_CAL";
 
     td.comment() = "Phase calibration table";
     td.addColumn(ScalarColumnDesc<int>("ANTENNA_ID", "Antenna identifier"));
@@ -1718,7 +1719,7 @@ void FITSIDItoMS1::setupMeasurementSet(const String& MSFileName, bool useTSM, bo
 
   if (addEOP) {
     TableDesc td;
-    String name = "EARTH_ORIENTATION";
+    std::string name = "EARTH_ORIENTATION";
 
     td.comment() = "Earth orientation parameters table";
     td.addColumn(
@@ -1726,7 +1727,7 @@ void FITSIDItoMS1::setupMeasurementSet(const String& MSFileName, bool useTSM, bo
     td.addColumn(ScalarColumnDesc<int>("OBSERVATION_ID", "Observation identifier"));
     td.addColumn(ScalarColumnDesc<double>("UT1_UTC", "UT1-UTC"));
     td.addColumn(ArrayColumnDesc<double>("PM", "Position of celestial pole"));
-    td.addColumn(ScalarColumnDesc<String>("TYPE", "EOP type"));
+    td.addColumn(ScalarColumnDesc<std::string>("TYPE", "EOP type"));
     TableMeasValueDesc measVal(td, "TIME");
     TableMeasDesc<MEpoch> measCol(measVal);
     measCol.write(td);
@@ -1746,7 +1747,7 @@ void FITSIDItoMS1::setupMeasurementSet(const String& MSFileName, bool useTSM, bo
   {  // Set the TableInfo
     TableInfo& info(ms.tableInfo());
     info.setType(TableInfo::type(TableInfo::MEASUREMENTSET));
-    info.setSubType(String("FITS-IDI"));
+    info.setSubType(std::string("FITS-IDI"));
     info.readmeAddLine("This is a measurement set Table holding astronomical observations");
   }
 
@@ -1769,7 +1770,7 @@ static double rho_4(double r) {
   return (num / den) * r;
 }
 
-void FITSIDItoMS1::fillMSMainTable(const String& MSFileName, int& nField, int& nSpW) {
+void FITSIDItoMS1::fillMSMainTable(const std::string& MSFileName, int& nField, int& nSpW) {
   // Get access to the MS columns
   // MSColumns& msc(*msc_p);
 
@@ -1798,7 +1799,7 @@ void FITSIDItoMS1::fillMSMainTable(const String& MSFileName, int& nField, int& n
   // cout << "msnrows=" << MSnRows << endl;
   // cout << "scanNumber=" << nScan<< endl;
 
-  Vector<String> tType(tFields);
+  Vector<std::string> tType(tFields);
 
   for (int i = 0; i < tFields; i++) {
     tType(i) = ttype(i);
@@ -1824,7 +1825,7 @@ void FITSIDItoMS1::fillMSMainTable(const String& MSFileName, int& nField, int& n
 
   const int nCat = 3;  // three initial categories
   // define the categories
-  Vector<String> cat(nCat);
+  Vector<std::string> cat(nCat);
   cat(0) = "FLAG_CMD";
   cat(1) = "ORIGINAL";
   cat(2) = "USER";
@@ -2315,16 +2316,16 @@ void FITSIDItoMS1::fillObsTables() {
 
   if (firstMain) {
     ms_p.observation().addRow();
-    String observer;
+    std::string observer;
     observer = (kwp = kw(FITS::OBSERVER)) ? kwp->asString() : "unknown";
     RTrimInPlace(observer, ' ');
     MSObservationColumns msObsCol(ms_p.observation());
     msObsCol.observer().put(0, observer);
-    String obscode;
+    std::string obscode;
     obscode = (kwp = kw("OBSCODE")) ? kwp->asString() : "";
     RTrimInPlace(obscode, ' ');
     msObsCol.project().put(0, obscode);
-    String telescope = (kwp = kw(FITS::TELESCOP)) ? kwp->asString() : array_p;
+    std::string telescope = (kwp = kw(FITS::TELESCOP)) ? kwp->asString() : array_p;
     RTrimInPlace(telescope, ' ');
     if (telescope == "" || telescope == "unknown") {
       telescope = (kwp = kw("ARRNAM")) ? kwp->asString() : "unknown";
@@ -2354,7 +2355,7 @@ void FITSIDItoMS1::fillObsTables() {
     msObsCol.timeRange().put(0, times);
   }
   // Store all keywords from the first HISTORY keyword onwards in History table
-  String date;
+  std::string date;
   date = (kwp = kw(FITS::DATE_OBS)) ? kwp->asString() : "";
   if (date == "") {
     date = (kwp = kw(FITS::DATE)) ? kwp->asString() : "";
@@ -2365,7 +2366,7 @@ void FITSIDItoMS1::fillObsTables() {
   FITSDateUtil::fromFITS(timeVal, epochRef, date, "UTC");
   double time = timeVal.second();
 
-  String history = (kwp = kw(FITS::HISTORY)) ? kwp->comm() : "";
+  std::string history = (kwp = kw(FITS::HISTORY)) ? kwp->comm() : "";
   RTrimInPlace(history, ' ');
   MSHistoryColumns msHisCol(ms_p.history());
   int row = -1;
@@ -2402,7 +2403,7 @@ void FITSIDItoMS1::fillAntennaTable() {
   *itsLog << LogIO::NORMAL << "number of antennas = " << nAnt << LogIO::POST;
   *itsLog << LogIO::NORMAL << "array ref pos = " << arrayXYZ << LogIO::POST;
 
-  String srdate;
+  std::string srdate;
   if (btKeywords.isDefined("RDATE")) {
     srdate = btKeywords.asString("RDATE");
   }
@@ -2414,7 +2415,7 @@ void FITSIDItoMS1::fillAntennaTable() {
   if (btKeywords.isDefined("DEGPDY")) {
     degpdy = btKeywords.asdouble("DEGPDY");
   }
-  String timsys = "TAI";
+  std::string timsys = "TAI";
   if (btKeywords.isDefined("TIMSYS")) {
     timsys = btKeywords.asString("TIMSYS");
     RTrimInPlace(timsys, ' ');
@@ -2423,9 +2424,9 @@ void FITSIDItoMS1::fillAntennaTable() {
     timsys = btKeywords.asString("TIMESYS");
     RTrimInPlace(timsys, ' ');
   }
-  String frame = "GEOCENTRIC";
+  std::string frame = "GEOCENTRIC";
   if (btKeywords.isDefined("FRAME")) {
-    String myframe = btKeywords.asString("FRAME");
+    std::string myframe = btKeywords.asString("FRAME");
     RTrimInPlace(myframe, ' ');
     if (myframe != frame) {  // presently the only defined value is the default
       *itsLog << LogIO::WARN << "FRAME keyword in ARRAY_GEOMETRY table has unrecognized value \""
@@ -2439,7 +2440,7 @@ void FITSIDItoMS1::fillAntennaTable() {
   // convert to canonical form
   timsys = MEpoch::showType(epochRef);
   rdate = timeVal.second();  // MJD seconds
-  String arrnam = "unknown";
+  std::string arrnam = "unknown";
   if (btKeywords.isDefined("ARRNAM")) {
     arrnam = btKeywords.asString("ARRNAM");
     RTrimInPlace(arrnam, ' ');
@@ -2459,11 +2460,11 @@ void FITSIDItoMS1::fillAntennaTable() {
   }
 
   // store the time and frame keywords
-  ms_p.antenna().rwKeywordSet().define(String("RDATE"), rdate);
-  ms_p.antenna().rwKeywordSet().define(String("GSTIA0"), gst);
-  ms_p.antenna().rwKeywordSet().define(String("DEGPDY"), degpdy);
-  ms_p.antenna().rwKeywordSet().define(String("TIMESYS"), timsys);
-  ms_p.antenna().rwKeywordSet().define(String("FRAME"), frame);
+  ms_p.antenna().rwKeywordSet().define(std::string("RDATE"), rdate);
+  ms_p.antenna().rwKeywordSet().define(std::string("GSTIA0"), gst);
+  ms_p.antenna().rwKeywordSet().define(std::string("DEGPDY"), degpdy);
+  ms_p.antenna().rwKeywordSet().define(std::string("TIMESYS"), timsys);
+  ms_p.antenna().rwKeywordSet().define(std::string("FRAME"), frame);
 
   // save value to set time reference frame elsewhere
   timsys_p = timsys;
@@ -2473,7 +2474,7 @@ void FITSIDItoMS1::fillAntennaTable() {
   Table anTab = oldfullTable("");
 
   MSAntennaColumns& ant(msc_p->antenna());
-  ScalarColumn<String> name(anTab, "ANNAME");
+  ScalarColumn<std::string> name(anTab, "ANNAME");
   ArrayColumn<double> antXYZ(anTab, "STABXYZ");
   ArrayColumn<float> dantXYZ(anTab, "DERXYZ");
   // following is for space-born telescope
@@ -2524,7 +2525,7 @@ void FITSIDItoMS1::fillAntennaTable() {
     } else {
       ant.dishDiameter().put(row, diam(i));
     }
-    String mount;
+    std::string mount;
     switch (mntid(i)) {
       case 0:
         mount = "ALT-AZ";
@@ -2556,12 +2557,12 @@ void FITSIDItoMS1::fillAntennaTable() {
     }
     ant.flagRow().put(row, false);
     ant.mount().put(row, mount);
-    String temps = ValueToString(anNo(i));
+    std::string temps = ValueToString(anNo(i));
     if (anNo(i) < 10) {
-      temps = String("0") + temps;
+      temps = std::string("0") + temps;
     }
     if (name(i) == "") {
-      ant.name().put(row, String("ANT") + temps);
+      ant.name().put(row, std::string("ANT") + temps);
       ant.station().put(row, arrnam + ":" + temps);
     } else {
       ant.name().put(row, name(i));
@@ -2596,7 +2597,7 @@ void FITSIDItoMS1::fillFeedTable() {
 
   ConstFitsKeywordList& kwl = kwlist();
   const FitsKeyword* fkw;
-  String kwname;
+  std::string kwname;
   kwl.first();
   int nIF = 1;
   int nPcal = 0;
@@ -2634,13 +2635,13 @@ void FITSIDItoMS1::fillFeedTable() {
         << "Note: this ANTENNA table uses double precision for TIME_INTERVAL. Convention is single."
         << LogIO::POST;
   }
-  ScalarColumn<String> name(anTab, "ANNAME");
+  ScalarColumn<std::string> name(anTab, "ANNAME");
   ScalarColumn<int> anNo(anTab, "ANTENNA_NO");
   ScalarColumn<int> array(anTab, "ARRAY");
   ScalarColumn<int> fqid(anTab, "FREQID");
   ScalarColumn<int> digLev(anTab, "NO_LEVELS");
-  ScalarColumn<String> poltya(anTab, "POLTYA");
-  ScalarColumn<String> poltyb(anTab, "POLTYB");
+  ScalarColumn<std::string> poltya(anTab, "POLTYA");
+  ScalarColumn<std::string> poltyb(anTab, "POLTYB");
 
   // if the values for all bands are the same, POLAA, POLAB, POLCALA and POLCALB can be scalar
   bool POLAisScalar = false;
@@ -2684,7 +2685,7 @@ void FITSIDItoMS1::fillFeedTable() {
   // cout <<"nAnt="<<nAnt<<", nIF="<< nIF;
   Vector<double> position(3);
   position = 0.;
-  Vector<String> polType(2);
+  Vector<std::string> polType(2);
   receptorAngle_p = 0;
   receptorAngle_p.resize(2 * nAnt * nIF);
   if (POLAisScalar) {
@@ -2783,7 +2784,7 @@ void FITSIDItoMS1::fillSpectralWindowTable() {
 
   ConstFitsKeywordList& kwl = kwlist();
   const FitsKeyword* kw;
-  String kwname;
+  std::string kwname;
   int nCorr = 1;
   int nIF_p = 0;
   int nChan = 0;
@@ -2932,9 +2933,9 @@ void FITSIDItoMS1::fillFieldTable() {
     throw(AipsError("No SOURCE_ID column in input SOURCE table."));
   }
 
-  ScalarColumn<String> name(suTab, "SOURCE");
+  ScalarColumn<std::string> name(suTab, "SOURCE");
   ScalarColumn<int> qual(suTab, "QUAL");
-  ScalarColumn<String> code(suTab, "CALCODE");
+  ScalarColumn<std::string> code(suTab, "CALCODE");
   ScalarColumn<int> fqid(suTab, "FREQID");
 
   // if the values are the same for all bands, the flux, alpha, freqoff, sysvel, and restfreq
@@ -2996,7 +2997,7 @@ void FITSIDItoMS1::fillFieldTable() {
 
   ScalarColumn<double> ra(suTab, "RAEPO");    // degrees
   ScalarColumn<double> dec(suTab, "DECEPO");  // degrees
-  ScalarColumn<String> equinox;
+  ScalarColumn<std::string> equinox;
   ScalarColumn<double> epoch;  // years, alternative for equinox
   if (suTab.tableDesc().isColumn("EQUINOX")) {
     equinox.attach(suTab, "EQUINOX");  // string
@@ -3005,8 +3006,8 @@ void FITSIDItoMS1::fillFieldTable() {
   }
   ScalarColumn<double> raapp(suTab, "RAAPP");     // degrees
   ScalarColumn<double> decapp(suTab, "DECAPP");   // degrees
-  ScalarColumn<String> veltype(suTab, "VELTYP");  //
-  ScalarColumn<String> veldef(suTab, "VELDEF");   //
+  ScalarColumn<std::string> veltype(suTab, "VELTYP");  //
+  ScalarColumn<std::string> veldef(suTab, "VELDEF");   //
   ScalarColumn<double> pmra(suTab, "PMRA");       // deg/day
   ScalarColumn<double> pmdec(suTab, "PMDEC");     // deg/day
   ScalarColumn<float> pllx(suTab, "PARALLAX");    // arcsec
@@ -3139,7 +3140,7 @@ bool FITSIDItoMS1::fillSysCalTable() {
 
   ConstFitsKeywordList& kwl = kwlist();
   const FitsKeyword* fkw;
-  String kwname;
+  std::string kwname;
   kwl.first();
   int nIF = 1;
   while ((fkw = kwl.next())) {
@@ -3218,7 +3219,7 @@ bool FITSIDItoMS1::fillFlagCmdTable() {
 
   ConstFitsKeywordList& kwl = kwlist();
   const FitsKeyword* fkw;
-  String kwname;
+  std::string kwname;
   kwl.first();
   int noSTKD = 0;
   int firstSTK = -1;
@@ -3258,7 +3259,7 @@ bool FITSIDItoMS1::fillFlagCmdTable() {
   ScalarColumn<int> bandsS;
   ArrayColumn<int> chans(flagTab, "CHANS");
   ArrayColumn<int> pflags(flagTab, "PFLAGS");
-  ScalarColumn<String> reason(flagTab, "REASON");
+  ScalarColumn<std::string> reason(flagTab, "REASON");
   ScalarColumn<int> severity(flagTab, "SEVERITY");
 
   try {
@@ -3430,7 +3431,7 @@ bool FITSIDItoMS1::handleGainCurve() {
 
   ConstFitsKeywordList& kwl = kwlist();
   const FitsKeyword* fkw;
-  String kwname;
+  std::string kwname;
   kwl.first();
   int nIF = 1;
   int nTabs = 1;
@@ -3445,7 +3446,7 @@ bool FITSIDItoMS1::handleGainCurve() {
   }
 
   TableDesc td;
-  String name = "GAIN_CURVE";
+  std::string name = "GAIN_CURVE";
 
   td.comment() = "Gain curve table";
   td.addColumn(ScalarColumnDesc<int>("ANTENNA_ID", "Antenna identifier"));
@@ -3455,7 +3456,7 @@ bool FITSIDItoMS1::handleGainCurve() {
       "TIME", "Midpoint of time for which this set of parameters is accurate"));
   td.addColumn(ScalarColumnDesc<double>("INTERVAL",
                                         "Interval for which this set of parameters is accurate"));
-  td.addColumn(ScalarColumnDesc<String>("TYPE", "Gain curve type"));
+  td.addColumn(ScalarColumnDesc<std::string>("TYPE", "Gain curve type"));
   td.addColumn(ScalarColumnDesc<int>("NUM_POLY", "Number of terms in polynomial"));
   td.addColumn(ArrayColumnDesc<float>("GAIN", "Gain polynomial"));
   td.addColumn(ArrayColumnDesc<float>("SENSITIVITY", "Antenna sensitivity"));
@@ -3560,7 +3561,7 @@ bool FITSIDItoMS1::handleGainCurve() {
       ScalarColumn<int> spwIdCol(msgc, "SPECTRAL_WINDOW_ID");
       ScalarColumn<double> timeCol(msgc, "TIME");
       ScalarColumn<double> intervalCol(msgc, "INTERVAL");
-      ScalarColumn<String> typeCol(msgc, "TYPE");
+      ScalarColumn<std::string> typeCol(msgc, "TYPE");
       ScalarColumn<int> npolyCol(msgc, "NUM_POLY");
       ArrayColumn<float> gainCol(msgc, "GAIN");
       ArrayColumn<float> sensCol(msgc, "SENSITIVITY");
@@ -3652,7 +3653,7 @@ bool FITSIDItoMS1::handlePhaseCal() {
 
   ConstFitsKeywordList& kwl = kwlist();
   const FitsKeyword* fkw;
-  String kwname;
+  std::string kwname;
   kwl.first();
   int nIF = 1;
   int nTones = 0;
@@ -3667,7 +3668,7 @@ bool FITSIDItoMS1::handlePhaseCal() {
   }
 
   TableDesc td;
-  String name = "PHASE_CAL";
+  std::string name = "PHASE_CAL";
 
   td.comment() = "Phase calibration table";
   td.addColumn(ScalarColumnDesc<int>("ANTENNA_ID", "Antenna identifier"));
@@ -3805,7 +3806,7 @@ bool FITSIDItoMS1::handleCalc() {
   *itsLog << LogOrigin("FitsIDItoMS()", "handleCalc");
 
   TableDesc td;
-  String name = "EARTH_ORIENTATION";
+  std::string name = "EARTH_ORIENTATION";
 
   td.comment() = "Earth Orientation Parameters table";
   td.addColumn(
@@ -3813,7 +3814,7 @@ bool FITSIDItoMS1::handleCalc() {
   td.addColumn(ScalarColumnDesc<int>("OBSERVATION_ID", "Observation identifier"));
   td.addColumn(ScalarColumnDesc<double>("UT1_UTC", "UT1-UTC"));
   td.addColumn(ArrayColumnDesc<double>("PM", "Position of celestial pole"));
-  td.addColumn(ScalarColumnDesc<String>("TYPE", "EOP type"));
+  td.addColumn(ScalarColumnDesc<std::string>("TYPE", "EOP type"));
   TableMeasValueDesc measVal(td, "TIME");
   TableMeasDesc<MEpoch> measCol(measVal);
   measCol.write(td);
@@ -3832,8 +3833,8 @@ bool FITSIDItoMS1::handleCalc() {
   ScalarColumn<double> time(eopTab, "TIME");
   ScalarColumn<double> ut1utc(eopTab, "UT1-UTC");
   ArrayColumn<double> wobxy(eopTab, "WOBXY");
-  ScalarColumn<String> ut1type(eopTab, "UT1 TYPE");
-  ScalarColumn<String> wobtype(eopTab, "WOB TYPE");
+  ScalarColumn<std::string> ut1type(eopTab, "UT1 TYPE");
+  ScalarColumn<std::string> wobtype(eopTab, "WOB TYPE");
 
   Table mseop = ms_p.rwKeywordSet().asTable("EARTH_ORIENTATION");
 
@@ -3846,7 +3847,7 @@ bool FITSIDItoMS1::handleCalc() {
     ScalarColumn<int> obsIdCol(mseop, "OBSERVATION_ID");
     ScalarColumn<double> ut1utcCol(mseop, "UT1_UTC");
     ArrayColumn<double> pmCol(mseop, "PM");
-    ScalarColumn<String> typeCol(mseop, "TYPE");
+    ScalarColumn<std::string> typeCol(mseop, "TYPE");
 
     timeCol.put(outRow, time(inRow) * C::day + rdate);
     obsIdCol.put(outRow, 0);
@@ -3870,10 +3871,10 @@ bool FITSIDItoMS1::handleModelComps() {
 
   ConstFitsKeywordList& kwl = kwlist();
   const FitsKeyword* fkw;
-  String kwname;
+  std::string kwname;
   kwl.first();
   int fftTwid = 0;
-  String taperFn;
+  std::string taperFn;
   while ((fkw = kwl.next())) {
     kwname = fkw->name();
     if (kwname == "FFT_TWID") {
@@ -3912,12 +3913,12 @@ void FITSIDItoMS1::fixEpochReferences() {
   }
 }
 
-void FITSIDItoMS1::updateTables(const String& MStmpDir) {
+void FITSIDItoMS1::updateTables(const std::string& MStmpDir) {
   const Vector<double> obsTime = msc_p->observation().timeRange()(0);
   // update polarization table
   // this should be a polarization table in _tmp directory
   // This is expected to call after getAxisInfo.
-  String MSFileName;
+  std::string MSFileName;
   MSFileName = MStmpDir + "/FREQUENCY";
   MeasurementSet mssub(MSFileName, Table::Update);
   ms_p = mssub;
@@ -3961,20 +3962,20 @@ void FITSIDItoMS1::updateTables(const String& MStmpDir) {
   msc_p = nullptr;
 }
 
-bool FITSIDItoMS1::readFitsFile(const String& msFile) {
+bool FITSIDItoMS1::readFitsFile(const std::string& msFile) {
   *itsLog << LogOrigin("FitsIDItoMS()", "readFitsFile");
 
   int nField = 0, nSpW = 0;
 
-  String tmpPolTab;
+  std::string tmpPolTab;
 
-  String extname(FITSIDItoMS1::extname());
+  std::string extname(FITSIDItoMS1::extname());
   RTrimInPlace(extname, ' ');
 
   *itsLog << LogIO::NORMAL << "Found binary table " << extname << LogIO::POST;
 
   if (extname == "UV_DATA") {
-    String tmpdir = msFile + "_tmp";
+    std::string tmpdir = msFile + "_tmp";
     getAxisInfo();
 
     if (firstMain) {

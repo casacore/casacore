@@ -35,9 +35,10 @@
 #include <casacore/fits/FITS/fitsio.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-class String;
 class FITSFieldCopier;
 class TableDesc;
 
@@ -110,10 +111,10 @@ class FITSTabular {
   virtual void next() = 0;
 
   // Reopen the table, default behavior is to do nothing, return false
-  virtual bool reopen(const String &) { return false; }
+  virtual bool reopen(const std::string &) { return false; }
 
   // return the name
-  virtual const String &name() const = 0;
+  virtual const std::string &name() const = 0;
 
   // Has the description changed since construction, default is false
   virtual bool hasChanged() const { return false; }
@@ -202,15 +203,15 @@ class FITSTable : public FITSTabular {
   // allKeywords is passed to FITSTabular::keywordsFromHDU
   // See the documentation for that function for a list of
   // excluded keywords when allKeywords is false.
-  FITSTable(const String &fileName, unsigned int whichHDU = 1, bool allKeywords = false);
+  FITSTable(const std::string &fileName, unsigned int whichHDU = 1, bool allKeywords = false);
   ~FITSTable() { clear_self(); }
 
   // Has the end of file been reached yet
   virtual bool eof() const { return io_p->eof(); }
 
   // Attach this FITSTable to a new file name, same HDU# as at open time
-  virtual bool reopen(const String &fileName);
-  virtual const String &name() const { return name_p; }
+  virtual bool reopen(const std::string &fileName);
+  virtual const std::string &name() const { return name_p; }
 
   virtual bool isValid() const { return isValid_p; }
 
@@ -255,7 +256,7 @@ class FITSTable : public FITSTabular {
   // keyword did not appear in keywords_p (however, all named
   // keywords that DO appear in keywords_p will have been correctly
   // moved).
-  bool virtualColumns(const Vector<String> &keyNames);
+  bool virtualColumns(const Vector<std::string> &keyNames);
 
  private:
   // Undefined and inaccessible. An alternative would be to use reference
@@ -268,7 +269,7 @@ class FITSTable : public FITSTabular {
 
   bool isValid_p;
 
-  String name_p;
+  std::string name_p;
 
   unsigned int hdu_nr_p;
 
@@ -305,7 +306,7 @@ class FITSTable : public FITSTabular {
   // keywords have been read AND the PDA has some data in it.  Closing the
   // FitsInput and reopening it is faster in most cases than reading in each
   // data value.
-  void reopenAtFirstHDU(const String &name);
+  void reopenAtFirstHDU(const std::string &name);
 };
 
 // <summary>
@@ -382,7 +383,7 @@ class FITSTableWriter {
 
   // Returns a writer, with the first HDU filled in (set to null). The caller
   // is responsible for deleting the pointer returned from makeWriter.
-  static FitsOutput *makeWriter(const String &fileName);
+  static FitsOutput *makeWriter(const std::string &fileName);
 
  private:
   // Undefined and inaccessible
@@ -439,7 +440,7 @@ class FITSGroupWriter {
   // deleted by the destructor.  You might not want this to happen if
   // you are going to write any extensions to the same fits file.  You can get the
   // FitsOutput used here from write()
-  FITSGroupWriter(const String &fileName, const RecordDesc &description, unsigned int nrows,
+  FITSGroupWriter(const std::string &fileName, const RecordDesc &description, unsigned int nrows,
                   const Record &extraKeywords, bool freeOutput = true);
 
   ~FITSGroupWriter();

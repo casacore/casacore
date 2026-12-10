@@ -34,19 +34,20 @@
 #include <sstream>
 #include <iomanip>
 #include <ctype.h>  //# for iscntrl
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 JsonOut::JsonOut() : itsStream(cout), itsLevel(0) {}
 
-JsonOut::JsonOut(const String& name) : itsFile(name.c_str()), itsStream(itsFile), itsLevel(0) {}
+JsonOut::JsonOut(const std::string& name) : itsFile(name.c_str()), itsStream(itsFile), itsLevel(0) {}
 
 JsonOut::JsonOut(ostream& os) : itsStream(os), itsLevel(0) {}
 
 // Close the stream.
 JsonOut::~JsonOut() {}
 
-void JsonOut::start(const String& commentStart, const String& commentEnd, const String& indent) {
+void JsonOut::start(const std::string& commentStart, const std::string& commentEnd, const std::string& indent) {
   AlwaysAssert(itsLevel == 0, JsonError);
   itsStream << '{' << endl;
   itsIndent = indent;
@@ -65,7 +66,7 @@ void JsonOut::end() {
   itsStream << '}' << endl;
 }
 
-void JsonOut::startNested(const String& name, const String& comment) {
+void JsonOut::startNested(const std::string& name, const std::string& comment) {
   AlwaysAssert(itsLevel > 0, JsonError);
   writeComment(comment);
   putName(name);
@@ -83,7 +84,7 @@ void JsonOut::endNested() {
   itsStream << itsIndent << '}' << endl;
 }
 
-void JsonOut::writeKV(const String& name, const ValueHolder& vh) {
+void JsonOut::writeKV(const std::string& name, const ValueHolder& vh) {
   if (vh.isNull()) {
     putNull();
   } else {
@@ -151,7 +152,7 @@ void JsonOut::writeKV(const String& name, const ValueHolder& vh) {
   }
 }
 
-void JsonOut::writeComment(const String& comment) {
+void JsonOut::writeComment(const std::string& comment) {
   if (!itsCommentStart.empty() && !comment.empty()) {
     itsStream << itsIndent << ' ' << itsCommentStart << ' ' << comment;
     if (!itsCommentEnd.empty()) {
@@ -161,12 +162,12 @@ void JsonOut::writeComment(const String& comment) {
   }
 }
 
-String JsonOut::indentValue(const std::string& indent, const std::string& name) const {
+std::string JsonOut::indentValue(const std::string& indent, const std::string& name) const {
   const std::string extra("                    ");
   return indent + extra.substr(0, std::min(15, int(name.size())) + 5);
 }
 
-void JsonOut::putName(const String& name) {
+void JsonOut::putName(const std::string& name) {
   itsStream << itsIndent;
   if (itsFirstName[itsLevel - 1]) {
     itsStream << ' ';
@@ -235,11 +236,11 @@ void JsonOut::put(const DComplex& value) {
   itsStream << '}';
 }
 void JsonOut::put(const char* value) { itsStream << '"' << escapeString(value) << '"'; }
-void JsonOut::put(const String& value) { itsStream << '"' << escapeString(value) << '"'; }
+void JsonOut::put(const std::string& value) { itsStream << '"' << escapeString(value) << '"'; }
 
 void JsonOut::put(const Record& rec) {
   itsStream << '{' << endl;
-  String oldIndent(itsIndent);
+  std::string oldIndent(itsIndent);
   itsIndent += itsIndentStep;
   itsLevel++;
   itsFirstName.resize(itsLevel);
@@ -252,8 +253,8 @@ void JsonOut::put(const Record& rec) {
   itsStream << itsIndent << '}';
 }
 
-String JsonOut::escapeString(const String& in) {
-  String out;
+std::string JsonOut::escapeString(const std::string& in) {
+  std::string out;
   out.reserve(in.size());
   for (size_t i = 0; i < in.size(); ++i) {
     switch (in[i]) {

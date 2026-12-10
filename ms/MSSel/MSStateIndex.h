@@ -34,6 +34,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # forward declarations
@@ -85,16 +87,16 @@ class MSStateIndex {
   // Null destructor
   virtual ~MSStateIndex() {}
 
-  Vector<int> matchStateIntent(const String& name);
-  Vector<int> matchStateIntent(const Vector<String>& names);
+  Vector<int> matchStateIntent(const std::string& name);
+  Vector<int> matchStateIntent(const Vector<std::string>& names);
 
   // ADD for file name wildcard selection
-  Vector<int> matchStateObsMode(const String& name);
-  Vector<int> matchStateObsMode(const Vector<String>& names);
+  Vector<int> matchStateObsMode(const std::string& name);
+  Vector<int> matchStateObsMode(const Vector<std::string>& names);
 
   // Look up FIELD_ID's for a given pattern/regex for source name/code
-  Vector<int> matchStateRegexOrPattern(const String& pattern, const bool regex = false);
-  Vector<int> matchStateObsModeRegexOrPattern(const String& pattern, const bool regex = false);
+  Vector<int> matchStateRegexOrPattern(const std::string& pattern, const bool regex = false);
+  Vector<int> matchStateObsModeRegexOrPattern(const std::string& pattern, const bool regex = false);
   // Look up FIELD_ID's for a given source id
   Vector<int> matchStateId(const int& sourceId);
   Vector<int> matchStateId(const Vector<int>& sourceIds);
@@ -115,7 +117,7 @@ class MSStateIndex {
   // Vector cache of field id's
   Vector<int> stateIds_p;
   int nrows_p;
-  int matchAnyRegex(const Vector<String>& strList, const Regex& regex, const int pos = 0);
+  int matchAnyRegex(const Vector<std::string>& strList, const Regex& regex, const int pos = 0);
 };
 
 }  // namespace casacore

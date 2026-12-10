@@ -25,19 +25,21 @@
 
 #include <casacore/meas/MeasUDF/EarthMagneticUDF.h>
 
+#include <string>
+
 namespace casacore {
 
 EarthMagneticUDF::EarthMagneticUDF(FuncType type)
     : itsType(type), itsValueType(0), itsRefType(MEarthMagnetic::ITRF) {}
 
-UDFBase* EarthMagneticUDF::makeEMXYZ(const String&) { return new EarthMagneticUDF(EMXYZ); }
-UDFBase* EarthMagneticUDF::makeEMANG(const String&) { return new EarthMagneticUDF(EMANG); }
-UDFBase* EarthMagneticUDF::makeEMLEN(const String&) { return new EarthMagneticUDF(EMLEN); }
-UDFBase* EarthMagneticUDF::makeIGRFXYZ(const String&) { return new EarthMagneticUDF(IGRFXYZ); }
-UDFBase* EarthMagneticUDF::makeIGRFANG(const String&) { return new EarthMagneticUDF(IGRFANG); }
-UDFBase* EarthMagneticUDF::makeIGRFLEN(const String&) { return new EarthMagneticUDF(IGRFLEN); }
-UDFBase* EarthMagneticUDF::makeIGRFLOS(const String&) { return new EarthMagneticUDF(IGRFLOS); }
-UDFBase* EarthMagneticUDF::makeIGRFLONG(const String&) { return new EarthMagneticUDF(IGRFLONG); }
+UDFBase* EarthMagneticUDF::makeEMXYZ(const std::string&) { return new EarthMagneticUDF(EMXYZ); }
+UDFBase* EarthMagneticUDF::makeEMANG(const std::string&) { return new EarthMagneticUDF(EMANG); }
+UDFBase* EarthMagneticUDF::makeEMLEN(const std::string&) { return new EarthMagneticUDF(EMLEN); }
+UDFBase* EarthMagneticUDF::makeIGRFXYZ(const std::string&) { return new EarthMagneticUDF(IGRFXYZ); }
+UDFBase* EarthMagneticUDF::makeIGRFANG(const std::string&) { return new EarthMagneticUDF(IGRFANG); }
+UDFBase* EarthMagneticUDF::makeIGRFLEN(const std::string&) { return new EarthMagneticUDF(IGRFLEN); }
+UDFBase* EarthMagneticUDF::makeIGRFLOS(const std::string&) { return new EarthMagneticUDF(IGRFLOS); }
+UDFBase* EarthMagneticUDF::makeIGRFLONG(const std::string&) { return new EarthMagneticUDF(IGRFLONG); }
 
 void EarthMagneticUDF::setup(const Table&, const TaQLStyle&) {
   if (operands().size() < 1) {

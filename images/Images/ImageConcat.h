@@ -35,6 +35,8 @@
 #include <casacore/lattices/Lattices/LatticeConcat.h>
 #include <casacore/images/Images/ImageInterface.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -127,7 +129,7 @@ class ImageConcat : public ImageInterface<T> {
 
   // Construct the object from a Json file with the given name.
   // This constructor is usually called by ImageOpener::openImageConcat.
-  ImageConcat(const JsonKVMap&, const String& fileName);
+  ImageConcat(const JsonKVMap&, const std::string& fileName);
 
   // Default constructor, Sets the concatenation axis to 0
   ImageConcat();
@@ -147,7 +149,7 @@ class ImageConcat : public ImageInterface<T> {
   // Save the image in file 'image.concat' in a directory with the given name.
   // An exception is thrown if such a directory or file already exists.
   // It can be opened by ImageOpener::openImage(Concat).
-  virtual void save(const String& fileName) const;
+  virtual void save(const std::string& fileName) const;
 
   // Replace the miscinfo in the ConcatImage, which writes the image.concat file.
   // It can fail if, e.g., the directory to write to is not writable.
@@ -159,7 +161,7 @@ class ImageConcat : public ImageInterface<T> {
   virtual bool setImageInfo(const ImageInfo& info);
 
   // Get the image type (returns name of derived class).
-  virtual String imageType() const;
+  virtual std::string imageType() const;
 
   // Is the lattice persistent and can it be loaded by other processes as well?
   virtual bool isPersistent() const;
@@ -207,7 +209,7 @@ class ImageConcat : public ImageInterface<T> {
   // Return the name of the current ImageInterface object.
   // If the object is persistent, it returns its file name.
   // Otherwise it returns the string "Concatenation :"
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // Has the object really a mask?
   virtual bool isMasked() const;
@@ -270,7 +272,7 @@ class ImageConcat : public ImageInterface<T> {
   bool warnAxisNames_p, warnAxisUnits_p, warnImageUnits_p;
   bool warnContig_p, warnRefPix_p, warnRefVal_p, warnInc_p, warnTab_p;
   bool isContig_p;
-  mutable String fileName_p;  // Empty if not persistent
+  mutable std::string fileName_p;  // Empty if not persistent
   Vector<bool> isImage_p;
   Vector<double> pixelValues_p;
   Vector<double> worldValues_p;

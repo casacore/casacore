@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/stdmap.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -70,21 +72,21 @@ class TaQLStyle {
   // Set the style according to the (case-insensitive) value.
   // Possible values are Glish, Python, Base0, Base1, FortranOrder, Corder,
   // InclEnd, and ExclEnd.
-  void set(const String& value);
+  void set(const std::string& value);
 
   // Define a UDF library name synonym.
   // The synonym name is always converted to lowercase because TaQL always
   // uses lowercase to lookup functions. The library name kept as is making
   // it possible to use a library containing uppercase characters.
   // If the synonym already exists, it is redefined.
-  void defineSynonym(const String& synonym, const String& udfLibName);
+  void defineSynonym(const std::string& synonym, const std::string& udfLibName);
 
   // Set a synonym using a command like 'synonym = udflibname'.
-  void defineSynonym(const String& command);
+  void defineSynonym(const std::string& command);
 
   // Find the UDF library name belonging to a synonym.
   // If undefined, the synonym itself is returned.
-  String findSynonym(const String& synonym) const;
+  std::string findSynonym(const std::string& synonym) const;
 
   // Get the various style values.
   // <group>
@@ -111,7 +113,7 @@ class TaQLStyle {
   bool itsCOrder;
   bool itsDoTiming;
   bool itsDoTracing;
-  std::map<String, String> itsUDFLibNameMap;
+  std::map<std::string, std::string> itsUDFLibNameMap;
 };
 
 }  // namespace casacore

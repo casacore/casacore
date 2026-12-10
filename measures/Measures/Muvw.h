@@ -33,6 +33,8 @@
 #include <casacore/measures/Measures/MeasRef.h>
 #include <casacore/casa/Quanta/MVuvw.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -198,8 +200,8 @@ class Muvw : public MeasBase<MVuvw, MeasRef<Muvw>> {
   // # General Member Functions
   //  Tell me your type
   //  <group>
-  virtual const String &tellMe() const;
-  static const String &showMe();
+  virtual const std::string &tellMe() const;
+  static const std::string &showMe();
   static void assure(const Measure &in);
   // </group>
   // Translate reference code. The uInt version has a check for valid codes
@@ -209,27 +211,27 @@ class Muvw : public MeasBase<MVuvw, MeasRef<Muvw>> {
   // </thrown>
   // <group>
   static Muvw::Types castType(unsigned int tp);
-  static const String &showType(Muvw::Types tp);
-  static const String &showType(unsigned int tp);
+  static const std::string &showType(Muvw::Types tp);
+  static const std::string &showType(unsigned int tp);
   // </group>
   // Translate string to reference code
   // <group>
-  static bool getType(Muvw::Types &tp, const String &in);
-  bool giveMe(Muvw::Ref &mr, const String &in);
+  static bool getType(Muvw::Types &tp, const std::string &in);
+  bool giveMe(Muvw::Ref &mr, const std::string &in);
   // </group>
   // Set the offset in the reference (false if non-matching Measure)
   virtual bool setOffset(const Measure &in);
   // Set the reference type to the specified String. false if illegal
   // string, reference set to DEFAULT.
-  virtual bool setRefString(const String &in);
+  virtual bool setRefString(const std::string &in);
   // Get the default reference type
-  virtual const String &getDefaultType() const;
+  virtual const std::string &getDefaultType() const;
   // Get a list of all known reference codes. nall returns the number in list,
   // nextra the number of specials (like planets) that should be at
   // end of list). typ returns the list of corresponding types.
   // <group>
-  virtual const String *allTypes(int &nall, int &nextra, const unsigned int *&typ) const;
-  static const String *allMyTypes(int &nall, int &nextra, const unsigned int *&typ);
+  virtual const std::string *allTypes(int &nall, int &nextra, const unsigned int *&typ) const;
+  static const std::string *allMyTypes(int &nall, int &nextra, const unsigned int *&typ);
   // </group>
   // Check if all internal tables of types (both enum and String) are
   // complete and correct. This function is called automatically if and when
@@ -247,7 +249,7 @@ class Muvw : public MeasBase<MVuvw, MeasRef<Muvw>> {
   static MDirection::Types toDirType(const Muvw::Types in);
   // </group>
   // Get the reference type (for records, including codes like R_)
-  virtual String getRefString() const;
+  virtual std::string getRefString() const;
 
   // Get Measure data
   // <group>

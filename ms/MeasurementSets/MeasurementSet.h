@@ -47,6 +47,7 @@
 #include <casacore/ms/MeasurementSets/MSSysCal.h>
 #include <casacore/ms/MeasurementSets/MSWeather.h>
 #include <set>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -286,16 +287,16 @@ class MeasurementSet : public MSTable<MSMainEnums>, public MSMainEnums {
   // </thrown>
   // <group name=tableLikeConstructors>
 
-  MeasurementSet(const String& tableName, TableOption = Table::Old);
-  MeasurementSet(const String& tableName, const TableLock& lockOptions, TableOption = Table::Old);
+  MeasurementSet(const std::string& tableName, TableOption = Table::Old);
+  MeasurementSet(const std::string& tableName, const TableLock& lockOptions, TableOption = Table::Old);
 
-  MeasurementSet(const String& tableName, const TableLock& lockOptions, bool doNotLockSubtables,
+  MeasurementSet(const std::string& tableName, const TableLock& lockOptions, bool doNotLockSubtables,
                  TableOption = Table::Old);
   // Allows keeping subtables unlocked/read-locked independent of lock
   // mode of main table.
 
-  MeasurementSet(const String& tableName, const String& tableDescName, TableOption = Table::Old);
-  MeasurementSet(const String& tableName, const String& tableDescName, const TableLock& lockOptions,
+  MeasurementSet(const std::string& tableName, const std::string& tableDescName, TableOption = Table::Old);
+  MeasurementSet(const std::string& tableName, const std::string& tableDescName, const TableLock& lockOptions,
                  TableOption = Table::Old);
   MeasurementSet(SetupNewTable& newTab, rownr_t nrrow = 0, bool initialize = false);
   MeasurementSet(SetupNewTable& newTab, const TableLock& lockOptions, rownr_t nrrow = 0,
@@ -331,8 +332,8 @@ class MeasurementSet : public MSTable<MSMainEnums>, public MSMainEnums {
   // model visibilities are stored as new DATA columns in an MS which
   // references the raw MS for the other columns. Except for these special
   // cases, the use of this function will be rare.
-  MeasurementSet referenceCopy(const String& newTableName,
-                               const Block<String>& writableColumns) const;
+  MeasurementSet referenceCopy(const std::string& newTableName,
+                               const Block<std::string>& writableColumns) const;
 
   // Converts the MS to make the specified set of subtables memory resident.
   void setMemoryResidentSubtables(const MrsEligibility& mrsEligibility);
@@ -340,23 +341,23 @@ class MeasurementSet : public MSTable<MSMainEnums>, public MSMainEnums {
   // Return the name of each of the subtables. This should be used by the
   // filler to create the subtables in the correct location.
   // <group>
-  String antennaTableName() const;
-  String dataDescriptionTableName() const;
-  String dopplerTableName() const;
-  String feedTableName() const;
-  String fieldTableName() const;
-  String flagCmdTableName() const;
-  String freqOffsetTableName() const;
-  String historyTableName() const;
-  String observationTableName() const;
-  String pointingTableName() const;
-  String polarizationTableName() const;
-  String processorTableName() const;
-  String sourceTableName() const;
-  String spectralWindowTableName() const;
-  String stateTableName() const;
-  String sysCalTableName() const;
-  String weatherTableName() const;
+  std::string antennaTableName() const;
+  std::string dataDescriptionTableName() const;
+  std::string dopplerTableName() const;
+  std::string feedTableName() const;
+  std::string fieldTableName() const;
+  std::string flagCmdTableName() const;
+  std::string freqOffsetTableName() const;
+  std::string historyTableName() const;
+  std::string observationTableName() const;
+  std::string pointingTableName() const;
+  std::string polarizationTableName() const;
+  std::string processorTableName() const;
+  std::string sourceTableName() const;
+  std::string spectralWindowTableName() const;
+  std::string stateTableName() const;
+  std::string sysCalTableName() const;
+  std::string weatherTableName() const;
   // </group>
 
   // Access functions for the subtables, using the MS-like interface for each
@@ -435,10 +436,10 @@ class MeasurementSet : public MSTable<MSMainEnums>, public MSMainEnums {
   void flush(bool sync = false);
 
   // Return a record of the indices that the msselection selection selected
-  Record msseltoindex(const String& spw = "", const String& field = "", const String& baseline = "",
-                      const String& time = "", const String& scan = "", const String& uvrange = "",
-                      const String& observation = "", const String& poln = "",
-                      const String& taql = "");
+  Record msseltoindex(const std::string& spw = "", const std::string& field = "", const std::string& baseline = "",
+                      const std::string& time = "", const std::string& scan = "", const std::string& uvrange = "",
+                      const std::string& observation = "", const std::string& poln = "",
+                      const std::string& taql = "");
 
  protected:
   // Clears all of the subtable components of this object (i.e., set to
@@ -453,13 +454,13 @@ class MeasurementSet : public MSTable<MSMainEnums>, public MSMainEnums {
   void copySubtables(const MeasurementSet& other);
 
   // Returns true if the named subtable is eligible for memory residency.
-  bool isEligibleForMemoryResidency(const String& subtableName) const;
+  bool isEligibleForMemoryResidency(const std::string& subtableName) const;
 
   // Opens all of the eligible subtables in memory resident form
   void openMrSubtables();
 
   // The top level name for MRS related CASARC settings
-  static String getMrsAipsRcBase() { return "MemoryResidentSubtables"; }
+  static std::string getMrsAipsRcBase() { return "MemoryResidentSubtables"; }
 
  private:
   // temporary function to add the CATEGORY keyword to the FLAG_CATEGORY
@@ -477,11 +478,11 @@ class MeasurementSet : public MSTable<MSMainEnums>, public MSMainEnums {
 
   // Opens a single subtable as memory resident (if permitted).
   template <typename Subtable>
-  void openMrSubtable(Subtable& subtable, const String& subtableName);
+  void openMrSubtable(Subtable& subtable, const std::string& subtableName);
 
   // Opens a single subtable if not present in MS object but defined in on-disk MS
   template <typename Subtable>
-  void openSubtable(Subtable& subtable, const String& subtableName, bool useLock);
+  void openSubtable(Subtable& subtable, const std::string& subtableName, bool useLock);
 
   // keep references to the subtables
   MSAntenna antenna_p;

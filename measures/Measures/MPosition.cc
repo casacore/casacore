@@ -30,6 +30,8 @@
 #include <casacore/measures/Measures/MPosition.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -88,10 +90,10 @@ MPosition::~MPosition() {}
 
 // # Member functions
 
-const String &MPosition::tellMe() const { return MPosition::showMe(); }
+const std::string &MPosition::tellMe() const { return MPosition::showMe(); }
 
-const String &MPosition::showMe() {
-  static const String name("Position");
+const std::string &MPosition::showMe() {
+  static const std::string name("Position");
   return name;
 }
 
@@ -101,10 +103,10 @@ void MPosition::assure(const Measure &in) {
   }
 }
 
-const String *MPosition::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
+const std::string *MPosition::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 2;
   static const int N_extra = 0;
-  static const String tname[N_name] = {"ITRF", "WGS84"};
+  static const std::string tname[N_name] = {"ITRF", "WGS84"};
 
   static const unsigned int oname[N_name] = {MPosition::ITRF, MPosition::WGS84};
 
@@ -115,7 +117,7 @@ const String *MPosition::allMyTypes(int &nall, int &nextra, const unsigned int *
   return tname;
 }
 
-const String *MPosition::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *MPosition::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
   return MPosition::allMyTypes(nall, nextra, typ);
 }
 
@@ -128,7 +130,7 @@ void MPosition::checkMyTypes() {
     first = false;
     int nall, nex;
     const unsigned int *typ;
-    const String *const tps = MPosition::allMyTypes(nall, nex, typ);
+    const std::string *const tps = MPosition::allMyTypes(nall, nex, typ);
     MPosition::Types tp;
     for (int i = 0; i < nall; i++) {
       AlwaysAssert(MPosition::getType(tp, MPosition::showType(typ[i])) && tp == int(typ[i]) &&
@@ -147,21 +149,21 @@ MPosition::Types MPosition::castType(unsigned int tp) {
   return static_cast<MPosition::Types>(tp);
 }
 
-const String &MPosition::showType(MPosition::Types tp) {
-  static const String tname[MPosition::N_Types] = {"ITRF", "WGS84"};
+const std::string &MPosition::showType(MPosition::Types tp) {
+  static const std::string tname[MPosition::N_Types] = {"ITRF", "WGS84"};
 
   MPosition::checkMyTypes();
   return tname[tp];
 }
 
-const String &MPosition::showType(unsigned int tp) {
+const std::string &MPosition::showType(unsigned int tp) {
   return MPosition::showType(MPosition::castType(tp));
 }
 
-bool MPosition::getType(MPosition::Types &tp, const String &in) {
+bool MPosition::getType(MPosition::Types &tp, const std::string &in) {
   const unsigned int *oname;
   int nall, nex;
-  const String *tname = MPosition::allMyTypes(nall, nex, oname);
+  const std::string *tname = MPosition::allMyTypes(nall, nex, oname);
 
   int i = Measure::giveMe(in, nall, tname);
 
@@ -172,7 +174,7 @@ bool MPosition::getType(MPosition::Types &tp, const String &in) {
   return true;
 }
 
-MPosition::Types MPosition::getType(const String &in) {
+MPosition::Types MPosition::getType(const std::string &in) {
   Types myType;
   if (!getType(myType, in)) {
     throw AipsError("MPosition::Types: Unrecognized type string " + in);
@@ -180,7 +182,7 @@ MPosition::Types MPosition::getType(const String &in) {
   return myType;
 }
 
-bool MPosition::giveMe(MPosition::Ref &mr, const String &in) {
+bool MPosition::giveMe(MPosition::Ref &mr, const std::string &in) {
   MPosition::Types tp;
   if (MPosition::getType(tp, in))
     mr = MPosition::Ref(tp);
@@ -197,7 +199,7 @@ bool MPosition::setOffset(const Measure &in) {
   return true;
 }
 
-bool MPosition::setRefString(const String &in) {
+bool MPosition::setRefString(const std::string &in) {
   MPosition::Types tp;
   if (MPosition::getType(tp, in)) {
     ref.setType(tp);
@@ -207,9 +209,9 @@ bool MPosition::setRefString(const String &in) {
   return false;
 }
 
-const String &MPosition::getDefaultType() const { return MPosition::showType(MPosition::DEFAULT); }
+const std::string &MPosition::getDefaultType() const { return MPosition::showType(MPosition::DEFAULT); }
 
-String MPosition::getRefString() const { return MPosition::showType(ref.getType()); }
+std::string MPosition::getRefString() const { return MPosition::showType(ref.getType()); }
 
 Quantum<Vector<double>> MPosition::get(const Unit &inunit) const {
   return Quantum<Vector<double>>(data.getValue(), "m").get(inunit);

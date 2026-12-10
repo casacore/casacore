@@ -26,11 +26,13 @@
 #include <casacore/tables/DataMan/MemoryStMan.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MemoryStMan::MemoryStMan() : MSMBase() {}
 
-MemoryStMan::MemoryStMan(const String& storageManagerName) : MSMBase(storageManagerName) {}
+MemoryStMan::MemoryStMan(const std::string& storageManagerName) : MSMBase(storageManagerName) {}
 
 MemoryStMan::~MemoryStMan() {}
 

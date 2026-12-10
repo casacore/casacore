@@ -35,6 +35,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/stdvector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -42,7 +44,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // # Operators
 template <class T>
 T CompiledFunction<T>::eval(typename Function<T>::FunctionArg x) const {
-  String error_p = "";
+  std::string error_p = "";
   T res(0);
   if (!this->functionPtr_p) {
     error_p = "No CompiledFunction specified";
@@ -237,7 +239,7 @@ T CompiledFunction<T>::eval(typename Function<T>::FunctionArg x) const {
         exec_p.back() = T(0);
         break;
       default:
-        error_p = String("Unknown execution code '") + pos->name + "': programming error";
+        error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
         break;
     }
   }

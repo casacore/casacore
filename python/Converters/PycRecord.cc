@@ -28,6 +28,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <boost/python/object.hpp>
 
+#include <string>
+
 namespace casacore {
 namespace python {
 
@@ -69,7 +71,7 @@ Record casa_record_from_python::makeRecord(PyObject* obj_ptr) {
     if (PyErr_Occurred()) throw_error_already_set();
     if (!py_elem_hdl.get()) break;  // end of iteration
     object py_elem_key(py_elem_hdl);
-    result.defineFromValueHolder(extract<String>(py_elem_key)(),
+    result.defineFromValueHolder(extract<std::string>(py_elem_key)(),
                                  casa_value_from_python::makeValueHolder(d.get(py_elem_key).ptr()));
   }
   return result;

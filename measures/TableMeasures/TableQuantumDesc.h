@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -136,7 +138,7 @@ class Unit;
 //      // the quanta values stored here
 //      ScalarColumnDesc<Double> scd("QuantumCol");
 //      // a String column for the Units
-//      ScalarColumnDesc<String> scd("QuantumUnitCol");
+//      ScalarColumnDesc<std::string> scd("QuantumUnitCol");
 //      ...
 //      TableQuantumDesc tqd(td, "QuantumCol", "QuantumUnitCol");
 // </srcblock>
@@ -158,7 +160,7 @@ class Unit;
 //      // for the Quanta values
 //      ArrayColumnDesc<Double> scd("ArrayQuantumCol");
 //      // per row storage of units
-//      ScalarColumnDesc<String> scd("QuantumUnitCol");
+//      ScalarColumnDesc<std::string> scd("QuantumUnitCol");
 //      ...
 //      TableQuantumDesc tqd(td, "ArrayQuantumCol", "QuantumUnitCol");
 // </srcblock>
@@ -169,7 +171,7 @@ class Unit;
 //      // for Quanta values
 //      ArrayColumnDesc<Double> scd("ArrayQuantumCol");
 //      // per element storage of Units
-//      ArrayColumnDesc<String> scd("ArrayUnitCol");
+//      ArrayColumnDesc<std::string> scd("ArrayUnitCol");
 //      ...
 //      TableQuantumDesc tqd(td, "ArrayQuantumCol", "ArrayUnitCol");
 // </srcblock>
@@ -201,9 +203,9 @@ class Unit;
 //     // The QuantumArray column has variable units.  A string is needed
 //     // for these.  This could be done in two ways depending on what is
 //     // wanted.  Units can vary per element of array per row or
-//     // just per row.  In the first instance an ArrayColumn<String> would be
+//     // just per row.  In the first instance an ArrayColumn<std::string> would be
 //     // require.  Here we want to vary units only per row.
-//     ScalarColumnDesc<String> tcdUnits("VarQuantUnits", "Quantum units");
+//     ScalarColumnDesc<std::string> tcdUnits("VarQuantUnits", "Quantum units");
 //
 //     // Add the columns to the Table Descriptor
 //     td.addColumn(tcdQplx);
@@ -264,19 +266,19 @@ class TableQuantumDesc {
   // Constructs a Quantum column descriptor with null units (Unit == "").
   // The column should have already been added to the TableDesc.
   // An exception is thrown if the column doesn't exist.
-  TableQuantumDesc(const TableDesc& td, const String& column);
+  TableQuantumDesc(const TableDesc& td, const std::string& column);
 
   // Constructs a Quantum column descriptor with the specified Quantum unit.
   // The column should have already been added to the TableDesc.
   // An exception is thrown if the column doesn't exist.
-  TableQuantumDesc(const TableDesc& td, const String& column, const Unit&);
+  TableQuantumDesc(const TableDesc& td, const std::string& column, const Unit&);
 
   // Constructs a Quantum column descriptor with the specified Quantum units.
   // The column should have already been added to the TableDesc.
   // An exception is thrown if the column doesn't exist.
   // <group>
-  TableQuantumDesc(const TableDesc& td, const String& column, const Vector<String>& unitNames);
-  TableQuantumDesc(const TableDesc& td, const String& column, const Vector<Unit>&);
+  TableQuantumDesc(const TableDesc& td, const std::string& column, const Vector<std::string>& unitNames);
+  TableQuantumDesc(const TableDesc& td, const std::string& column, const Vector<Unit>&);
   // </group>
 
   // Constructs a Quantum column descriptor with variable units stored in
@@ -285,8 +287,8 @@ class TableQuantumDesc {
   // # Note that the Char* constructor is needed, otherwise the compiler
   // # cannot choose between String and Unit.
   //<group>
-  TableQuantumDesc(const TableDesc& td, const String& column, const String& unitCol);
-  TableQuantumDesc(const TableDesc& td, const String& column, const char* unitCol);
+  TableQuantumDesc(const TableDesc& td, const std::string& column, const std::string& unitCol);
+  TableQuantumDesc(const TableDesc& td, const std::string& column, const char* unitCol);
   //</group>
 
   // Copy constructor (copy semantics).
@@ -295,7 +297,7 @@ class TableQuantumDesc {
   ~TableQuantumDesc();
 
   // Reconstructs a previously constructed TableQuantumDesc.
-  static TableQuantumDesc* reconstruct(const TableDesc& td, const String& column);
+  static TableQuantumDesc* reconstruct(const TableDesc& td, const std::string& column);
 
   // Assignment.
   TableQuantumDesc& operator=(const TableQuantumDesc& that);
@@ -303,17 +305,17 @@ class TableQuantumDesc {
   // Returns the Quantum column descriptor's units.  A empty vector is
   // returned if units have not been specified.  This could be because the null
   // unit constructor was used or because the units are variable.
-  const Vector<String>& getUnits() const { return itsUnitsName; }
+  const Vector<std::string>& getUnits() const { return itsUnitsName; }
 
   // Returns true if descriptor set for variable units (one per row)
   bool isUnitVariable() const { return (!itsUnitsColName.empty()); }
 
   // Returns the name of the quantum column.
-  const String& columnName() const { return itsColName; }
+  const std::string& columnName() const { return itsColName; }
 
   // Returns the name of the units column (an empty String is returned
   // if the units are not variable).
-  const String& unitColumnName() const { return itsUnitsColName; }
+  const std::string& unitColumnName() const { return itsUnitsColName; }
 
   // Makes the TableQuantumDesc persistent (updates the Table Descriptor).
   // <group>
@@ -326,11 +328,11 @@ class TableQuantumDesc {
 
  private:
   // Name of column which stores the Quantum's values.
-  String itsColName;
+  std::string itsColName;
   // The Quantum's unit as a string.
-  Vector<String> itsUnitsName;
+  Vector<std::string> itsUnitsName;
   // Name of units column if units are variable.
-  String itsUnitsColName;
+  std::string itsUnitsColName;
 
   // Write the actual keywords.
   void writeKeys(TableRecord& columnKeyset);

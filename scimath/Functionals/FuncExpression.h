@@ -33,6 +33,8 @@
 #include <casacore/casa/stdvector.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 // # Forward Declarations
 #include <casacore/casa/iosfwd.h>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -59,8 +61,8 @@ class MUString;
 // can be used in all places where Functions can be used (like in the
 // linear and non-linear <linkto module=Fitting>Fitting</linkto> classes.
 //
-// An expression is created by either supplying a <src>String</src> to a
-// constructor, or be setting a <src>String</src>.
+// An expression is created by either supplying a <src>std::string</src> to a
+// constructor, or be setting a <src>std::string</src>.
 // </synopsis>
 //
 // <example>
@@ -86,7 +88,7 @@ class FuncExpression {
   //  Construct an empty executable expression
   FuncExpression();
   // Construct an executable expression from the given string
-  explicit FuncExpression(const String &prog);
+  explicit FuncExpression(const std::string &prog);
   // Make this object a (deep) copy of other.
   FuncExpression(const FuncExpression &other);
   // Make this object a (deep) copy of other.
@@ -97,9 +99,9 @@ class FuncExpression {
 
   // # Member functions
   //  Create an executable program
-  bool create(const String &prog);
+  bool create(const std::string &prog);
   // Get the current error message
-  const String &errorMessage() { return error_p; }
+  const std::string &errorMessage() { return error_p; }
   // Get the executable program
   const vector<FuncExprData::ExprOperator> &getCode() const;
   // Get the number of parameters in executable program
@@ -120,7 +122,7 @@ class FuncExpression {
   //  The expression data /// later into a singleton
   FuncExprData exd;
   // The latest error message
-  mutable String error_p;
+  mutable std::string error_p;
   // The executable code stack (a vector, since it is a re-usable stack)
   vector<FuncExprData::ExprOperator> code_p;
   // The reverse Polish work stack (a vector, since deque did not work on gcc)

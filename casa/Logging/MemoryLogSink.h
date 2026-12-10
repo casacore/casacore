@@ -32,6 +32,8 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -90,26 +92,26 @@ class MemoryLogSink : public LogSinkInterface {
   // Get given part of the i-th message from the sink.
   // <group>
   virtual double getTime(unsigned int i) const;
-  virtual String getPriority(unsigned int i) const;
-  virtual String getMessage(unsigned int i) const;
-  virtual String getLocation(unsigned int i) const;
-  virtual String getObjectID(unsigned int i) const;
+  virtual std::string getPriority(unsigned int i) const;
+  virtual std::string getMessage(unsigned int i) const;
+  virtual std::string getLocation(unsigned int i) const;
+  virtual std::string getObjectID(unsigned int i) const;
   // </group>
 
   // If the message passes the filter, write it to memory
   virtual bool postLocally(const LogMessage& message);
 
   // Write a message (usually from another logsink) into the local one.
-  virtual void writeLocally(double time, const String& message, const String& priority,
-                            const String& location, const String& objectID);
+  virtual void writeLocally(double time, const std::string& message, const std::string& priority,
+                            const std::string& location, const std::string& objectID);
 
   // Clear the local sink (i.e. remove all messages from it).
   virtual void clearLocally();
 
   // Returns the id for this class...
-  static String localId();
+  static std::string localId();
   // Returns the id of the LogSink in use...
-  String id() const;
+  std::string id() const;
 
  private:
   // Avoid duplicating code in copy ctor and assignment operator
@@ -121,10 +123,10 @@ class MemoryLogSink : public LogSinkInterface {
 
   unsigned int nmsg_p;
   Block<double> time_p;
-  Block<String> priority_p;
-  Block<String> message_p;
-  Block<String> location_p;
-  Block<String> objectID_p;
+  Block<std::string> priority_p;
+  Block<std::string> message_p;
+  Block<std::string> location_p;
+  Block<std::string> objectID_p;
 };
 
 }  // namespace casacore

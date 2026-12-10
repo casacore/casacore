@@ -32,6 +32,8 @@
 #include <casacore/images/Images/ImageExpr.h>
 #include <casacore/images/Images/ImageExprParse.h>
 
+#include <string>
+
 using namespace casacore;
 
 int main(int argc, const char* argv[]) {
@@ -49,12 +51,12 @@ int main(int argc, const char* argv[]) {
     inputs.readArguments(argc, argv);
 
     // Get and check the input specification.
-    String imgin(inputs.getString("in"));
+    std::string imgin(inputs.getString("in"));
     if (imgin.empty()) {
       throw AipsError(" an input Image or expression must be given");
     }
     // Get the output file name.
-    String outName(inputs.getString("out"));
+    std::string outName(inputs.getString("out"));
     if (outName.empty()) {
       outName = "/tmp/image.out";
     }
@@ -79,7 +81,7 @@ int main(int argc, const char* argv[]) {
       }
     } else {
       cout << "Copying '" << imgin << "' to '" << outName << "'" << endl;
-      ImageProxy img(imgin, String(), vector<ImageProxy>());
+      ImageProxy img(imgin, std::string(), vector<ImageProxy>());
       img.saveAs(outName, true, hdf5, true);
     }
   } catch (std::exception& x) {

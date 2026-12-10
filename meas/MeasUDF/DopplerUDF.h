@@ -31,6 +31,8 @@
 #include <casacore/meas/MeasUDF/DopplerEngine.h>
 #include <casacore/tables/TaQL/UDFBase.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -88,7 +90,7 @@ class DopplerUDF : public UDFBase {
   explicit DopplerUDF();
 
   // Function to create an object.
-  static UDFBase* makeDOPPLER(const String&);
+  static UDFBase* makeDOPPLER(const std::string&);
 
   // Setup the object.
   virtual void setup(const Table&, const TaQLStyle&);

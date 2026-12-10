@@ -62,6 +62,8 @@
 #include <wcslib/fitshdr.h>
 #include <wcslib/wcsconfig.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 bool FITSCoordinateUtil::toFITSHeader(RecordInterface& header, IPosition& shape,
@@ -73,7 +75,7 @@ bool FITSCoordinateUtil::toFITSHeader(RecordInterface& header, IPosition& shape,
   // Validation
 
   const int n = cSys.nWorldAxes();
-  String sprefix(1, prefix);
+  std::string sprefix(1, prefix);
   if (header.isDefined(sprefix + "rval") || header.isDefined(sprefix + "rpix") ||
       header.isDefined(sprefix + "delt") || header.isDefined(sprefix + "type") ||
       header.isDefined(sprefix + "unit")) {
@@ -150,7 +152,7 @@ bool FITSCoordinateUtil::toFITSHeader(RecordInterface& header, IPosition& shape,
 
   // change the units to degrees for the sky axes
 
-  Vector<String> units(coordsys.worldAxisUnits().copy());
+  Vector<std::string> units(coordsys.worldAxisUnits().copy());
   if (longAxis >= 0) units(longAxis) = "deg";
   if (latAxis >= 0) units(latAxis) = "deg";
 
@@ -184,7 +186,7 @@ bool FITSCoordinateUtil::toFITSHeader(RecordInterface& header, IPosition& shape,
   Vector<double> crval, crpix, cdelt, pvi_ma;
   // crota is deprecated for FITS output
   //	Vector<Double> crota;
-  Vector<String> ctype, cunit;
+  Vector<std::string> ctype, cunit;
   Matrix<double> pc;
   bool isNCP = false;
   if (!generateFITSKeywords(os, isNCP, longPole, latPole, crval, crpix, cdelt,
@@ -234,7 +236,7 @@ bool FITSCoordinateUtil::toFITSHeader(RecordInterface& header, IPosition& shape,
     const DirectionCoordinate& dCoord = coordsys.directionCoordinate(skyCoord);
     MDirection::Types radecsys = dCoord.directionType();
     double equinox = -1.0;
-    String radesys = "";
+    std::string radesys = "";
     switch (radecsys) {
       case MDirection::J2000:
         equinox = 2000.0;
@@ -320,7 +322,7 @@ bool FITSCoordinateUtil::toFITSHeader(RecordInterface& header, IPosition& shape,
       } else {
         ostringstream oss;
         oss << "pv" << theLatAxisNum + 1 << "_";  // numbers are start at 1 in WCS
-        String s(oss.str());
+        std::string s(oss.str());
 
         header.define(s, pvi_ma);
 
@@ -337,7 +339,7 @@ bool FITSCoordinateUtil::toFITSHeader(RecordInterface& header, IPosition& shape,
 
   // Write out the obsinfo
 
-  String error;
+  std::string error;
   bool ok = coordsys.obsInfo().toFITS(error, header);
   if (!ok) {
     os << LogIO::SEVERE << "Error converting ObsInfo: " << error << LogIO::POST;
@@ -380,9 +382,9 @@ bool FITSCoordinateUtil::generateFITSKeywords(
     LogIO&, bool& isNCP, double& longPole, double& latPole, Vector<double>& crval,
     Vector<double>& crpix, Vector<double>& cdelt,
     // Vector<Double>& crota,
-    Vector<double>& pvi_ma, Vector<String>& ctype, Vector<String>& cunit, Matrix<double>& pc,
+    Vector<double>& pvi_ma, Vector<std::string>& ctype, Vector<std::string>& cunit, Matrix<double>& pc,
     const CoordinateSystem& cSys, int skyCoord, int longAxis, int latAxis, int specAxis,
-    int stokesAxis, bool, double offset, const String&) const {
+    int stokesAxis, bool, double offset, const std::string&) const {
   const int n = cSys.nWorldAxes();
   crval = cSys.referenceValue();
   crpix = cSys.referencePixel() + offset;
@@ -390,7 +392,7 @@ bool FITSCoordinateUtil::generateFITSKeywords(
 
   // Generate FITS ctypes from DirectionCoordinate
 
-  Vector<String> cctype(2);
+  Vector<std::string> cctype(2);
   if (skyCoord >= 0) {
     const DirectionCoordinate dCoord = cSys.directionCoordinate(skyCoord);
 
@@ -456,7 +458,7 @@ bool FITSCoordinateUtil::generateFITSKeywords(
 }
 
 bool FITSCoordinateUtil::fromFITSHeader(int& stokesFITSValue, CoordinateSystem& cSys,
-                                        RecordInterface& recHeader, const Vector<String>& header,
+                                        RecordInterface& recHeader, const Vector<std::string>& header,
                                         const IPosition& shape, unsigned int which) const
 
 {
@@ -474,9 +476,9 @@ bool FITSCoordinateUtil::fromFITSHeader(int& stokesFITSValue, CoordinateSystem& 
 
   // Keep obsgeo-x,y,z because wcspih removes them, but they are needed
   // by ObsInfo.
-  vector<String> saveCards;
+  vector<std::string> saveCards;
   int nkeys = header.nelements();
-  String all;
+  std::string all;
   for (int i = 0; i < nkeys; i++) {
     if (header[i].substr(0, 7) == "OBSGEO-") {
       saveCards.push_back(header[i]);
@@ -580,7 +582,7 @@ bool FITSCoordinateUtil::fromFITSHeader(int& stokesFITSValue, CoordinateSystem& 
     for (int i = 0; i < nkeys; i++) {
       unsigned int pt = i * 80;
       char* pChar3 = &pChar2[pt];
-      String s(pChar3, 80);
+      std::string s(pChar3, 80);
       cerr << s << endl;
     }
     cerr << endl;
@@ -615,9 +617,9 @@ bool FITSCoordinateUtil::fromFITSHeader(int& stokesFITSValue, CoordinateSystem& 
   // Add the saved OBSGEO keywords.
   // This is a bit tricky because pChar2 is in fact the char* of String 'all'.
   // So make a new string and add them to it.
-  String newHdr;
+  std::string newHdr;
   if (saveCards.size() > 0) {
-    newHdr = String(pChar2);
+    newHdr = std::string(pChar2);
     for (unsigned int i = 0; i < saveCards.size(); ++i) {
       newHdr.append(saveCards[i]);
     }
@@ -648,12 +650,12 @@ bool FITSCoordinateUtil::fromFITSHeader(int& stokesFITSValue, CoordinateSystem& 
   //  unitifx:  fixes non-standard units
 
   //
-  Vector<String> wcsNames(NWCSFIX);
-  wcsNames(DATFIX) = String("datfix");
-  wcsNames(UNITFIX) = String("unitfix");
-  wcsNames(CELFIX) = String("celfix");
-  wcsNames(SPCFIX) = String("spcfix");
-  wcsNames(CYLFIX) = String("cylfix");
+  Vector<std::string> wcsNames(NWCSFIX);
+  wcsNames(DATFIX) = std::string("datfix");
+  wcsNames(UNITFIX) = std::string("unitfix");
+  wcsNames(CELFIX) = std::string("celfix");
+  wcsNames(SPCFIX) = std::string("spcfix");
+  wcsNames(CYLFIX) = std::string("cylfix");
   //
   int stat[NWCSFIX];
   ctrl = 7;  // Do all unsafe unit corrections
@@ -680,7 +682,7 @@ bool FITSCoordinateUtil::fromFITSHeader(int& stokesFITSValue, CoordinateSystem& 
 
       status = wcsvfree(&nwcs, &wcsPtr);
       if (status != 0) {
-        String errmsg = "wcs memory deallocation error: ";
+        std::string errmsg = "wcs memory deallocation error: ";
         os << errmsg << LogIO::EXCEPTION;
       }
       //
@@ -740,7 +742,7 @@ bool FITSCoordinateUtil::fromFITSHeader(int& stokesFITSValue, CoordinateSystem& 
 
   status = wcsvfree(&nwcs, &wcsPtr);
   if (status != 0) {
-    String errmsg = "wcs memory deallocation error: ";
+    std::string errmsg = "wcs memory deallocation error: ";
     os << errmsg << LogIO::EXCEPTION;
   }
 
@@ -826,7 +828,7 @@ bool FITSCoordinateUtil::addDirectionCoordinate(CoordinateSystem& cSys, Vector<i
     // Extract Direction system
 
     MDirection::Types dirSystem;
-    String errMsg;
+    std::string errMsg;
     if (!directionSystemFromWCS(os, dirSystem, errMsg, wcsDest)) {
       os << LogIO::WARN << errMsg << LogIO::POST;
       ok = false;
@@ -948,7 +950,7 @@ bool FITSCoordinateUtil::addStokesCoordinate(CoordinateSystem& cSys, int& stokes
     Vector<int> stokes(1);
     stokes = 1;
     StokesCoordinate c(stokes);  // No default constructor
-    String errMsg;
+    std::string errMsg;
     if (stokesCoordinateFromWCS(os, c, stokesFITSValue, errMsg, wcsDest, stokesAxisShape,
                                 warnStokes)) {
       cSys.addCoordinate(c);
@@ -985,12 +987,12 @@ bool FITSCoordinateUtil::addSpectralCoordinate(CoordinateSystem& cSys, int& spec
 
   // See if we found the axis
   if (ok && nsub == 1) {
-    String errMsg;
+    std::string errMsg;
 
     // throws exception if wcsset() fails
     setWCS(wcsDest);
 
-    String cType = wcsDest.ctype[0];
+    std::string cType = wcsDest.ctype[0];
 
     if (StringContains(cType, "WAVE") || StringContains(cType, "AWAV")) {
       if (nc == 0) {
@@ -1017,7 +1019,7 @@ bool FITSCoordinateUtil::addSpectralCoordinate(CoordinateSystem& cSys, int& spec
       // cout << "crval " << cRval << " crpix " << cRpix << " pc " << cPc << " cdelt " << cDelt <<
       // endl;
 
-      String waveUnit = String(wcsDest.cunit[0]);
+      std::string waveUnit = std::string(wcsDest.cunit[0]);
       double restFrequency = wcs.restfrq;
       if (restFrequency == 0.) {
         if (wcs.restwav != 0.) {
@@ -1085,7 +1087,7 @@ bool FITSCoordinateUtil::addSpectralCoordinate(CoordinateSystem& cSys, int& spec
       // cout << "crval " << cRval << " crpix " << cRpix << " pc " << cPc << " cdelt " << cDelt <<
       // endl; cout << "restfrq " << restFrequency << " cunit " << String(wcsDest.cunit[0]) << endl;
 
-      Unit uCunit(String(wcsDest.cunit[0]));
+      Unit uCunit(std::string(wcsDest.cunit[0]));
       Unit mps("m/s");
 
       for (unsigned int i = 0; i < nc; i++) {
@@ -1197,7 +1199,7 @@ bool FITSCoordinateUtil::addSpectralCoordinate(CoordinateSystem& cSys, int& spec
   return ok;
 }
 
-bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& type, String& errMsg,
+bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& type, std::string& errMsg,
                                                 const ::wcsprm& wcs) const {
   // Extract Equinox keyword
 
@@ -1217,25 +1219,25 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
   // Extract RADESYS keyword
 
   bool sysIsDefined = wcs.radesys[0] != '\0';
-  String raDecSys;
+  std::string raDecSys;
   if (sysIsDefined) {
-    String tt(wcs.radesys);
+    std::string tt(wcs.radesys);
     size_t i1 = tt.find_first_of(kExtendedWhiteSpaceCharacters);
     if (i1 == std::string::npos) i1 = tt.length();
-    raDecSys = String(tt.substr(0, i1));
+    raDecSys = std::string(tt.substr(0, i1));
   }
 
   // Extract CTYPEs (must exist)
 
-  String cTypeLon(wcs.ctype[0]);
-  String cTypeLat(wcs.ctype[1]);
+  std::string cTypeLon(wcs.ctype[0]);
+  std::string cTypeLat(wcs.ctype[1]);
   ToUpperCaseInPlace(cTypeLon);
   ToUpperCaseInPlace(cTypeLat);
 
   // See if we have xLON/xLAT pair
 
-  String cLon(cTypeLon.substr(0, 4));
-  String cLat(cTypeLat.substr(0, 4));
+  std::string cLon(cTypeLon.substr(0, 4));
+  std::string cLat(cTypeLat.substr(0, 4));
   ostringstream oss2;
   if (cLon == "GLON" && cLat == "GLAT") {
     // galactic coordinates
@@ -1260,11 +1262,11 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
     type = MDirection::SUPERGAL;
     return true;
   } else if (cLon == "HLON" && cLat == "HLAT") {
-    errMsg = String("Helioecliptic Coordinates are not supported");
+    errMsg = std::string("Helioecliptic Coordinates are not supported");
     return false;
   } else {
-    String cLon2(cTypeLon.substr(1, 3));
-    String cLat2(cTypeLat.substr(1, 3));
+    std::string cLon2(cTypeLon.substr(1, 3));
+    std::string cLat2(cTypeLat.substr(1, 3));
     if ((cLon2 == "LON" || cLat2 == "LAT") || (cLon2 == "LAT" || cLat2 == "LON")) {
       oss2 << cLon << " and " << cLat << " are unsupported LON/LAT types";
       errMsg = oss2.str();
@@ -1276,7 +1278,7 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
   // Since we have successfully constructed a celestial wcsprm object
   // we can assume the CTYPEs are correct
 
-  if (raDecSys == String("ICRS")) {
+  if (raDecSys == std::string("ICRS")) {
     if (!eqIsDefined || eqIs2000) {
       type = MDirection::ICRS;
       return true;
@@ -1285,7 +1287,7 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
       errMsg = oss2.str();
       return false;
     }
-  } else if (raDecSys == String("FK5")) {
+  } else if (raDecSys == std::string("FK5")) {
     if (!eqIsDefined || eqIs2000) {  // equinox always Julian for FK5
       type = MDirection::J2000;      // Needs
       return true;
@@ -1294,7 +1296,7 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
       errMsg = oss2.str();
       return false;
     }
-  } else if (raDecSys == String("FK4")) {
+  } else if (raDecSys == std::string("FK4")) {
     if (!eqIsDefined || eqIs1950) {  // equinox always Besellian for FK4
       type = MDirection::B1950;
       return true;
@@ -1306,7 +1308,7 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
       errMsg = oss2.str();
       return false;
     }
-  } else if (raDecSys == String("FK4-NO-E")) {
+  } else if (raDecSys == std::string("FK4-NO-E")) {
     if (!eqIsDefined || eqIs1950) {  // equinox always Besellian
       type = MDirection::B1950;
       return true;
@@ -1318,9 +1320,9 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
       errMsg = oss2.str();
       return false;
     }
-  } else if (raDecSys == String("GAPPT")) {
+  } else if (raDecSys == std::string("GAPPT")) {
     type = MDirection::APP;
-    errMsg = String("Direction system GAPPT is not supported");
+    errMsg = std::string("Direction system GAPPT is not supported");
     return false;
   } else {
     if (sysIsDefined) {
@@ -1347,11 +1349,11 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
     }
   }
   //
-  errMsg = String("FITSCoordinateUtil::directionSystemFromWCS - logic error");
+  errMsg = std::string("FITSCoordinateUtil::directionSystemFromWCS - logic error");
   return false;
 }
 
-bool FITSCoordinateUtil::frequencySystemFromWCS(LogIO& os, MFrequency::Types& type, String& errMsg,
+bool FITSCoordinateUtil::frequencySystemFromWCS(LogIO& os, MFrequency::Types& type, std::string& errMsg,
                                                 const ::wcsprm& wcs) const
 //
 // After running it through the wcsFixItUp function, I can assume that
@@ -1410,7 +1412,7 @@ bool FITSCoordinateUtil::frequencySystemFromWCS(LogIO& os, MFrequency::Types& ty
       return true;
     }
   }
-  String specSys(wcs.specsys);
+  std::string specSys(wcs.specsys);
   ToUpperCaseInPlace(specSys);
 
   // Extract system
@@ -1456,12 +1458,12 @@ bool FITSCoordinateUtil::frequencySystemFromWCS(LogIO& os, MFrequency::Types& ty
     return false;
   }
   //
-  errMsg = String("FITSCoordinateUtil::frequencySystemFromWCS - logic error");
+  errMsg = std::string("FITSCoordinateUtil::frequencySystemFromWCS - logic error");
   return false;
 }
 
 bool FITSCoordinateUtil::stokesCoordinateFromWCS(LogIO& os, StokesCoordinate& coord,
-                                                 int& stokesFITSValue, String& errMsg,
+                                                 int& stokesFITSValue, std::string& errMsg,
                                                  const ::wcsprm& wcs, unsigned int shape,
                                                  bool warnStokes) const {
   // For the StokesCoordinate, the shape is not separable from the coordinate
@@ -1548,12 +1550,12 @@ ObsInfo FITSCoordinateUtil::getObsInfo(LogIO& os, RecordInterface& header,
 
   // Observer and Telescope are in the FITS cards record.
 
-  Vector<String> error;
+  Vector<std::string> error;
   oi.fromFITS(error, header);
 
   // Now overwrite the date info from the wcs struct
 
-  String timeSysStr("UTC");
+  std::string timeSysStr("UTC");
   if (header.isDefined("timesys")) {
     Record subRec = header.asRecord("timesys");
     timeSysStr = subRec.asString("value");
@@ -1574,7 +1576,7 @@ ObsInfo FITSCoordinateUtil::getObsInfo(LogIO& os, RecordInterface& header,
     oi.setObsDate(dateObs);
   } else if (dateObsDefined) {
     //      String dateObsStr(wcs.dateobs[0]);
-    String dateObsStr(wcs.dateobs);
+    std::string dateObsStr(wcs.dateobs);
     MVTime time;
     if (FITSDateUtil::fromFITS(time, timeSystem, dateObsStr, timeSysStr)) {
       oi.setObsDate(MEpoch(time.get(), timeSystem));
@@ -1586,7 +1588,7 @@ ObsInfo FITSCoordinateUtil::getObsInfo(LogIO& os, RecordInterface& header,
 
   // Remove fields from record
 
-  Vector<String> cards = ObsInfo::keywordNamesFITS();
+  Vector<std::string> cards = ObsInfo::keywordNamesFITS();
   for (unsigned int i = 0; i < cards.nelements(); i++) {
     if (header.isDefined(cards(i))) header.removeField(cards[i]);
   }
@@ -1594,8 +1596,8 @@ ObsInfo FITSCoordinateUtil::getObsInfo(LogIO& os, RecordInterface& header,
   return oi;
 }
 
-Vector<String> FITSCoordinateUtil::cTypeFromDirection(bool& isNCP, const Projection& proj,
-                                                      const Vector<String>& axisNames,
+Vector<std::string> FITSCoordinateUtil::cTypeFromDirection(bool& isNCP, const Projection& proj,
+                                                      const Vector<std::string>& axisNames,
                                                       double refLat, bool printError) {
   //
   // RefLat in radians
@@ -1608,14 +1610,14 @@ Vector<String> FITSCoordinateUtil::cTypeFromDirection(bool& isNCP, const Project
   return cTypeFromDirection(proj, axisNames, printError);
 }
 
-Vector<String> FITSCoordinateUtil::cTypeFromDirection(const Projection& proj,
-                                                      const Vector<String>& axisNames,
+Vector<std::string> FITSCoordinateUtil::cTypeFromDirection(const Projection& proj,
+                                                      const Vector<std::string>& axisNames,
                                                       bool printError) {
   LogIO os(LogOrigin("FITSCoordinateUtil", "cTypeFromDirection", WHERE));
-  Vector<String> ctype(2);
+  Vector<std::string> ctype(2);
 
   for (unsigned int i = 0; i < 2; i++) {
-    String name = axisNames(i);
+    std::string name = axisNames(i);
     while (name.length() < 4) {
       name += "-";
     }
@@ -1741,7 +1743,7 @@ bool FITSCoordinateUtil::getCDFromHeader(Matrix<double>& cd, unsigned int n,
     for (unsigned int j = 0; j < n; j++) {
       ostringstream oss;
       oss << "cd" << j + 1 << "_" << i + 1;
-      String field(oss.str());
+      std::string field(oss.str());
       if (header.isDefined(field)) {
         header.get(field, cd(i, j));
       } else {
@@ -1755,7 +1757,7 @@ bool FITSCoordinateUtil::getCDFromHeader(Matrix<double>& cd, unsigned int n,
 
 void FITSCoordinateUtil::getPCFromHeader(LogIO& os, int& rotationAxis, Matrix<double>& pc,
                                          unsigned int n, const RecordInterface& header,
-                                         const String& sprefix) {
+                                         const std::string& sprefix) {
   if (header.isDefined("pc")) {
     // Unlikely to encounter this, as the current WCS papers
     // use the CD rather than PC matrix. The Casacore user binding
@@ -1867,7 +1869,7 @@ void FITSCoordinateUtil::cardsToRecord(LogIO& os, RecordInterface& rec, char* pH
   for (int i = 0; i < nCards; i++) {
     Record subRec;
     //
-    String name(keys[i].keyword);
+    std::string name(keys[i].keyword);
     ToLowerCaseInPlace(name);
     //
     int type = abs(keys[i].type);
@@ -1912,7 +1914,7 @@ void FITSCoordinateUtil::cardsToRecord(LogIO& os, RecordInterface& rec, char* pH
       }
       case 8:  // String
       {
-        String value(keys[i].keyvalue.s);
+        std::string value(keys[i].keyvalue.s);
         subRec.define("value", value);
         break;
       }
@@ -1930,9 +1932,9 @@ void FITSCoordinateUtil::cardsToRecord(LogIO& os, RecordInterface& rec, char* pH
     // Units are in inline comment in the form [m/s] (we strip the [])
 
     if (subRec.isDefined("value")) {
-      String comment(keys[i].comment);
+      std::string comment(keys[i].comment);
       if (keys[i].ulen > 0) {
-        String unit(comment, 1, keys[i].ulen - 2);
+        std::string unit(comment, 1, keys[i].ulen - 2);
         subRec.define("unit", unit);
       } else {
         subRec.define("comment", comment);
@@ -1961,7 +1963,7 @@ void FITSCoordinateUtil::fixCoordinate(Coordinate& c, LogIO& os) const {
   //
   const unsigned int n = cdelt.nelements();
   Coordinate::Type type = c.type();
-  String sType = c.showType();
+  std::string sType = c.showType();
   //
   for (unsigned int i = 0; i < n; i++) {
     if (casacore::near(cdelt(i), 0.0)) {

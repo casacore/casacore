@@ -28,6 +28,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 using namespace casacore;
 
 template <typename T>
@@ -50,7 +52,7 @@ void testDT(DataType dt, DataType arrdt, unsigned int sz, bool isC = false) {
 
 void testCompound() {
   // First test with a few scalars.
-  std::vector<String> names(3);
+  std::vector<std::string> names(3);
   std::vector<HDF5DataType> types(3);
   names[0] = "f1";
   names[1] = "f2";

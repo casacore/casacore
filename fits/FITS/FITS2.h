@@ -31,10 +31,10 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/fits/FITS/hdu.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-class String;  // Forward declaration
 
 //<summary> helper function for ReadFITS and WriteFITS</summary>
 // <reviewed reviewer="UNKNOWN" date="before2004/08/25" tests="" demos="">
@@ -46,9 +46,9 @@ class String;  // Forward declaration
 //<group name=ReadFITSin>
 template <class StorageType>
 void ReadFITSin(PrimaryArray<StorageType> &fitsdata, Array<float> &data, bool &ok,
-                String &ErrorMessage, String *unitName, Vector<String> *axisNames,
+                std::string &ErrorMessage, std::string *unitName, Vector<std::string> *axisNames,
                 Vector<float> *refPixel, Vector<float> *refLocation, Vector<float> *delta,
-                std::map<String, double> *keywords, String *objectName);
+                std::map<std::string, double> *keywords, std::string *objectName);
 //</group>
 
 }  // namespace casacore

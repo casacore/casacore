@@ -43,6 +43,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // test functions, all return the number of errors unless otherwise stated
 // test PredefinedColumns static functions in MeasurementSet
 
@@ -53,7 +55,7 @@ unsigned int tColumnStatics() {
   for (int i = 1; i < MS::NUMBER_PREDEFINED_COLUMNS; i++) {
     MS::PredefinedColumns pdcol = MS::PredefinedColumns(i);
     MS::columnDataType(pdcol);
-    String pdname = MS::columnName(pdcol);
+    std::string pdname = MS::columnName(pdcol);
     MS::PredefinedColumns pdtype = MS::columnType(pdname);
     if (pdtype != pdcol) {
       cerr << "Inconsistency found for column : " << pdname << std::endl;
@@ -70,11 +72,11 @@ unsigned int tColumnStatics() {
     }
 
     // this just tests that a comment exists (an exception will occur here if not)
-    String comment = MS::columnStandardComment(pdcol);
+    std::string comment = MS::columnStandardComment(pdcol);
     // this just tests that a UNIT exists (an exception will occur here if not)
-    String unit = MS::columnUnit(pdcol);
+    std::string unit = MS::columnUnit(pdcol);
     // this just tests that a MEASURE_TYPE exists (an exception will occur here if not)
-    String measureType = MS::columnMeasureType(pdcol);
+    std::string measureType = MS::columnMeasureType(pdcol);
   }
   return errCount;
 }
@@ -88,7 +90,7 @@ unsigned int tKeywordStatics() {
 
   for (unsigned int i = 1; i < MS::NUMBER_PREDEFINED_KEYWORDS; i++) {
     MS::PredefinedKeywords pdkey = MS::PredefinedKeywords(i);
-    String pdname = MS::keywordName(pdkey);
+    std::string pdname = MS::keywordName(pdkey);
     MS::PredefinedKeywords pdtype = MS::keywordType(pdname);
     // this MUST be valid and it must have the same value as pdkey
     if (pdtype != pdkey) {
@@ -100,7 +102,7 @@ unsigned int tKeywordStatics() {
     // this just tests that a dtype is available
     MS::keywordDataType(pdkey);
     // this just tests that a comment exists (an exception will occur here if not)
-    String comment = MS::keywordStandardComment(pdkey);
+    std::string comment = MS::keywordStandardComment(pdkey);
   }
 
   return errCount;
@@ -128,7 +130,7 @@ unsigned int tAddAllColumns() {
 
 // Test most of the non-static functions
 
-unsigned int tNonStatic(const String& sdmsName) {
+unsigned int tNonStatic(const std::string& sdmsName) {
   unsigned int errCount = 0;
 
   TableDesc td(MS::requiredTableDesc());
@@ -152,7 +154,7 @@ unsigned int tNonStatic(const String& sdmsName) {
   bool fnd = false;
   for (unsigned int i = 0; i < dminfo.nfields(); i++) {
     if (dminfo.subRecord(i).asString("TYPE") == "CompressFloat") {
-      Vector<String> vec = dminfo.subRecord(i).asArrayString("COLUMNS");
+      Vector<std::string> vec = dminfo.subRecord(i).asArrayString("COLUMNS");
       if (vec.nelements() == 1 && vec(0) == "FLOAT_DATA") {
         fnd = true;
       }
@@ -168,7 +170,7 @@ unsigned int tNonStatic(const String& sdmsName) {
   fnd = false;
   for (unsigned int i = 0; i < dminfo.nfields(); i++) {
     if (dminfo.subRecord(i).asString("TYPE") == "TiledShapeStMan") {
-      Vector<String> vec = dminfo.subRecord(i).asArrayString("COLUMNS");
+      Vector<std::string> vec = dminfo.subRecord(i).asArrayString("COLUMNS");
       if (vec.nelements() == 1 && vec(0) == "FLOAT_DATA_COMPRESSED") {
         fnd = true;
       }
@@ -275,7 +277,7 @@ unsigned int tNonStatic(const String& sdmsName) {
 
 // Test constructors not tested by tNonStatic()
 
-unsigned int tConstructors(const String& msName) {
+unsigned int tConstructors(const std::string& msName) {
   unsigned int errCount = 0;
   // test default constructor
   MeasurementSet tms0;
@@ -445,7 +447,7 @@ unsigned int tConstructors(const String& msName) {
 
 // test referenceCopy()
 
-unsigned int tReferenceCopy(const String& msName, const String& refMSName) {
+unsigned int tReferenceCopy(const std::string& msName, const std::string& refMSName) {
   unsigned int errCount = 0;
 
   // open an existing table (we need Update to be able to make a writeable
@@ -453,10 +455,10 @@ unsigned int tReferenceCopy(const String& msName, const String& refMSName) {
   MeasurementSet ms(msName, Table::Update);
   {
     // make a reference copy, making TIME writable and all others references
-    Block<String> writableColumn(1, MS::columnName(MS::TIME));
+    Block<std::string> writableColumn(1, MS::columnName(MS::TIME));
     // this also tests the assignment operator
     MeasurementSet refCopyMS = ms.referenceCopy(refMSName, writableColumn);
-    Vector<String> colNames(refCopyMS.tableDesc().columnNames());
+    Vector<std::string> colNames(refCopyMS.tableDesc().columnNames());
     // tests below will be useful when we can open the table with Old
     for (unsigned int i = 0; i < colNames.nelements(); i++) {
       if (refCopyMS.isColumnWritable(colNames(i))) {
@@ -483,7 +485,7 @@ unsigned int tReferenceCopy(const String& msName, const String& refMSName) {
 
 // test null MS
 
-unsigned int tNullMS(const String& msName) {
+unsigned int tNullMS(const std::string& msName) {
   unsigned int errCount = 0;
   {
     // Test construction and destruction of null MS.
@@ -561,7 +563,7 @@ unsigned int tSetupNewTabError() {
   return errCount;
 }
 
-unsigned int tDestructorError(const String& sdmsName) {
+unsigned int tDestructorError(const std::string& sdmsName) {
   unsigned int errCount = 0;
 
   bool thrown = false;
@@ -594,8 +596,8 @@ int main() {
     unsigned int errCount = 0;
     unsigned int newErrors;
 
-    String msName = "tMeasurementSet_tmp.Table";
-    String refMSName = "tMeasurementSet_tmp.Ref-Table";
+    std::string msName = "tMeasurementSet_tmp.Table";
+    std::string refMSName = "tMeasurementSet_tmp.Ref-Table";
 
     cout << "\nMS::PredefinedColumns - test of static functions ... ";
     newErrors = tColumnStatics();

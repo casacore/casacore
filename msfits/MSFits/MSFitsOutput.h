@@ -33,6 +33,8 @@
 
 #include <casacore/casa/aips.h>
 
+#include <string>
+
 namespace casacore {
 
 // # Forward Declarations
@@ -53,7 +55,7 @@ class MSFitsOutput {
   //  @param ms            input
   //  @param column        specifies which "data" column to write
   //                       ("observed", "calibrated", "model")
-  MSFitsOutput(const String& fitsfile, const MeasurementSet& ms, const String& column);
+  MSFitsOutput(const std::string& fitsfile, const MeasurementSet& ms, const std::string& column);
 
   //  @param startChan     1st channel
   //  @param nchan         # of channels
@@ -111,7 +113,7 @@ class MSFitsOutput {
   //  @param avgchan       average every N channels
   //  @param fieldNumber   field number
   //  @param overwrite     overwrite existing file?
-  static bool writeFitsFile(const String& fitsfile, const MeasurementSet& ms, const String& column,
+  static bool writeFitsFile(const std::string& fitsfile, const MeasurementSet& ms, const std::string& column,
                             int startchan = 0, int nchan = 1, int stepchan = 1,
                             bool writeSysCal = false, bool asMultiSource = false,
                             bool combineSpw = false, bool writeStation = false,
@@ -119,7 +121,7 @@ class MSFitsOutput {
                             int avgchan = 1, unsigned int fieldNumber = 0, bool overwrite = false);
 
  private:
-  const String _fitsfile, _column;
+  const std::string _fitsfile, _column;
   const MeasurementSet _ms;
   int _startChan, _nchan, _stepChan, _avgChan;
   bool _writeSysCal, _asMultiSource, _combineSpw, _writeStation, _padWithFlags, _overwrite;
@@ -138,7 +140,7 @@ class MSFitsOutput {
   //                                                -1 otherwise.
   //    @param asMultiSource  If true, write a multisource UVFITS file.
   std::shared_ptr<FitsOutput> _writeMain(int& refPixelFreq, double& refFreq, double& chanbw,
-                                         const String& outFITSFile, const Block<int>& spwidMap,
+                                         const std::string& outFITSFile, const Block<int>& spwidMap,
                                          int nrspw, const Block<int>& fieldidMap,
                                          bool asMultiSource) const;
 

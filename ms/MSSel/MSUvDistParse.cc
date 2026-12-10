@@ -28,6 +28,8 @@
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/tables/TaQL/RecordGram.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSUvDistParse* MSUvDistParse::thisMSUParser = nullptr;  // Global pointer to the parser object
@@ -45,7 +47,7 @@ MSUvDistParse::MSUvDistParse(const MeasurementSet* ms) : MSParse(ms, "UvDist") {
 }
 
 const TableExprNode* MSUvDistParse::selectUVRange(const double& startUV, const double& endUV,
-                                                  const String& unit, bool doSlow) {
+                                                  const std::string& unit, bool doSlow) {
   bool wavelengthUnit = false, distanceUnit = false;
   double startPoint;
   double endPoint;
@@ -53,7 +55,7 @@ const TableExprNode* MSUvDistParse::selectUVRange(const double& startUV, const d
   MSMainColumns msMainCol(*ms());
   MSSpWindowColumns msSpwCol(ms()->spectralWindow());
   MSDataDescColumns msDataDescSubTable(ms()->dataDescription());
-  String units(unit);
+  std::string units(unit);
   ToLowerCaseInPlace(units);
 
   if (units == "km")  // Kilo meter
@@ -82,7 +84,7 @@ const TableExprNode* MSUvDistParse::selectUVRange(const double& startUV, const d
     endPoint = endUV;
     wavelengthUnit = true;
   } else {
-    String Mesg = "Unrecognized units " + units +
+    std::string Mesg = "Unrecognized units " + units +
                   " found.  Possible (case insensitive) units are [KM]LAMBDA for wavelengths or "
                   "[K]M for distance.";
     throw(MSSelectionUvDistParseError(Mesg));
@@ -133,7 +135,7 @@ const TableExprNode* MSUvDistParse::selectUVRange(const double& startUV, const d
     //
     if (wavelengthUnit) {
       float scaledStartPoint, scaledEndPoint;
-      const String DATA_DESC_ID = MS::columnName(MS::DATA_DESC_ID);
+      const std::string DATA_DESC_ID = MS::columnName(MS::DATA_DESC_ID);
       for (int i = 0; i < nDDIDRows; i++) {
         int SpwID = mapDDID2SpwID(i);
         double Lambda = C::c / msSpwCol.refFrequency()(SpwID);

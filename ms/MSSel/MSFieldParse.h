@@ -33,6 +33,8 @@
 #include <casacore/ms/MSSel/MSParse.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/ms/MSSel/MSSelectableTable.h>
+
+#include <string>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -102,7 +104,7 @@ class MSFieldParse : public MSParse {
 
  private:
   static TableExprNode* node_p;
-  const String colName;
+  const std::string colName;
   static Vector<int> idList;
   MSField msFieldSubTable_p;
   static TableExprNode columnAsTEN_p;

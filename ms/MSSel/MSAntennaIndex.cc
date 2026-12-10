@@ -34,6 +34,8 @@
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/casa/Utilities/Regex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 //-------------------------------------------------------------------------
@@ -75,7 +77,7 @@ Vector<int> MSAntennaIndex::matchId(const Vector<int>& sourceId) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSAntennaIndex::matchAntennaRegexOrPattern(const String& pattern, const bool regex) {
+Vector<int> MSAntennaIndex::matchAntennaRegexOrPattern(const std::string& pattern, const bool regex) {
   // Match a regular expression or pattern to a set of antenna id's
   // Input:
   //    pattern            const String&            Pattern/regular expression
@@ -85,7 +87,7 @@ Vector<int> MSAntennaIndex::matchAntennaRegexOrPattern(const String& pattern, co
   //
   int pos = 0;
   bool negate = false;
-  String patt = pattern;
+  std::string patt = pattern;
   if (patt[0] == '^') {
     negate = true;
     patt = patt.substr(1);
@@ -115,7 +117,7 @@ Vector<int> MSAntennaIndex::matchAntennaRegexOrPattern(const String& pattern, co
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSAntennaIndex::matchAntennaName(const String& name) {
+Vector<int> MSAntennaIndex::matchAntennaName(const std::string& name) {
   // Match a antenna name to a set of antenna id's
   // Input:
   //    name               const String&            Antenna name to match
@@ -149,10 +151,10 @@ Vector<int> MSAntennaIndex::matchAntennaName(const String& name) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSAntennaIndex::matchAntennaName(const Vector<String>& names) {
+Vector<int> MSAntennaIndex::matchAntennaName(const Vector<std::string>& names) {
   // Match a set of antenna names to a set of antenna id's
   // Input:
-  //    names              const Vector<String>&    Antenna names to match
+  //    names              const Vector<std::string>&    Antenna names to match
   // Output:
   //    matchAntennaNames  Vector<Int>              Matching antenna id's
   //
@@ -172,7 +174,7 @@ Vector<int> MSAntennaIndex::matchAntennaName(const Vector<String>& names) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSAntennaIndex::matchStationRegexOrPattern(const String& pattern, const bool regex) {
+Vector<int> MSAntennaIndex::matchStationRegexOrPattern(const std::string& pattern, const bool regex) {
   // Match a regular expression or pattern to a set of antenna id's
   // Input:
   //    pattern            const String&            Pattern/regular expression
@@ -182,7 +184,7 @@ Vector<int> MSAntennaIndex::matchStationRegexOrPattern(const String& pattern, co
   //
   int pos = 0;
   bool negate = false;
-  String patt = pattern;
+  std::string patt = pattern;
   if (patt[0] == '^') {
     negate = true;
     patt = patt.substr(1);
@@ -213,7 +215,7 @@ Vector<int> MSAntennaIndex::matchStationRegexOrPattern(const String& pattern, co
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSAntennaIndex::matchStationName(const String& station) {
+Vector<int> MSAntennaIndex::matchStationName(const std::string& station) {
   // Match a antenna station to a set of antenna id's
   // Input:
   //    station               const String&         Antenna station to match
@@ -223,7 +225,7 @@ Vector<int> MSAntennaIndex::matchStationName(const String& station) {
   // if(station.contains('*'))
   //   {
   //     String subStationName = station.at(0, station.length()-1);
-  //     Vector<String> stationNames = msAntennaCols_p.station().getColumn();
+  //     Vector<std::string> stationNames = msAntennaCols_p.station().getColumn();
   //     uInt len = stationNames.nelements();
   //     Vector<Bool> matchstationnames(len, false);
   //     for(uInt j = 0; j < len; j++)
@@ -248,10 +250,10 @@ Vector<int> MSAntennaIndex::matchStationName(const String& station) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSAntennaIndex::matchStationName(const Vector<String>& names) {
+Vector<int> MSAntennaIndex::matchStationName(const Vector<std::string>& names) {
   // Match a set of station names to a set of antenna id's
   // Input:
-  //    names              const Vector<String>&    Station names to match
+  //    names              const Vector<std::string>&    Station names to match
   // Output:
   //    matchStationNames  Vector<Int>              Matching station id's
   //
@@ -271,7 +273,7 @@ Vector<int> MSAntennaIndex::matchStationName(const Vector<String>& names) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSAntennaIndex::matchAntennaNameAndStation(const String& name, const String& station) {
+Vector<int> MSAntennaIndex::matchAntennaNameAndStation(const std::string& name, const std::string& station) {
   // Match a antenna and station name pair to a set of antenna id's
   // Input:
   //    name                         const String&  Antenna name to match

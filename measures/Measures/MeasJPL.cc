@@ -35,6 +35,8 @@
 #include <casacore/casa/System/Aipsrc.h>
 #include <casacore/tables/Tables/TableDesc.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constants
@@ -106,7 +108,7 @@ bool MeasJPL::getConst(double &res, MeasJPL::Files which, MeasJPL::Codes what) {
   return false;
 }
 
-bool MeasJPL::getConst(double &res, MeasJPL::Files which, const String &nam) {
+bool MeasJPL::getConst(double &res, MeasJPL::Files which, const std::string &nam) {
   if (initMeasOnce(which)) {
     const TableRecord &tr = t[which].keywordSet();
     if (tr.isDefined(nam)) {
@@ -127,14 +129,14 @@ bool MeasJPL::initMeasOnce(MeasJPL::Files which) {
 }
 
 void MeasJPL::doInitMeas(MeasJPL::Files which) {
-  static const String names[MeasJPL::N_Columns] = {"MJD", "x"};
-  static const String tplc[N_Files] = {"measures.DE200.directory", "measures.DE405.directory"};
+  static const std::string names[MeasJPL::N_Columns] = {"MJD", "x"};
+  static const std::string tplc[N_Files] = {"measures.DE200.directory", "measures.DE405.directory"};
 
   TableRecord kws;
   TableRow row;
   RORecordFieldPtr<double> rfp[MeasJPL::N_Types];
   double dt;
-  String vs;
+  std::string vs;
   bool ok = true;
   if (!MeasIERS::getTable(MeasJPL::t[which], kws, row, rfp, vs, dt, 1, names, tp[which],
                           tplc[which], "ephemerides")) {
@@ -291,7 +293,7 @@ ArrayColumn<double> MeasJPL::acc[MeasJPL::N_Files];
 int MeasJPL::mjd0[MeasJPL::N_Files] = {0, 0};
 int MeasJPL::mjdl[MeasJPL::N_Files] = {0, 0};
 int MeasJPL::dmjd[MeasJPL::N_Files] = {0, 0};
-const String MeasJPL::tp[MeasJPL::N_Files] = {"DE200", "DE405"};
+const std::string MeasJPL::tp[MeasJPL::N_Files] = {"DE200", "DE405"};
 int MeasJPL::idx[MeasJPL::N_Files][3][13];
 vector<int> MeasJPL::curDate[MeasJPL::N_Files];
 vector<Vector<double>> MeasJPL::dval[MeasJPL::N_Files];

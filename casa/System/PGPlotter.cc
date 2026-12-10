@@ -29,6 +29,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Containers/Record.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Default is no create function, thus use createLocal.
@@ -42,7 +44,7 @@ PGPlotter::PGPlotter(PGPlotterInterface *worker) : worker_p(worker) {
   // Nothing
 }
 
-PGPlotter::PGPlotter(const String &device, unsigned int mincolors, unsigned int maxcolors,
+PGPlotter::PGPlotter(const std::string &device, unsigned int mincolors, unsigned int maxcolors,
                      unsigned int sizex, unsigned int sizey) {
   *this = create(device, mincolors, maxcolors, sizex, sizey);
 }
@@ -60,7 +62,7 @@ PGPlotter::~PGPlotter() {
   // Nothing
 }
 
-PGPlotter PGPlotter::create(const String &device, unsigned int mincolors, unsigned int maxcolors,
+PGPlotter PGPlotter::create(const std::string &device, unsigned int mincolors, unsigned int maxcolors,
                             unsigned int sizex, unsigned int sizey) {
   if (creator_p == nullptr) {
     return PGPlotterNull::createPlotter(device, mincolors, maxcolors, sizex, sizey);
@@ -85,7 +87,7 @@ void PGPlotter::detach() {
 
 bool PGPlotter::isAttached() const { return (static_cast<bool>(worker_p)); }
 
-void PGPlotter::message(const String &text) {
+void PGPlotter::message(const std::string &text) {
   ok();
   worker_p->message(text);
 }
@@ -115,7 +117,7 @@ void PGPlotter::bbuf() {
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-void PGPlotter::box(const String &xopt, float xtick, int nxsub, const String &yopt, float ytick,
+void PGPlotter::box(const std::string &xopt, float xtick, int nxsub, const std::string &yopt, float ytick,
                     int nysub) {
   ok();
   worker_p->box(xopt, xtick, nxsub, yopt, ytick, nysub);
@@ -172,7 +174,7 @@ void PGPlotter::hist(const Vector<float> &data, float datmin, float datmax, int 
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-void PGPlotter::lab(const String &xlbl, const String &ylbl, const String &toplbl) {
+void PGPlotter::lab(const std::string &xlbl, const std::string &ylbl, const std::string &toplbl) {
   ok();
   worker_p->lab(xlbl, ylbl, toplbl);
   if (!worker_p->isAttached()) worker_p = nullptr;
@@ -190,7 +192,7 @@ void PGPlotter::move(float x, float y) {
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-void PGPlotter::mtxt(const String &side, float disp, float coord, float fjust, const String &text) {
+void PGPlotter::mtxt(const std::string &side, float disp, float coord, float fjust, const std::string &text) {
   ok();
   worker_p->mtxt(side, disp, coord, fjust, text);
   if (!worker_p->isAttached()) worker_p = nullptr;
@@ -214,7 +216,7 @@ void PGPlotter::pt(const Vector<float> &xpts, const Vector<float> &ypts, int sym
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-void PGPlotter::ptxt(float x, float y, float angle, float fjust, const String &text) {
+void PGPlotter::ptxt(float x, float y, float angle, float fjust, const std::string &text) {
   ok();
   worker_p->ptxt(x, y, angle, fjust, text);
   if (!worker_p->isAttached()) worker_p = nullptr;
@@ -234,7 +236,7 @@ int PGPlotter::qtbg() {
   return retval;
 }
 
-Vector<float> PGPlotter::qtxt(float x, float y, float angle, float fjust, const String &text) {
+Vector<float> PGPlotter::qtxt(float x, float y, float angle, float fjust, const std::string &text) {
   ok();
   Vector<float> retval = worker_p->qtxt(x, y, angle, fjust, text);
   if (!worker_p->isAttached()) worker_p = nullptr;
@@ -326,14 +328,14 @@ void PGPlotter::swin(float x1, float x2, float y1, float y2) {
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-void PGPlotter::tbox(const String &xopt, float xtick, int nxsub, const String &yopt, float ytick,
+void PGPlotter::tbox(const std::string &xopt, float xtick, int nxsub, const std::string &yopt, float ytick,
                      int nysub) {
   ok();
   worker_p->tbox(xopt, xtick, nxsub, yopt, ytick, nysub);
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-void PGPlotter::text(float x, float y, const String &text) {
+void PGPlotter::text(float x, float y, const std::string &text) {
   ok();
   worker_p->text(x, y, text);
   if (!worker_p->isAttached()) worker_p = nullptr;
@@ -369,7 +371,7 @@ void PGPlotter::ok() const {
   }
 }
 
-void PGPlotter::conl(const Matrix<float> &a, float c, const Vector<float> &tr, const String &label,
+void PGPlotter::conl(const Matrix<float> &a, float c, const Vector<float> &tr, const std::string &label,
                      int intval, int minint) {
   ok();
   worker_p->conl(a, c, tr, label, intval, minint);
@@ -472,16 +474,16 @@ void PGPlotter::ldev() {
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-Vector<float> PGPlotter::len(int units, const String &string) {
+Vector<float> PGPlotter::len(int units, const std::string &string) {
   ok();
   Vector<float> retval = worker_p->len(units, string);
   if (!worker_p->isAttached()) worker_p = nullptr;
   return retval;
 }
 
-String PGPlotter::numb(int mm, int pp, int form) {
+std::string PGPlotter::numb(int mm, int pp, int form) {
   ok();
-  String retval = worker_p->numb(mm, pp, form);
+  std::string retval = worker_p->numb(mm, pp, form);
   if (!worker_p->isAttached()) worker_p = nullptr;
   return retval;
 }
@@ -566,9 +568,9 @@ int PGPlotter::qid() {
   return retval;
 }
 
-String PGPlotter::qinf(const String &item) {
+std::string PGPlotter::qinf(const std::string &item) {
   ok();
-  String retval = worker_p->qinf(item);
+  std::string retval = worker_p->qinf(item);
   if (!worker_p->isAttached()) worker_p = nullptr;
   return retval;
 }
@@ -635,7 +637,7 @@ void PGPlotter::scf(int font) {
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-void PGPlotter::scrn(int ci, const String &name) {
+void PGPlotter::scrn(int ci, const std::string &name) {
   ok();
   worker_p->scrn(ci, name);
   if (!worker_p->isAttached()) worker_p = nullptr;
@@ -666,8 +668,8 @@ void PGPlotter::vsiz(float xleft, float xright, float ybot, float ytop) {
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-void PGPlotter::wedg(const String &side, float disp, float width, float fg, float bg,
-                     const String &label) {
+void PGPlotter::wedg(const std::string &side, float disp, float width, float fg, float bg,
+                     const std::string &label) {
   ok();
   worker_p->wedg(side, disp, width, fg, bg, label);
   if (!worker_p->isAttached()) worker_p = nullptr;

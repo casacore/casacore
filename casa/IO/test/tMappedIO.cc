@@ -35,6 +35,7 @@
 #include <sys/mman.h>
 #include <errno.h>
 #include <cstring>  //# needed for memcpy
+#include <string>
 
 #include <casacore/casa/namespace.h>
 
@@ -42,9 +43,9 @@ int main(int argc, const char* argv[]) {
   try {
     int mode = 0;
     if (argc > 1) {
-      if (String(argv[1]) == String("w")) {
+      if (std::string(argv[1]) == std::string("w")) {
         mode = 1;
-      } else if (String(argv[1]) == String("r")) {
+      } else if (std::string(argv[1]) == std::string("r")) {
         mode = -1;
       }
     }

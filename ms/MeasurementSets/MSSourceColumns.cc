@@ -31,6 +31,8 @@
 #include <casacore/measures/Measures/MFrequency.h>
 #include <casacore/measures/Measures/MRadialVelocity.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSSourceColumns::MSSourceColumns() : isNull_p(true) {}
@@ -64,29 +66,29 @@ void MSSourceColumns::attach(const MSSource& msSource) {
 
 void MSSourceColumns::attachOptionalCols(const MSSource& msSource) {
   const ColumnDescSet& cds = msSource.tableDesc().columnDescSet();
-  const String& position = MSSource::columnName(MSSource::POSITION);
+  const std::string& position = MSSource::columnName(MSSource::POSITION);
   if (cds.isDefined(position)) {
     position_p.attach(msSource, position);
     positionMeas_p.attach(msSource, position);
     positionQuant_p.attach(msSource, position);
   }
-  const String& pulsarId = MSSource::columnName(MSSource::PULSAR_ID);
+  const std::string& pulsarId = MSSource::columnName(MSSource::PULSAR_ID);
   if (cds.isDefined(pulsarId)) pulsarId_p.attach(msSource, pulsarId);
-  const String& restFrequency = MSSource::columnName(MSSource::REST_FREQUENCY);
+  const std::string& restFrequency = MSSource::columnName(MSSource::REST_FREQUENCY);
   if (cds.isDefined(restFrequency)) {
     restFrequency_p.attach(msSource, restFrequency);
     restFrequencyMeas_p.attach(msSource, restFrequency);
     restFrequencyQuant_p.attach(msSource, restFrequency);
   }
-  const String& sourceModel = MSSource::columnName(MSSource::SOURCE_MODEL);
+  const std::string& sourceModel = MSSource::columnName(MSSource::SOURCE_MODEL);
   if (cds.isDefined(sourceModel)) sourceModel_p.attach(msSource, sourceModel);
-  const String& sysvel = MSSource::columnName(MSSource::SYSVEL);
+  const std::string& sysvel = MSSource::columnName(MSSource::SYSVEL);
   if (cds.isDefined(sysvel)) {
     sysvel_p.attach(msSource, sysvel);
     sysvelMeas_p.attach(msSource, sysvel);
     sysvelQuant_p.attach(msSource, sysvel);
   }
-  const String& transition = MSSource::columnName(MSSource::TRANSITION);
+  const std::string& transition = MSSource::columnName(MSSource::TRANSITION);
   if (cds.isDefined(transition)) transition_p.attach(msSource, transition);
 }
 

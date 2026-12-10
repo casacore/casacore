@@ -33,10 +33,11 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Containers/Record.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class TableColumn;
 template <typename T>
 class RecordFieldPtr;
@@ -143,7 +144,7 @@ class RecordFieldPtr;
 // Table tab("sometable")
 // // Note that TIME is the main key.
 // // Also note that stringToVector (in ArrayUtil.h) is a handy
-// // way to convert a String to a Vector<String>.
+// // way to convert a String to a Vector<std::string>.
 // ColumnsIndex colInx(tab, stringToVector("TIME,ANTENNA"));
 // // Make a RecordFieldPtr for the fields in lower and upper key records.
 // RecordFieldPtr<Double> timeLow(colInx.accessLowerKey(), "TIME");
@@ -241,7 +242,7 @@ class ColumnsIndex {
   // column and the sort step will not be done.
   // The default compare function is provided by this class. It simply
   // compares each field in the key.
-  ColumnsIndex(const Table&, const String& columnName, Compare* compareFunction = nullptr,
+  ColumnsIndex(const Table&, const std::string& columnName, Compare* compareFunction = nullptr,
                bool noSort = false);
 
   // Create an index on the given table for the given columns, thus
@@ -251,7 +252,7 @@ class ColumnsIndex {
   // columns and the sort step will not be done.
   // The default compare function is provided by this class. It simply
   // compares each field in the key.
-  ColumnsIndex(const Table&, const Vector<String>& columnNames, Compare* compareFunction = nullptr,
+  ColumnsIndex(const Table&, const Vector<std::string>& columnNames, Compare* compareFunction = nullptr,
                bool noSort = false);
 
   // Copy constructor (copy semantics).
@@ -266,7 +267,7 @@ class ColumnsIndex {
   bool isUnique() const;
 
   // Return the names of the columns forming the index.
-  Vector<String> columnNames() const;
+  Vector<std::string> columnNames() const;
 
   // Get the table for which this index is created.
   const Table& table() const;
@@ -279,7 +280,7 @@ class ColumnsIndex {
   // rows in the table changes.
   // <group>
   void setChanged();
-  void setChanged(const String& columnName);
+  void setChanged(const std::string& columnName);
   // </group>
 
   // Access the key values.
@@ -344,7 +345,7 @@ class ColumnsIndex {
   void addColumnToDesc(RecordDesc& description, const TableColumn& column);
 
   // Create the various members in the object.
-  void create(const Table& table, const Vector<String>& columnNames, Compare* compareFunction,
+  void create(const Table& table, const Vector<std::string>& columnNames, Compare* compareFunction,
               bool noSort);
 
   // Make the various internal <src>RecordFieldPtr</src> objects.

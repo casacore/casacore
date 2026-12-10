@@ -32,6 +32,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -140,13 +142,13 @@ class MemoryTable : public BaseTable {
   // Copy the table and all its subtables.
   // It copies the contents of each row to get a real copy.
   // <group>
-  virtual void copy(const String& newName, int tableOption) const;
-  virtual void deepCopy(const String& newName, const Record& dataManagerInfo, const StorageOption&,
+  virtual void copy(const std::string& newName, int tableOption) const;
+  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo, const StorageOption&,
                         int tableOption, bool, int endianFormat, bool noRows) const;
   // </group>
 
   // Rename the table. The tableOption is ignored.
-  virtual void rename(const String& newName, int tableOption);
+  virtual void rename(const std::string& newName, int tableOption);
 
   // Get the table type (Table::Memory).
   virtual int tableType() const;
@@ -170,7 +172,7 @@ class MemoryTable : public BaseTable {
   virtual BaseColumn* getColumn(unsigned int columnIndex) const;
 
   // Get a column object using its name.
-  virtual BaseColumn* getColumn(const String& columnName) const;
+  virtual BaseColumn* getColumn(const std::string& columnName) const;
 
   // Test if it is possible to add a row to this table (yes).
   virtual bool canAddRow() const;
@@ -191,7 +193,7 @@ class MemoryTable : public BaseTable {
   // other classes derived from BaseTable.
   // <group>
   virtual void addColumn(const ColumnDesc& columnDesc, bool addToParent);
-  virtual void addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
+  virtual void addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
                          bool addToParent);
   virtual void addColumn(const ColumnDesc& columnDesc, const DataManager& dataManager,
                          bool addToParent);
@@ -200,23 +202,23 @@ class MemoryTable : public BaseTable {
   // </group>
 
   // Test if columns can be removed (yes).
-  virtual bool canRemoveColumn(const Vector<String>& columnNames) const;
+  virtual bool canRemoveColumn(const Vector<std::string>& columnNames) const;
 
   // Remove columns.
-  virtual void removeColumn(const Vector<String>& columnNames);
+  virtual void removeColumn(const Vector<std::string>& columnNames);
 
   // Test if a column can be renamed (yes).
-  virtual bool canRenameColumn(const String& columnName) const;
+  virtual bool canRenameColumn(const std::string& columnName) const;
 
   // Rename a column.
-  virtual void renameColumn(const String& newName, const String& oldName);
+  virtual void renameColumn(const std::string& newName, const std::string& oldName);
 
   // Rename a hypercolumn.
-  virtual void renameHypercolumn(const String& newName, const String& oldName);
+  virtual void renameHypercolumn(const std::string& newName, const std::string& oldName);
 
   // Find the data manager with the given name or for the given column.
   // There is only one storage manager (MemoryStMan) with name MSM.
-  virtual DataManager* findDataManager(const String& name, bool byColumn) const;
+  virtual DataManager* findDataManager(const std::string& name, bool byColumn) const;
 
  private:
   std::shared_ptr<ColumnSet> colSetPtr_p;  // # pointer to set of columns

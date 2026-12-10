@@ -47,6 +47,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main(int argc, const char* argv[]) {
   bool doExcep = (argc < 2);
   unsigned int nrrow = 5000;
@@ -71,7 +73,7 @@ int main(int argc, const char* argv[]) {
                                    "A scalar column of Quantum<Double> with units 'deg'.");
     ScalarColumnDesc<Complex> scdQC("ScaQuantComplex",
                                     "A scalar column Quantum<Complex> with variable units.");
-    ScalarColumnDesc<String> scdStr("varUnitsColumn", "Units columns for column ScaQuantComplex");
+    ScalarColumnDesc<std::string> scdStr("varUnitsColumn", "Units columns for column ScaQuantComplex");
 
     // Also create ArrayQuantum columns for the test
     ArrayColumnDesc<double> acdQD("ArrQuantDouble", "A Quantum<double> array column");
@@ -79,8 +81,8 @@ int main(int argc, const char* argv[]) {
     ArrayColumnDesc<double> acdQD4("ArrQuantDoubleNonVar2",
                                    "A Quantum<double> array column with 2 units");
     ArrayColumnDesc<double> acdQD2("ArrQuantScaUnits", "A Quantum<double> array column");
-    ArrayColumnDesc<String> acdStr("varArrUnitsColumn", "String column for array of units");
-    ScalarColumnDesc<String> ascdStr("varArrScaUnitsColumn",
+    ArrayColumnDesc<std::string> acdStr("varArrUnitsColumn", "String column for array of units");
+    ScalarColumnDesc<std::string> ascdStr("varArrScaUnitsColumn",
                                      "Scalar string column for variable units per row");
 
     ArrayColumnDesc<double> bogusCol("BogusQuantCol",
@@ -110,7 +112,7 @@ int main(int argc, const char* argv[]) {
     // test assignment
     tqdSQD = tqddummy2;
 
-    Vector<String> un1(2);
+    Vector<std::string> un1(2);
     Vector<Unit> un2(2);
     un1(0) = "MHz";
     un1(1) = "GHz";

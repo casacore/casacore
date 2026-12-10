@@ -36,6 +36,8 @@
 #include <casacore/tables/TaQL/UDFBase.h>
 #include <casacore/measures/Measures/MRadialVelocity.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -93,7 +95,7 @@ class RadialVelocityUDF : public UDFBase {
   explicit RadialVelocityUDF();
 
   // Function to create an object.
-  static UDFBase* makeRADVEL(const String&);
+  static UDFBase* makeRADVEL(const std::string&);
 
   // Setup the object.
   virtual void setup(const Table&, const TaQLStyle&);

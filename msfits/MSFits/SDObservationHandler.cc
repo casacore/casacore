@@ -41,6 +41,8 @@
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/BasicMath/Math.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SDObservationHandler::SDObservationHandler()
@@ -112,7 +114,7 @@ void SDObservationHandler::resetRow(const Record &row) {
   initRow(dummyHandled, row);
 }
 
-void SDObservationHandler::fill(const Record &, const String &telescopeName,
+void SDObservationHandler::fill(const Record &, const std::string &telescopeName,
                                 const Vector<double> &timeRange) {
   // don't bother unless there is something there
   if (msObs_p) {
@@ -123,7 +125,7 @@ void SDObservationHandler::fill(const Record &, const String &telescopeName,
       if (!ns_obsidKey_p.isAttached()) {
         // need to add a new column to hold this field
         msObs_p->addColumn(
-            ScalarColumnDesc<String>("NS_OBSID", "SDFITS OBSID keyword/column value"));
+            ScalarColumnDesc<std::string>("NS_OBSID", "SDFITS OBSID keyword/column value"));
         nsObsIdCol_p.attach(*msObs_p, "NS_OBSID");
         // and renake the index with this column
         makeIndex();
@@ -183,7 +185,7 @@ void SDObservationHandler::fill(const Record &, const String &telescopeName,
       // we need to add one
       rownr_p = msObs_p->nrow();
       msObs_p->addRow();
-      Vector<String> emptySVec(1);
+      Vector<std::string> emptySVec(1);
       msObsCols_p->flagRow().put(rownr_p, *flagRowKey_p);
       msObsCols_p->log().put(rownr_p, emptySVec);
       msObsCols_p->observer().put(rownr_p, *observerKey_p);
@@ -237,7 +239,7 @@ void SDObservationHandler::initAll(MeasurementSet &ms, Vector<bool> &handledCols
   msObsCols_p = new MSObservationColumns(*msObs_p);
   AlwaysAssert(msObsCols_p, AipsError);
 
-  if (msObs_p->tableDesc().isColumn(String("NS_OBSID"))) {
+  if (msObs_p->tableDesc().isColumn(std::string("NS_OBSID"))) {
     nsObsIdCol_p.attach(*msObs_p, "NS_OBSID");
   }
 
@@ -253,7 +255,7 @@ void SDObservationHandler::makeIndex() {
   int nKeys = 5;
   if (!nsObsIdCol_p.isNull()) nKeys++;
 
-  Vector<String> keys(nKeys);
+  Vector<std::string> keys(nKeys);
   keys(0) = MSObservation::columnName(MSObservation::TELESCOPE_NAME);
   keys(1) = MSObservation::columnName(MSObservation::OBSERVER);
   keys(2) = MSObservation::columnName(MSObservation::PROJECT);

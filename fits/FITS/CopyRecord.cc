@@ -32,6 +32,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 CopyRecordToTable::CopyRecordToTable(Table &outputTable, const RecordInterface &inputBuffer,
@@ -100,7 +102,7 @@ CopyRecordToTable::CopyRecordToTable(Table &outputTable, const RecordInterface &
 
   // Keeps track of what index we're writing into for each block.
   Block<unsigned int> where(TpNumberOfTypes);
-  Vector<String> colnames(outputTable.tableDesc().columnNames());
+  Vector<std::string> colnames(outputTable.tableDesc().columnNames());
   where.set(0);
   for (i = 0; i < inputMap.nelements(); i++) {
     if (inputMap(i) != -1) {
@@ -148,7 +150,7 @@ CopyRecordToTable::CopyRecordToTable(Table &outputTable, const RecordInterface &
           break;
         case TpString:
           record_string[which].attachToRecord(inputBuffer, i);
-          table_string[which] = new ScalarColumn<String>(outputTable, colnames(inputMap(i)));
+          table_string[which] = new ScalarColumn<std::string>(outputTable, colnames(inputMap(i)));
           AlwaysAssert(table_string[which] != nullptr, AipsError);
           break;
         case TpArrayBool:
@@ -195,7 +197,7 @@ CopyRecordToTable::CopyRecordToTable(Table &outputTable, const RecordInterface &
           break;
         case TpArrayString:
           record_array_string[which].attachToRecord(inputBuffer, i);
-          table_array_string[which] = new ArrayColumn<String>(outputTable, colnames(inputMap(i)));
+          table_array_string[which] = new ArrayColumn<std::string>(outputTable, colnames(inputMap(i)));
           AlwaysAssert(table_array_string[which] != nullptr, AipsError);
           break;
         default:
@@ -272,7 +274,7 @@ CopyRecordToTable &CopyRecordToTable::operator=(const CopyRecordToTable &other) 
     table_string.resize(other.table_string.nelements(), true);
     record_string.resize(other.record_string.nelements(), true);
     for (unsigned int i = 0; i < table_string.nelements(); i++) {
-      table_string[i] = new ScalarColumn<String>(*(other.table_string[i]));
+      table_string[i] = new ScalarColumn<std::string>(*(other.table_string[i]));
       record_string[i] = other.record_string[i];
       AlwaysAssert(table_string[i], AipsError);
     }
@@ -335,7 +337,7 @@ CopyRecordToTable &CopyRecordToTable::operator=(const CopyRecordToTable &other) 
     table_array_string.resize(other.table_array_string.nelements(), true);
     record_array_string.resize(other.record_array_string.nelements(), true);
     for (unsigned int i = 0; i < table_array_string.nelements(); i++) {
-      table_array_string[i] = new ArrayColumn<String>(*(other.table_array_string[i]));
+      table_array_string[i] = new ArrayColumn<std::string>(*(other.table_array_string[i]));
       record_array_string[i] = other.record_array_string[i];
       AlwaysAssert(table_array_string[i], AipsError);
     }
@@ -465,7 +467,7 @@ void CopyRecordToTable::clearAll() {
   for (i = 0; i < table_string.nelements(); i++) {
     delete table_string[i];
   }
-  table_string.set(static_cast<ScalarColumn<String> *>(nullptr));
+  table_string.set(static_cast<ScalarColumn<std::string> *>(nullptr));
 
   for (i = 0; i < table_array_bool.nelements(); i++) {
     delete table_array_bool[i];
@@ -510,12 +512,12 @@ void CopyRecordToTable::clearAll() {
   for (i = 0; i < table_array_string.nelements(); i++) {
     delete table_array_string[i];
   }
-  table_array_string.set(static_cast<ArrayColumn<String> *>(nullptr));
+  table_array_string.set(static_cast<ArrayColumn<std::string> *>(nullptr));
 }
 
-void addRecordDesc(TableDesc &tableDescription, const RecordDesc &recDesc, const String &prefix) {
+void addRecordDesc(TableDesc &tableDescription, const RecordDesc &recDesc, const std::string &prefix) {
   unsigned int n = recDesc.nfields();
-  String fullPrefix = prefix;
+  std::string fullPrefix = prefix;
   if (!prefix.empty()) {
     fullPrefix = prefix + "_";
   }
@@ -523,7 +525,7 @@ void addRecordDesc(TableDesc &tableDescription, const RecordDesc &recDesc, const
   // but for now, we fake it out with an IPosition involving zeros
   //    IPosition varShape(1,-1);
   for (unsigned int i = 0; i < n; i++) {
-    String colname = fullPrefix + recDesc.name(i);
+    std::string colname = fullPrefix + recDesc.name(i);
     if (recDesc.isScalar(i)) {
       switch (recDesc.type(i)) {
         case TpBool:
@@ -551,7 +553,7 @@ void addRecordDesc(TableDesc &tableDescription, const RecordDesc &recDesc, const
           tableDescription.addColumn(ScalarColumnDesc<DComplex>(colname));
           break;
         case TpString:
-          tableDescription.addColumn(ScalarColumnDesc<String>(colname));
+          tableDescription.addColumn(ScalarColumnDesc<std::string>(colname));
           break;
         default:
           AlwaysAssertExit(0);  // NOTREACHED
@@ -622,9 +624,9 @@ void addRecordDesc(TableDesc &tableDescription, const RecordDesc &recDesc, const
           break;
         case TpArrayString:
           if (options != 0) {
-            tableDescription.addColumn(ArrayColumnDesc<String>(colname, recDesc.shape(i), options));
+            tableDescription.addColumn(ArrayColumnDesc<std::string>(colname, recDesc.shape(i), options));
           } else {
-            tableDescription.addColumn(ArrayColumnDesc<String>(colname, options));
+            tableDescription.addColumn(ArrayColumnDesc<std::string>(colname, options));
           }
           break;
         default:

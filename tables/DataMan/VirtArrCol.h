@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/tables/DataMan/DataManager.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -121,7 +123,7 @@ class Slicer;
 //  <li> default constructor
 //  <li> copy constructor
 //  <li> assignment operator
-//  <li> <src>static String dataTypeId();   // unique name of the class</src>
+//  <li> <src>static std::string dataTypeId();   // unique name of the class</src>
 // </templating>
 
 // <todo asof="$DATE:$">
@@ -184,7 +186,7 @@ class VirtualArrayColumn : public VirtualArrayColumnBase {
   virtual int dataType() const;
 
   // Return the data type Id of the column.
-  virtual String dataTypeId() const;
+  virtual std::string dataTypeId() const;
 
  protected:
   // Get the array value in the given row.

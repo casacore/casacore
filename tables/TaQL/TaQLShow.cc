@@ -32,13 +32,14 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <ostream>
 #include <sstream>
+#include <string>
 
 using namespace std;
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // This function concatenates the help info below to a single string.
-String concHelp(const char* str[], size_t n) {
+std::string concHelp(const char* str[], size_t n) {
   std::string s;
   for (size_t i = 0; i < n; ++i) {
     s.append(str[i]);
@@ -1067,16 +1068,16 @@ const char* dopplerHelp[] = {"Doppler types (with F = f/f0, the frequency ratio)
                              "    RELATIVISTIC = BETA (= v/c)",
                              "    GAMMA           (1 + F**2)/2F"};
 
-String TaQLShow::getInfo(const Vector<String>& parts, const TaQLStyle& style) {
+std::string TaQLShow::getInfo(const Vector<std::string>& parts, const TaQLStyle& style) {
   // parts contains the possible command, type and subtypes.
   if (parts.empty()) {
     return getHelp(infoHelp);
   }
-  String cmd(parts[0]);
+  std::string cmd(parts[0]);
   ToLowerCaseInPlace(cmd);
-  String type;
+  std::string type;
   if (parts.size() > 1) type = parts[1];
-  String origType(type);
+  std::string origType(type);
   ToLowerCaseInPlace(type);
   if (cmd == "table") {
     return showTable(parts);
@@ -1106,12 +1107,12 @@ String TaQLShow::getInfo(const Vector<String>& parts, const TaQLStyle& style) {
   throw TableInvExpr(cmd + " is an unknown SHOW command");
 }
 
-String TaQLShow::showTable(const Vector<String>& parts) {
+std::string TaQLShow::showTable(const Vector<std::string>& parts) {
   AlwaysAssert(parts.size() < 2, AipsError);
   return getHelp(tableHelp);
 }
 
-String TaQLShow::showCommand(const String& cmd) {
+std::string TaQLShow::showCommand(const std::string& cmd) {
   if (cmd.empty()) {
     return getHelp(commandHelp);
   } else if (cmd == "select") {
@@ -1137,7 +1138,7 @@ String TaQLShow::showCommand(const String& cmd) {
                      " alter or count\n");
 }
 
-String TaQLShow::showFuncs(const String& type, const Vector<String>& parts,
+std::string TaQLShow::showFuncs(const std::string& type, const Vector<std::string>& parts,
                            const TaQLStyle& style) {
   if (type.empty() || type == "all") {
     return getHelp(allFuncHelp);
@@ -1164,7 +1165,7 @@ String TaQLShow::showFuncs(const String& type, const Vector<String>& parts,
   }
   try {
     TableExprNodeSet operands;
-    String ftype;
+    std::string ftype;
     if (parts.size() > 2) ftype = parts[2];
     operands.add(TableExprNodeSetElem(ftype));
     // Make a node for the UDF library given by type to use its help function.
@@ -1179,15 +1180,15 @@ String TaQLShow::showFuncs(const String& type, const Vector<String>& parts,
   }
 }
 
-void TaQLShow::showUnitKind(ostream& os, const UnitVal& kind, const map<String, UnitName>& units) {
-  for (map<String, UnitName>::const_iterator iter = units.begin(); iter != units.end(); ++iter) {
+void TaQLShow::showUnitKind(ostream& os, const UnitVal& kind, const map<std::string, UnitName>& units) {
+  for (map<std::string, UnitName>::const_iterator iter = units.begin(); iter != units.end(); ++iter) {
     if (Unit(iter->first).getValue() == kind) {
       os << "    " << iter->second << endl;
     }
   }
 }
 
-String TaQLShow::showUnits(const String& type) {
+std::string TaQLShow::showUnits(const std::string& type) {
   ostringstream os;
   if (type.empty()) {
     UnitMap::list(os);
@@ -1234,7 +1235,7 @@ String TaQLShow::showUnits(const String& type) {
   return os.str();
 }
 
-String TaQLShow::showMeasTypes(const String& type) {
+std::string TaQLShow::showMeasTypes(const std::string& type) {
   // Because libtables cannot be dependent on libmeasures,
   // no Measures functions can be used to show the types.
   if (type.empty()) {

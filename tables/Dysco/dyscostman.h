@@ -10,6 +10,7 @@
 #include <memory>
 #include <mutex>
 #include <vector>
+#include <string>
 
 #include "dyscodistribution.h"
 #include "dysconormalization.h"
@@ -57,7 +58,7 @@ class DyscoStMan : public casacore::DataManager {
    * @param name Storage manager name.
    */
   DyscoStMan(unsigned dataBitRate, unsigned weightBitRate,
-             const casacore::String &name = "DyscoStMan");
+             const std::string &name = "DyscoStMan");
 
   /**
    * Initialize the storage manager to use a Gaussian distribution for the
@@ -133,7 +134,7 @@ class DyscoStMan : public casacore::DataManager {
    * @param name Name of this storage manager.
    * @param spec Specs to initialize this class with.
    */
-  DyscoStMan(const casacore::String &name, const casacore::Record &spec);
+  DyscoStMan(const std::string &name, const casacore::Record &spec);
 
   /**
    * Copy constructor that initializes a storage manager with similar specs.
@@ -157,10 +158,10 @@ class DyscoStMan : public casacore::DataManager {
 
   /** Type of manager
    * @returns "DyscoStMan". */
-  virtual casacore::String dataManagerType() const final override { return "DyscoStMan"; }
+  virtual std::string dataManagerType() const final override { return "DyscoStMan"; }
 
   /** Returns the name of this manager as specified during construction. */
-  virtual casacore::String dataManagerName() const final override { return _name; }
+  virtual std::string dataManagerName() const final override { return _name; }
 
   /** Get manager specifications. Includes method settings, etc. Can be used
    * to make a second storage manager with
@@ -204,11 +205,11 @@ class DyscoStMan : public casacore::DataManager {
    * Create an object with given name and spec.
    * This methods gets registered in the DataManager "constructor" map.
    * The caller has to delete the object. New class will be
-   * initialized via @ref DyscoStMan(const casacore::String& name, const
+   * initialized via @ref DyscoStMan(const std::string& name, const
    * casacore::Record& spec).
    * @returns A DyscoStMan with given specs.
    */
-  static casacore::DataManager *makeObject(const casacore::String &name,
+  static casacore::DataManager *makeObject(const std::string &name,
                                            const casacore::Record &spec) {
     return new DyscoStMan(name, spec);
   }
@@ -331,18 +332,18 @@ class DyscoStMan : public casacore::DataManager {
   // The caller will NOT delete the newly created object.
   // Create a scalar column.
   virtual casacore::DataManagerColumn *makeScalarColumn(
-      const casacore::String &name, int dataType,
-      const casacore::String &dataTypeID) final override;
+      const std::string &name, int dataType,
+      const std::string &dataTypeID) final override;
 
   // Create a direct array column.
   virtual casacore::DataManagerColumn *makeDirArrColumn(
-      const casacore::String &name, int dataType,
-      const casacore::String &dataTypeID) final override;
+      const std::string &name, int dataType,
+      const std::string &dataTypeID) final override;
 
   // Create an indirect array column.
   virtual casacore::DataManagerColumn *makeIndArrColumn(
-      const casacore::String &name, int dataType,
-      const casacore::String &dataTypeID) final override;
+      const std::string &name, int dataType,
+      const std::string &dataTypeID) final override;
 
   virtual casacore::rownr_t resync64(casacore::rownr_t nRow) final override;
 

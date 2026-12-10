@@ -31,6 +31,8 @@
 #include <casacore/tables/TaQL/ExprNode.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -64,18 +66,18 @@ class TableParseUpdate {
 
   // Construct from a column name and expression.
   // By default it checks if no aggregate functions are used.
-  TableParseUpdate(const String& columnName, const String& columnNameMask, const TableExprNode&,
+  TableParseUpdate(const std::string& columnName, const std::string& columnNameMask, const TableExprNode&,
                    bool checkAggr = true);
 
   // Construct from a column name, subscripts or mask, and expression.
   // It checks if no aggregate functions are used.
-  TableParseUpdate(const String& columnName, const String& columnNameMask,
+  TableParseUpdate(const std::string& columnName, const std::string& columnNameMask,
                    const TableExprNodeSet& indices, const TableExprNode&, const TaQLStyle&);
 
   // Construct from a column name, subscripts and mask, and expression.
   // It checks if no aggregate functions are used.
   // It checks if one of the indices represents subscripts, the other a mask.
-  TableParseUpdate(const String& columnName, const String& columnNameMask,
+  TableParseUpdate(const std::string& columnName, const std::string& columnNameMask,
                    const TableExprNodeSet& indices1, const TableExprNodeSet& indices2,
                    const TableExprNode&, const TaQLStyle&);
 
@@ -87,16 +89,16 @@ class TableParseUpdate {
   void setNode(const TableExprNode& node) { node_p = node; }
 
   // Set the column name.
-  void setColumnName(const String& name) { columnName_p = name; }
+  void setColumnName(const std::string& name) { columnName_p = name; }
 
   // Set the column name for the mask.
-  void setColumnNameMask(const String& name) { columnNameMask_p = name; }
+  void setColumnNameMask(const std::string& name) { columnNameMask_p = name; }
 
   // Get the column name.
-  const String& columnName() const { return columnName_p; }
+  const std::string& columnName() const { return columnName_p; }
 
   // Get the possible column name for the mask.
-  const String& columnNameMask() const { return columnNameMask_p; }
+  const std::string& columnNameMask() const { return columnNameMask_p; }
 
   // Adapt the possible unit of the expression to the possible unit
   // of the column.
@@ -139,8 +141,8 @@ class TableParseUpdate {
   // </group>
 
   // # Data members
-  String columnName_p;
-  String columnNameMask_p;
+  std::string columnName_p;
+  std::string columnNameMask_p;
   bool maskFirst_p;                // # true = mask is given before slice
   TableExprNodeIndex* indexPtr_p;  // # copy of pointer in indexNode_p; no need to delete
   TableExprNode indexNode_p;

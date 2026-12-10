@@ -30,40 +30,42 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
-    String type = Coordinate::typeToString(Coordinate::DIRECTION);
-    if (type != String("Direction")) {
+    std::string type = Coordinate::typeToString(Coordinate::DIRECTION);
+    if (type != std::string("Direction")) {
       throw(AipsError("Failed typeToString for DIRECTION"));
     }
     //
     type = Coordinate::typeToString(Coordinate::SPECTRAL);
-    if (type != String("Spectral")) {
+    if (type != std::string("Spectral")) {
       throw(AipsError("Failed typeToString for SPECTRAL"));
     }
     //
     type = Coordinate::typeToString(Coordinate::TABULAR);
-    if (type != String("Tabular")) {
+    if (type != std::string("Tabular")) {
       throw(AipsError("Failed typeToString for TABULAR"));
     }
     //
     type = Coordinate::typeToString(Coordinate::STOKES);
-    if (type != String("Stokes")) {
+    if (type != std::string("Stokes")) {
       throw(AipsError("Failed typeToString for STOKES"));
     }
     //
     type = Coordinate::typeToString(Coordinate::QUALITY);
-    if (type != String("Quality")) {
+    if (type != std::string("Quality")) {
       throw(AipsError("Failed typeToString for QUALITY"));
     }
     //
     type = Coordinate::typeToString(Coordinate::LINEAR);
-    if (type != String("Linear")) {
+    if (type != std::string("Linear")) {
       throw(AipsError("Failed typeToString for LINEAR"));
     }
     //
     type = Coordinate::typeToString(Coordinate::COORDSYS);
-    if (type != String("System")) {
+    if (type != std::string("System")) {
       throw(AipsError("Failed typeToString for COORDSYS"));
     }
 

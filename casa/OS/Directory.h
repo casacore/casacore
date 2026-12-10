@@ -32,10 +32,11 @@
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/OS/File.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class Regex;
-class String;
 
 // <summary>
 // Get information about, and manipulate directories
@@ -97,7 +98,7 @@ class Directory : public File {
   // instead.
   // <group>
   Directory(const Path& name);
-  Directory(const String& name);
+  Directory(const std::string& name);
   Directory(const File& name);
   // </group>
 
@@ -167,13 +168,13 @@ class Directory : public File {
   // </note>
   // <group>
   void copy(const Path& target, bool overwrite = true, bool setUserWritePermission = true) const;
-  void copy(const String& target, bool overwrite = true, bool setUserWritePermission = true) const;
+  void copy(const std::string& target, bool overwrite = true, bool setUserWritePermission = true) const;
   // </group>
 
   // Copy a directory recursively in a manual way.
   // This is used in a copy using the system command is not possible
   // (like on the Cray XT3).
-  void copyRecursive(const String& target) const;
+  void copyRecursive(const std::string& target) const;
 
   // Move the directory to the target path using the system command mv.
   // If the target already exists (as a file, directory or symlink),
@@ -189,7 +190,7 @@ class Directory : public File {
   // </note>
   // <group>
   void move(const Path& target, bool overwrite = true);
-  void move(const String& target, bool overwrite = true);
+  void move(const std::string& target, bool overwrite = true);
   // </group>
 
   // Find all files which whose names match <src>regex</src>.  You
@@ -202,7 +203,7 @@ class Directory : public File {
   // <br>To match the semantics of the unix <src>find</src> command,
   // symbolic links are not followed by default, but this behavior
   // can be over-ridden.
-  Vector<String> find(const Regex& regexp, bool followSymLinks = false,
+  Vector<std::string> find(const Regex& regexp, bool followSymLinks = false,
                       bool recursive = true) const;
 
   // For each element of <src>files</src>, find all file names matching
@@ -211,7 +212,7 @@ class Directory : public File {
   // the file names.   Note tha if <src>files(i)</src> contains a path as well as a file
   // name, no matching is done on the path, just the trailing file name.
   // Throws an AipsError if the shell pattern is illegal.
-  static Vector<String> shellExpand(const Vector<String>& files, bool stripPath = false);
+  static Vector<std::string> shellExpand(const Vector<std::string>& files, bool stripPath = false);
   // Return the total size  of everything in the Directory. If the Directory
   // does not exist, an exception will be thrown.
   virtual int64_t size() const;
@@ -229,11 +230,11 @@ class Directory : public File {
   File itsFile;
 };
 
-inline void Directory::copy(const String& target, bool overwrite,
+inline void Directory::copy(const std::string& target, bool overwrite,
                             bool setUserWritePermission) const {
   copy(Path(target), overwrite, setUserWritePermission);
 }
-inline void Directory::move(const String& target, bool overwrite) { move(Path(target), overwrite); }
+inline void Directory::move(const std::string& target, bool overwrite) { move(Path(target), overwrite); }
 inline unsigned int Directory::freeSpaceInMB() const {
   return static_cast<unsigned int>(0.5 + freeSpace() / (1024 * 1024));
 }

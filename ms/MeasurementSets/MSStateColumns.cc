@@ -26,6 +26,8 @@
 #include <casacore/ms/MeasurementSets/MSStateColumns.h>
 #include <casacore/ms/MeasurementSets/MSState.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSStateColumns::MSStateColumns() {}
@@ -47,7 +49,7 @@ void MSStateColumns::attach(const MSState& msState) {
 }
 
 int64_t MSStateColumns::matchState(const Quantum<double>& stateCalQ,
-                                   const Quantum<double>& stateLoadQ, const String& stateObsMode,
+                                   const Quantum<double>& stateLoadQ, const std::string& stateObsMode,
                                    const bool& stateRef, const bool& stateSig,
                                    const int& stateSubScan, const Quantum<double>& tolerance,
                                    int64_t tryRow) {

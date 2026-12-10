@@ -31,6 +31,7 @@
 #include <casacore/tables/TaQL/ExprNodeRep.h>
 #include <casacore/tables/Tables/Table.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -57,20 +58,20 @@ class TableParsePair {
 
   // Associate the table and the shorthand.
   // The full name and the table number (from $i) can also be given.
-  TableParsePair(const Table& table, int tabnr, const String& name, const String& shorthand,
+  TableParsePair(const Table& table, int tabnr, const std::string& name, const std::string& shorthand,
                  int joinIndex = -1);
 
   // Test if shorthand matches. If also matches if the given shorthand is empty.
-  bool test(const String& str) const { return (str.empty() || shorthand_p == str); }
+  bool test(const std::string& str) const { return (str.empty() || shorthand_p == str); }
 
   // Get the given table number (of $i tables in TempTables)
   int tabnr() const { return tabnr_p; }
 
   // Get the given table name.
-  const String& name() const { return name_p; }
+  const std::string& name() const { return name_p; }
 
   // Get the shorthand.
-  const String& shorthand() const { return shorthand_p; }
+  const std::string& shorthand() const { return shorthand_p; }
 
   // Get table object.
   const Table& table() const { return table_p; }
@@ -89,8 +90,8 @@ class TableParsePair {
  private:
   int tabnr_p = -1;
   int joinIndex_p = -1;
-  String name_p;
-  String shorthand_p;
+  std::string name_p;
+  std::string shorthand_p;
   Table table_p;
 };
 
@@ -135,7 +136,7 @@ class TableParseTableList {
   // <br>- As a temporary table (from a nested query) given in ttab.
   // <br>- As the shorthand name of another table which will be looked up in
   //       the stack of query objects.
-  Table addTable(int tabnr, const String& name, const Table& ttab, const String& shorthand,
+  Table addTable(int tabnr, const std::string& name, const Table& ttab, const std::string& shorthand,
                  bool addToFromList, const std::vector<const Table*>& tempTables,
                  const std::vector<TableParseQuery*>& stack, int joinsIndex = -1);
 
@@ -146,11 +147,11 @@ class TableParseTableList {
   // Optionally the WITH tables are searched as well.
   // If no shorthand is given, the first FROM table is returned (if there).
   // If not found, a TableParsePair with a null Table object is returned.
-  static TableParsePair findTable(const String& shorthand, bool doWith,
+  static TableParsePair findTable(const std::string& shorthand, bool doWith,
                                   const std::vector<TableParseQuery*>& stack);
 
   // Try to find the Table for the given shorthand in the table list.
-  TableParsePair findTable(const String& shorthand, bool doWith) const;
+  TableParsePair findTable(const std::string& shorthand, bool doWith) const;
 
   // Find the keyword given in the <src>name</src> parameter which is
   // split into its shorthand, column and/or keyword parts.
@@ -159,7 +160,7 @@ class TableParseTableList {
   // It is a helper function for handleSetKey, etc.
   // If update=True, rwKeywordSet() is used to ensure the table is updated.
   // An exception is thrown in case a name is not found.
-  TableRecord& findKeyword(const String& name, String& keyName, bool update = true);
+  TableRecord& findKeyword(const std::string& name, std::string& keyName, bool update = true);
 
  private:
   // # Data members

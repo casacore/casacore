@@ -38,6 +38,8 @@
 #include <casacore/casa/string.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 namespace {
@@ -138,7 +140,7 @@ IPosition TSMDataColumn::shape(rownr_t rownr) {
   TSMCube* hypercube = stmanPtr_p->getHypercube(rownr);
   IPosition cubeShape = hypercube->cubeShape();
   if (cubeShape.nelements() == 0) {
-    throw(DataManInvOper("TSM: no array in row " + String(std::to_string(rownr)) + " of column " +
+    throw(DataManInvOper("TSM: no array in row " + std::string(std::to_string(rownr)) + " of column " +
                          columnName() + " in " + stmanPtr_p->fileName()));
   }
   IPosition shape(stmanPtr_p->nrCoordVector());

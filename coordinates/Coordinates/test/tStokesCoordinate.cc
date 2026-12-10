@@ -37,14 +37,16 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/namespace.h>
 
-StokesCoordinate makeCoordinate(Vector<int>& whichStokes, Vector<String>& stokesStrings);
+#include <string>
+
+StokesCoordinate makeCoordinate(Vector<int>& whichStokes, Vector<std::string>& stokesStrings);
 
 void doit(StokesCoordinate& lc, const Vector<int>& whichStokes);
 
 void doit2(StokesCoordinate& lc, const Vector<int>& whichStokes);
 
 void doit3(StokesCoordinate& lc, const Vector<int>& whichStokes,
-           const Vector<String>& stokesStrings);
+           const Vector<std::string>& stokesStrings);
 
 void doit4(StokesCoordinate& lc);
 
@@ -53,7 +55,7 @@ void doit5();
 int main() {
   try {
     Vector<int> whichStokes;
-    Vector<String> stokesStrings;
+    Vector<std::string> stokesStrings;
 
     // Constructors
 
@@ -100,8 +102,8 @@ int main() {
       stokesInts[2] = (int)Stokes::XY;
       stokesInts[3] = (int)Stokes::Q;
       StokesCoordinate coord(stokesInts);
-      Vector<String> stokesStrings = coord.stokesStrings();
-      Vector<String> expec(4);
+      Vector<std::string> stokesStrings = coord.stokesStrings();
+      Vector<std::string> expec(4);
       expec[0] = "V";
       expec[1] = "LL";
       expec[2] = "XY";
@@ -118,7 +120,7 @@ int main() {
   return (0);
 }
 
-StokesCoordinate makeCoordinate(Vector<int>& whichStokes, Vector<String>& stokesStrings) {
+StokesCoordinate makeCoordinate(Vector<int>& whichStokes, Vector<std::string>& stokesStrings) {
   //
   // Choose random and silly collection of Stokeseses
 
@@ -178,14 +180,14 @@ void doit(StokesCoordinate& lc, const Vector<int>& whichStokes) {
     throw(AipsError("Failed nWorldAxes test"));
   }
   //
-  Vector<String> axisNames(1);
+  Vector<std::string> axisNames(1);
   axisNames(0) = "Stokes";
   if (!allEQ(axisNames, lc.worldAxisNames())) {
     throw(AipsError("Failed world axis name recovery test"));
   }
   axisNames(0) = "Horsies";
   if (!lc.setWorldAxisNames(axisNames)) {
-    throw(AipsError(String("Failed to set world axis name because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set world axis name because") + lc.errorMessage()));
   }
   if (!allEQ(axisNames, lc.worldAxisNames())) {
     throw(AipsError("Failed axis name set/recovery test"));
@@ -193,13 +195,13 @@ void doit(StokesCoordinate& lc, const Vector<int>& whichStokes) {
   //
   // There is no unit we can set
   //
-  Vector<String> axisUnits(1);
+  Vector<std::string> axisUnits(1);
   axisUnits(0) = "";
   if (!allEQ(axisUnits, lc.worldAxisUnits())) {
     throw(AipsError("Failed world axis units recovery test"));
   }
   if (!lc.setWorldAxisUnits(axisUnits)) {
-    throw(AipsError(String("Failed to set world axis units because ") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set world axis units because ") + lc.errorMessage()));
   }
   if (!allEQ(axisUnits, lc.worldAxisUnits())) {
     throw(AipsError("Failed world axis units set/recovery test"));
@@ -263,7 +265,7 @@ void doit2(StokesCoordinate& lc, const Vector<int>& whichStokes) {
 
   crval(0) = 111.1;
   if (!lc.setReferenceValue(crval)) {
-    throw(AipsError(String("Failed to set reference value because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set reference value because") + lc.errorMessage()));
   }
   if (!allEQ(oldRefVal, lc.referenceValue())) {
     throw(AipsError("Failed reference value set/recovery test"));
@@ -271,7 +273,7 @@ void doit2(StokesCoordinate& lc, const Vector<int>& whichStokes) {
   //
   cdelt(0) = -10.3;
   if (!lc.setIncrement(cdelt)) {
-    throw(AipsError(String("Failed to set increment because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set increment because") + lc.errorMessage()));
   }
   if (!allEQ(oldIncr, lc.increment())) {
     throw(AipsError("Failed increment set/recovery test"));
@@ -279,7 +281,7 @@ void doit2(StokesCoordinate& lc, const Vector<int>& whichStokes) {
   //
   crpix(0) = 23.0;
   if (!lc.setReferencePixel(crpix)) {
-    throw(AipsError(String("Failed to set reference pixel because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set reference pixel because") + lc.errorMessage()));
   }
   if (!allEQ(oldRefPix, lc.referencePixel())) {
     throw(AipsError("Failed reference pixel set/recovery test"));
@@ -287,7 +289,7 @@ void doit2(StokesCoordinate& lc, const Vector<int>& whichStokes) {
   //
   xform.diagonal() = -2.0;
   if (!lc.setLinearTransform(xform)) {
-    throw(AipsError(String("Failed to set linear transform because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set linear transform because") + lc.errorMessage()));
   }
   if (!allEQ(oldLinTr, lc.linearTransform())) {
     throw(AipsError("Failed linear transform set/recovery test"));
@@ -295,19 +297,19 @@ void doit2(StokesCoordinate& lc, const Vector<int>& whichStokes) {
 }
 
 void doit3(StokesCoordinate& lc, const Vector<int>& whichStokes,
-           const Vector<String>& stokesStrings) {
+           const Vector<std::string>& stokesStrings) {
   //
   // Test conversion
   //
   Vector<double> pixel(1), world;
   pixel(0) = lc.referencePixel()(0);
   if (!lc.toWorld(world, pixel)) {
-    throw(AipsError(String("toWorld conversion failed because ") + lc.errorMessage()));
+    throw(AipsError(std::string("toWorld conversion failed because ") + lc.errorMessage()));
   }
   //
   Vector<double> pixel2(1);
   if (!lc.toPixel(pixel2, world)) {
-    throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+    throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
   }
   if (!allNear(pixel2, pixel, 1e-6)) {
     throw(AipsError("Coordinate conversion reflection 1 failed"));
@@ -315,7 +317,7 @@ void doit3(StokesCoordinate& lc, const Vector<int>& whichStokes,
   //
   world(0) = -10000.0;
   if (lc.toPixel(pixel2, world)) {
-    throw(AipsError(String("toPixel succeeded unexpectedly")));
+    throw(AipsError(std::string("toPixel succeeded unexpectedly")));
   } else {
     //      cout << "Failed as expected with" << lc.errorMessage() << endl;
   }
@@ -325,36 +327,36 @@ void doit3(StokesCoordinate& lc, const Vector<int>& whichStokes,
     Stokes::StokesTypes sType = Stokes::type(lc.stokes()(i));
     Stokes::StokesTypes sType2;
     if (!lc.toPixel(pixel3, sType)) {
-      throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+      throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
     }
     if (!lc.toWorld(sType2, pixel3)) {
-      throw(AipsError(String("toWorld conversion failed because ") + lc.errorMessage()));
+      throw(AipsError(std::string("toWorld conversion failed because ") + lc.errorMessage()));
     }
     if (sType != sType2) {
-      throw(AipsError(String("coordinate conversion and reflection failed because ") +
+      throw(AipsError(std::string("coordinate conversion and reflection failed because ") +
                       lc.errorMessage()));
     }
     //
     double w = StokesCoordinate::toWorld(sType);
     sType2 = StokesCoordinate::toWorld(w);
     if (sType != sType2) {
-      throw(AipsError(String("coordinate conversion and reflection failed because ") +
+      throw(AipsError(std::string("coordinate conversion and reflection failed because ") +
                       lc.errorMessage()));
     }
   }
   //
   // Formatting
   //
-  String unit;
+  std::string unit;
   for (unsigned int i = 0; i < whichStokes.nelements(); i++) {
     pixel(0) = i;
     if (!lc.toWorld(world, pixel)) {
-      throw(AipsError(String("toWorld conversion failed because ") + lc.errorMessage()));
+      throw(AipsError(std::string("toWorld conversion failed because ") + lc.errorMessage()));
     }
     //
-    String str = lc.format(unit, Coordinate::FIXED, world(0), 0, true, true, 4);
+    std::string str = lc.format(unit, Coordinate::FIXED, world(0), 0, true, true, 4);
     if (str != stokesStrings(i)) {
-      throw(AipsError(String("formatting failed")));
+      throw(AipsError(std::string("formatting failed")));
     }
   }
 }
@@ -381,16 +383,16 @@ void doit5() {
   {
     Vector<int> stokes(1);
     stokes(0) = Stokes::I;
-    Vector<String> stokesStrings(1);
-    stokesStrings(0) = String("I");
+    Vector<std::string> stokesStrings(1);
+    stokesStrings(0) = std::string("I");
     StokesCoordinate lc(stokes);
     //
     stokes.resize(2);
     stokesStrings.resize(2);
     stokes(0) = Stokes::Q;
     stokes(1) = Stokes::XX;
-    stokesStrings(0) = String("Q");
-    stokesStrings(1) = String("XX");
+    stokesStrings(0) = std::string("Q");
+    stokesStrings(1) = std::string("XX");
     lc.setStokes(stokes);
     //
     Vector<int> stokes2 = lc.stokes();

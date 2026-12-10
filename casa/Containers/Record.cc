@@ -30,6 +30,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 Record::Record() : RecordInterface(), rep_p(new RecordRep), parent_p(nullptr) {}
@@ -93,7 +95,7 @@ RecordInterface* Record::clone() const { return new Record(*this); }
 
 void Record::assign(const RecordInterface& that) { *this = that; }
 
-void Record::print(ostream& os, int maxNrValues, const String& indent) const {
+void Record::print(ostream& os, int maxNrValues, const std::string& indent) const {
   rep_p.ref().print(os, maxNrValues, indent);
 }
 
@@ -101,11 +103,11 @@ void Record::makeUnique() { rwRef(); }
 
 RecordRep& Record::rwRef() { return rep_p.rwRef(); }
 
-const String& Record::comment(const RecordFieldId& id) const {
+const std::string& Record::comment(const RecordFieldId& id) const {
   int whichField = idToNumber(id);
   return ref().comment(whichField);
 }
-void Record::setComment(const RecordFieldId& id, const String& comment) {
+void Record::setComment(const RecordFieldId& id, const std::string& comment) {
   int whichField = idToNumber(id);
   rwRef().setComment(whichField, comment);
 }
@@ -120,7 +122,7 @@ void Record::restructure(const RecordDesc& newDescription, bool recursive) {
 }
 
 unsigned int Record::nfields() const { return description().nfields(); }
-int Record::fieldNumber(const String& fieldName) const {
+int Record::fieldNumber(const std::string& fieldName) const {
   return description().fieldNumber(fieldName);
 }
 DataType Record::type(int whichField) const { return description().type(whichField); }
@@ -131,11 +133,11 @@ void Record::removeField(const RecordFieldId& id) {
   rwRef().removeField(whichField);
 }
 
-void Record::renameField(const String& newName, const RecordFieldId& id) {
+void Record::renameField(const std::string& newName, const RecordFieldId& id) {
   rwRef().renameField(newName, idToNumber(id));
 }
 
-void Record::addDataField(const String& name, DataType type, const IPosition& shape,
+void Record::addDataField(const std::string& name, DataType type, const IPosition& shape,
                           bool fixedShape, const void* value) {
   rwRef().addDataField(name, type, shape, fixedShape, value);
 }
@@ -147,7 +149,7 @@ void Record::defineDataField(int whichField, DataType type, const void* value) {
 void* Record::get_pointer(int whichField, DataType type) const {
   return ref().get_pointer(whichField, type);
 }
-void* Record::get_pointer(int whichField, DataType type, const String& recordType) const {
+void* Record::get_pointer(int whichField, DataType type, const std::string& recordType) const {
   return ref().get_pointer(whichField, type, recordType);
 }
 
@@ -158,7 +160,7 @@ void Record::defineRecord(const RecordFieldId& id, const Record& value, RecordTy
   int whichField = newIdToNumber(id);
   if (whichField < 0) {
     throwIfFixed();
-    String name;
+    std::string name;
     if (id.byName()) {
       name = id.fieldName();
     } else {

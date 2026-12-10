@@ -36,6 +36,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // MVTime class
@@ -112,21 +114,21 @@ Quantity MVTime::get(const Unit &inunit) const {
 
 Time MVTime::getTime() const { return Time(val + 2400000.5); }
 
-const String &MVTime::dayName(unsigned int which) {
-  static const String weekDay[7] = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
+const std::string &MVTime::dayName(unsigned int which) {
+  static const std::string weekDay[7] = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
   AlwaysAssert(which > 0 && which < 8, AipsError);
   return weekDay[which - 1];
 }
 
-const String &MVTime::dayName() const { return (dayName(weekday())); }
+const std::string &MVTime::dayName() const { return (dayName(weekday())); }
 
-const String &MVTime::monthName(unsigned int which) {
-  static const String mon[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
+const std::string &MVTime::monthName(unsigned int which) {
+  static const std::string mon[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
                                  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
   return mon[which - 1];
 }
 
-const String &MVTime::monthName() const { return (monthName(month())); }
+const std::string &MVTime::monthName() const { return (monthName(month())); }
 
 unsigned int MVTime::weekday() const { return ((ifloor(val + 2.) % 7 + 7) % 7 + 1); }
 
@@ -227,9 +229,9 @@ MVTime::Format MVTime::setFormat(const MVTime::Format &form) {
 
 MVTime::Format MVTime::getFormat() { return MVTime::defaultFormat; }
 
-MVTime::formatTypes MVTime::giveMe(const String &in) {
+MVTime::formatTypes MVTime::giveMe(const std::string &in) {
   const int N_name = 32;
-  static const String tab[N_name] = {"ANGLE",
+  static const std::string tab[N_name] = {"ANGLE",
                                      "TIME",
                                      "CLEAN",
                                      "NO_D",
@@ -297,7 +299,7 @@ MVTime::formatTypes MVTime::giveMe(const String &in) {
   return (t < N_name ? nam[t] : (MVTime::formatTypes)0);
 }
 
-String MVTime::string() const {
+std::string MVTime::string() const {
   if (MVTime::interimSet) {
     MVTime::interimSet = false;
     return string(MVTime::interimFormat);
@@ -305,17 +307,17 @@ String MVTime::string() const {
   return string(MVTime::defaultFormat);
 }
 
-String MVTime::string(unsigned int inprec) const { return string(MVTime::Format(inprec)); }
+std::string MVTime::string(unsigned int inprec) const { return string(MVTime::Format(inprec)); }
 
-String MVTime::string(MVTime::formatTypes intyp, unsigned int inprec) const {
+std::string MVTime::string(MVTime::formatTypes intyp, unsigned int inprec) const {
   return string(MVTime::Format(intyp, inprec));
 }
 
-String MVTime::string(unsigned int intyp, unsigned int inprec) const {
+std::string MVTime::string(unsigned int intyp, unsigned int inprec) const {
   return string(MVTime::Format(intyp, inprec));
 }
 
-String MVTime::string(const MVTime::Format &form) const {
+std::string MVTime::string(const MVTime::Format &form) const {
   ostringstream oss;
   print(oss, form);
   return oss.str();
@@ -389,7 +391,7 @@ void MVTime::print(ostream &oss, const MVTime::Format &form) const {
 
 bool MVTime::read(Quantity &res, MUString &in, bool chk) { return read(res, in, chk, false); }
 bool MVTime::read(Quantity &res, MUString &in, bool chk, bool throwExcp) {
-  static const String mon[12] = {"January",   "February", "March",    "April",
+  static const std::string mon[12] = {"January",   "February", "March",    "April",
                                  "May",       "June",     "July",     "August",
                                  "September", "October",  "November", "December"};
   res = Quantity(0.0, "d");
@@ -415,7 +417,7 @@ bool MVTime::read(Quantity &res, MUString &in, bool chk, bool throwExcp) {
     if (in.testChar('-') || in.testAlpha()) {
       if (in.testChar('-')) in.skipChar();
       if (in.testAlpha()) {
-        String amon(in.getAlpha());
+        std::string amon(in.getAlpha());
         if (amon.length() < 3) {
           return MVAngle::handleReadError(in, throwExcp);
         } else {
@@ -509,13 +511,13 @@ bool MVTime::read(Quantity &res, MUString &in, bool chk, bool throwExcp) {
   return true;
 }
 
-bool MVTime::read(Quantity &res, const String &in, bool chk) { return read(res, in, chk, false); }
-bool MVTime::read(Quantity &res, const String &in, bool chk, bool throwExcp) {
+bool MVTime::read(Quantity &res, const std::string &in, bool chk) { return read(res, in, chk, false); }
+bool MVTime::read(Quantity &res, const std::string &in, bool chk, bool throwExcp) {
   MUString tmp(in);  // Pointed non-const String
   if (!MVTime::read(res, tmp, chk, throwExcp)) {
     double r = tmp.getDouble();
     UnitVal u;
-    String us;
+    std::string us;
     if (!MVAngle::unitString(u, us, tmp)) {
       return MVAngle::handleReadError(tmp, throwExcp);
     }
@@ -543,7 +545,7 @@ ostream &operator<<(ostream &os, const MVTime &meas) {
 }
 
 istream &operator>>(istream &is, MVTime &meas) {
-  String str;
+  std::string str;
   is >> str;
   if (ios::failbit & is.rdstate()) return is;
   Quantity t;

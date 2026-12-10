@@ -61,9 +61,11 @@
 
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-FITSQualityImage::FITSQualityImage(const String& name)
+FITSQualityImage::FITSQualityImage(const std::string& name)
     : ImageInterface<float>(),
       name_p(name),
       fullname_p(name),
@@ -80,7 +82,7 @@ FITSQualityImage::FITSQualityImage(const String& name)
   setup();
 }
 
-FITSQualityImage::FITSQualityImage(const String& name, unsigned int whichDataHDU,
+FITSQualityImage::FITSQualityImage(const std::string& name, unsigned int whichDataHDU,
                                    unsigned int whichErrorHDU)
     : ImageInterface<float>(),
       name_p(name),
@@ -163,15 +165,15 @@ FITSQualityImage::~FITSQualityImage() {
 
 ImageInterface<float>* FITSQualityImage::cloneII() const { return new FITSQualityImage(*this); }
 
-bool FITSQualityImage::qualFITSInfo(String& error, TableRecord& dataExtMiscInfo,
+bool FITSQualityImage::qualFITSInfo(std::string& error, TableRecord& dataExtMiscInfo,
                                     TableRecord& errorExtMiscInfo, const TableRecord& miscInfo) {
-  String tmpString;
+  std::string tmpString;
 
   // check for a dedicated extension name in the record "sciextname"
   if (miscInfo.fieldNumber("sciextname") > -1 &&
       miscInfo.type(miscInfo.fieldNumber("sciextname") == TpString)) {
     // set the given extension name
-    miscInfo.get(String("sciextname"), tmpString);
+    miscInfo.get(std::string("sciextname"), tmpString);
     dataExtMiscInfo.define("extname", tmpString);
   } else {
     // set the default extension name
@@ -195,14 +197,14 @@ bool FITSQualityImage::qualFITSInfo(String& error, TableRecord& dataExtMiscInfo,
   if (miscInfo.fieldNumber("errextname") > -1 &&
       miscInfo.type(miscInfo.fieldNumber("errextname") == TpString)) {
     // set the given extension name
-    miscInfo.get(String("errextname"), tmpString);
+    miscInfo.get(std::string("errextname"), tmpString);
     errorExtMiscInfo.define("extname", tmpString);
 
     // check for a dedicated extension name in the record "errextname"
     if (miscInfo.fieldNumber("hduclas3") > -1 &&
         miscInfo.type(miscInfo.fieldNumber("hduclas3") == TpString)) {
       // read the string
-      miscInfo.get(String("hduclas3"), tmpString);
+      miscInfo.get(std::string("hduclas3"), tmpString);
 
       // make sure the chosen error type does exist
       if (FITSErrorImage::stringToErrorType(tmpString) == FITSErrorImage::UNKNOWN) {
@@ -236,10 +238,10 @@ bool FITSQualityImage::qualFITSInfo(String& error, TableRecord& dataExtMiscInfo,
   errorExtMiscInfo.setComment("hduclas2", "extension type");
 
   // cross-reference between the data and the error extension
-  errorExtMiscInfo.get(String("extname"), tmpString);
+  errorExtMiscInfo.get(std::string("extname"), tmpString);
   dataExtMiscInfo.define("errdata", tmpString);
   dataExtMiscInfo.setComment("errdata", "name of error extension");
-  dataExtMiscInfo.get(String("extname"), tmpString);
+  dataExtMiscInfo.get(std::string("extname"), tmpString);
   errorExtMiscInfo.define("scidata", tmpString);
   errorExtMiscInfo.setComment("scidata", "name of science data extension");
 
@@ -250,7 +252,7 @@ bool FITSQualityImage::qualFITSInfo(String& error, TableRecord& dataExtMiscInfo,
   return true;
 }
 
-String FITSQualityImage::imageType() const { return "FITSQualityImage"; }
+std::string FITSQualityImage::imageType() const { return "FITSQualityImage"; }
 
 void FITSQualityImage::resize(const TiledShape&) {
   throw(AipsError("FITSQualityImage::resize - a FITSQualityImage is not writable"));
@@ -436,7 +438,7 @@ bool FITSQualityImage::isWritable() const {
   return false;
 }
 
-String FITSQualityImage::name(bool stripPath) const { return fitsdata_p->name(stripPath); }
+std::string FITSQualityImage::name(bool stripPath) const { return fitsdata_p->name(stripPath); }
 
 IPosition FITSQualityImage::shape() const { return shape_p.shape(); }
 
@@ -521,17 +523,17 @@ void FITSQualityImage::showCacheStatistics(ostream& os) const {
 void FITSQualityImage::getExtInfo() {
   LogIO os(LogOrigin("FITSQualityImage", "getExtInfo", WHERE));
 
-  String extexpr;
+  std::string extexpr;
   int whichDataHDU;
   int whichErrorHDU;
   int whichMaskHDU;
   int maskValue;
-  String errTypeStr;
-  String maskTypeStr;
+  std::string errTypeStr;
+  std::string maskTypeStr;
 
   // decompose the name into the fits name and extension list
   name_p = FITSImage::get_fitsname(fullname_p);
-  extexpr = String(fullname_p, name_p.size(), fullname_p.size() - name_p.size());
+  extexpr = std::string(fullname_p, name_p.size(), fullname_p.size() - name_p.size());
 
   // open a FITS parser
   FITSImgParser fip = FITSImgParser(name_p);

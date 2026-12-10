@@ -31,6 +31,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Exceptions.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableMeasOffsetDesc::TableMeasOffsetDesc(const TableMeasDescBase& column, bool asArray)
@@ -46,7 +48,7 @@ TableMeasOffsetDesc::TableMeasOffsetDesc(const TableMeasOffsetDesc& that) : itsT
 TableMeasOffsetDesc::~TableMeasOffsetDesc() { delete itsTMDesc; }
 
 TableMeasOffsetDesc* TableMeasOffsetDesc::reconstruct(const TableRecord& measInfo,
-                                                      const String& prefix, const Table& tab) {
+                                                      const std::string& prefix, const Table& tab) {
   TableMeasOffsetDesc* p = nullptr;
   if ((measInfo.fieldNumber(prefix + "Msr") >= 0) || (measInfo.fieldNumber(prefix + "Col") >= 0)) {
     p = new TableMeasOffsetDesc(measInfo, prefix, tab);
@@ -54,7 +56,7 @@ TableMeasOffsetDesc* TableMeasOffsetDesc::reconstruct(const TableRecord& measInf
   return p;
 }
 
-TableMeasOffsetDesc::TableMeasOffsetDesc(const TableRecord& measInfo, const String& prefix,
+TableMeasOffsetDesc::TableMeasOffsetDesc(const TableRecord& measInfo, const std::string& prefix,
                                          const Table& tab)
     : itsTMDesc(nullptr) {
   int fnr;
@@ -62,7 +64,7 @@ TableMeasOffsetDesc::TableMeasOffsetDesc(const TableRecord& measInfo, const Stri
   if (fnr >= 0) {
     // this is a non-variable offset.  The offset is fully defined in the
     // column keywords.
-    String error;
+    std::string error;
     const TableRecord& measRec = measInfo.subRecord(fnr);
     if (!itsMeasure.fromRecord(error, measRec)) {
       throw(AipsError("TableMeasOffsetDesc::TableMeasOffsetDesc() " + error));
@@ -104,23 +106,23 @@ const Measure& TableMeasOffsetDesc::getOffset() const {
   return itsMeasure.asMeasure();
 }
 
-void TableMeasOffsetDesc::write(TableDesc& td, TableRecord& measInfo, const String& prefix) {
+void TableMeasOffsetDesc::write(TableDesc& td, TableRecord& measInfo, const std::string& prefix) {
   writeKeys(measInfo, prefix);
   if (itsTMDesc != nullptr) {
     itsTMDesc->write(td);
   }
 }
 
-void TableMeasOffsetDesc::write(Table& tab, TableRecord& measInfo, const String& prefix) {
+void TableMeasOffsetDesc::write(Table& tab, TableRecord& measInfo, const std::string& prefix) {
   writeKeys(measInfo, prefix);
   if (itsTMDesc != nullptr) {
     itsTMDesc->write(tab);
   }
 }
 
-void TableMeasOffsetDesc::writeKeys(TableRecord& measInfo, const String& prefix) {
+void TableMeasOffsetDesc::writeKeys(TableRecord& measInfo, const std::string& prefix) {
   if (!itsMeasure.isEmpty()) {
-    String error;
+    std::string error;
     TableRecord measRec;
     itsMeasure.toRecord(error, measRec);
     measInfo.defineRecord(prefix + "Msr", measRec);

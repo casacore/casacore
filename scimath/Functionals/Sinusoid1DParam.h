@@ -31,6 +31,8 @@
 #include <casacore/scimath/Functionals/Function1D.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -140,8 +142,8 @@ class Sinusoid1DParam : public Function1D<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("sinusoid1d");
+  virtual const std::string &name() const {
+    static std::string x("sinusoid1d");
     return x;
   }
 

@@ -36,6 +36,7 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <algorithm>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -50,7 +51,7 @@ MSSpwIndex::MSSpwIndex(const MSSpectralWindow& msSpw) : msSpwSubTable_p(msSpw) {
 //
 //------------------------------------------------------------------
 //
-Vector<int> MSSpwIndex::matchRegexOrPattern(const String& pattern, const bool regex) {
+Vector<int> MSSpwIndex::matchRegexOrPattern(const std::string& pattern, const bool regex) {
   int pos = 0;
   Regex reg;
   if (regex)
@@ -92,7 +93,7 @@ void MSSpwIndex::matchNameAsIntID(Vector<int>& list) {
 //
 //------------------------------------------------------------------
 //
-Vector<int> MSSpwIndex::matchName(const String& name) {
+Vector<int> MSSpwIndex::matchName(const std::string& name) {
   LogicalArray maskArray = (msSpwSubTable_p.name().getColumn() == name);
   //      && !msSpwSubTable_p.flagRow().getColumn());
   MaskedArray<int> maskSpwId(spwIDs, maskArray);
@@ -282,7 +283,7 @@ Vector<int> MSSpwIndex::matchFrequencyRange(const float f0, const float f1, bool
   }
   if (IDs.nelements() == 0) {
     std::ostringstream msg;
-    String rangeStr(" frequency range ");
+    std::string rangeStr(" frequency range ");
     if (f0 == f1) rangeStr = " frequency ";
     msg << "No matching SPW found for" << rangeStr << f0;
     if (f0 != f1) msg << "~" << f1;
@@ -348,9 +349,9 @@ Vector<int> MSSpwIndex::matchGTAndLT(const int n0, const int n1) {
 //
 //------------------------------------------------------------------
 //
-Vector<float> MSSpwIndex::convertToMKS(const float f0, const float f1, const String& unit) {
+Vector<float> MSSpwIndex::convertToMKS(const float f0, const float f1, const std::string& unit) {
   Vector<float> freqs(2);
-  String units(unit);
+  std::string units(unit);
   ToLowerCaseInPlace(units);
   float factor = 1.0;
 

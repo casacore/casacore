@@ -32,6 +32,7 @@
 #include <casacore/tables/Tables/StorageOption.h>
 #include <casacore/casa/BasicSL/String.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -89,11 +90,11 @@ class SetupNewTableRep {
  public:
   // Create a new table using the table description with the given name.
   // The description will be read from a file.
-  SetupNewTableRep(const String& tableName, const String& tableDescName, Table::TableOption,
+  SetupNewTableRep(const std::string& tableName, const std::string& tableDescName, Table::TableOption,
                    const StorageOption&);
 
   // Create a new table using the given table description.
-  SetupNewTableRep(const String& tableName, const TableDesc&, Table::TableOption,
+  SetupNewTableRep(const std::string& tableName, const TableDesc&, Table::TableOption,
                    const StorageOption&);
 
   ~SetupNewTableRep();
@@ -107,7 +108,7 @@ class SetupNewTableRep {
   SetupNewTableRep& operator=(const SetupNewTableRep&) = delete;
 
   // Get the name of the table.
-  const String& name() const { return tabName_p; }
+  const std::string& name() const { return tabName_p; }
 
   // Get the table create option.
   int option() const { return option_p; }
@@ -125,21 +126,21 @@ class SetupNewTableRep {
   // If already bound, the binding will be overwritten.
   // It cannot be used anymore once the SetupNewTableRep object is used to
   // construct a Table object.
-  void bindColumn(const String& columnName, const DataManager&);
+  void bindColumn(const std::string& columnName, const DataManager&);
 
   // Bind a column to the given data manager of the other column.
   // If the other column is not bound, nothing will be done.
   // If columnName is already bound, the binding will be overwritten.
   // It cannot be used anymore once the SetupNewTableRep object is used to
   // construct a Table object.
-  void bindColumn(const String& columnName, const String& otherColumn);
+  void bindColumn(const std::string& columnName, const std::string& otherColumn);
 
   // Bind a group of columns to the given data manager.
   // The flag rebind tells if the binding of an already bound column
   // will be overwritten.
   // It cannot be used anymore once the SetupNewTableRep object is used to
   // construct a Table object.
-  void bindGroup(const String& columnGroup, const DataManager&, bool rebind = false);
+  void bindGroup(const std::string& columnGroup, const DataManager&, bool rebind = false);
 
   // Bind all columns to the given data manager.
   // The flag rebind tells if the binding of an already bound column
@@ -162,7 +163,7 @@ class SetupNewTableRep {
   // an exception.
   // It cannot be used anymore once the SetupNewTableRep object is used to
   // construct a Table object.
-  void setShapeColumn(const String& columnName, const IPosition& shape);
+  void setShapeColumn(const std::string& columnName, const IPosition& shape);
 
   // Test if object is already in use.
   bool isUsed() const { return !colSetPtr_p; }
@@ -184,7 +185,7 @@ class SetupNewTableRep {
 
  private:
   // Table name.
-  String tabName_p;
+  std::string tabName_p;
   // Constructor options.
   int option_p;
   StorageOption storageOpt_p;
@@ -321,11 +322,11 @@ class SetupNewTable {
  public:
   // Create a new table using the table description with the given name.
   // The description will be read from a file.
-  SetupNewTable(const String& tableName, const String& tableDescName, Table::TableOption,
+  SetupNewTable(const std::string& tableName, const std::string& tableDescName, Table::TableOption,
                 const StorageOption& = StorageOption());
 
   // Create a new table using the given table description.
-  SetupNewTable(const String& tableName, const TableDesc&, Table::TableOption,
+  SetupNewTable(const std::string& tableName, const TableDesc&, Table::TableOption,
                 const StorageOption& = StorageOption());
 
   // Copy constructor (reference semantics).
@@ -337,7 +338,7 @@ class SetupNewTable {
   SetupNewTable& operator=(const SetupNewTable&);
 
   // Get the name of the table.
-  const String& name() const { return newTable_p->name(); }
+  const std::string& name() const { return newTable_p->name(); }
 
   // Get the table create option.
   int option() const { return newTable_p->option(); }
@@ -353,7 +354,7 @@ class SetupNewTable {
 
   // Adjust the hypercolumn definitions.
   // It renames and/or removes columns as necessary.
-  void adjustHypercolumns(const std::map<String, String>& old2new, bool keepUnknown) {
+  void adjustHypercolumns(const std::map<std::string, std::string>& old2new, bool keepUnknown) {
     newTable_p->tableDescPtr()->adjustHypercolumns(old2new, keepUnknown);
   }
 
@@ -361,7 +362,7 @@ class SetupNewTable {
   // If already bound, the binding will be overwritten.
   // It cannot be used anymore once the SetupNewTable object is used to
   // construct a Table object.
-  void bindColumn(const String& columnName, const DataManager& dm) {
+  void bindColumn(const std::string& columnName, const DataManager& dm) {
     newTable_p->bindColumn(columnName, dm);
   }
 
@@ -370,7 +371,7 @@ class SetupNewTable {
   // If columnName is already bound, the binding will be overwritten.
   // It cannot be used anymore once the SetupNewTableRep object is used to
   // construct a Table object.
-  void bindColumn(const String& columnName, const String& otherColumn) {
+  void bindColumn(const std::string& columnName, const std::string& otherColumn) {
     newTable_p->bindColumn(columnName, otherColumn);
   }
 
@@ -379,7 +380,7 @@ class SetupNewTable {
   // will be overwritten.
   // It cannot be used anymore once the SetupNewTable object is used to
   // construct a Table object.
-  void bindGroup(const String& columnGroup, const DataManager& dm, bool rebind = false) {
+  void bindGroup(const std::string& columnGroup, const DataManager& dm, bool rebind = false) {
     newTable_p->bindGroup(columnGroup, dm, rebind);
   }
 
@@ -404,7 +405,7 @@ class SetupNewTable {
   // an exception.
   // It cannot be used anymore once the SetupNewTable object is used to
   // construct a Table object.
-  void setShapeColumn(const String& columnName, const IPosition& shape) {
+  void setShapeColumn(const std::string& columnName, const IPosition& shape) {
     newTable_p->setShapeColumn(columnName, shape);
   }
 

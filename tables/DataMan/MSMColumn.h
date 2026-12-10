@@ -34,6 +34,8 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -125,7 +127,7 @@ class MSMColumn : public StManColumnBase {
   virtual void getdouble(rownr_t rownr, double* dataPtr);
   virtual void getComplex(rownr_t rownr, Complex* dataPtr);
   virtual void getDComplex(rownr_t rownr, DComplex* dataPtr);
-  virtual void getString(rownr_t rownr, String* dataPtr);
+  virtual void getString(rownr_t rownr, std::string* dataPtr);
   // </group>
 
   // Put a scalar value into the given row.
@@ -143,7 +145,7 @@ class MSMColumn : public StManColumnBase {
   virtual void putdouble(rownr_t rownr, const double* dataPtr);
   virtual void putComplex(rownr_t rownr, const Complex* dataPtr);
   virtual void putDComplex(rownr_t rownr, const DComplex* dataPtr);
-  virtual void putString(rownr_t rownr, const String* dataPtr);
+  virtual void putString(rownr_t rownr, const std::string* dataPtr);
   // </group>
 
   // Get all scalar values in the column.

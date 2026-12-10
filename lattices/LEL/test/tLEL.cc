@@ -46,23 +46,25 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 bool checkAttribute(const LELAttribute& attr, const bool isMasked, const bool isScalar,
                     const IPosition& shape, const IPosition& tileShape,
                     const LELCoordinates& lattCoord);
 
-bool checkFloat(LELInterface<float>& expr, const float Result, const String& name,
+bool checkFloat(LELInterface<float>& expr, const float Result, const std::string& name,
                 const IPosition& shape, const bool shouldBeScalar, const bool suppress);
 
-bool checkDouble(LELInterface<double>& expr, const double Result, const String& name,
+bool checkDouble(LELInterface<double>& expr, const double Result, const std::string& name,
                  const IPosition& shape, const bool shouldBeScalar, const bool suppress);
 
-bool checkComplex(LELInterface<Complex>& expr, const Complex& Result, const String& name,
+bool checkComplex(LELInterface<Complex>& expr, const Complex& Result, const std::string& name,
                   const IPosition& shape, const bool shouldBeScalar, const bool suppress);
 
-bool checkDComplex(LELInterface<DComplex>& expr, const DComplex& Result, const String& name,
+bool checkDComplex(LELInterface<DComplex>& expr, const DComplex& Result, const std::string& name,
                    const IPosition& shape, const bool shouldBeScalar, const bool suppress);
 
-bool checkBool(LELInterface<bool>& expr, const bool Result, const String& name,
+bool checkBool(LELInterface<bool>& expr, const bool Result, const std::string& name,
                const IPosition& shape, const bool shouldBeScalar, const bool suppress,
                const bool emptyShape = false);
 
@@ -211,31 +213,31 @@ int main(int argc, const char* argv[]) {
       cout << endl << "LELLattice<Float> " << endl;
       LELLattice<float> expr(bF);
       FResult = bFVal;
-      if (!checkFloat(expr, FResult, String("LELLattice"), shape, false, suppress)) ok = false;
+      if (!checkFloat(expr, FResult, std::string("LELLattice"), shape, false, suppress)) ok = false;
     }
     {
       cout << "LELLattice<Double> " << endl;
       LELLattice<double> expr(bD);
       DResult = bDVal;
-      if (!checkDouble(expr, DResult, String("LELLattice"), shape, false, suppress)) ok = false;
+      if (!checkDouble(expr, DResult, std::string("LELLattice"), shape, false, suppress)) ok = false;
     }
     {
       cout << "LELLattice<Complex> " << endl;
       LELLattice<Complex> expr(bC);
       CResult = bCVal;
-      if (!checkComplex(expr, CResult, String("LELLattice"), shape, false, suppress)) ok = false;
+      if (!checkComplex(expr, CResult, std::string("LELLattice"), shape, false, suppress)) ok = false;
     }
     {
       cout << "LELLattice<DComplex> " << endl;
       LELLattice<DComplex> expr(bDC);
       DCResult = bDCVal;
-      if (!checkDComplex(expr, DCResult, String("LELLattice"), shape, false, suppress)) ok = false;
+      if (!checkDComplex(expr, DCResult, std::string("LELLattice"), shape, false, suppress)) ok = false;
     }
     {
       cout << "LELLattice<Bool> " << endl;
       LELLattice<bool> expr(bB);
       BResult = bBVal;
-      if (!checkBool(expr, BResult, String("LELLattice"), shape, false, suppress)) ok = false;
+      if (!checkBool(expr, BResult, std::string("LELLattice"), shape, false, suppress)) ok = false;
     }
 
     //************************************************************************
@@ -245,28 +247,28 @@ int main(int argc, const char* argv[]) {
     {
       cout << endl << "LELUnaryConst<Float>" << endl;
       LELUnaryConst<float> expr(aFVal);
-      if (!checkFloat(expr, aFVal, String("LELUnaryConst"), shape, true, suppress)) ok = false;
+      if (!checkFloat(expr, aFVal, std::string("LELUnaryConst"), shape, true, suppress)) ok = false;
     }
     {
       cout << "LELUnaryConst<Double>" << endl;
       LELUnaryConst<double> expr(aDVal);
-      if (!checkDouble(expr, aDVal, String("LELUnaryConst"), shape, true, suppress)) ok = false;
+      if (!checkDouble(expr, aDVal, std::string("LELUnaryConst"), shape, true, suppress)) ok = false;
     }
     {
       cout << "LELUnaryConst<Complex>" << endl;
 
       LELUnaryConst<Complex> expr(aCVal);
-      if (!checkComplex(expr, aCVal, String("LELUnaryConst"), shape, true, suppress)) ok = false;
+      if (!checkComplex(expr, aCVal, std::string("LELUnaryConst"), shape, true, suppress)) ok = false;
     }
     {
       cout << "LELUnaryConst<DComplex>" << endl;
       LELUnaryConst<DComplex> expr(aDCVal);
-      if (!checkDComplex(expr, aDCVal, String("LELUnaryConst"), shape, true, suppress)) ok = false;
+      if (!checkDComplex(expr, aDCVal, std::string("LELUnaryConst"), shape, true, suppress)) ok = false;
     }
     {
       cout << "LELUnaryConst<Bool>" << endl;
       LELUnaryConst<bool> expr(aBVal);
-      if (!checkBool(expr, aBVal, String("LELUnaryConst"), shape, true, suppress)) ok = false;
+      if (!checkBool(expr, aBVal, std::string("LELUnaryConst"), shape, true, suppress)) ok = false;
     }
 
     //
@@ -283,7 +285,7 @@ int main(int argc, const char* argv[]) {
 
       cout << "   Operator -" << endl;
       LELUnary<float> expr(LELUnaryEnums::MINUS, pExpr);
-      if (!checkFloat(expr, -bFVal, String("LELUnary"), shape, false, suppress)) ok = false;
+      if (!checkFloat(expr, -bFVal, std::string("LELUnary"), shape, false, suppress)) ok = false;
     }
 
     cout << "LELUnary<Double>" << endl;
@@ -294,7 +296,7 @@ int main(int argc, const char* argv[]) {
       cout << "   Operator -" << endl;
       auto pExpr = std::make_shared<LELLattice<double>>(bD);
       LELUnary<double> expr(LELUnaryEnums::MINUS, pExpr);
-      if (!checkDouble(expr, -bDVal, String("LELUnary"), shape, false, suppress)) ok = false;
+      if (!checkDouble(expr, -bDVal, std::string("LELUnary"), shape, false, suppress)) ok = false;
     }
 
     cout << "LELUnary<Complex>" << endl;
@@ -305,7 +307,7 @@ int main(int argc, const char* argv[]) {
       cout << "   Operator -" << endl;
       auto pExpr = std::make_shared<LELLattice<Complex>>(bC);
       LELUnary<Complex> expr(LELUnaryEnums::MINUS, pExpr);
-      if (!checkComplex(expr, -bCVal, String("LELUnary"), shape, false, suppress)) ok = false;
+      if (!checkComplex(expr, -bCVal, std::string("LELUnary"), shape, false, suppress)) ok = false;
     }
 
     cout << "LELUnary<DComplex>" << endl;
@@ -316,7 +318,7 @@ int main(int argc, const char* argv[]) {
       cout << "   Operator -" << endl;
       auto pExpr = std::make_shared<LELLattice<DComplex>>(bDC);
       LELUnary<DComplex> expr(LELUnaryEnums::MINUS, pExpr);
-      if (!checkDComplex(expr, -bDCVal, String("LELUnary"), shape, false, suppress)) ok = false;
+      if (!checkDComplex(expr, -bDCVal, std::string("LELUnary"), shape, false, suppress)) ok = false;
     }
 
     //************************************************************************
@@ -330,7 +332,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Operator !" << endl;
         auto pExpr = std::make_shared<LELLattice<bool>>(aB);
         LELUnaryBool expr(LELUnaryEnums::NOT, pExpr);
-        if (!checkBool(expr, (!aBVal), String("LELUnaryBool"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, (!aBVal), std::string("LELUnaryBool"), shape, false, suppress)) ok = false;
       }
     }
     //
@@ -347,28 +349,28 @@ int main(int argc, const char* argv[]) {
         cout << "   Operator +" << endl;
         LELBinary<float> expr(LELBinaryEnums::ADD, pExprLeft, pExprRight);
         FResult = bFVal + cFVal;
-        if (!checkFloat(expr, FResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator -" << endl;
         LELBinary<float> expr(LELBinaryEnums::SUBTRACT, pExprLeft, pExprRight);
         FResult = bFVal - cFVal;
-        if (!checkFloat(expr, FResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator *" << endl;
         LELBinary<float> expr(LELBinaryEnums::MULTIPLY, pExprLeft, pExprRight);
         FResult = bFVal * cFVal;
-        if (!checkFloat(expr, FResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator /" << endl;
         LELBinary<float> expr(LELBinaryEnums::DIVIDE, pExprLeft, pExprRight);
         FResult = bFVal / cFVal;
-        if (!checkFloat(expr, FResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
     }
     //
@@ -386,28 +388,28 @@ int main(int argc, const char* argv[]) {
         cout << "   Operator +" << endl;
         LELBinary<double> expr(LELBinaryEnums::ADD, pExprLeft, pExprRight);
         DResult = bDVal + cDVal;
-        if (!checkDouble(expr, DResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkDouble(expr, DResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator -" << endl;
         LELBinary<double> expr(LELBinaryEnums::SUBTRACT, pExprLeft, pExprRight);
         DResult = bDVal - cDVal;
-        if (!checkDouble(expr, DResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkDouble(expr, DResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator *" << endl;
         LELBinary<double> expr(LELBinaryEnums::MULTIPLY, pExprLeft, pExprRight);
         DResult = bDVal * cDVal;
-        if (!checkDouble(expr, DResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkDouble(expr, DResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator /" << endl;
         LELBinary<double> expr(LELBinaryEnums::DIVIDE, pExprLeft, pExprRight);
         DResult = bDVal / cDVal;
-        if (!checkDouble(expr, DResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkDouble(expr, DResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
     }
     //
@@ -424,28 +426,28 @@ int main(int argc, const char* argv[]) {
         cout << "   Operator +" << endl;
         LELBinary<Complex> expr(LELBinaryEnums::ADD, pExprLeft, pExprRight);
         CResult = bCVal + cCVal;
-        if (!checkComplex(expr, CResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkComplex(expr, CResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator -" << endl;
         LELBinary<Complex> expr(LELBinaryEnums::SUBTRACT, pExprLeft, pExprRight);
         CResult = bCVal - cCVal;
-        if (!checkComplex(expr, CResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkComplex(expr, CResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator *" << endl;
         LELBinary<Complex> expr(LELBinaryEnums::MULTIPLY, pExprLeft, pExprRight);
         CResult = bCVal * cCVal;
-        if (!checkComplex(expr, CResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkComplex(expr, CResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator /" << endl;
         LELBinary<Complex> expr(LELBinaryEnums::DIVIDE, pExprLeft, pExprRight);
         CResult = bCVal / cCVal;
-        if (!checkComplex(expr, CResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkComplex(expr, CResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
     }
     //
@@ -462,28 +464,28 @@ int main(int argc, const char* argv[]) {
         cout << "   Operator +" << endl;
         LELBinary<DComplex> expr(LELBinaryEnums::ADD, pExprLeft, pExprRight);
         DCResult = bDCVal + cDCVal;
-        if (!checkDComplex(expr, DCResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkDComplex(expr, DCResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator -" << endl;
         LELBinary<DComplex> expr(LELBinaryEnums::SUBTRACT, pExprLeft, pExprRight);
         DCResult = bDCVal - cDCVal;
-        if (!checkDComplex(expr, DCResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkDComplex(expr, DCResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator *" << endl;
         LELBinary<DComplex> expr(LELBinaryEnums::MULTIPLY, pExprLeft, pExprRight);
         DCResult = bDCVal * cDCVal;
-        if (!checkDComplex(expr, DCResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkDComplex(expr, DCResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator /" << endl;
         LELBinary<DComplex> expr(LELBinaryEnums::DIVIDE, pExprLeft, pExprRight);
         DCResult = bDCVal / cDCVal;
-        if (!checkDComplex(expr, DCResult, String("LELBinary"), shape, false, suppress)) ok = false;
+        if (!checkDComplex(expr, DCResult, std::string("LELBinary"), shape, false, suppress)) ok = false;
       }
     }
     //
@@ -500,28 +502,28 @@ int main(int argc, const char* argv[]) {
         cout << "   Operator ==" << endl;
         LELBinaryCmp<float> expr(LELBinaryEnums::EQ, pExprLeft, pExprRight);
         BResult = (bFVal == cFVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator !=" << endl;
         LELBinaryCmp<float> expr(LELBinaryEnums::NE, pExprLeft, pExprRight);
         BResult = (bFVal != cFVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator >" << endl;
         LELBinaryCmp<float> expr(LELBinaryEnums::GT, pExprLeft, pExprRight);
         BResult = (bFVal > cFVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator >=" << endl;
         LELBinaryCmp<float> expr(LELBinaryEnums::GE, pExprLeft, pExprRight);
         BResult = (bFVal >= cFVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
     }
     //
@@ -538,28 +540,28 @@ int main(int argc, const char* argv[]) {
         cout << "   Operator ==" << endl;
         LELBinaryCmp<double> expr(LELBinaryEnums::EQ, pExprLeft, pExprRight);
         BResult = (bDVal == cDVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator !=" << endl;
         LELBinaryCmp<double> expr(LELBinaryEnums::NE, pExprLeft, pExprRight);
         BResult = (bDVal != cDVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator >" << endl;
         LELBinaryCmp<double> expr(LELBinaryEnums::GT, pExprLeft, pExprRight);
         BResult = (bDVal > cDVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator >=" << endl;
         LELBinaryCmp<double> expr(LELBinaryEnums::GE, pExprLeft, pExprRight);
         BResult = (bDVal >= cDVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
     }
     //
@@ -576,28 +578,28 @@ int main(int argc, const char* argv[]) {
         cout << "   Operator ==" << endl;
         LELBinaryCmp<Complex> expr(LELBinaryEnums::EQ, pExprLeft, pExprRight);
         BResult = (bCVal == cCVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator !=" << endl;
         LELBinaryCmp<Complex> expr(LELBinaryEnums::NE, pExprLeft, pExprRight);
         BResult = (bCVal != cCVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator >" << endl;
         LELBinaryCmp<Complex> expr(LELBinaryEnums::GT, pExprLeft, pExprRight);
         BResult = (bCVal > cCVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator >=" << endl;
         LELBinaryCmp<Complex> expr(LELBinaryEnums::GE, pExprLeft, pExprRight);
         BResult = (bCVal >= cCVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
     }
     //
@@ -614,28 +616,28 @@ int main(int argc, const char* argv[]) {
         cout << "   Operator ==" << endl;
         LELBinaryCmp<DComplex> expr(LELBinaryEnums::EQ, pExprLeft, pExprRight);
         BResult = (bDCVal == cDCVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator !=" << endl;
         LELBinaryCmp<DComplex> expr(LELBinaryEnums::NE, pExprLeft, pExprRight);
         BResult = (bDCVal != cDCVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator >" << endl;
         LELBinaryCmp<DComplex> expr(LELBinaryEnums::GT, pExprLeft, pExprRight);
         BResult = (bDCVal > cDCVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator >=" << endl;
         LELBinaryCmp<DComplex> expr(LELBinaryEnums::GE, pExprLeft, pExprRight);
         BResult = (bDCVal >= cDCVal);
-        if (!checkBool(expr, BResult, String("LELBinaryCmp"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryCmp"), shape, false, suppress)) ok = false;
       }
     }
     //
@@ -652,21 +654,21 @@ int main(int argc, const char* argv[]) {
         cout << "   Operator ==" << endl;
         LELBinaryBool expr(LELBinaryEnums::EQ, pExprLeft, pExprRight);
         BResult = (bBVal == cBVal);
-        if (!checkBool(expr, BResult, String("LELBinaryBool"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryBool"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator !=" << endl;
         LELBinaryBool expr(LELBinaryEnums::NE, pExprLeft, pExprRight);
         BResult = (bBVal != cBVal);
-        if (!checkBool(expr, BResult, String("LELBinaryBool"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryBool"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Operator &&" << endl;
         LELBinaryBool expr(LELBinaryEnums::AND, pExprLeft, pExprRight);
         BResult = (bBVal && cBVal);
-        if (!checkBool(expr, BResult, String("LELBinaryBool"), shape, false, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELBinaryBool"), shape, false, suppress)) ok = false;
       }
     }
 
@@ -683,56 +685,56 @@ int main(int argc, const char* argv[]) {
         cout << "   Function sin" << endl;
         LELFunction1D<float> expr(LELFunctionEnums::SIN, pExpr);
         FResult = sin(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Function sinh" << endl;
         LELFunction1D<float> expr(LELFunctionEnums::SINH, pExpr);
         FResult = sinh(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Function cos" << endl;
         LELFunction1D<float> expr(LELFunctionEnums::COS, pExpr);
         FResult = cos(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Function cosh" << endl;
         LELFunction1D<float> expr(LELFunctionEnums::COSH, pExpr);
         FResult = cosh(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Function exp" << endl;
         LELFunction1D<float> expr(LELFunctionEnums::EXP, pExpr);
         FResult = exp(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Function log" << endl;
         LELFunction1D<float> expr(LELFunctionEnums::LOG, pExpr);
         FResult = log(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Function log10" << endl;
         LELFunction1D<float> expr(LELFunctionEnums::LOG10, pExpr);
         FResult = log10(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, false, suppress)) ok = false;
       }
 
       {
         cout << "   Function sqrt" << endl;
         LELFunction1D<float> expr(LELFunctionEnums::SQRT, pExpr);
         FResult = sqrt(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, false, suppress)) ok = false;
       }
 
       {
@@ -740,7 +742,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<float> expr(LELFunctionEnums::MIN1D, pExpr);
         bF.getSlice(FArr, IPosition(FArr.ndim(), 0), FArr.shape(), IPosition(FArr.ndim(), 1));
         FResult = min(FArr);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, true, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, true, suppress)) ok = false;
       }
 
       {
@@ -748,7 +750,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<float> expr(LELFunctionEnums::MAX1D, pExpr);
         bF.getSlice(FArr, IPosition(FArr.ndim(), 0), FArr.shape(), IPosition(FArr.ndim(), 1));
         FResult = max(FArr);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, true, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, true, suppress)) ok = false;
       }
 
       {
@@ -756,7 +758,7 @@ int main(int argc, const char* argv[]) {
         LELFunctionReal1D<float> expr(LELFunctionEnums::MEDIAN1D, pExpr);
         bF.getSlice(FArr, IPosition(FArr.ndim(), 0), FArr.shape(), IPosition(FArr.ndim(), 1));
         FResult = median(FArr);
-        if (!checkFloat(expr, FResult, String("LELFunctionReal1D"), shape, true, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionReal1D"), shape, true, suppress))
           ok = false;
       }
 
@@ -765,7 +767,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<float> expr(LELFunctionEnums::MEAN1D, pExpr);
         bF.getSlice(FArr, IPosition(FArr.ndim(), 0), FArr.shape(), IPosition(FArr.ndim(), 1));
         FResult = mean(FArr);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, true, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, true, suppress)) ok = false;
       }
 
       {
@@ -773,7 +775,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<float> expr(LELFunctionEnums::SUM, pExpr);
         bF.getSlice(FArr, IPosition(FArr.ndim(), 0), FArr.shape(), IPosition(FArr.ndim(), 1));
         FResult = sum(FArr);
-        if (!checkFloat(expr, FResult, String("LELFunction1D"), shape, true, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELFunction1D"), shape, true, suppress)) ok = false;
       }
     }
 
@@ -791,7 +793,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function sin" << endl;
         LELFunction1D<double> expr(LELFunctionEnums::SIN, pExpr);
         DResult = sin(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -799,7 +801,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function sinh" << endl;
         LELFunction1D<double> expr(LELFunctionEnums::SINH, pExpr);
         DResult = sinh(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -807,7 +809,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function cos" << endl;
         LELFunction1D<double> expr(LELFunctionEnums::COS, pExpr);
         DResult = cos(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -815,7 +817,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function cosh" << endl;
         LELFunction1D<double> expr(LELFunctionEnums::COSH, pExpr);
         DResult = cosh(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -823,7 +825,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function exp" << endl;
         LELFunction1D<double> expr(LELFunctionEnums::EXP, pExpr);
         DResult = exp(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -831,7 +833,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function log" << endl;
         LELFunction1D<double> expr(LELFunctionEnums::LOG, pExpr);
         DResult = log(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -839,7 +841,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function log10" << endl;
         LELFunction1D<double> expr(LELFunctionEnums::LOG10, pExpr);
         DResult = log10(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -847,7 +849,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function sqrt" << endl;
         LELFunction1D<double> expr(LELFunctionEnums::SQRT, pExpr);
         DResult = sqrt(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -856,7 +858,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<double> expr(LELFunctionEnums::MIN1D, pExpr);
         bD.getSlice(DArr, IPosition(DArr.ndim(), 0), DArr.shape(), IPosition(DArr.ndim(), 1));
         DResult = min(DArr);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, true, suppress)) ok = false;
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, true, suppress)) ok = false;
       }
 
       {
@@ -864,7 +866,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<double> expr(LELFunctionEnums::MAX1D, pExpr);
         bD.getSlice(DArr, IPosition(DArr.ndim(), 0), DArr.shape(), IPosition(DArr.ndim(), 1));
         DResult = max(DArr);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, true, suppress)) ok = false;
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, true, suppress)) ok = false;
       }
 
       {
@@ -872,7 +874,7 @@ int main(int argc, const char* argv[]) {
         LELFunctionReal1D<double> expr(LELFunctionEnums::MEDIAN1D, pExpr);
         bD.getSlice(DArr, IPosition(DArr.ndim(), 0), DArr.shape(), IPosition(DArr.ndim(), 1));
         DResult = median(DArr);
-        if (!checkDouble(expr, DResult, String("LELFunctionReal1D"), shape, true, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionReal1D"), shape, true, suppress))
           ok = false;
       }
 
@@ -881,7 +883,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<double> expr(LELFunctionEnums::MEAN1D, pExpr);
         bD.getSlice(DArr, IPosition(DArr.ndim(), 0), DArr.shape(), IPosition(DArr.ndim(), 1));
         DResult = mean(DArr);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, true, suppress)) ok = false;
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, true, suppress)) ok = false;
       }
 
       {
@@ -889,7 +891,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<double> expr(LELFunctionEnums::SUM, pExpr);
         bD.getSlice(DArr, IPosition(DArr.ndim(), 0), DArr.shape(), IPosition(DArr.ndim(), 1));
         DResult = sum(DArr);
-        if (!checkDouble(expr, DResult, String("LELFunction1D"), shape, true, suppress)) ok = false;
+        if (!checkDouble(expr, DResult, std::string("LELFunction1D"), shape, true, suppress)) ok = false;
       }
     }
 
@@ -907,7 +909,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function sin" << endl;
         LELFunction1D<Complex> expr(LELFunctionEnums::SIN, pExpr);
         CResult = sin(bCVal);
-        if (!checkComplex(expr, CResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -915,7 +917,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function sinh" << endl;
         LELFunction1D<Complex> expr(LELFunctionEnums::SINH, pExpr);
         CResult = sinh(bCVal);
-        if (!checkComplex(expr, CResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -923,7 +925,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function cos" << endl;
         LELFunction1D<Complex> expr(LELFunctionEnums::COS, pExpr);
         CResult = cos(bCVal);
-        if (!checkComplex(expr, CResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -931,7 +933,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function cosh" << endl;
         LELFunction1D<Complex> expr(LELFunctionEnums::COSH, pExpr);
         CResult = cosh(bCVal);
-        if (!checkComplex(expr, CResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -939,7 +941,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function exp" << endl;
         LELFunction1D<Complex> expr(LELFunctionEnums::EXP, pExpr);
         CResult = exp(bCVal);
-        if (!checkComplex(expr, CResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -947,7 +949,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function log" << endl;
         LELFunction1D<Complex> expr(LELFunctionEnums::LOG, pExpr);
         CResult = log(bCVal);
-        if (!checkComplex(expr, CResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -955,7 +957,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function log10" << endl;
         LELFunction1D<Complex> expr(LELFunctionEnums::LOG10, pExpr);
         CResult = log10(bCVal);
-        if (!checkComplex(expr, CResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -963,7 +965,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function sqrt" << endl;
         LELFunction1D<Complex> expr(LELFunctionEnums::SQRT, pExpr);
         CResult = sqrt(bCVal);
-        if (!checkComplex(expr, CResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -972,7 +974,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<Complex> expr(LELFunctionEnums::MIN1D, pExpr);
         bC.getSlice(CArr, IPosition(CArr.ndim(), 0), CArr.shape(), IPosition(CArr.ndim(), 1));
         CResult = min(CArr);
-        if (!checkComplex(expr, CResult, String("LELFunction1D"), shape, true, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunction1D"), shape, true, suppress))
           ok = false;
       }
 
@@ -981,7 +983,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<Complex> expr(LELFunctionEnums::MAX1D, pExpr);
         bC.getSlice(CArr, IPosition(CArr.ndim(), 0), CArr.shape(), IPosition(CArr.ndim(), 1));
         CResult = max(CArr);
-        if (!checkComplex(expr, CResult, String("LELFunction1D"), shape, true, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunction1D"), shape, true, suppress))
           ok = false;
       }
     }
@@ -1000,7 +1002,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function sin" << endl;
         LELFunction1D<DComplex> expr(LELFunctionEnums::SIN, pExpr);
         DCResult = sin(bDCVal);
-        if (!checkDComplex(expr, DCResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1008,7 +1010,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function sinh" << endl;
         LELFunction1D<DComplex> expr(LELFunctionEnums::SINH, pExpr);
         DCResult = sinh(bDCVal);
-        if (!checkDComplex(expr, DCResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1016,7 +1018,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function cos" << endl;
         LELFunction1D<DComplex> expr(LELFunctionEnums::COS, pExpr);
         DCResult = cos(bDCVal);
-        if (!checkDComplex(expr, DCResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1024,7 +1026,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function cosh" << endl;
         LELFunction1D<DComplex> expr(LELFunctionEnums::COSH, pExpr);
         DCResult = cosh(bDCVal);
-        if (!checkDComplex(expr, DCResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1032,7 +1034,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function exp" << endl;
         LELFunction1D<DComplex> expr(LELFunctionEnums::EXP, pExpr);
         DCResult = exp(bDCVal);
-        if (!checkDComplex(expr, DCResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1040,7 +1042,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function log" << endl;
         LELFunction1D<DComplex> expr(LELFunctionEnums::LOG, pExpr);
         DCResult = log(bDCVal);
-        if (!checkDComplex(expr, DCResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1048,7 +1050,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function log10" << endl;
         LELFunction1D<DComplex> expr(LELFunctionEnums::LOG10, pExpr);
         DCResult = log10(bDCVal);
-        if (!checkDComplex(expr, DCResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1056,7 +1058,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function sqrt" << endl;
         LELFunction1D<DComplex> expr(LELFunctionEnums::SQRT, pExpr);
         DCResult = sqrt(bDCVal);
-        if (!checkDComplex(expr, DCResult, String("LELFunction1D"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunction1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1065,7 +1067,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<DComplex> expr(LELFunctionEnums::MIN1D, pExpr);
         bDC.getSlice(DCArr, IPosition(DCArr.ndim(), 0), DCArr.shape(), IPosition(DCArr.ndim(), 1));
         DCResult = min(DCArr);
-        if (!checkDComplex(expr, DCResult, String("LELFunction1D"), shape, true, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunction1D"), shape, true, suppress))
           ok = false;
       }
 
@@ -1074,7 +1076,7 @@ int main(int argc, const char* argv[]) {
         LELFunction1D<DComplex> expr(LELFunctionEnums::MAX1D, pExpr);
         bDC.getSlice(DCArr, IPosition(DCArr.ndim(), 0), DCArr.shape(), IPosition(DCArr.ndim(), 1));
         DCResult = max(DCArr);
-        if (!checkDComplex(expr, DCResult, String("LELFunction1D"), shape, true, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunction1D"), shape, true, suppress))
           ok = false;
       }
     }
@@ -1098,12 +1100,12 @@ int main(int argc, const char* argv[]) {
         arga[2] = LatticeExprNode(cFVal);
         LELFunctionND<float> expr1(LELFunctionEnums::IIF, arga);
         FResult = bFVal;
-        if (!checkFloat(expr1, FResult, String("LELFunctionND"), shape, true, suppress)) ok = false;
+        if (!checkFloat(expr1, FResult, std::string("LELFunctionND"), shape, true, suppress)) ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<float> expr2(LELFunctionEnums::IIF, arga);
         FResult = cFVal;
-        if (!checkFloat(expr2, FResult, String("LELFunctionND"), shape, true, suppress)) ok = false;
+        if (!checkFloat(expr2, FResult, std::string("LELFunctionND"), shape, true, suppress)) ok = false;
       }
 
       {
@@ -1119,13 +1121,13 @@ int main(int argc, const char* argv[]) {
         // Although the conditional is scalar, the result is still an array
         // because one of the evaluation expressions is an array
 
-        if (!checkFloat(expr1, FResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkFloat(expr1, FResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<float> expr2(LELFunctionEnums::IIF, arga);
         FResult = cFVal;
-        if (!checkFloat(expr2, FResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkFloat(expr2, FResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1137,13 +1139,13 @@ int main(int argc, const char* argv[]) {
         arga[2] = LatticeExprNode(cFVal);
         LELFunctionND<float> expr1(LELFunctionEnums::IIF, arga);
         FResult = bFVal;
-        if (!checkFloat(expr1, FResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkFloat(expr1, FResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<float> expr2(LELFunctionEnums::IIF, arga);
         FResult = cFVal;
-        if (!checkFloat(expr2, FResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkFloat(expr2, FResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
 
@@ -1160,7 +1162,7 @@ int main(int argc, const char* argv[]) {
         } else {
           FResult = cFVal;
         }
-        if (!checkFloat(expr1, FResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkFloat(expr1, FResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1170,7 +1172,7 @@ int main(int argc, const char* argv[]) {
         } else {
           FResult = cFVal;
         }
-        if (!checkFloat(expr2, FResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkFloat(expr2, FResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1186,7 +1188,7 @@ int main(int argc, const char* argv[]) {
         } else {
           FResult = cFVal;
         }
-        if (!checkFloat(expr1, FResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkFloat(expr1, FResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1196,7 +1198,7 @@ int main(int argc, const char* argv[]) {
         } else {
           FResult = cFVal;
         }
-        if (!checkFloat(expr2, FResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkFloat(expr2, FResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1212,7 +1214,7 @@ int main(int argc, const char* argv[]) {
         } else {
           FResult = cFVal;
         }
-        if (!checkFloat(expr1, FResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkFloat(expr1, FResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1222,7 +1224,7 @@ int main(int argc, const char* argv[]) {
         } else {
           FResult = cFVal;
         }
-        if (!checkFloat(expr2, FResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkFloat(expr2, FResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
     }
@@ -1246,13 +1248,13 @@ int main(int argc, const char* argv[]) {
         arga[2] = LatticeExprNode(cDVal);
         LELFunctionND<double> expr1(LELFunctionEnums::IIF, arga);
         DResult = bDVal;
-        if (!checkDouble(expr1, DResult, String("LELFunctionND"), shape, true, suppress))
+        if (!checkDouble(expr1, DResult, std::string("LELFunctionND"), shape, true, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<double> expr2(LELFunctionEnums::IIF, arga);
         DResult = cDVal;
-        if (!checkDouble(expr2, DResult, String("LELFunctionND"), shape, true, suppress))
+        if (!checkDouble(expr2, DResult, std::string("LELFunctionND"), shape, true, suppress))
           ok = false;
       }
 
@@ -1269,13 +1271,13 @@ int main(int argc, const char* argv[]) {
         // Although the conditional is scalar, the result is still an array
         // because one of the evaluation expressions is an array
 
-        if (!checkDouble(expr1, DResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDouble(expr1, DResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<double> expr2(LELFunctionEnums::IIF, arga);
         DResult = cDVal;
-        if (!checkDouble(expr2, DResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDouble(expr2, DResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1287,13 +1289,13 @@ int main(int argc, const char* argv[]) {
         arga[2] = LatticeExprNode(cDVal);
         LELFunctionND<double> expr1(LELFunctionEnums::IIF, arga);
         DResult = bDVal;
-        if (!checkDouble(expr1, DResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDouble(expr1, DResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<double> expr2(LELFunctionEnums::IIF, arga);
         DResult = cDVal;
-        if (!checkDouble(expr2, DResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDouble(expr2, DResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
 
@@ -1310,7 +1312,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DResult = cDVal;
         }
-        if (!checkDouble(expr1, DResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDouble(expr1, DResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1320,7 +1322,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DResult = cDVal;
         }
-        if (!checkDouble(expr2, DResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDouble(expr2, DResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1336,7 +1338,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DResult = cDVal;
         }
-        if (!checkDouble(expr1, DResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDouble(expr1, DResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1346,7 +1348,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DResult = cDVal;
         }
-        if (!checkDouble(expr2, DResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDouble(expr2, DResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1362,7 +1364,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DResult = cDVal;
         }
-        if (!checkDouble(expr1, DResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDouble(expr1, DResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1372,7 +1374,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DResult = cDVal;
         }
-        if (!checkDouble(expr2, DResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDouble(expr2, DResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
     }
@@ -1396,13 +1398,13 @@ int main(int argc, const char* argv[]) {
         arga[2] = LatticeExprNode(cCVal);
         LELFunctionND<Complex> expr1(LELFunctionEnums::IIF, arga);
         CResult = bCVal;
-        if (!checkComplex(expr1, CResult, String("LELFunctionND"), shape, true, suppress))
+        if (!checkComplex(expr1, CResult, std::string("LELFunctionND"), shape, true, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<Complex> expr2(LELFunctionEnums::IIF, arga);
         CResult = cCVal;
-        if (!checkComplex(expr2, CResult, String("LELFunctionND"), shape, true, suppress))
+        if (!checkComplex(expr2, CResult, std::string("LELFunctionND"), shape, true, suppress))
           ok = false;
       }
 
@@ -1419,13 +1421,13 @@ int main(int argc, const char* argv[]) {
         // Although the conditional is scalar, the result is still an array
         // because one of the evaluation expressions is an array
 
-        if (!checkComplex(expr1, CResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkComplex(expr1, CResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<Complex> expr2(LELFunctionEnums::IIF, arga);
         CResult = cCVal;
-        if (!checkComplex(expr2, CResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkComplex(expr2, CResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1437,13 +1439,13 @@ int main(int argc, const char* argv[]) {
         arga[2] = LatticeExprNode(cCVal);
         LELFunctionND<Complex> expr1(LELFunctionEnums::IIF, arga);
         CResult = bCVal;
-        if (!checkComplex(expr1, CResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkComplex(expr1, CResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<Complex> expr2(LELFunctionEnums::IIF, arga);
         CResult = cCVal;
-        if (!checkComplex(expr2, CResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkComplex(expr2, CResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
 
@@ -1460,7 +1462,7 @@ int main(int argc, const char* argv[]) {
         } else {
           CResult = cCVal;
         }
-        if (!checkComplex(expr1, CResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkComplex(expr1, CResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1470,7 +1472,7 @@ int main(int argc, const char* argv[]) {
         } else {
           CResult = cCVal;
         }
-        if (!checkComplex(expr2, CResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkComplex(expr2, CResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1486,7 +1488,7 @@ int main(int argc, const char* argv[]) {
         } else {
           CResult = cCVal;
         }
-        if (!checkComplex(expr1, CResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkComplex(expr1, CResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1496,7 +1498,7 @@ int main(int argc, const char* argv[]) {
         } else {
           CResult = cCVal;
         }
-        if (!checkComplex(expr2, CResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkComplex(expr2, CResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1512,7 +1514,7 @@ int main(int argc, const char* argv[]) {
         } else {
           CResult = cCVal;
         }
-        if (!checkComplex(expr1, CResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkComplex(expr1, CResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1522,7 +1524,7 @@ int main(int argc, const char* argv[]) {
         } else {
           CResult = cCVal;
         }
-        if (!checkComplex(expr2, CResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkComplex(expr2, CResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
     }
@@ -1546,13 +1548,13 @@ int main(int argc, const char* argv[]) {
         arga[2] = LatticeExprNode(cDCVal);
         LELFunctionND<DComplex> expr1(LELFunctionEnums::IIF, arga);
         DCResult = bDCVal;
-        if (!checkDComplex(expr1, DCResult, String("LELFunctionND"), shape, true, suppress))
+        if (!checkDComplex(expr1, DCResult, std::string("LELFunctionND"), shape, true, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<DComplex> expr2(LELFunctionEnums::IIF, arga);
         DCResult = cDCVal;
-        if (!checkDComplex(expr2, DCResult, String("LELFunctionND"), shape, true, suppress))
+        if (!checkDComplex(expr2, DCResult, std::string("LELFunctionND"), shape, true, suppress))
           ok = false;
       }
 
@@ -1569,13 +1571,13 @@ int main(int argc, const char* argv[]) {
         // Although the conditional is scalar, the result is still an array
         // because one of the evaluation expressions is an array
 
-        if (!checkDComplex(expr1, DCResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDComplex(expr1, DCResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<DComplex> expr2(LELFunctionEnums::IIF, arga);
         DCResult = cDCVal;
-        if (!checkDComplex(expr2, DCResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDComplex(expr2, DCResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1587,13 +1589,13 @@ int main(int argc, const char* argv[]) {
         arga[2] = LatticeExprNode(cDCVal);
         LELFunctionND<DComplex> expr1(LELFunctionEnums::IIF, arga);
         DCResult = bDCVal;
-        if (!checkDComplex(expr1, DCResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDComplex(expr1, DCResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(false);
         LELFunctionND<DComplex> expr2(LELFunctionEnums::IIF, arga);
         DCResult = cDCVal;
-        if (!checkDComplex(expr2, DCResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDComplex(expr2, DCResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
 
@@ -1610,7 +1612,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DCResult = cDCVal;
         }
-        if (!checkDComplex(expr1, DCResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDComplex(expr1, DCResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1620,7 +1622,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DCResult = cDCVal;
         }
-        if (!checkDComplex(expr2, DCResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDComplex(expr2, DCResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1636,7 +1638,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DCResult = cDCVal;
         }
-        if (!checkDComplex(expr1, DCResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDComplex(expr1, DCResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1646,7 +1648,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DCResult = cDCVal;
         }
-        if (!checkDComplex(expr2, DCResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDComplex(expr2, DCResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
       {
@@ -1662,7 +1664,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DCResult = cDCVal;
         }
-        if (!checkDComplex(expr1, DCResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDComplex(expr1, DCResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
 
         arga[0] = LatticeExprNode(bB);
@@ -1672,7 +1674,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DCResult = cDCVal;
         }
-        if (!checkDComplex(expr2, DCResult, String("LELFunctionND"), shape, false, suppress))
+        if (!checkDComplex(expr2, DCResult, std::string("LELFunctionND"), shape, false, suppress))
           ok = false;
       }
     }
@@ -1691,7 +1693,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function asin" << endl;
         LELFunctionReal1D<float> expr(LELFunctionEnums::ASIN, pExpra);
         FResult = asin(aFVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1699,7 +1701,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function acos" << endl;
         LELFunctionReal1D<float> expr(LELFunctionEnums::ACOS, pExpra);
         FResult = acos(aFVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1707,7 +1709,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function tan" << endl;
         LELFunctionReal1D<float> expr(LELFunctionEnums::TAN, pExpr);
         FResult = tan(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1715,7 +1717,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function tanh" << endl;
         LELFunctionReal1D<float> expr(LELFunctionEnums::TANH, pExpr);
         FResult = tanh(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1723,7 +1725,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function ceil" << endl;
         LELFunctionReal1D<float> expr(LELFunctionEnums::CEIL, pExpr);
         FResult = ceil(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1731,7 +1733,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function floor" << endl;
         LELFunctionReal1D<float> expr(LELFunctionEnums::FLOOR, pExpr);
         FResult = floor(bFVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
     }
@@ -1750,7 +1752,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function asin" << endl;
         LELFunctionReal1D<double> expr(LELFunctionEnums::ASIN, pExpra);
         DResult = asin(aDVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1758,7 +1760,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function acos" << endl;
         LELFunctionReal1D<double> expr(LELFunctionEnums::ACOS, pExpra);
         DResult = acos(aDVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1766,7 +1768,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function tan" << endl;
         LELFunctionReal1D<double> expr(LELFunctionEnums::TAN, pExpr);
         DResult = tan(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1774,7 +1776,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function tanh" << endl;
         LELFunctionReal1D<double> expr(LELFunctionEnums::TANH, pExpr);
         DResult = tanh(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1782,7 +1784,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function ceil" << endl;
         LELFunctionReal1D<double> expr(LELFunctionEnums::CEIL, pExpr);
         DResult = ceil(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
 
@@ -1790,7 +1792,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function floor" << endl;
         LELFunctionReal1D<double> expr(LELFunctionEnums::FLOOR, pExpr);
         DResult = floor(bDVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionReal1D"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionReal1D"), shape, false, suppress))
           ok = false;
       }
     }
@@ -1810,7 +1812,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function min" << endl;
         LELFunctionFloat expr(LELFunctionEnums::MIN, arga);
         FResult = min(bFVal, cFVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, false, suppress))
           ok = false;
       }
 
@@ -1818,7 +1820,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function max" << endl;
         LELFunctionFloat expr(LELFunctionEnums::MAX, arga);
         FResult = max(bFVal, cFVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, false, suppress))
           ok = false;
       }
 
@@ -1826,7 +1828,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function pow" << endl;
         LELFunctionFloat expr(LELFunctionEnums::POW, arga);
         FResult = pow(bFVal, cFVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, false, suppress))
           ok = false;
       }
 
@@ -1834,7 +1836,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function atan2" << endl;
         LELFunctionFloat expr(LELFunctionEnums::ATAN2, arga);
         FResult = atan2(bFVal, cFVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, false, suppress))
           ok = false;
       }
 
@@ -1842,7 +1844,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function fmod" << endl;
         LELFunctionFloat expr(LELFunctionEnums::FMOD, arga);
         FResult = fmod(bFVal, cFVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, false, suppress))
           ok = false;
       }
 
@@ -1853,7 +1855,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function abs" << endl;
         LELFunctionFloat expr(LELFunctionEnums::ABS, argb);
         FResult = abs(bCVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, false, suppress))
           ok = false;
       }
 
@@ -1861,7 +1863,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function arg" << endl;
         LELFunctionFloat expr(LELFunctionEnums::ARG, argb);
         FResult = float(arg(bCVal));
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, false, suppress))
           ok = false;
       }
 
@@ -1869,7 +1871,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function real" << endl;
         LELFunctionFloat expr(LELFunctionEnums::REAL, argb);
         FResult = real(bCVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, false, suppress))
           ok = false;
       }
 
@@ -1877,7 +1879,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function imag" << endl;
         LELFunctionFloat expr(LELFunctionEnums::IMAG, argb);
         FResult = imag(bCVal);
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, false, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, false, suppress))
           ok = false;
       }
 
@@ -1889,7 +1891,7 @@ int main(int argc, const char* argv[]) {
         LELFunctionFloat expr(LELFunctionEnums::FRACTILE1D, arg);
         bF.getSlice(FArr, IPosition(FArr.ndim(), 0), FArr.shape(), IPosition(FArr.ndim(), 1));
         FResult = fractile(FArr, 0.5);
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, true, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, true, suppress))
           ok = false;
       }
 
@@ -1901,7 +1903,7 @@ int main(int argc, const char* argv[]) {
         LELFunctionFloat expr(LELFunctionEnums::FRACTILERANGE1D, arg);
         bF.getSlice(FArr, IPosition(FArr.ndim(), 0), FArr.shape(), IPosition(FArr.ndim(), 1));
         FResult = fractile(FArr, 0.8) - fractile(FArr, 0.2);
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, true, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, true, suppress))
           ok = false;
       }
 
@@ -1914,7 +1916,7 @@ int main(int argc, const char* argv[]) {
         LELFunctionFloat expr(LELFunctionEnums::FRACTILERANGE1D, arg);
         bF.getSlice(FArr, IPosition(FArr.ndim(), 0), FArr.shape(), IPosition(FArr.ndim(), 1));
         FResult = fractile(FArr, 0.7) - fractile(FArr, 0.2);
-        if (!checkFloat(expr, FResult, String("LELFunctionFloat"), shape, true, suppress))
+        if (!checkFloat(expr, FResult, std::string("LELFunctionFloat"), shape, true, suppress))
           ok = false;
       }
     }
@@ -1934,7 +1936,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function min" << endl;
         LELFunctionDouble expr(LELFunctionEnums::MIN, arga);
         DResult = min(bDVal, cDVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, false, suppress))
           ok = false;
       }
 
@@ -1942,7 +1944,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function max" << endl;
         LELFunctionDouble expr(LELFunctionEnums::MAX, arga);
         DResult = max(bDVal, cDVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, false, suppress))
           ok = false;
       }
 
@@ -1950,7 +1952,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function pow" << endl;
         LELFunctionDouble expr(LELFunctionEnums::POW, arga);
         DResult = pow(bDVal, cDVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, false, suppress))
           ok = false;
       }
 
@@ -1958,7 +1960,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function atan2" << endl;
         LELFunctionDouble expr(LELFunctionEnums::ATAN2, arga);
         DResult = atan2(bDVal, cDVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, false, suppress))
           ok = false;
       }
 
@@ -1966,7 +1968,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function fmod" << endl;
         LELFunctionDouble expr(LELFunctionEnums::FMOD, arga);
         DResult = fmod(bDVal, cDVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, false, suppress))
           ok = false;
       }
 
@@ -1977,7 +1979,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function abs" << endl;
         DResult = abs(bDCVal);
         LELFunctionDouble expr(LELFunctionEnums::ABS, argb);
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, false, suppress))
           ok = false;
       }
 
@@ -1985,7 +1987,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function arg" << endl;
         LELFunctionDouble expr(LELFunctionEnums::ARG, argb);
         DResult = double(arg(bDCVal));
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, false, suppress))
           ok = false;
       }
 
@@ -1993,7 +1995,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function real" << endl;
         LELFunctionDouble expr(LELFunctionEnums::REAL, argb);
         DResult = real(bDCVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, false, suppress))
           ok = false;
       }
 
@@ -2001,7 +2003,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function imag" << endl;
         LELFunctionDouble expr(LELFunctionEnums::IMAG, argb);
         DResult = imag(bDCVal);
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, false, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, false, suppress))
           ok = false;
       }
 
@@ -2015,7 +2017,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DResult = 0.0;
         }
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, true, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, true, suppress))
           ok = false;
       }
 
@@ -2027,7 +2029,7 @@ int main(int argc, const char* argv[]) {
         } else {
           DResult = 0.0;
         }
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, true, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, true, suppress))
           ok = false;
       }
 
@@ -2035,7 +2037,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function nelements" << endl;
         LELFunctionDouble expr(LELFunctionEnums::NELEM, argc);
         DResult = shape.product();
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, true, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, true, suppress))
           ok = false;
       }
 
@@ -2047,7 +2049,7 @@ int main(int argc, const char* argv[]) {
         LELFunctionDouble expr(LELFunctionEnums::FRACTILE1D, arg);
         bD.getSlice(DArr, IPosition(DArr.ndim(), 0), DArr.shape(), IPosition(DArr.ndim(), 1));
         DResult = fractile(DArr, 0.5);
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, true, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, true, suppress))
           ok = false;
       }
 
@@ -2059,7 +2061,7 @@ int main(int argc, const char* argv[]) {
         LELFunctionDouble expr(LELFunctionEnums::FRACTILERANGE1D, arg);
         bD.getSlice(DArr, IPosition(DArr.ndim(), 0), DArr.shape(), IPosition(DArr.ndim(), 1));
         DResult = fractile(DArr, 0.8) - fractile(DArr, 0.2);
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, true, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, true, suppress))
           ok = false;
       }
 
@@ -2072,7 +2074,7 @@ int main(int argc, const char* argv[]) {
         LELFunctionDouble expr(LELFunctionEnums::FRACTILERANGE1D, arg);
         bD.getSlice(DArr, IPosition(DArr.ndim(), 0), DArr.shape(), IPosition(DArr.ndim(), 1));
         DResult = fractile(DArr, 0.7) - fractile(DArr, 0.2);
-        if (!checkDouble(expr, DResult, String("LELFunctionDouble"), shape, true, suppress))
+        if (!checkDouble(expr, DResult, std::string("LELFunctionDouble"), shape, true, suppress))
           ok = false;
       }
     }
@@ -2092,7 +2094,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function pow" << endl;
         LELFunctionComplex expr(LELFunctionEnums::POW, arga);
         CResult = pow(bCVal, cCVal);
-        if (!checkComplex(expr, CResult, String("LELFunctionComplex"), shape, false, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunctionComplex"), shape, false, suppress))
           ok = false;
       }
 
@@ -2103,7 +2105,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function conj" << endl;
         LELFunctionComplex expr(LELFunctionEnums::CONJ, argb);
         CResult = conj(bCVal);
-        if (!checkComplex(expr, CResult, String("LELFunctionComplex"), shape, false, suppress))
+        if (!checkComplex(expr, CResult, std::string("LELFunctionComplex"), shape, false, suppress))
           ok = false;
       }
     }
@@ -2123,7 +2125,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function pow" << endl;
         LELFunctionDComplex expr(LELFunctionEnums::POW, arga);
         DCResult = pow(bDCVal, cDCVal);
-        if (!checkDComplex(expr, DCResult, String("LELFunctionDComplex"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunctionDComplex"), shape, false, suppress))
           ok = false;
       }
 
@@ -2134,7 +2136,7 @@ int main(int argc, const char* argv[]) {
         cout << "   Function conj" << endl;
         LELFunctionDComplex expr(LELFunctionEnums::CONJ, argb);
         DCResult = conj(bDCVal);
-        if (!checkDComplex(expr, DCResult, String("LELFunctionDComplex"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELFunctionDComplex"), shape, false, suppress))
           ok = false;
       }
     }
@@ -2153,14 +2155,14 @@ int main(int argc, const char* argv[]) {
         cout << "   Function all" << endl;
         LELFunctionBool expr(LELFunctionEnums::ALL, arga);
         BResult = bBVal;
-        if (!checkBool(expr, BResult, String("LELFunctionBool"), shape, true, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELFunctionBool"), shape, true, suppress)) ok = false;
       }
 
       {
         cout << "   Function any" << endl;
         LELFunctionBool expr(LELFunctionEnums::ANY, arga);
         BResult = bBVal;
-        if (!checkBool(expr, BResult, String("LELFunctionBool"), shape, true, suppress)) ok = false;
+        if (!checkBool(expr, BResult, std::string("LELFunctionBool"), shape, true, suppress)) ok = false;
       }
 
       {
@@ -2170,35 +2172,35 @@ int main(int argc, const char* argv[]) {
           argb[0] = LatticeExprNode(bF);
           LELFunctionBool expr(LELFunctionEnums::ISNAN, argb);
           BResult = false;
-          if (!checkBool(expr, BResult, String("LELFunctionBool"), shape, false, suppress))
+          if (!checkBool(expr, BResult, std::string("LELFunctionBool"), shape, false, suppress))
             ok = false;
         }
         {
           argb[0] = LatticeExprNode(nanF);
           LELFunctionBool expr(LELFunctionEnums::ISNAN, argb);
           BResult = true;
-          if (!checkBool(expr, BResult, String("LELFunctionBool"), shape, false, suppress))
+          if (!checkBool(expr, BResult, std::string("LELFunctionBool"), shape, false, suppress))
             ok = false;
         }
         {
           argb[0] = LatticeExprNode(bD);
           LELFunctionBool expr(LELFunctionEnums::ISNAN, argb);
           BResult = false;
-          if (!checkBool(expr, BResult, String("LELFunctionBool"), shape, false, suppress))
+          if (!checkBool(expr, BResult, std::string("LELFunctionBool"), shape, false, suppress))
             ok = false;
         }
         {
           argb[0] = LatticeExprNode(bC);
           LELFunctionBool expr(LELFunctionEnums::ISNAN, argb);
           BResult = false;
-          if (!checkBool(expr, BResult, String("LELFunctionBool"), shape, false, suppress))
+          if (!checkBool(expr, BResult, std::string("LELFunctionBool"), shape, false, suppress))
             ok = false;
         }
         {
           argb[0] = LatticeExprNode(bDC);
           LELFunctionBool expr(LELFunctionEnums::ISNAN, argb);
           BResult = false;
-          if (!checkBool(expr, BResult, String("LELFunctionBool"), shape, false, suppress))
+          if (!checkBool(expr, BResult, std::string("LELFunctionBool"), shape, false, suppress))
             ok = false;
         }
       }
@@ -2252,7 +2254,7 @@ int main(int argc, const char* argv[]) {
         auto pExpr = std::make_shared<LELLattice<double>>(bD);
         LELConvert<float, double> expr(pExpr);
         FResult = float(bDVal);
-        if (!checkFloat(expr, FResult, String("LELConvert"), shape, false, suppress)) ok = false;
+        if (!checkFloat(expr, FResult, std::string("LELConvert"), shape, false, suppress)) ok = false;
       }
 
       {
@@ -2260,7 +2262,7 @@ int main(int argc, const char* argv[]) {
         auto pExpr = std::make_shared<LELLattice<float>>(bF);
         LELConvert<double, float> expr(pExpr);
         DResult = double(bFVal);
-        if (!checkDouble(expr, DResult, String("LELConvert"), shape, false, suppress)) ok = false;
+        if (!checkDouble(expr, DResult, std::string("LELConvert"), shape, false, suppress)) ok = false;
       }
 
       {
@@ -2268,7 +2270,7 @@ int main(int argc, const char* argv[]) {
         auto pExpr = std::make_shared<LELLattice<DComplex>>(bDC);
         LELConvert<Complex, DComplex> expr(pExpr);
         CResult = Complex(bDCVal.real(), bDCVal.imag());
-        if (!checkComplex(expr, CResult, String("LELConvert"), shape, false, suppress)) ok = false;
+        if (!checkComplex(expr, CResult, std::string("LELConvert"), shape, false, suppress)) ok = false;
       }
 
       {
@@ -2276,7 +2278,7 @@ int main(int argc, const char* argv[]) {
         auto pExpr = std::make_shared<LELLattice<Complex>>(bC);
         LELConvert<DComplex, Complex> expr(pExpr);
         DCResult = bCVal;
-        if (!checkDComplex(expr, DCResult, String("LELConvert"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELConvert"), shape, false, suppress))
           ok = false;
       }
 
@@ -2285,7 +2287,7 @@ int main(int argc, const char* argv[]) {
         auto pExpr = std::make_shared<LELLattice<float>>(bF);
         LELConvert<Complex, float> expr(pExpr);
         CResult = Complex(bFVal, 0.0);
-        if (!checkComplex(expr, CResult, String("LELConvert"), shape, false, suppress)) ok = false;
+        if (!checkComplex(expr, CResult, std::string("LELConvert"), shape, false, suppress)) ok = false;
       }
 
       {
@@ -2293,7 +2295,7 @@ int main(int argc, const char* argv[]) {
         auto pExpr = std::make_shared<LELLattice<double>>(bD);
         LELConvert<Complex, double> expr(pExpr);
         CResult = Complex(bDVal, 0.0);
-        if (!checkComplex(expr, CResult, String("LELConvert"), shape, false, suppress)) ok = false;
+        if (!checkComplex(expr, CResult, std::string("LELConvert"), shape, false, suppress)) ok = false;
       }
 
       {
@@ -2301,7 +2303,7 @@ int main(int argc, const char* argv[]) {
         auto pExpr = std::make_shared<LELLattice<float>>(bF);
         LELConvert<DComplex, float> expr(pExpr);
         DCResult = DComplex(bFVal, 0.0);
-        if (!checkDComplex(expr, DCResult, String("LELConvert"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELConvert"), shape, false, suppress))
           ok = false;
       }
 
@@ -2310,7 +2312,7 @@ int main(int argc, const char* argv[]) {
         auto pExpr = std::make_shared<LELLattice<double>>(bD);
         LELConvert<DComplex, double> expr(pExpr);
         DCResult = DComplex(bDVal, 0.0);
-        if (!checkDComplex(expr, DCResult, String("LELConvert"), shape, false, suppress))
+        if (!checkDComplex(expr, DCResult, std::string("LELConvert"), shape, false, suppress))
           ok = false;
       }
     }
@@ -2330,7 +2332,7 @@ int main(int argc, const char* argv[]) {
   return 0;
 }
 
-bool checkFloat(LELInterface<float>& expr, const float Result, const String& name,
+bool checkFloat(LELInterface<float>& expr, const float Result, const std::string& name,
                 const IPosition& shape, const bool shouldBeScalar, const bool suppress) {
   LELArray<float> Arr(shape);
   bool ok = true;
@@ -2387,7 +2389,7 @@ bool checkFloat(LELInterface<float>& expr, const float Result, const String& nam
   return ok;
 }
 
-bool checkDouble(LELInterface<double>& expr, const double Result, const String& name,
+bool checkDouble(LELInterface<double>& expr, const double Result, const std::string& name,
                  const IPosition& shape, const bool shouldBeScalar, const bool suppress) {
   LELArray<double> Arr(shape);
   bool ok = true;
@@ -2444,7 +2446,7 @@ bool checkDouble(LELInterface<double>& expr, const double Result, const String& 
   return ok;
 }
 
-bool checkComplex(LELInterface<Complex>& expr, const Complex& Result, const String& name,
+bool checkComplex(LELInterface<Complex>& expr, const Complex& Result, const std::string& name,
                   const IPosition& shape, const bool shouldBeScalar, const bool suppress) {
   LELArray<Complex> Arr(shape);
   bool ok = true;
@@ -2501,7 +2503,7 @@ bool checkComplex(LELInterface<Complex>& expr, const Complex& Result, const Stri
   return ok;
 }
 
-bool checkDComplex(LELInterface<DComplex>& expr, const DComplex& Result, const String& name,
+bool checkDComplex(LELInterface<DComplex>& expr, const DComplex& Result, const std::string& name,
                    const IPosition& shape, const bool shouldBeScalar, const bool suppress) {
   LELArray<DComplex> Arr(shape);
   bool ok = true;
@@ -2558,7 +2560,7 @@ bool checkDComplex(LELInterface<DComplex>& expr, const DComplex& Result, const S
   return ok;
 }
 
-bool checkBool(LELInterface<bool>& expr, const bool Result, const String& name,
+bool checkBool(LELInterface<bool>& expr, const bool Result, const std::string& name,
                const IPosition& shape, const bool shouldBeScalar, const bool suppress,
                const bool emptyShape) {
   LELArray<bool> Arr(shape);

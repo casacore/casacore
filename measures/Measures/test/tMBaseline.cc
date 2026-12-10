@@ -41,6 +41,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     cout << "Test measure class MBaseline" << endl;
@@ -171,7 +173,7 @@ int main() {
     cout << "Exercise all MBaseline function" << endl;
     {
       MBaseline mb(mvb0, MBaseline::B1950);
-      String s0("azel");
+      std::string s0("azel");
       MBaseline::Types tp;
       MBaseline::Ref mr;
       cout << "getType:        " << MBaseline::getType(tp, s0) << ", ";

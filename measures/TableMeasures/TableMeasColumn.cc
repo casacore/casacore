@@ -31,11 +31,13 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableMeasColumn::TableMeasColumn() : itsNvals(0), itsVarRefFlag(false), itsVarOffFlag(false) {}
 
-TableMeasColumn::TableMeasColumn(const Table& tab, const String& columnName)
+TableMeasColumn::TableMeasColumn(const Table& tab, const std::string& columnName)
     : itsNvals(0), itsTabDataCol(tab, columnName) {
   itsDescPtr.reset(TableMeasDescBase::reconstruct(tab, columnName));
   itsVarRefFlag = itsDescPtr->isRefCodeVariable();
@@ -59,11 +61,11 @@ void TableMeasColumn::reference(const TableMeasColumn& that) {
   itsVarOffFlag = that.itsVarOffFlag;
 }
 
-void TableMeasColumn::attach(const Table& tab, const String& columnName) {
+void TableMeasColumn::attach(const Table& tab, const std::string& columnName) {
   reference(TableMeasColumn(tab, columnName));
 }
 
-const String& TableMeasColumn::columnName() const { return itsDescPtr->columnName(); }
+const std::string& TableMeasColumn::columnName() const { return itsDescPtr->columnName(); }
 
 bool TableMeasColumn::isDefined(rownr_t rownr) const { return itsTabDataCol.isDefined(rownr); }
 

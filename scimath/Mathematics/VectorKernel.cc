@@ -38,6 +38,8 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/Utilities/Regex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 Vector<double> VectorKernel::make(KernelTypes kernelType, double width, unsigned int shape,
@@ -142,12 +144,12 @@ Vector<float> VectorKernel::make(KernelTypes kernelType, float width, unsigned i
   return kernel;
 }
 
-Vector<int> VectorKernel::toKernelTypes(const String& kernels, const std::regex& delimiter) {
-  const Vector<String> kernelStrings = stringToVector(kernels, delimiter);
+Vector<int> VectorKernel::toKernelTypes(const std::string& kernels, const std::regex& delimiter) {
+  const Vector<std::string> kernelStrings = stringToVector(kernels, delimiter);
   return VectorKernel::toKernelTypes(kernelStrings);
 }
 
-Vector<int> VectorKernel::toKernelTypes(const Vector<String>& kernels) {
+Vector<int> VectorKernel::toKernelTypes(const Vector<std::string>& kernels) {
   const unsigned int n = kernels.nelements();
   Vector<int> kernelTypes(n);
   for (unsigned int i = 0; i < n; i++) {
@@ -156,15 +158,15 @@ Vector<int> VectorKernel::toKernelTypes(const Vector<String>& kernels) {
   return kernelTypes;
 }
 
-VectorKernel::KernelTypes VectorKernel::toKernelType(const String& kernel) {
-  String kernel2 = upcase(kernel);
-  String kernel3(kernel2.substr(0, 1));
+VectorKernel::KernelTypes VectorKernel::toKernelType(const std::string& kernel) {
+  std::string kernel2 = upcase(kernel);
+  std::string kernel3(kernel2.substr(0, 1));
 
-  if (kernel3 == String("B")) {
+  if (kernel3 == std::string("B")) {
     return VectorKernel::BOXCAR;
-  } else if (kernel3 == String("G")) {
+  } else if (kernel3 == std::string("G")) {
     return VectorKernel::GAUSSIAN;
-  } else if (kernel3 == String("H")) {
+  } else if (kernel3 == std::string("H")) {
     return VectorKernel::HANNING;
   } else {
     ThrowIf(true, "Illegal kernel type " + kernel);
@@ -172,14 +174,14 @@ VectorKernel::KernelTypes VectorKernel::toKernelType(const String& kernel) {
   return VectorKernel::BOXCAR;  // # to satisfy compiler
 }
 
-String VectorKernel::fromKernelType(KernelTypes kernelType) {
-  String type;
+std::string VectorKernel::fromKernelType(KernelTypes kernelType) {
+  std::string type;
   if (kernelType == BOXCAR) {
-    type = String("BOXCAR");
+    type = std::string("BOXCAR");
   } else if (kernelType == GAUSSIAN) {
-    type = String("GAUSSIAN");
+    type = std::string("GAUSSIAN");
   } else if (kernelType == HANNING) {
-    type = String("HANNING");
+    type = std::string("HANNING");
   }
   return type;
 }

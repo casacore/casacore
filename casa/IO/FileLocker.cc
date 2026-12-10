@@ -29,6 +29,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <errno.h>
+#include <string>
 #include <casacore/casa/string.h>
 
 // # Locking is not supported on Cray compute nodes.
@@ -224,7 +225,7 @@ bool FileLocker::canLock(unsigned int& pid, LockType type) {
 #endif
 }
 
-String FileLocker::lastMessage() const {
+std::string FileLocker::lastMessage() const {
   if (itsError == 0) {
     return "";
   }

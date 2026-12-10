@@ -31,12 +31,12 @@
 #include <casacore/tables/TaQL/TaQLResult.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class Table;
-class String;
 
 // <synopsis>
 // Parse and execute the given TaQL command.
@@ -48,16 +48,16 @@ class String;
 // using the $nnn syntax.
 // </synopsis>
 // <group name=tableCommand>
-TaQLResult tableCommand(const String& command);
+TaQLResult tableCommand(const std::string& command);
 
-TaQLResult tableCommand(const String& command, const Table& tempTable);
-TaQLResult tableCommand(const String& command, const std::vector<const Table*>& tempTables);
-TaQLResult tableCommand(const String& command, Vector<String>& columnNames);
-TaQLResult tableCommand(const String& command, Vector<String>& columnNames, String& commandType);
-TaQLResult tableCommand(const String& command, const std::vector<const Table*>& tempTables,
-                        Vector<String>& columnNames);
-TaQLResult tableCommand(const String& command, const std::vector<const Table*>& tempTables,
-                        Vector<String>& columnNames, String& commandType);
+TaQLResult tableCommand(const std::string& command, const Table& tempTable);
+TaQLResult tableCommand(const std::string& command, const std::vector<const Table*>& tempTables);
+TaQLResult tableCommand(const std::string& command, Vector<std::string>& columnNames);
+TaQLResult tableCommand(const std::string& command, Vector<std::string>& columnNames, std::string& commandType);
+TaQLResult tableCommand(const std::string& command, const std::vector<const Table*>& tempTables,
+                        Vector<std::string>& columnNames);
+TaQLResult tableCommand(const std::string& command, const std::vector<const Table*>& tempTables,
+                        Vector<std::string>& columnNames, std::string& commandType);
 // </group>
 
 }  // namespace casacore

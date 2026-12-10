@@ -27,6 +27,7 @@
 
 #include <casacore/casa/Exceptions/CasaErrorTools.h>
 #include <map>
+#include <string>
 
 #if !defined(USE_STACKTRACE)
 
@@ -34,9 +35,9 @@ namespace casacore {
 // Stub out the related functions if functionality not enabled.
 void CasaErrorTools::generateSharedObjectMap() {}
 
-String CasaErrorTools::generateStackTrace() { return String(); }
+std::string CasaErrorTools::generateStackTrace() { return std::string(); }
 
-String CasaErrorTools::replaceStackAddresses(const String& stackTrace) {
+std::string CasaErrorTools::replaceStackAddresses(const std::string& stackTrace) {
   return "-->CasaErrorTools:: FYI: Could not replace stack addresses\n\n" + stackTrace;
 }
 
@@ -51,7 +52,7 @@ String CasaErrorTools::replaceStackAddresses(const String& stackTrace) {
 
 namespace {
 
-std::map<casacore::String, uint64_t> sharedObjectMap;
+std::map<std::string, uint64_t> sharedObjectMap;
 
 extern "C" int callback(struct dl_phdr_info *info, size_t, void *) {
   sharedObjectMap[info->dlpi_name] = info->dlpi_addr;
@@ -67,7 +68,7 @@ void CasaErrorTools::generateSharedObjectMap() {
   dl_iterate_phdr(callback, NULL);
 }
 
-String CasaErrorTools::generateStackTrace() {
+std::string CasaErrorTools::generateStackTrace() {
   // Get the most recent 512 levels of the stack trace.
   // This ought to handle all cases but very deep recursion.
   void *stack[512];  // Allow for up to 512 levels
@@ -79,10 +80,10 @@ String CasaErrorTools::generateStackTrace() {
 
   // Put a header on the message and then append all of the
   // strings onto the message.
-  String stackTrace;
+  std::string stackTrace;
   stackTrace += "\n||> Stack trace (use c++filt to demangle):\n";
   for (int i = 0; i < nLevels; i++) {
-    stackTrace += trace[i] + String("\n");
+    stackTrace += trace[i] + std::string("\n");
   }
 
   // Free up the array returned by backtrace_symbols.  The
@@ -91,12 +92,12 @@ String CasaErrorTools::generateStackTrace() {
   return stackTrace;
 }
 
-String CasaErrorTools::replaceStackAddresses(const String &stackTrace) {
+std::string CasaErrorTools::replaceStackAddresses(const std::string &stackTrace) {
   if (sharedObjectMap.empty()) {
     generateSharedObjectMap();
   }
 
-  String cleanedStackTrace;
+  std::string cleanedStackTrace;
 
   // Break the stack trace into lines by splitting at the '\n'
 
@@ -105,7 +106,7 @@ String CasaErrorTools::replaceStackAddresses(const String &stackTrace) {
 
   for (int i = 0; i < nSplits; i++) {
     std::string &line = lines[i];
-    String cleanedLine;
+    std::string cleanedLine;
 
     try {
       // Find the shared object name.
@@ -115,11 +116,11 @@ String CasaErrorTools::replaceStackAddresses(const String &stackTrace) {
       }
 
       size_t openParenthesis = line.find("(");
-      if (openParenthesis == String::npos) {
+      if (openParenthesis == std::string::npos) {
         throw true;
       }
 
-      String objectName = line.substr(0, openParenthesis);
+      std::string objectName = line.substr(0, openParenthesis);
 
       // Find the stack address.
       // This will be a hex number enclosed in square brackets
@@ -128,14 +129,14 @@ String CasaErrorTools::replaceStackAddresses(const String &stackTrace) {
       size_t leftSquare = line.find("[");
       size_t rightSquare = line.find("]");
 
-      if (leftSquare == String::npos || rightSquare == String::npos || rightSquare <= leftSquare) {
+      if (leftSquare == std::string::npos || rightSquare == std::string::npos || rightSquare <= leftSquare) {
         throw true;
       }
 
       // Extract the address and subtract the base of the shared object's
       // starting address to produce the offset within the shared object.
 
-      String addressText = line.substr(leftSquare + 1, rightSquare - leftSquare - 1);
+      std::string addressText = line.substr(leftSquare + 1, rightSquare - leftSquare - 1);
 
       uint64_t address = strtoll(addressText.c_str(), NULL, 16);
 

@@ -40,6 +40,8 @@
 #include <casacore/casa/sstream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the SSMStringHandler part of the
 // StandardStMan storage manager
@@ -61,7 +63,7 @@ void deleteRow(const unsigned int aRow);
 void deleteRows(const Vector<rownr_t>& aNrRows);
 
 // delete a column
-void deleteColumn(const String aColumn);
+void deleteColumn(const std::string aColumn);
 
 // add a direct ArrayColumn
 void addDirArrayColumn();
@@ -116,13 +118,13 @@ void info(const Table aTable) {
     cout << aTable.tableDesc().columnNames()(i) << ": "
          << aTable.tableDesc().columnDesc(i).dataType() << endl;
     if (aTable.tableDesc().columnDesc(i).dataType() == TpString) {
-      String aColName = aTable.tableDesc().columnNames()(i);
+      std::string aColName = aTable.tableDesc().columnNames()(i);
       if (aColName == "Col-1") {
-        ScalarColumn<String> ad(aTable, aColName);
+        ScalarColumn<std::string> ad(aTable, aColName);
         cout << ad.getColumn() << endl;
       } else if (aColName == "Col-2" || aColName == "Col-3" || aColName == "Col-4" ||
                  aColName == "Col-5") {
-        ArrayColumn<String> ab(aTable, aColName);
+        ArrayColumn<std::string> ab(aTable, aColName);
         cout << ab.getColumn() << endl;
       } else {
         cout << "Sorry, String not implemented yet for this case." << endl;
@@ -141,7 +143,7 @@ void init(unsigned int aBucketSize, unsigned int aMode) {
     // Build the table description.
     TableDesc td("", "1", TableDesc::Scratch);
     td.comment() = "A test of StringHandler";
-    td.addColumn(ScalarColumnDesc<String>("Col-1"));
+    td.addColumn(ScalarColumnDesc<std::string>("Col-1"));
 
     // Now create a new table from the description.
     SetupNewTable aNewTab("tSSMStringHandler_tmp.data", td, Table::New);
@@ -153,9 +155,9 @@ void init(unsigned int aBucketSize, unsigned int aMode) {
     aTable = Table("tSSMStringHandler_tmp.data", Table::Update);
   }
 
-  ScalarColumn<String> aa(aTable, "Col-1");
+  ScalarColumn<std::string> aa(aTable, "Col-1");
   unsigned int start = 0;
-  String aString("String-1");
+  std::string aString("String-1");
 
   if (aMode == 1) {
     aString = "String-2";
@@ -186,17 +188,17 @@ void init(unsigned int aBucketSize, unsigned int aMode) {
 
 void addDirArrayColumn() {
   Table aTable = Table("tSSMStringHandler_tmp.data", Table::Update);
-  ArrayColumn<String> ab;
+  ArrayColumn<std::string> ab;
 
   cout << "Trying to add a Direct Array Column of String." << endl;
 
-  aTable.addColumn(ArrayColumnDesc<String>("Col-2", IPosition(1, 5), ColumnDesc::Direct));
+  aTable.addColumn(ArrayColumnDesc<std::string>("Col-2", IPosition(1, 5), ColumnDesc::Direct));
 
   if (aTable.tableDesc().isColumn("Col-2")) {
     ab.attach(aTable, "Col-2");
   }
 
-  Vector<String> arrs(5);
+  Vector<std::string> arrs(5);
   arrs(0) = "Array-1";
   arrs(1) = "Array-2";
   arrs(2) = "Array-3";
@@ -220,17 +222,17 @@ void addDirArrayColumn() {
 
 void addIndArrayColumn() {
   Table aTable = Table("tSSMStringHandler_tmp.data", Table::Update);
-  ArrayColumn<String> ac;
+  ArrayColumn<std::string> ac;
 
   cout << "Trying to add an Indirect Array Column of String." << endl;
 
-  aTable.addColumn(ArrayColumnDesc<String>("Col-3"));
+  aTable.addColumn(ArrayColumnDesc<std::string>("Col-3"));
 
   if (aTable.tableDesc().isColumn("Col-3")) {
     ac.attach(aTable, "Col-3");
   }
 
-  Vector<String> arrs(5);
+  Vector<std::string> arrs(5);
   arrs(0) = "IndArr1";
   arrs(1) = "IndArr2";
   arrs(2) = "IndArr3";
@@ -254,11 +256,11 @@ void addIndArrayColumn() {
 
 void addSmallColumn() {
   Table aTable = Table("tSSMStringHandler_tmp.data", Table::Update);
-  ArrayColumn<String> ae;
+  ArrayColumn<std::string> ae;
 
   cout << "Trying to add a small fixed shape Column of String." << endl;
 
-  aTable.addColumn(ArrayColumnDesc<String>("Col-4", IPosition(1, 5), ColumnDesc::FixedShape));
+  aTable.addColumn(ArrayColumnDesc<std::string>("Col-4", IPosition(1, 5), ColumnDesc::FixedShape));
 
   if (aTable.tableDesc().isColumn("Col-4")) {
     ae.attach(aTable, "Col-4");
@@ -266,7 +268,7 @@ void addSmallColumn() {
 
   const std::string aS("SFS");
 
-  Vector<String> arrs(5);
+  Vector<std::string> arrs(5);
   arrs(0) = "SFS1";
   arrs(1) = "SFS2";
   arrs(2) = "SFS3";
@@ -290,11 +292,11 @@ void addSmallColumn() {
 
 void addEmptyColumn() {
   Table aTable = Table("tSSMStringHandler_tmp.data", Table::Update);
-  ArrayColumn<String> af;
+  ArrayColumn<std::string> af;
 
   cout << "Trying to add a Column without filling it." << endl;
 
-  aTable.addColumn(ArrayColumnDesc<String>("Col-5"));
+  aTable.addColumn(ArrayColumnDesc<std::string>("Col-5"));
 
   if (aTable.tableDesc().isColumn("Col-5")) {
     af.attach(aTable, "Col-5");
@@ -349,7 +351,7 @@ void deleteRows(const Vector<rownr_t>& aNrRows) {
   info(aTable);
 }
 
-void deleteColumn(const String aColumn) {
+void deleteColumn(const std::string aColumn) {
   Table aTable = Table("tSSMStringHandler_tmp.data", Table::Update);
 
   cout << "Try to remove Column:" << aColumn << endl;
@@ -369,12 +371,12 @@ void deleteColumn(const String aColumn) {
 void replaceStrings() {
   Table aTable = Table("tSSMStringHandler_tmp.data", Table::Update);
 
-  ScalarColumn<String> aa(aTable, "Col-1");
-  ArrayColumn<String> ab(aTable, "Col-2");
-  ArrayColumn<String> ac(aTable, "Col-3");
+  ScalarColumn<std::string> aa(aTable, "Col-1");
+  ArrayColumn<std::string> ab(aTable, "Col-2");
+  ArrayColumn<std::string> ac(aTable, "Col-3");
 
   cout << "Try to change some datain Column 1" << endl;
-  String aString = "Much Bigger I Believe";
+  std::string aString = "Much Bigger I Believe";
 
   for (unsigned int i = 0; i < aTable.nrow(); i++) {
     if (i == 25) {
@@ -386,7 +388,7 @@ void replaceStrings() {
 
   cout << "Try to change some datain Column 2" << endl;
 
-  Vector<String> arrd(5);
+  Vector<std::string> arrd(5);
   arrd(0) = "A bigger Direct Array";
   arrd(1) = "A bigger Direct Array";
   arrd(2) = "A bigger Direct Array";
@@ -415,7 +417,7 @@ void replaceStrings() {
 
   cout << "Try to change some datain Column 3" << endl;
 
-  Vector<String> arri(5);
+  Vector<std::string> arri(5);
   arri(0) = "A bigger Indirect Array";
   arri(1) = "A bigger Indirect Array";
   arri(2) = "A bigger Indirect Array";

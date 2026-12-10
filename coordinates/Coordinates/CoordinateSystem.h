@@ -35,6 +35,7 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/measures/Measures/MDoppler.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -325,7 +326,7 @@ class CoordinateSystem : public Coordinate {
   Coordinate::Type type(unsigned int whichCoordinate) const;
 
   // Returns the type of the given Coordinate as a string.
-  String showType(unsigned int whichCoordinate) const;
+  std::string showType(unsigned int whichCoordinate) const;
 
   // Return the given Coordinate as a reference to the base
   // class object.
@@ -391,13 +392,13 @@ class CoordinateSystem : public Coordinate {
   int worldAxisToPixelAxis(unsigned int worldAxis) const;
 
   // Return the name of the record field in which the coordinate is stored.
-  String coordRecordName(unsigned int which) const;
+  std::string coordRecordName(unsigned int which) const;
 
   // Returns <src>Coordinate::COORDSYS</src>
   virtual Coordinate::Type type() const;
 
   // Always returns "System"
-  virtual String showType() const;
+  virtual std::string showType() const;
 
   // Sums the number of axes in the Coordinates that the CoordinateSystem
   // contains, allowing for removed axes.
@@ -553,18 +554,18 @@ class CoordinateSystem : public Coordinate {
   // first to set up the world ranges.
   // <group>
   bool convert(Vector<double>& coordOut, const Vector<double>& coordin, const Vector<bool>& absIn,
-               const Vector<String>& unitsIn, MDoppler::Types dopplerIn, const Vector<bool>& absOut,
-               const Vector<String>& unitsOut, MDoppler::Types dopplerOut, double pixInOffset = 0.0,
+               const Vector<std::string>& unitsIn, MDoppler::Types dopplerIn, const Vector<bool>& absOut,
+               const Vector<std::string>& unitsOut, MDoppler::Types dopplerOut, double pixInOffset = 0.0,
                double pixOutOffset = 0.0);
   bool convert(Matrix<double>& coordOut, const Matrix<double>& coordIn, const Vector<bool>& absIn,
-               const Vector<String>& unitsIn, MDoppler::Types dopplerIn, const Vector<bool>& absOut,
-               const Vector<String>& unitsOut, MDoppler::Types dopplerOut, double pixInOffset = 0.0,
+               const Vector<std::string>& unitsIn, MDoppler::Types dopplerIn, const Vector<bool>& absOut,
+               const Vector<std::string>& unitsOut, MDoppler::Types dopplerOut, double pixInOffset = 0.0,
                double pixOutOffset = 0.0);
   // </group>
 
   // Return the requested attribute.
   // <group>
-  virtual Vector<String> worldAxisNames() const;
+  virtual Vector<std::string> worldAxisNames() const;
   virtual Vector<double> referencePixel() const;
   virtual Matrix<double> linearTransform() const;
   virtual Vector<double> increment() const;
@@ -574,7 +575,7 @@ class CoordinateSystem : public Coordinate {
   // Set the requested attribute.  Note that these just
   // change the internal values, they do not cause any recomputation.
   // <group>
-  virtual bool setWorldAxisNames(const Vector<String>& names);
+  virtual bool setWorldAxisNames(const Vector<std::string>& names);
   virtual bool setReferencePixel(const Vector<double>& refPix);
   virtual bool setLinearTransform(const Matrix<double>& xform);
   virtual bool setIncrement(const Vector<double>& inc);
@@ -588,9 +589,9 @@ class CoordinateSystem : public Coordinate {
   // length. If <src>throwException=True</src>, throw an exception rather than
   // returning false on failure.
   // <group>
-  virtual bool setWorldAxisUnits(const Vector<String>& units);
-  bool setWorldAxisUnits(const Vector<String>& units, bool throwException);
-  virtual Vector<String> worldAxisUnits() const;
+  virtual bool setWorldAxisUnits(const Vector<std::string>& units);
+  bool setWorldAxisUnits(const Vector<std::string>& units, bool throwException);
+  virtual Vector<std::string> worldAxisUnits() const;
   // </group>
 
   // Comparison function. Any private Double data members are compared
@@ -622,7 +623,7 @@ class CoordinateSystem : public Coordinate {
   // function are then passed on to the formatter for that Coordinate. So
   // refer to the other derived Coordinate classes for specifics on the
   // formatting.
-  virtual String format(String& units, Coordinate::formatType format, double worldValue,
+  virtual std::string format(std::string& units, Coordinate::formatType format, double worldValue,
                         unsigned int worldAxis, bool isAbsolute = true, bool showAsAbsolute = true,
                         int precision = -1, bool usePrecForMixed = false) const;
 
@@ -646,14 +647,14 @@ class CoordinateSystem : public Coordinate {
   // The field must not exist, otherwise <src>false</src> is returned.
   // If the CoordinateSystem is empty  <src>false</src> is also returned.
   // If <src>false</src> is returned, errorMessage() contains a message about why.
-  virtual bool save(RecordInterface& container, const String& fieldName) const;
+  virtual bool save(RecordInterface& container, const std::string& fieldName) const;
 
   // Restore the CoordinateSystem from a record.  The <src>fieldName</src>
   // can be empty, in which case the CoordinateSystem is restored
   // directly from the Record, rather than a subrecord of it.
   // A null pointer means that the restoration did not succeed - probably
   // because fieldName doesn't exist or doesn't contain a CoordinateSystem.
-  static CoordinateSystem* restore(const RecordInterface& container, const String& fieldName);
+  static CoordinateSystem* restore(const RecordInterface& container, const std::string& fieldName);
 
   // Make a copy of the CoordinateSystem using new. The caller is responsible for calling
   // delete.
@@ -694,7 +695,7 @@ class CoordinateSystem : public Coordinate {
   // Otherwise no warning is issued.
   // # cf comment in toFITS.
   static bool fromFITSHeader(int& stokesFITSValue, CoordinateSystem& coordsys,
-                             RecordInterface& recHeader, const Vector<String>& header,
+                             RecordInterface& recHeader, const Vector<std::string>& header,
                              const IPosition& shape, unsigned int which = 0);
 
   // List all header information.  By default, the reference
@@ -709,7 +710,7 @@ class CoordinateSystem : public Coordinate {
   // the listing.   If <src>postlocally=True</src> the formatted summary lines
   // are written locally only to the sink, and then returned by the return value
   // vector.
-  Vector<String> list(LogIO& os, MDoppler::Types doppler, const IPosition& latticeShape,
+  Vector<std::string> list(LogIO& os, MDoppler::Types doppler, const IPosition& latticeShape,
                       const IPosition& tileShape, bool postLocally = false) const;
 
   // Does this coordinate system have a spectral axis?
@@ -732,7 +733,7 @@ class CoordinateSystem : public Coordinate {
   // Given a stokes or polarization parameter, find the pixel location.
   // Note the client is responsible for any boundedness checks
   // (eg finite number of stokes in an image).
-  int stokesPixelNumber(const String& stokesString) const;
+  int stokesPixelNumber(const std::string& stokesString) const;
 
   // what is the number of the polarization/stokes coordinate?
   // Returns -1 if no stokes coordinate exists.
@@ -757,9 +758,9 @@ class CoordinateSystem : public Coordinate {
   // Given a quality parameter, find the pixel location.
   // Note the client is responsible for any boundedness checks
   // (eg finite number of quality in an image).
-  int qualityPixelNumber(const String& qualityString) const;
+  int qualityPixelNumber(const std::string& qualityString) const;
 
-  String qualityAtPixel(const unsigned int pixel) const;
+  std::string qualityAtPixel(const unsigned int pixel) const;
 
   int directionCoordinateNumber() const;
 
@@ -770,7 +771,7 @@ class CoordinateSystem : public Coordinate {
   // latitude axis second.
   Vector<int> directionAxesNumbers() const;
 
-  String stokesAtPixel(const unsigned int pixel) const;
+  std::string stokesAtPixel(const unsigned int pixel) const;
 
   int linearCoordinateNumber() const;
 
@@ -785,7 +786,7 @@ class CoordinateSystem : public Coordinate {
   // will match the specified axes:
   // "spectral" matches both "frequency" and "velocity".
   // "ra" matches "right ascension".
-  Vector<int> getWorldAxesOrder(Vector<String>& myNames, bool requireAll,
+  Vector<int> getWorldAxesOrder(Vector<std::string>& myNames, bool requireAll,
                                 bool allowFriendlyNames = false) const;
 
   // Is the abscissa in the DirectionCoordinate the longitude axis?
@@ -799,15 +800,15 @@ class CoordinateSystem : public Coordinate {
   // MFrequency::Types string).  Returns false if frequency system invalid
   // or if no DirectionCoordinate or if cant get Date/Epoch.
   // <group>
-  bool setSpectralConversion(String& errorMsg, const String frequencySystem);
+  bool setSpectralConversion(std::string& errorMsg, const std::string frequencySystem);
   // This version throws an exception rather than returning false.
-  void setSpectralConversion(const String frequencySystem);
+  void setSpectralConversion(const std::string frequencySystem);
   //</group>
 
   // Set rest frequency of SpectralCoordinate in CoordinateSystem.
   // Unit must be consistent with Hz or m.
   // Returns false if invalid inputs (and CS not changed) and an error message.
-  bool setRestFrequency(String& errorMsg, const Quantity& freq);
+  bool setRestFrequency(std::string& errorMsg, const Quantity& freq);
 
  private:
   // Where we store copies of the coordinates we are created with.
@@ -840,9 +841,9 @@ class CoordinateSystem : public Coordinate {
   // Coordinate System.
   ObsInfo obsinfo_p;
 
-  const static String _class;
+  const static std::string _class;
   static std::mutex _mapInitMutex;
-  static std::map<String, String> _friendlyAxisMap;
+  static std::map<std::string, std::string> _friendlyAxisMap;
 
   static void _initFriendlyAxisMap();
 
@@ -889,10 +890,10 @@ class CoordinateSystem : public Coordinate {
                       unsigned int& widthRefValue, unsigned int& widthRefPixel,
                       unsigned int& widthInc, unsigned int& widthUnits, int& precRefValSci,
                       int& precRefValFloat, int& precRefValRADEC, int& precRefPixFloat,
-                      int& precIncSci, String& nameAxis, String& nameCoordType,
-                      String& nameCoordNumber, String& nameName, String& nameProj,
-                      String& nameShape, String& nameTile, String& nameRefValue,
-                      String& nameRefPixel, String& nameInc, String& nameUnits,
+                      int& precIncSci, std::string& nameAxis, std::string& nameCoordType,
+                      std::string& nameCoordNumber, std::string& nameName, std::string& nameProj,
+                      std::string& nameShape, std::string& nameTile, std::string& nameRefValue,
+                      std::string& nameRefPixel, std::string& nameInc, std::string& nameUnits,
                       MDoppler::Types velocityType, const IPosition& latticeShape,
                       const IPosition& tileShape) const;
 
@@ -912,10 +913,10 @@ class CoordinateSystem : public Coordinate {
                     int precRefValRADEC, int precRefPixFloat, int precIncSci) const;
   void clearFlags(LogIO& os) const;
   bool velocityIncrement(double& velocityInc, SpectralCoordinate& sc, MDoppler::Types velocityType,
-                         const String& velUnits) const;
+                         const std::string& velUnits) const;
   // </group>
 
-  void _downcase(Vector<String>& vec) const {
+  void _downcase(Vector<std::string>& vec) const {
     for (unsigned int i = 0; i < vec.size(); ++i) ToLowerCaseInPlace(vec[i]);
   }
 };

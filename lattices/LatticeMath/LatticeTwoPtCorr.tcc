@@ -43,6 +43,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/IO/ArrayIO.h>
 
+#include <string>
+
 /*
 #include <casacore/casa/Arrays/ArrayIO.h>
 #include <casacore/casa/iostream.h>
@@ -83,8 +85,8 @@ IPosition LatticeTwoPtCorr<T>::setUpShape(const IPosition& inShape, const IPosit
 }
 
 template <class T>
-typename LatticeTwoPtCorr<T>::Method LatticeTwoPtCorr<T>::fromString(const String& methodU) {
-  String method = methodU;
+typename LatticeTwoPtCorr<T>::Method LatticeTwoPtCorr<T>::fromString(const std::string& methodU) {
+  std::string method = methodU;
   ToUpperCaseInPlace(method);
   typename LatticeTwoPtCorr<T>::Method m = LatticeTwoPtCorr<T>::UNDEFINED;
   //
@@ -96,12 +98,12 @@ typename LatticeTwoPtCorr<T>::Method LatticeTwoPtCorr<T>::fromString(const Strin
 }
 
 template <class T>
-String LatticeTwoPtCorr<T>::toString(Method method) {
-  String m;
+std::string LatticeTwoPtCorr<T>::toString(Method method) {
+  std::string m;
   if (method == LatticeTwoPtCorr<T>::STRUCTUREFUNCTION) {
-    m = String("structurefunction");
+    m = std::string("structurefunction");
   } else {
-    m = String("undefined");
+    m = std::string("undefined");
   }
   //
   return m;

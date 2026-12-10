@@ -40,6 +40,8 @@
 #include <casacore/casa/Utilities/MUString.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class Qtype>
@@ -153,7 +155,7 @@ Quantum<Qtype> &Quantum<Qtype>::operator/=(const Quantum<Qtype> &other) {
   qVal /= (other.qVal);
   if (!(other.qUnit.getName().empty())) {
     if (qUnit.getName().empty()) {
-      qUnit = Unit(String("(") + other.qUnit.getName() + String(")-1"));
+      qUnit = Unit(std::string("(") + other.qUnit.getName() + std::string(")-1"));
     } else {
       qUnit = Unit(qUnit.getName() + ("/(" + other.qUnit.getName() + ")"));
     }
@@ -267,7 +269,7 @@ bool Quantum<Qtype>::read(Quantity &res, MUString &in) {
 }
 
 template <class Qtype>
-bool Quantum<Qtype>::read(Quantity &res, const String &in) {
+bool Quantum<Qtype>::read(Quantity &res, const std::string &in) {
   return readQuantity(res, in);
 }
 

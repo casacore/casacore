@@ -39,6 +39,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableMeasDescBase::TableMeasDescBase() {}
@@ -56,7 +58,7 @@ TableMeasDescBase::~TableMeasDescBase() {}
 
 TableMeasDescBase* TableMeasDescBase::clone() const { return new TableMeasDescBase(*this); }
 
-TableMeasDescBase* TableMeasDescBase::reconstruct(const Table& tab, const String& columnName) {
+TableMeasDescBase* TableMeasDescBase::reconstruct(const Table& tab, const std::string& columnName) {
   int fnr;
   TableRecord mtype;
   TableRecord measInfo;
@@ -82,14 +84,14 @@ TableMeasDescBase* TableMeasDescBase::reconstruct(const Table& tab, const String
 
   // get the units
   TableQuantumDesc* tqdesc = TableQuantumDesc::reconstruct(tab.tableDesc(), columnName);
-  Vector<String> names(tqdesc->getUnits());
+  Vector<std::string> names(tqdesc->getUnits());
   Vector<Unit> units(names.nelements());
   for (unsigned int i = 0; i < names.nelements(); i++) {
     units(i) = names(i);
   }
   delete tqdesc;
 
-  String error;
+  std::string error;
   MeasureHolder measHolder;
   measHolder.fromType(error, mtype);
 

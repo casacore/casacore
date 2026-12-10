@@ -44,6 +44,7 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/iostream.h>
 #include <vector>
+#include <string>
 
 #include <casacore/casa/namespace.h>
 // <summary>
@@ -67,7 +68,7 @@ bool foundError = false;
   }
 
 void checkLazy(const TableExprNode& expr, const std::vector<Record>& recs,
-               const Array<bool>& expVal, const String& str) {
+               const Array<bool>& expVal, const std::string& str) {
   cout << "Test Bool " << str << endl;
   // Get the aggregation node.
   TableExprAggrNodeArray& aggr = const_cast<TableExprAggrNodeArray&>(
@@ -87,7 +88,7 @@ void checkLazy(const TableExprNode& expr, const std::vector<Record>& recs,
 }
 
 void checkLazy(const TableExprNode& expr, const std::vector<Record>& recs,
-               const Array<int64_t>& expVal, const String& str) {
+               const Array<int64_t>& expVal, const std::string& str) {
   cout << "Test Int " << str << endl;
   // Get the aggregation node.
   TableExprAggrNodeArray& aggr = const_cast<TableExprAggrNodeArray&>(
@@ -119,7 +120,7 @@ void checkLazy(const TableExprNode& expr, const std::vector<Record>& recs,
 }
 
 void checkLazy(const TableExprNode& expr, const std::vector<Record>& recs,
-               const Array<double>& expVal, const String& str) {
+               const Array<double>& expVal, const std::string& str) {
   cout << "Test Double " << str << endl;
   // Get the aggregation node.
   TableExprAggrNodeArray& aggr = const_cast<TableExprAggrNodeArray&>(
@@ -139,7 +140,7 @@ void checkLazy(const TableExprNode& expr, const std::vector<Record>& recs,
 }
 
 void checkLazy(const TableExprNode& expr, const std::vector<Record>& recs,
-               const Array<DComplex>& expVal, const String& str) {
+               const Array<DComplex>& expVal, const std::string& str) {
   cout << "Test DComplex " << str << endl;
   // Get the aggregation node.
   TableExprAggrNodeArray& aggr = const_cast<TableExprAggrNodeArray&>(

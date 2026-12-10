@@ -38,6 +38,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // # Enumerated lines are in the Coordinates.h module header. If you
 // # change them, change Coordinates.h to match.
 
@@ -55,7 +57,7 @@ int main() {
                               128.0, 128.0,                           // 8
                               999.0, 999.0);
 
-    Vector<String> units(2);
+    Vector<std::string> units(2);
     units = "deg";                   //  9
     radec.setWorldAxisUnits(units);  // 10
 

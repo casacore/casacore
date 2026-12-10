@@ -48,8 +48,10 @@
 #include <casacore/casa/namespace.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 SpectralCoordinate makeLinearCoordinate(MFrequency::Types type, double& crval, double& cdelt,
-                                        double& crpix, double& restFreq, const String& unit);
+                                        double& crpix, double& restFreq, const std::string& unit);
 
 int main() {
   try {
@@ -57,7 +59,7 @@ int main() {
     Vector<double> freqs;
     Matrix<double> xform(1, 1);
     xform(0, 0) = 1.0;
-    String unit("GHz");
+    std::string unit("GHz");
 
     // Make SC
 
@@ -69,15 +71,15 @@ int main() {
     // Make aligner
 
     const unsigned int nPix = 16;
-    Quantum<double> t(50237.29, Unit(String("d")));
+    Quantum<double> t(50237.29, Unit(std::string("d")));
     MVEpoch t2(t);
     MEpoch refEpoch(t2);
     //
     MPosition pos;
-    MeasTable::Observatory(pos, String("ATCA"));
+    MeasTable::Observatory(pos, std::string("ATCA"));
     //
-    Quantum<double> lon(0.0, Unit(String("rad")));
-    Quantum<double> lat(-35.0, Unit(String("deg")));
+    Quantum<double> lon(0.0, Unit(std::string("rad")));
+    Quantum<double> lat(-35.0, Unit(std::string("deg")));
     MDirection dir(lon, lat, MDirection::J2000);
     FrequencyAligner<float> fa(lc, nPix, refEpoch, dir, pos, sysOut);
     InterpolateArray1D<double, float>::InterpolationMethod method =
@@ -118,7 +120,7 @@ int main() {
     {
       fa.setTolerance(1.0);
       //
-      Quantum<double> tt(50237.50, Unit(String("d")));
+      Quantum<double> tt(50237.50, Unit(std::string("d")));
       MVEpoch t3(tt);
       MEpoch epoch(t3);
       cerr << "No Interpolation" << endl;
@@ -138,7 +140,7 @@ int main() {
     // Align with new abcissa computed
 
     {
-      Quantum<double> tt(50237.50, Unit(String("d")));
+      Quantum<double> tt(50237.50, Unit(std::string("d")));
       MVEpoch t3(tt);
       MEpoch epoch(t3);
       cerr << "Interpolation" << endl;
@@ -192,7 +194,7 @@ int main() {
         }
       }
       //
-      Quantum<double> tt(50237.50, Unit(String("d")));
+      Quantum<double> tt(50237.50, Unit(std::string("d")));
       MVEpoch t3(tt);
       MEpoch epoch(t3);
       //
@@ -221,7 +223,7 @@ int main() {
     FrequencyAligner<float> va2(fa);
     {
       cerr << "Copy Constructor" << endl;
-      Quantum<double> tt(50237.50, Unit(String("d")));
+      Quantum<double> tt(50237.50, Unit(std::string("d")));
       MVEpoch t3(tt);
       MEpoch epoch(t3);
       Vector<float> yOut3;
@@ -242,7 +244,7 @@ int main() {
     va3 = fa;
     {
       cerr << "Assignment operator" << endl;
-      Quantum<double> tt(50237.50, Unit(String("d")));
+      Quantum<double> tt(50237.50, Unit(std::string("d")));
       MVEpoch t3(tt);
       MEpoch epoch(t3);
       Vector<float> yOut3;
@@ -266,14 +268,14 @@ int main() {
 }
 
 SpectralCoordinate makeLinearCoordinate(MFrequency::Types type, double& f0, double& finc,
-                                        double& refchan, double& restFreq, const String& unit) {
+                                        double& refchan, double& restFreq, const std::string& unit) {
   refchan = 10.5;
   finc = 4e6;
   f0 = 1.4e9;
   restFreq = 1.420405752E9;
   //
   SpectralCoordinate sc(type, f0, finc, refchan, restFreq);
-  Vector<String> units(1);
+  Vector<std::string> units(1);
   units(0) = unit;
   sc.setWorldAxisUnits(units);
   return sc;

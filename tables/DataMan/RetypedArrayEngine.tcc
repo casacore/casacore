@@ -41,19 +41,21 @@
 #include <casacore/casa/Utilities/ValTypeId.h>
 #include <casacore/casa/Utilities/Copy.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class S, class T>
-RetypedArrayEngine<S, T>::RetypedArrayEngine(const String& virtualColumnName,
-                                             const String& storedColumnName)
+RetypedArrayEngine<S, T>::RetypedArrayEngine(const std::string& virtualColumnName,
+                                             const std::string& storedColumnName)
     : BaseMappedArrayEngine<S, T>(virtualColumnName, storedColumnName),
       shape_p(S::shape()),
       isVirtualFixedShape_p(false),
       copyInfo_p(nullptr) {}
 
 template <class S, class T>
-RetypedArrayEngine<S, T>::RetypedArrayEngine(const String& virtualColumnName,
-                                             const String& storedColumnName,
+RetypedArrayEngine<S, T>::RetypedArrayEngine(const std::string& virtualColumnName,
+                                             const std::string& storedColumnName,
                                              const IPosition& virtualShape,
                                              const TableRecord& extraInformation)
     : BaseMappedArrayEngine<S, T>(virtualColumnName, storedColumnName),
@@ -100,20 +102,20 @@ DataManager* RetypedArrayEngine<S, T>::clone() const {
 
 // # Return the type name of the engine (i.e. its class name).
 template <class S, class T>
-String RetypedArrayEngine<S, T>::dataManagerType() const {
+std::string RetypedArrayEngine<S, T>::dataManagerType() const {
   return className();
 }
 
 // # Return the class name.
 // # Get the data type names using class ValType.
 template <class S, class T>
-String RetypedArrayEngine<S, T>::className() {
+std::string RetypedArrayEngine<S, T>::className() {
   return "RetypedArrayEngine<" + valDataTypeId(static_cast<S*>(0)) + "," +
          valDataTypeId(static_cast<T*>(0)) + ">";
 }
 
 template <class S, class T>
-String RetypedArrayEngine<S, T>::dataManagerName() const {
+std::string RetypedArrayEngine<S, T>::dataManagerName() const {
   return virtualName();
 }
 
@@ -130,7 +132,7 @@ Record RetypedArrayEngine<S, T>::dataManagerSpec() const {
 }
 
 template <class S, class T>
-DataManager* RetypedArrayEngine<S, T>::makeObject(const String&, const Record& spec) {
+DataManager* RetypedArrayEngine<S, T>::makeObject(const std::string&, const Record& spec) {
   DataManager* dmPtr = new RetypedArrayEngine<S, T>(spec);
   return dmPtr;
 }

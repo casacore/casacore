@@ -35,6 +35,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main(int argc, const char* argv[]) {
   try {
     Input inputs(1);
@@ -42,11 +44,11 @@ int main(int argc, const char* argv[]) {
     inputs.create("fits", "", "Initial fits file");
     inputs.readArguments(argc, argv);
 
-    const String fitsName = inputs.getString("fits");
-    const String msName = inputs.getString("ms");
+    const std::string fitsName = inputs.getString("fits");
+    const std::string msName = inputs.getString("ms");
     if (!Table::isReadable(msName)) {
       if (fitsName.length() == 0) {
-        String errorMsg =
+        std::string errorMsg =
             "Input ms called " + msName + " does not exist\n" + " and no FITS file is specified";
         throw(AipsError(errorMsg));
       }

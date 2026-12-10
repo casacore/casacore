@@ -38,11 +38,13 @@
 
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-String ObsInfo::defaultTelescope() { return "UNKNOWN"; }
+std::string ObsInfo::defaultTelescope() { return "UNKNOWN"; }
 
-String ObsInfo::defaultObserver() { return defaultTelescope(); }
+std::string ObsInfo::defaultObserver() { return defaultTelescope(); }
 
 MEpoch ObsInfo::defaultObsDate() {
   MEpoch tmp;
@@ -87,9 +89,9 @@ ObsInfo &ObsInfo::operator=(const ObsInfo &other) {
   return *this;
 }
 
-String ObsInfo::telescope() const { return telescope_p; }
+std::string ObsInfo::telescope() const { return telescope_p; }
 
-ObsInfo &ObsInfo::setTelescope(const String &telescope) {
+ObsInfo &ObsInfo::setTelescope(const std::string &telescope) {
   telescope_p = telescope;
   if (!isTelPositionSet_p) {
     MPosition pos;
@@ -118,7 +120,7 @@ ObsInfo &ObsInfo::setTelescopePosition(const MPosition &pos) {
   return *this;
 }
 
-String ObsInfo::telescopePositionString() const {
+std::string ObsInfo::telescopePositionString() const {
   ostringstream oss;
   if (isTelPositionSet_p) {
     MVPosition pos1 = telPosition_p.getValue();
@@ -128,9 +130,9 @@ String ObsInfo::telescopePositionString() const {
   return oss.str();
 }
 
-String ObsInfo::observer() const { return observer_p; }
+std::string ObsInfo::observer() const { return observer_p; }
 
-ObsInfo &ObsInfo::setObserver(const String &observer) {
+ObsInfo &ObsInfo::setObserver(const std::string &observer) {
   observer_p = observer;
   return *this;
 }
@@ -156,7 +158,7 @@ ObsInfo &ObsInfo::setPointingCenter(const MVDirection &direction)
   return *this;
 }
 
-bool ObsInfo::toRecord(String &error, RecordInterface &outRecord) const {
+bool ObsInfo::toRecord(std::string &error, RecordInterface &outRecord) const {
   error = "";
   //
   outRecord.define("telescope", telescope());
@@ -192,7 +194,7 @@ bool ObsInfo::toRecord(String &error, RecordInterface &outRecord) const {
   return ok;
 }
 
-bool ObsInfo::fromRecord(String &error, const RecordInterface &inRecord) {
+bool ObsInfo::fromRecord(std::string &error, const RecordInterface &inRecord) {
   error = "";
   //
   ObsInfo tmp;
@@ -295,10 +297,10 @@ bool ObsInfo::fromRecord(String &error, const RecordInterface &inRecord) {
   return true;
 }
 
-bool ObsInfo::toFITS(String &error, RecordInterface &outRecord) const {
+bool ObsInfo::toFITS(std::string &error, RecordInterface &outRecord) const {
   error = "";
   //
-  String name = "telescop";
+  std::string name = "telescop";
   if (telescope() != defaultTelescope()) {
     outRecord.define(name, telescope());
   } else {
@@ -328,7 +330,7 @@ bool ObsInfo::toFITS(String &error, RecordInterface &outRecord) const {
     // Very (but only) longwinded way to get at the MEpoch::Types
 
     MEpoch::Types dtype(MEpoch::castType(obsDate().getRef().getType()));
-    String date, timesys;
+    std::string date, timesys;
     FITSDateUtil::toFITS(date, timesys, time, dtype);
     outRecord.define(name, date);
     outRecord.define("timesys", timesys);
@@ -344,8 +346,8 @@ bool ObsInfo::toFITS(String &error, RecordInterface &outRecord) const {
   }
   //
   if (!isPointingCenterInitial_p) {
-    String nameLong("obsra");
-    String nameLat("obsdec");
+    std::string nameLong("obsra");
+    std::string nameLat("obsdec");
 
     // Normalize Longitude to 0->360 deg
 
@@ -360,8 +362,8 @@ bool ObsInfo::toFITS(String &error, RecordInterface &outRecord) const {
   } else {
     // Remove it if it already exists
 
-    String nameLong = "obsra";
-    String nameLat = "obsdec";
+    std::string nameLong = "obsra";
+    std::string nameLat = "obsdec";
     //
     int field = outRecord.fieldNumber(nameLong);
     if (field >= 0 && !outRecord.isFixed()) {
@@ -373,7 +375,7 @@ bool ObsInfo::toFITS(String &error, RecordInterface &outRecord) const {
     }
   }
   //
-  Vector<String> names(3);
+  Vector<std::string> names(3);
   names[0] = "obsgeo-x";
   names[1] = "obsgeo-y";
   names[2] = "obsgeo-z";
@@ -396,7 +398,7 @@ bool ObsInfo::toFITS(String &error, RecordInterface &outRecord) const {
   return true;
 }
 
-bool ObsInfo::fromFITS(Vector<String> &error, const RecordInterface &rec) {
+bool ObsInfo::fromFITS(Vector<std::string> &error, const RecordInterface &rec) {
   error.resize(4);
   //
   bool ok = true;
@@ -407,14 +409,14 @@ bool ObsInfo::fromFITS(Vector<String> &error, const RecordInterface &rec) {
   // both be there and they might also hold only spaces)
 
   bool done = false;
-  String field("telescop");
+  std::string field("telescop");
   if (rec.isDefined(field)) {
     Record subRec = rec.asRecord(field);
-    if (subRec.dataType(String("value")) != TpString) {
+    if (subRec.dataType(std::string("value")) != TpString) {
       error(0) = "Type of TELESCOP field is not String!";
       ok = false;
     } else {
-      std::string ss = subRec.asString(String("value"));
+      std::string ss = subRec.asString(std::string("value"));
       ss = GetStringUpToExcluding(ss, " ");
       if (ss.length() > 0) {
         setTelescope(ss);
@@ -424,21 +426,21 @@ bool ObsInfo::fromFITS(Vector<String> &error, const RecordInterface &rec) {
   }
   //
   if (!done) {
-    field = String("instrume");
+    field = std::string("instrume");
     if (rec.isDefined(field)) {
       Record subRec = rec.asRecord(field);
-      if (subRec.dataType(String("value")) != TpString) {
+      if (subRec.dataType(std::string("value")) != TpString) {
         error(0) = "Type of INSTRUME field is not String!";
         ok = false;
       } else {
-        setTelescope(subRec.asString(String("value")));
+        setTelescope(subRec.asString(std::string("value")));
       }
     }
   }
 
   // Item 1
 
-  field = String("observer");
+  field = std::string("observer");
   if (rec.isDefined(field)) {
     Record subRec = rec.asRecord(field);
     if (subRec.dataType("value") != TpString) {
@@ -451,9 +453,9 @@ bool ObsInfo::fromFITS(Vector<String> &error, const RecordInterface &rec) {
 
   // Item 2
 
-  String field1("date-obs");
-  String field2("timesys");
-  String timeSysStr("UTC");
+  std::string field1("date-obs");
+  std::string field2("timesys");
+  std::string timeSysStr("UTC");
   //
   if (rec.isDefined(field1)) {
     Record subRec1 = rec.asRecord(field1);
@@ -470,7 +472,7 @@ bool ObsInfo::fromFITS(Vector<String> &error, const RecordInterface &rec) {
       //
       MVTime time;
       MEpoch::Types timeSys;
-      String dateString = subRec1.asString("value");
+      std::string dateString = subRec1.asString("value");
       bool ok2 = FITSDateUtil::fromFITS(time, timeSys, dateString, timeSysStr);
       if (ok2) {
         setObsDate(MEpoch(time.get(), timeSys));
@@ -522,8 +524,8 @@ bool ObsInfo::fromFITS(Vector<String> &error, const RecordInterface &rec) {
   return ok;
 }
 
-Vector<String> ObsInfo::keywordNamesFITS() {
-  Vector<String> vs(9);
+Vector<std::string> ObsInfo::keywordNamesFITS() {
+  Vector<std::string> vs(9);
   vs(0) = "telescop";
   vs(1) = "observer";
   vs(2) = "date-obs";

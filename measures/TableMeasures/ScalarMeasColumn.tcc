@@ -41,6 +41,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class M>
@@ -53,7 +55,7 @@ ScalarMeasColumn<M>::ScalarMeasColumn()
       itsOffsetCol(nullptr) {}
 
 template <class M>
-ScalarMeasColumn<M>::ScalarMeasColumn(const Table& tab, const String& columnName)
+ScalarMeasColumn<M>::ScalarMeasColumn(const Table& tab, const std::string& columnName)
     : TableMeasColumn(tab, columnName),
       itsConvFlag(false),
       itsArrDataCol(nullptr),
@@ -78,9 +80,9 @@ ScalarMeasColumn<M>::ScalarMeasColumn(const Table& tab, const String& columnName
 
   // Set up the reference code component of the MeasRef
   if (tmDesc.isRefCodeVariable()) {
-    const String& rcName = tmDesc.refColumnName();
+    const std::string& rcName = tmDesc.refColumnName();
     if ((tab.tableDesc().columnDesc(rcName).dataType() == TpString)) {
-      itsRefStrCol = new ScalarColumn<String>(tab, rcName);
+      itsRefStrCol = new ScalarColumn<std::string>(tab, rcName);
     } else {
       itsRefIntCol = new ScalarColumn<int>(tab, rcName);
     }
@@ -157,7 +159,7 @@ void ScalarMeasColumn<M>::reference(const ScalarMeasColumn<M>& that) {
     itsRefIntCol = new ScalarColumn<int>(*itsRefIntCol);
   }
   if (itsRefStrCol != nullptr) {
-    itsRefStrCol = new ScalarColumn<String>(*itsRefStrCol);
+    itsRefStrCol = new ScalarColumn<std::string>(*itsRefStrCol);
   }
   if (itsOffsetCol != nullptr) {
     itsOffsetCol = new ScalarMeasColumn<M>(*itsOffsetCol);
@@ -165,7 +167,7 @@ void ScalarMeasColumn<M>::reference(const ScalarMeasColumn<M>& that) {
 }
 
 template <class M>
-void ScalarMeasColumn<M>::attach(const Table& tab, const String& columnName) {
+void ScalarMeasColumn<M>::attach(const Table& tab, const std::string& columnName) {
   reference(ScalarMeasColumn<M>(tab, columnName));
 }
 

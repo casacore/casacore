@@ -41,6 +41,8 @@ int main() { return 0; }
 #include <casacore/casa/IO/AipsIO.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 DummyVirtualEngine::DummyVirtualEngine() : data1_p(this, 1.0), data2_p(this, 1.0) {}
 
 DummyVirtualEngine::DummyVirtualEngine(double scale1, double scale2)
@@ -57,11 +59,11 @@ DataManager* DummyVirtualEngine::clone() const {
   return dmPtr;
 }
 
-DataManagerColumn* DummyVirtualEngine::makeScalarColumn(const String&, int, const String&) {
+DataManagerColumn* DummyVirtualEngine::makeScalarColumn(const std::string&, int, const std::string&) {
   return &data1_p;
 }
 
-DataManagerColumn* DummyVirtualEngine::makeIndArrColumn(const String&, int, const String&) {
+DataManagerColumn* DummyVirtualEngine::makeIndArrColumn(const std::string&, int, const std::string&) {
   return &data2_p;
 }
 
@@ -81,7 +83,7 @@ void DummyVirtualEngine::prepare() {
   data2_p.prepare(table());
 }
 
-DataManager* DummyVirtualEngine::makeObject(const String&, const Record&) {
+DataManager* DummyVirtualEngine::makeObject(const std::string&, const Record&) {
   DataManager* dmPtr = new DummyVirtualEngine();
   if (dmPtr == nullptr) {
     throw(AllocError("DummyVirtualEngine::makeObject()", 1));
@@ -91,7 +93,7 @@ DataManager* DummyVirtualEngine::makeObject(const String&, const Record&) {
 void DummyVirtualEngine::registerClass() {
   DataManager::registerCtor("DummyVirtualEngine", DummyVirtualEngine::makeObject);
 }
-String DummyVirtualEngine::dataManagerType() const { return "DummyVirtualEngine"; }
+std::string DummyVirtualEngine::dataManagerType() const { return "DummyVirtualEngine"; }
 
 DummyVirtualScalar::DummyVirtualScalar(DummyVirtualEngine* dve, double scale)
     : enginePtr_p(dve), scale_p(scale), writable_p(0), column_p(nullptr) {}

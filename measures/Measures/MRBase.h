@@ -33,9 +33,6 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-// # Forward Declarations
-class String;
-
 // <summary> Base for Reference frame for physical measures </summary>
 
 // <use visibility=local>
@@ -113,7 +110,7 @@ class MRBase {
   //  Check if empty reference
   virtual bool empty() const = 0;
   // Check the type of Measure the reference can be used for:<br>
-  //   <src> static const String &showMe() = 0; </src>.<br>
+  //   <src> static const std::string &showMe() = 0; </src>.<br>
   // Return the type of the reference
   // <note role=caution> the following should really be
   // (and should be interpreted as), but

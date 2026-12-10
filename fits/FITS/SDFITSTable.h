@@ -30,6 +30,8 @@
 #include <casacore/fits/FITS/FITSTable.h>
 #include <casacore/casa/Containers/Block.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -95,33 +97,33 @@ class SDFITSTable : public FITSTable {
   };
 
   // construct from a file
-  SDFITSTable(const String &fileName, unsigned int whichHDU = 1);
+  SDFITSTable(const std::string &fileName, unsigned int whichHDU = 1);
 
   // The destructor
   ~SDFITSTable();
 
   // Attach this SDFITSTable to a new file name, same HDU# as at open time
-  virtual bool reopen(const String &fileName);
+  virtual bool reopen(const std::string &fileName);
 
   // is this a valid SDFITS file
   virtual bool isSDFITS() const { return isSDFITS_p; }
 
   // translate to/from core keyword names to enumeration
-  static CoreKeyword coreKeyword(const String &name);
-  static String coreKeywordName(CoreKeyword kw);
+  static CoreKeyword coreKeyword(const std::string &name);
+  static std::string coreKeywordName(CoreKeyword kw);
 
  private:
   bool isSDFITS_p;
 
   // block of core keyword names
-  static Block<String> kwNames;
+  static Block<std::string> kwNames;
   // kwNames initialization function
   static void init_kwNames();
 
   // check to see if the named keyword should
   // be turned into a column, all non-reserved keywords will
   // always be turned into a column.
-  static bool isSDFitsColumn(const String &name);
+  static bool isSDFitsColumn(const std::string &name);
 
   // the array of keyword names
   // the regular FITSTable::reopen does nearly everything fine,

@@ -32,6 +32,8 @@
 #include <casacore/meas/MeasUDF/PositionEngine.h>
 #include <casacore/tables/TaQL/UDFBase.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -85,8 +87,8 @@ class EpochUDF : public UDFBase {
   explicit EpochUDF(FuncType);
 
   // Function to create an object.
-  static UDFBase* makeEPOCH(const String&);
-  static UDFBase* makeLAST(const String&);
+  static UDFBase* makeEPOCH(const std::string&);
+  static UDFBase* makeLAST(const std::string&);
 
   // Setup the object.
   virtual void setup(const Table&, const TaQLStyle&);

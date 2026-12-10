@@ -40,6 +40,8 @@
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/Quanta/MVAngle.h>
 
+#include <string>
+
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
 // # Bison defines WHERE, which is also defined in LogOrigin.h (which
@@ -123,7 +125,7 @@ void RecordGram::deleteTokenStorage() {
 
 // # Parse the command.
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-int recordGramParseCommand(const String& command) {
+int recordGramParseCommand(const std::string& command) {
   RecordGramrestart(RecordGramin);
   yy_start = 1;
   strpRecordGram = command.c_str();  // get pointer to command string
@@ -147,10 +149,10 @@ int recordGramInput(char* buf, int max_size) {
 }
 
 void RecordGramerror(const char*) {
-  throw(TableInvExpr("Parse error at or near '" + String(RecordGramtext) + "'"));
+  throw(TableInvExpr("Parse error at or near '" + std::string(RecordGramtext) + "'"));
 }
 
-bool RecordGram::expr2Bool(const String& expr, const Record& vars) {
+bool RecordGram::expr2Bool(const std::string& expr, const Record& vars) {
   // Convert expression to tree.
   TableExprNode node(RecordGram::parse(vars, expr));
   // Evaluate.
@@ -159,12 +161,12 @@ bool RecordGram::expr2Bool(const String& expr, const Record& vars) {
   return result;
 }
 
-int64_t RecordGram::expr2Int(const String& expr, const Record& vars) {
+int64_t RecordGram::expr2Int(const std::string& expr, const Record& vars) {
   return int64_t(expr2Double(expr, vars) + 0.0001);
 }
 
-double RecordGram::expr2Double(const String& expr, const Record& vars, const String& unit) {
-  String ex = expr;
+double RecordGram::expr2Double(const std::string& expr, const Record& vars, const std::string& unit) {
+  std::string ex = expr;
   if (!unit.empty()) {
     // Convert to the given unit (e.g., 1.3 GHz to Hz).
     ex = "(" + ex + ")" + unit;
@@ -177,7 +179,7 @@ double RecordGram::expr2Double(const String& expr, const Record& vars, const Str
   return result;
 }
 
-DComplex RecordGram::expr2Complex(const String& expr, const Record& vars) {
+DComplex RecordGram::expr2Complex(const std::string& expr, const Record& vars) {
   // Convert expression to tree.
   TableExprNode node(RecordGram::parse(vars, expr));
   // Evaluate.
@@ -186,16 +188,16 @@ DComplex RecordGram::expr2Complex(const String& expr, const Record& vars) {
   return result;
 }
 
-String RecordGram::expr2String(const String& expr, const Record& vars) {
+std::string RecordGram::expr2String(const std::string& expr, const Record& vars) {
   // Convert expression to tree.
   TableExprNode node(RecordGram::parse(vars, expr));
   // Evaluate.
-  String result;
+  std::string result;
   node.get(vars, result);
   return result;
 }
 
-MVTime RecordGram::expr2Date(const String& expr, const Record& vars) {
+MVTime RecordGram::expr2Date(const std::string& expr, const Record& vars) {
   // Convert expression to tree.
   TableExprNode node(RecordGram::parse(vars, expr));
   // Evaluate.
@@ -204,8 +206,8 @@ MVTime RecordGram::expr2Date(const String& expr, const Record& vars) {
   return result;
 }
 
-Array<bool> RecordGram::expr2ArrayBool(const String& expr, const Record& vars) {
-  String ex = expr;
+Array<bool> RecordGram::expr2ArrayBool(const std::string& expr, const Record& vars) {
+  std::string ex = expr;
   // Convert expression to tree.
   TableExprNode node(RecordGram::parse(vars, expr));
   // Evaluate.
@@ -219,7 +221,7 @@ Array<bool> RecordGram::expr2ArrayBool(const String& expr, const Record& vars) {
   return result;
 }
 
-Array<int64_t> RecordGram::expr2ArrayInt(const String& expr, const Record& vars) {
+Array<int64_t> RecordGram::expr2ArrayInt(const std::string& expr, const Record& vars) {
   // Convert expression to tree.
   TableExprNode node(RecordGram::parse(vars, expr));
   // Evaluate.
@@ -233,9 +235,9 @@ Array<int64_t> RecordGram::expr2ArrayInt(const String& expr, const Record& vars)
   return result;
 }
 
-Array<double> RecordGram::expr2ArrayDouble(const String& expr, const Record& vars,
-                                           const String& unit) {
-  String ex = expr;
+Array<double> RecordGram::expr2ArrayDouble(const std::string& expr, const Record& vars,
+                                           const std::string& unit) {
+  std::string ex = expr;
   if (!unit.empty()) {
     // Convert to the given unit (e.g., 1.3 GHz to Hz).
     ex = "(" + ex + ")" + unit;
@@ -253,7 +255,7 @@ Array<double> RecordGram::expr2ArrayDouble(const String& expr, const Record& var
   return result;
 }
 
-Array<DComplex> RecordGram::expr2ArrayComplex(const String& expr, const Record& vars) {
+Array<DComplex> RecordGram::expr2ArrayComplex(const std::string& expr, const Record& vars) {
   // Convert expression to tree.
   TableExprNode node(RecordGram::parse(vars, expr));
   // Evaluate.
@@ -267,12 +269,12 @@ Array<DComplex> RecordGram::expr2ArrayComplex(const String& expr, const Record& 
   return result;
 }
 
-Array<String> RecordGram::expr2ArrayString(const String& expr, const Record& vars) {
-  String ex = expr;
+Array<std::string> RecordGram::expr2ArrayString(const std::string& expr, const Record& vars) {
+  std::string ex = expr;
   // Convert expression to tree.
   TableExprNode node(RecordGram::parse(vars, ex));
   // Evaluate.
-  Array<String> result;
+  Array<std::string> result;
   if (node.isScalar()) {
     result.resize(IPosition(1, 1));
     node.get(vars, result.data()[0]);
@@ -282,8 +284,8 @@ Array<String> RecordGram::expr2ArrayString(const String& expr, const Record& var
   return result;
 }
 
-Array<MVTime> RecordGram::expr2ArrayDate(const String& expr, const Record& vars) {
-  String ex = expr;
+Array<MVTime> RecordGram::expr2ArrayDate(const std::string& expr, const Record& vars) {
+  std::string ex = expr;
   // Convert expression to tree.
   TableExprNode node(RecordGram::parse(vars, ex));
   // Evaluate.
@@ -297,24 +299,24 @@ Array<MVTime> RecordGram::expr2ArrayDate(const String& expr, const Record& vars)
   return result;
 }
 
-TableExprNode RecordGram::parse(const RecordInterface& record, const String& expression) {
+TableExprNode RecordGram::parse(const RecordInterface& record, const std::string& expression) {
   std::lock_guard<std::mutex> lock(theirMutex);
   theirRecPtr = &record;
   theirTabPtr = nullptr;
   return doParse(expression);
 }
 
-TableExprNode RecordGram::parse(const Table& table, const String& expression) {
+TableExprNode RecordGram::parse(const Table& table, const std::string& expression) {
   std::lock_guard<std::mutex> lock(theirMutex);
   theirRecPtr = nullptr;
   theirTabPtr = &table;
   return doParse(expression);
 }
 
-TableExprNode RecordGram::doParse(const String& expression) {
+TableExprNode RecordGram::doParse(const std::string& expression) {
   theirTokens.clear();
   std::string message;
-  String command = expression + '\n';
+  std::string command = expression + '\n';
   bool error = false;
   TableExprNode result;
   try {
@@ -387,14 +389,14 @@ TableExprNode RecordGram::handleLiteral(RecordGramVal* val) {
   return expr;
 }
 
-TableExprNode RecordGram::handleField(const String& name) {
+TableExprNode RecordGram::handleField(const std::string& name) {
   if (theirTabPtr == nullptr) {
     return makeRecordExpr(*theirRecPtr, name);
   }
-  return TableExprNode::keyCol(TableExprInfo(*theirTabPtr), name, Vector<String>());
+  return TableExprNode::keyCol(TableExprInfo(*theirTabPtr), name, Vector<std::string>());
 }
 
-TableExprNode RecordGram::handleFunc(const String& name, const TableExprNodeSet& arguments) {
+TableExprNode RecordGram::handleFunc(const std::string& name, const TableExprNodeSet& arguments) {
   // The ROWNR function can only be used with tables.
   if (theirTabPtr == nullptr) {
     Vector<int> ignoreFuncs(1, TableExprFuncNode::rownrFUNC);
@@ -405,7 +407,7 @@ TableExprNode RecordGram::handleFunc(const String& name, const TableExprNodeSet&
                                       TableExprInfo(*theirTabPtr), theirTaQLStyle);
 }
 
-TableExprNode RecordGram::handleRegex(const TableExprNode& left, const String& regex) {
+TableExprNode RecordGram::handleRegex(const TableExprNode& left, const std::string& regex) {
   bool caseInsensitive = false;
   bool negate = false;
   int sz = regex.size();
@@ -424,7 +426,7 @@ TableExprNode RecordGram::handleRegex(const TableExprNode& left, const String& r
   }
   AlwaysAssert(regex.size() - inx >= 3, AipsError);
   // Remove delimiters.
-  String str = regex.substr(inx + 2, sz - inx - 3);
+  std::string str = regex.substr(inx + 2, sz - inx - 3);
   if (regex[inx] == 'p') {
     str = Regex::fromPattern(str);
   } else if (regex[inx] == 'm') {

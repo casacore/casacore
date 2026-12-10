@@ -31,10 +31,11 @@
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class MVEpoch;
 class Time;
 
@@ -95,9 +96,9 @@ class Time;
 //		The week before the first week will be called 0, contrary
 //		to standard practice (week 53/52 of previous year).
 //   <li> <src>Int ymd()</src> will return yyyymmdd as a single number
-//   <li> <src>const String &dayName()</src> will return name of day
+//   <li> <src>const std::string &dayName()</src> will return name of day
 //		(Sun, Mon, Tue, Wed, Thu, Fri, Sat)
-//   <li> <src>const String &monthName()</src> will retrun name of Month
+//   <li> <src>const std::string &monthName()</src> will retrun name of Month
 //		(Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec)
 // </ul>
 // Output formatting is done with the <src><<</src> statement, with the
@@ -208,7 +209,7 @@ class Time;
 // a <src>print</src> or <src>string</src> that accepts a Format object.
 //
 // Strings and input can be converted to an MVTime (or Quantity) by
-// <src>bool read(Quantity &out, const String &in)</src> and
+// <src>bool read(Quantity &out, const std::string &in)</src> and
 // <src> istream >> MVTime &</src>. In the latter case the actual
 // reading is done by the String read, which reads between white-spaces.<br>
 // The following input formats (note no blanks allowed) are supported
@@ -366,9 +367,9 @@ class MVTime {
   //  chk=True means that the entire string should be consumed.
   //  throwExcp=True means that an exception is thrown in case of an error.
   //  <group>
-  static bool read(Quantity &res, const String &in, bool chk = true);
+  static bool read(Quantity &res, const std::string &in, bool chk = true);
   static bool read(Quantity &res, MUString &in, bool chk = true);
-  static bool read(Quantity &res, const String &in, bool chk, bool throwExcp);
+  static bool read(Quantity &res, const std::string &in, bool chk, bool throwExcp);
   static bool read(Quantity &res, MUString &in, bool chk, bool throwExcp);
   // </group>
   // Get value of date/time (MJD) in given units
@@ -383,10 +384,10 @@ class MVTime {
   // </group>
   // Get indicated part of the time/date
   // <group>
-  const String &dayName() const;
-  static const String &dayName(unsigned int which);
-  const String &monthName() const;
-  static const String &monthName(unsigned int which);
+  const std::string &dayName() const;
+  static const std::string &dayName(unsigned int which);
+  const std::string &monthName() const;
+  static const std::string &monthName(unsigned int which);
   // Mon = 1; Sun = 7;
   unsigned int weekday() const;
   // Jan =1
@@ -404,11 +405,11 @@ class MVTime {
   // The other functions are thread-safe because the format is directly given.
   // </note>
   // <group>
-  String string() const;
-  String string(MVTime::formatTypes intyp, unsigned int inprec = 0) const;
-  String string(unsigned int intyp, unsigned int inprec) const;
-  String string(unsigned int inprec) const;
-  String string(const MVTime::Format &form) const;
+  std::string string() const;
+  std::string string(MVTime::formatTypes intyp, unsigned int inprec = 0) const;
+  std::string string(unsigned int intyp, unsigned int inprec) const;
+  std::string string(unsigned int inprec) const;
+  std::string string(const MVTime::Format &form) const;
   void print(ostream &oss, const MVTime::Format &form) const;
   // </group>
   // Set default format
@@ -426,7 +427,7 @@ class MVTime {
   // Get default format
   static Format getFormat();
   // Get code belonging to string. 0 if not known
-  static MVTime::formatTypes giveMe(const String &in);
+  static MVTime::formatTypes giveMe(const std::string &in);
   // Get time zone offset (in days)
   static double timeZone();
 

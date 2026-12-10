@@ -31,6 +31,8 @@
 #include <casacore/casa/Utilities/ValType.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SSMStringHandler::SSMStringHandler(SSMBase* aBase)
@@ -66,7 +68,7 @@ void SSMStringHandler::init() {
   memset(itsIntBuf, 0, itsIntSize);
 }
 
-void SSMStringHandler::replace(int bucketNr, int offset, int length, const String& string) {
+void SSMStringHandler::replace(int bucketNr, int offset, int length, const std::string& string) {
   // Check if current bucket is wanted bucket, else get wanted bucket.
   if (bucketNr != itsCurrentBucket) {
     getBucket(bucketNr);
@@ -81,7 +83,7 @@ void SSMStringHandler::replace(int bucketNr, int offset, int length, const Strin
 }
 
 void SSMStringHandler::replace(int bucketNr, int offset, int length, int totalLength,
-                               const Array<String>& string, bool handleShape) {
+                               const Array<std::string>& string, bool handleShape) {
   const IPosition& aShape = string.shape();
 
   // Check if current bucket is wanted bucket, else get wanted bucket.
@@ -90,7 +92,7 @@ void SSMStringHandler::replace(int bucketNr, int offset, int length, int totalLe
   }
 
   bool deleteIt;
-  const String* aString = string.getStorage(deleteIt);
+  const std::string* aString = string.getStorage(deleteIt);
 
   if (handleShape) {
     CanonicalConversion::fromLocal(itsIntBuf, (unsigned int)aShape.nelements());
@@ -165,7 +167,7 @@ void SSMStringHandler::replaceData(int& offset, int length, const char* data) {
   }
 }
 
-void SSMStringHandler::put(int& bucketNr, int& offset, int& length, const String& string) {
+void SSMStringHandler::put(int& bucketNr, int& offset, int& length, const std::string& string) {
   if (length > 0) {
     if (static_cast<int>(string.length()) > length || string.length() == 0) {
       remove(bucketNr, offset, length);
@@ -208,12 +210,12 @@ void SSMStringHandler::put(int& bucketNr, int& offset, int& length, const String
   putData(length, string.c_str());
 }
 
-void SSMStringHandler::put(int& bucketNr, int& offset, int& length, const Array<String>& string,
+void SSMStringHandler::put(int& bucketNr, int& offset, int& length, const Array<std::string>& string,
                            bool handleShape) {
   const IPosition& aShape = string.shape();
   int totalLength = 0;
   bool deleteIt;
-  const String* aString = string.getStorage(deleteIt);
+  const std::string* aString = string.getStorage(deleteIt);
 
   for (unsigned int i = 0; i < string.nelements(); i++) {
     totalLength += aString[i].length() + itsIntSize;
@@ -359,7 +361,7 @@ void SSMStringHandler::remove(int bucketNr, int offset, int length) {
   }
 }
 
-void SSMStringHandler::get(String& string, int bucket, int offset, int length) {
+void SSMStringHandler::get(std::string& string, int bucket, int offset, int length) {
   if (itsCurrentBucket != static_cast<int>(bucket)) {
     getBucket(bucket);
   }
@@ -372,11 +374,11 @@ void SSMStringHandler::get(String& string, int bucket, int offset, int length) {
 #endif
 }
 
-void SSMStringHandler::get(Array<String>& string, int bucket, int offset, int length,
+void SSMStringHandler::get(Array<std::string>& string, int bucket, int offset, int length,
                            bool handleShape) {
   IPosition aShape;
   unsigned int aFilledFlag = 0;
-  String emptyString;
+  std::string emptyString;
 
   if (length > 0) {
     if (itsCurrentBucket != static_cast<int>(bucket)) {
@@ -394,7 +396,7 @@ void SSMStringHandler::get(Array<String>& string, int bucket, int offset, int le
   }
 
   bool deleteIt;
-  String* aString = string.getStorage(deleteIt);
+  std::string* aString = string.getStorage(deleteIt);
 
   for (unsigned int i = 0; i < string.nelements(); i++) {
     if (aFilledFlag == 0) {

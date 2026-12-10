@@ -45,6 +45,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Interactive test program for adding/removing columns.
 // </summary>
@@ -109,8 +111,8 @@ Table createForward(const Table& table) {
 }
 
 // Remove the dirname from the table name in an error message.
-String removeDir(const String& msg) {
-  String s = msg;
+std::string removeDir(const std::string& msg) {
+  std::string s = msg;
   RegexReplaceAll(s, Regex("/.*/t"), "t");
   return s;
 }

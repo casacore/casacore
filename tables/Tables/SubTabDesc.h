@@ -30,13 +30,14 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/BaseColDesc.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class PlainColumn;
 class ColumnSet;
 class TableDesc;
-class String;
 class AipsIO;
 
 // <summary>
@@ -146,18 +147,18 @@ class SubTableDesc : public BaseColumnDesc {
   // table gets created, the description will be read and must exist.
   // This means that the table description is not frozen; the most
   // recent description will be used when creating the column.
-  SubTableDesc(const String& columnName, const String& comment, const String& tableDescName,
+  SubTableDesc(const std::string& columnName, const std::string& comment, const std::string& tableDescName,
                int options = 0);
 
   // Construct from the given table description, which will be copied
   // and frozen.
-  SubTableDesc(const String& columnName, const String& comment, const TableDesc&, int options = 0);
+  SubTableDesc(const std::string& columnName, const std::string& comment, const TableDesc&, int options = 0);
 
   // Construct from the given table description, which will be used
   // directly. The description gets frozen when the column is written.
   // Care should be taken, because the given table description must
   // not be deleted before the column description gets destructed.
-  SubTableDesc(const String& columnName, const String& comment, TableDesc*, int options = 0);
+  SubTableDesc(const std::string& columnName, const std::string& comment, TableDesc*, int options = 0);
 
   // Copy constructor (copy semantics).
   SubTableDesc(const SubTableDesc&);
@@ -177,7 +178,7 @@ class SubTableDesc : public BaseColumnDesc {
   TableDesc* tableDesc();
 
   // Get the name of this class.
-  String className() const;
+  std::string className() const;
 
   // Create a Column column object out of this.
   // This is used by class ColumnSet to construct a table column object.
@@ -187,7 +188,7 @@ class SubTableDesc : public BaseColumnDesc {
   void show(ostream& os) const;
 
   // Create the object from AipsIO (this function is registered).
-  static BaseColumnDesc* makeDesc(const String& name);
+  static BaseColumnDesc* makeDesc(const std::string& name);
 
  protected:
   // Put the object.
@@ -198,7 +199,7 @@ class SubTableDesc : public BaseColumnDesc {
 
  private:
   TableDesc* tabDescPtr_p;  // # pointer to Table Description
-  String tabDescTyp_p;      // # type of table description
+  std::string tabDescTyp_p;      // # type of table description
   bool byName_p;            // # true = TableDesc name is given
   bool allocSelf_p;         // # true = allocated tdptr itself
   bool shallowCopy_p;       // # true = make shallow copy

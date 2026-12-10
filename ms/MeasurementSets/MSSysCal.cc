@@ -36,12 +36,14 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // set hasBeenDestroyed to true to avoid validity check in destructor.
 MSSysCal::MSSysCal() : hasBeenDestroyed_p(true) {}
 
-MSSysCal::MSSysCal(const String &tableName, TableOption option)
+MSSysCal::MSSysCal(const std::string &tableName, TableOption option)
     : MSTable<MSSysCalEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -50,7 +52,7 @@ MSSysCal::MSSysCal(const String &tableName, TableOption option)
                   "table is not a valid MSSysCal"));
 }
 
-MSSysCal::MSSysCal(const String &tableName, const String &tableDescName, TableOption option)
+MSSysCal::MSSysCal(const std::string &tableName, const std::string &tableDescName, TableOption option)
     : MSTable<MSSysCalEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -194,8 +196,8 @@ MSTableMaps MSSysCal::initMaps() {
   return maps;
 }
 
-MSSysCal MSSysCal::referenceCopy(const String &newTableName,
-                                 const Block<String> &writableColumns) const {
+MSSysCal MSSysCal::referenceCopy(const std::string &newTableName,
+                                 const Block<std::string> &writableColumns) const {
   return MSSysCal(MSTable<MSSysCalEnums>::referenceCopy(newTableName, writableColumns));
 }
 

@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/MSMBase.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -82,7 +84,7 @@ class MemoryStMan : public MSMBase {
   // Create an Memory storage manager with the given name.
   // Its name can be used later in e.g. Table::addColumn to
   // add a column to this storage manager.
-  MemoryStMan(const String& storageManagerName);
+  MemoryStMan(const std::string& storageManagerName);
 
   ~MemoryStMan();
 };

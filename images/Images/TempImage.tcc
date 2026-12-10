@@ -38,6 +38,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -98,7 +100,7 @@ ImageInterface<T>* TempImage<T>::cloneII() const {
 }
 
 template <class T>
-String TempImage<T>::imageType() const {
+std::string TempImage<T>::imageType() const {
   return "TempImage";
 }
 
@@ -133,7 +135,7 @@ void TempImage<T>::reopen() {
 }
 
 template <class T>
-void TempImage<T>::setDefaultMask(const String& regionName) {
+void TempImage<T>::setDefaultMask(const std::string& regionName) {
   // Use the new region as the image's mask.
   applyMask(regionName);
   // Store the new default name.
@@ -149,7 +151,7 @@ template <class T>
 void TempImage<T>::applyMaskSpecifier(const MaskSpecifier& spec) {
   // Use default mask if told to do so.
   // If it does not exist, use no mask.
-  String name = spec.name();
+  std::string name = spec.name();
   if (spec.useDefault()) {
     name = getDefaultMask();
     if (!hasRegion(name, RegionHandler::Masks)) {
@@ -160,7 +162,7 @@ void TempImage<T>::applyMaskSpecifier(const MaskSpecifier& spec) {
 }
 
 template <class T>
-void TempImage<T>::applyMask(const String& maskName) {
+void TempImage<T>::applyMask(const std::string& maskName) {
   // No region if no mask name is given.
   if (maskName.empty()) {
     delete maskPtr_p;
@@ -198,7 +200,7 @@ void TempImage<T>::attachMask(const Lattice<bool>& mask) {
 }
 
 template <class T>
-void TempImage<T>::removeRegion(const String& name, RegionHandler::GroupType type,
+void TempImage<T>::removeRegion(const std::string& name, RegionHandler::GroupType type,
                                 bool throwIfUnknown) {
   // Remove the default mask if it is the region to be removed.
   if (name == getDefaultMask()) {
@@ -270,8 +272,8 @@ void TempImage<T>::doPutSlice(const Array<T>& buffer, const IPosition& where,
 }
 
 template <class T>
-String TempImage<T>::name(bool) const {
-  return String("Temporary_Image");
+std::string TempImage<T>::name(bool) const {
+  return std::string("Temporary_Image");
 }
 
 template <class T>

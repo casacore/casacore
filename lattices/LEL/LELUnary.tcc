@@ -34,6 +34,8 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -77,8 +79,8 @@ bool LELUnaryConst<T>::prepareScalarExpr() {
 }
 
 template <class T>
-String LELUnaryConst<T>::className() const {
-  return String("LELUnaryConst");
+std::string LELUnaryConst<T>::className() const {
+  return std::string("LELUnaryConst");
 }
 
 template <class T>
@@ -145,8 +147,8 @@ bool LELUnary<T>::prepareScalarExpr() {
 }
 
 template <class T>
-String LELUnary<T>::className() const {
-  return String("LELUnary");
+std::string LELUnary<T>::className() const {
+  return std::string("LELUnary");
 }
 
 template <class T>

@@ -39,82 +39,84 @@
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Utilities/Sort.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Static constants
 //  Patterns to analyse an input line
-const Regex Template::spaces = String("^[[:space:]]*$");
-const Regex Template::comment = String("^[[:space:]]*#");
-const Regex Template::ifRE = String("^[[:space:]]*#if");
-const Regex Template::endifRE = String("^[[:space:]]*#endif[[:space:]]*$");
-const Regex Template::elseRE = String("^[[:space:]]*#else[[:space:]]*$");
-const Regex Template::templateRE = String("^[[:space:]]*template[[:space:]<]");
-const Regex Template::contRE = String("^[[:space:]]*=");
-const Regex Template::fileRE = String(
+const Regex Template::spaces = std::string("^[[:space:]]*$");
+const Regex Template::comment = std::string("^[[:space:]]*#");
+const Regex Template::ifRE = std::string("^[[:space:]]*#if");
+const Regex Template::endifRE = std::string("^[[:space:]]*#endif[[:space:]]*$");
+const Regex Template::elseRE = std::string("^[[:space:]]*#else[[:space:]]*$");
+const Regex Template::templateRE = std::string("^[[:space:]]*template[[:space:]<]");
+const Regex Template::contRE = std::string("^[[:space:]]*=");
+const Regex Template::fileRE = std::string(
     "^[[:space:]]*[[:digit:]]*"
     "[[:space:]]*"
     "[^.[:space:]]*[.](cc|h)");
-const Regex Template::typedefRE = String("^[[:space:]]*typedef[[:space:]]");
-const Regex Template::auxtemplRE = String(
+const Regex Template::typedefRE = std::string("^[[:space:]]*typedef[[:space:]]");
+const Regex Template::auxtemplRE = std::string(
     "^[[:space:]]*"
     "AIPS_[A-Z0-9]*_AUX_TEMPLATES"
     "[[:space:](]");
-const Regex Template::namespaceRE = String("^[[:space:]]*#namespace");
+const Regex Template::namespaceRE = std::string("^[[:space:]]*#namespace");
 
 // Simple pattern and replacements to make canonical templates files
-const Regex Template::PATcanon[Ncanon] = {String("[[:space:]]"),  // 00
-                                          String(" ="),
-                                          String("   *"),
-                                          String("^ "),
-                                          String(" $"),
-                                          String(" [(]"),
-                                          String(" ,"),
-                                          String(","),
-                                          String("&"),
-                                          String("[*][*]"),
-                                          String(" [*] [*]"),  // 10
-                                          String("[(] [*][)]"),
-                                          String("[(] *"),
-                                          String("[*]const"),
-                                          String(" operator "),
-                                          String(" operator[ ]*&[ ]*&[(]"),
-                                          String(" <"),
-                                          String("< "),
-                                          String(" >"),
-                                          String(">>"),
-                                          String(">>"),  // 20
-                                          String("operator> >[(]"),
-                                          String(" template *< *>"),
-                                          String(" template *<"),
-                                          String("> *class "),
-                                          String("short unsigned int"),
-                                          String("unsigned short int"),
-                                          String("short signed int"),
-                                          String("signed short int"),
-                                          String("long unsigned int"),
-                                          String("unsigned long int"),  // 30
-                                          String("long signed int"),
-                                          String("signed long int"),
-                                          String("unsigned char"),
-                                          String("signed char"),
-                                          String("unsigned short"),
-                                          String("short unsigned"),
-                                          String("signed short"),
-                                          String("short signed"),
-                                          String("short int"),
-                                          String("unsigned long"),  // 40
-                                          String("long unsigned"),
-                                          String("signed long"),
-                                          String("long signed"),
-                                          String("long int"),
-                                          String("long float"),
-                                          String("long double"),
-                                          String("unsigned int"),
-                                          String("signed int"),
-                                          String(" *;+$"),
-                                          String("  *"),  // 50
-                                          String(">const")};
-const String Template::REPcanon[Ncanon] = {" ",  // 00
+const Regex Template::PATcanon[Ncanon] = {std::string("[[:space:]]"),  // 00
+                                          std::string(" ="),
+                                          std::string("   *"),
+                                          std::string("^ "),
+                                          std::string(" $"),
+                                          std::string(" [(]"),
+                                          std::string(" ,"),
+                                          std::string(","),
+                                          std::string("&"),
+                                          std::string("[*][*]"),
+                                          std::string(" [*] [*]"),  // 10
+                                          std::string("[(] [*][)]"),
+                                          std::string("[(] *"),
+                                          std::string("[*]const"),
+                                          std::string(" operator "),
+                                          std::string(" operator[ ]*&[ ]*&[(]"),
+                                          std::string(" <"),
+                                          std::string("< "),
+                                          std::string(" >"),
+                                          std::string(">>"),
+                                          std::string(">>"),  // 20
+                                          std::string("operator> >[(]"),
+                                          std::string(" template *< *>"),
+                                          std::string(" template *<"),
+                                          std::string("> *class "),
+                                          std::string("short unsigned int"),
+                                          std::string("unsigned short int"),
+                                          std::string("short signed int"),
+                                          std::string("signed short int"),
+                                          std::string("long unsigned int"),
+                                          std::string("unsigned long int"),  // 30
+                                          std::string("long signed int"),
+                                          std::string("signed long int"),
+                                          std::string("unsigned char"),
+                                          std::string("signed char"),
+                                          std::string("unsigned short"),
+                                          std::string("short unsigned"),
+                                          std::string("signed short"),
+                                          std::string("short signed"),
+                                          std::string("short int"),
+                                          std::string("unsigned long"),  // 40
+                                          std::string("long unsigned"),
+                                          std::string("signed long"),
+                                          std::string("long signed"),
+                                          std::string("long int"),
+                                          std::string("long float"),
+                                          std::string("long double"),
+                                          std::string("unsigned int"),
+                                          std::string("signed int"),
+                                          std::string(" *;+$"),
+                                          std::string("  *"),  // 50
+                                          std::string(">const")};
+const std::string Template::REPcanon[Ncanon] = {" ",  // 00
                                            " = ",
                                            " ",
                                            "",
@@ -167,30 +169,30 @@ const String Template::REPcanon[Ncanon] = {" ",  // 00
                                            " ",  // 50
                                            "> const"};
 
-const Regex Template::PATcanon20[Ncanon2] = {String("[^[:alnum:]_]char[^[:alnum:]_]"),  // 00
-                                             String("[^[:alnum:]_]short[^[:alnum:]_]"),
-                                             String("[^[:alnum:]_]unsigned[^[:alnum:]_]"),
-                                             String("[^[:alnum:]_]signed[^[:alnum:]_]"),
-                                             String("[^[:alnum:]_]int[^[:alnum:]_]"),
-                                             String("[^[:alnum:]_]long[^[:alnum:]_]"),
-                                             String("[^[:alnum:]_]float[^[:alnum:]_]"),
-                                             String("[^[:alnum:]_]double[^[:alnum:]_]"),
-                                             String("[^[:alnum:]_]complex<Float>"),
-                                             String("[^[:alnum:]_]complex<Double>"),
-                                             String("<Complex >"),  // 10
-                                             String("<DComplex >"),
-                                             String("[^[:alnum:]_]bool[^[:alnum:]_]"),
-                                             String("std::Complex"),
-                                             String("std::DComplex")};
+const Regex Template::PATcanon20[Ncanon2] = {std::string("[^[:alnum:]_]char[^[:alnum:]_]"),  // 00
+                                             std::string("[^[:alnum:]_]short[^[:alnum:]_]"),
+                                             std::string("[^[:alnum:]_]unsigned[^[:alnum:]_]"),
+                                             std::string("[^[:alnum:]_]signed[^[:alnum:]_]"),
+                                             std::string("[^[:alnum:]_]int[^[:alnum:]_]"),
+                                             std::string("[^[:alnum:]_]long[^[:alnum:]_]"),
+                                             std::string("[^[:alnum:]_]float[^[:alnum:]_]"),
+                                             std::string("[^[:alnum:]_]double[^[:alnum:]_]"),
+                                             std::string("[^[:alnum:]_]complex<Float>"),
+                                             std::string("[^[:alnum:]_]complex<Double>"),
+                                             std::string("<Complex >"),  // 10
+                                             std::string("<DComplex >"),
+                                             std::string("[^[:alnum:]_]bool[^[:alnum:]_]"),
+                                             std::string("std::Complex"),
+                                             std::string("std::DComplex")};
 const Regex Template::PATcanon21[Ncanon2] = {
-    String("char"),  // 00
-    String("short"),        String("unsigned"),       String("signed"),
-    String("int"),          String("long"),           String("float"),
-    String("double"),       String("complex<Float>"), String("complex<Double>"),
-    String("<Complex >"),  // 10
-    String("<DComplex >"),  String("bool"),           String("std::Complex"),
-    String("std::DComplex")};
-const String Template::REPcanon2[Ncanon2] = {"Char",  // 00
+    std::string("char"),  // 00
+    std::string("short"),        std::string("unsigned"),       std::string("signed"),
+    std::string("int"),          std::string("long"),           std::string("float"),
+    std::string("double"),       std::string("complex<Float>"), std::string("complex<Double>"),
+    std::string("<Complex >"),  // 10
+    std::string("<DComplex >"),  std::string("bool"),           std::string("std::Complex"),
+    std::string("std::DComplex")};
+const std::string Template::REPcanon2[Ncanon2] = {"Char",  // 00
                                              "Short",
                                              "uInt",
                                              "Int",
@@ -207,20 +209,20 @@ const String Template::REPcanon2[Ncanon2] = {"Char",  // 00
                                              "std::complex<Double>"};
 
 // Make canonical numbers of 4 digits minimum
-const Regex Template::PATnmin[Nnmin] = {String("^[^[:digit:]]"),  // 00
-                                        String("^[[:digit:]] "), String("^[[:digit:]][[:digit:]] "),
-                                        String("^[[:digit:]][[:digit:]][[:digit:]] ")};
-const String Template::REPnmin[Nnmin] = {"0000 ",  // 00
+const Regex Template::PATnmin[Nnmin] = {std::string("^[^[:digit:]]"),  // 00
+                                        std::string("^[[:digit:]] "), std::string("^[[:digit:]][[:digit:]] "),
+                                        std::string("^[[:digit:]][[:digit:]][[:digit:]] ")};
+const std::string Template::REPnmin[Nnmin] = {"0000 ",  // 00
                                          "000", "00", "0"};
 
 // Make canonical numbers of 4 digits maximum
 const Regex Template::PATnmax[Nnmax] = {
-    String("^[[:digit:]][[:digit:]][[:digit:]][[:digit:]][[:digit:]]+ ")};
-const Regex Template::REPnmax[Nnmax] = {String("[[:digit:]][[:digit:]][[:digit:]][[:digit:]] ")};
+    std::string("^[[:digit:]][[:digit:]][[:digit:]][[:digit:]][[:digit:]]+ ")};
+const Regex Template::REPnmax[Nnmax] = {std::string("[[:digit:]][[:digit:]][[:digit:]][[:digit:]] ")};
 
 // Patterns to split off number and name
-const Regex Template::splitnum = String("^[[:digit:]]+ ");
-const Regex Template::splitnam = String("^[^ ]+ ");
+const Regex Template::splitnum = std::string("^[[:digit:]]+ ");
+const Regex Template::splitnam = std::string("^[^ ]+ ");
 
 // Patterns to check the saved template line
 const Regex Template::sifRE("^#if");
@@ -235,9 +237,9 @@ const Regex Template::sauxtemplRE("^AIPS_[A-Z0-9]*_AUX_TEMPLATES");
 const Regex Template::snamespaceRE("^#namespace");
 
 // Replacement patterns for ifs in saved line
-const String Template::PATinif[Ninif] = {String("& &"),  // 00
-                                         String("= ="), String("<"), String("< ="), String(">")};
-const String Template::REPinif[Ninif] = {"&&",  // 00
+const std::string Template::PATinif[Ninif] = {std::string("& &"),  // 00
+                                         std::string("= ="), std::string("<"), std::string("< ="), std::string(">")};
+const std::string Template::REPinif[Ninif] = {"&&",  // 00
                                          "==", " < ", "<=", " >"};
 
 // Tests for finding real templates for duplicate tests
@@ -252,60 +254,60 @@ const Regex Template::leadsp("^[[:space:]]+");
 const Regex Template::endsp("[[:space:]]+$");
 const Regex Template::mulsp("[[:space:]]+");
 const Regex Template::constsp("const");
-const String Template::nullsp;
-const String Template::singlesp(" ");
+const std::string Template::nullsp;
+const std::string Template::singlesp(" ");
 
 // Patterns to make all typedefs comparisons for duplicates possible
 // Note that the first three should be in that position for run-time
 // change on some systems.
 const Regex Template::PATtypedef0[Ntypedef] = {
-    String("[^[:alnum:]_]FitsLong[^[:alnum:]_]"),  // 00
-    String("[^[:alnum:]_]lDouble[^[:alnum:]_]"),
-    String("[^[[:alnum:]_]Long[^[:alnum:]_]"),
-    String("[[:alnum:]_]DataStatus[[:alnum:]_]"),
-    String("[[:alnum:]_]LogicalRecord[[:alnum:]_]"),
-    String("[[:alnum:]_]TapeHeader[[:alnum:]_]"),
-    String("[[:alnum:]_]Convolver<Double>[[:alnum:]_]"),
-    String("[[:alnum:]_]Convolver<Float>][[:alnum:]_]"),
-    String("[[:alnum:]_]AipsrcValue<Bool>[[:alnum:]_]"),
-    String("[[:alnum:]_]AipsrcValue<Double>[[:alnum:]_]"),
-    String("[[:alnum:]_]AipsrcValue<Int>[[:alnum:]_]"),  // 10
-    String("[[:alnum:]_]AipsrcVector<Bool>[[:alnum:]_]"),
-    String("[[:alnum:]_]AipsrcVector<Double>[[:alnum:]_]"),
-    String("[[:alnum:]_]AipsrcVector<Int>[[:alnum:]_]"),
-    String("[[:alnum:]_]AipsrcVector<String>[[:alnum:]_]"),
-    String("[[:alnum:]_]LogicalArrayElem[[:alnum:]_]"),
-    String("[[:alnum:]_]Array<Bool>[[:alnum:]_]"),
-    String("[[:alnum:]_]MaskedArray<Bool>[[:alnum:]_]"),
-    String("[[:alnum:]_]Cube<Bool>[[:alnum:]_]"),
-    String("[[:alnum:]_]Matrix<Bool>[[:alnum:]_]"),
-    String("[[:alnum:]_]Vector<Bool>[[:alnum:]_]"),  // 20
-    String("[[:alnum:]_]MeasurementSet[[:alnum:]_]"),
-    String("[[:alnum:]_]Quantum<Double>[[:alnum:]_]")};
-const Regex Template::PATtypedef1[Ntypedef] = {String("FitsLong"),  // 00
-                                               String("lDouble"),
-                                               String("Long"),
-                                               String("DataStatus"),
-                                               String("LogicalRecord"),
-                                               String("TapeHeader"),
-                                               String("Convolver<Double>"),
-                                               String("Convolver<Float>"),
-                                               String("AipsrcValue<Bool>"),
-                                               String("AipsrcValue<Double>"),
-                                               String("AipsrcValue<Int>"),  // 10
-                                               String("AipsrcVector<Bool>"),
-                                               String("AipsrcVector<Double>"),
-                                               String("AipsrcVector<Int>"),
-                                               String("AipsrcVector<String>"),
-                                               String("LogicalArrayElem"),
-                                               String("Array<Bool>"),
-                                               String("MaskedArray<Bool>"),
-                                               String("Cube<Bool>"),
-                                               String("Matrix<Bool>"),
-                                               String("Vector<Bool>"),  // 20
-                                               String("MeasurementSet"),
-                                               String("Quantum<Double>")};
-String Template::REPtypedef[Ntypedef] = {"Long",  // 00
+    std::string("[^[:alnum:]_]FitsLong[^[:alnum:]_]"),  // 00
+    std::string("[^[:alnum:]_]lDouble[^[:alnum:]_]"),
+    std::string("[^[[:alnum:]_]Long[^[:alnum:]_]"),
+    std::string("[[:alnum:]_]DataStatus[[:alnum:]_]"),
+    std::string("[[:alnum:]_]LogicalRecord[[:alnum:]_]"),
+    std::string("[[:alnum:]_]TapeHeader[[:alnum:]_]"),
+    std::string("[[:alnum:]_]Convolver<Double>[[:alnum:]_]"),
+    std::string("[[:alnum:]_]Convolver<Float>][[:alnum:]_]"),
+    std::string("[[:alnum:]_]AipsrcValue<Bool>[[:alnum:]_]"),
+    std::string("[[:alnum:]_]AipsrcValue<Double>[[:alnum:]_]"),
+    std::string("[[:alnum:]_]AipsrcValue<Int>[[:alnum:]_]"),  // 10
+    std::string("[[:alnum:]_]AipsrcVector<Bool>[[:alnum:]_]"),
+    std::string("[[:alnum:]_]AipsrcVector<Double>[[:alnum:]_]"),
+    std::string("[[:alnum:]_]AipsrcVector<Int>[[:alnum:]_]"),
+    std::string("[[:alnum:]_]AipsrcVector<String>[[:alnum:]_]"),
+    std::string("[[:alnum:]_]LogicalArrayElem[[:alnum:]_]"),
+    std::string("[[:alnum:]_]Array<Bool>[[:alnum:]_]"),
+    std::string("[[:alnum:]_]MaskedArray<Bool>[[:alnum:]_]"),
+    std::string("[[:alnum:]_]Cube<Bool>[[:alnum:]_]"),
+    std::string("[[:alnum:]_]Matrix<Bool>[[:alnum:]_]"),
+    std::string("[[:alnum:]_]Vector<Bool>[[:alnum:]_]"),  // 20
+    std::string("[[:alnum:]_]MeasurementSet[[:alnum:]_]"),
+    std::string("[[:alnum:]_]Quantum<Double>[[:alnum:]_]")};
+const Regex Template::PATtypedef1[Ntypedef] = {std::string("FitsLong"),  // 00
+                                               std::string("lDouble"),
+                                               std::string("Long"),
+                                               std::string("DataStatus"),
+                                               std::string("LogicalRecord"),
+                                               std::string("TapeHeader"),
+                                               std::string("Convolver<Double>"),
+                                               std::string("Convolver<Float>"),
+                                               std::string("AipsrcValue<Bool>"),
+                                               std::string("AipsrcValue<Double>"),
+                                               std::string("AipsrcValue<Int>"),  // 10
+                                               std::string("AipsrcVector<Bool>"),
+                                               std::string("AipsrcVector<Double>"),
+                                               std::string("AipsrcVector<Int>"),
+                                               std::string("AipsrcVector<String>"),
+                                               std::string("LogicalArrayElem"),
+                                               std::string("Array<Bool>"),
+                                               std::string("MaskedArray<Bool>"),
+                                               std::string("Cube<Bool>"),
+                                               std::string("Matrix<Bool>"),
+                                               std::string("Vector<Bool>"),  // 20
+                                               std::string("MeasurementSet"),
+                                               std::string("Quantum<Double>")};
+std::string Template::REPtypedef[Ntypedef] = {"Long",  // 00
                                          "lDouble",
                                          "Long",
                                          "DataStatusStructure",
@@ -330,7 +332,7 @@ String Template::REPtypedef[Ntypedef] = {"Long",  // 00
                                          "Quantity"};
 
 // Name of repository files
-const String Template::reposName = "/_ReposFiller/templates";
+const std::string Template::reposName = "/_ReposFiller/templates";
 
 // # Constructors
 Template::Template()
@@ -355,7 +357,7 @@ Template::Template()
   reset();
 }
 
-Template::Template(const Vector<String> &files)
+Template::Template(const Vector<std::string> &files)
     : output_p(100),
       count_p(0),
       tcount_p(0),
@@ -378,7 +380,7 @@ Template::Template(const Vector<String> &files)
   read(files);
 }
 
-Template::Template(const String &filename)
+Template::Template(const std::string &filename)
     : output_p(100),
       count_p(0),
       tcount_p(0),
@@ -419,13 +421,13 @@ void Template::reset() {
   if (typeid(long) == typeid(int)) REPtypedef[2] = "Int";
 }
 
-void Template::read(const Vector<String> &files) {
+void Template::read(const Vector<std::string> &files) {
   for (unsigned int i = 0; i < files.nelements(); i++) {  // for each file...
     read(files(i));
   }
 }
 
-void Template::read(const String &filename) {
+void Template::read(const std::string &filename) {
   // Open and read file
   ifstream file(filename.chars(), ios::in);
   if (!file) {
@@ -435,8 +437,8 @@ void Template::read(const String &filename) {
   // Save filename in list
   tdflist_p.resize(tdflist_p.nelements() + 1);
   tdflist_p[tdflist_p.nelements() - 1] = filename;
-  String extracted;     // a single input line
-  String combine;       // a full combined line
+  std::string extracted;     // a single input line
+  std::string combine;       // a full combined line
   unsigned int c1 = 0;  // the input line count
   bool ok(true);
   while (ok && (((extracted = ""), (ok = getline(file, extracted))) || !combine.empty())) {
@@ -462,8 +464,8 @@ void Template::read(const String &filename) {
          extracted.contains(namespaceRE)) &&
         ok && !err) {
       // Replace a continuation include line with /=/ pattern
-      if (extracted.contains(contRE)) extracted.gsub(contRE, String("/=/"));
-      combine += String(" ") + extracted;  // make one line
+      if (extracted.contains(contRE)) extracted.gsub(contRE, std::string("/=/"));
+      combine += std::string(" ") + extracted;  // make one line
       // Find proper templates for list
       if (extracted.contains(templateRE)) {
         if (extracted.contains(forwardprelude)) continue;  // skip forward declarations
@@ -510,7 +512,7 @@ void Template::read(const String &filename) {
         ostringstream text;
         text << "#." << j / 60 << ".\t"
              << extracted(j, ((extracted.length() - j <= 60) ? extracted.length() : 60));
-        setComment(String(text), combine.empty());
+        setComment(std::string(text), combine.empty());
       }
     }
     if (!ok) break;
@@ -519,9 +521,9 @@ void Template::read(const String &filename) {
 
 void Template::canonical(const bool tmplonly) {
   // Reformat all entries using the replacement patterns
-  String combine;
-  String lpat;  // A run-time pattern
-  String lrep;  // A run-time replacement
+  std::string combine;
+  std::string lpat;  // A run-time pattern
+  std::string lrep;  // A run-time replacement
   if (!tmplonly) {
     for (unsigned int i = 0; i < count_p; i++) {
       combine = output_p[i];
@@ -615,7 +617,7 @@ void Template::sortName(const bool renumber) {
   sort.sort(inx, count_p);
   // Make numbers
   if (renumber) {
-    String prev;
+    std::string prev;
     unsigned int ident(0);
     for (unsigned int j = 0; j < count_p; j++) {
       if (namstring_p[inx(j)] == prev) {
@@ -626,10 +628,10 @@ void Template::sortName(const bool renumber) {
       }
       ostringstream text;
       text << ident;
-      nstring_p[inx(j)] = String(text) + " ";
+      nstring_p[inx(j)] = std::string(text) + " ";
     }
   } else {
-    String prev;
+    std::string prev;
     int pid(0);
     unsigned int mid(0);
     for (unsigned int k = 0; k < count_p; k++) {
@@ -648,7 +650,7 @@ void Template::sortName(const bool renumber) {
         if (nval_p[inx(k)] < 1000) {
           ostringstream text;
           text << mid;
-          nstring_p[inx(k)] = String(text) + " ";
+          nstring_p[inx(k)] = std::string(text) + " ";
           nval_p[inx(k)] = mid;
           mid += 10;
         } else {
@@ -656,7 +658,7 @@ void Template::sortName(const bool renumber) {
             if (nval_p[inx(k)] == nval_p[inx(j)]) {
               ostringstream text;
               text << mid;
-              namstring_p[inx(k)] = String(text) + " ";
+              namstring_p[inx(k)] = std::string(text) + " ";
               nval_p[inx(k)] = mid;
               mid += 10;
               break;
@@ -688,11 +690,11 @@ void Template::sortName(const bool renumber) {
 
 void Template::writeOut(ostream &os, const bool warn) {
   // Constants
-  static const String sp = " ";
+  static const std::string sp = " ";
   const int Nsplit = 2000;  // # of fields in one entry must fit in here
 
   // Local data
-  String spf[Nsplit];  // Fields in full line
+  std::string spf[Nsplit];  // Fields in full line
   int c1 = 0;          // Output line count
   bool cwarn = false;  // Do not give a compressed warning
   // Write initial comments
@@ -709,8 +711,8 @@ void Template::writeOut(ostream &os, const bool warn) {
     unsigned int p = 0;
     int c = 0;  // Level of indentation for #if
     bool pr = true;
-    String w;  // Line indentation
-    String v;  // Line start pattern
+    std::string w;  // Line indentation
+    std::string v;  // Line start pattern
     for (unsigned int j = 0; j <= nsp; j++) {
       // If not the first element of a line; or it is the last
       if (j == nsp || spf[j] == "template" || spf[j] == "#endif" || spf[j] == "#else" ||
@@ -812,7 +814,7 @@ void Template::writeOut(ostream &os, const bool warn) {
   }
 }
 
-void Template::writeDup(ostream &os, const String &userFile, bool isSys) {
+void Template::writeDup(ostream &os, const std::string &userFile, bool isSys) {
   // Sort the name list
   Vector<unsigned int> inx;
   Sort sort;
@@ -863,7 +865,7 @@ void Template::writeDup(ostream &os, const String &userFile, bool isSys) {
   }
 }
 
-void Template::setComment(const String &txt, const bool atstart) {
+void Template::setComment(const std::string &txt, const bool atstart) {
   // Resize
   if (ccount_p >= comout_p.nelements()) {
     comout_p.resize(ccount_p + 100);
@@ -875,7 +877,7 @@ void Template::setComment(const String &txt, const bool atstart) {
   ccount_p++;
 }
 
-void Template::setOutput(const String &txt) {
+void Template::setOutput(const std::string &txt) {
   if (count_p >= output_p.nelements()) output_p.resize(count_p + 100);
   output_p[count_p++] = txt;
 }

@@ -35,12 +35,13 @@
 #include <casacore/measures/Measures/MFrequency.h>
 #include <casacore/measures/Measures/MeasConvert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class CoordinateSystem;
 class DirectionCoordinate;
 class ObsInfo;
-class String;
 class LogIO;
 class MEpoch;
 class MPosition;
@@ -219,7 +220,7 @@ class CoordinateUtil {
   // it will be used to set the reference pixel to 1/2 the shape.
   // If the shape does not have the same number of elements as
   // the names variable, the reference pixel will be 0
-  static void addLinearAxes(CoordinateSystem& coords, const Vector<String>& names,
+  static void addLinearAxes(CoordinateSystem& coords, const Vector<std::string>& names,
                             const IPosition& shape);
 
   // Add a spectral axis to the user supplied CoordinateSystem. See the
@@ -233,7 +234,7 @@ class CoordinateUtil {
   // code was moved from ImageUtilities which makes heavy use
   // of CoordUtil methods (which aren't available to CoordinateSystem)
   static unsigned int addAxes(CoordinateSystem& csys, bool direction, bool spectral,
-                              const String& stokes, bool linear, bool tabular, bool silent = false);
+                              const std::string& stokes, bool linear, bool tabular, bool silent = false);
 
   // Return a 2-dimensional coordinate system with RA/DEC axes only.
   static CoordinateSystem defaultCoords2D();
@@ -364,7 +365,7 @@ class CoordinateUtil {
   static bool makeFrequencyMachine(LogIO& os, MFrequency::Convert& machine, int coordinateTo,
                                    int coordinateFrom, const CoordinateSystem& coordsTo,
                                    const CoordinateSystem& coordsFrom,
-                                   const Unit& unit = Unit(String("Hz")));
+                                   const Unit& unit = Unit(std::string("Hz")));
 
   // Setup Measures conversion machines for MFrequencies.
   // Returns false if a trial conversion failed, else returns true.
@@ -373,13 +374,13 @@ class CoordinateUtil {
                                    const MDirection& dirTo, const MDirection& dirFrom,
                                    const MEpoch& epochTo, const MEpoch& epochFrom,
                                    const MPosition& posTo, const MPosition& posFrom,
-                                   const Unit& unit = Unit(String("Hz")));
+                                   const Unit& unit = Unit(std::string("Hz")));
 
   // Find the Sky in the CoordinateSystem. Assumes only one DirectionCoordinate.
   // <src>pixelAxes</src> and <src>worldAxes</src>  say where
   // in the CS the DirectionCoordinate axes are (long then lat).
   // Returns false and an error message if it can't find the sky.
-  static bool findSky(String& errorMessage, int& dirCoord, Vector<int>& pixelAxes,
+  static bool findSky(std::string& errorMessage, int& dirCoord, Vector<int>& pixelAxes,
                       Vector<int>& worldAxes, const CoordinateSystem& cSys);
 
   // Do the specified axes hold the sky ?  Returns false if no DirectionCoordinate
@@ -399,34 +400,34 @@ class CoordinateUtil {
 
   // Set world axis units for specific Coordinate.  Returnd false if fails to set units
   // with error in cSys.errorMessage().
-  static bool setCoordinateUnits(CoordinateSystem& cSys, const Vector<String>& units,
+  static bool setCoordinateUnits(CoordinateSystem& cSys, const Vector<std::string>& units,
                                  unsigned int which);
 
   // Set a unit for all unremoved world axes in the DirectionCoordinate in the
   // CS.  Returns false if fails to set unit with error in cSys.  If no DC
   // returns true
-  static bool setDirectionUnit(CoordinateSystem& cSys, const String& unit, int which = -1);
+  static bool setDirectionUnit(CoordinateSystem& cSys, const std::string& unit, int which = -1);
 
   // Set Direction conversion layer of DirectionCoordinate in CoordinateSystem
   // so that pixel<->world go to the specified direction system (a valid
   // MDirection::Types string).  Returns false with error if direction
   // system invalid.  If no DirectionCoordinate returns true
-  static bool setDirectionConversion(String& errorMsg, CoordinateSystem& cSys,
-                                     const String directionSystem);
+  static bool setDirectionConversion(std::string& errorMsg, CoordinateSystem& cSys,
+                                     const std::string directionSystem);
 
   // Set spectral state of SpectralCoordinate in CoordinateSystem.
   // Unit must be consistent with Hz or m/s and the doppler a valid MDoppler string.
   // For no change, leave either String empty.
   // Returns false if invalid inputs (and CS not changed) and an error message.
-  static bool setSpectralState(String& errorMsg, CoordinateSystem& cSys, const String& unit,
-                               const String& spcquant);
+  static bool setSpectralState(std::string& errorMsg, CoordinateSystem& cSys, const std::string& unit,
+                               const std::string& spcquant);
 
   // Set velocity state of SpectralCoordinate in CoordinateSystem.
   // Unit must be consistent m/s and the doppler a valid MDoppler string.
   // For no change, leave either String empty.
   // Returns false if invalid inputs (and CS not changed) and an error message.
-  static bool setVelocityState(String& errorMsg, CoordinateSystem& cSys, const String& unit,
-                               const String& spcquant);
+  static bool setVelocityState(std::string& errorMsg, CoordinateSystem& cSys, const std::string& unit,
+                               const std::string& spcquant);
 
   // #/// Kept setRestFrequency for CASA-4.2
   // Does the CoordinateSystem hold just the sky?
@@ -438,7 +439,7 @@ class CoordinateUtil {
   // Set rest frequency of SpectralCoordinate in CoordinateSystem.
   // Unit must be consistent with Hz or m.
   // Returns false if invalid inputs (and CS not changed) and an error message.
-  static bool setRestFrequency(String& errorMsg, CoordinateSystem& cSys, const String& unit,
+  static bool setRestFrequency(std::string& errorMsg, CoordinateSystem& cSys, const std::string& unit,
                                const double& value);
 
   // #/// Kept setSpectralConversion for old casarest
@@ -446,21 +447,21 @@ class CoordinateUtil {
   // so that pixel<->world go to the specified frequency system (a valid
   // MFrequency::Types string).  Returns false if frequency system invalid
   // or if no DirectionCoordinate or if cant get Date/Epoch
-  static bool setSpectralConversion(String& errorMsg, CoordinateSystem& cSys,
-                                    const String frequencySystem);
+  static bool setSpectralConversion(std::string& errorMsg, CoordinateSystem& cSys,
+                                    const std::string frequencySystem);
 
   // Set default format unit and doppler velocity state of SpectralCoordinate in CoordinateSystem.
   // Unit can be consistent with Hz or m/s
   // Returns false if invalid inputs (and CS not changed) and an error message.
-  static bool setSpectralFormatting(String& errorMsg, CoordinateSystem& cSys, const String& unit,
-                                    const String& spcquant);
+  static bool setSpectralFormatting(std::string& errorMsg, CoordinateSystem& cSys, const std::string& unit,
+                                    const std::string& spcquant);
 
   // Convert an absolute pixel coordinate to world and format with
   // default Coordinate formatting
   // <group>
-  static String formatCoordinate(const IPosition& pixel, const CoordinateSystem& cSys,
+  static std::string formatCoordinate(const IPosition& pixel, const CoordinateSystem& cSys,
                                  int precision = -1);
-  static String formatCoordinate(const Vector<double>& pixel, const CoordinateSystem& cSys,
+  static std::string formatCoordinate(const Vector<double>& pixel, const CoordinateSystem& cSys,
                                  int precision = -1);
   // </group>
 
@@ -468,7 +469,7 @@ class CoordinateUtil {
   // whether world or pixel labels required, whether absolute or
   // relative.   For spectral coordinates, doVel says if you want to
   // use the velocity information contained in it to generate the label
-  static String axisLabel(const Coordinate& coord, unsigned int axisInCoordinate = 0,
+  static std::string axisLabel(const Coordinate& coord, unsigned int axisInCoordinate = 0,
                           bool doWorld = true, bool doAbs = true, bool doVel = false);
 
   // <group name=Coordinate comparison>
@@ -498,7 +499,7 @@ class CoordinateUtil {
   // is outside of [-180,180] range.  If it returns false, it failed and an error
   // message is returned as well.  This function should be called on any
   // CS made from an imported image like FITS
-  static bool cylindricalFix(CoordinateSystem& cSys, String& errorMessage, const IPosition& shape);
+  static bool cylindricalFix(CoordinateSystem& cSys, std::string& errorMessage, const IPosition& shape);
 
   // Apply the binning factors to the CS and create a new one reflecting the binning
   // You can optionally throw an exception if factors is non-unit for any Stokes axis
@@ -509,7 +510,7 @@ class CoordinateUtil {
  private:
   // Sets pos to the position found for tel in the database, or
   // raises an exception + error message.
-  static void findObservatoryOrRaiseException(LogIO& os, MPosition& pos, const String& tel);
+  static void findObservatoryOrRaiseException(LogIO& os, MPosition& pos, const std::string& tel);
 };
 
 }  // namespace casacore

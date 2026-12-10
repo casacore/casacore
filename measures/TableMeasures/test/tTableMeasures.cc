@@ -67,7 +67,9 @@
 
 #include <casacore/casa/namespace.h>
 
-void showKeys(const TableRecord& record, const String& indent) { record.print(cout, -1, indent); }
+#include <string>
+
+void showKeys(const TableRecord& record, const std::string& indent) { record.print(cout, -1, indent); }
 
 void testMain(bool doExcep) {
   // Need a table to work with.
@@ -106,7 +108,7 @@ void testMain(bool doExcep) {
   // The "main" column.
   ScalarColumnDesc<double> cdMEVS("MEpochVarStr", "Another MEpoch column");
   // a string column for the variable string references
-  ScalarColumnDesc<String> cdTimeRefStr("TimeRefStr", "String variable reference column");
+  ScalarColumnDesc<std::string> cdTimeRefStr("TimeRefStr", "String variable reference column");
 
   // An array measure column with a variable (int) reference
   // A column for the measures
@@ -126,7 +128,7 @@ void testMain(bool doExcep) {
   // The "main" date column
   ArrayColumnDesc<double> cdTime3Arr("Time3Arr", "An MEpoch array column");
   // The string array column for the references
-  ArrayColumnDesc<String> cdTime3StrRef("Time3ArrStrRef", "Array string reference column");
+  ArrayColumnDesc<std::string> cdTime3StrRef("Time3ArrStrRef", "Array string reference column");
 
   // An array measure column with a scalar reference (string) column and
   // a scalar (per row) offset column.
@@ -134,7 +136,7 @@ void testMain(bool doExcep) {
   // The "main" date column
   ArrayColumnDesc<double> cdTime4Arr("Time4Arr", "An MEpoch array column");
   // A scalar column for the references
-  ScalarColumnDesc<String> cdTime4StrRef("Time4StrRef", "Scalar int reference column");
+  ScalarColumnDesc<std::string> cdTime4StrRef("Time4StrRef", "Scalar int reference column");
   // An array column for the variable offsets.  Even though we want to
   // stored offsets per row the column must be an Array column because
   // offsets are Measures, i.e., offsets are stored in a Measure column
@@ -1077,7 +1079,7 @@ void testMain(bool doExcep) {
 // type:      LAST LMST GMST1 GAST UT1 UT2 UTC
 // old code:   0    1     2    8    4   5
 // new code:   0    1     2    5    8   3   4
-void getRef1(Vector<String>& curTypes, Vector<unsigned int>& curCodes,
+void getRef1(Vector<std::string>& curTypes, Vector<unsigned int>& curCodes,
              const MeasureHolder& measHolder) {
   TableMeasRefDesc::defaultTypesFunc(curTypes, curCodes, measHolder);
   AlwaysAssertExit(curTypes.nelements() > 10);
@@ -1085,7 +1087,7 @@ void getRef1(Vector<String>& curTypes, Vector<unsigned int>& curCodes,
   curTypes.resize(6, true);
   curCodes.resize(6, true);
 }
-void getRef2(Vector<String>& curTypes, Vector<unsigned int>& curCodes,
+void getRef2(Vector<std::string>& curTypes, Vector<unsigned int>& curCodes,
              const MeasureHolder& measHolder) {
   TableMeasRefDesc::defaultTypesFunc(curTypes, curCodes, measHolder);
   AlwaysAssertExit(curTypes.nelements() > 10);

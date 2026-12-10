@@ -38,6 +38,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // This program tests the Record and RecordRep classes.
 // Its expected output is stored in tRecord.out and can be checked
 // using assay. This will also delete the temporary output file.
@@ -68,7 +70,7 @@ int main(int argc, const char*[]) {
 // This function checks if a field name is correct.
 // A name has to be > 0 characters and start with an uppercase.
 // The extra argument should not be 10.
-bool nameCallBack(const String& name, DataType, const void* extraArgument, String& message) {
+bool nameCallBack(const std::string& name, DataType, const void* extraArgument, std::string& message) {
   if (name.length() < 1) {
     message = "length<1";
     return false;
@@ -92,9 +94,9 @@ bool nameCallBack(const String& name, DataType, const void* extraArgument, Strin
 // It checks if the value is correct after each define/assign.
 void doDefineAssign(const Record& inrecord) {
   Record record(inrecord);
-  RecordFieldPtr<Array<String>> rfstr2(record, "TpArrayString2");
-  RecordFieldPtr<Array<String>> rfstr3(record, "TpArrayString3");
-  Vector<String> vec;
+  RecordFieldPtr<Array<std::string>> rfstr2(record, "TpArrayString2");
+  RecordFieldPtr<Array<std::string>> rfstr3(record, "TpArrayString3");
+  Vector<std::string> vec;
   record.get(record.fieldNumber("TpArrayString2"), vec);
   AlwaysAssertExit(allEQ(vec, stringToVector("abcd,ghi,jklmn")));
   record.get(record.fieldNumber("TpArrayString3"), vec);
@@ -430,7 +432,7 @@ void doIt(bool doExcp) {
   RecordFieldPtr<double> doubleField(record, 7);
   RecordFieldPtr<Complex> complexField(record, 8);
   RecordFieldPtr<DComplex> dcomplexField(record, 9);
-  RecordFieldPtr<String> stringField(record, 10);
+  RecordFieldPtr<std::string> stringField(record, 10);
   //    RecordFieldPtr(Record &record, uInt whichField);
   //    T &operator*()
   //    const T &operator*() const
@@ -459,7 +461,7 @@ void doIt(bool doExcp) {
   RecordFieldPtr<Array<double>> arraydoubleField(record, 18);
   RecordFieldPtr<Array<Complex>> arraycomplexField(record, 19);
   RecordFieldPtr<Array<DComplex>> arraydcomplexField(record, 20);
-  RecordFieldPtr<Array<String>> arraystringField(record, 21);
+  RecordFieldPtr<Array<std::string>> arraystringField(record, 21);
   arrayboolField.setComment("comment for TpArrayBool");
   *arrayboolField = true;
   *arrayucharField = 255;
@@ -566,9 +568,9 @@ void doIt(bool doExcp) {
   check(record, -1234566, 39);
   Record savrec3(record);
   check(savrec3, -1234566, 39);
-  RecordFieldPtr<String> tpstring2(record, "TpString2");
-  RecordFieldPtr<String> tpstring3(record, "TpString3");
-  RecordFieldPtr<String> tpstring4(record, "TpString4");
+  RecordFieldPtr<std::string> tpstring2(record, "TpString2");
+  RecordFieldPtr<std::string> tpstring3(record, "TpString3");
+  RecordFieldPtr<std::string> tpstring4(record, "TpString4");
   record.removeField(record.fieldNumber("TpString3"));
   AlwaysAssertExit(tpstring2.isAttached());
   AlwaysAssertExit(tpstring4.isAttached());
@@ -701,7 +703,7 @@ void check(const Record& record, int intValue, unsigned int nrField) {
   RORecordFieldPtr<double> doubleField(record, 7);
   RORecordFieldPtr<Complex> complexField(record, 8);
   RORecordFieldPtr<DComplex> dcomplexField(record, 9);
-  RORecordFieldPtr<String> stringField(record, 10);
+  RORecordFieldPtr<std::string> stringField(record, 10);
   //    RORecordFieldPtr(Record &record, uInt whichField);
   //    const T &operator*() const {return *field_ptr_p;}
   AlwaysAssertExit(boolField.comment() == "comment for TpBool");
@@ -727,7 +729,7 @@ void check(const Record& record, int intValue, unsigned int nrField) {
   double dv;
   Complex cv;
   DComplex dcv;
-  String strv;
+  std::string strv;
   //    Record::get (T& value) const;
   record.get(24, bv);
   record.get(25, ucv);
@@ -835,7 +837,7 @@ void check(const Record& record, int intValue, unsigned int nrField) {
   RORecordFieldPtr<Array<double>> doubleFieldA(record, 7);
   RORecordFieldPtr<Array<Complex>> complexFieldA(record, 8);
   RORecordFieldPtr<Array<DComplex>> dcomplexFieldA(record, 9);
-  RORecordFieldPtr<Array<String>> stringFieldA(record, 10);
+  RORecordFieldPtr<Array<std::string>> stringFieldA(record, 10);
   AlwaysAssertExit(allEQ(*boolFieldA, Vector<bool>(1, *boolField)));
   AlwaysAssertExit(allEQ(*ucharFieldA, Vector<unsigned char>(1, *ucharField)));
   AlwaysAssertExit(allEQ(*shortFieldA, Vector<short>(1, *shortField)));
@@ -846,7 +848,7 @@ void check(const Record& record, int intValue, unsigned int nrField) {
   AlwaysAssertExit(allEQ(*doubleFieldA, Vector<double>(1, *doubleField)));
   AlwaysAssertExit(allEQ(*complexFieldA, Vector<Complex>(1, *complexField)));
   AlwaysAssertExit(allEQ(*dcomplexFieldA, Vector<DComplex>(1, *dcomplexField)));
-  AlwaysAssertExit(allEQ(*stringFieldA, Vector<String>(1, *stringField)));
+  AlwaysAssertExit(allEQ(*stringFieldA, Vector<std::string>(1, *stringField)));
 
   // Array fields
   RORecordFieldPtr<Array<bool>> arrayboolField(record, 11);
@@ -859,7 +861,7 @@ void check(const Record& record, int intValue, unsigned int nrField) {
   RORecordFieldPtr<Array<double>> arraydoubleField(record, 18);
   RORecordFieldPtr<Array<Complex>> arraycomplexField(record, 19);
   RORecordFieldPtr<Array<DComplex>> arraydcomplexField(record, 20);
-  RORecordFieldPtr<Array<String>> arraystringField(record, 21);
+  RORecordFieldPtr<Array<std::string>> arraystringField(record, 21);
   AlwaysAssertExit(arrayboolField.comment() == "comment for TpArrayBool");
   AlwaysAssertExit(allEQ(*arrayboolField, *boolField));
   AlwaysAssertExit(allEQ(*arrayucharField, *ucharField));

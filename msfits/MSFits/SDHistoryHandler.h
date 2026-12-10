@@ -30,6 +30,8 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Containers/RecordField.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -103,14 +105,14 @@ class SDHistoryHandler {
   void resetRow(const Record &row);
 
   // fill - a new row is added on each call, the message time stamp is the current time
-  void fill(const Record &row, int observationId, const String &message, const String &priority);
+  void fill(const Record &row, int observationId, const std::string &message, const std::string &priority);
 
  private:
   MSHistory *msHis_p;
   MSHistoryColumns *msHisCols_p;
 
   // TIMESYS field pointer when available
-  RORecordFieldPtr<String> timesys_p;
+  RORecordFieldPtr<std::string> timesys_p;
 
   // cleanup everything
   void clearAll();

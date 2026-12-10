@@ -29,6 +29,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -85,7 +87,7 @@ class NewFile {
   // Indicates whether the specified string is a valid new file,
   // invoking the choice GUI.  If it returns false, an error
   // message is returned.
-  bool valueOK(const String &value, String &error) const;
+  bool valueOK(const std::string &value, std::string &error) const;
 
  private:
   bool delete_p;

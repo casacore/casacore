@@ -981,7 +981,7 @@ bool LatticeCleaner<T>::destroyMasks() {
 //        os << "Lattice clean stopped at user request" << LogIO::POST;
 //        return true;
 //      }
-//      Vector<String> choices(2);
+//      Vector<std::string> choices(2);
 //      choices(0)="Continue";
 //      choices(1)="Stop Now";
 //      choices(2)="Don't ask again";

@@ -35,17 +35,19 @@
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
-bool AipsrcVector<T>::find(Vector<T> &value, const String &keyword) {
-  String res;
+bool AipsrcVector<T>::find(Vector<T> &value, const std::string &keyword) {
+  std::string res;
   bool x = Aipsrc::find(res, keyword, 0);
   if (x) {
     const Regex ws("[ 	]+");
     RegexReplaceAll(res, ws, " ");
     int m = std::count(res.begin(), res.end(), ' ') + 1;
-    String *nres = new String[m];
+    std::string *nres = new std::string[m];
     m = split(res, nres, m, " ");
     value = Vector<T>(m);
     for (int i = 0; i < m; i++) {
@@ -58,20 +60,20 @@ bool AipsrcVector<T>::find(Vector<T> &value, const String &keyword) {
 }
 
 template <class T>
-bool AipsrcVector<T>::find(Vector<T> &value, const String &keyword, const Vector<T> &deflt) {
+bool AipsrcVector<T>::find(Vector<T> &value, const std::string &keyword, const Vector<T> &deflt) {
   return (find(value, keyword) ? true : (value = deflt, false));
 }
 
 template <class T>
-bool AipsrcVector<T>::find(Vector<T> &value, const String &keyword, const Unit &defun,
+bool AipsrcVector<T>::find(Vector<T> &value, const std::string &keyword, const Unit &defun,
                            const Unit &resun) {
-  String res;
+  std::string res;
   bool x = Aipsrc::find(res, keyword, 0);
   if (x) {
     const Regex ws("[ 	]+");
     RegexReplaceAll(res, ws, " ");
     int m = std::count(res.begin(), res.end(), ' ') + 1;
-    String *nres = new String[m];
+    std::string *nres = new std::string[m];
     m = split(res, nres, m, " ");
     value = Vector<T>(m);
     Quantum<double> qres;
@@ -87,13 +89,13 @@ bool AipsrcVector<T>::find(Vector<T> &value, const String &keyword, const Unit &
 }
 
 template <class T>
-bool AipsrcVector<T>::find(Vector<T> &value, const String &keyword, const Unit &, const Unit &,
+bool AipsrcVector<T>::find(Vector<T> &value, const std::string &keyword, const Unit &, const Unit &,
                            const Vector<T> &deflt) {
   return (find(value, keyword) ? true : (value = deflt, false));
 }
 
 template <class T>
-unsigned int AipsrcVector<T>::registerRC(const String &keyword, const Vector<T> &deflt) {
+unsigned int AipsrcVector<T>::registerRC(const std::string &keyword, const Vector<T> &deflt) {
   const unsigned int n = Aipsrc::registerRC(keyword, ntlst);
   if (n > tlst.size()) tlst.resize(n);
   find(tlst[n - 1], keyword, deflt);
@@ -101,7 +103,7 @@ unsigned int AipsrcVector<T>::registerRC(const String &keyword, const Vector<T> 
 }
 
 template <class T>
-unsigned int AipsrcVector<T>::registerRC(const String &keyword, const Unit &defun,
+unsigned int AipsrcVector<T>::registerRC(const std::string &keyword, const Unit &defun,
                                          const Unit &resun, const Vector<T> &deflt) {
   const unsigned int n = Aipsrc::registerRC(keyword, ntlst);
   if (n > tlst.size()) tlst.resize(n);

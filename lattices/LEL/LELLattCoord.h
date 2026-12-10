@@ -31,6 +31,8 @@
 #include <casacore/lattices/LEL/LELLattCoordBase.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -101,7 +103,7 @@ class LELLattCoord : public LELLattCoordBase {
                                        const IPosition& shape) const;
 
   // The name of the class.
-  virtual String classname() const;
+  virtual std::string classname() const;
 
   // Check how the coordinates of this and that compare.
   virtual int compare(const LELLattCoordBase& other) const;

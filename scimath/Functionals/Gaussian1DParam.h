@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/scimath/Functionals/Function1D.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -158,8 +160,8 @@ class Gaussian1DParam : public Function1D<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("gaussian1d");
+  virtual const std::string &name() const {
+    static std::string x("gaussian1d");
     return x;
   }
 

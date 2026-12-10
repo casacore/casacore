@@ -29,6 +29,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCRegionMulti::LCRegionMulti() {}
@@ -263,7 +265,7 @@ bool LCRegionMulti::findAreas(IPosition& bufStart, IPosition& bufEnd, IPosition&
   return overlap;
 }
 
-TableRecord LCRegionMulti::makeRecord(const String& tableName) const {
+TableRecord LCRegionMulti::makeRecord(const std::string& tableName) const {
   TableRecord rec;
   int nr = itsRegions.nelements();
   for (int i = 0; i < nr; i++) {
@@ -274,7 +276,7 @@ TableRecord LCRegionMulti::makeRecord(const String& tableName) const {
 }
 
 void LCRegionMulti::unmakeRecord(Block<const LCRegion*>& regions, const TableRecord& rec,
-                                 const String& tableName) {
+                                 const std::string& tableName) {
   int nr = rec.asInt("nr");
   regions.resize(nr, true);
   for (int i = 0; i < nr; i++) {

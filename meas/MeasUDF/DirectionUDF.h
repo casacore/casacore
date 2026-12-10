@@ -33,6 +33,8 @@
 #include <casacore/meas/MeasUDF/PositionEngine.h>
 #include <casacore/tables/TaQL/UDFBase.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -106,18 +108,18 @@ class DirectionUDF : public UDFBase {
   explicit DirectionUDF(FuncType, bool riseSet = false);
 
   // Function to create an object.
-  static UDFBase* makeDIR(const String&);
-  static UDFBase* makeDIRCOS(const String&);
-  static UDFBase* makeHADEC(const String&);
-  static UDFBase* makeAZEL(const String&);
-  static UDFBase* makeAPP(const String&);
-  static UDFBase* makeJ2000(const String&);
-  static UDFBase* makeB1950(const String&);
-  static UDFBase* makeECL(const String&);
-  static UDFBase* makeGAL(const String&);
-  static UDFBase* makeSGAL(const String&);
-  static UDFBase* makeITRF(const String&);
-  static UDFBase* makeRISESET(const String&);
+  static UDFBase* makeDIR(const std::string&);
+  static UDFBase* makeDIRCOS(const std::string&);
+  static UDFBase* makeHADEC(const std::string&);
+  static UDFBase* makeAZEL(const std::string&);
+  static UDFBase* makeAPP(const std::string&);
+  static UDFBase* makeJ2000(const std::string&);
+  static UDFBase* makeB1950(const std::string&);
+  static UDFBase* makeECL(const std::string&);
+  static UDFBase* makeGAL(const std::string&);
+  static UDFBase* makeSGAL(const std::string&);
+  static UDFBase* makeITRF(const std::string&);
+  static UDFBase* makeRISESET(const std::string&);
 
   // Setup the object.
   virtual void setup(const Table&, const TaQLStyle&);

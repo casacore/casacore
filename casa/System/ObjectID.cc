@@ -31,6 +31,8 @@
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ObjectID::ObjectID(bool makeNull)
@@ -43,7 +45,7 @@ ObjectID::ObjectID(bool makeNull)
   }
 }
 
-ObjectID::ObjectID(int sequence, int pid, int time, const String &hostname)
+ObjectID::ObjectID(int sequence, int pid, int time, const std::string &hostname)
     : sequence_number_p(sequence), process_id_p(pid), creation_time_p(time), hostname_p(hostname) {
   // Nothing
 }
@@ -83,7 +85,7 @@ int ObjectID::sequence_number() {
   return seqno;
 }
 
-void ObjectID::toString(String &out) const {
+void ObjectID::toString(std::string &out) const {
   out = "";
   if (isNull()) {
     return;
@@ -95,7 +97,7 @@ void ObjectID::toString(String &out) const {
   out = os.str();
 }
 
-static bool toInt(int &val, String &error, const String &in) {
+static bool toInt(int &val, std::string &error, const std::string &in) {
   error = "";
   val = 0;
   int len = in.length();
@@ -107,7 +109,7 @@ static bool toInt(int &val, String &error, const String &in) {
     char digit = in[i];
     int diff = digit - '0';
     if (diff < 0 || diff > 9) {
-      error = String("Illegal character (") + digit + ") in number";
+      error = std::string("Illegal character (") + digit + ") in number";
       return false;
     }
     val = 10 * val + diff;
@@ -115,7 +117,7 @@ static bool toInt(int &val, String &error, const String &in) {
   return true;
 }
 
-bool ObjectID::fromString(String &error, const String &in) {
+bool ObjectID::fromString(std::string &error, const std::string &in) {
   error = "";
   *this = ObjectID(true);
   if (in == "") {
@@ -123,22 +125,22 @@ bool ObjectID::fromString(String &error, const String &in) {
   }
 
   // Allow for extra fields.
-  String parsed[8];  // keyword=value for each String
-  int found = split(in, parsed, sizeof(parsed) / sizeof(String), Regex("[ \t,]+"));
+  std::string parsed[8];  // keyword=value for each String
+  int found = split(in, parsed, sizeof(parsed) / sizeof(std::string), Regex("[ \t,]+"));
   if (found <= 0) {
-    error = String("Could not parse string: ") + in;
+    error = std::string("Could not parse string: ") + in;
     return false;
   }
 
   bool foundSeq = false, foundHost = false, foundPid = false, foundTime = false;
-  String host;
+  std::string host;
   int seq, pid, time;
   bool ok = true;
 
-  String splitup[2];
+  std::string splitup[2];
 
-  String &key = splitup[0];
-  String &val = splitup[1];
+  std::string &key = splitup[0];
+  std::string &val = splitup[1];
   for (int i = 0; ok && i < found; i++) {
     key = "";
     val = "";
@@ -147,7 +149,7 @@ bool ObjectID::fromString(String &error, const String &in) {
     if (key == "sequence") {
       if (foundSeq || !toInt(seq, error, val)) {
         ok = false;
-        error = String("Error parsing 'sequence': ") + error;
+        error = std::string("Error parsing 'sequence': ") + error;
       } else {
         foundSeq = true;
       }
@@ -157,19 +159,19 @@ bool ObjectID::fromString(String &error, const String &in) {
         foundHost = true;
       } else {
         ok = false;
-        error = String("Illegal host field in: ") + in;
+        error = std::string("Illegal host field in: ") + in;
       }
     } else if (key == "pid") {
       if (foundPid || !toInt(pid, error, val)) {
         ok = false;
-        error = String("Error parsing 'pid': ") + error;
+        error = std::string("Error parsing 'pid': ") + error;
       } else {
         foundPid = true;
       }
     } else if (key == "time") {
       if (foundTime || !toInt(time, error, val)) {
         ok = false;
-        error = String("Error parsing 'time': ") + error;
+        error = std::string("Error parsing 'time': ") + error;
       } else {
         foundTime = true;
       }
@@ -188,7 +190,7 @@ bool ObjectID::fromString(String &error, const String &in) {
 }
 
 ostream &operator<<(ostream &os, const ObjectID &id) {
-  String tmp;
+  std::string tmp;
   id.toString(tmp);
   os << "[" << tmp << "]";
   return os;

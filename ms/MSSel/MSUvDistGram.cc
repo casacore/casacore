@@ -38,6 +38,7 @@
 #include <casacore/tables/TaQL/TableParse.h>  // routines used by bison actions
 #include <casacore/tables/Tables/TableError.h>
 #include <limits>
+#include <string>
 
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
@@ -71,7 +72,7 @@ static int posMSUvDistGram = 0;
 
 // # Parse the command.
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-int msUvDistGramParseCommand(const MeasurementSet* ms, const String& command,
+int msUvDistGramParseCommand(const MeasurementSet* ms, const std::string& command,
                              Matrix<double>& selectedUVRange, Vector<bool>& units) {
   try {
     int ret;
@@ -87,13 +88,13 @@ int msUvDistGramParseCommand(const MeasurementSet* ms, const String& command,
     units = parser.selectedUnits();
     return ret;
   } catch (MSSelectionUvDistError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msUvDistGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
   }
 }
-int msUvDistGramParseCommand(const MeasurementSet* ms, const String& command) {
+int msUvDistGramParseCommand(const MeasurementSet* ms, const std::string& command) {
   try {
     int ret;
     MSUvDistGramrestart(MSUvDistGramin);
@@ -105,7 +106,7 @@ int msUvDistGramParseCommand(const MeasurementSet* ms, const String& command) {
     ret = MSUvDistGramparse();               // parse command string
     return ret;
   } catch (MSSelectionUvDistError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msUvDistGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
@@ -133,7 +134,7 @@ int msUvDistGramInput(char* buf, int max_size) {
 
 void MSUvDistGramerror(const char*) {
   throw(MSSelectionUvDistParseError("UV Distribution Expression: Parse error at or near '" +
-                                    String(MSUvDistGramtext) + "'"));
+                                    std::string(MSUvDistGramtext) + "'"));
 }
 
 // String msUvDistGramRemoveEscapes (const String& in)

@@ -30,6 +30,8 @@
 #include <casacore/ms/MeasurementSets/MSTable.h>
 #include <casacore/ms/MeasurementSets/MSFreqOffEnums.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -85,8 +87,8 @@ class MSFreqOffset : public MSFreqOffsetEnums, public MSTable<MSFreqOffsetEnums>
   //   <li> AipsError
   // </thrown>
   // <group name=tableLikeConstructors>
-  MSFreqOffset(const String &tableName, TableOption = Table::Old);
-  MSFreqOffset(const String &tableName, const String &tableDescName, TableOption = Table::Old);
+  MSFreqOffset(const std::string &tableName, TableOption = Table::Old);
+  MSFreqOffset(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
   MSFreqOffset(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSFreqOffset(const Table &table);
   MSFreqOffset(const MSFreqOffset &other);
@@ -110,8 +112,8 @@ class MSFreqOffset : public MSFreqOffsetEnums, public MSTable<MSFreqOffsetEnums>
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSFreqOffset referenceCopy(const String &newTableName,
-                             const Block<String> &writableColumns) const;
+  MSFreqOffset referenceCopy(const std::string &newTableName,
+                             const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

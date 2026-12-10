@@ -55,9 +55,11 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // Remove the dirname from the table name in an error message.
-String removeDir(const String& msg) {
-  String s = msg;
+std::string removeDir(const std::string& msg) {
+  std::string s = msg;
   RegexReplaceAll(s, Regex("/.*/t"), "t");
   return s;
 }
@@ -66,13 +68,13 @@ float const_arg_func(const float& val) { return 3.0 * val; }
 
 float func(float val) { return 2.0 * val * val; }
 
-Table makeScrTable(const String& name) {
+Table makeScrTable(const std::string& name) {
   SetupNewTable setup(name, TableDesc(), Table::Scratch);
   Table table(setup);
   return table;
 }
 
-Table makeNewTable(const String& name) {
+Table makeNewTable(const std::string& name) {
   SetupNewTable setup(name, TableDesc(), Table::New);
   Table table(setup);
   return table;
@@ -138,38 +140,38 @@ int main() {
     // Test constructors
 
     {
-      Table table = makeScrTable(String("tPagedImage_tmp.img1"));
+      Table table = makeScrTable(std::string("tPagedImage_tmp.img1"));
       PagedImage<float> pIm(tiledShape, cSys, table);
     }
     {
-      PagedImage<float> pIm(tiledShape, cSys, String("tPagedImage_tmp.img2"));
+      PagedImage<float> pIm(tiledShape, cSys, std::string("tPagedImage_tmp.img2"));
     }
     {
-      PagedImage<float> pIm(tiledShape, cSys, String("tPagedImage_tmp.img3"),
+      PagedImage<float> pIm(tiledShape, cSys, std::string("tPagedImage_tmp.img3"),
                             TableLock(TableLock::AutoLocking));
     }
-    TableUtil::deleteTable(String("tPagedImage_tmp.img3"));
+    TableUtil::deleteTable(std::string("tPagedImage_tmp.img3"));
     {
-      Table table = makeScrTable(String("tPagedImage_tmp.img4"));
+      Table table = makeScrTable(std::string("tPagedImage_tmp.img4"));
       PagedImage<float> pIm(tiledShape, cSys, table);
       PagedImage<float> pIm2(table);
     }
     {
-      Table table = makeNewTable(String("tPagedImage_tmp.img5"));
+      Table table = makeNewTable(std::string("tPagedImage_tmp.img5"));
       PagedImage<float> pIm(tiledShape, cSys, table);
     }
     {
-      PagedImage<float> pIm(String("tPagedImage_tmp.img5"));
+      PagedImage<float> pIm(std::string("tPagedImage_tmp.img5"));
     }
     {
-      PagedImage<float> pIm(String("tPagedImage_tmp.img5"), TableLock(TableLock::AutoLocking));
+      PagedImage<float> pIm(std::string("tPagedImage_tmp.img5"), TableLock(TableLock::AutoLocking));
     }
     //
     // Test copy constructor.  This is by reference so test that
     // this is so
     //
     {
-      PagedImage<float> pIm(String("tPagedImage_tmp.img5"));
+      PagedImage<float> pIm(std::string("tPagedImage_tmp.img5"));
       PagedImage<float> pIm2(pIm);
       pIm.tempClose();
       pIm.putAt(float(1.0), IPosition(2, 0, 0));
@@ -185,7 +187,7 @@ int main() {
     // this is so
     //
     {
-      PagedImage<float> pIm(String("tPagedImage_tmp.img5"));
+      PagedImage<float> pIm(std::string("tPagedImage_tmp.img5"));
       PagedImage<float> pIm2(pIm);
       pIm2 = pIm;
       pIm.putAt(float(1.0), IPosition(2, 0, 0));
@@ -202,7 +204,7 @@ int main() {
     // They are by reference too.
     //
     {
-      PagedImage<float> pIm(String("tPagedImage_tmp.img5"));
+      PagedImage<float> pIm(std::string("tPagedImage_tmp.img5"));
       pIm.putAt(float(1.0), IPosition(2, 0, 0));
       AlwaysAssert((pIm(IPosition(2, 0, 0)) == float(1.0)), AipsError);
       //
@@ -215,7 +217,7 @@ int main() {
       delete lat;
     }
     {
-      PagedImage<float> pIm(String("tPagedImage_tmp.img5"));
+      PagedImage<float> pIm(std::string("tPagedImage_tmp.img5"));
       pIm.putAt(float(1.0), IPosition(2, 0, 0));
       AlwaysAssert((pIm.getAt(IPosition(2, 0, 0)) == float(1.0)), AipsError);
       //
@@ -232,20 +234,20 @@ int main() {
     // Test some miscellaneous little things
     //
     {
-      PagedImage<float> pIm(String("tPagedImage_tmp.img5"));
+      PagedImage<float> pIm(std::string("tPagedImage_tmp.img5"));
       //
-      AlwaysAssert(imagePixelType(String("tPagedImage_tmp.img5")) == TpFloat,  // Global function
+      AlwaysAssert(imagePixelType(std::string("tPagedImage_tmp.img5")) == TpFloat,  // Global function
                    AipsError);
-      AlwaysAssert(pIm.name(true) == String("tPagedImage_tmp.img5"), AipsError);
+      AlwaysAssert(pIm.name(true) == std::string("tPagedImage_tmp.img5"), AipsError);
       cout << "Absolute name = " << pIm.name(false) << endl;
       AlwaysAssert(pIm.isPaged(), AipsError);
       AlwaysAssert(pIm.isWritable(), AipsError);
       AlwaysAssert(pIm.ok(), AipsError);
       //
-      pIm.rename(String("tPagedImage_tmp.img6"));
-      AlwaysAssert(pIm.name(true) == String("tPagedImage_tmp.img6"), AipsError);
-      pIm.rename(String("tPagedImage_tmp.img5"));
-      AlwaysAssert(pIm.name(true) == String("tPagedImage_tmp.img5"), AipsError);
+      pIm.rename(std::string("tPagedImage_tmp.img6"));
+      AlwaysAssert(pIm.name(true) == std::string("tPagedImage_tmp.img6"), AipsError);
+      pIm.rename(std::string("tPagedImage_tmp.img5"));
+      AlwaysAssert(pIm.name(true) == std::string("tPagedImage_tmp.img5"), AipsError);
       //
       AlwaysAssert(pIm.rowNumber() == 0, AipsError);
       AlwaysAssert(pIm.shape() == shape, AipsError);
@@ -301,7 +303,7 @@ int main() {
       pIm.showCacheStatistics(cout);
       //
       CoordinateSystem cSys2 = pIm.coordinates();
-      Vector<String> axisUnits = cSys2.worldAxisUnits();
+      Vector<std::string> axisUnits = cSys2.worldAxisUnits();
       axisUnits(0) = "deg";
       axisUnits(1) = "deg";
       cSys2.setWorldAxisUnits(axisUnits);
@@ -321,12 +323,12 @@ int main() {
       AlwaysAssert(info.restoringBeam().getMinor() == a2, AipsError);
       AlwaysAssert(info.restoringBeam().getPA() == a3, AipsError);
     }
-    TableUtil::deleteTable(String("tPagedImage_tmp.img5"));
+    TableUtil::deleteTable(std::string("tPagedImage_tmp.img5"));
     //
     // do{Put,Get}Slice tests
     //
     {
-      Table table = makeScrTable(String("tPagedImage_tmp.img7"));
+      Table table = makeScrTable(std::string("tPagedImage_tmp.img7"));
       IPosition shape2(2, 5, 10);
       TiledShape tiledShape2(shape2);
       CoordinateSystem cSys2 = CoordinateUtil::defaultCoords2D();
@@ -388,7 +390,7 @@ int main() {
     // Silly Lattice addition operator
     //
     {
-      Table table = makeScrTable(String("tPagedImage_tmp.img8"));
+      Table table = makeScrTable(std::string("tPagedImage_tmp.img8"));
       IPosition shape2(2, 5, 10);
       TiledShape tiledShape2(shape2);
       CoordinateSystem cSys2 = CoordinateUtil::defaultCoords2D();
@@ -421,7 +423,7 @@ int main() {
     // apply functions
     //
     {
-      Table table = makeScrTable(String("tPagedImage_tmp.img9"));
+      Table table = makeScrTable(std::string("tPagedImage_tmp.img9"));
       IPosition shape2(2, 5, 10);
       TiledShape tiledShape2(shape2);
       CoordinateSystem cSys2 = CoordinateUtil::defaultCoords2D();
@@ -457,7 +459,7 @@ int main() {
     // test table function.  I don't really know what else to do with it.
     //
     {
-      Table table = makeScrTable(String("tPagedImage_tmp.img11"));
+      Table table = makeScrTable(std::string("tPagedImage_tmp.img11"));
       IPosition shape2(2, 5, 10);
       TiledShape tiledShape2(shape2);
       CoordinateSystem cSys2 = CoordinateUtil::defaultCoords2D();
@@ -465,13 +467,13 @@ int main() {
       pIm.set(1.0);
       //
       Table t = pIm.table();
-      AlwaysAssert(removeDir(t.tableName()) == String("tPagedImage_tmp.img11"), AipsError);
+      AlwaysAssert(removeDir(t.tableName()) == std::string("tPagedImage_tmp.img11"), AipsError);
     }
     //
     // Do some iterating to test the makeIter function (indirectly)
     //
     {
-      Table table = makeScrTable(String("tPagedImage_tmp.img10"));
+      Table table = makeScrTable(std::string("tPagedImage_tmp.img10"));
       IPosition shape2(2, 128, 256);
       TiledShape tiledShape2(shape2);
       CoordinateSystem cSys2 = CoordinateUtil::defaultCoords2D();
@@ -486,7 +488,7 @@ int main() {
     }
     {
       // per plane beam support
-      String name = "tPagedImage_tmp_afsdf.im";
+      std::string name = "tPagedImage_tmp_afsdf.im";
       PagedImage<float> temp(TiledShape(IPosition(4, 64, 64, 4, 16)),
                              CoordinateUtil::defaultCoords4D(), name);
       ImageInfo info = temp.imageInfo();

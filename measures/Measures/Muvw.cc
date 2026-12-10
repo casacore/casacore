@@ -30,6 +30,8 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -63,10 +65,10 @@ Muvw::~Muvw() {}
 
 // # Member functions
 
-const String &Muvw::tellMe() const { return Muvw::showMe(); }
+const std::string &Muvw::tellMe() const { return Muvw::showMe(); }
 
-const String &Muvw::showMe() {
-  static const String name("uvw");
+const std::string &Muvw::showMe() {
+  static const std::string name("uvw");
   return name;
 }
 
@@ -82,8 +84,8 @@ Muvw::Types Muvw::castType(unsigned int tp) {
   return static_cast<Muvw::Types>(tp);
 }
 
-const String &Muvw::showType(Muvw::Types tp) {
-  static const String tname[Muvw::N_Types] = {
+const std::string &Muvw::showType(Muvw::Types tp) {
+  static const std::string tname[Muvw::N_Types] = {
       "J2000",     "JMEAN",     "JTRUE",    "APP",    "B1950",   "B1950_VLA", "BMEAN", "BTRUE",
       "GALACTIC",  "HADEC",     "AZEL",     "AZELSW", "AZELGEO", "AZELSWGEO", "JNAT",  "ECLIPTIC",
       "MECLIPTIC", "TECLIPTIC", "SUPERGAL", "ITRF",   "TOPO",    "ICRS"};
@@ -92,12 +94,12 @@ const String &Muvw::showType(Muvw::Types tp) {
   return tname[tp];
 }
 
-const String &Muvw::showType(unsigned int tp) { return Muvw::showType(Muvw::castType(tp)); }
+const std::string &Muvw::showType(unsigned int tp) { return Muvw::showType(Muvw::castType(tp)); }
 
-const String *Muvw::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
+const std::string *Muvw::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 24;
   static const int N_extra = 0;
-  static const String tname[N_name] = {"J2000",     "JMEAN",  "JTRUE",    "APP",       "B1950",
+  static const std::string tname[N_name] = {"J2000",     "JMEAN",  "JTRUE",    "APP",       "B1950",
                                        "B1950_VLA", "BMEAN",  "BTRUE",    "GALACTIC",  "HADEC",
                                        "AZEL",      "AZELSW", "AZELNE",   "AZELGEO",   "AZELSWGEO",
                                        "AZELNEGEO", "JNAT",   "ECLIPTIC", "MECLIPTIC", "TECLIPTIC",
@@ -117,7 +119,7 @@ const String *Muvw::allMyTypes(int &nall, int &nextra, const unsigned int *&typ)
   return tname;
 }
 
-const String *Muvw::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *Muvw::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
   return Muvw::allMyTypes(nall, nextra, typ);
 }
 
@@ -130,7 +132,7 @@ void Muvw::checkMyTypes() {
     first = false;
     int nall, nex;
     const unsigned int *typ;
-    const String *const tps = Muvw::allMyTypes(nall, nex, typ);
+    const std::string *const tps = Muvw::allMyTypes(nall, nex, typ);
     Muvw::Types tp;
     for (int i = 0; i < nall; i++) {
       AlwaysAssert(Muvw::getType(tp, Muvw::showType(typ[i])) && tp == int(typ[i]) &&
@@ -159,10 +161,10 @@ MDirection::Types Muvw::toDirType(const Muvw::Types in) {
   return static_cast<MDirection::Types>(static_cast<unsigned int>(in));
 }
 
-bool Muvw::getType(Muvw::Types &tp, const String &in) {
+bool Muvw::getType(Muvw::Types &tp, const std::string &in) {
   const unsigned int *oname;
   int nall, nex;
-  const String *tname = Muvw::allMyTypes(nall, nex, oname);
+  const std::string *tname = Muvw::allMyTypes(nall, nex, oname);
 
   int i = Measure::giveMe(in, nall, tname);
 
@@ -173,7 +175,7 @@ bool Muvw::getType(Muvw::Types &tp, const String &in) {
   return true;
 }
 
-bool Muvw::giveMe(Muvw::Ref &mr, const String &in) {
+bool Muvw::giveMe(Muvw::Ref &mr, const std::string &in) {
   Muvw::Types tp;
   if (Muvw::getType(tp, in))
     mr = Muvw::Ref(tp);
@@ -190,7 +192,7 @@ bool Muvw::setOffset(const Measure &in) {
   return true;
 }
 
-bool Muvw::setRefString(const String &in) {
+bool Muvw::setRefString(const std::string &in) {
   Muvw::Types tp;
   if (Muvw::getType(tp, in)) {
     ref.setType(tp);
@@ -200,9 +202,9 @@ bool Muvw::setRefString(const String &in) {
   return false;
 }
 
-const String &Muvw::getDefaultType() const { return Muvw::showType(Muvw::DEFAULT); }
+const std::string &Muvw::getDefaultType() const { return Muvw::showType(Muvw::DEFAULT); }
 
-String Muvw::getRefString() const { return Muvw::showType(ref.getType()); }
+std::string Muvw::getRefString() const { return Muvw::showType(ref.getType()); }
 
 Quantum<Vector<double>> Muvw::get(const Unit &inunit) const {
   Vector<double> x;

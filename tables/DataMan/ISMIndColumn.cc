@@ -38,6 +38,8 @@
 
 #include <casacore/casa/stdio.h>  // for snprintf
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ISMIndColumn::ISMIndColumn(ISMBase* smptr, int dataType, unsigned int colnr)
@@ -134,7 +136,7 @@ StIndArray* ISMIndColumn::getArrayPtr(rownr_t rownr) {
 StIndArray* ISMIndColumn::getShape(rownr_t rownr) {
   StIndArray* ptr = getArrayPtr(rownr);
   if (ptr == nullptr) {
-    throw DataManInvOper("ISM: no array in row " + String(std::to_string(rownr)) + " in column " +
+    throw DataManInvOper("ISM: no array in row " + std::string(std::to_string(rownr)) + " in column " +
                          columnName() + " of " + stmanPtr_p->fileName());
   }
   ptr->getShape(*iosfile_p);

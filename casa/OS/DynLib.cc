@@ -37,6 +37,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
+#include <string>
+
 #ifdef HAVE_DLOPEN
 #include <dlfcn.h>
 #endif
@@ -180,8 +182,8 @@ void DynLib::attach(const std::string& library, const std::string& prefix,
 std::string DynLib::tryCasacorePath(const std::string& library, const std::string& prefix,
                                     const std::string& version) {
   // Check if CASACORE_LDPATH is defined.
-  String casapath("CASACORE_LDPATH");
-  String path = EnvironmentVariable::get(casapath);
+  std::string casapath("CASACORE_LDPATH");
+  std::string path = EnvironmentVariable::get(casapath);
   if (!path.empty()) {
     // Split using : as delimiter.
     Vector<string> parts = strToVector(path, ':');

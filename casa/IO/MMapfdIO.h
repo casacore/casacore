@@ -32,6 +32,8 @@
 #include <casacore/casa/IO/FiledesIO.h>
 #include <casacore/casa/OS/RegularFile.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -66,7 +68,7 @@ class MMapfdIO : public FiledesIO {
   // Map the given file descriptor entirely into memory with read access.
   // The map has also write access if the file is opened for write.
   // The file name is only used in possible error messages.
-  MMapfdIO(int fd, const String& fileName);
+  MMapfdIO(int fd, const std::string& fileName);
 
   // Destructor.
   // If needed, it will flush and unmap the file, but not close it.
@@ -82,7 +84,7 @@ class MMapfdIO : public FiledesIO {
   // The map has also write access if the file is opened for write.
   // An exception is thrown if a file descriptor was already attached.
   // The file name is only used in possible error messages.
-  void map(int fd, const String& fileName);
+  void map(int fd, const std::string& fileName);
 
   // Map or remap the entire file.
   // Remapping is needed if the file has grown elsewhere.

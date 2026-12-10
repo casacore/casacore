@@ -35,6 +35,8 @@
 #include <casacore/measures/TableMeasures/ScalarQuantColumn.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class MSHistory;
@@ -87,14 +89,14 @@ class MSHistoryColumns {
 
   // Access to required columns
   // <group>
-  ScalarColumn<String>& application() { return application_p; }
-  ArrayColumn<String>& appParams() { return appParams_p; }
-  ArrayColumn<String>& cliCommand() { return cliCommand_p; }
-  ScalarColumn<String>& message() { return message_p; }
+  ScalarColumn<std::string>& application() { return application_p; }
+  ArrayColumn<std::string>& appParams() { return appParams_p; }
+  ArrayColumn<std::string>& cliCommand() { return cliCommand_p; }
+  ScalarColumn<std::string>& message() { return message_p; }
   ScalarColumn<int>& objectId() { return objectId_p; }
   ScalarColumn<int>& observationId() { return observationId_p; }
-  ScalarColumn<String>& origin() { return origin_p; }
-  ScalarColumn<String>& priority() { return priority_p; }
+  ScalarColumn<std::string>& origin() { return origin_p; }
+  ScalarColumn<std::string>& priority() { return priority_p; }
   ScalarColumn<double>& time() { return time_p; }
   ScalarQuantColumn<double>& timeQuant() { return timeQuant_p; }
   ScalarMeasColumn<MEpoch>& timeMeas() { return timeMeas_p; }
@@ -102,14 +104,14 @@ class MSHistoryColumns {
 
   // Const access to required columns
   // <group>
-  const ScalarColumn<String>& application() const { return application_p; }
-  const ArrayColumn<String>& appParams() const { return appParams_p; }
-  const ArrayColumn<String>& cliCommand() const { return cliCommand_p; }
-  const ScalarColumn<String>& message() const { return message_p; }
+  const ScalarColumn<std::string>& application() const { return application_p; }
+  const ArrayColumn<std::string>& appParams() const { return appParams_p; }
+  const ArrayColumn<std::string>& cliCommand() const { return cliCommand_p; }
+  const ScalarColumn<std::string>& message() const { return message_p; }
   const ScalarColumn<int>& objectId() const { return objectId_p; }
   const ScalarColumn<int>& observationId() const { return observationId_p; }
-  const ScalarColumn<String>& origin() const { return origin_p; }
-  const ScalarColumn<String>& priority() const { return priority_p; }
+  const ScalarColumn<std::string>& origin() const { return origin_p; }
+  const ScalarColumn<std::string>& priority() const { return priority_p; }
   const ScalarColumn<double>& time() const { return time_p; }
   const ScalarQuantColumn<double>& timeQuant() const { return timeQuant_p; }
   const ScalarMeasColumn<MEpoch>& timeMeas() const { return timeMeas_p; }
@@ -144,14 +146,14 @@ class MSHistoryColumns {
   MSHistoryColumns& operator=(const MSHistoryColumns&);
 
   // # required columns
-  ScalarColumn<String> application_p;
-  ArrayColumn<String> appParams_p;
-  ArrayColumn<String> cliCommand_p;
-  ScalarColumn<String> message_p;
+  ScalarColumn<std::string> application_p;
+  ArrayColumn<std::string> appParams_p;
+  ArrayColumn<std::string> cliCommand_p;
+  ScalarColumn<std::string> message_p;
   ScalarColumn<int> objectId_p;
   ScalarColumn<int> observationId_p;
-  ScalarColumn<String> origin_p;
-  ScalarColumn<String> priority_p;
+  ScalarColumn<std::string> origin_p;
+  ScalarColumn<std::string> priority_p;
   ScalarColumn<double> time_p;
 
   // # Access to Measure columns

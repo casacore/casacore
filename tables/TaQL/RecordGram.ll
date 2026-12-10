@@ -30,6 +30,7 @@
 %option nounput
 
 %{
+#include <string>
 #undef YY_INPUT
 #define YY_INPUT(buf,result,max_size) result=recordGramInput(buf,max_size)
 
@@ -151,7 +152,7 @@ PATTREX   {OPERREX}{WHITE}({PATTEX}|{DISTEX})
             lvalp->val = new RecordGramVal();
             RecordGram::addToken (lvalp->val);
             lvalp->val->type = 'r';
-            lvalp->val->str = String(RecordGramtext,yyleng);
+            lvalp->val->str = std::string(RecordGramtext,yyleng);
 	    return REGEX;
 	  }
 

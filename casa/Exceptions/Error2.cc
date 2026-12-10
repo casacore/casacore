@@ -30,6 +30,8 @@
 #include <casacore/casa/string.h>  //# needed for strerror_r
 
 // # Stacktracing requires some extra includes.
+#include <string>
+
 #ifdef USE_STACKTRACE
 #include <casacore/casa/System/AipsrcValue.h>
 #include <execinfo.h>
@@ -45,9 +47,9 @@ AipsError::AipsError(Category c) : message(), category(c) { AddStackTrace(); }
 
 AipsError::AipsError(const char* str, Category c) : message(str), category(c) { AddStackTrace(); }
 
-AipsError::AipsError(const String& str, Category c) : message(str), category(c) { AddStackTrace(); }
+AipsError::AipsError(const std::string& str, Category c) : message(str), category(c) { AddStackTrace(); }
 
-AipsError::AipsError(const String& msg, const String& filename, unsigned int lineNumber, Category c)
+AipsError::AipsError(const std::string& msg, const std::string& filename, unsigned int lineNumber, Category c)
     : category(c) {
   std::ostringstream os;
   os << msg << " at File: " << filename << ", line: " << lineNumber;
@@ -58,29 +60,29 @@ AipsError::AipsError(const String& msg, const String& filename, unsigned int lin
 AipsError::~AipsError() noexcept {}
 
 #ifndef USE_STACKTRACE
-String AipsError::getStackTrace() const { return stackTrace; }
+std::string AipsError::getStackTrace() const { return stackTrace; }
 void AipsError::addStackTrace() {}
-void AipsError::getLastInfo(String&, String&) {}
-String AipsError::getLastMessage() { return String(); }
-String AipsError::getLastStackTrace() { return String(); }
+void AipsError::getLastInfo(std::string&, std::string&) {}
+std::string AipsError::getLastMessage() { return std::string(); }
+std::string AipsError::getLastStackTrace() { return std::string(); }
 void AipsError::clearLastInfo() {}
 
 #else
 
 // error message from last exception
-static String lastMessage = "*none*";
+static std::string lastMessage = "*none*";
 // stack trace from last exception
-static String lastStackTrace = "*no-stack-trace*";
+static std::string lastStackTrace = "*no-stack-trace*";
 // protects the lastMessage and lastStackTrace statics
 static std::mutex lastErrorMutex;
 
-void AipsError::getLastInfo(String& message, String& stackTrace) {
+void AipsError::getLastInfo(std::string& message, std::string& stackTrace) {
   std::lock_guard<std::mutex> lock(lastErrorMutex);
   message = getLastMessage();
   stackTrace = getLastStackTrace();
 }
-String AipsError::getLastMessage() { return lastMessage; }
-String AipsError::getLastStackTrace() {
+std::string AipsError::getLastMessage() { return lastMessage; }
+std::string AipsError::getLastStackTrace() {
   return CasaErrorTools::replaceStackAddresses(lastStackTrace);
 }
 void AipsError::clearLastInfo() {
@@ -109,23 +111,23 @@ void AipsError::addStackTrace() {
   }
 }
 
-String AipsError::getStackTrace() const {
+std::string AipsError::getStackTrace() const {
   return CasaErrorTools::replaceStackAddresses(stackTrace);
 }
 
 #endif
 
-void AipsError::throwIf(bool condition, const String& message, const char* file, int line,
+void AipsError::throwIf(bool condition, const std::string& message, const char* file, int line,
                         const char* func) {
   // If the condition is met then throw an AipsError
   if (condition) {
-    String m = FormatString("Exception: %s.\n... thrown by %s", message.c_str(), func);
+    std::string m = FormatString("Exception: %s.\n... thrown by %s", message.c_str(), func);
     AipsError e(m.c_str(), file, line);
     throw e;
   }
 }
 
-void AipsError::throwIfError(int errorCode, const String& prefix, const char* file, int line,
+void AipsError::throwIfError(int errorCode, const std::string& prefix, const char* file, int line,
                              const char* func) {
   // If the provided error code is not equal to success (0) then
   // throw an AipsError using the provided prefix and then details
@@ -138,7 +140,7 @@ void AipsError::throwIfError(int errorCode, const String& prefix, const char* fi
   }
 }
 
-AipsError AipsError::repackageAipsError(AipsError& error, const String& message, const char* file,
+AipsError AipsError::repackageAipsError(AipsError& error, const std::string& message, const char* file,
                                         int line, const char* func) {
   std::ostringstream os;
   AipsError tmp(message, file, line);
@@ -153,7 +155,7 @@ IndexError::~IndexError() noexcept {}
 
 DuplError::~DuplError() noexcept {}
 
-SystemCallError::SystemCallError(const String& funcName, int error, Category c)
+SystemCallError::SystemCallError(const std::string& funcName, int error, Category c)
     : AipsError("Error in " + funcName + ": " + errorMessage(error), c), itsError(error) {}
 SystemCallError::SystemCallError(int error, const std::string& msg, const std::string& filename,
                                  unsigned int lineNumber, Category c)
@@ -161,9 +163,9 @@ SystemCallError::SystemCallError(int error, const std::string& msg, const std::s
                 lineNumber, c),
       itsError(error) {}
 SystemCallError::~SystemCallError() noexcept {}
-String strerror_overload(int err) { return "errno " + std::to_string(err); }
-String strerror_overload(char* err) { return err; }
-String SystemCallError::errorMessage(int error) {
+std::string strerror_overload(int err) { return "errno " + std::to_string(err); }
+std::string strerror_overload(char* err) { return err; }
+std::string SystemCallError::errorMessage(int error) {
   // Use strerror_r for thread-safety.
   char buffer[128];
   return strerror_overload(strerror_r(error, buffer, sizeof buffer));
@@ -178,7 +180,7 @@ AbortError::AbortError(const char* str, Category c) : AipsError(str, c) {
 #endif
 }
 
-AbortError::AbortError(const String& str, Category c) : AipsError(str, c) {
+AbortError::AbortError(const std::string& str, Category c) : AipsError(str, c) {
   cerr << "An unrecoverable error occurred: " << endl;
   cerr << str << endl;
 #ifndef CASACORE_NOEXIT

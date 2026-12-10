@@ -29,6 +29,8 @@
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/BasicMath/Math.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Implement the arithmetic operators for each data type.
@@ -70,7 +72,7 @@ DComplex TableExprNodePlusDComplex::getDComplex(const TableExprId& id) {
 TableExprNodePlusString::TableExprNodePlusString(const TableExprNodeRep& node)
     : TableExprNodePlus(NTString, node) {}
 TableExprNodePlusString::~TableExprNodePlusString() {}
-String TableExprNodePlusString::getString(const TableExprId& id) {
+std::string TableExprNodePlusString::getString(const TableExprId& id) {
   return lnode_p->getString(id) + rnode_p->getString(id);
 }
 

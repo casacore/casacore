@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -156,15 +158,15 @@ class LCSlicer {
   // </group>
 
   // Get the class name (to store in the record).
-  static String className();
+  static std::string className();
 
   // Get the region type. Returns className().
-  String type() const;
+  std::string type() const;
 
   // Get or set the comment.
   // <group>
-  const String& comment() const;
-  void setComment(const String& comment);
+  const std::string& comment() const;
+  void setComment(const std::string& comment);
   // </group>
 
   // Make the region complete using the given reference pixel
@@ -179,10 +181,10 @@ class LCSlicer {
   // </group>
 
   // Convert the object to a record.
-  TableRecord toRecord(const String& tableName) const;
+  TableRecord toRecord(const std::string& tableName) const;
 
   // Convert to correct object from a record.
-  static LCSlicer* fromRecord(const TableRecord&, const String& tablename);
+  static LCSlicer* fromRecord(const TableRecord&, const std::string& tablename);
 
  private:
   // Fill the pixel based flags from the general ones.
@@ -214,7 +216,7 @@ class LCSlicer {
   bool itsIsAbsolute;
   bool itsIsUnspecified;
   bool itsIsStrided;
-  String itsComment;
+  std::string itsComment;
 };
 
 inline bool LCSlicer::operator!=(const LCSlicer& other) const { return (!operator==(other)); }
@@ -226,8 +228,8 @@ inline bool LCSlicer::isFractional() const { return itsIsFractional; }
 inline bool LCSlicer::isAbsolute() const { return itsIsAbsolute; }
 inline bool LCSlicer::isUnspecified() const { return itsIsUnspecified; }
 inline bool LCSlicer::isStrided() const { return itsIsStrided; }
-inline const String& LCSlicer::comment() const { return itsComment; }
-inline void LCSlicer::setComment(const String& comment) { itsComment = comment; }
+inline const std::string& LCSlicer::comment() const { return itsComment; }
+inline void LCSlicer::setComment(const std::string& comment) { itsComment = comment; }
 
 }  // namespace casacore
 

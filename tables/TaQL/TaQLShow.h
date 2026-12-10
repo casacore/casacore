@@ -33,6 +33,7 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <map>
 #include <ostream>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -67,14 +68,14 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class TaQLShow {
  public:
-  static String getInfo(const Vector<String>& parts, const TaQLStyle& style);
-  static String showTable(const Vector<String>& parts);
-  static String showCommand(const String& cmd);
-  static String showFuncs(const String& type, const Vector<String>& parts, const TaQLStyle& style);
+  static std::string getInfo(const Vector<std::string>& parts, const TaQLStyle& style);
+  static std::string showTable(const Vector<std::string>& parts);
+  static std::string showCommand(const std::string& cmd);
+  static std::string showFuncs(const std::string& type, const Vector<std::string>& parts, const TaQLStyle& style);
   static void showUnitKind(std::ostream& os, const UnitVal& kind,
-                           const std::map<String, UnitName>& units);
-  static String showUnits(const String& type);
-  static String showMeasTypes(const String& type);
+                           const std::map<std::string, UnitName>& units);
+  static std::string showUnits(const std::string& type);
+  static std::string showMeasTypes(const std::string& type);
 };
 
 }  // namespace casacore

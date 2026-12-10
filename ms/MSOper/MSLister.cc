@@ -42,6 +42,7 @@
 #include <casacore/casa/OS/File.h>
 
 #include <fstream>
+#include <string>
 
 #include <casacore/ms/MSSel/MSSelectionTools.h>
 
@@ -206,15 +207,15 @@ void MSLister::getRanges(const MeasurementSet& ms) {
   logStream_p << LogIO::DEBUG1 << "End: MSLister::getRanges" << LogIO::POST;
 }
 
-void MSLister::list(const String&, const String& datacolumn, const String& field, const String& spw,
-                    const String& antenna, const String& timerange, const String& correlation,
-                    const String& scan, const String&, const String&, const String& observation,
-                    const String& uvrange, const String&, const bool, const String& msSelect,
-                    const long pagerows, const String& listfile) {
+void MSLister::list(const std::string&, const std::string& datacolumn, const std::string& field, const std::string& spw,
+                    const std::string& antenna, const std::string& timerange, const std::string& correlation,
+                    const std::string& scan, const std::string&, const std::string&, const std::string& observation,
+                    const std::string& uvrange, const std::string&, const bool, const std::string& msSelect,
+                    const long pagerows, const std::string& listfile) {
   try {
     logStream_p << LogIO::DEBUG1 << "Begin: MSLister::list" << LogIO::POST;
 
-    String chanmode;
+    std::string chanmode;
     int nchan;
     int start;
     int step;
@@ -223,7 +224,7 @@ void MSLister::list(const String&, const String& datacolumn, const String& field
 
     // Empty spw string means select all spws and channels. To do this in
     // MSSelection, spw must be set to "*".
-    String newSpw = spw;
+    std::string newSpw = spw;
     if (newSpw.empty()) {
       newSpw = "*";
     }
@@ -278,12 +279,12 @@ void MSLister::list(const String&, const String& datacolumn, const String& field
 
 // CLEANUP: Remove parameters that are not inputs to mssSetData; they are no
 //   longer used anywhere.
-void MSLister::selectvis(const String& timerange, const String& spw, const String& scan,
-                         const String& field, const String& antenna, const String& uvrange,
-                         const String&,  // Not inputs to mssSetData
+void MSLister::selectvis(const std::string& timerange, const std::string& spw, const std::string& scan,
+                         const std::string& field, const std::string& antenna, const std::string& uvrange,
+                         const std::string&,  // Not inputs to mssSetData
                          const int&, const int&, const int&, const MRadialVelocity&,
-                         const MRadialVelocity&, const String& correlation, const String& array,
-                         const String& observation, const String& msSelect) {
+                         const MRadialVelocity&, const std::string& correlation, const std::string& array,
+                         const std::string& observation, const std::string& msSelect) {
   try {
     logStream_p << LogIO::DEBUG1 << "Begin: MSLister::selectvis" << LogIO::POST;
 
@@ -501,12 +502,12 @@ unsigned int maxDigitsToPrint(const Array<T>& values) {
   }
 }
 
-void MSLister::listData(const int pageRows, const String listfile) {
+void MSLister::listData(const int pageRows, const std::string listfile) {
   // Now get the data for the listing.
   // Currently we are extracting the data through a Record
   // to a Record to Arrays using MSSelector::getData, which requires
   // a list of items, a reasonable default set of which is defined
-  // here as a Vector<String> passable to MSSelector::getData
+  // here as a Vector<std::string> passable to MSSelector::getData
   // (eventually, user will have some choice here, e.g., to get
   // real/imag instead of amp/ph, etc.).
   // Eventually, it would be easier if there were public RO access to the
@@ -529,7 +530,7 @@ void MSLister::listData(const int pageRows, const String listfile) {
       // Guard against trampling existing file
       File diskfile(listfile);
       if (diskfile.exists()) {
-        String errmsg =
+        std::string errmsg =
             "File: " + listfile + " already exists; delete it or choose a different name.";
         throw(AipsError(errmsg));
       } else
@@ -649,9 +650,9 @@ void MSLister::listData(const int pageRows, const String listfile) {
 
       // Convert antenna ID Vectors to antenna name Vectors
       int ant1Length = ant1.size();          // Get length of ant1
-      Vector<String> antennaNames;           // Hold name for each antenna
-      Vector<String> antNames1(ant1Length);  // Antenna names for the ID's held in ant1
-      Vector<String> antNames2(ant1Length);  // Antenna names for the ID's held in ant2
+      Vector<std::string> antennaNames;           // Hold name for each antenna
+      Vector<std::string> antNames1(ant1Length);  // Antenna names for the ID's held in ant1
+      Vector<std::string> antNames2(ant1Length);  // Antenna names for the ID's held in ant2
       MSAntennaColumns antCol(pMS_p->antenna());
       antennaNames = antCol.name().getColumn();
       for (int i = 0; i < ant1Length; i++) {
@@ -965,7 +966,7 @@ void MSLister::listData(const int pageRows, const String listfile) {
 
       // replicate does not work if the first parameter is "-", but it does for '-'.
       // Bug report here: https://bugs.aoc.nrao.edu/browse/CAS-511
-      String hSeparator = replicate('-', wTotal_p + 1);
+      std::string hSeparator = replicate('-', wTotal_p + 1);
       // myout << "wTotal_p=" << wTotal_p << std::endl;
       // myout << "hSeparator.length=" << hSeparator.size() << std::endl;
       unsigned int colPos = 0;
@@ -1002,7 +1003,7 @@ void MSLister::listData(const int pageRows, const String listfile) {
       // myout << "hSeparator.length=" << hSeparator.size() << std::endl;
       // hSeparator.resize(colPos, true);
 
-      Vector<String> flagSym(2);
+      Vector<std::string> flagSym(2);
       flagSym(0) = " ";
       flagSym(1) = "F";
 
@@ -1273,8 +1274,8 @@ void MSLister::listColumnHeader(ostream& cout) {
   cout << std::endl;
 }  // end listColumnHeader()
 
-int MSLister::columnWidth(const Vector<String> antNames) {
-  // Determine column width for a Vector<String>
+int MSLister::columnWidth(const Vector<std::string> antNames) {
+  // Determine column width for a Vector<std::string>
 
   logStream_p << LogIO::DEBUG1 << "Begin: MSLister::columnWidth" << LogIO::POST;
 
@@ -1334,7 +1335,7 @@ void LeftTrimNonAlpha(std::string& str) {
 // Vector<Int> indexPols_p holds the indices of pols_p that
 // match the correlation selection. nIndexPols_p holds the
 // number of elements in indexPols_p.
-void MSLister::polarizationParse(String correlation) {
+void MSLister::polarizationParse(std::string correlation) {
   logStream_p << LogIO::DEBUG1 << "Begin: MSLister::polarizationParse" << LogIO::POST;
 
   const std::regex alpha("[A-Za-z]");  // Any letter
@@ -1355,7 +1356,7 @@ void MSLister::polarizationParse(String correlation) {
 
   try {
     // Parse correlation parameter value.  Put each substring into
-    // Vector<String> parseCorrs. nParseCorrs holds the number of
+    // Vector<std::string> parseCorrs. nParseCorrs holds the number of
     // elements in parseCorrs.
 
     std::vector<std::string> parseCorrs;

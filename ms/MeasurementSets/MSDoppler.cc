@@ -38,11 +38,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSDoppler::MSDoppler() : hasBeenDestroyed_p(true) {}
 
-MSDoppler::MSDoppler(const String &tableName, TableOption option)
+MSDoppler::MSDoppler(const std::string &tableName, TableOption option)
     : MSTable<MSDopplerEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   addVelDef();
@@ -73,7 +75,7 @@ void MSDoppler::addVelDef() {
   }
 }
 
-MSDoppler::MSDoppler(const String &tableName, const String &tableDescName, TableOption option)
+MSDoppler::MSDoppler(const std::string &tableName, const std::string &tableDescName, TableOption option)
     : MSTable<MSDopplerEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   addVelDef();
@@ -161,8 +163,8 @@ MSTableMaps MSDoppler::initMaps() {
   return maps;
 }
 
-MSDoppler MSDoppler::referenceCopy(const String &newTableName,
-                                   const Block<String> &writableColumns) const {
+MSDoppler MSDoppler::referenceCopy(const std::string &newTableName,
+                                   const Block<std::string> &writableColumns) const {
   return MSDoppler(MSTable<MSDopplerEnums>::referenceCopy(newTableName, writableColumns));
 }
 

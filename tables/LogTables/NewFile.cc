@@ -38,6 +38,8 @@
 #include <casacore/casa/Logging/LogSink.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 NewFile::NewFile(bool deleteIfExists) : delete_p(deleteIfExists) {
@@ -59,7 +61,7 @@ NewFile::~NewFile() {
   // Nothing
 }
 
-bool NewFile::valueOK(const String &value, String &error) const {
+bool NewFile::valueOK(const std::string &value, std::string &error) const {
   LogOrigin OR("NewFile", "valueOK(const String &value, String &error) const", WHERE);
   LogMessage msg(OR);
 
@@ -73,14 +75,14 @@ bool NewFile::valueOK(const String &value, String &error) const {
   //
   File thefile(value);
   if (thefile.exists()) {
-    String text = String("File '") + value + "' already exists. Remove it?";
-    Vector<String> choices(2);
+    std::string text = std::string("File '") + value + "' already exists. Remove it?";
+    Vector<std::string> choices(2);
     choices(0) = "no";
     choices(1) = "yes";
-    String remove = Choice::choice(text, choices);
+    std::string remove = Choice::choice(text, choices);
     if (remove == "yes") {
       bool removed = false;
-      String extra_error = "";
+      std::string extra_error = "";
       try {
         if (thefile.isRegular()) {
           RegularFile rfile = thefile;
@@ -99,7 +101,7 @@ bool NewFile::valueOK(const String &value, String &error) const {
                 removed = true;
               } catch (std::exception &xxx) {
                 removed = false;
-                extra_error = String("Error deleting table ") + value + ":" + xxx.what();
+                extra_error = std::string("Error deleting table ") + value + ":" + xxx.what();
               }
             }
           }
@@ -114,21 +116,21 @@ bool NewFile::valueOK(const String &value, String &error) const {
       }
       if (!removed) {
         retval = false;
-        error = String("Could not remove file ") + value;
+        error = std::string("Could not remove file ") + value;
         if (extra_error != "") {
-          error += String("(") + extra_error + ")";
+          error += std::string("(") + extra_error + ")";
         }
         error += ".";
       } else {
         retval = true;
-        msg.message(String("Removed file ") + value + " at users request")
+        msg.message(std::string("Removed file ") + value + " at users request")
             .line(__LINE__)
             .priority(LogMessage::NORMAL);
         LogSink::postGlobally(msg);
       }
     } else {
       retval = false;
-      error = String("File ") + value + " exists, and the user does not want to remove it.";
+      error = std::string("File ") + value + " exists, and the user does not want to remove it.";
     }
   } else {
     retval = true;

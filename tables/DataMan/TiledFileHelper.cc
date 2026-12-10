@@ -30,9 +30,11 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TiledFileHelper::TiledFileHelper(const String& fileName, const IPosition& shape, DataType dtype,
+TiledFileHelper::TiledFileHelper(const std::string& fileName, const IPosition& shape, DataType dtype,
                                  const TSMOption& tsmOption, bool writable, bool bigEndian)
     : TiledStMan("TiledFileHelper", std::max(0, tsmOption.maxCacheSizeMB()) * 1024 * 1024) {
   // TSM is used on an existing file. So set optional default accordingly.
@@ -78,7 +80,7 @@ TiledFileHelper::~TiledFileHelper() {}
 
 const TableDesc& TiledFileHelper::getDesc() const { return itsDesc; }
 
-String TiledFileHelper::dataManagerType() const { return "TiledFileHelper"; }
+std::string TiledFileHelper::dataManagerType() const { return "TiledFileHelper"; }
 
 DataManager* TiledFileHelper::clone() const {
   throw AipsError("TileFileHelper::clone - not implemented");

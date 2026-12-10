@@ -626,7 +626,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // // Open the table as readonly and define a row object to contain
 // // the given columns.
 // // Note that the function stringToVector is a very convenient
-// // way to construct a Vector<String>.
+// // way to construct a Vector<std::string>.
 // // Show the description of the fields in the row.
 // Table table("Some.table");
 // ROTableRow row (table, stringToVector("col1,col2,col3"));
@@ -634,7 +634,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // // Since the structure of the record is known, the RecordFieldPtr
 // // objects could be used to allow for easy and fast access to
 // // the record which is refilled for each get.
-// RORecordFieldPtr<String> col1(row.record(), "col1");
+// RORecordFieldPtr<std::string> col1(row.record(), "col1");
 // RORecordFieldPtr<Double> col2(row.record(), "col2");
 // RORecordFieldPtr<Array<Int> > col3(row.record(), "col3");
 // for (uInt i=0; i<table.nrow(); i++) {
@@ -731,7 +731,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // and then on DEC in ascending order:
 // <srcblock>
 //    Table table ("Table.name");
-//    Block<String> sortKeys(2);
+//    Block<std::string> sortKeys(2);
 //    Block<int>    sortOrders(2);
 //    sortKeys(0)   = "RA";
 //    sortOrders(0) = Sort::Descending;
@@ -789,11 +789,11 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // concatenated as well.
 // <srcblock>
 //   // Create virtual concatenation of ms0 and ms1.
-//   Block<String> names(2);
+//   Block<std::string> names(2);
 //   names[0] = "ms0";
 //   names[1] = "ms1";
 //   // Also concatenate their SYSCAL subtables.
-//   Block<String> subNames(1, "SYSCAL");
+//   Block<std::string> subNames(1, "SYSCAL");
 //   Table concTab (names, subNames);
 // </srcblock>
 
@@ -816,7 +816,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //    // Time is the main iteration order, thus the first column specified.
 //    Table t;
 //    Table tab ("UV_Table.data");
-//    Block<String> iv0(2);
+//    Block<std::string> iv0(2);
 //    iv0[0] = "Time";
 //    iv0[1] = "Baseline";
 //    //
@@ -980,7 +980,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //     td.rwColumnDesc("ac").rwKeywordSet().define ("unit", "DEG");
 //
 //     // Add a scalar string column ad and define its comment string.
-//     td.addColumn (ScalarColumnDesc<String> ("ad","comment for ad"));
+//     td.addColumn (ScalarColumnDesc<std::string> ("ad","comment for ad"));
 //
 //     // Now define array columns.
 //     // This one is indirect and has no dimensionality mentioned yet.
@@ -1648,7 +1648,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //   // when combining DATA and FLAG.
 //   // All data have the same shape, thus use TiledColumnStMan.
 //   // Also store UVW with TiledColumnStMan.
-//   Vector<String> tsmNames(1);
+//   Vector<std::string> tsmNames(1);
 //   tsmNames[0] = MS::columnName(MS::DATA);
 //   td.rwColumnDesc(tsmNames[0]).setShape (IPosition(2,itsNrCorr,itsNrFreq));
 //   td.defineHypercolumn("TiledData", 3, tsmNames);

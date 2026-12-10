@@ -33,6 +33,8 @@
 #include <casacore/casa/Quanta/UnitMap.h>
 #include <casacore/casa/Utilities/Regex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 int UnitVal_static_initializer::initialized = 0;
@@ -64,7 +66,7 @@ UnitVal::UnitVal() : kindFactor(1.0), kindDim() {}
 
 UnitVal::UnitVal(const UnitVal &other) : kindFactor(other.kindFactor), kindDim(other.kindDim) {}
 
-UnitVal::UnitVal(double factor, const String &s, UMaps *maps) : kindFactor(1.), kindDim() {
+UnitVal::UnitVal(double factor, const std::string &s, UMaps *maps) : kindFactor(1.), kindDim() {
   if (UnitMap::getCache(s, *this)) {
     kindFactor *= factor;
   } else if (UnitVal::create(s, *this, maps)) {
@@ -145,7 +147,7 @@ const UnitDim &UnitVal::getDim() const { return kindDim; }
 
 double UnitVal::getFac() const { return kindFactor; }
 
-bool UnitVal::check(const String &s) {
+bool UnitVal::check(const std::string &s) {
   UnitVal loc;
   if (UnitMap::getCache(s, loc))
     ;
@@ -156,7 +158,7 @@ bool UnitVal::check(const String &s) {
   return true;
 }
 
-bool UnitVal::check(const String &s, UnitVal &loc) {
+bool UnitVal::check(const std::string &s, UnitVal &loc) {
   if (UnitMap::getCache(s, loc)) {
   } else if (UnitVal::create(s, loc)) {
     UnitMap::putCache(s, loc);
@@ -166,7 +168,7 @@ bool UnitVal::check(const String &s, UnitVal &loc) {
   return true;
 }
 
-bool UnitVal::create(const String &s, UnitVal &res, UMaps *maps) {
+bool UnitVal::create(const std::string &s, UnitVal &res, UMaps *maps) {
   MUString str(s);  // non-const copy
   return create(str, res, maps);
 }
@@ -217,7 +219,7 @@ bool UnitVal::field(MUString &str, UnitVal &res, UMaps *maps) {
     char prev = str.getChar();
     while (str.testChar(un2) || (str.testNum() && prev == '_')) prev = str.getChar();
   }
-  String key = str.get(wh, str.getPtr());
+  std::string key = str.get(wh, str.getPtr());
   if (key.length() == 0) {
     res = loc.getVal();
     return true;

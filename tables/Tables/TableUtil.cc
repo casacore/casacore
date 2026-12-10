@@ -35,21 +35,23 @@
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/casa/OS/Path.h>
 
+#include <string>
+
 namespace casacore {
 namespace TableUtil {
 
-Table openTable(const String& tableName, Table::TableOption option, const TSMOption& tsmOption) {
+Table openTable(const std::string& tableName, Table::TableOption option, const TSMOption& tsmOption) {
   return openTable(tableName, TableLock(), option, tsmOption);
 }
 
-Table openTable(const String& tableName, const TableLock& lockOpt, Table::TableOption tabOpt,
+Table openTable(const std::string& tableName, const TableLock& lockOpt, Table::TableOption tabOpt,
                 const TSMOption& tsmOpt) {
   // See if the table can be opened as such.
   if (Table::isReadable(tableName)) {
     return Table(tableName, lockOpt, tabOpt, tsmOpt);
   }
   // Try to find and open the last subtable by splitting at ::
-  std::pair<Table, String> t(findParentTable(tableName, lockOpt, tabOpt, tsmOpt));
+  std::pair<Table, std::string> t(findParentTable(tableName, lockOpt, tabOpt, tsmOpt));
   if (t.first.isNull()) {
     // Note that tableName was already tried to be opened at beginning.
     throw TableError("Table " + tableName + " does not exist");
@@ -62,13 +64,13 @@ Table openTable(const String& tableName, const TableLock& lockOpt, Table::TableO
   return t.first.keywordSet().asTable(t.second);
 }
 
-Table createTable(const String& tableName, const TableDesc& desc, Table::TableOption tabOpt,
+Table createTable(const std::string& tableName, const TableDesc& desc, Table::TableOption tabOpt,
                   Table::TableType tabType, const StorageOption& storageOption,
                   const Record& dmInfo, const TableLock& lockOptions, rownr_t nrrow,
                   bool initialize, Table::EndianFormat endian, const TSMOption& tsmOpt) {
   // Find and open the one but last subtable and get the name of the last one.
   // An empty name results in a Scratch table.
-  std::pair<Table, String> t;
+  std::pair<Table, std::string> t;
   if (!tableName.empty()) {
     t = findParentTable(tableName);
   }
@@ -85,7 +87,7 @@ Table createTable(const String& tableName, const TableDesc& desc, Table::TableOp
   }
 }
 
-Table createSubTable(Table& parent, const String& subName, const TableDesc& desc,
+Table createSubTable(Table& parent, const std::string& subName, const TableDesc& desc,
                      Table::TableOption tabOpt, const StorageOption& storageOption,
                      const Record& dmInfo, const TableLock& lockOptions, rownr_t nrrow,
                      bool initialize, Table::EndianFormat endian, const TSMOption& tsmOpt) {
@@ -112,20 +114,20 @@ Table createSubTable(Table& parent, const String& subName, const TableDesc& desc
   return subtab;
 }
 
-bool canDeleteTable(const String& tableName, bool checkSubTables) {
-  String message;
+bool canDeleteTable(const std::string& tableName, bool checkSubTables) {
+  std::string message;
   return canDeleteTable(message, tableName, checkSubTables);
 }
 
-bool canDeleteTable(String& message, const String& tableName, bool checkSubTables,
+bool canDeleteTable(std::string& message, const std::string& tableName, bool checkSubTables,
                     bool splitColons) {
   if (splitColons) {
-    std::pair<Table, String> t = findParentTable(tableName);
+    std::pair<Table, std::string> t = findParentTable(tableName);
     if (!t.first.isNull()) {
       return canDeleteSubTable(message, t.first, t.second, checkSubTables);
     }
   }
-  String tabName = Path(tableName).absoluteName();
+  std::string tabName = Path(tableName).absoluteName();
   if (!Table::isWritable(tabName)) {
     message = "table is not writable";
     return false;
@@ -146,16 +148,16 @@ bool canDeleteTable(String& message, const String& tableName, bool checkSubTable
   return true;
 }
 
-bool canDeleteSubTable(String& message, const Table& parent, const String& subtableName,
+bool canDeleteSubTable(std::string& message, const Table& parent, const std::string& subtableName,
                        bool checkSubTables) {
   // Get the full table name of the subtable.
   // Note: the temporary Table object is deleted before canDeleteTable.
   // Otherwise isOpened() used internally would be true.
-  const String fullName(parent.keywordSet().asTable(subtableName).tableName());
+  const std::string fullName(parent.keywordSet().asTable(subtableName).tableName());
   return canDeleteTable(message, fullName, checkSubTables, false);
 }
 
-void deleteTable(const String& tableName, bool checkSubTables) {
+void deleteTable(const std::string& tableName, bool checkSubTables) {
   // Check that the name is not empty, because making it absolute results in /
   if (tableName.empty()) {
     throw TableError("Empty string provided for tableName; will not attempt delete.");
@@ -163,23 +165,23 @@ void deleteTable(const String& tableName, bool checkSubTables) {
   // See if the name represents a table.
   if (!Table::isReadable(tableName)) {
     // See if the name contains subtable names using ::
-    std::pair<Table, String> t = findParentTable(tableName);
+    std::pair<Table, std::string> t = findParentTable(tableName);
     if (!t.first.isNull()) {
       deleteSubTable(t.first, t.second, checkSubTables);
       return;
     }
   }
   // Delete the table (which fails if it is not a table or still in use).
-  String tabName = Path(tableName).absoluteName();
-  String message;
+  std::string tabName = Path(tableName).absoluteName();
+  std::string message;
   if (!canDeleteTable(message, tabName, checkSubTables)) {
     throw(TableError("Table " + tabName + " cannot be deleted: " + message));
   }
   Table table(tabName, Table::Delete);
 }
 
-void deleteSubTable(Table& parent, const String& subtableName, bool checkSubTables) {
-  String message;
+void deleteSubTable(Table& parent, const std::string& subtableName, bool checkSubTables) {
+  std::string message;
   if (!canDeleteSubTable(message, parent, subtableName, checkSubTables)) {
     throw(TableError("Subtable " + subtableName + " in " + parent.tableName() +
                      " cannot be deleted: " + message));
@@ -197,10 +199,10 @@ void deleteSubTable(Table& parent, const String& subtableName, bool checkSubTabl
 }
 
 // # The logic is similar to that in Table::open.
-rownr_t getLayout(TableDesc& desc, const String& tableName) {
+rownr_t getLayout(TableDesc& desc, const std::string& tableName) {
   rownr_t nrow;
   unsigned int format;
-  String tp;
+  std::string tp;
   AipsIO ios(Table::fileName(getFullName(tableName)));
   unsigned int version = ios.getstart("Table");
   if (version > 3) {
@@ -229,14 +231,14 @@ rownr_t getLayout(TableDesc& desc, const String& tableName) {
   return nrow;
 }
 
-TableInfo tableInfo(const String& tableName) {
+TableInfo tableInfo(const std::string& tableName) {
   return BaseTable::tableInfo(getFullName(tableName));
 }
 
-String getFullName(const String& tableName) {
+std::string getFullName(const std::string& tableName) {
   // See if a subtable is given using ::.
-  String tabName;
-  std::pair<Table, String> t = findParentTable(tableName);
+  std::string tabName;
+  std::pair<Table, std::string> t = findParentTable(tableName);
   if (t.first.isNull()) {
     tabName = Path(tableName).absoluteName();
   } else {
@@ -246,15 +248,15 @@ String getFullName(const String& tableName) {
 }
 
 // Return Table and name of last part.
-std::pair<Table, String> findParentTable(const String& fullName, const TableLock& lockOpt,
+std::pair<Table, std::string> findParentTable(const std::string& fullName, const TableLock& lockOpt,
                                          Table::TableOption tabOpt, const TSMOption& tsmOpt) {
   Table tab;
-  String lastPart, msg;
+  std::string lastPart, msg;
   // Split the name on :: to get the main and subtable names.
-  const Vector<String> names = stringToVector(fullName, std::regex("::"));
+  const Vector<std::string> names = stringToVector(fullName, std::regex("::"));
   AlwaysAssert(!names.empty(), AipsError);
   // Check that no empty parts are given.
-  if (anyEQ(names, String())) {
+  if (anyEQ(names, std::string())) {
     msg = "empty name part given";
   } else if (names.size() > 1) {
     // Subtable given; check if previous parts exist.

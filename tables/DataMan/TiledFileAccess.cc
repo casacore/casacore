@@ -33,9 +33,11 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/OS/HostInfo.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TiledFileAccess::TiledFileAccess(const String& fileName, int64_t fileOffset, const IPosition& shape,
+TiledFileAccess::TiledFileAccess(const std::string& fileName, int64_t fileOffset, const IPosition& shape,
                                  const IPosition& tileShape, DataType dataType,
                                  const TSMOption& tsmOpt, bool writable)
     : itsCube(nullptr), itsTSM(nullptr), itsWritable(writable), itsDataType(dataType) {
@@ -44,7 +46,7 @@ TiledFileAccess::TiledFileAccess(const String& fileName, int64_t fileOffset, con
   itsCube = itsTSM->makeTSMCube(itsTSM->file(), shape, tileShape, Record(), fileOffset);
 }
 
-TiledFileAccess::TiledFileAccess(const String& fileName, int64_t fileOffset, const IPosition& shape,
+TiledFileAccess::TiledFileAccess(const std::string& fileName, int64_t fileOffset, const IPosition& shape,
                                  const IPosition& tileShape, DataType dataType,
                                  const TSMOption& tsmOpt, bool writable, bool bigEndian)
     : itsCube(nullptr), itsTSM(nullptr), itsWritable(writable), itsDataType(dataType) {

@@ -32,6 +32,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 RegionHandler::~RegionHandler() {}
@@ -42,31 +44,31 @@ void RegionHandler::setObjectPtr(void*) {}
 
 bool RegionHandler::canDefineRegion() const { return false; }
 
-void RegionHandler::setDefaultMask(const String&) {
+void RegionHandler::setDefaultMask(const std::string&) {
   throw AipsError(
       "RegionHandler::setDefaultMask"
       " cannot be used for this image type");
 }
 
-String RegionHandler::getDefaultMask() const { return ""; }
+std::string RegionHandler::getDefaultMask() const { return ""; }
 
-bool RegionHandler::defineRegion(const String&, const ImageRegion&, RegionHandler::GroupType,
+bool RegionHandler::defineRegion(const std::string&, const ImageRegion&, RegionHandler::GroupType,
                                  bool) {
   throw AipsError(
       "RegionHandler::defineRegion"
       " cannot be used for this image type");
 }
 
-bool RegionHandler::hasRegion(const String&, RegionHandler::GroupType) const { return false; }
+bool RegionHandler::hasRegion(const std::string&, RegionHandler::GroupType) const { return false; }
 
-bool RegionHandler::renameRegion(const String&, const String&, RegionHandler::GroupType, bool) {
+bool RegionHandler::renameRegion(const std::string&, const std::string&, RegionHandler::GroupType, bool) {
   throw AipsError(
       "RegionHandler::renameRegion"
       " cannot be used for this image type");
   return false;
 }
 
-bool RegionHandler::removeRegion(const String&, RegionHandler::GroupType, bool throwIfUnknown) {
+bool RegionHandler::removeRegion(const std::string&, RegionHandler::GroupType, bool throwIfUnknown) {
   if (throwIfUnknown) {
     throw AipsError(
         "RegionHandler::removeRegion"
@@ -75,11 +77,11 @@ bool RegionHandler::removeRegion(const String&, RegionHandler::GroupType, bool t
   return false;
 }
 
-Vector<String> RegionHandler::regionNames(RegionHandler::GroupType) const {
-  return Vector<String>();
+Vector<std::string> RegionHandler::regionNames(RegionHandler::GroupType) const {
+  return Vector<std::string>();
 }
 
-ImageRegion* RegionHandler::getRegion(const String&, RegionHandler::GroupType,
+ImageRegion* RegionHandler::getRegion(const std::string&, RegionHandler::GroupType,
                                       bool throwIfUnknown) const {
   if (throwIfUnknown) {
     throw AipsError(
@@ -89,25 +91,25 @@ ImageRegion* RegionHandler::getRegion(const String&, RegionHandler::GroupType,
   return nullptr;
 }
 
-ImageRegion RegionHandler::makeMask(const LatticeBase&, const String&) {
+ImageRegion RegionHandler::makeMask(const LatticeBase&, const std::string&) {
   throw(
       AipsError("RegionHandler::makeMask - "
                 "cannot create mask for virtual image"));
   return ImageRegion();
 }
 
-String RegionHandler::makeUniqueRegionName(const std::string& rootName,
+std::string RegionHandler::makeUniqueRegionName(const std::string& rootName,
                                            unsigned int startNumber) const {
   while (true) {
     std::ostringstream oss;
     oss << startNumber;
-    String name = rootName + oss.str();
+    std::string name = rootName + oss.str();
     if (!hasRegion(name, RegionHandler::Any)) {
       return name;
     }
     startNumber++;
   }
-  return String();
+  return std::string();
 }
 
 }  // namespace casacore

@@ -31,9 +31,11 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-RODataManAccessor::RODataManAccessor(const Table& table, const String& name, bool byColumn)
+RODataManAccessor::RODataManAccessor(const Table& table, const std::string& name, bool byColumn)
     : itsDataManager(nullptr) {
   itsDataManager = table.findDataManager(name, byColumn);
 }

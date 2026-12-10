@@ -26,6 +26,8 @@
 // # Includes
 #include <casacore/tables/Tables/ScalarColumn.h>
 
+#include <string>
+
 // # Instantiate extern templates for often used types.
 namespace casacore {
 template class ScalarColumn<bool>;
@@ -39,5 +41,5 @@ template class ScalarColumn<float>;
 template class ScalarColumn<double>;
 template class ScalarColumn<Complex>;
 template class ScalarColumn<DComplex>;
-template class ScalarColumn<String>;
+template class ScalarColumn<std::string>;
 }  // namespace casacore

@@ -35,6 +35,8 @@
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/tables/Tables/TableRecord.h>
 
+#include <string>
+
 // # Forward Declarations
 #include <casacore/casa/iosfwd.h>
 
@@ -139,16 +141,16 @@ class PagedImage : public ImageInterface<T> {
   // Construct a new Image from shape and coordinate information. Table
   // will be stored in the named file.
   PagedImage(const TiledShape& mapShape, const CoordinateSystem& coordinateInfo,
-             const String& nameOfNewFile, unsigned int rowNumber = 0);
+             const std::string& nameOfNewFile, unsigned int rowNumber = 0);
 
   // Construct a new Image from shape and coordinate information. Table
   // will be stored in the named file.
   // The lock options may be specified
   // <group>
   PagedImage(const TiledShape& mapShape, const CoordinateSystem& coordinateInfo,
-             const String& nameOfNewFile, TableLock::LockOption, unsigned int rowNumber = 0);
+             const std::string& nameOfNewFile, TableLock::LockOption, unsigned int rowNumber = 0);
   PagedImage(const TiledShape& mapShape, const CoordinateSystem& coordinateInfo,
-             const String& nameOfNewFile, const TableLock& lockOptions, unsigned int rowNumber = 0);
+             const std::string& nameOfNewFile, const TableLock& lockOptions, unsigned int rowNumber = 0);
   // </group>
 
   // Reconstruct an image from a pre-existing file.
@@ -157,15 +159,15 @@ class PagedImage : public ImageInterface<T> {
 
   // Reconstruct an image from a pre-existing file.
   // By default the default pixelmask (if available) is used.
-  explicit PagedImage(const String& filename, MaskSpecifier = MaskSpecifier(),
+  explicit PagedImage(const std::string& filename, MaskSpecifier = MaskSpecifier(),
                       unsigned int rowNumber = 0);
 
   // Reconstruct an image from a pre-existing file with Locking.
   // By default the default pixelmask (if available) is used.
   // <group>
-  PagedImage(const String& filename, TableLock::LockOption, MaskSpecifier = MaskSpecifier(),
+  PagedImage(const std::string& filename, TableLock::LockOption, MaskSpecifier = MaskSpecifier(),
              unsigned int rowNumber = 0);
-  PagedImage(const String& filename, const TableLock& lockOptions, MaskSpecifier = MaskSpecifier(),
+  PagedImage(const std::string& filename, const TableLock& lockOptions, MaskSpecifier = MaskSpecifier(),
              unsigned int rowNumber = 0);
   // </group>
 
@@ -181,10 +183,10 @@ class PagedImage : public ImageInterface<T> {
   virtual ImageInterface<T>* cloneII() const;
 
   // Return the name of this derived class.
-  static String className() { return "PagedImage"; }
+  static std::string className() { return "PagedImage"; }
 
   // Get the image type (returns name of this derived class).
-  virtual String imageType() const;
+  virtual std::string imageType() const;
 
   // A PagedImage is always persistent.
   virtual bool isPersistent() const;
@@ -215,7 +217,7 @@ class PagedImage : public ImageInterface<T> {
   // the name as a keyword.
   // If the given regionName is the empty string,
   // the default pixelmask is unset.
-  virtual void setDefaultMask(const String& maskName);
+  virtual void setDefaultMask(const std::string& maskName);
 
   // Use the mask as specified.
   // If a mask was already in use, it is replaced by the new one.
@@ -224,11 +226,11 @@ class PagedImage : public ImageInterface<T> {
   // Function to change the name of the Table file on disk.
   // PagedImage is given a file name at construction time.  You may change
   // that name here.
-  void rename(const String& newName);
+  void rename(const std::string& newName);
 
   // Return the current Table name. By default this includes the full path.
   // the path preceding the file name can be stripped off on request.
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // Return the current TableColumn row number.
   unsigned int rowNumber() const;
@@ -308,7 +310,7 @@ class PagedImage : public ImageInterface<T> {
   // (which can be Any).
   // If a mask removed is the default mask, the image gets unmasked.
   // <br>Optionally an exception is thrown if the region does not exist.
-  virtual void removeRegion(const String& name, RegionHandler::GroupType = RegionHandler::Any,
+  virtual void removeRegion(const std::string& name, RegionHandler::GroupType = RegionHandler::Any,
                             bool throwIfUnknown = true);
 
   // This is the implementation of the letter for the envelope Iterator
@@ -392,11 +394,11 @@ class PagedImage : public ImageInterface<T> {
   void reopenRW();
   void setTableType();
   void applyMaskSpecifier(const MaskSpecifier&);
-  void applyMask(const String& maskName);
+  void applyMask(const std::string& maskName);
   void makePagedImage(const TiledShape& mapShape, const CoordinateSystem& coordinateInfo,
-                      const String& nameOfNewFile, const TableLock& lockOptions,
+                      const std::string& nameOfNewFile, const TableLock& lockOptions,
                       unsigned int rowNumber);
-  void makePagedImage(const String& filename, const TableLock& lockOptions, const MaskSpecifier&,
+  void makePagedImage(const std::string& filename, const TableLock& lockOptions, const MaskSpecifier&,
                       unsigned int rowNumber);
 
   const Table& table() const { return const_cast<PagedImage<T>*>(this)->table(); }
@@ -429,7 +431,7 @@ class PagedImage : public ImageInterface<T> {
 //  <src>fileName</src>.  If the file doesn't appear to be a Table or cannot
 //  be opened, TpOther is returned.
 //  <group name="pixeltype")
-DataType imagePixelType(const String& fileName);
+DataType imagePixelType(const std::string& fileName);
 // </group>
 
 // # Declare extern templates for often used types.

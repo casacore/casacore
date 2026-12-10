@@ -29,6 +29,7 @@
 
 #include <unistd.h>                // needed for unlink
 #include <errno.h>                 // needed for errno
+#include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -37,7 +38,7 @@ SymLink::SymLink() : File() {}
 
 SymLink::SymLink(const Path& name) : File(name) { checkPath(); }
 
-SymLink::SymLink(const String& name) : File(name) { checkPath(); }
+SymLink::SymLink(const std::string& name) : File(name) { checkPath(); }
 
 SymLink::SymLink(const File& name) : File(name) { checkPath(); }
 
@@ -113,7 +114,7 @@ void SymLink::move(const Path& target, bool overwrite) {
   remove();
 }
 
-String SymLink::getSymLink() const {
+std::string SymLink::getSymLink() const {
   // Create a buffer for readlink.
   char buf[2048];
   int length;
@@ -123,7 +124,7 @@ String SymLink::getSymLink() const {
   if (length <= 0) {
     throw(AipsError("SymLink: " + path().expandedName() + " does not exist"));
   }
-  return String(buf, length);
+  return std::string(buf, length);
 }
 
 Path SymLink::readSymLink() const {

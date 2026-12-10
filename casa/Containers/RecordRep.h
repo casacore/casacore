@@ -32,12 +32,13 @@
 #include <casacore/casa/Containers/RecordDesc.h>
 #include <casacore/casa/Containers/RecordInterface.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class AipsIO;
 class IPosition;
-class String;
 
 // <summary>
 // The representation of a  Record
@@ -112,10 +113,10 @@ class RecordRep {
   virtual ~RecordRep();
 
   // Get the comment for this field.
-  const String& comment(int whichField) const;
+  const std::string& comment(int whichField) const;
 
   // Set the comment for this field.
-  void setComment(int whichField, const String& comment);
+  void setComment(int whichField, const std::string& comment);
 
   // Describes the current structure of this Record.
   const RecordDesc& description() const;
@@ -148,15 +149,15 @@ class RecordRep {
   void removeField(int whichField);
 
   // Rename the given field.
-  void renameField(const String& newName, int whichField);
+  void renameField(const std::string& newName, int whichField);
 
   // Add a field with the given name and value to the record.
   // The data type of the field is determined by the data type of the value.
   // For arrays it is possible to define if the shape is fixed.
   // <group>
-  void addDataField(const String& name, DataType type, const IPosition& shape, bool fixedShape,
+  void addDataField(const std::string& name, DataType type, const IPosition& shape, bool fixedShape,
                     const void* data);
-  void addField(const String& name, const Record& value, RecordInterface::RecordType type);
+  void addField(const std::string& name, const Record& value, RecordInterface::RecordType type);
   // </group>
 
   // Define a value for the given field.
@@ -188,7 +189,7 @@ class RecordRep {
   // correct field.
   // <group>
   void* get_pointer(int whichField, DataType type) const;
-  void* get_pointer(int whichField, DataType type, const String& recordType) const;
+  void* get_pointer(int whichField, DataType type, const std::string& recordType) const;
   // </group>
 
   // Merge a field from another record into this record.
@@ -201,7 +202,7 @@ class RecordRep {
   // Print the contents of the record.
   // Only the first <src>maxNrValues</src> of an array will be printed.
   // A value < 0 means the entire array.
-  void print(std::ostream&, int maxNrValues = 25, const String& indent = "") const;
+  void print(std::ostream&, int maxNrValues = 25, const std::string& indent = "") const;
 
  protected:
   // Utility functions to avoid code duplication in the public member
@@ -212,7 +213,7 @@ class RecordRep {
   // </group>
 
   // Get the field number for a given name.
-  virtual int fieldNumber(const String& name) const;
+  virtual int fieldNumber(const std::string& name) const;
 
   // Add the data pointer to the data block.
   // The block is extended when needed.
@@ -224,10 +225,10 @@ class RecordRep {
   // Check if the shape of the data array matches the shape of a
   // fixed-shaped array in the description.
   void checkShape(DataType type, const IPosition& shape, const void* value,
-                  const String& fieldName);
+                  const std::string& fieldName);
 
   // Add a field to the description.
-  virtual void addFieldToDesc(const String& name, DataType type, const IPosition& shape,
+  virtual void addFieldToDesc(const std::string& name, DataType type, const IPosition& shape,
                               bool fixedShape);
 
   // Remove a data field.
@@ -250,7 +251,7 @@ class RecordRep {
 
   // Print a data field.
   // This can only handle scalars and arrays.
-  void printDataField(std::ostream& os, DataType type, const String& indent, int maxNrValues,
+  void printDataField(std::ostream& os, DataType type, const std::string& indent, int maxNrValues,
                       const void* ptr) const;
 
   // Put a data field.
@@ -291,13 +292,13 @@ class RecordRep {
 
 inline const RecordDesc& RecordRep::description() const { return desc_p; }
 
-inline const String& RecordRep::comment(int whichField) const { return desc_p.comment(whichField); }
+inline const std::string& RecordRep::comment(int whichField) const { return desc_p.comment(whichField); }
 
-inline void RecordRep::setComment(int whichField, const String& comment) {
+inline void RecordRep::setComment(int whichField, const std::string& comment) {
   desc_p.setComment(whichField, comment);
 }
 
-inline void RecordRep::renameField(const String& newName, int whichField) {
+inline void RecordRep::renameField(const std::string& newName, int whichField) {
   desc_p.renameField(newName, whichField);
 }
 

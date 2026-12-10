@@ -64,6 +64,7 @@ extern "C" {  // missing in system include file
 #include <unistd.h>                // needed for rmdir, unlink
 #include <sys/stat.h>              // needed for mkdir
 #include <errno.h>                 // needed for errno
+#include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 
 // Shouldn't be needed, but is needed to get rename under linux. The
@@ -78,7 +79,7 @@ Directory::Directory()
 
 Directory::Directory(const Path& name) : File(name) { checkPath(); }
 
-Directory::Directory(const String& name) : File(name) { checkPath(); }
+Directory::Directory(const std::string& name) : File(name) { checkPath(); }
 
 Directory::Directory(const File& name) : File(name) { checkPath(); }
 
@@ -134,7 +135,7 @@ unsigned int Directory::nEntries() const {
 bool Directory::isEmpty() const {
   DirectoryIterator iter(*this);
   while (!iter.pastEnd()) {
-    String nm(iter.name());
+    std::string nm(iter.name());
     if (!nm.starts_with(".nfs")) {
       ///        cout <<"iter at "<<iter.name()<<endl;
       return false;
@@ -259,7 +260,7 @@ void Directory::copy(const Path& target, bool overwrite, bool setUserWritePermis
   // do it ourselves.
   copyRecursive(targetName.expandedName());
 #else
-  String command("cp -r '");
+  std::string command("cp -r '");
   command += itsFile.path().expandedName() + "' '" + targetName.expandedName() + "'";
   int result = system(command.c_str());
   if (result != 0) {
@@ -280,7 +281,7 @@ void Directory::copy(const Path& target, bool overwrite, bool setUserWritePermis
 #endif
 }
 
-void Directory::copyRecursive(const String& target) const {
+void Directory::copyRecursive(const std::string& target) const {
   // First create the directory.
   Directory dir(target);
   dir.create(true);
@@ -288,7 +289,7 @@ void Directory::copyRecursive(const String& target) const {
   DirectoryIterator iter(*this);
   while (!iter.pastEnd()) {
     File file = iter.file();
-    String outName = target + '/' + file.path().baseName();
+    std::string outName = target + '/' + file.path().baseName();
     if (file.isDirectory(false)) {
       Directory(file).copyRecursive(outName);
     } else {
@@ -342,16 +343,16 @@ void Directory::move(const Path& target, bool overwrite) {
   removeRecursive();
 }
 
-// Vector<String> Directory::find (const String& fileName,
+// Vector<std::string> Directory::find (const String& fileName,
 // 				Bool followSymLinks) const
 // {
 // //#//    return find ('^' + Regex::fromString (fileName) + '$', followSymLinks);
 //     return find (Regex (Regex::fromString (fileName)), followSymLinks);
 // }
 
-Vector<String> Directory::find(const Regex& regexp, bool followSymLinks, bool recursive) const {
+Vector<std::string> Directory::find(const Regex& regexp, bool followSymLinks, bool recursive) const {
   DirectoryIterator iter(*this);
-  Vector<String> myentries(10);
+  Vector<std::string> myentries(10);
   unsigned int count = 0;
   while (!iter.pastEnd()) {
     // #//        if (iter.name().contains (regexp)) {
@@ -375,8 +376,8 @@ Vector<String> Directory::find(const Regex& regexp, bool followSymLinks, bool re
       File file = iter.file();
       if (file.isDirectory(followSymLinks)) {
         Directory subdir = file;
-        Vector<String> subentries = subdir.find(regexp);
-        String basename = iter.name() + "/";
+        Vector<std::string> subentries = subdir.find(regexp);
+        std::string basename = iter.name() + "/";
         subentries = basename + subentries;
         unsigned int oldsize = myentries.nelements();
         myentries.resize(oldsize + subentries.nelements(), true);
@@ -388,14 +389,14 @@ Vector<String> Directory::find(const Regex& regexp, bool followSymLinks, bool re
   return myentries;
 }
 
-Vector<String> Directory::shellExpand(const Vector<String>& files, bool stripPath)
+Vector<std::string> Directory::shellExpand(const Vector<std::string>& files, bool stripPath)
 //
 // Take a list of potentially wild-carded file names, and expand
 // them into (optional) absolute path and name.  Some more development
 // needed to expand the path as well, if there are any wild cards in that.
 //
 {
-  Vector<String> expInNames;
+  Vector<std::string> expInNames;
   unsigned int nExpInNames = 0;
   unsigned int k = 0;
   Regex exp;
@@ -411,13 +412,13 @@ Vector<String> Directory::shellExpand(const Vector<String>& files, bool stripPat
     try {
       exp = Regex::fromPattern(path.baseName());
     } catch (invalid_argument& x) {
-      String msg = String("Error parsing file pattern ") + files(i);
+      std::string msg = std::string("Error parsing file pattern ") + files(i);
       throw(AipsError(msg));
     }
 
     // Find all the matched files
 
-    Vector<String> expFiles = dir.find(exp, true, false);
+    Vector<std::string> expFiles = dir.find(exp, true, false);
     nExpInNames += expFiles.nelements();
     expInNames.resize(nExpInNames, true);
 

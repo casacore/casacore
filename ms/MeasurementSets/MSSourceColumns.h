@@ -46,6 +46,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class MSSource;
@@ -97,13 +99,13 @@ class MSSourceColumns {
   // Access to required columns
   // <group>
   ScalarColumn<int>& calibrationGroup() { return calibrationGroup_p; }
-  ScalarColumn<String>& code() { return code_p; }
+  ScalarColumn<std::string>& code() { return code_p; }
   ArrayColumn<double>& direction() { return direction_p; }
   ArrayQuantColumn<double>& directionQuant() { return directionQuant_p; }
   ScalarMeasColumn<MDirection>& directionMeas() { return directionMeas_p; }
   ScalarColumn<double>& interval() { return interval_p; }
   ScalarQuantColumn<double>& intervalQuant() { return intervalQuant_p; }
-  ScalarColumn<String>& name() { return name_p; }
+  ScalarColumn<std::string>& name() { return name_p; }
   ScalarColumn<int>& numLines() { return numLines_p; }
   ArrayColumn<double>& properMotion() { return properMotion_p; }
   ArrayQuantColumn<double>& properMotionQuant() { return properMotionQuant_p; }
@@ -127,19 +129,19 @@ class MSSourceColumns {
   ArrayColumn<double>& sysvel() { return sysvel_p; }
   ArrayQuantColumn<double>& sysvelQuant() { return sysvelQuant_p; }
   ArrayMeasColumn<MRadialVelocity>& sysvelMeas() { return sysvelMeas_p; }
-  ArrayColumn<String>& transition() { return transition_p; }
+  ArrayColumn<std::string>& transition() { return transition_p; }
   // </group>
 
   // Const access to required columns
   // <group>
   const ScalarColumn<int>& calibrationGroup() const { return calibrationGroup_p; }
-  const ScalarColumn<String>& code() const { return code_p; }
+  const ScalarColumn<std::string>& code() const { return code_p; }
   const ArrayColumn<double>& direction() const { return direction_p; }
   const ArrayQuantColumn<double>& directionQuant() const { return directionQuant_p; }
   const ScalarMeasColumn<MDirection>& directionMeas() const { return directionMeas_p; }
   const ScalarColumn<double>& interval() const { return interval_p; }
   const ScalarQuantColumn<double>& intervalQuant() const { return intervalQuant_p; }
-  const ScalarColumn<String>& name() const { return name_p; }
+  const ScalarColumn<std::string>& name() const { return name_p; }
   const ScalarColumn<int>& numLines() const { return numLines_p; }
   const ArrayColumn<double>& properMotion() const { return properMotion_p; }
   const ArrayQuantColumn<double>& properMotionQuant() const { return properMotionQuant_p; }
@@ -163,7 +165,7 @@ class MSSourceColumns {
   const ArrayColumn<double>& sysvel() const { return sysvel_p; }
   const ArrayQuantColumn<double>& sysvelQuant() const { return sysvelQuant_p; }
   const ArrayMeasColumn<MRadialVelocity>& sysvelMeas() const { return sysvelMeas_p; }
-  const ArrayColumn<String>& transition() const { return transition_p; }
+  const ArrayColumn<std::string>& transition() const { return transition_p; }
   // </group>
 
   // Convenience function that returns the number of rows in any of the
@@ -223,10 +225,10 @@ class MSSourceColumns {
 
   // # required columns
   ScalarColumn<int> calibrationGroup_p;
-  ScalarColumn<String> code_p;
+  ScalarColumn<std::string> code_p;
   ArrayColumn<double> direction_p;
   ScalarColumn<double> interval_p;
-  ScalarColumn<String> name_p;
+  ScalarColumn<std::string> name_p;
   ScalarColumn<int> numLines_p;
   ArrayColumn<double> properMotion_p;
   ScalarColumn<int> sourceId_p;
@@ -238,7 +240,7 @@ class MSSourceColumns {
   ArrayColumn<double> restFrequency_p;
   ScalarColumn<TableRecord> sourceModel_p;
   ArrayColumn<double> sysvel_p;
-  ArrayColumn<String> transition_p;
+  ArrayColumn<std::string> transition_p;
 
   // # Access to Measure columns
   ScalarMeasColumn<MDirection> directionMeas_p;

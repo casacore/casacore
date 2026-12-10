@@ -30,6 +30,8 @@
 #include <casacore/tables/TaQL/ExprNodeUtil.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableParseJoin::TableParseJoin(TableParseQuery* parent)
@@ -54,8 +56,8 @@ int64_t TableParseJoin::findRow(const TableExprId& id) const {
   return itsLastJoinRow;
 }
 
-void TableParseJoin::addTable(int tabnr, const String& name, const Table& ftab,
-                              const String& shorthand, const std::vector<const Table*>& tempTables,
+void TableParseJoin::addTable(int tabnr, const std::string& name, const Table& ftab,
+                              const std::string& shorthand, const std::vector<const Table*>& tempTables,
                               const std::vector<TableParseQuery*>& stack) {
   // First add the table to the FROM tables in the parent which gives
   // the Table object.

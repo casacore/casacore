@@ -34,6 +34,7 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Quanta/Unit.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -114,7 +115,7 @@ class LELImageCoord : public LELLattCoord {
                                        const IPosition& shape) const;
 
   // The name of the class.
-  virtual String classname() const;
+  virtual std::string classname() const;
 
   // Check how the coordinates of this and that compare.
   // The return value tells how they compare.

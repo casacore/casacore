@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TSMCoordColumn::TSMCoordColumn(const TSMColumn& column, unsigned int axisNr)
@@ -116,7 +118,7 @@ IPosition TSMCoordColumn::shape(rownr_t rownr) {
     return IPosition(1, cubeShape(axisNr_p));
   }
   if (!hypercube->valueRecord().isDefined(columnName())) {
-    throw(DataManInvOper("TSMCoord: no array in row " + String(std::to_string(rownr)) +
+    throw(DataManInvOper("TSMCoord: no array in row " + std::string(std::to_string(rownr)) +
                          " of coordinate column " + columnName()));
   }
   return hypercube->valueRecord().shape(columnName());

@@ -43,6 +43,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // This program tests the TableRecord and TableRecordRep classes.
 // Its expected output is stored in tTableRecord.out and can be checked
 // using assay. This will also delete the temporary output file.
@@ -61,7 +63,7 @@ void check(const TableRecord&, int intValue, unsigned int nrField);
 // This function checks if a field name is correct.
 // A name has to be > 0 characters and start with an uppercase.
 // The extra argument should not be 10.
-bool nameCallBack(const String& name, DataType, const void* extraArgument, String& message) {
+bool nameCallBack(const std::string& name, DataType, const void* extraArgument, std::string& message) {
   if (name.length() < 1) {
     message = "length<1";
     return false;
@@ -85,9 +87,9 @@ bool nameCallBack(const String& name, DataType, const void* extraArgument, Strin
 // It checks if the value is correct after each define/assign.
 void doDefineAssign(const TableRecord& inrecord) {
   TableRecord record(inrecord);
-  RecordFieldPtr<Array<String>> rfstr2(record, "TpArrayString2");
-  RecordFieldPtr<Array<String>> rfstr3(record, "TpArrayString3");
-  Vector<String> vec;
+  RecordFieldPtr<Array<std::string>> rfstr2(record, "TpArrayString2");
+  RecordFieldPtr<Array<std::string>> rfstr3(record, "TpArrayString3");
+  Vector<std::string> vec;
   record.get(record.fieldNumber("TpArrayString2"), vec);
   AlwaysAssertExit(allEQ(vec, stringToVector("abcd,ghi,jklmn")));
   record.get(record.fieldNumber("TpArrayString3"), vec);
@@ -392,7 +394,7 @@ void doIt(bool doExcp) {
   RecordFieldPtr<double> doubleField(record, 6);
   RecordFieldPtr<Complex> complexField(record, 7);
   RecordFieldPtr<DComplex> dcomplexField(record, 8);
-  RecordFieldPtr<String> stringField(record, 9);
+  RecordFieldPtr<std::string> stringField(record, 9);
   //    RecordFieldPtr(TableRecord &record, uInt whichField);
   //    T &operator*()
   //    const T &operator*() const
@@ -419,7 +421,7 @@ void doIt(bool doExcp) {
   RecordFieldPtr<Array<double>> arraydoubleField(record, 16);
   RecordFieldPtr<Array<Complex>> arraycomplexField(record, 17);
   RecordFieldPtr<Array<DComplex>> arraydcomplexField(record, 18);
-  RecordFieldPtr<Array<String>> arraystringField(record, 19);
+  RecordFieldPtr<Array<std::string>> arraystringField(record, 19);
   arrayboolField.setComment("comment for TpArrayBool");
   *arrayboolField = true;
   *arrayucharField = 255;
@@ -496,9 +498,9 @@ void doIt(bool doExcp) {
   check(record, -1234566, 36);
   TableRecord savrec3(record);
   check(savrec3, -1234566, 36);
-  RecordFieldPtr<String> tpstring2(record, "TpString2");
-  RecordFieldPtr<String> tpstring3(record, "TpString3");
-  RecordFieldPtr<String> tpstring4(record, "TpString4");
+  RecordFieldPtr<std::string> tpstring2(record, "TpString2");
+  RecordFieldPtr<std::string> tpstring3(record, "TpString3");
+  RecordFieldPtr<std::string> tpstring4(record, "TpString4");
   record.removeField(record.fieldNumber("TpString3"));
   AlwaysAssertExit(tpstring2.isAttached());
   AlwaysAssertExit(tpstring4.isAttached());
@@ -572,7 +574,7 @@ void check(const TableRecord& record, int intValue, unsigned int nrField) {
   RORecordFieldPtr<double> doubleField(record, 6);
   RORecordFieldPtr<Complex> complexField(record, 7);
   RORecordFieldPtr<DComplex> dcomplexField(record, 8);
-  RORecordFieldPtr<String> stringField(record, 9);
+  RORecordFieldPtr<std::string> stringField(record, 9);
   //    RORecordFieldPtr(TableRecord &record, uInt whichField);
   //    const T &operator*() const {return *field_ptr_p;}
   AlwaysAssertExit(boolField.comment() == "comment for TpBool");
@@ -596,7 +598,7 @@ void check(const TableRecord& record, int intValue, unsigned int nrField) {
   double dv;
   Complex cv;
   DComplex dcv;
-  String strv;
+  std::string strv;
   //    TableRecord::get (T& value) const;
   record.get(22, bv);
   record.get(23, ucv);
@@ -639,7 +641,7 @@ void check(const TableRecord& record, int intValue, unsigned int nrField) {
   RORecordFieldPtr<Array<double>> doubleFieldA(record, 6);
   RORecordFieldPtr<Array<Complex>> complexFieldA(record, 7);
   RORecordFieldPtr<Array<DComplex>> dcomplexFieldA(record, 8);
-  RORecordFieldPtr<Array<String>> stringFieldA(record, 9);
+  RORecordFieldPtr<Array<std::string>> stringFieldA(record, 9);
   AlwaysAssertExit(allEQ(*boolFieldA, Vector<bool>(1, *boolField)));
   AlwaysAssertExit(allEQ(*ucharFieldA, Vector<unsigned char>(1, *ucharField)));
   AlwaysAssertExit(allEQ(*shortFieldA, Vector<short>(1, *shortField)));
@@ -649,7 +651,7 @@ void check(const TableRecord& record, int intValue, unsigned int nrField) {
   AlwaysAssertExit(allEQ(*doubleFieldA, Vector<double>(1, *doubleField)));
   AlwaysAssertExit(allEQ(*complexFieldA, Vector<Complex>(1, *complexField)));
   AlwaysAssertExit(allEQ(*dcomplexFieldA, Vector<DComplex>(1, *dcomplexField)));
-  AlwaysAssertExit(allEQ(*stringFieldA, Vector<String>(1, *stringField)));
+  AlwaysAssertExit(allEQ(*stringFieldA, Vector<std::string>(1, *stringField)));
 
   // Array fields
   RORecordFieldPtr<Array<bool>> arrayboolField(record, 10);
@@ -661,7 +663,7 @@ void check(const TableRecord& record, int intValue, unsigned int nrField) {
   RORecordFieldPtr<Array<double>> arraydoubleField(record, 16);
   RORecordFieldPtr<Array<Complex>> arraycomplexField(record, 17);
   RORecordFieldPtr<Array<DComplex>> arraydcomplexField(record, 18);
-  RORecordFieldPtr<Array<String>> arraystringField(record, 19);
+  RORecordFieldPtr<Array<std::string>> arraystringField(record, 19);
   AlwaysAssertExit(arrayboolField.comment() == "comment for TpArrayBool");
   AlwaysAssertExit(allEQ(*arrayboolField, *boolField));
   AlwaysAssertExit(allEQ(*arrayucharField, *ucharField));
@@ -795,13 +797,13 @@ void testTable(bool doExcp) {
   td3.rwKeywordSet().define("key1", keyvalue1);
 
   // Add a hypercolumn
-  Vector<String> dcnames(2);
+  Vector<std::string> dcnames(2);
   dcnames[0] = "dcol1";
   dcnames[1] = "dcol2";
-  Vector<String> ccnames(2);
+  Vector<std::string> ccnames(2);
   ccnames[0] = "col1";
   ccnames[1] = "col2";
-  Vector<String> icnames(2);
+  Vector<std::string> icnames(2);
   icnames[0] = "icol1";
   icnames[1] = "icol2";
   td3.defineHypercolumn("hc1", 2, dcnames, ccnames, icnames);
@@ -811,7 +813,7 @@ void testTable(bool doExcp) {
 
   // Convert back to TableDesc
   TableDesc td4;
-  String msg;
+  std::string msg;
   TableProxy::makeTableDesc(rec5, td4, msg);
 
   // Check that the number of columns is equal
@@ -823,9 +825,9 @@ void testTable(bool doExcp) {
   }
 
   // Check that the hypercolumn definition is copied
-  Vector<String> dcresult;
-  Vector<String> ccresult;
-  Vector<String> icresult;
+  Vector<std::string> dcresult;
+  Vector<std::string> ccresult;
+  Vector<std::string> icresult;
   unsigned int dim = td4.hypercolumnDesc("hc1", dcresult, ccresult, icresult);
 
   AlwaysAssertExit(dim == 2);

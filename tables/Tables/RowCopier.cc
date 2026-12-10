@@ -33,6 +33,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // this class is used internally by RowCopier and is what really does the work.
@@ -44,7 +46,7 @@ class ColumnHolder {
   // # The following constructors and operator don't seem to be useful
   ColumnHolder(const ColumnHolder &other) = delete;
   ColumnHolder &operator=(const ColumnHolder &other) = delete;
-  void attach(const String &outCol, const String &inCol);
+  void attach(const std::string &outCol, const std::string &inCol);
   bool copy(rownr_t toRow, rownr_t fromRow);
 
  private:
@@ -68,7 +70,7 @@ ColumnHolder::~ColumnHolder() {
   }
 }
 
-void ColumnHolder::attach(const String &outCol, const String &inCol) {
+void ColumnHolder::attach(const std::string &outCol, const std::string &inCol) {
   if (!out.tableDesc().isColumn(outCol) || !in.tableDesc().isColumn(inCol)) {
     throw(TableError("RowCopier: " + inCol + " or " + outCol + " is not a column"));
   }
@@ -113,7 +115,7 @@ RowCopier::RowCopier(Table &out, const Table &in) {
   columns_p = std::make_shared<ColumnHolder>(out, in);
   for (unsigned int i = 0; i < out.tableDesc().ncolumn(); i++) {
     TableColumn outCol(out, i);
-    String name(outCol.columnDesc().name());
+    std::string name(outCol.columnDesc().name());
     if (in.tableDesc().isColumn(name)) {
       TableColumn inCol(in, name);
       columns_p->attach(name, inCol.columnDesc().name());
@@ -121,8 +123,8 @@ RowCopier::RowCopier(Table &out, const Table &in) {
   }
 }
 
-RowCopier::RowCopier(Table &out, const Table &in, const Vector<String> &outNames,
-                     const Vector<String> &inNames) {
+RowCopier::RowCopier(Table &out, const Table &in, const Vector<std::string> &outNames,
+                     const Vector<std::string> &inNames) {
   if (!out.isWritable()) {
     throw(TableError("RowCopier: output table must be writable"));
   }

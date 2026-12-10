@@ -37,6 +37,8 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // LELFunctionFloat
@@ -450,7 +452,7 @@ bool LELFunctionFloat::prepareScalarExpr() {
   return false;
 }
 
-String LELFunctionFloat::className() const { return String("LELFunctionFloat"); }
+std::string LELFunctionFloat::className() const { return std::string("LELFunctionFloat"); }
 
 bool LELFunctionFloat::lock(FileLocker::LockType type, unsigned int nattempts) {
   for (unsigned int i = 0; i < arg_p.nelements(); i++) {
@@ -996,7 +998,7 @@ bool LELFunctionDouble::prepareScalarExpr() {
   return false;
 }
 
-String LELFunctionDouble::className() const { return String("LELFunctionDouble"); }
+std::string LELFunctionDouble::className() const { return std::string("LELFunctionDouble"); }
 
 bool LELFunctionDouble::lock(FileLocker::LockType type, unsigned int nattempts) {
   for (unsigned int i = 0; i < arg_p.nelements(); i++) {
@@ -1249,7 +1251,7 @@ bool LELFunctionComplex::prepareScalarExpr() {
   return false;
 }
 
-String LELFunctionComplex::className() const { return String("LELFunctionComplex"); }
+std::string LELFunctionComplex::className() const { return std::string("LELFunctionComplex"); }
 
 bool LELFunctionComplex::lock(FileLocker::LockType type, unsigned int nattempts) {
   for (unsigned int i = 0; i < arg_p.nelements(); i++) {
@@ -1501,7 +1503,7 @@ bool LELFunctionDComplex::prepareScalarExpr() {
   return false;
 }
 
-String LELFunctionDComplex::className() const { return String("LELFunctionDComplex"); }
+std::string LELFunctionDComplex::className() const { return std::string("LELFunctionDComplex"); }
 
 bool LELFunctionDComplex::lock(FileLocker::LockType type, unsigned int nattempts) {
   for (unsigned int i = 0; i < arg_p.nelements(); i++) {
@@ -1899,7 +1901,7 @@ bool LELFunctionBool::prepareScalarExpr() {
   return false;
 }
 
-String LELFunctionBool::className() const { return String("LELFunctionBool"); }
+std::string LELFunctionBool::className() const { return std::string("LELFunctionBool"); }
 
 bool LELFunctionBool::lock(FileLocker::LockType type, unsigned int nattempts) {
   for (unsigned int i = 0; i < arg_p.nelements(); i++) {

@@ -55,6 +55,7 @@
 #include <casacore/casa/sstream.h>
 #include <vector>
 #include <list>
+#include <string>
 
 using namespace std;
 
@@ -78,7 +79,7 @@ ImageProxy::ImageProxy(LatticeBase* lattice)
   setup(lattice);
 }
 
-ImageProxy::ImageProxy(const String& name, const String& mask, const vector<ImageProxy>& images)
+ImageProxy::ImageProxy(const std::string& name, const std::string& mask, const vector<ImageProxy>& images)
     : itsImageFloat(nullptr),
       itsImageDouble(nullptr),
       itsImageComplex(nullptr),
@@ -93,8 +94,8 @@ ImageProxy::ImageProxy(const String& name, const String& mask, const vector<Imag
 }
 
 ImageProxy::ImageProxy(const ValueHolder& values, const ValueHolder& mask,
-                       const Record& coordinates, const String& fileName, bool overwrite,
-                       bool asHDF5, const String& maskName, const IPosition& tileShape)
+                       const Record& coordinates, const std::string& fileName, bool overwrite,
+                       bool asHDF5, const std::string& maskName, const IPosition& tileShape)
     : itsImageFloat(nullptr),
       itsImageDouble(nullptr),
       itsImageComplex(nullptr),
@@ -135,7 +136,7 @@ ImageProxy::ImageProxy(const ValueHolder& values, const ValueHolder& mask,
 }
 
 ImageProxy::ImageProxy(const IPosition& shape, const ValueHolder& value, const Record& coordinates,
-                       const String& fileName, bool overwrite, bool asHDF5, const String& maskName,
+                       const std::string& fileName, bool overwrite, bool asHDF5, const std::string& maskName,
                        const IPosition& tileShape, int)
     : itsImageFloat(nullptr),
       itsImageDouble(nullptr),
@@ -176,7 +177,7 @@ ImageProxy::ImageProxy(const IPosition& shape, const ValueHolder& value, const R
   }
 }
 
-ImageProxy::ImageProxy(const Vector<String>& names, int axis)
+ImageProxy::ImageProxy(const Vector<std::string>& names, int axis)
     : itsImageFloat(nullptr),
       itsImageDouble(nullptr),
       itsImageComplex(nullptr),
@@ -240,7 +241,7 @@ ImageProxy& ImageProxy::operator=(const ImageProxy& that) {
 
 ImageProxy::~ImageProxy() {}
 
-LatticeBase* ImageProxy::openImage(const String& name, const String& mask,
+LatticeBase* ImageProxy::openImage(const std::string& name, const std::string& mask,
                                    const vector<ImageProxy>& images) {
   MaskSpecifier maskSp;
   if (!mask.empty()) {
@@ -254,7 +255,7 @@ LatticeBase* ImageProxy::openImage(const String& name, const String& mask,
   for (unsigned int i = 0; i < images.size(); ++i) {
     tempNodes[i] = images[i].makeNode();
   }
-  String msg;
+  std::string msg;
   LatticeBase* lattice = nullptr;
   try {
     lattice = openImageOrExpr(name, maskSp, tempNodes);
@@ -268,7 +269,7 @@ LatticeBase* ImageProxy::openImage(const String& name, const String& mask,
   return lattice;
 }
 
-LatticeBase* ImageProxy::openImageOrExpr(const String& str, const MaskSpecifier& spec,
+LatticeBase* ImageProxy::openImageOrExpr(const std::string& str, const MaskSpecifier& spec,
                                          const Block<LatticeExprNode>& nodes) {
   LatticeBase* lattice = ImageOpener::openImage(str, spec);
   if (lattice == nullptr) {
@@ -308,8 +309,8 @@ LatticeExprNode ImageProxy::makeNode() const {
 
 template <typename T>
 void ImageProxy::makeImage(const Array<T>& array, const Array<bool>& mask, const IPosition& shape,
-                           const Record& coordinates, const String& name, bool asHDF5,
-                           const String& maskName, const IPosition& tileShape) {
+                           const Record& coordinates, const std::string& name, bool asHDF5,
+                           const std::string& maskName, const IPosition& tileShape) {
   // Get shape and check arguments.
   IPosition shp(shape);
   if (array.size() == 0) {
@@ -345,7 +346,7 @@ void ImageProxy::makeImage(const Array<T>& array, const Array<bool>& mask, const
   }
   // Create and put mask if needed.
   // Use default 'mask0' if a mask is given.
-  String mname(maskName);
+  std::string mname(maskName);
   if (mname.empty() && mask.size() > 0) {
     mname = "mask0";
   }
@@ -496,7 +497,7 @@ bool ImageProxy::isPersistent() const {
   return itsLattice->isPersistent();
 }
 
-String ImageProxy::name(bool stripPath) const {
+std::string ImageProxy::name(bool stripPath) const {
   checkNull();
   return itsLattice->name(stripPath);
 }
@@ -516,7 +517,7 @@ unsigned int ImageProxy::size() const {
   return itsLattice->shape().product();
 }
 
-String ImageProxy::dataType() const {
+std::string ImageProxy::dataType() const {
   checkNull();
   std::ostringstream ostr;
   ostr << itsLattice->dataType();
@@ -528,7 +529,7 @@ DataType ImageProxy::type() const {
   return itsLattice->dataType();
 }
 
-String ImageProxy::imageType() const {
+std::string ImageProxy::imageType() const {
   // LatticeBase does not have a fileType function or so.
   // So alas we have to use the one in the Image object.
   if (itsImageFloat) {
@@ -543,50 +544,50 @@ String ImageProxy::imageType() const {
   throw AipsError("ImageProxy does not contain an image object");
 }
 
-Vector<String> ImageProxy::attrGroupNames() const {
+Vector<std::string> ImageProxy::attrGroupNames() const {
   checkNull();
   return itsAttrHandler->groupNames();
 }
 
-void ImageProxy::createAttrGroup(const String& groupName) {
+void ImageProxy::createAttrGroup(const std::string& groupName) {
   checkNull();
   itsAttrHandler->createGroup(groupName);
 }
 
-Vector<String> ImageProxy::attrNames(const String& groupName) const {
+Vector<std::string> ImageProxy::attrNames(const std::string& groupName) const {
   checkNull();
   return itsAttrHandler->openGroup(groupName).attrNames();
 }
 
-unsigned int ImageProxy::attrNrows(const String& groupName) const {
+unsigned int ImageProxy::attrNrows(const std::string& groupName) const {
   checkNull();
   return itsAttrHandler->openGroup(groupName).nrows();
 }
 
-ValueHolder ImageProxy::getAttr(const String& groupName, const String& attrName,
+ValueHolder ImageProxy::getAttr(const std::string& groupName, const std::string& attrName,
                                 unsigned int rownr) const {
   checkNull();
   return itsAttrHandler->openGroup(groupName).getData(attrName, rownr);
 }
 
-Record ImageProxy::getAttrRow(const String& groupName, unsigned int rownr) const {
+Record ImageProxy::getAttrRow(const std::string& groupName, unsigned int rownr) const {
   checkNull();
   return itsAttrHandler->openGroup(groupName).getDataRow(rownr);
 }
 
-Vector<String> ImageProxy::getAttrUnit(const String& groupName, const String& attrName) const {
+Vector<std::string> ImageProxy::getAttrUnit(const std::string& groupName, const std::string& attrName) const {
   checkNull();
   return itsAttrHandler->openGroup(groupName).getUnit(attrName);
 }
 
-Vector<String> ImageProxy::getAttrMeas(const String& groupName, const String& attrName) const {
+Vector<std::string> ImageProxy::getAttrMeas(const std::string& groupName, const std::string& attrName) const {
   checkNull();
   return itsAttrHandler->openGroup(groupName).getMeasInfo(attrName);
 }
 
-void ImageProxy::putAttr(const String& groupName, const String& attrName, unsigned int rownr,
-                         const ValueHolder& value, const Vector<String>& units,
-                         const Vector<String>& measInfo) {
+void ImageProxy::putAttr(const std::string& groupName, const std::string& attrName, unsigned int rownr,
+                         const ValueHolder& value, const Vector<std::string>& units,
+                         const Vector<std::string>& measInfo) {
   checkNull();
   itsAttrHandler->openGroup(groupName).putData(attrName, rownr, value, units, measInfo);
 }
@@ -762,7 +763,7 @@ IPosition ImageProxy::adjustInc(const IPosition& inc, const IPosition& shp) {
   return res;
 }
 
-String ImageProxy::unit() const {
+std::string ImageProxy::unit() const {
   if (itsImageFloat) {
     return itsImageFloat->units().getName();
   } else if (itsImageDouble) {
@@ -852,7 +853,7 @@ Vector<double> ImageProxy::toPixel(const Vector<double>& world, bool reverseAxes
 
 Record ImageProxy::imageInfo() const {
   Record rec;
-  String error;
+  std::string error;
   imageInfoObject().toRecord(error, rec);
   return rec;
 }
@@ -887,11 +888,11 @@ Record ImageProxy::miscInfo() const {
   return Record(rec);
 }
 
-void ImageProxy::toFits(const String& fileName, bool overwrite, bool velocity, bool optical,
+void ImageProxy::toFits(const std::string& fileName, bool overwrite, bool velocity, bool optical,
                         int bitpix, double minpix, double maxpix) const {
   checkNull();
   bool ok = false;
-  String error("Currently only float images can be converted to FITS");
+  std::string error("Currently only float images can be converted to FITS");
   if (itsImageFloat) {
     ok = ImageFITSConverter::ImageToFITS(error, *itsImageFloat, fileName,
                                          HostInfo::memoryFree() / 1024, velocity, optical, bitpix,
@@ -902,7 +903,7 @@ void ImageProxy::toFits(const String& fileName, bool overwrite, bool velocity, b
   }
 }
 
-Vector<String> ImageProxy::history() const {
+Vector<std::string> ImageProxy::history() const {
   const LoggerHolder* logger;
   if (itsImageFloat) {
     logger = &itsImageFloat->logger();
@@ -919,16 +920,16 @@ Vector<String> ImageProxy::history() const {
   for (LoggerHolder::const_iterator iter = logger->begin(); iter != logger->end(); iter++) {
     l.push_back(iter->message());
   }
-  Vector<String> vec(l.size());
-  String* vecd = vec.data();
+  Vector<std::string> vec(l.size());
+  std::string* vecd = vec.data();
   for (list<string>::const_iterator iter = l.begin(); iter != l.end(); ++iter) {
     *vecd++ = *iter;
   }
   return vec;
 }
 
-void ImageProxy::saveAs(const String& fileName, bool overwrite, bool hdf5, bool copyMask,
-                        const String& newMaskName, const IPosition& newTileShape) const {
+void ImageProxy::saveAs(const std::string& fileName, bool overwrite, bool hdf5, bool copyMask,
+                        const std::string& newMaskName, const IPosition& newTileShape) const {
   if (!overwrite) {
     File file(fileName);
     if (file.exists()) {
@@ -960,8 +961,8 @@ TiledShape ImageProxy::makeTiledShape(const IPosition& newTileShape, const IPosi
 }
 
 template <typename T>
-void ImageProxy::saveImage(const String& fileName, bool hdf5, bool copyMask,
-                           const String& newMaskName, const IPosition& newTileShape,
+void ImageProxy::saveImage(const std::string& fileName, bool hdf5, bool copyMask,
+                           const std::string& newMaskName, const IPosition& newTileShape,
                            const ImageInterface<T>& image) const {
   checkNull();
   ImageInterface<T>* newImage;
@@ -975,7 +976,7 @@ void ImageProxy::saveImage(const String& fileName, bool hdf5, bool copyMask,
   ImageUtilities::copyMiscellaneous(*newImage, image);
   if (copyMask && image.isMasked()) {
     // Generate mask name if not given
-    String maskName = newMaskName;
+    std::string maskName = newMaskName;
     if (maskName.empty()) {
       maskName = image.getDefaultMask();
       if (maskName.empty()) {
@@ -994,7 +995,7 @@ void ImageProxy::saveImage(const String& fileName, bool hdf5, bool copyMask,
   delete newImage;
 }
 
-Record ImageProxy::statistics(const Vector<int>& axes, const String& mask,
+Record ImageProxy::statistics(const Vector<int>& axes, const std::string& mask,
                               const ValueHolder& minMaxValues, bool exclude, bool robust) const {
   checkNull();
   // Default for cursor is all axes.
@@ -1018,7 +1019,7 @@ Record ImageProxy::statistics(const Vector<int>& axes, const String& mask,
 
 template <typename T>
 Record ImageProxy::makeStatistics(const ImageInterface<T>& image, const Vector<int>& axes,
-                                  const String&, const ValueHolder& minMaxValues, bool exclude,
+                                  const std::string&, const ValueHolder& minMaxValues, bool exclude,
                                   bool robust) const {
   checkNull();
   ImageStatistics<T> stats(image, false, false);
@@ -1078,8 +1079,8 @@ Record ImageProxy::makeStatistics(const ImageInterface<T>& image, const Vector<i
   return retval;
 }
 
-ImageProxy ImageProxy::regrid(const Vector<int>& axes, const String& outFile, bool overwrite,
-                              const IPosition& shape, const Record& coordSys, const String& method,
+ImageProxy ImageProxy::regrid(const Vector<int>& axes, const std::string& outFile, bool overwrite,
+                              const IPosition& shape, const Record& coordSys, const std::string& method,
                               int decimate, bool replicate, bool doRefChange, bool forceRegrid) {
   if (!overwrite) {
     File file(outFile);
@@ -1103,10 +1104,10 @@ ImageProxy ImageProxy::regrid(const Vector<int>& axes, const String& outFile, bo
 
 template <typename T>
 ImageProxy ImageProxy::doRegrid(const ImageInterface<T>& image, const Vector<int>& axes,
-                                const String& outFile, const IPosition& shape,
-                                const Record& coordSys, const String& method, int decimate,
+                                const std::string& outFile, const IPosition& shape,
+                                const Record& coordSys, const std::string& method, int decimate,
                                 bool replicate, bool doRefChange, bool forceRegrid) {
-  String method2 = method;
+  std::string method2 = method;
   ToUpperCaseInPlace(method2);
   IPosition outShape;
   if (shape.size() == 0 || shape[0] == -1) {
@@ -1168,7 +1169,7 @@ CoordinateSystem ImageProxy::makeCoordinateSystem(const Record& coordinates,
   CoordinateSystem cs(*csp);
   delete csp;
   // Fix up any body longitude ranges.
-  String errMsg;
+  std::string errMsg;
   if (!CoordinateUtil::cylindricalFix(cs, errMsg, shape)) {
     throw AipsError(errMsg);
   }

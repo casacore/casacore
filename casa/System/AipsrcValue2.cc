@@ -30,17 +30,19 @@
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Instantiate extern templates for often used types.
 template class AipsrcValue<bool>;
 template class AipsrcValue<int>;
 template class AipsrcValue<double>;
-template class AipsrcValue<String>;
+template class AipsrcValue<std::string>;
 
 template <>
-bool AipsrcValue<String>::find(String &value, const String &keyword, const Unit &, const Unit &) {
-  String res;
+bool AipsrcValue<std::string>::find(std::string &value, const std::string &keyword, const Unit &, const Unit &) {
+  std::string res;
   bool x = Aipsrc::find(res, keyword, 0);
   value = res;
   return x;

@@ -32,6 +32,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCPolygon::LCPolygon() {}
@@ -118,11 +120,11 @@ LCRegion* LCPolygon::doTranslate(const Vector<float>& translateVector,
   return new LCPolygon(x, y, newLatticeShape);
 }
 
-String LCPolygon::className() { return "LCPolygon"; }
+std::string LCPolygon::className() { return "LCPolygon"; }
 
-String LCPolygon::type() const { return className(); }
+std::string LCPolygon::type() const { return className(); }
 
-TableRecord LCPolygon::toRecord(const String&) const {
+TableRecord LCPolygon::toRecord(const std::string&) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   // Write 1-relative.
@@ -133,7 +135,7 @@ TableRecord LCPolygon::toRecord(const String&) const {
   return rec;
 }
 
-LCPolygon* LCPolygon::fromRecord(const TableRecord& rec, const String&) {
+LCPolygon* LCPolygon::fromRecord(const TableRecord& rec, const std::string&) {
   // If 1-relative, subtract 1 from x and y.
   bool oneRel = rec.asBool("oneRel");
   float off = (oneRel ? 1 : 0);

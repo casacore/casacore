@@ -29,6 +29,8 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ColumnDescSet::ColumnDescSet() : colSeq_p(0) {}
@@ -46,7 +48,7 @@ ColumnDescSet& ColumnDescSet::operator=(const ColumnDescSet& that) {
     // # same as the order in the source.
     // # Make a copy of the ColumnDesc object and keep a pointer to it.
     for (unsigned int i = 0; i < nrcol; ++i) {
-      const String& colName = that[i].name();
+      const std::string& colName = that[i].name();
       std::shared_ptr<ColumnDesc> col = that.cols_p.at(colName);
       cols_p.insert(std::make_pair(colName, std::shared_ptr<ColumnDesc>(new ColumnDesc(*col))));
       colSeq_p[i] = cols_p.at(colName).get();
@@ -55,9 +57,9 @@ ColumnDescSet& ColumnDescSet::operator=(const ColumnDescSet& that) {
   return *this;
 }
 
-ColumnDesc& ColumnDescSet::operator[](const String& name) {
+ColumnDesc& ColumnDescSet::operator[](const std::string& name) {
   // Throw an exception if the column is undefined.
-  std::map<String, std::shared_ptr<ColumnDesc>>::iterator iter = cols_p.find(name);
+  std::map<std::string, std::shared_ptr<ColumnDesc>>::iterator iter = cols_p.find(name);
   if (iter == cols_p.end()) {
     throw(TableError("Table column " + name + " is unknown"));
   }
@@ -65,7 +67,7 @@ ColumnDesc& ColumnDescSet::operator[](const String& name) {
 }
 
 // # Add a column to the set with another name.
-ColumnDesc& ColumnDescSet::addColumn(const ColumnDesc& cd, const String& newname) {
+ColumnDesc& ColumnDescSet::addColumn(const ColumnDesc& cd, const std::string& newname) {
   // # First make a copy to be able to change the name.
   ColumnDesc coldes(cd);
   coldes.setName(newname);
@@ -94,7 +96,7 @@ ColumnDesc& ColumnDescSet::addColumn(const ColumnDesc& cd) {
 
 // # Remove a column.
 // # Let the column first act upon its removal.
-void ColumnDescSet::remove(const String& name) {
+void ColumnDescSet::remove(const std::string& name) {
   ColumnDesc& cd = (*this)[name];
   cd.handleRemove(*this);
   // # Remove it first from the sequence block.
@@ -113,7 +115,7 @@ void ColumnDescSet::remove(const String& name) {
 
 // # Rename a column in the set.
 // # Let all columns act upon the rename (in case they refer to the old name).
-void ColumnDescSet::rename(const String& newname, const String& oldname) {
+void ColumnDescSet::rename(const std::string& newname, const std::string& oldname) {
   if (!isDefined(oldname)) {
     throw(AipsError("TableDesc::renameColumn - old name " + oldname + " does not exist"));
   }

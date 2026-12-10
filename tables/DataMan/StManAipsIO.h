@@ -37,6 +37,8 @@
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/IO/ByteIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward clarations
@@ -191,8 +193,8 @@ class StManAipsIO : public MSMBase {
   // <br> Note that the 2nd constructor is needed for table creation
   // from a record specification.
   // <group>
-  StManAipsIO(const String& storageManagerName);
-  StManAipsIO(const String& storageManagerName, const Record&);
+  StManAipsIO(const std::string& storageManagerName);
+  StManAipsIO(const std::string& storageManagerName, const Record&);
   // </group>
 
   virtual ~StManAipsIO();
@@ -208,7 +210,7 @@ class StManAipsIO : public MSMBase {
   virtual DataManager* clone() const;
 
   // Get the type name of the data manager (i.e. StManAipsIO).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Get a unique column number for the column
   // (it is only unique for this storage manager).
@@ -217,7 +219,7 @@ class StManAipsIO : public MSMBase {
 
   // Make the object from the string.
   // This function gets registered in the DataManager "constructor" map.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 
   // Open (if needed) the file for indirect arrays with the given mode.
   // Return a pointer to the object.
@@ -251,11 +253,11 @@ class StManAipsIO : public MSMBase {
   // Create a column in the storage manager on behalf of a table column.
   // <group>
   // Create a scalar column.
-  DataManagerColumn* makeScalarColumn(const String& name, int dataType, const String& dataTypeID);
+  DataManagerColumn* makeScalarColumn(const std::string& name, int dataType, const std::string& dataTypeID);
   // Create a direct array column.
-  DataManagerColumn* makeDirArrColumn(const String& name, int dataType, const String& dataTypeID);
+  DataManagerColumn* makeDirArrColumn(const std::string& name, int dataType, const std::string& dataTypeID);
   // Create an indirect array column.
-  DataManagerColumn* makeIndArrColumn(const String& name, int dataType, const String& dataTypeID);
+  DataManagerColumn* makeIndArrColumn(const std::string& name, int dataType, const std::string& dataTypeID);
   // </group>
 
   // Unique nr for column in this storage manager.

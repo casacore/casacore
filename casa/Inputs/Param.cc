@@ -31,14 +31,16 @@
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 Param::Param()  // default constructor; doesn't do anything
 {}
 
 // standard constructors
-Param::Param(const String& a_key, const String& a_value, const String& a_help, const String& a_type,
-             const String& a_range, const String& a_unit)
+Param::Param(const std::string& a_key, const std::string& a_value, const std::string& a_help, const std::string& a_type,
+             const std::string& a_range, const std::string& a_unit)
     : key(a_key),
       value(a_value),
       help(a_help),
@@ -130,8 +132,8 @@ Block<double> Param::getDoubleArray(bool prompt) const  // Double value
   int i;
   int idx = 0;
   int n = std::count(value.begin(), value.end(), ',') + 1;
-  String z;
-  String val(value);  // need a non-const String
+  std::string z;
+  std::string val(value);  // need a non-const String
   Block<double> x(n);
 
   if (prompt) {
@@ -162,8 +164,8 @@ Block<int> Param::getIntArray(bool prompt) const {
   int i;
   int idx = 0;
   int n = std::count(value.begin(), value.end(), ',') + 1;
-  String z;
-  String val(value);  // need a non-const String
+  std::string z;
+  std::string val(value);  // need a non-const String
   Block<int> x(n);
 
   if (prompt) {
@@ -182,7 +184,7 @@ Block<int> Param::getIntArray(bool prompt) const {
   return x;
 }
 
-const String& Param::getString(bool prompt) const  // string value
+const std::string& Param::getString(bool prompt) const  // string value
 {
   if (prompt) {
     cerr << "No prompting implemented yet" << endl;
@@ -190,13 +192,13 @@ const String& Param::getString(bool prompt) const  // string value
   return value;
 }
 
-Block<String> Param::getStringArray(bool prompt) const {
+Block<std::string> Param::getStringArray(bool prompt) const {
   int i;
   int idx = 0;
   int n = std::count(value.begin(), value.end(), ',') + 1;
-  String z;
-  String val(value);  // need a non-const String
-  Block<String> x(n);
+  std::string z;
+  std::string val(value);  // need a non-const String
+  Block<std::string> x(n);
 
   if (prompt) {
     cerr << "No prompting implemented yet" << endl;
@@ -230,7 +232,7 @@ Param::getBoolArray(bool prompt) const
     int i;
     int idx;
     int n = value.freq(",")+1;
-    String z;
+    std::string z;
     Block<bool> x(n);
 
     if (prompt) {
@@ -252,7 +254,7 @@ Param::getBoolArray(bool prompt) const
 
 // modify and other misc function
 
-bool Param::put(const String& other)  // set new value
+bool Param::put(const std::string& other)  // set new value
 {
   // value checking will be done here too?
   //        cout << "Param::Put> " << key << "=" << value << "\n";

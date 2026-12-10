@@ -47,17 +47,19 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 bool allNear(const Array<float> &data, const Array<bool> &dataMask, const Array<float> &fits,
              const Array<bool> &fitsMask, float tol = 1.0e-5);
-bool checkRecFieldString(String &error, const RecordInterface &theRec, const String &theField,
-                         const String &theValue);
+bool checkRecFieldString(std::string &error, const RecordInterface &theRec, const std::string &theField,
+                         const std::string &theValue);
 bool testQualFITSInfo(const TableRecord &dataInfo, const TableRecord &errorInfo,
-                      const String &sciHDU, const String &errHDU, const String &errType);
-bool testQualImg(FITSQualityImage &fQualImg, const String &in, const unsigned int &hdu_sci,
+                      const std::string &sciHDU, const std::string &errHDU, const std::string &errType);
+bool testQualImg(FITSQualityImage &fQualImg, const std::string &in, const unsigned int &hdu_sci,
                  const unsigned int &hdu_err, const bool &print, const int &size);
 
 template <class T>
-void printArray(T array, int size, String pre = "printArray");
+void printArray(T array, int size, std::string pre = "printArray");
 
 int main(int argc, const char *argv[]) {
   try {
@@ -74,8 +76,8 @@ int main(int argc, const char *argv[]) {
     inputs.create("size", "5", "Size to print");
     //
     inputs.readArguments(argc, argv);
-    String in_fits = inputs.getString("in_fits");
-    String in_ext = inputs.getString("in_ext");
+    std::string in_fits = inputs.getString("in_fits");
+    std::string in_ext = inputs.getString("in_ext");
     const unsigned int hdu_sci = inputs.getInt("hdu_sci");
     const unsigned int hdu_err = inputs.getInt("hdu_err");
     const bool print = inputs.getBool("print");
@@ -100,8 +102,8 @@ int main(int argc, const char *argv[]) {
     {
       // check the file names
       if (fitsQI.name(false) != p.absoluteName()) {
-        String msg =
-            String("The names differ: " + fitsQI.name(false) + " <<>> " + p.absoluteName());
+        std::string msg =
+            std::string("The names differ: " + fitsQI.name(false) + " <<>> " + p.absoluteName());
         throw(AipsError(msg));
       }
     }
@@ -109,12 +111,12 @@ int main(int argc, const char *argv[]) {
     {
       // create the default header information for data and error
       TableRecord dataInfo, errorInfo, miscInfo;
-      String sciHDU("DATA"), errHDU("ERROR"), errType("MSE");
-      String error;
+      std::string sciHDU("DATA"), errHDU("ERROR"), errType("MSE");
+      std::string error;
       // get the default values for data-info and error-info
       if (!FITSQualityImage::qualFITSInfo(error, dataInfo, errorInfo, miscInfo)) {
-        String msg =
-            String("General problem to define the miscInfo for the data and error extension!");
+        std::string msg =
+            std::string("General problem to define the miscInfo for the data and error extension!");
         throw(AipsError(msg));
       }
 
@@ -126,15 +128,15 @@ int main(int argc, const char *argv[]) {
       // create the header information for data and error
       // with dedicated extension names
       TableRecord dataInfo, errorInfo, miscInfo;
-      String sciHDU("IFU1.SCI"), errHDU("IFU1.ERR"), errType("INVMSE");
-      String error;
+      std::string sciHDU("IFU1.SCI"), errHDU("IFU1.ERR"), errType("INVMSE");
+      std::string error;
       miscInfo.define("sciextname", sciHDU);
       miscInfo.define("errextname", errHDU);
       miscInfo.define("hduclas3", errType);
 
       // get the data-info and error-info default values
       if (!FITSQualityImage::qualFITSInfo(error, dataInfo, errorInfo, miscInfo)) {
-        String msg = String(
+        std::string msg = std::string(
             "General problem to define the miscInfo for the data and error extension: " + error);
         throw(AipsError(msg));
       }
@@ -147,18 +149,18 @@ int main(int argc, const char *argv[]) {
       // try to create header information which includes
       // a non-existing error type. This has to fail!
       TableRecord dataInfo, errorInfo, miscInfo;
-      String sciHDU("IFU1.SCI"), errHDU("IFU1.ERR");
-      String error;
+      std::string sciHDU("IFU1.SCI"), errHDU("IFU1.ERR");
+      std::string error;
 
       // give a non-existing error type
-      String errType("WHATEVER");
+      std::string errType("WHATEVER");
       miscInfo.define("sciextname", sciHDU);
       miscInfo.define("errextname", errHDU);
       miscInfo.define("hduclas3", errType);
 
       // this one HAS to bark!
       if (FITSQualityImage::qualFITSInfo(error, dataInfo, errorInfo, miscInfo)) {
-        String msg = String("The error type: " + errType + " was wrongly accepted");
+        std::string msg = std::string("The error type: " + errType + " was wrongly accepted");
         throw(AipsError(msg));
       }
     }
@@ -168,8 +170,8 @@ int main(int argc, const char *argv[]) {
     {
       // check the file names
       if (fitsQI_II.name(false) != pII.absoluteName()) {
-        String msg =
-            String("The names differ: " + fitsQI_II.name(false) + " <<>> " + pII.absoluteName());
+        std::string msg =
+            std::string("The names differ: " + fitsQI_II.name(false) + " <<>> " + pII.absoluteName());
         throw(AipsError(msg));
       }
     }
@@ -218,21 +220,21 @@ bool allNear(const Array<float> &data, const Array<bool> &dataMask, const Array<
   return true;
 }
 
-bool checkRecFieldString(String &error, const RecordInterface &theRec, const String &theField,
-                         const String &theValue) {
-  String tmpString;
+bool checkRecFieldString(std::string &error, const RecordInterface &theRec, const std::string &theField,
+                         const std::string &theValue) {
+  std::string tmpString;
 
   // check the existence of the desired field in the record
   if (!(theRec.fieldNumber(theField) > -1 &&
         theRec.type(theRec.fieldNumber(theField) == TpString))) {
-    error = String("Field " + theField + " does not exits!");
+    error = std::string("Field " + theField + " does not exits!");
     return false;
   }
 
   // check the value of the field
-  theRec.get(String(theField), tmpString);
+  theRec.get(std::string(theField), tmpString);
   if (tmpString.compare(theValue)) {
-    error = String("Field " + theField + " has NOT the value: " + theValue + " but: " + tmpString);
+    error = std::string("Field " + theField + " has NOT the value: " + theValue + " but: " + tmpString);
     return false;
   }
 
@@ -240,75 +242,75 @@ bool checkRecFieldString(String &error, const RecordInterface &theRec, const Str
 }
 
 bool testQualFITSInfo(const TableRecord &dataInfo, const TableRecord &errorInfo,
-                      const String &sciHDU, const String &errHDU, const String &errType) {
-  String error;
+                      const std::string &sciHDU, const std::string &errHDU, const std::string &errType) {
+  std::string error;
 
   // check the data-info for "HDUCLASS"
-  if (!checkRecFieldString(error, dataInfo, String("hduclass"), String("ESO"))) {
+  if (!checkRecFieldString(error, dataInfo, std::string("hduclass"), std::string("ESO"))) {
     throw(AipsError(error));
   }
 
   // check the data-info for "HDUDOC"
-  if (!checkRecFieldString(error, dataInfo, String("hdudoc"), String("DICD"))) {
+  if (!checkRecFieldString(error, dataInfo, std::string("hdudoc"), std::string("DICD"))) {
     throw(AipsError(error));
   }
 
   // check the data-info for "HDUVERS"
-  if (!checkRecFieldString(error, dataInfo, String("hduvers"), String("DICD version 6"))) {
+  if (!checkRecFieldString(error, dataInfo, std::string("hduvers"), std::string("DICD version 6"))) {
     throw(AipsError(error));
   }
 
   // check the data-info for "HDUCLAS1"
-  if (!checkRecFieldString(error, dataInfo, String("hduclas1"), String("IMAGE"))) {
+  if (!checkRecFieldString(error, dataInfo, std::string("hduclas1"), std::string("IMAGE"))) {
     throw(AipsError(error));
   }
 
   // check the data-info for "EXTNAME"
-  if (!checkRecFieldString(error, dataInfo, String("extname"), sciHDU)) {
+  if (!checkRecFieldString(error, dataInfo, std::string("extname"), sciHDU)) {
     throw(AipsError(error));
   }
 
   // check the data-info for "HDUTYPE"
-  if (!checkRecFieldString(error, dataInfo, String("hduclas2"), Quality::name(Quality::DATA))) {
+  if (!checkRecFieldString(error, dataInfo, std::string("hduclas2"), Quality::name(Quality::DATA))) {
     throw(AipsError(error));
   }
 
   // check the data-info for "ERRDATA"
-  if (!checkRecFieldString(error, dataInfo, String("errdata"), errHDU)) {
+  if (!checkRecFieldString(error, dataInfo, std::string("errdata"), errHDU)) {
     throw(AipsError(error));
   }
 
   // check the error-info for "EXTNAME"
-  if (!checkRecFieldString(error, errorInfo, String("extname"), errHDU)) {
+  if (!checkRecFieldString(error, errorInfo, std::string("extname"), errHDU)) {
     throw(AipsError(error));
   }
 
   // check the error-info for "HDUTYPE"
-  if (!checkRecFieldString(error, errorInfo, String("hduclas2"), Quality::name(Quality::ERROR))) {
+  if (!checkRecFieldString(error, errorInfo, std::string("hduclas2"), Quality::name(Quality::ERROR))) {
     throw(AipsError(error));
   }
 
   // check the error-info for "SCIDATA"
-  if (!checkRecFieldString(error, errorInfo, String("scidata"), sciHDU)) {
+  if (!checkRecFieldString(error, errorInfo, std::string("scidata"), sciHDU)) {
     throw(AipsError(error));
   }
 
   // check the error-info for "ERRTYPE"
-  if (!checkRecFieldString(error, errorInfo, String("hduclas3"), errType)) {
+  if (!checkRecFieldString(error, errorInfo, std::string("hduclas3"), errType)) {
     throw(AipsError(error));
   }
 
   return true;
 }
 
-bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int &hdu_sci,
+bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned int &hdu_sci,
                  const unsigned int &hdu_err, const bool &print, const int &size) {
   {
     // make sure the last axis has two pixels
     unsigned int ndim = fitsQI.ndim();
     IPosition shape = fitsQI.shape();
     if (shape(ndim - 1) != 2) {
-      String msg = "Last dimension should be 2 but is: " + ValueToString(shape(ndim - 1));
+      std::string msg = "Last dimension should be 2 but is: " + ValueToString(shape(ndim - 1));
       throw(AipsError(msg));
     }
   }
@@ -317,77 +319,77 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
     CoordinateSystem cSys = fitsQI.coordinates();
     int qCoord = cSys.findCoordinate(Coordinate::QUALITY);
     if (qCoord < 0) {
-      String msg = String("The image does not contain a quality coordinate axis!");
+      std::string msg = std::string("The image does not contain a quality coordinate axis!");
       throw(AipsError(msg));
     }
   }
   {
     // check the image type
     if (fitsQI.imageType() != "FITSQualityImage") {
-      String msg = String("The image has wrong type!");
+      std::string msg = std::string("The image has wrong type!");
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object is masked
     if (!fitsQI.isMasked()) {
-      String msg = String("The object MUST be masked!");
+      std::string msg = std::string("The object MUST be masked!");
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object has a pixel mask
     if (!fitsQI.hasPixelMask()) {
-      String msg = String("The object MUST have a pixel mask!");
+      std::string msg = std::string("The object MUST have a pixel mask!");
       throw(AipsError(msg));
     }
   }
   {
     // make sure the region pointer returned is 0
     if (fitsQI.getRegionPtr() != nullptr) {
-      String msg = String("The object MUST return a 0 as region pointer!");
+      std::string msg = std::string("The object MUST return a 0 as region pointer!");
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object is persistent
     if (!fitsQI.isPersistent()) {
-      String msg = String("The object MUST be persistent!");
+      std::string msg = std::string("The object MUST be persistent!");
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object is paged
     if (!fitsQI.isPaged()) {
-      String msg = String("The object MUST be aged!");
+      std::string msg = std::string("The object MUST be aged!");
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object is not writable
     if (fitsQI.isWritable()) {
-      String msg = String("The object MUST NOT be writable!");
+      std::string msg = std::string("The object MUST NOT be writable!");
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object is OK
     if (!fitsQI.ok()) {
-      String msg = String("The object MUST be OK!");
+      std::string msg = std::string("The object MUST be OK!");
       throw(AipsError(msg));
     }
   }
   {
     // make sure there is the right science HDU
     if (fitsQI.whichDataHDU() != hdu_sci) {
-      String msg = String("The object has the wrong science HDU number!");
+      std::string msg = std::string("The object has the wrong science HDU number!");
       throw(AipsError(msg));
     }
   }
   {
     // make sure there is the right error HDU
     if (fitsQI.whichErrorHDU() != hdu_err) {
-      String msg = String("The object has the wrong error HDU number!");
+      std::string msg = std::string("The object has the wrong error HDU number!");
       throw(AipsError(msg));
     }
   }
@@ -397,7 +399,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
 
     // make sure there is the right science HDU
     if (fromQI->whichHDU() != hdu_sci) {
-      String msg = String("The data in the object has the wrong HDU number!");
+      std::string msg = std::string("The data in the object has the wrong HDU number!");
       throw(AipsError(msg));
     }
   }
@@ -407,13 +409,13 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
 
     // make sure there is the right science HDU
     if (fromQI->whichHDU() != hdu_err) {
-      String msg = String("The error in the object has the wrong HDU number!");
+      std::string msg = std::string("The error in the object has the wrong HDU number!");
       throw(AipsError(msg));
     }
   }
 
   // extract the FITS file name
-  String fitsname = FITSImage::get_fitsname(in);
+  std::string fitsname = FITSImage::get_fitsname(in);
 
   // open the data error extensions independently
   FITSImage fitsDataImg = FITSImage(fitsname, 0, hdu_sci);
@@ -423,7 +425,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
     // make sure the quality image and the
     // extension image have the same units
     if (fitsQI.units() != fitsDataImg.units()) {
-      String msg = String("Quality image and it data extension must have identical units!");
+      std::string msg = std::string("Quality image and it data extension must have identical units!");
       throw(AipsError(msg));
     }
   }
@@ -490,7 +492,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
       printArray(tmpMask, size, "tmpMask: ");
     }
     if (!allNear(tmpData, tmpMask, fitsDData, fitsDMask)) {
-      String msg = String("The data arrays are not the same!");
+      std::string msg = std::string("The data arrays are not the same!");
       throw(AipsError(msg));
     }
 
@@ -505,7 +507,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
       printArray(tmpMask, size, "tmpMask: ");
     }
     if (!allNear(tmpData, tmpMask, fitsEData, fitsEMask)) {
-      String msg = String("The error arrays are not the same!");
+      std::string msg = std::string("The error arrays are not the same!");
       throw(AipsError(msg));
     }
   }
@@ -565,7 +567,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
       printArray(tmpMask, size, "tmpMaskII: ");
     }
     if (!allNear(tmpData, tmpMask, fitsDData, fitsDMask)) {
-      String msg = String("The data II arrays are not the same!");
+      std::string msg = std::string("The data II arrays are not the same!");
       throw(AipsError(msg));
     }
   }
@@ -626,7 +628,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
       printArray(tmpMask, size, "tmpMaskIII: ");
     }
     if (!allNear(tmpData, tmpMask, fitsEData, fitsEMask)) {
-      String msg = String("The error III arrays are not the same!");
+      std::string msg = std::string("The error III arrays are not the same!");
       throw(AipsError(msg));
     }
   }
@@ -662,7 +664,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
       printArray(mmMaskII, size, "Mask assig.= ");
     }
     if (!allNear(mmData, mmMask, mmDataII, mmMaskII)) {
-      String msg = String("The assigned image has different values than the original!");
+      std::string msg = std::string("The assigned image has different values than the original!");
       throw(AipsError(msg));
     }
   }
@@ -684,12 +686,12 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
     }
 
     if (!allNear(fOrigArray, fOrigMask, fCloneArray, fCloneMask)) {
-      String msg = String("The cloned image has different values than the original!");
+      std::string msg = std::string("The cloned image has different values than the original!");
       throw(AipsError(msg));
     }
 
     if (!fCloneCS.near(fOrigCS)) {
-      String msg = String("The cloned image has different coord-sys than the original!");
+      std::string msg = std::string("The cloned image has different coord-sys than the original!");
       throw(AipsError(msg));
     }
 
@@ -700,21 +702,21 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
     // check the pixel mask
     Lattice<bool> &theMask = fitsQI.pixelMask();
     if (theMask.shape() != fitsQI.shape()) {
-      String msg = String("The mask shape must be identical to the shape of the data!");
+      std::string msg = std::string("The mask shape must be identical to the shape of the data!");
       throw(AipsError(msg));
     }
   }
   {
     FITSImage *fData = fitsQI.fitsData();
     if (fData->shape() != fitsDataImg.shape()) {
-      String msg = String("The FITS data image shapes must be identical!");
+      std::string msg = std::string("The FITS data image shapes must be identical!");
       throw(AipsError(msg));
     }
   }
   {
     FITSErrorImage *fError = fitsQI.fitsError();
     if (fError->shape() != fitsErrorImg.shape()) {
-      String msg = String("The FITS error image shapes must be identical!");
+      std::string msg = std::string("The FITS error image shapes must be identical!");
       throw(AipsError(msg));
     }
   }
@@ -722,7 +724,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const String &in, const unsigned int 
 }
 
 template <class T>
-void printArray(T array, int size, String pre) {
+void printArray(T array, int size, std::string pre) {
   T tmpArray;
   IPosition start(array.ndim(), 0);
   IPosition end(array.shape() - 1);

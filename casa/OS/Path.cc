@@ -37,6 +37,7 @@
 #include <ctype.h>                 // needed for isprint
 #include <stdlib.h>                // needed for realpath
 #include <errno.h>                 // needed for errno
+#include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -79,7 +80,7 @@ const unsigned int NAME_MAX_GUESS = 255;  // if NAME_MAX is indeterminate
 
 Path::Path() : itsOriginalPathName(".") {}
 
-Path::Path(const String& pathName) : itsOriginalPathName(pathName) {
+Path::Path(const std::string& pathName) : itsOriginalPathName(pathName) {
   if (itsOriginalPathName.empty()) {
     itsOriginalPathName = ".";
   }
@@ -98,7 +99,7 @@ Path& Path::operator=(const Path& that) {
   return *this;
 }
 
-void Path::append(const String& string) {
+void Path::append(const std::string& string) {
   if (!string.empty()) {
     if (itsOriginalPathName.back() != '/' && string.front() != '/') {
       itsOriginalPathName += "/";
@@ -109,27 +110,27 @@ void Path::append(const String& string) {
   }
 }
 
-const String& Path::expandedName() const {
+const std::string& Path::expandedName() const {
   if (itsExpandedPathName.empty()) {
     itsExpandedPathName = expandName(itsOriginalPathName);
   }
   return itsExpandedPathName;
 }
 
-const String& Path::absoluteName() const {
+const std::string& Path::absoluteName() const {
   if (itsAbsolutePathName.empty()) {
     itsAbsolutePathName = removeDots(makeAbsoluteName(expandedName()));
   }
   return itsAbsolutePathName;
 }
 
-String Path::resolvedName() const {
+std::string Path::resolvedName() const {
   char name[PATH_MAX + 1];
   char* ptr = realpath(absoluteName().c_str(), name);
   if (ptr == nullptr) {
     throw AipsError("resolvedName(" + absoluteName() + ") failed: " + strerror(errno));
   }
-  return String(name);
+  return std::string(name);
 }
 
 bool Path::isValid() const {
@@ -155,8 +156,8 @@ bool Path::isValid() const {
   }
 
   // Check if filenames are not too long
-  String subPathname[30];
-  String sep = "/";
+  std::string subPathname[30];
+  std::string sep = "/";
   unsigned int nw = split(itsOriginalPathName, subPathname, 15, sep);
   unsigned int nameSize = getMaxNameSize();
   for (i = 0; i < nw; i++) {
@@ -186,8 +187,8 @@ bool Path::isStrictlyPosix() const {
   }
 
   // Check if filenames are not too long, according POSIX standard
-  String subPathname[30];
-  String sep = "/";
+  std::string subPathname[30];
+  std::string sep = "/";
   unsigned int nw = split(itsOriginalPathName, subPathname, 15, sep);
   for (i = 0; i < nw; ++i) {
     if (subPathname[i].length() > namemax_posix) return false;
@@ -199,9 +200,9 @@ unsigned int Path::length() const { return itsOriginalPathName.length(); }
 
 unsigned int Path::maxLength() const { return getMaxPathNameSize(); }
 
-String Path::baseName() const {
+std::string Path::baseName() const {
   // Determine from expanded path name.
-  String name = expandedName();
+  std::string name = expandedName();
   // Search last slash.
   // Get rid of trailing slash.
   int len = name.length();
@@ -215,8 +216,8 @@ String Path::baseName() const {
   return name.substr(i + 1, len - i - 1);
 }
 
-String Path::dirName() const {
-  String name = expandedName();
+std::string Path::dirName() const {
+  std::string name = expandedName();
   // Search last slash.
   // Get rid of trailing slash (except if name consists of a slash only).
   int i = name.length();
@@ -262,8 +263,8 @@ unsigned int Path::getMaxNameSize() {
   return nameMax;
 }
 
-String Path::expandName(const String& inString) const {
-  String tempString(inString);
+std::string Path::expandName(const std::string& inString) const {
+  std::string tempString(inString);
   unsigned int cursor = 0;
   unsigned int i = 0;
   bool flag = true;
@@ -281,7 +282,7 @@ String Path::expandName(const String& inString) const {
     if (tempString.front() == '~') {
       if (tempString.length() == 1 || tempString[1] == '/') {
         // To get the home directory, environment variable HOME is used.
-        String name(EnvironmentVariable::get("HOME"));
+        std::string name(EnvironmentVariable::get("HOME"));
         if (!name.empty()) {
           tempString.erase(0, 1);
           tempString.insert(0, name);
@@ -289,7 +290,7 @@ String Path::expandName(const String& inString) const {
       } else {
         tempString.erase(0, 1);
         getNextName(tempString, cursor);
-        String temp(tempString.substr(0, cursor));
+        std::string temp(tempString.substr(0, cursor));
         // The password file is used to get the home directory
         // of "~name"
         // This cannot be done on the CRAY XT3 CATAMOUNT as it
@@ -316,23 +317,23 @@ String Path::expandName(const String& inString) const {
       cursor = i;
       getNextName(tempString, i);  // i is set on the next name
       // See if an env.var is given
-      String::size_type dpos = tempString.find('$', cursor);
-      if (dpos != String::npos) {
-        String::size_type last = i;
-        String dName(tempString.substr(int(dpos + 1), int((i - dpos) - 1)));
+      std::string::size_type dpos = tempString.find('$', cursor);
+      if (dpos != std::string::npos) {
+        std::string::size_type last = i;
+        std::string dName(tempString.substr(int(dpos + 1), int((i - dpos) - 1)));
         if (dName[0] == '{') {
-          String::size_type bracePos = dName.find('}');
+          std::string::size_type bracePos = dName.find('}');
           if (bracePos != std::string::npos) {
             last = dpos + 1 + bracePos + 1;
             dName = dName.substr(1, bracePos - 1);
           } else {
-            dpos = String::npos;
+            dpos = std::string::npos;
           }
         }
-        if (dpos != String::npos) {
-          String name(EnvironmentVariable::get(dName));
+        if (dpos != std::string::npos) {
+          std::string name(EnvironmentVariable::get(dName));
           if (!name.empty()) {
-            String res(name);
+            std::string res(name);
             res.insert(0, tempString.substr(0, dpos));
             res += tempString.substr(last);
             // Update the index for the changed part.
@@ -354,13 +355,13 @@ String Path::expandName(const String& inString) const {
   return tempString;
 }
 
-String Path::makeAbsoluteName(const String& inString) const {
+std::string Path::makeAbsoluteName(const std::string& inString) const {
   // If the first char is a slash the name is already absolute.
   if (inString.front() == '/') {
     return inString;
   }
   // Otherwise we have a relative pathname.
-  String workString(inString);
+  std::string workString(inString);
   if (workString == ".") {
     workString = "";
   } else if (workString.starts_with("./")) {
@@ -370,7 +371,7 @@ String Path::makeAbsoluteName(const String& inString) const {
   // getcwd returns a null pointer if it fails.
   char temp[1024];
   AlwaysAssert(getcwd(temp, 1024), AipsError);
-  String tempString(temp);
+  std::string tempString(temp);
   // Return the working directory when no input string left.
   if (workString.empty()) {
     return tempString;
@@ -383,7 +384,7 @@ String Path::makeAbsoluteName(const String& inString) const {
   return tempString;
 }
 
-String Path::removeDots(const String& inString) const {
+std::string Path::removeDots(const std::string& inString) const {
   // Split the name at the slashes.
   Vector<std::string> parts(strToVector(inString, '/'));
   Vector<unsigned int> validParts(parts.nelements());
@@ -407,7 +408,7 @@ String Path::removeDots(const String& inString) const {
   }
   // Combine the parts into the output string.
   // Start it with a slash if the input started with a slash.
-  String outString;
+  std::string outString;
   bool doSlash = (parts(0).empty());
   for (i = 0; i < nvalid; i++) {
     if (doSlash) {
@@ -419,7 +420,7 @@ String Path::removeDots(const String& inString) const {
   return outString;
 }
 
-void Path::getNextName(const String& inString, unsigned int& count) const {
+void Path::getNextName(const std::string& inString, unsigned int& count) const {
   // Sets count on the next slash or on the end of the string
   size_t inx = inString.find('/', count);
   if (inx == std::string::npos) {
@@ -429,7 +430,7 @@ void Path::getNextName(const String& inString, unsigned int& count) const {
   }
 }
 
-String Path::stripDirectory(const String& name, const String& otherName) {
+std::string Path::stripDirectory(const std::string& name, const std::string& otherName) {
   // Add trailing slash if not there.
   std::string dir(Path(otherName).absoluteName());
   if (dir.back() != '/') {
@@ -473,19 +474,19 @@ String Path::stripDirectory(const String& name, const String& otherName) {
   }
   // Nothing could be stripped.
   // Return original name after removing possible leading ./
-  String tName(name);
+  std::string tName(name);
   while (tName.length() >= 2 && tName[0] == '.' && tName[1] == '/') {
     tName = tName.substr(2);
   }
   return tName;
 }
 
-String Path::addDirectory(const String& name, const String& otherName) {
+std::string Path::addDirectory(const std::string& name, const std::string& otherName) {
   // If a directory was stripped off, add the directory of the parent.
   // Otherwise use the name as such.
   // Note that dirName will use the expanded name.
   // Start with removing possible leading ./
-  String tName(name);
+  std::string tName(name);
   while (tName.length() >= 2 && tName[0] == '.' && tName[1] == '/') {
     tName = tName.substr(2);
   }
@@ -505,7 +506,7 @@ String Path::addDirectory(const String& name, const String& otherName) {
     int leng = tName.length();
     if (leng >= 3 && tName[leng - 2] == '/' && tName[leng - 1] == '.') {
       leng -= 2;
-      String oName(otherName);
+      std::string oName(otherName);
       int oleng = oName.length();
       if (oleng >= leng + 2 && '/' + tName.substr(0, leng) == oName.substr(oleng - leng - 1)) {
         return oName.substr(0, oleng - leng - 1);

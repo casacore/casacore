@@ -43,6 +43,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 void testLogFilter() {
   // LogFilter(LogMessage::Priority lowest=LogMessage::DEBUGGING);
   LogFilter low(LogMessage::DEBUGGING);
@@ -85,12 +87,12 @@ void testLogFilter() {
   LogFilterTaql expr2("LOCATION=='::abc' && PRIORITY in ['INFO','DEBUGGING']");
   LogFilterTaql expr(expr2);
   expr = expr1;
-  AlwaysAssertExit(!expr.pass(LogMessage(String("abc"), LogMessage::NORMAL)));
-  AlwaysAssertExit(!expr.pass(LogMessage(String("abc"), LogMessage::DEBUGGING)));
-  AlwaysAssertExit(expr.pass(LogMessage(String("abc"), LogMessage::WARN)));
-  AlwaysAssertExit(expr.pass(LogMessage(String("abc"), LogMessage::SEVERE)));
-  AlwaysAssertExit(!expr.pass(LogMessage(String("abcd"), LogMessage::WARN)));
-  AlwaysAssertExit(!expr.pass(LogMessage(String("abcd"), LogMessage::SEVERE)));
+  AlwaysAssertExit(!expr.pass(LogMessage(std::string("abc"), LogMessage::NORMAL)));
+  AlwaysAssertExit(!expr.pass(LogMessage(std::string("abc"), LogMessage::DEBUGGING)));
+  AlwaysAssertExit(expr.pass(LogMessage(std::string("abc"), LogMessage::WARN)));
+  AlwaysAssertExit(expr.pass(LogMessage(std::string("abc"), LogMessage::SEVERE)));
+  AlwaysAssertExit(!expr.pass(LogMessage(std::string("abcd"), LogMessage::WARN)));
+  AlwaysAssertExit(!expr.pass(LogMessage(std::string("abcd"), LogMessage::SEVERE)));
   // ~LogFilter() at end of block
 }
 
@@ -151,13 +153,13 @@ void testLogMessage() {
     m.priority(LogMessage::SEVERE);
     AlwaysAssertExit(m.priority() == LogMessage::SEVERE);
     AlwaysAssertExit(LogMessage::toString(m.priority()) == "SEVERE");
-    String message = m.toString();
+    std::string message = m.toString();
     AlwaysAssertExit(message.find("hello") != std::string::npos &&
                      message.find("test") != std::string::npos &&
                      message.find("SEVERE") != std::string::npos);
     ostringstream os;
     os << m;
-    String cached(os.str());
+    std::string cached(os.str());
     cached = cached.substr(0, cached.length() - 1);  // get rid of trailing nl
     AlwaysAssertExit(cached == message);
   }
@@ -239,12 +241,12 @@ void testLogOrigin() {
                      distributed.className() == t3.className() &&
                      distributed.objectID() == t3.objectID() && distributed.line() == t3.line() &&
                      distributed.fileName() == t3.fileName());
-    String s = t3.toString();
+    std::string s = t3.toString();
     AlwaysAssertExit(s.find("class") != std::string::npos &&
                      s.find("member") != std::string::npos && s.find("file") != std::string::npos);
     ostringstream buffer;
     buffer << t3;
-    String s2(buffer.str());
+    std::string s2(buffer.str());
     AlwaysAssertExit(s2 == s);
   }
 
@@ -289,13 +291,13 @@ void testLogSink() {
   message.priority(LogMessage::SEVERE);
   AlwaysAssertExit(sink1.post(message) && sink2.post(message) && sink3.post(message));
 
-  String fromos(os.str());
+  std::string fromos(os.str());
   AlwaysAssertExit(fromos.find("test") != std::string::npos);
 
   Table logTable(tableNames[0]);
   Table logTable2(tableNames[1]);
-  ScalarColumn<String> messageColumn(logTable, TableLogSink::columnName(TableLogSink::MESSAGE));
-  ScalarColumn<String> messageColumn2(logTable2, TableLogSink::columnName(TableLogSink::MESSAGE));
+  ScalarColumn<std::string> messageColumn(logTable, TableLogSink::columnName(TableLogSink::MESSAGE));
+  ScalarColumn<std::string> messageColumn2(logTable2, TableLogSink::columnName(TableLogSink::MESSAGE));
   AlwaysAssertExit(messageColumn(0) == "test");
   // LogSink(const LogSink &other);
   LogSink sink4(sink3);
@@ -329,7 +331,7 @@ void testLogSink() {
     sink5.postThenThrow(message, AipsError());
   } catch (std::exception& x) {
     caught = true;
-    AlwaysAssertExit(String(x.what()).find("test") != std::string::npos);
+    AlwaysAssertExit(std::string(x.what()).find("test") != std::string::npos);
     AlwaysAssertExit(logTable.nrow() == 5 && logTable2.nrow() == 7);
   }
   AlwaysAssertExit(caught);
@@ -340,7 +342,7 @@ void testLogSink() {
     sink5.postGloballyThenThrow(message);
   } catch (std::exception& x) {
     caught = true;
-    AlwaysAssertExit(String(x.what()).find("test") != std::string::npos);
+    AlwaysAssertExit(std::string(x.what()).find("test") != std::string::npos);
     AlwaysAssertExit(logTable.nrow() == 5 && logTable2.nrow() == 8);
   }
   AlwaysAssertExit(caught);
@@ -375,7 +377,7 @@ void testLogIO() {
     //     ostream& output();
     //     void post();
     os << "This SHOULD post" << LogIO::POST;
-    String s(ostr.str());
+    std::string s(ostr.str());
     AlwaysAssert(s.find("SHOULD") != std::string::npos, AipsError);
     //     ~LogIO();
   }
@@ -385,7 +387,7 @@ void testLogIO() {
     //     LogIO(const LogOrigin &or, LogSink &sink);
     LogIO os(LogOrigin("HELLO"), sls);
     os << "This SHOULD post" << LogIO::POST;
-    String s(ostr.str());
+    std::string s(ostr.str());
     AlwaysAssert(s.find("HELLO") != std::string::npos, AipsError);
   }
   {
@@ -394,7 +396,7 @@ void testLogIO() {
     LogIO os(sls);
     //     void priority(LogMessage::Priority which);
     os << LogIO::DEBUGGING << "This SHOULD NOT post" << LogIO::POST;
-    String s(ostr.str());
+    std::string s(ostr.str());
     AlwaysAssert(s == "", AipsError);
   }
   {
@@ -404,7 +406,7 @@ void testLogIO() {
     //     LogIO();
     LogIO os;
     os << "This SHOULD post" << LogIO::POST;
-    String s(ostr.str());
+    std::string s(ostr.str());
     AlwaysAssert(s.find("SHOULD") != std::string::npos, AipsError);
     // Put back the null log sink since ostr is now frozen!
     sls = new NullLogSink;
@@ -422,7 +424,7 @@ void testLogIO() {
       caught = true;
     }
     AlwaysAssert(caught, AipsError);
-    String s(ostr.str());
+    std::string s(ostr.str());
     AlwaysAssert(s.find("SHOULD") != std::string::npos, AipsError);
     //     ~LogIO();
   }
@@ -439,7 +441,7 @@ void testLogIO() {
       caught = true;
     }
     AlwaysAssert(caught, AipsError);
-    String s(ostr.str());
+    std::string s(ostr.str());
     AlwaysAssert(s.find("SHOULD") != std::string::npos, AipsError);
     AlwaysAssert(s.find("duplicate") != std::string::npos, AipsError);
     //     ~LogIO();

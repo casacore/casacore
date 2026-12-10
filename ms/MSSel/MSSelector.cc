@@ -51,6 +51,8 @@
 #include <casacore/ms/MSSel/MSSelUtil2.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSSelector::MSSelector()
@@ -217,7 +219,7 @@ bool MSSelector::initSelection(const Vector<int>& dataDescId, bool reset) {
     // Set polarization selection/conversion to all present
     MSPolarizationColumns polc(selms_p.polarization());
     Vector<int> pols = polc.corrType()(polId_p(0));
-    Vector<String> polSel(pols.nelements());
+    Vector<std::string> polSel(pols.nelements());
     for (unsigned int i = 0; i < pols.nelements(); i++) {
       polSel(i) = Stokes::name(Stokes::type(pols(i)));
     }
@@ -321,7 +323,7 @@ bool MSSelector::selectChannel(int nChan, int start, int width, int incr) {
   return true;
 }
 
-bool MSSelector::selectPolarization(const Vector<String>& wantedPol) {
+bool MSSelector::selectPolarization(const Vector<std::string>& wantedPol) {
   LogIO os;
   // this selection/conversion assumes that parallactic angle rotation
   // is taken care of elsewhere (i.e., results may only be correct for
@@ -436,7 +438,7 @@ bool MSSelector::select(const Record& items, bool oneBased) {
   }
   int n = items.nfields();
   for (int i = 0; i < n; i++) {
-    String column = items.name(i);
+    std::string column = items.name(i);
     MSS::Field fld = MSS::field(column);
     ToUpperCaseInPlace(column);
     switch (fld) {
@@ -584,7 +586,7 @@ bool MSSelector::select(const Record& items, bool oneBased) {
   return true;
 }
 
-bool MSSelector::select(const String& msSelect) {
+bool MSSelector::select(const std::string& msSelect) {
   LogIO os;
   if (!checkSelection()) return false;
   if (selms_p.nrow() == 0) {
@@ -595,7 +597,7 @@ bool MSSelector::select(const String& msSelect) {
   int len = msSelect.length();
   int nspace = std::count(msSelect.begin(), msSelect.end(), ' ');
   if (msSelect.empty() || nspace == len) return false;
-  String parseString = "select from $1 where " + msSelect;
+  std::string parseString = "select from $1 where " + msSelect;
   selms_p = tableCommand(parseString, selms_p).table();
   if (selms_p.nrow() == 0) {
     os << LogIO::WARN << " Selected Table is now empty - use selectinit" << LogIO::POST;
@@ -628,7 +630,7 @@ static void averageDouble(Vector<double>& vec) {
   }
 }
 
-Record MSSelector::getData(const Vector<String>& items, bool ifrAxis, int ifrAxisGap, int inc,
+Record MSSelector::getData(const Vector<std::string>& items, bool ifrAxis, int ifrAxisGap, int inc,
                            bool average, bool oneBased) {
   LogIO os;
   Record out(RecordInterface::Variable);
@@ -764,7 +766,7 @@ Record MSSelector::getData(const Vector<String>& items, bool ifrAxis, int ifrAxi
 
   // now get out the data
   for (int it = 0; it < nItems; it++) {
-    String item = downcase(items(it));
+    std::string item = downcase(items(it));
     MSS::Field fld = MSS::field(item);
     switch (fld) {
       case MSS::AMPLITUDE:
@@ -830,12 +832,12 @@ Record MSSelector::getData(const Vector<String>& items, bool ifrAxis, int ifrAxi
           } else {
             ifr_axis.define("ifr_number", ifrSelection_p);
           }
-          Vector<String> antName = msc.antenna().name().getColumn();
-          Vector<String> ifrName(nIfr, "");
-          Vector<String> sName(nIfr, "");
+          Vector<std::string> antName = msc.antenna().name().getColumn();
+          Vector<std::string> ifrName(nIfr, "");
+          Vector<std::string> sName(nIfr, "");
           // get common prefix in antenna names by comparing first and
           // last antenna in table
-          String prefix = common_prefix(antName(0), antName(antName.nelements() - 1));
+          std::string prefix = common_prefix(antName(0), antName(antName.nelements() - 1));
           Matrix<double> antPos = msc.antenna().position().getColumn();
           Vector<double> baseline(nIfr, -1.0);
           // PROBLEM: antName elements have string size extending beyond \0
@@ -1341,7 +1343,7 @@ Record MSSelector::getData(const Vector<String>& items, bool ifrAxis, int ifrAxi
             MSSelUtil2<Complex>::reorderData(data, ifrIndex, nIfr, slot, nSlot, Complex());
         }
       }
-      String name;
+      std::string name;
       switch (dataType) {
         case Observed:
           if (keepObs) observed_data.reference(data);
@@ -1411,7 +1413,7 @@ bool MSSelector::putData(const Record& items) {
   MSColumns msc(selms_p);
   int n = items.nfields();
   for (int i = 0; i < n; i++) {
-    String item = downcase(items.name(i));
+    std::string item = downcase(items.name(i));
     MSS::Field fld = MSS::field(item);
     switch (fld) {
       case MSS::DATA:
@@ -1545,7 +1547,7 @@ bool MSSelector::putData(const Record& items) {
   return true;
 }
 
-bool MSSelector::iterInit(const Vector<String>& columns, double interval, rownr_t maxRows,
+bool MSSelector::iterInit(const Vector<std::string>& columns, double interval, rownr_t maxRows,
                           bool addDefaultSortColumns) {
   LogIO os;
   if (!checkSelection()) return false;

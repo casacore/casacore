@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Logging/LogIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 //  MSPolnParse* MSPolnParse::thisMSSParser = 0x0; // Global pointer to the parser object
@@ -79,7 +81,7 @@ const TableExprNode MSPolnParse::selectFromIDList(const Vector<int>& ddIDs) {
   //   }
 
   if (condition.isNull())
-    throw(MSSelectionPolnError(String("No match for the [SPW:]POLN specifications ")));
+    throw(MSSelectionPolnError(std::string("No match for the [SPW:]POLN specifications ")));
 
   // if(node_p->isNull()) *node_p = condition;
   // else                 *node_p = *node_p || condition;
@@ -104,7 +106,7 @@ Vector<int> MSPolnParse::getMapToDDIDs(MSDataDescIndex& msDDNdx, MSPolarizationI
   if (polnIDs.nelements() == 0) {
     std::ostringstream mesg;
     mesg << "No match for polarization ID(s) ";
-    throw(MSSelectionPolnParseError(String(mesg.str())));
+    throw(MSSelectionPolnParseError(std::string(mesg.str())));
   }
   for (unsigned int p = 0; p < polnIDs.nelements(); p++) {
     thisDDList.resize(0);
@@ -139,7 +141,7 @@ Vector<int> MSPolnParse::getMapToDDIDs(MSDataDescIndex& msDDNdx, MSPolarizationI
 //
 //------------------------------------------------------------------------------
 //
-Vector<int> MSPolnParse::getMapToDDIDsV2(const String& polnExpr, const Vector<int>& spwIDs,
+Vector<int> MSPolnParse::getMapToDDIDsV2(const std::string& polnExpr, const Vector<int>& spwIDs,
                                          Vector<int>& polnIDs, Vector<int>& polnIndices) {
   Vector<int> ddIDs, polTypes;
   Vector<int> thisDDList;
@@ -153,7 +155,7 @@ Vector<int> MSPolnParse::getMapToDDIDsV2(const String& polnExpr, const Vector<in
   if (polTypes.nelements() == 0) {
     std::ostringstream mesg;
     mesg << "No match for polarization ID(s) ";
-    throw(MSSelectionPolnParseError(String(mesg.str())));
+    throw(MSSelectionPolnParseError(std::string(mesg.str())));
   }
   for (unsigned int p = 0; p < polnIDs.nelements(); p++) {
     Vector<int> tt;
@@ -191,7 +193,7 @@ Vector<int> MSPolnParse::getMapToDDIDsV2(const String& polnExpr, const Vector<in
     std::ostringstream mesg;
     mesg << "No match for polarization ID(s) ";
     //	strpMSPolnGram = polnExpr.c_str();
-    throw(MSSelectionPolnParseError(String(mesg.str())));
+    throw(MSSelectionPolnParseError(std::string(mesg.str())));
   }
   polnIDs.resize(0);
   polnIDs = validPolIDs;
@@ -279,9 +281,9 @@ Vector<int> MSPolnParse::getPolnIndices(const int& polId, const Vector<int>& pol
 //
 //------------------------------------------------------------------------------
 //
-Vector<int> MSPolnParse::getPolnIDs(const String& polSpec, Vector<int>& polIndices) {
-  String sep(",");
-  Vector<String> tokens;
+Vector<int> MSPolnParse::getPolnIDs(const std::string& polSpec, Vector<int>& polIndices) {
+  std::string sep(",");
+  Vector<std::string> tokens;
   Vector<int> idList, polIDList;
   //
   // Split the given string into ";" separated tokens.  Upcase the
@@ -303,9 +305,9 @@ Vector<int> MSPolnParse::getPolnIDs(const String& polSpec, Vector<int>& polIndic
 //
 //------------------------------------------------------------------------------
 //
-Vector<int> MSPolnParse::getPolnIDsV2(const String& polSpec, Vector<int>& polTypes) {
-  String sep(",");
-  Vector<String> tokens;
+Vector<int> MSPolnParse::getPolnIDsV2(const std::string& polSpec, Vector<int>& polTypes) {
+  std::string sep(",");
+  Vector<std::string> tokens;
   Vector<int> polIDList, polIndices;
   //
   // Split the given string into ";" separated tokens.  Upcase the
@@ -325,20 +327,20 @@ Vector<int> MSPolnParse::getPolnIDsV2(const String& polSpec, Vector<int>& polTyp
 //   2. Generate list of indices using SPW and POLN tokens.
 //   3. Generate the {SPW, POLN} --> DDID map
 //
-int MSPolnParse::theParser(const String& command) {
+int MSPolnParse::theParser(const std::string& command) {
   int ret = 0, nSpecList = 0;
-  Vector<String> polnSpecList;
-  String sep(";");
+  Vector<std::string> polnSpecList;
+  std::string sep(";");
 
   nSpecList = tokenize(command, sep, polnSpecList);
 
   for (int i = 0; i < nSpecList; i++) {
-    Vector<String> tokens, tmp;
+    Vector<std::string> tokens, tmp;
     Vector<int> spwIDs, spwDDIDs;
     Matrix<int> chanIDs;
     Vector<int> polnIDs;
 
-    String s(":"), spwExpr, polnExpr;
+    std::string s(":"), spwExpr, polnExpr;
     int nTokens;
     //
     // User suppport: Check if they tried [SPW:CHAN:]POLN kind of
@@ -350,7 +352,7 @@ int MSPolnParse::theParser(const String& command) {
 
     if (nTokens > 2)
       throw(
-          MSSelectionPolnParseError(String("Too many ':'s.  [Tip: Channel "
+          MSSelectionPolnParseError(std::string("Too many ':'s.  [Tip: Channel "
                                            "specification is not useful "
                                            "and not allowed.]")));
     //
@@ -401,7 +403,7 @@ int MSPolnParse::theParser(const String& command) {
       ddIDList_p.resize(0);
       ddIDList_p = tt;
     } catch (MSSelectionPolnParseError& x) {
-      String mesg("(named " + polnExpr + ")");
+      std::string mesg("(named " + polnExpr + ")");
       //	    mesg = mesg + polnExpr + ")";
       x.addMessage(mesg);
       throw;

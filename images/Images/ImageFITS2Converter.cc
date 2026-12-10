@@ -68,12 +68,14 @@
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iomanip.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-const String ImageFITSConverter::CASAMBM = "casambm";
+const std::string ImageFITSConverter::CASAMBM = "casambm";
 
-bool ImageFITSConverter::FITSToImage(ImageInterface<float>*& newImage, String& error,
-                                     const String& imageName, const String& fitsName,
+bool ImageFITSConverter::FITSToImage(ImageInterface<float>*& newImage, std::string& error,
+                                     const std::string& imageName, const std::string& fitsName,
                                      unsigned int whichRep, int whichHDU, unsigned int memoryInMB,
                                      bool allowOverwrite, bool zeroBlanks) {
   LogIO os(LogOrigin("ImageFITSConverter"));
@@ -91,7 +93,7 @@ bool ImageFITSConverter::FITSToImage(ImageInterface<float>*& newImage, String& e
     Directory imdir = imfile.path().dirName();
     if (!imdir.exists() || !imdir.isWritable()) {
       error =
-          String("Directory ") + imdir.path().originalName() + " does not exist or is not writable";
+          std::string("Directory ") + imdir.path().originalName() + " does not exist or is not writable";
       return false;
     }
   }
@@ -107,7 +109,7 @@ bool ImageFITSConverter::FITSToImage(ImageInterface<float>*& newImage, String& e
   FitsInput infile(fitsfile.path().expandedName().c_str(), FITS::Disk);
 
   if (infile.err()) {
-    error = String("Cannot open file (or other I/O error): ") + fitsName;
+    error = std::string("Cannot open file (or other I/O error): ") + fitsName;
     return false;
   }
   //
@@ -131,7 +133,7 @@ bool ImageFITSConverter::FITSToImage(ImageInterface<float>*& newImage, String& e
     if (theHDU < 0) {
       stringstream ss;
       ss << numHDU;
-      error = "There are " + String(ss.str()) + " HDUs in FITS file " + fitsName +
+      error = "There are " + std::string(ss.str()) + " HDUs in FITS file " + fitsName +
               " . None of them is an image.";
       return false;
     }
@@ -262,20 +264,20 @@ bool ImageFITSConverter::FITSToImage(ImageInterface<float>*& newImage, String& e
   if (!success) {
     stringstream ss;
     ss << numHDU;
-    error = "There are " + String(ss.str()) + " HDUs in FITS file " + fitsName +
+    error = "There are " + std::string(ss.str()) + " HDUs in FITS file " + fitsName +
             " . None of them is a legible image.";
     return false;
   }
   return true;
 }
 
-bool ImageFITSConverter::ImageToFITS(String& error, ImageInterface<float>& image,
-                                     const String& fitsName, unsigned int memoryInMB,
+bool ImageFITSConverter::ImageToFITS(std::string& error, ImageInterface<float>& image,
+                                     const std::string& fitsName, unsigned int memoryInMB,
                                      bool preferVelocity, bool opticalVelocity, int BITPIX,
                                      float minPix, float maxPix, bool allowOverwrite,
                                      bool degenerateLast, bool verbose, bool stokesLast,
                                      bool preferWavelength, bool airWavelength,
-                                     const String& origin, bool history) {
+                                     const std::string& origin, bool history) {
   LogIO os;
   os << LogOrigin("ImageFitsConverter", __FUNCTION__, WHERE);
   //
@@ -310,7 +312,7 @@ bool ImageFITSConverter::ImageToFITS(String& error, ImageInterface<float>& image
   return true;
 }
 
-IPosition ImageFITSConverter::copyCursorShape(String& report, const IPosition& shape,
+IPosition ImageFITSConverter::copyCursorShape(std::string& report, const IPosition& shape,
                                               unsigned int imagePixelSize,
                                               unsigned int fitsPixelSize, unsigned int memoryInMB) {
   // We could make this more sophisticated by querying the actual tile
@@ -396,7 +398,7 @@ IPosition ImageFITSConverter::copyCursorShape(String& report, const IPosition& s
 
 CoordinateSystem ImageFITSConverter::getCoordinateSystem(int& stokesFITSValue,
                                                          RecordInterface& headerRec,
-                                                         const Vector<String>& header, LogIO& os,
+                                                         const Vector<std::string>& header, LogIO& os,
                                                          unsigned int whichRep, IPosition& shape,
                                                          bool dropStokes) {
   // Get CS and return un-used cards in a Record for further use
@@ -409,7 +411,7 @@ CoordinateSystem ImageFITSConverter::getCoordinateSystem(int& stokesFITSValue,
        << LogIO::POST;
 
     CoordinateSystem cSys2;
-    Vector<String> names(shape.nelements());
+    Vector<std::string> names(shape.nelements());
     for (unsigned int i = 0; i < names.nelements(); i++) {
       std::ostringstream oss;
       oss << i;
@@ -474,7 +476,7 @@ CoordinateSystem ImageFITSConverter::getCoordinateSystem(int& stokesFITSValue,
 
   // Remove unwanted left-over Coordinate-related keywords
 
-  Vector<String> ignore(6);
+  Vector<std::string> ignore(6);
   ignore(0) = "^date-map$";
   ignore(1) = "date";
   ignore(2) = "^naxis";
@@ -488,7 +490,7 @@ CoordinateSystem ImageFITSConverter::getCoordinateSystem(int& stokesFITSValue,
 
 ImageInfo ImageFITSConverter::getImageInfo(RecordInterface& header) {
   ImageInfo ii;
-  Vector<String> errors;
+  Vector<std::string> errors;
   bool ok = ii.fromFITS(errors, header);
   if (!ok) {
     LogIO log(LogOrigin("ImageFITSConverter::getImageInfo", "ImageToFITS", WHERE));
@@ -498,7 +500,7 @@ ImageInfo ImageFITSConverter::getImageInfo(RecordInterface& header) {
   return ii;
 }
 
-void ImageFITSConverter::readBeamsTable(ImageInfo& info, const String& filename,
+void ImageFITSConverter::readBeamsTable(ImageInfo& info, const std::string& filename,
                                         const DataType type) {
   FitsInput input(File(filename).path().expandedName().c_str(), FITS::Disk);
   switch (type) {
@@ -530,7 +532,7 @@ void ImageFITSConverter::readBeamsTable(ImageInfo& info, const String& filename,
       input.skip_hdu();
     } else {
       BinaryTable binTab(input);
-      String type = binTab.extname();
+      std::string type = binTab.extname();
       if (StringContains(type, "BEAMS")) {
         beamTable = binTab.fullTable();
         break;
@@ -554,9 +556,9 @@ void ImageFITSConverter::readBeamsTable(ImageInfo& info, const String& filename,
   ScalarColumn<int> chan(beamTable, "CHAN");
   ScalarColumn<int> pol(beamTable, "POL");
 
-  String bmajUnit = bmaj.keywordSet().asString("TUNIT");
-  String bminUnit = bmin.keywordSet().asString("TUNIT");
-  String bpaUnit = bpa.keywordSet().asString("TUNIT");
+  std::string bmajUnit = bmaj.keywordSet().asString("TUNIT");
+  std::string bminUnit = bmin.keywordSet().asString("TUNIT");
+  std::string bpaUnit = bpa.keywordSet().asString("TUNIT");
   GaussianBeam beam;
   Quantity xmaj(0, bmajUnit);
   Quantity xmin(0, bminUnit);
@@ -576,7 +578,7 @@ Unit ImageFITSConverter::getBrightnessUnit(RecordInterface& header, LogIO& os) {
   if (header.isDefined("bunit")) {
     Record subRec = header.asRecord("bunit");
     if (subRec.dataType("value") == TpString) {
-      String unitString;
+      std::string unitString;
       subRec.get("value", unitString);
 
       UnitMap::addFITS();
@@ -587,10 +589,10 @@ Unit ImageFITSConverter::getBrightnessUnit(RecordInterface& header, LogIO& os) {
       } else {  // unit check failed
         bool uFixed = false;
         // try to recover by removing bracketed comments like in "K (Tb)"
-        String::size_type bracketPos;
-        String truncUnitString(unitString);
-        if ((bracketPos = unitString.find("(")) != String::npos ||
-            (bracketPos = unitString.find("[")) != String::npos) {
+        std::string::size_type bracketPos;
+        std::string truncUnitString(unitString);
+        if ((bracketPos = unitString.find("(")) != std::string::npos ||
+            (bracketPos = unitString.find("[")) != std::string::npos) {
           // remove everything beginning at bracketPos from the string
           truncUnitString = unitString.substr(0, bracketPos);
           os << LogIO::WARN << "FITS unit \"" << unitString
@@ -647,7 +649,7 @@ bool ImageFITSConverter::extractMiscInfo(RecordInterface& miscInfo, const Record
   bool ok = true;
   const unsigned int n = header.nfields();
   for (unsigned int i = 0; i < n; i++) {
-    String name = header.name(i);
+    std::string name = header.name(i);
     if (header.type(i) == TpRecord) {
       Record subRec = header.asRecord(i);
       if (subRec.isDefined("value")) {
@@ -677,8 +679,8 @@ bool ImageFITSConverter::extractMiscInfo(RecordInterface& miscInfo, const Record
 }
 
 void ImageFITSConverter::restoreHistory(LoggerHolder& logger, ConstFitsKeywordList& kw) {
-  Vector<String> lines;
-  String groupType;
+  Vector<std::string> lines;
+  std::string groupType;
   kw.first();
   unsigned int n;
   while ((n = FITSHistoryUtil::getHistoryGroup(lines, groupType, kw)) != 0) {
@@ -690,16 +692,16 @@ void ImageFITSConverter::restoreHistory(LoggerHolder& logger, ConstFitsKeywordLi
   }
 }
 
-bool ImageFITSConverter::removeFile(String& error, const File& outFile, const String& outName,
+bool ImageFITSConverter::removeFile(std::string& error, const File& outFile, const std::string& outName,
                                     bool allowOverwrite) {
-  String basename = outFile.path().baseName();
+  std::string basename = outFile.path().baseName();
   if (basename.empty() || basename == "." || basename == "..") {
     throw AipsError("Invalid file path " + outFile.path().absoluteName() +
                     ". You really don't want me to delete the directory you're in.");
   }
   if (outFile.exists()) {
     if (allowOverwrite) {
-      String msg;
+      std::string msg;
       try {
         if (outFile.isSymLink()) {
           SymLink sfile(outFile);
@@ -732,13 +734,13 @@ bool ImageFITSConverter::removeFile(String& error, const File& outFile, const St
   return true;
 }
 
-bool ImageFITSConverter::ImageHeaderToFITS(String& error, ImageFITSHeaderInfo& fhi,
+bool ImageFITSConverter::ImageHeaderToFITS(std::string& error, ImageFITSHeaderInfo& fhi,
                                            const ImageInterface<float>& image, bool preferVelocity,
                                            bool opticalVelocity, int BITPIX, float minPix,
                                            float maxPix, bool degenerateLast, bool verbose,
                                            bool stokesLast, bool preferWavelength,
                                            bool airWavelength, bool primHead, bool allowAppend,
-                                           const String& origin, bool history) {
+                                           const std::string& origin, bool history) {
   LogIO os;
   os << LogOrigin("ImageFitsConverter", __FUNCTION__, WHERE);
   error = "";
@@ -768,7 +770,7 @@ bool ImageFITSConverter::ImageHeaderToFITS(String& error, ImageFITSHeaderInfo& f
       false;  // the default value for the case no axis reordering is necessary
   if (stokesLast || degenerateLast) {
     Vector<int> order(ndim);
-    Vector<String> cNames = cSys.worldAxisNames();
+    Vector<std::string> cNames = cSys.worldAxisNames();
     unsigned int nStokes = 0;  // number of stokes axes
     if (stokesLast) {
       for (unsigned int i = 0; i < ndim; i++) {  // loop over axes
@@ -1022,8 +1024,8 @@ bool ImageFITSConverter::ImageHeaderToFITS(String& error, ImageFITSHeaderInfo& f
   const auto miscInfo = image.miscInfo();
   const unsigned int nmisc = miscInfo.nfields();
   for (i = 0; i < nmisc; i++) {
-    String tmp0 = miscInfo.name(i);
-    String miscname(tmp0.substr(0, 8));
+    std::string tmp0 = miscInfo.name(i);
+    std::string miscname(tmp0.substr(0, 8));
     if (tmp0.length() > 8) {
       os << LogIO::NORMAL << "Truncating miscinfo field " << tmp0 << " to " << miscname
          << LogIO::POST;
@@ -1072,7 +1074,7 @@ bool ImageFITSConverter::ImageHeaderToFITS(String& error, ImageFITSHeaderInfo& f
           case TpString:
             if (StringContains(miscname, "date") && miscname != "date") {
               // Try to canonicalize dates (i.e. solve Y2K)
-              String outdate;
+              std::string outdate;
               // We only need to convert the date, the timesys we'll just
               // copy through
               if (FITSDateUtil::convertDateString(outdate, miscInfo.asString(i))) {
@@ -1125,7 +1127,7 @@ bool ImageFITSConverter::ImageHeaderToFITS(String& error, ImageFITSHeaderInfo& f
   //
   // DATE
   //
-  String date, timesys;
+  std::string date, timesys;
   Time nowtime;
   MVTime now(nowtime);
   FITSDateUtil::toFITS(date, timesys, now);
@@ -1164,7 +1166,7 @@ bool ImageFITSConverter::ImageHeaderToFITS(String& error, ImageFITSHeaderInfo& f
     //
     const LoggerHolder& logger = image.logger();
     //
-    vector<String> historyChunk;
+    vector<std::string> historyChunk;
     unsigned int nstrings;
     bool aipsppFormat;
     unsigned int firstLine = 0;
@@ -1174,7 +1176,7 @@ bool ImageFITSConverter::ImageHeaderToFITS(String& error, ImageFITSHeaderInfo& f
       if (nstrings == 0) {
         break;
       }
-      String groupType;
+      std::string groupType;
       if (aipsppFormat) groupType = "LOGTABLE";
       FITSHistoryUtil::addHistoryGroup(fhi.kw, historyChunk, nstrings, groupType);
     }
@@ -1187,10 +1189,10 @@ bool ImageFITSConverter::ImageHeaderToFITS(String& error, ImageFITSHeaderInfo& f
 }
 
 bool ImageFITSConverter::ImageToFITSOut(
-    String& error, LogIO& os, const ImageInterface<float>& image, FitsOutput* outfile,
+    std::string& error, LogIO& os, const ImageInterface<float>& image, FitsOutput* outfile,
     unsigned int memoryInMB, bool preferVelocity, bool opticalVelocity, int BITPIX, float minPix,
     float maxPix, bool degenerateLast, bool verbose, bool stokesLast, bool preferWavelength,
-    bool airWavelength, bool primHead, bool allowAppend, const String& origin, bool history) {
+    bool airWavelength, bool primHead, bool allowAppend, const std::string& origin, bool history) {
   // Write the headers.
   ImageFITSHeaderInfo fhi;
   if (!ImageHeaderToFITS(error, fhi, image, preferVelocity, opticalVelocity, BITPIX, minPix, maxPix,
@@ -1202,7 +1204,7 @@ bool ImageFITSConverter::ImageToFITSOut(
   // Finally get around to copying the data
   //
   IPosition shape = image.shape();
-  String report;
+  std::string report;
   IPosition newCursorShape =
       ImageFITSConverter::copyCursorShape(report, shape, sizeof(float), sizeof(float), memoryInMB);
   if (fhi.needNonOptimalCursor && fhi.newShape.nelements() > 0) {
@@ -1387,7 +1389,7 @@ bool ImageFITSConverter::ImageToFITSOut(
       if (fhi.applyMask) fhi.pMask->freeStorage(maskPtr, deleteMaskPtr);
       //
       if ((fits32 && fits32->err()) || (fits16 && fits16->err()) || outfile->err()) {
-        error = String("Error writing into file!");
+        error = std::string("Error writing into file!");
         delete outfile;
         return false;
       }
@@ -1466,12 +1468,12 @@ void ImageFITSConverter::_writeBeamsTable(FitsOutput* const& outfile, const Imag
   }
 }
 
-bool ImageFITSConverter::QualImgToFITSOut(String& error, LogIO& os, ImageInterface<float>& image,
+bool ImageFITSConverter::QualImgToFITSOut(std::string& error, LogIO& os, ImageInterface<float>& image,
                                           FitsOutput* outfile, unsigned int memoryInMB,
                                           bool preferVelocity, bool opticalVelocity, int BITPIX,
                                           float minPix, float maxPix, bool degenerateLast,
                                           bool verbose, bool stokesLast, bool preferWavelength,
-                                          bool airWavelength, const String& origin, bool history) {
+                                          bool airWavelength, const std::string& origin, bool history) {
   // check whether the image is a generic FITS image
   FITSQualityImage* fitsQI = dynamic_cast<FITSQualityImage*>(&image);
   if (fitsQI) {
@@ -1584,8 +1586,8 @@ bool ImageFITSConverter::QualImgToFITSOut(String& error, LogIO& os, ImageInterfa
   return true;
 }
 
-bool ImageFITSConverter::openFitsOutput(String& error, FitsOutput*(&fitsOut),
-                                        const String& fitsName, const bool& allowOverwrite) {
+bool ImageFITSConverter::openFitsOutput(std::string& error, FitsOutput*(&fitsOut),
+                                        const std::string& fitsName, const bool& allowOverwrite) {
   if (fitsName == "-") {
     // Write to stdout
     fitsOut = new FitsOutput();
@@ -1600,7 +1602,7 @@ bool ImageFITSConverter::openFitsOutput(String& error, FitsOutput*(&fitsOut),
     //
     Directory fitsdir = fitsfile.path().dirName();
     if (!fitsdir.exists() || !fitsdir.isWritable()) {
-      error = String("Directory ") + fitsdir.path().originalName() +
+      error = std::string("Directory ") + fitsdir.path().originalName() +
               " does not exist or is not writable";
       return false;
     }
@@ -1611,7 +1613,7 @@ bool ImageFITSConverter::openFitsOutput(String& error, FitsOutput*(&fitsOut),
   }
   //
   if (fitsOut == nullptr || fitsOut->err()) {
-    error = String("Cannot open file for writing: ") + fitsName;
+    error = std::string("Cannot open file for writing: ") + fitsName;
     if (fitsOut != nullptr) {
       delete fitsOut;
       fitsOut = nullptr;

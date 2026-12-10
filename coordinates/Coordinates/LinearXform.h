@@ -31,9 +31,10 @@
 
 #include <wcslib/lin.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-class String;
 
 // <summary>
 // Perform a linear transform between input and output vectors
@@ -139,8 +140,8 @@ class LinearXform {
   // otherwise false is returned and errorMsg is set.  The output vectors
   // are resized appropriately.
   // <group>
-  bool forward(Vector<double> &pixel, const Vector<double> &world, String &errorMsg) const;
-  bool reverse(Vector<double> &world, const Vector<double> &pixel, String &errorMsg) const;
+  bool forward(Vector<double> &pixel, const Vector<double> &world, std::string &errorMsg) const;
+  bool reverse(Vector<double> &world, const Vector<double> &pixel, std::string &errorMsg) const;
   // </group>
 
   // Retrieve the value of crpix, cdelt, and pc.
@@ -163,7 +164,7 @@ class LinearXform {
   // Invert the LinearXform ready for use in a Fourier Transformed Coordinate.
   // It is the callers responsibility to delete the pointer. If it fails
   // the pointer is 0 and an error message is provided
-  LinearXform *fourierInvert(String &errMsg, const Vector<bool> &axes, const Vector<double> &crpix,
+  LinearXform *fourierInvert(std::string &errMsg, const Vector<bool> &axes, const Vector<double> &crpix,
                              const Vector<double> &scale) const;
 
   // Comparison function. Any private Double data members are compared

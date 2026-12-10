@@ -32,6 +32,8 @@
 #include <casacore/tables/DataMan/VirtArrCol.h>
 #include <casacore/casa/Arrays/IPosition.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -251,7 +253,7 @@ class TableColumn;
 //  <li> default constructor
 //  <li> copy constructor
 //  <li> assignment operator
-//  <li> <src>static String dataTypeId();   // unique name of the class</src>
+//  <li> <src>static std::string dataTypeId();   // unique name of the class</src>
 // </templating>
 // <templating arg=StoredType>
 //  <li> Default constructor
@@ -263,10 +265,10 @@ template <class VirtualType, class StoredType>
 class BaseMappedArrayEngine : public VirtualColumnEngine, public VirtualArrayColumn<VirtualType> {
  public:
   // Get the virtual column name.
-  const String& virtualName() const;
+  const std::string& virtualName() const;
 
   // Get the stored column name.
-  const String& storedName() const;
+  const std::string& storedName() const;
 
   // The column is writable if the underlying stored column is writable.
   virtual bool isWritable() const;
@@ -278,7 +280,7 @@ class BaseMappedArrayEngine : public VirtualColumnEngine, public VirtualArrayCol
   // The virtual column using this engine must have data type VirtualType.
   // By default the virtual column is assumed to be writable.
   // Use setWritable to unset it.
-  BaseMappedArrayEngine(const String& virtualColumnName, const String& storedColumnName);
+  BaseMappedArrayEngine(const std::string& virtualColumnName, const std::string& storedColumnName);
 
   // Destructor is mandatory.
   ~BaseMappedArrayEngine();
@@ -297,7 +299,7 @@ class BaseMappedArrayEngine : public VirtualColumnEngine, public VirtualArrayCol
   void setWritable(bool isWritable);
 
   // Set the virtual and stored column name.
-  void setNames(const String& virtualName, const String& storedName);
+  void setNames(const std::string& virtualName, const std::string& storedName);
 
   // Give access to the stored column.
   // This can be used by the derived classes to get/put data.
@@ -307,8 +309,8 @@ class BaseMappedArrayEngine : public VirtualColumnEngine, public VirtualArrayCol
   // It will check if the given column name matches the virtual
   // column name. This assures that the engine is bound to the
   // correct column.
-  virtual DataManagerColumn* makeIndArrColumn(const String& columnName, int dataType,
-                                              const String& dataTypeId);
+  virtual DataManagerColumn* makeIndArrColumn(const std::string& columnName, int dataType,
+                                              const std::string& dataTypeId);
 
   // Initialize the object for a new table.
   // It defines a virtual column keyword telling the stored column name.
@@ -378,7 +380,7 @@ class BaseMappedArrayEngine : public VirtualColumnEngine, public VirtualArrayCol
   // Make a table column object for the given column.
   // This has to be used in the create function, otherwise it could not
   // create a TableColumn object to store data in the column keywords.
-  TableColumn makeTableColumn(const String& columnName);
+  TableColumn makeTableColumn(const std::string& columnName);
 
   // Get an array in the given row.
   // This will scale and offset from the underlying array.
@@ -450,8 +452,8 @@ class BaseMappedArrayEngine : public VirtualColumnEngine, public VirtualArrayCol
 
  private:
   // # Now define the data members.
-  String virtualName_p;  // # virtual column name
-  String storedName_p;   // # stored column name
+  std::string virtualName_p;  // # virtual column name
+  std::string storedName_p;   // # stored column name
   bool isWritable_p;     // # is virtual column writable?
   bool tempWritable_p;   // # true =  create phase, so column
   // #                                              is temporarily writable
@@ -463,18 +465,18 @@ class BaseMappedArrayEngine : public VirtualColumnEngine, public VirtualArrayCol
 };
 
 template <class VirtualType, class StoredType>
-inline const String& BaseMappedArrayEngine<VirtualType, StoredType>::virtualName() const {
+inline const std::string& BaseMappedArrayEngine<VirtualType, StoredType>::virtualName() const {
   return virtualName_p;
 }
 
 template <class VirtualType, class StoredType>
-inline const String& BaseMappedArrayEngine<VirtualType, StoredType>::storedName() const {
+inline const std::string& BaseMappedArrayEngine<VirtualType, StoredType>::storedName() const {
   return storedName_p;
 }
 
 template <class VirtualType, class StoredType>
-inline void BaseMappedArrayEngine<VirtualType, StoredType>::setNames(const String& virtualName,
-                                                                     const String& storedName) {
+inline void BaseMappedArrayEngine<VirtualType, StoredType>::setNames(const std::string& virtualName,
+                                                                     const std::string& storedName) {
   virtualName_p = virtualName;
   storedName_p = storedName;
 }

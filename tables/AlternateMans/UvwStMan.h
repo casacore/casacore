@@ -9,6 +9,7 @@
 
 #include <memory>
 #include <stdexcept>
+#include <string>
 
 namespace casacore {
 
@@ -23,7 +24,7 @@ class UvwStManColumn;
  */
 class UvwStMan final : public DataManager {
  public:
-  UvwStMan(const String &, const Record &);
+  UvwStMan(const std::string &, const Record &);
 
   /**
    * The columns are not copied: the new manager will be empty.
@@ -36,11 +37,11 @@ class UvwStMan final : public DataManager {
 
   DataManager *clone() const final { return new UvwStMan(*this); }
 
-  static DataManager *makeObject(const String &name, const Record &spec) {
+  static DataManager *makeObject(const std::string &name, const Record &spec) {
     return new UvwStMan(name, spec);
   }
 
-  String dataManagerType() const final { return "UvwStMan"; }
+  std::string dataManagerType() const final { return "UvwStMan"; }
 
   Record dataManagerSpec() const final { return Record(); }
 
@@ -51,16 +52,16 @@ class UvwStMan final : public DataManager {
 
   rownr_t open64(rownr_t nRow, AipsIO &) final;
 
-  DataManagerColumn *makeScalarColumn(const String &, int, const String &) final {
+  DataManagerColumn *makeScalarColumn(const std::string &, int, const std::string &) final {
     throw std::runtime_error(
         "makeScalarColumn() called on a UvwStMan. UvwStMan can only make array "
         "columns");
   }
 
-  DataManagerColumn *makeDirArrColumn(const String &name, int dataType,
-                                      const String &dataTypeID) final;
+  DataManagerColumn *makeDirArrColumn(const std::string &name, int dataType,
+                                      const std::string &dataTypeID) final;
 
-  DataManagerColumn *makeIndArrColumn(const String &, int, const String &) final {
+  DataManagerColumn *makeIndArrColumn(const std::string &, int, const std::string &) final {
     throw std::runtime_error(
         "makeIndArrColumn() called on a UvwStMan. UvwStMan can only make "
         "direct columns");

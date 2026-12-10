@@ -25,12 +25,14 @@
 
 #include <casacore/meas/MeasUDF/EpochUDF.h>
 
+#include <string>
+
 namespace casacore {
 
 EpochUDF::EpochUDF(FuncType type) : itsType(type) {}
 
-UDFBase* EpochUDF::makeEPOCH(const String&) { return new EpochUDF(EPOCH); }
-UDFBase* EpochUDF::makeLAST(const String&) { return new EpochUDF(LAST); }
+UDFBase* EpochUDF::makeEPOCH(const std::string&) { return new EpochUDF(EPOCH); }
+UDFBase* EpochUDF::makeLAST(const std::string&) { return new EpochUDF(LAST); }
 
 void EpochUDF::setup(const Table&, const TaQLStyle&) {
   if (operands().size() < 1) {

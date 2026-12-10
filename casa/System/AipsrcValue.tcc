@@ -33,11 +33,13 @@
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
-bool AipsrcValue<T>::find(T &value, const String &keyword) {
-  String res;
+bool AipsrcValue<T>::find(T &value, const std::string &keyword) {
+  std::string res;
   bool x = Aipsrc::find(res, keyword, 0);
   if (x) {
     istringstream instr(res);
@@ -47,13 +49,13 @@ bool AipsrcValue<T>::find(T &value, const String &keyword) {
 }
 
 template <class T>
-bool AipsrcValue<T>::find(T &value, const String &keyword, const T &deflt) {
+bool AipsrcValue<T>::find(T &value, const std::string &keyword, const T &deflt) {
   return (find(value, keyword) ? true : (value = deflt, false));
 }
 
 template <class T>
-bool AipsrcValue<T>::find(T &value, const String &keyword, const Unit &defun, const Unit &resun) {
-  String res;
+bool AipsrcValue<T>::find(T &value, const std::string &keyword, const Unit &defun, const Unit &resun) {
+  std::string res;
   bool x = Aipsrc::find(res, keyword, 0);
   if (x) {
     Quantum<double> qres;
@@ -66,13 +68,13 @@ bool AipsrcValue<T>::find(T &value, const String &keyword, const Unit &defun, co
 }
 
 template <class T>
-bool AipsrcValue<T>::find(T &value, const String &keyword, const Unit &defun, const Unit &resun,
+bool AipsrcValue<T>::find(T &value, const std::string &keyword, const Unit &defun, const Unit &resun,
                           const T &deflt) {
   return (find(value, keyword, defun, resun) ? true : (value = deflt, false));
 }
 
 template <class T>
-unsigned int AipsrcValue<T>::registerRC(const String &keyword, const T &deflt) {
+unsigned int AipsrcValue<T>::registerRC(const std::string &keyword, const T &deflt) {
   std::lock_guard<std::mutex> lock(theirMutex);
   const unsigned int n = Aipsrc::registerRC(keyword, ntlst);
   if (n > tlst.size()) tlst.resize(n);
@@ -81,7 +83,7 @@ unsigned int AipsrcValue<T>::registerRC(const String &keyword, const T &deflt) {
 }
 
 template <class T>
-unsigned int AipsrcValue<T>::registerRC(const String &keyword, const Unit &default_unit,
+unsigned int AipsrcValue<T>::registerRC(const std::string &keyword, const Unit &default_unit,
                                         const Unit &result_unit, const T &deflt) {
   std::lock_guard<std::mutex> lock(theirMutex);
   const unsigned int n = Aipsrc::registerRC(keyword, ntlst);

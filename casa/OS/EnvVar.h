@@ -29,6 +29,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -60,15 +62,15 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 class EnvironmentVariable {
  public:
   // Is environment variable with given name defined?
-  static bool isDefined(const String& name);
+  static bool isDefined(const std::string& name);
 
   // Get the value of environment variable with given name.
   // If not defined, return an empty String.
-  static String get(const String& name);
+  static std::string get(const std::string& name);
 
   // Define environment variable.
   // If it already exists, its value will be overwritten.
-  static void set(const String& name, const String& value);
+  static void set(const std::string& name, const std::string& value);
 
  private:
   // This class is not meant to be constructed.

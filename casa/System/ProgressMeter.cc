@@ -32,6 +32,7 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/IO/RegularFileIO.h>
 #include <math.h>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -44,12 +45,12 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // If we have lots and lots of progress meters we should figure out
 // a way to reclaim the following storage.
 static Block<double> stderr_min, stderr_max, stderr_last;
-static Block<String> stderr_title;
+static Block<std::string> stderr_title;
 static Block<int> stderr_time;
 static Block<bool> stderr_startflag;
 const char *ProgressMeter::PROGRESSFILE = "/tmp/xidjapdfs";
-static int stderr_creation_function(double min, double max, const String &t, const String &,
-                                    const String &, const String &, bool) {
+static int stderr_creation_function(double min, double max, const std::string &t, const std::string &,
+                                    const std::string &, const std::string &, bool) {
   int n = stderr_min.nelements() + 1;
   stderr_min.resize(n);
   stderr_max.resize(n);
@@ -136,8 +137,8 @@ static void stderr_update_function(int id, double value) {
   }
 }
 
-int (*ProgressMeter::creation_function_p)(double, double, const String &, const String &,
-                                          const String &, const String &,
+int (*ProgressMeter::creation_function_p)(double, double, const std::string &, const std::string &,
+                                          const std::string &, const std::string &,
                                           bool) = stderr_creation_function;
 
 void (*ProgressMeter::update_function_p)(int, double) = stderr_update_function;
@@ -151,8 +152,8 @@ void (*ProgressMeter::done_function_p)(int) = stderr_done_function;
 ProgressMeter::ProgressMeter()
     : id_p(-1), min_p(0.0), max_p(1.0), update_every_p(1), update_count_p(0) {}
 
-ProgressMeter::ProgressMeter(double min, double max, const String &title, const String &subtitle,
-                             const String &minlabel, const String &maxlabel, bool estimateTime,
+ProgressMeter::ProgressMeter(double min, double max, const std::string &title, const std::string &subtitle,
+                             const std::string &minlabel, const std::string &maxlabel, bool estimateTime,
                              int updateEvery)
     : id_p(-1), min_p(min), max_p(max), update_every_p(updateEvery), update_count_p(0) {
   // Correct silently
@@ -164,7 +165,7 @@ ProgressMeter::ProgressMeter(double min, double max, const String &title, const 
   }
 }
 
-ProgressMeter::ProgressMeter(double min, double max, const String &title)
+ProgressMeter::ProgressMeter(double min, double max, const std::string &title)
     : id_p(-1), min_p(min), max_p(max), update_every_p(1), update_count_p(0) {
   if (creation_function_p) {
     id_p = creation_function_p(min, max, title, "", "", "", false);

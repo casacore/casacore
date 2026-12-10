@@ -25,11 +25,13 @@
 
 #include <casacore/meas/MeasUDF/RadialVelocityUDF.h>
 
+#include <string>
+
 namespace casacore {
 
 RadialVelocityUDF::RadialVelocityUDF() {}
 
-UDFBase* RadialVelocityUDF::makeRADVEL(const String&) { return new RadialVelocityUDF(); }
+UDFBase* RadialVelocityUDF::makeRADVEL(const std::string&) { return new RadialVelocityUDF(); }
 
 void RadialVelocityUDF::setup(const Table&, const TaQLStyle&) {
   if (operands().size() < 1) {

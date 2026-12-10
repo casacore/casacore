@@ -37,6 +37,7 @@
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Utilities/Sort.h>
 #include <memory>
+#include <string>
 
 #ifdef HAVE_MPI
 #include <mpi.h>
@@ -210,7 +211,7 @@ class Table {
   // <br>- <src>isScratch=False</src> indicates that a scratch table
   // with name <src>name</src> is not scratch anymore (because it is
   // closed or because its state is set to non-scratch).
-  typedef void ScratchCallback(const String& name, bool isScratch, const String& oldName);
+  typedef void ScratchCallback(const std::string& name, bool isScratch, const std::string& oldName);
 
   // Set the pointer to the ScratchCallback function.
   // It returns the current value of the pointer.
@@ -239,12 +240,12 @@ class Table {
   // of 5 seconds. Otherwise DefaultLocking keeps the locking options
   // of the already open table.
   // <group>
-  explicit Table(const String& tableName, TableOption = Table::Old, const TSMOption& = TSMOption());
-  Table(const String& tableName, const TableLock& lockOptions, TableOption = Table::Old,
+  explicit Table(const std::string& tableName, TableOption = Table::Old, const TSMOption& = TSMOption());
+  Table(const std::string& tableName, const TableLock& lockOptions, TableOption = Table::Old,
         const TSMOption& = TSMOption());
-  Table(const String& tableName, const String& tableDescName, TableOption = Table::Old,
+  Table(const std::string& tableName, const std::string& tableDescName, TableOption = Table::Old,
         const TSMOption& = TSMOption());
-  Table(const String& tableName, const String& tableDescName, const TableLock& lockOptions,
+  Table(const std::string& tableName, const std::string& tableDescName, const TableLock& lockOptions,
         TableOption = Table::Old, const TSMOption& = TSMOption());
   // </group>
 
@@ -323,12 +324,12 @@ class Table {
   // of 5 seconds. Otherwise DefaultLocking keeps the locking options
   // of the already open table.
   // <group>
-  explicit Table(const Block<Table>& tables, const Block<String>& subTables = Block<String>(),
-                 const String& subDirName = String());
-  explicit Table(const Block<String>& tableNames, const Block<String>& subTables = Block<String>(),
+  explicit Table(const Block<Table>& tables, const Block<std::string>& subTables = Block<std::string>(),
+                 const std::string& subDirName = std::string());
+  explicit Table(const Block<std::string>& tableNames, const Block<std::string>& subTables = Block<std::string>(),
                  TableOption = Table::Old, const TSMOption& = TSMOption(),
-                 const String& subDirName = String());
-  Table(const Block<String>& tableNames, const Block<String>& subTables,
+                 const std::string& subDirName = std::string());
+  Table(const Block<std::string>& tableNames, const Block<std::string>& subTables,
         const TableLock& lockOptions, TableOption = Table::Old, const TSMOption& = TSMOption());
   // </group>
 
@@ -353,7 +354,7 @@ class Table {
   // for a ConcatTable the names of all its parts.
   // <br>Note that a part can be any type of table (e.g. a ConcatTable).
   // The recursive switch tells how to deal with that.
-  Block<String> getPartNames(bool recursive = false) const;
+  Block<std::string> getPartNames(bool recursive = false) const;
 
   // Is this table the same as the other?
   bool isSameTable(const Table& other) const { return baseTabPtr_p == other.baseTabPtr_p; }
@@ -385,7 +386,7 @@ class Table {
   const StorageOption& storageOption() const;
 
   // Is the table used (i.e. open) in this process.
-  static bool isOpened(const String& tableName);
+  static bool isOpened(const std::string& tableName);
 
   // Is the table used (i.e. open) in another process.
   // If <src>checkSubTables</src> is set, it is also checked if
@@ -435,7 +436,7 @@ class Table {
   // implies a read lock), but it is possible to select on lock type
   // FileLocker::Write and on option (TableLock::AutoLocking,
   // TableLock::ReadLocking, or TableLock::PermanentLocking).
-  static Vector<String> getLockedTables(FileLocker::LockType = FileLocker::Read,
+  static Vector<std::string> getLockedTables(FileLocker::LockType = FileLocker::Read,
                                         int lockOption = -1);
 
   // Determine if column or keyword table data have changed
@@ -481,11 +482,11 @@ class Table {
   static bool isNativeDataType(DataType dtype);
 
   // Make the table file name.
-  static String fileName(const String& tableName);
+  static std::string fileName(const std::string& tableName);
 
   // Test if a table with the given name exists and is readable.
   // If not, an exception is thrown if <src>throwIf==true</src>.
-  static bool isReadable(const String& tableName, bool throwIf = false);
+  static bool isReadable(const std::string& tableName, bool throwIf = false);
 
   // Show the structure of the table.
   // It shows the columns (with types), the data managers, and the subtables.
@@ -504,10 +505,10 @@ class Table {
   void showKeywordSets(std::ostream&, bool showTabKey, bool showColKey, int maxVal) const;
 
   // Test if a table with the given name exists and is writable.
-  static bool isWritable(const String& tableName, bool throwIf = false);
+  static bool isWritable(const std::string& tableName, bool throwIf = false);
 
   // Find the non-writable files in a table.
-  static Vector<String> nonWritableFiles(const String& tableName);
+  static Vector<std::string> nonWritableFiles(const std::string& tableName);
 
   // Test if this table is the root table (ie. if it is not the subset
   // of another table).
@@ -518,13 +519,13 @@ class Table {
 
   // Test if the given column is writable.
   // <group>
-  bool isColumnWritable(const String& columnName) const;
+  bool isColumnWritable(const std::string& columnName) const;
   bool isColumnWritable(unsigned int columnIndex) const;
   // </group>
 
   // Test if the given column is stored (otherwise it is virtual).
   // <group>
-  bool isColumnStored(const String& columnName) const;
+  bool isColumnStored(const std::string& columnName) const;
   bool isColumnStored(unsigned int columnIndex) const;
   // </group>
 
@@ -577,7 +578,7 @@ class Table {
   Record dataManagerInfo() const;
 
   // Get the table name.
-  const String& tableName() const;
+  const std::string& tableName() const;
 
   // Rename the table and all its subtables.
   // The following options can be given:
@@ -598,7 +599,7 @@ class Table {
   // <dd> Same as Table::New, but followed by markForDelete().
   // </dl>
   // The scratchCallback function is called when needed.
-  void rename(const String& newName, TableOption);
+  void rename(const std::string& newName, TableOption);
 
   // Copy the table and all its subtables.
   // Especially for RefTables <src>copy</src> and <src>deepCopy</src> behave
@@ -630,19 +631,19 @@ class Table {
   // <br>If <src>noRows=True</src> no rows are copied. Also no rows are
   // copied in all subtables. It is useful if one wants to make a copy
   // of only the Table structure.
-  void copy(const String& newName, TableOption, bool noRows = false) const;
-  void deepCopy(const String& newName, TableOption, bool valueCopy = false,
+  void copy(const std::string& newName, TableOption, bool noRows = false) const;
+  void deepCopy(const std::string& newName, TableOption, bool valueCopy = false,
                 EndianFormat = AipsrcEndian, bool noRows = false) const;
-  void deepCopy(const String& newName, const Record& dataManagerInfo, TableOption,
+  void deepCopy(const std::string& newName, const Record& dataManagerInfo, TableOption,
                 bool valueCopy = false, EndianFormat = AipsrcEndian, bool noRows = false) const;
-  void deepCopy(const String& newName, const Record& dataManagerInfo, const StorageOption&,
+  void deepCopy(const std::string& newName, const Record& dataManagerInfo, const StorageOption&,
                 TableOption, bool valueCopy = false, EndianFormat = AipsrcEndian,
                 bool noRows = false) const;
   // </group>
 
   // Make a copy of a table to a MemoryTable object.
   // Use the given name for the memory table.
-  Table copyToMemoryTable(const String& name, bool noRows = false) const;
+  Table copyToMemoryTable(const std::string& name, bool noRows = false) const;
 
   // Get the table type.
   TableType tableType() const;
@@ -718,10 +719,10 @@ class Table {
   // The fieldNames indicate which field to take from that record
   // (which can be a record again, etc.).
   // <group name=keycol>
-  TableExprNode key(const String& keywordName) const;
-  TableExprNode key(const Vector<String>& fieldNames) const;
-  TableExprNode col(const String& columnName) const;
-  TableExprNode col(const String& columnName, const Vector<String>& fieldNames) const;
+  TableExprNode key(const std::string& keywordName) const;
+  TableExprNode key(const Vector<std::string>& fieldNames) const;
+  TableExprNode col(const std::string& columnName) const;
+  TableExprNode col(const std::string& columnName, const Vector<std::string>& fieldNames) const;
   // </group>
 
   // Create a TableExprNode object for the rownumber function.
@@ -771,7 +772,7 @@ class Table {
   Table operator()(const Block<bool>& mask) const;
 
   // Project the given columns (i.e. select the columns).
-  Table project(const Block<String>& columnNames) const;
+  Table project(const Block<std::string>& columnNames) const;
 
   // # Virtually concatenate all tables in this column.
   // # The column cells must contain tables with the same description.
@@ -801,14 +802,14 @@ class Table {
   // Default sorting algorithm is the parallel sort.
   // <group>
   // Sort on one column.
-  Table sort(const String& columnName, int = Sort::Ascending, int = Sort::ParSort) const;
+  Table sort(const std::string& columnName, int = Sort::Ascending, int = Sort::ParSort) const;
   // Sort on multiple columns. The principal column has to be the
   // first element in the Block of column names.
-  Table sort(const Block<String>& columnNames, int = Sort::Ascending, int = Sort::ParSort) const;
+  Table sort(const Block<std::string>& columnNames, int = Sort::Ascending, int = Sort::ParSort) const;
   // Sort on multiple columns. The principal column has to be the
   // first element in the Block of column names.
   // The order can be given per column.
-  Table sort(const Block<String>& columnNames, const Block<int>& sortOrders,
+  Table sort(const Block<std::string>& columnNames, const Block<int>& sortOrders,
              int = Sort::ParSort) const;
   // Sort on multiple columns. The principal column has to be the
   // first element in the Block of column names.
@@ -816,7 +817,7 @@ class Table {
   // Provide some special comparisons via std::shared_ptrs of compare objects.
   // A null std::shared_ptr means using the standard compare object
   // from class <linkto class="ObjCompare:description">ObjCompare</linkto>.
-  Table sort(const Block<String>& columnNames,
+  Table sort(const Block<std::string>& columnNames,
              const Block<std::shared_ptr<BaseCompare>>& compareObjects,
              const Block<int>& sortOrders, int = Sort::ParSort) const;
   // </group>
@@ -879,7 +880,7 @@ class Table {
   // unknown or does not allow addition of columns.
   // If a type is given, a storage manager of the given type will be
   // created if there is no such data manager allowing addition of rows.
-  void addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
+  void addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
                  bool addToParent = true);
   // Use the given data manager (which is a new one).
   void addColumn(const ColumnDesc& columnDesc, const DataManager& dataManager,
@@ -912,20 +913,20 @@ class Table {
   // would be removed..
   // <br>You can always remove columns from a reference table.
   // <group>
-  bool canRemoveColumn(const String& columnName) const;
-  bool canRemoveColumn(const Vector<String>& columnNames) const;
+  bool canRemoveColumn(const std::string& columnName) const;
+  bool canRemoveColumn(const Vector<std::string>& columnNames) const;
   // </group>
 
   // Remove columns.
   // <br>When removing columns from a reference table, the columns
   // are NOT removed from the underlying table.
   // <group>
-  void removeColumn(const String& columnName);
-  void removeColumn(const Vector<String>& columnName);
+  void removeColumn(const std::string& columnName);
+  void removeColumn(const Vector<std::string>& columnName);
   // </group>
 
   // Test if a column can be renamed.
-  bool canRenameColumn(const String& columnName) const;
+  bool canRenameColumn(const std::string& columnName) const;
 
   // Rename a column.
   // An exception is thrown if the old name does not exist or
@@ -937,9 +938,9 @@ class Table {
   // Finally if may also invalidate persistent selections of a table,
   // because the reference table cannot find the column anymore.
   // </note>
-  void renameColumn(const String& newName, const String& oldName);
+  void renameColumn(const std::string& newName, const std::string& oldName);
 
-  void renameHypercolumn(const String& newName, const String& oldName);
+  void renameHypercolumn(const std::string& newName, const std::string& oldName);
 
   // Write a table to AipsIO (for <src>TypedKeywords<Table></src>).
   // This will only write the table name.
@@ -961,33 +962,33 @@ class Table {
   friend ostream& operator<<(ostream&, const Table&);
 
   // Find the data manager with the given name or for the given column name.
-  DataManager* findDataManager(const String& name, bool byColumn = false) const;
+  DataManager* findDataManager(const std::string& name, bool byColumn = false) const;
 
   // Some deprecated functions for backward compatibility, now in TableUtil.h.
   // Use old way of indicating deprecate to avoid -Wc++14-extensions warnings.
   // <group>
   // # [[deprecated ("Now use TableUtil::openTable")]]
-  static Table openTable(const String& tableName, TableOption = Table::Old,
+  static Table openTable(const std::string& tableName, TableOption = Table::Old,
                          const TSMOption& = TSMOption())
       __attribute__((deprecated("Now use TableUtil::openTable")));
   // # [[deprecated ("Now use TableUtil::openTable")]]
-  static Table openTable(const String& tableName, const TableLock& lockOptions,
+  static Table openTable(const std::string& tableName, const TableLock& lockOptions,
                          TableOption = Table::Old, const TSMOption& = TSMOption())
       __attribute__((deprecated("Now use TableUtil::openTable")));
   // # [[deprecated ("Now use TableUtil::canDeleteTable")]]
-  static bool canDeleteTable(const String& tableName, bool checkSubTables = false)
+  static bool canDeleteTable(const std::string& tableName, bool checkSubTables = false)
       __attribute__((deprecated("Now use TableUtil::canDeleteTable")));
   // # [[deprecated ("Now use TableUtil::canDeleteTable")]]
-  static bool canDeleteTable(String& message, const String& tableName, bool checkSubTables = false)
+  static bool canDeleteTable(std::string& message, const std::string& tableName, bool checkSubTables = false)
       __attribute__((deprecated("Now use TableUtil::canDeleteTable")));
   // # [[deprecated ("Now use TableUtil::deleteTable")]]
-  static void deleteTable(const String& tableName, bool checkSubTables = false)
+  static void deleteTable(const std::string& tableName, bool checkSubTables = false)
       __attribute__((deprecated("Now use TableUtil::deleteTable")));
   // # [[deprecated ("Now use TableUtil::getLayout")]]
-  static rownr_t getLayout(TableDesc& desc, const String& tableName)
+  static rownr_t getLayout(TableDesc& desc, const std::string& tableName)
       __attribute__((deprecated("Now use TableUtil::getLayout")));
   // # [[deprecated ("Now use TableUtil::tableInfo")]]
-  static TableInfo tableInfo(const String& tableName)
+  static TableInfo tableInfo(const std::string& tableName)
       __attribute__((deprecated("Now use TableUtil::tableInfo")));
   // </group>
 
@@ -1015,12 +1016,12 @@ class Table {
   Table(const std::shared_ptr<BaseTable>&);
 
   // Open an existing table.
-  void open(const String& name, const String& type, int tableOption, const TableLock& lockOptions,
+  void open(const std::string& name, const std::string& type, int tableOption, const TableLock& lockOptions,
             const TSMOption& tsmOpt);
 
  private:
   // Construct a BaseTable object from the table file.
-  static std::shared_ptr<BaseTable> makeBaseTable(const String& name, const String& type,
+  static std::shared_ptr<BaseTable> makeBaseTable(const std::string& name, const std::string& type,
                                                   int tableOption, const TableLock& lockOptions,
                                                   const TSMOption& tsmOpt, bool addToCache,
                                                   unsigned int locknr);
@@ -1035,7 +1036,7 @@ class Table {
   // Look in the cache if the table is already open.
   // If so, check if the table option matches.
   // If needed reopen the table for read/write and merge the lock options.
-  BaseTable* lookCache(const String& name, int tableOption, const TableLock& tableInfo);
+  BaseTable* lookCache(const std::string& name, int tableOption, const TableLock& tableInfo);
 
   // Try if v1 is a subset of v2 and fill rows with its indices in v2.
   // Return false if not a proper subset.
@@ -1045,7 +1046,7 @@ class Table {
   // Show the info of the given columns.
   // Sort the columns if needed.
   void showColumnInfo(ostream& os, const TableDesc&, unsigned int maxNameLength,
-                      const Array<String>& columnNames, bool sort) const;
+                      const Array<std::string>& columnNames, bool sort) const;
 };
 
 inline bool Table::isSameRoot(const Table& other) const {
@@ -1077,30 +1078,30 @@ inline bool Table::hasLock(bool write) const {
 inline bool Table::isRootTable() const { return baseTabPtr_p == baseTabPtr_p->root(); }
 
 inline bool Table::isWritable() const { return baseTabPtr_p->isWritable(); }
-inline bool Table::isColumnWritable(const String& columnName) const {
+inline bool Table::isColumnWritable(const std::string& columnName) const {
   return baseTabPtr_p->isColumnWritable(columnName);
 }
 inline bool Table::isColumnWritable(unsigned int columnIndex) const {
   return baseTabPtr_p->isColumnWritable(columnIndex);
 }
 
-inline bool Table::isColumnStored(const String& columnName) const {
+inline bool Table::isColumnStored(const std::string& columnName) const {
   return baseTabPtr_p->isColumnStored(columnName);
 }
 inline bool Table::isColumnStored(unsigned int columnIndex) const {
   return baseTabPtr_p->isColumnStored(columnIndex);
 }
 
-inline void Table::rename(const String& newName, TableOption option) {
+inline void Table::rename(const std::string& newName, TableOption option) {
   baseTabPtr_p->rename(newName, option);
 }
-inline void Table::deepCopy(const String& newName, const Record& dataManagerInfo,
+inline void Table::deepCopy(const std::string& newName, const Record& dataManagerInfo,
                             TableOption option, bool valueCopy, EndianFormat endianFormat,
                             bool noRows) const {
   baseTabPtr_p->deepCopy(newName, dataManagerInfo, StorageOption(), option, valueCopy, endianFormat,
                          noRows);
 }
-inline void Table::deepCopy(const String& newName, const Record& dataManagerInfo,
+inline void Table::deepCopy(const std::string& newName, const Record& dataManagerInfo,
                             const StorageOption& stopt, TableOption option, bool valueCopy,
                             EndianFormat endianFormat, bool noRows) const {
   baseTabPtr_p->deepCopy(newName, dataManagerInfo, stopt, option, valueCopy, endianFormat, noRows);
@@ -1118,16 +1119,16 @@ inline const TableInfo& Table::tableInfo() const { return baseTabPtr_p->tableInf
 inline TableInfo& Table::tableInfo() { return baseTabPtr_p->tableInfo(); }
 inline void Table::flushTableInfo() const { baseTabPtr_p->flushTableInfo(); }
 
-inline const String& Table::tableName() const { return baseTabPtr_p->tableName(); }
+inline const std::string& Table::tableName() const { return baseTabPtr_p->tableName(); }
 inline Table::TableType Table::tableType() const { return TableType(baseTabPtr_p->tableType()); }
 inline int Table::tableOption() const { return baseTabPtr_p->tableOption(); }
 
 inline bool Table::canAddRow() const { return baseTabPtr_p->canAddRow(); }
 inline bool Table::canRemoveRow() const { return baseTabPtr_p->canRemoveRow(); }
-inline bool Table::canRemoveColumn(const Vector<String>& columnNames) const {
+inline bool Table::canRemoveColumn(const Vector<std::string>& columnNames) const {
   return baseTabPtr_p->canRemoveColumn(columnNames);
 }
-inline bool Table::canRenameColumn(const String& columnName) const {
+inline bool Table::canRenameColumn(const std::string& columnName) const {
   return baseTabPtr_p->canRenameColumn(columnName);
 }
 
@@ -1139,7 +1140,7 @@ inline void Table::removeRow(const RowNumbers& rownrs) { baseTabPtr_p->removeRow
 inline void Table::addColumn(const ColumnDesc& columnDesc, bool addToParent) {
   baseTabPtr_p->addColumn(columnDesc, addToParent);
 }
-inline void Table::addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
+inline void Table::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
                              bool addToParent) {
   baseTabPtr_p->addColumn(columnDesc, dataManager, byName, addToParent);
 }
@@ -1155,17 +1156,17 @@ inline void Table::addColumn(const TableDesc& tableDesc, const Record& dataManag
                              bool addToParent) {
   baseTabPtr_p->addColumns(tableDesc, dataManagerInfo, addToParent);
 }
-inline void Table::removeColumn(const Vector<String>& columnNames) {
+inline void Table::removeColumn(const Vector<std::string>& columnNames) {
   baseTabPtr_p->removeColumn(columnNames);
 }
-inline void Table::renameColumn(const String& newName, const String& oldName) {
+inline void Table::renameColumn(const std::string& newName, const std::string& oldName) {
   baseTabPtr_p->renameColumn(newName, oldName);
 }
-inline void Table::renameHypercolumn(const String& newName, const String& oldName) {
+inline void Table::renameHypercolumn(const std::string& newName, const std::string& oldName) {
   baseTabPtr_p->renameHypercolumn(newName, oldName);
 }
 
-inline DataManager* Table::findDataManager(const String& name, bool byColumn) const {
+inline DataManager* Table::findDataManager(const std::string& name, bool byColumn) const {
   return baseTabPtr_p->findDataManager(name, byColumn);
 }
 

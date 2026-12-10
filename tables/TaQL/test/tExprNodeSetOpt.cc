@@ -32,6 +32,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for the ExprNodeSetOpt classes.
 // </summary>
@@ -125,45 +127,45 @@ void doDoubleContSet() {
 }
 
 void doStringContSet() {
-  std::vector<String> st({"a1"});
-  std::vector<String> end({"a5"});
+  std::vector<std::string> st({"a1"});
+  std::vector<std::string> end({"a5"});
   {
     // Test closed-closed intervals
-    TableExprNodeSetOptContSet<String, std::less_equal<String>, std::less_equal<String>> set(
-        TableExprNodeSet(), st, end, std::less_equal<String>(), std::less_equal<String>(), "CC");
+    TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>, std::less_equal<std::string>> set(
+        TableExprNodeSet(), st, end, std::less_equal<std::string>(), std::less_equal<std::string>(), "CC");
     set.show(cout, 2);
     // Vectors of test values and expected index.
-    Vector<String> vec({"a0", "a1", "a3", "a5", "a6"});
+    Vector<std::string> vec({"a0", "a1", "a3", "a5", "a6"});
     Vector<int64_t> exp({-1, 0, 0, 0, -1});
     doTest(set, vec, exp);
   }
   {
     // Test closed-open intervals
-    TableExprNodeSetOptContSet<String, std::less_equal<String>, std::less<String>> set(
-        TableExprNodeSet(), st, end, std::less_equal<String>(), std::less<String>(), "CO");
+    TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>, std::less<std::string>> set(
+        TableExprNodeSet(), st, end, std::less_equal<std::string>(), std::less<std::string>(), "CO");
     set.show(cout, 2);
     // Vectors of test values and expected index.
-    Vector<String> vec({"a0", "a1", "a3", "a5", "a6"});
+    Vector<std::string> vec({"a0", "a1", "a3", "a5", "a6"});
     Vector<int64_t> exp({-1, 0, 0, -1, -1});
     doTest(set, vec, exp);
   }
   {
     // Test open-closed intervals
-    TableExprNodeSetOptContSet<String, std::less<String>, std::less_equal<String>> set(
-        TableExprNodeSet(), st, end, std::less<String>(), std::less_equal<String>(), "OC");
+    TableExprNodeSetOptContSet<std::string, std::less<std::string>, std::less_equal<std::string>> set(
+        TableExprNodeSet(), st, end, std::less<std::string>(), std::less_equal<std::string>(), "OC");
     set.show(cout, 2);
     // Vectors of test values and expected index.
-    Vector<String> vec({"a0", "a1", "a3", "a5", "a6"});
+    Vector<std::string> vec({"a0", "a1", "a3", "a5", "a6"});
     Vector<int64_t> exp({-1, -1, 0, 0, -1});
     doTest(set, vec, exp);
   }
   {
     // Test open-open intervals
-    TableExprNodeSetOptContSet<String, std::less<String>, std::less<String>> set(
-        TableExprNodeSet(), st, end, std::less<String>(), std::less<String>(), "OO");
+    TableExprNodeSetOptContSet<std::string, std::less<std::string>, std::less<std::string>> set(
+        TableExprNodeSet(), st, end, std::less<std::string>(), std::less<std::string>(), "OO");
     set.show(cout, 2);
     // Vectors of test values and expected index.
-    Vector<String> vec({"a0", "a1", "a3", "a5", "a6"});
+    Vector<std::string> vec({"a0", "a1", "a3", "a5", "a6"});
     Vector<int64_t> exp({-1, -1, 0, -1, -1});
     doTest(set, vec, exp);
   }
@@ -180,11 +182,11 @@ void doIntSet() {
 }
 
 void doStringSet() {
-  Vector<String> vecset({"a", "d", "b"});
-  TableExprNodeSetOptUSet<String> set(TableExprNodeSet(), vecset);
+  Vector<std::string> vecset({"a", "d", "b"});
+  TableExprNodeSetOptUSet<std::string> set(TableExprNodeSet(), vecset);
   set.show(cout, 2);
   // Vectors of test values and expected index.
-  Vector<String> vec({"aa", "a", "b", "d", "bd", "e"});
+  Vector<std::string> vec({"aa", "a", "b", "d", "bd", "e"});
   Vector<int64_t> exp({-1, 0, 2, 1, -1, -1});
   doTest(set, vec, exp);
 }

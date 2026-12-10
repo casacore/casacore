@@ -31,6 +31,7 @@
 #include <casacore/images/Images/ImageAttrHandler.h>
 #include <casacore/images/Images/ImageAttrGroupCasa.h>
 #include <map>
+#include <string>
 
 namespace casacore {
 
@@ -73,7 +74,7 @@ namespace casacore {
 //   // Get access to attibute handler LOFAR_SOURCE.
 //   ImageExtrAttr& = myimage.attrHandler ("LOFAR_SOURCE");
 //   // Get the data for some field.
-//   Vector<String> names = ImageExtrAttr->getString("NAME");
+//   Vector<std::string> names = ImageExtrAttr->getString("NAME");
 // </srcblock>
 // </example>
 //
@@ -100,25 +101,25 @@ class ImageAttrHandlerCasa : public ImageAttrHandler {
   virtual void flush();
 
   // Test if the given attribute group is present.
-  virtual bool hasGroup(const String& name);
+  virtual bool hasGroup(const std::string& name);
 
   // Get all attribute group names.
-  virtual Vector<String> groupNames() const;
+  virtual Vector<std::string> groupNames() const;
 
   // Get access to a group.
-  virtual ImageAttrGroup& openGroup(const String& groupName);
+  virtual ImageAttrGroup& openGroup(const std::string& groupName);
 
   // Create an attribute group with the given name.
-  virtual ImageAttrGroup& createGroup(const String& groupName);
+  virtual ImageAttrGroup& createGroup(const std::string& groupName);
 
   // Close the group with the given name. It will flush its attributes.
   // Nothing is done if it is not open.
-  virtual void closeGroup(const String& groupName);
+  virtual void closeGroup(const std::string& groupName);
 
  private:
   bool itsCanAdd;                                    // # can groups be added?
   Table itsImageTable;                               // # Table object of image
-  std::map<String, ImageAttrGroupCasa> itsGroupMap;  // # attribute groups
+  std::map<std::string, ImageAttrGroupCasa> itsGroupMap;  // # attribute groups
 };
 
 }  // namespace casacore

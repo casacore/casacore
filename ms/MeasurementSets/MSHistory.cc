@@ -36,11 +36,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSHistory::MSHistory() : hasBeenDestroyed_p(true) {}
 
-MSHistory::MSHistory(const String &tableName, TableOption option)
+MSHistory::MSHistory(const std::string &tableName, TableOption option)
     : MSTable<MSHistoryEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -49,7 +51,7 @@ MSHistory::MSHistory(const String &tableName, TableOption option)
                   "table is not a valid MSHistory"));
 }
 
-MSHistory::MSHistory(const String &tableName, const String &tableDescName, TableOption option)
+MSHistory::MSHistory(const std::string &tableName, const std::string &tableDescName, TableOption option)
     : MSTable<MSHistoryEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -147,8 +149,8 @@ MSTableMaps MSHistory::initMaps() {
   return maps;
 }
 
-MSHistory MSHistory::referenceCopy(const String &newTableName,
-                                   const Block<String> &writableColumns) const {
+MSHistory MSHistory::referenceCopy(const std::string &newTableName,
+                                   const Block<std::string> &writableColumns) const {
   return MSHistory(MSTable<MSHistoryEnums>::referenceCopy(newTableName, writableColumns));
 }
 

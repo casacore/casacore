@@ -32,6 +32,8 @@
 #include <casacore/casa/vector.h>
 #include <boost/python/dict.hpp>
 
+#include <string>
+
 #define PYC_USE_PYARRAY "numpy"
 namespace casacore {
 namespace python {
@@ -44,26 +46,26 @@ bool importArray() {
   return true;
 }
 
-Array<String> ArrayCopyStr_toArray(const IPosition& shape, void* data, size_t slen) {
+Array<std::string> ArrayCopyStr_toArray(const IPosition& shape, void* data, size_t slen) {
   // This code converts from a numpy String array.
   // The longest string determines the length of each value.
   // They are padded with zeroes if shorter.
-  Array<String> arr(shape);
-  String* to = arr.data();
+  Array<std::string> arr(shape);
+  std::string* to = arr.data();
   const char* src = static_cast<const char*>(data);
   size_t nr = arr.size();
   for (size_t i = 0; i < nr; ++i) {
     if (src[slen - 1] == 0) {
-      to[i] = String(src);
+      to[i] = std::string(src);
     } else {
-      to[i] = String(src, slen);
+      to[i] = std::string(src, slen);
     }
     src += slen;
   }
   return arr;
 }
 
-Array<String> ArrayCopyUnicode_toArray(const IPosition& shape, void* data, size_t slen) {
+Array<std::string> ArrayCopyUnicode_toArray(const IPosition& shape, void* data, size_t slen) {
   // This code converts from a numpy Unicode array (which
   // is encoded as UTF32).
   // The longest string determines the length of each value.
@@ -72,8 +74,8 @@ Array<String> ArrayCopyUnicode_toArray(const IPosition& shape, void* data, size_
   //
   // This is likely to be slow because each string is converted to UTF-8
   // via the Python C API.
-  Array<String> arr(shape);
-  String* to = arr.data();
+  Array<std::string> arr(shape);
+  std::string* to = arr.data();
   const char* src = static_cast<const char*>(data);
   size_t nr = arr.size();
   for (size_t i = 0; i < nr; ++i) {
@@ -82,7 +84,7 @@ Array<String> ArrayCopyUnicode_toArray(const IPosition& shape, void* data, size_
         boost::python::handle<>(PyUnicode_DecodeUTF32(src, slen, NULL, NULL)));
     if (unicode) {
       boost::python::object utf8(boost::python::handle<>(PyUnicode_AsUTF8String(unicode.ptr())));
-      if (utf8) to[i] = String(PyBytes_AS_STRING(utf8.ptr()));
+      if (utf8) to[i] = std::string(PyBytes_AS_STRING(utf8.ptr()));
     }
     src += slen;
   }

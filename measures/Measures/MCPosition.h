@@ -35,11 +35,12 @@
 #include <casacore/measures/Measures/MConvertBase.h>
 #include <casacore/measures/Measures/MPosition.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class MCPosition;
-class String;
 
 // # Typedefs
 
@@ -90,7 +91,7 @@ class MCPosition : public MCBase {
 
   // # Member functions
   //  Show the state of the conversion engine (mainly for debugging purposes)
-  static String showState();
+  static std::string showState();
 
  private:
   // # Enumerations

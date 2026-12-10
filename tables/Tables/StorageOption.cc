@@ -26,6 +26,8 @@
 #include <casacore/tables/Tables/StorageOption.h>
 #include <casacore/casa/System/AipsrcValue.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 StorageOption::StorageOption(StorageOption::Option option, int blockSize, int useODirect)
@@ -37,8 +39,8 @@ StorageOption::StorageOption(StorageOption::Option option, int blockSize, int us
 void StorageOption::fillOption() {
   // Get variables from aipsrc if needed.
   if (itsOption == StorageOption::Aipsrc) {
-    String opt;
-    AipsrcValue<String>::find(opt, "table.storage.option", "default");
+    std::string opt;
+    AipsrcValue<std::string>::find(opt, "table.storage.option", "default");
     ToLowerCaseInPlace(opt);
     if (opt == "multifile") {
       itsOption = StorageOption::MultiFile;

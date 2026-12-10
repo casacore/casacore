@@ -36,11 +36,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSWeather::MSWeather() : hasBeenDestroyed_p(true) {}
 
-MSWeather::MSWeather(const String &tableName, TableOption option)
+MSWeather::MSWeather(const std::string &tableName, TableOption option)
     : MSTable<MSWeatherEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -49,7 +51,7 @@ MSWeather::MSWeather(const String &tableName, TableOption option)
                   "table is not a valid MSWeather"));
 }
 
-MSWeather::MSWeather(const String &tableName, const String &tableDescName, TableOption option)
+MSWeather::MSWeather(const std::string &tableName, const std::string &tableDescName, TableOption option)
     : MSTable<MSWeatherEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -173,8 +175,8 @@ MSTableMaps MSWeather::initMaps() {
   return maps;
 }
 
-MSWeather MSWeather::referenceCopy(const String &newTableName,
-                                   const Block<String> &writableColumns) const {
+MSWeather MSWeather::referenceCopy(const std::string &newTableName,
+                                   const Block<std::string> &writableColumns) const {
   return MSWeather(MSTable<MSWeatherEnums>::referenceCopy(newTableName, writableColumns));
 }
 

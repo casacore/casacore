@@ -29,14 +29,13 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/ByteIO.h>
 #include <memory>
+#include <string>
 // # The following should be a forward declaration. But our Complex & DComplex
 // # classes are a typedef hence this does not work. Replace the following with
 // # forward declarations when Complex and DComplex are no longer typedefs.
 #include <casacore/casa/BasicSL/Complex.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
-
-class String;
 
 // <summary>Abstract base class for IO of data in a type-dependent format</summary>
 
@@ -106,7 +105,7 @@ class TypeIO {
   virtual size_t write(size_t nvalues, const double* value) = 0;
   virtual size_t write(size_t nvalues, const Complex* value);
   virtual size_t write(size_t nvalues, const DComplex* value);
-  virtual size_t write(size_t nvalues, const String* value);
+  virtual size_t write(size_t nvalues, const std::string* value);
   // </group>
 
   // Read the values from the ByteIO object and convert them.
@@ -127,7 +126,7 @@ class TypeIO {
   virtual size_t read(size_t nvalues, double* value) = 0;
   virtual size_t read(size_t nvalues, Complex* value);
   virtual size_t read(size_t nvalues, DComplex* value);
-  virtual size_t read(size_t nvalues, String* value);
+  virtual size_t read(size_t nvalues, std::string* value);
   // </group>
 
   // This function sets the position on the given offset.

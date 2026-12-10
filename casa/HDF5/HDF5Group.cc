@@ -27,13 +27,15 @@
 #include <casacore/casa/HDF5/HDF5Group.h>
 #include <casacore/casa/HDF5/HDF5Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 #ifdef HAVE_HDF5
 
-void HDF5Group::init(hid_t parentHid, const String& parentName, const String& name, bool mustExist,
+void HDF5Group::init(hid_t parentHid, const std::string& parentName, const std::string& name, bool mustExist,
                      bool mustNotExist) {
-  String type = "create";
+  std::string type = "create";
   if (mustNotExist) {
     setHid(H5Gcreate2(parentHid, name.c_str(), H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT));
   } else {
@@ -64,25 +66,25 @@ void HDF5Group::close() {
 
 // The callback function for function linkNames.
 herr_t doAddLinkName(hid_t, const char* name, const H5L_info_t*, void* arg) {
-  static_cast<std::vector<String>*>(arg)->push_back(String(name));
+  static_cast<std::vector<std::string>*>(arg)->push_back(std::string(name));
   return 0;
 }
 
-std::vector<String> HDF5Group::linkNames(const HDF5Object& parentHid) {
+std::vector<std::string> HDF5Group::linkNames(const HDF5Object& parentHid) {
   // Now read all subrecords.
   // # Use INDEX_NAME (using INDEX_CRT_ORDER results in a return of -1).
-  std::vector<String> names;
+  std::vector<std::string> names;
   names.reserve(16);
   hsize_t idx = 0;
   H5Literate(parentHid, H5_INDEX_NAME, H5_ITER_NATIVE, &idx, &doAddLinkName, &names);
   return names;
 }
 
-bool HDF5Group::exists(const HDF5Object& parentHid, const String& name) {
+bool HDF5Group::exists(const HDF5Object& parentHid, const std::string& name) {
   return H5Lexists(parentHid, name.c_str(), H5P_LINK_ACCESS_DEFAULT) == 1;
 }
 
-void HDF5Group::remove(const HDF5Object& parentHid, const String& name) {
+void HDF5Group::remove(const HDF5Object& parentHid, const std::string& name) {
   if (exists(parentHid, name)) {
     H5Ldelete(parentHid, name.c_str(), H5P_LINK_ACCESS_DEFAULT);
   }
@@ -90,17 +92,17 @@ void HDF5Group::remove(const HDF5Object& parentHid, const String& name) {
 
 #else
 
-void HDF5Group::init(hid_t, const String&, const String&, bool, bool) { HDF5Object::throwNoHDF5(); }
+void HDF5Group::init(hid_t, const std::string&, const std::string&, bool, bool) { HDF5Object::throwNoHDF5(); }
 
 HDF5Group::~HDF5Group() {}
 
 void HDF5Group::close() {}
 
-std::vector<String> HDF5Group::linkNames(const HDF5Object&) { return std::vector<String>(); }
+std::vector<std::string> HDF5Group::linkNames(const HDF5Object&) { return std::vector<std::string>(); }
 
-bool HDF5Group::exists(const HDF5Object&, const String&) { return false; }
+bool HDF5Group::exists(const HDF5Object&, const std::string&) { return false; }
 
-void HDF5Group::remove(const HDF5Object&, const String&) { HDF5Object::throwNoHDF5(); }
+void HDF5Group::remove(const HDF5Object&, const std::string&) { HDF5Object::throwNoHDF5(); }
 
 #endif
 

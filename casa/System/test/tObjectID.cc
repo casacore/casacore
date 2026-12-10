@@ -33,6 +33,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 void assert_hash(const ObjectID& id) {
   if (!id.isNull()) {
     // Hash bytes are: seq number, pid, creation time and hostname
@@ -70,10 +72,10 @@ int main() {
     ObjectID null(true);
     AlwaysAssertExit(null.isNull());
 
-    String copied;
+    std::string copied;
     ID1.toString(copied);
     ID1 = ObjectID(true);
-    String error;
+    std::string error;
     AlwaysAssertExit(ID1.fromString(error, copied));
     AlwaysAssertExit(ID1 == ID1copy);
     assert_hash(ID1);

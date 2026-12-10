@@ -32,6 +32,8 @@
 #include <casacore/casa/BasicSL/Constants.h>
 #include <casacore/casa/BasicMath/Math.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -40,11 +42,11 @@ FuncExpression::FuncExpression()
   initState();
 }
 
-FuncExpression::FuncExpression(const String &prog)
+FuncExpression::FuncExpression(const std::string &prog)
     : exd(), error_p(), code_p(), rps_p(), const_p(), npar_p(0), ndim_p(0), exec_p() {
   initState();
   if (!create(prog)) {
-    throw(AipsError(String("Illegal program string in "
+    throw(AipsError(std::string("Illegal program string in "
                            "FuncExpression ctor:\n") +
                     error_p));
   }
@@ -78,7 +80,7 @@ FuncExpression &FuncExpression::operator=(const FuncExpression &other) {
 }
 
 // # Member functions
-bool FuncExpression::create(const String &prog) {
+bool FuncExpression::create(const std::string &prog) {
   // Initialise program
   error_p = "";
   code_p.resize(0);
@@ -107,7 +109,7 @@ bool FuncExpression::compStmt(MUString &prg) {
 
 bool FuncExpression::compExpr(MUString &prg) {
   prg.skipBlank();
-  String t;
+  std::string t;
   // Check unary
   t = prg.get().substr(0, 2);
   while (exd.unary1().find(t.substr(0, 1)) != exd.unary1().end() ||
@@ -166,7 +168,7 @@ bool FuncExpression::compTerm(MUString &prg) {
   } else if (prg.testAlpha()) {
     const Regex parrx("p[0-9]*$");
     const Regex argrx("x[0-9]*$");
-    String t = prg.getAlphaNum();
+    std::string t = prg.getAlphaNum();
     ToLowerCaseInPlace(t);
     MUString tmu(t);
     if (exd.function().find(t) != exd.function().end()) {
@@ -214,7 +216,7 @@ bool FuncExpression::compTerm(MUString &prg) {
       oper.info = n;
       if (!setOp(oper)) return false;
     } else {
-      error_p = String("Unknown function name ") + t;
+      error_p = std::string("Unknown function name ") + t;
       return false;
     }
   } else if (prg.testDouble()) {
@@ -401,7 +403,7 @@ bool FuncExpression::exec(double &res) const {
           case FuncExprData::UNAPLUS:
             break;
           default:
-            error_p = String("Unknown execution code '") + pos->name + "': programming error";
+            error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
             break;
         }
         break;
@@ -452,7 +454,7 @@ bool FuncExpression::exec(double &res) const {
             exec_p.back() = t;
             break;
           default:
-            error_p = String("Unknown execution code '") + pos->name + "': programming error";
+            error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
             break;
         }
         break;
@@ -481,7 +483,7 @@ bool FuncExpression::exec(double &res) const {
             }
             break;
           default:
-            error_p = String("Unknown execution code '") + pos->name + "': programming error";
+            error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
             break;
         }
         break;
@@ -589,14 +591,14 @@ bool FuncExpression::exec(double &res) const {
             exec_p.back() = double(0);
             break;
           default:
-            error_p = String("Unknown execution code '") + pos->name + "': programming error";
+            error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
             break;
         }
         break;
       }
 
       default:
-        error_p = String("Unknown execution code '") + pos->name + "': programming error";
+        error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
         break;
     }
     if (!error_p.empty()) break;

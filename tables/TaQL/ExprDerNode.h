@@ -33,6 +33,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/BasicMath/Random.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -193,12 +195,12 @@ class TableExprNodeConstDComplex : public TableExprNodeBinary {
 
 class TableExprNodeConstString : public TableExprNodeBinary {
  public:
-  TableExprNodeConstString(const String& value);
+  TableExprNodeConstString(const std::string& value);
   ~TableExprNodeConstString() override = default;
-  String getString(const TableExprId& id) override;
+  std::string getString(const TableExprId& id) override;
 
  private:
-  String value_p;
+  std::string value_p;
 };
 
 // <summary>
@@ -285,7 +287,7 @@ class TableExprNodeConstDate : public TableExprNodeBinary {
 
 class TableExprNodeColumn : public TableExprNodeBinary {
  public:
-  TableExprNodeColumn(const TableExprInfo&, const String& columnName);
+  TableExprNodeColumn(const TableExprInfo&, const std::string& columnName);
   ~TableExprNodeColumn() override = default;
 
   // Get the table info for this column.
@@ -305,7 +307,7 @@ class TableExprNodeColumn : public TableExprNodeBinary {
   int64_t getInt(const TableExprId& id) override;
   double getDouble(const TableExprId& id) override;
   DComplex getDComplex(const TableExprId& id) override;
-  String getString(const TableExprId& id) override;
+  std::string getString(const TableExprId& id) override;
   const TableColumn& getColumn() const;
 
   // Get the data for the given rows.
@@ -320,7 +322,7 @@ class TableExprNodeColumn : public TableExprNodeBinary {
   Array<double> getColumnDouble(const Vector<rownr_t>& rownrs) override;
   Array<Complex> getColumnComplex(const Vector<rownr_t>& rownrs) override;
   Array<DComplex> getColumnDComplex(const Vector<rownr_t>& rownrs) override;
-  Array<String> getColumnString(const Vector<rownr_t>& rownrs) override;
+  Array<std::string> getColumnString(const Vector<rownr_t>& rownrs) override;
 
   // Get the column unit (can be empty).
   static Unit getColumnUnit(const TableColumn&);

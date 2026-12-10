@@ -40,10 +40,12 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/ValTypeId.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <typename T>
-BitFlagsEngine<T>::BitFlagsEngine(const String& virtualColumnName, const String& storedColumnName,
+BitFlagsEngine<T>::BitFlagsEngine(const std::string& virtualColumnName, const std::string& storedColumnName,
                                   T readMask, T writeMask)
     : BaseMappedArrayEngine<bool, T>(virtualColumnName, storedColumnName),
       itsBFEReadMask(readMask),
@@ -53,9 +55,9 @@ BitFlagsEngine<T>::BitFlagsEngine(const String& virtualColumnName, const String&
       itsIsNew(false) {}
 
 template <typename T>
-BitFlagsEngine<T>::BitFlagsEngine(const String& virtualColumnName, const String& storedColumnName,
-                                  const Array<String>& readMaskKeys,
-                                  const Array<String>& writeMaskKeys)
+BitFlagsEngine<T>::BitFlagsEngine(const std::string& virtualColumnName, const std::string& storedColumnName,
+                                  const Array<std::string>& readMaskKeys,
+                                  const Array<std::string>& writeMaskKeys)
     : BaseMappedArrayEngine<bool, T>(virtualColumnName, storedColumnName),
       itsBFEReadMask(readMaskKeys, 0xffffffff),
       itsBFEWriteMask(writeMaskKeys, 1),
@@ -93,18 +95,18 @@ DataManager* BitFlagsEngine<T>::clone() const {
 
 // # Return the type name of the engine (i.e. its class name).
 template <typename T>
-String BitFlagsEngine<T>::dataManagerType() const {
+std::string BitFlagsEngine<T>::dataManagerType() const {
   return className();
 }
 // # Return the class name.
 // # Get the data type names using class ValType.
 template <typename T>
-String BitFlagsEngine<T>::className() {
+std::string BitFlagsEngine<T>::className() {
   return "BitFlagsEngine<" + valDataTypeId(static_cast<T*>(nullptr));
 }
 
 template <typename T>
-String BitFlagsEngine<T>::dataManagerName() const {
+std::string BitFlagsEngine<T>::dataManagerName() const {
   return virtualName();
 }
 
@@ -133,7 +135,7 @@ void BitFlagsEngine<T>::setProperties(const Record& spec) {
 }
 
 template <typename T>
-DataManager* BitFlagsEngine<T>::makeObject(const String&, const Record& spec) {
+DataManager* BitFlagsEngine<T>::makeObject(const std::string&, const Record& spec) {
   DataManager* dmPtr = new BitFlagsEngine<T>(spec);
   return dmPtr;
 }

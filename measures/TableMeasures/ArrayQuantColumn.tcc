@@ -39,6 +39,8 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -46,14 +48,14 @@ ArrayQuantColumn<T>::ArrayQuantColumn()
     : itsDataCol(nullptr), itsArrUnitsCol(nullptr), itsScaUnitsCol(nullptr), itsConvOut(false) {}
 
 template <class T>
-ArrayQuantColumn<T>::ArrayQuantColumn(const Table& tab, const String& columnName)
+ArrayQuantColumn<T>::ArrayQuantColumn(const Table& tab, const std::string& columnName)
     : itsDataCol(nullptr), itsArrUnitsCol(nullptr), itsScaUnitsCol(nullptr), itsConvOut(false) {
   init(tab, columnName);
   itsUnitOut = itsUnit;
 }
 
 template <class T>
-ArrayQuantColumn<T>::ArrayQuantColumn(const Table& tab, const String& columnName, const Unit& u)
+ArrayQuantColumn<T>::ArrayQuantColumn(const Table& tab, const std::string& columnName, const Unit& u)
     : itsDataCol(nullptr), itsArrUnitsCol(nullptr), itsScaUnitsCol(nullptr) {
   init(tab, columnName);
   itsUnitOut.resize(1);
@@ -62,7 +64,7 @@ ArrayQuantColumn<T>::ArrayQuantColumn(const Table& tab, const String& columnName
 }
 
 template <class T>
-ArrayQuantColumn<T>::ArrayQuantColumn(const Table& tab, const String& columnName,
+ArrayQuantColumn<T>::ArrayQuantColumn(const Table& tab, const std::string& columnName,
                                       const Vector<Unit>& u)
     : itsDataCol(nullptr), itsArrUnitsCol(nullptr), itsScaUnitsCol(nullptr) {
   init(tab, columnName);
@@ -99,18 +101,18 @@ void ArrayQuantColumn<T>::cleanUp() {
 }
 
 template <class T>
-void ArrayQuantColumn<T>::init(const Table& tab, const String& columnName) {
+void ArrayQuantColumn<T>::init(const Table& tab, const std::string& columnName) {
   TableQuantumDesc* tqDesc = TableQuantumDesc::reconstruct(tab.tableDesc(), columnName);
   if (tqDesc->isUnitVariable()) {
     // the variable units column could be either an Array or a Scalar
-    String varColName = tqDesc->unitColumnName();
+    std::string varColName = tqDesc->unitColumnName();
     if (tab.tableDesc().columnDesc(varColName).isScalar()) {
-      itsScaUnitsCol = new ScalarColumn<String>(tab, varColName);
+      itsScaUnitsCol = new ScalarColumn<std::string>(tab, varColName);
     } else {
-      itsArrUnitsCol = new ArrayColumn<String>(tab, varColName);
+      itsArrUnitsCol = new ArrayColumn<std::string>(tab, varColName);
     }
   } else {
-    Vector<String> units = tqDesc->getUnits();
+    Vector<std::string> units = tqDesc->getUnits();
     itsUnit.resize(units.nelements());
     for (unsigned int i = 0; i < units.nelements(); i++) {
       itsUnit(i) = units(i);
@@ -132,32 +134,32 @@ void ArrayQuantColumn<T>::reference(const ArrayQuantColumn<T>& that) {
     itsDataCol = new ArrayColumn<T>(*that.itsDataCol);
   }
   if (that.itsArrUnitsCol != nullptr) {
-    itsArrUnitsCol = new ArrayColumn<String>(*that.itsArrUnitsCol);
+    itsArrUnitsCol = new ArrayColumn<std::string>(*that.itsArrUnitsCol);
   }
   if (that.itsScaUnitsCol != nullptr) {
-    itsScaUnitsCol = new ScalarColumn<String>(*that.itsScaUnitsCol);
+    itsScaUnitsCol = new ScalarColumn<std::string>(*that.itsScaUnitsCol);
   }
 }
 
 template <class T>
-void ArrayQuantColumn<T>::attach(const Table& tab, const String& columnName) {
+void ArrayQuantColumn<T>::attach(const Table& tab, const std::string& columnName) {
   reference(ArrayQuantColumn<T>(tab, columnName));
 }
 
 template <class T>
-void ArrayQuantColumn<T>::attach(const Table& tab, const String& columnName, const Unit& u) {
+void ArrayQuantColumn<T>::attach(const Table& tab, const std::string& columnName, const Unit& u) {
   reference(ArrayQuantColumn<T>(tab, columnName, u));
 }
 
 template <class T>
-void ArrayQuantColumn<T>::attach(const Table& tab, const String& columnName,
+void ArrayQuantColumn<T>::attach(const Table& tab, const std::string& columnName,
                                  const Vector<Unit>& u) {
   reference(ArrayQuantColumn<T>(tab, columnName, u));
 }
 
 template <class T>
-Vector<String> ArrayQuantColumn<T>::getUnits() const {
-  Vector<String> names(itsUnit.nelements());
+Vector<std::string> ArrayQuantColumn<T>::getUnits() const {
+  Vector<std::string> names(itsUnit.nelements());
   for (unsigned int i = 0; i < itsUnit.nelements(); i++) {
     names(i) = itsUnit(i).getName();
   }
@@ -187,12 +189,12 @@ void ArrayQuantColumn<T>::getData(rownr_t rownr, Array<Quantum<T>>& q, bool resi
   bool deleteQuant;
   Quantum<T>* q_p = q.getStorage(deleteQuant);
 
-  const String* u_p = nullptr;
+  const std::string* u_p = nullptr;
   bool deleteUnits;
-  Array<String> tmpUnitsCol;
+  Array<std::string> tmpUnitsCol;
   Vector<Unit> localUnit(itsUnit);
   if (itsArrUnitsCol != nullptr) {
-    Array<String> tmp = (*itsArrUnitsCol)(rownr);
+    Array<std::string> tmp = (*itsArrUnitsCol)(rownr);
     tmpUnitsCol.reference(tmp);
     u_p = tmpUnitsCol.getStorage(deleteUnits);
   } else if (itsScaUnitsCol != nullptr) {
@@ -324,10 +326,10 @@ void ArrayQuantColumn<T>::put(rownr_t rownr, const Array<Quantum<T>>& q) {
     Array<T> arr;
     itsDataCol->put(rownr, arr);
     if (itsArrUnitsCol != nullptr) {
-      Array<String> arru;
+      Array<std::string> arru;
       itsArrUnitsCol->put(rownr, arru);
     } else if (itsScaUnitsCol != nullptr) {
-      itsScaUnitsCol->put(rownr, String());
+      itsScaUnitsCol->put(rownr, std::string());
     }
     return;
   }
@@ -345,8 +347,8 @@ void ArrayQuantColumn<T>::put(rownr_t rownr, const Array<Quantum<T>>& q) {
   // contains a single unit entry).  When variable by row, the unit of the
   // first quantum in q is used.
   bool deleteUnits;
-  String* u_p;
-  Array<String> unitsArr;
+  std::string* u_p;
+  Array<std::string> unitsArr;
   Vector<Unit> localUnit(itsUnit);
   if (itsArrUnitsCol != nullptr) {
     unitsArr.resize(q.shape());

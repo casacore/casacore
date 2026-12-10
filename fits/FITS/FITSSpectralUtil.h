@@ -31,10 +31,11 @@
 #include <casacore/measures/Measures/MDoppler.h>
 #include <casacore/measures/Measures/MFrequency.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class RecordInterface;
-class String;
 class LogIO;
 
 // <summary>
@@ -148,9 +149,9 @@ class FITSSpectralUtil {
   // This parameter has an effect only if preferWavelength is true.
 
   // This method always returns true.
-  static bool toFITSHeader(String &ctype, double &crval, double &cdelt, double &crpix,
-                           String &cunit, bool &haveAlt, double &altrval, double &altrpix,
-                           int &velref, double &restfreq, String &specsys, LogIO &logger,
+  static bool toFITSHeader(std::string &ctype, double &crval, double &cdelt, double &crpix,
+                           std::string &cunit, bool &haveAlt, double &altrval, double &altrpix,
+                           int &velref, double &restfreq, std::string &specsys, LogIO &logger,
                            double refFrequency, double refChannel, double freqIncrement,
                            MFrequency::Types referenceFrame, bool preferVelocity = true,
                            MDoppler::Types velocityPreference = MDoppler::OPTICAL,
@@ -170,7 +171,7 @@ class FITSSpectralUtil {
   //  <li> The tag is empty and velref is < 0 (no velref was supplied).
   // </ul>
   // The default value (set when the return value is false) is TOPO.
-  static bool frameFromTag(MFrequency::Types &referenceFrame, const String &tag, int velref = -1);
+  static bool frameFromTag(MFrequency::Types &referenceFrame, const std::string &tag, int velref = -1);
 
   // Construct a reference frame tag from the given referenceFrame
   // An appropriate velref value is also constructed (this may need
@@ -178,14 +179,14 @@ class FITSSpectralUtil {
   // being used in a FITS file).  This returns false if the
   // reference frame is not recognized.  The value of tag defaults
   // to "-OBS".
-  static bool tagFromFrame(String &tag, int &velref, MFrequency::Types referenceFrame);
+  static bool tagFromFrame(std::string &tag, int &velref, MFrequency::Types referenceFrame);
 
   // Construct a SPECSYS keyword value from the given referenceFrame
   // This returns false if the reference frame is not recognized.
   // The value of tag defaults to "TOPOCENT".
-  static bool specsysFromFrame(String &specsys, MFrequency::Types referenceFrame);
+  static bool specsysFromFrame(std::string &specsys, MFrequency::Types referenceFrame);
 
-  static bool frameFromSpecsys(MFrequency::Types &refFrame, String &specsys);
+  static bool frameFromSpecsys(MFrequency::Types &refFrame, std::string &specsys);
 
   // The refractive index of air (argument can be vacuum wavelength or airwavelength)
   // according to Greisen et al., 2006, A&A, 464, 746.

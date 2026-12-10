@@ -29,6 +29,8 @@
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSSysCalColumns::MSSysCalColumns() : isNull_p(true) {}
@@ -49,81 +51,81 @@ void MSSysCalColumns::attach(const MSSysCal& msSysCal) {
     intervalQuant_p.attach(msSysCal, MSSysCal::columnName(MSSysCal::INTERVAL));
     timeQuant_p.attach(msSysCal, MSSysCal::columnName(MSSysCal::TIME));
     const ColumnDescSet& cds = msSysCal.tableDesc().columnDescSet();
-    const String& phaseDiff = MSSysCal::columnName(MSSysCal::PHASE_DIFF);
+    const std::string& phaseDiff = MSSysCal::columnName(MSSysCal::PHASE_DIFF);
     if (cds.isDefined(phaseDiff)) {
       phaseDiff_p.attach(msSysCal, phaseDiff);
       phaseDiffQuant_p.attach(msSysCal, phaseDiff);
     }
-    const String& phaseDiffFlag = MSSysCal::columnName(MSSysCal::PHASE_DIFF_FLAG);
+    const std::string& phaseDiffFlag = MSSysCal::columnName(MSSysCal::PHASE_DIFF_FLAG);
     if (cds.isDefined(phaseDiffFlag)) {
       phaseDiffFlag_p.attach(msSysCal, phaseDiffFlag);
     }
-    const String& tant = MSSysCal::columnName(MSSysCal::TANT);
+    const std::string& tant = MSSysCal::columnName(MSSysCal::TANT);
     if (cds.isDefined(tant)) {
       tant_p.attach(msSysCal, tant);
       tantQuant_p.attach(msSysCal, tant);
     }
-    const String& tantFlag = MSSysCal::columnName(MSSysCal::TANT_FLAG);
+    const std::string& tantFlag = MSSysCal::columnName(MSSysCal::TANT_FLAG);
     if (cds.isDefined(tantFlag)) tantFlag_p.attach(msSysCal, tantFlag);
-    const String& tantSpectrum = MSSysCal::columnName(MSSysCal::TANT_SPECTRUM);
+    const std::string& tantSpectrum = MSSysCal::columnName(MSSysCal::TANT_SPECTRUM);
     if (cds.isDefined(tantSpectrum)) {
       tantSpectrum_p.attach(msSysCal, tantSpectrum);
       tantSpectrumQuant_p.attach(msSysCal, tantSpectrum);
     }
-    const String& tantTsys = MSSysCal::columnName(MSSysCal::TANT_TSYS);
+    const std::string& tantTsys = MSSysCal::columnName(MSSysCal::TANT_TSYS);
     if (cds.isDefined(tantTsys)) tantTsys_p.attach(msSysCal, tantTsys);
-    const String& tantTsysFlag = MSSysCal::columnName(MSSysCal::TANT_TSYS_FLAG);
+    const std::string& tantTsysFlag = MSSysCal::columnName(MSSysCal::TANT_TSYS_FLAG);
     if (cds.isDefined(tantTsysFlag)) {
       tantTsysFlag_p.attach(msSysCal, tantTsysFlag);
     }
-    const String& tantTsysSpectrum = MSSysCal::columnName(MSSysCal::TANT_TSYS_SPECTRUM);
+    const std::string& tantTsysSpectrum = MSSysCal::columnName(MSSysCal::TANT_TSYS_SPECTRUM);
     if (cds.isDefined(tantTsysSpectrum)) {
       tantTsysSpectrum_p.attach(msSysCal, tantTsysSpectrum);
     }
-    const String& tcal = MSSysCal::columnName(MSSysCal::TCAL);
+    const std::string& tcal = MSSysCal::columnName(MSSysCal::TCAL);
     if (cds.isDefined(tcal)) {
       tcal_p.attach(msSysCal, tcal);
       tcalQuant_p.attach(msSysCal, tcal);
     }
-    const String& tcalFlag = MSSysCal::columnName(MSSysCal::TCAL_FLAG);
+    const std::string& tcalFlag = MSSysCal::columnName(MSSysCal::TCAL_FLAG);
     if (cds.isDefined(tcalFlag)) tcalFlag_p.attach(msSysCal, tcalFlag);
-    const String& tcalSpectrum = MSSysCal::columnName(MSSysCal::TCAL_SPECTRUM);
+    const std::string& tcalSpectrum = MSSysCal::columnName(MSSysCal::TCAL_SPECTRUM);
     if (cds.isDefined(tcalSpectrum)) {
       tcalSpectrum_p.attach(msSysCal, tcalSpectrum);
       tcalSpectrumQuant_p.attach(msSysCal, tcalSpectrum);
     }
-    const String& trx = MSSysCal::columnName(MSSysCal::TRX);
+    const std::string& trx = MSSysCal::columnName(MSSysCal::TRX);
     if (cds.isDefined(trx)) {
       trx_p.attach(msSysCal, trx);
       trxQuant_p.attach(msSysCal, trx);
     }
-    const String& trxFlag = MSSysCal::columnName(MSSysCal::TRX_FLAG);
+    const std::string& trxFlag = MSSysCal::columnName(MSSysCal::TRX_FLAG);
     if (cds.isDefined(trxFlag)) trxFlag_p.attach(msSysCal, trxFlag);
-    const String& trxSpectrum = MSSysCal::columnName(MSSysCal::TRX_SPECTRUM);
+    const std::string& trxSpectrum = MSSysCal::columnName(MSSysCal::TRX_SPECTRUM);
     if (cds.isDefined(trxSpectrum)) {
       trxSpectrum_p.attach(msSysCal, trxSpectrum);
       trxSpectrumQuant_p.attach(msSysCal, trxSpectrum);
     }
-    const String& tsky = MSSysCal::columnName(MSSysCal::TSKY);
+    const std::string& tsky = MSSysCal::columnName(MSSysCal::TSKY);
     if (cds.isDefined(tsky)) {
       tsky_p.attach(msSysCal, tsky);
       tskyQuant_p.attach(msSysCal, tsky);
     }
-    const String& tskyFlag = MSSysCal::columnName(MSSysCal::TSKY_FLAG);
+    const std::string& tskyFlag = MSSysCal::columnName(MSSysCal::TSKY_FLAG);
     if (cds.isDefined(tskyFlag)) tskyFlag_p.attach(msSysCal, tskyFlag);
-    const String& tskySpectrum = MSSysCal::columnName(MSSysCal::TSKY_SPECTRUM);
+    const std::string& tskySpectrum = MSSysCal::columnName(MSSysCal::TSKY_SPECTRUM);
     if (cds.isDefined(tskySpectrum)) {
       tskySpectrum_p.attach(msSysCal, tskySpectrum);
       tskySpectrumQuant_p.attach(msSysCal, tskySpectrum);
     }
-    const String& tsys = MSSysCal::columnName(MSSysCal::TSYS);
+    const std::string& tsys = MSSysCal::columnName(MSSysCal::TSYS);
     if (cds.isDefined(tsys)) {
       tsys_p.attach(msSysCal, tsys);
       tsysQuant_p.attach(msSysCal, tsys);
     }
-    const String& tsysFlag = MSSysCal::columnName(MSSysCal::TSYS_FLAG);
+    const std::string& tsysFlag = MSSysCal::columnName(MSSysCal::TSYS_FLAG);
     if (cds.isDefined(tsysFlag)) tsysFlag_p.attach(msSysCal, tsysFlag);
-    const String& tsysSpectrum = MSSysCal::columnName(MSSysCal::TSYS_SPECTRUM);
+    const std::string& tsysSpectrum = MSSysCal::columnName(MSSysCal::TSYS_SPECTRUM);
     if (cds.isDefined(tsysSpectrum)) {
       tsysSpectrum_p.attach(msSysCal, tsysSpectrum);
       tsysSpectrumQuant_p.attach(msSysCal, tsysSpectrum);

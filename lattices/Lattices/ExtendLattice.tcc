@@ -32,6 +32,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -195,7 +197,7 @@ IPosition ExtendLattice<T>::shape() const {
 }
 
 template <class T>
-String ExtendLattice<T>::name(bool stripPath) const {
+std::string ExtendLattice<T>::name(bool stripPath) const {
   return itsLatticePtr->name(stripPath);
 }
 

@@ -27,6 +27,8 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/stdio.h>  // needed for snprintf
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 unsigned int hashFunc(const ObjectID& key) {
@@ -39,11 +41,11 @@ unsigned int hashFunc(const ObjectID& key) {
   return result;
 }
 
-String ObjectID::extractIDs(Block<ObjectID>& objectIDs, const String& command) {
+std::string ObjectID::extractIDs(Block<ObjectID>& objectIDs, const std::string& command) {
   objectIDs.resize(0, true, true);
-  String error;
-  String result;
-  String str = command;
+  std::string error;
+  std::string result;
+  std::string str = command;
   // Extract object-id from the command, convert it to an
   // ObjectID in the block, and put its index into the command.
   size_t index = str.find("'ObjectID=[");

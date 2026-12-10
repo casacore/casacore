@@ -32,6 +32,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T, class U>
@@ -64,8 +66,8 @@ U Function<T, U>::operator()(const ArgType &x, const ArgType &y, const ArgType &
 }
 
 template <class T, class U>
-const String &Function<T, U>::name() const {
-  static String x("unknown");
+const std::string &Function<T, U>::name() const {
+  static std::string x("unknown");
   return x;
 }
 
@@ -82,12 +84,12 @@ bool Function<T, U>::hasMode() const {
 
 template <class T, class U>
 Function<typename FunctionTraits<T>::DiffType> *Function<T, U>::cloneAD() const {
-  throw(AipsError(String("Function `") + name() + "' has no cloneAD() method"));
+  throw(AipsError(std::string("Function `") + name() + "' has no cloneAD() method"));
 }
 
 template <class T, class U>
 Function<typename FunctionTraits<T>::BaseType> *Function<T, U>::cloneNonAD() const {
-  throw(AipsError(String("Function `") + name() + "' has no cloneNonAD() method"));
+  throw(AipsError(std::string("Function `") + name() + "' has no cloneNonAD() method"));
 }
 
 }  // namespace casacore

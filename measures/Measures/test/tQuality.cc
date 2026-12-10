@@ -34,14 +34,16 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 void roundtrip(int &int_in, int &int_out);
-int check_str_type(String &qualstr);
+int check_str_type(std::string &qualstr);
 
 int main() {
   try {
     int qualint;
     int myInt;
-    String qualstr;
+    std::string qualstr;
 
     // try a round trip for the first QualityType
     qualint = 1;
@@ -90,7 +92,7 @@ int main() {
     AlwaysAssert(Quality::allNames(true).size() == Quality::NumberOfTypes, AipsError);
 
     // just some eye-candy: present all names
-    Vector<String> allNames = Quality::allNames(true);
+    Vector<std::string> allNames = Quality::allNames(true);
     cout << "All names: ";
     for (unsigned int i = 0; i < allNames.size(); i++) {
       cout << allNames[i] << " ";
@@ -107,7 +109,7 @@ int main() {
 
 void roundtrip(int &int_in, int &int_out) {
   Quality::QualityTypes myType;
-  String myTypeName;
+  std::string myTypeName;
 
   // try a round trip for the given int
   myType = Quality::type(int_in);
@@ -117,9 +119,9 @@ void roundtrip(int &int_in, int &int_out) {
        << " --> int_out:  " << int_out << endl;
 }
 
-int check_str_type(String &qualstr) {
+int check_str_type(std::string &qualstr) {
   Quality::QualityTypes myType;
-  String myTypeName;
+  std::string myTypeName;
 
   // convert the string to a type
   // and back to string again

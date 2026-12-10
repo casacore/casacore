@@ -31,6 +31,8 @@
 #include <casacore/tables/DataMan/StManColumnBase.h>
 #include <casacore/casa/Arrays/IPosition.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -125,7 +127,7 @@ class StManColumn : public StManColumnBase {
   virtual void getdouble(rownr_t rownr, double* dataPtr);
   virtual void getComplex(rownr_t rownr, Complex* dataPtr);
   virtual void getDComplex(rownr_t rownr, DComplex* dataPtr);
-  virtual void getString(rownr_t rownr, String* dataPtr);
+  virtual void getString(rownr_t rownr, std::string* dataPtr);
   // </group>
 
   // Put the scalar value in the given row.
@@ -140,7 +142,7 @@ class StManColumn : public StManColumnBase {
   virtual void putdouble(rownr_t rownr, const double* dataPtr);
   virtual void putComplex(rownr_t rownr, const Complex* dataPtr);
   virtual void putDComplex(rownr_t rownr, const DComplex* dataPtr);
-  virtual void putString(rownr_t rownr, const String* dataPtr);
+  virtual void putString(rownr_t rownr, const std::string* dataPtr);
   // </group>
 
   // Get all scalar values in the column.
@@ -276,7 +278,7 @@ class StManColumn : public StManColumnBase {
  private:
   // Throw an "invalid operation" exception for the default
   // implementation of getArray.
-  void throwInvalidOp(const String& op) const;
+  void throwInvalidOp(const std::string& op) const;
 
  protected:
   // Get the scalar value in the given row.
@@ -291,7 +293,7 @@ class StManColumn : public StManColumnBase {
   virtual void getdoubleV(unsigned int rownr, double* dataPtr);
   virtual void getComplexV(unsigned int rownr, Complex* dataPtr);
   virtual void getDComplexV(unsigned int rownr, DComplex* dataPtr);
-  virtual void getStringV(unsigned int rownr, String* dataPtr);
+  virtual void getStringV(unsigned int rownr, std::string* dataPtr);
   // </group>
 
   // Put the scalar value in the given row.
@@ -306,7 +308,7 @@ class StManColumn : public StManColumnBase {
   virtual void putdoubleV(unsigned int rownr, const double* dataPtr);
   virtual void putComplexV(unsigned int rownr, const Complex* dataPtr);
   virtual void putDComplexV(unsigned int rownr, const DComplex* dataPtr);
-  virtual void putStringV(unsigned int rownr, const String* dataPtr);
+  virtual void putStringV(unsigned int rownr, const std::string* dataPtr);
   // </group>
 
   // Get the scalar values in the entire column.
@@ -325,7 +327,7 @@ class StManColumn : public StManColumnBase {
   virtual void getScalarColumndoubleV(Vector<double>* dataPtr);
   virtual void getScalarColumnComplexV(Vector<Complex>* dataPtr);
   virtual void getScalarColumnDComplexV(Vector<DComplex>* dataPtr);
-  virtual void getScalarColumnStringV(Vector<String>* dataPtr);
+  virtual void getScalarColumnStringV(Vector<std::string>* dataPtr);
   // </group>
 
   // Put the scalar values into the entire column.
@@ -344,7 +346,7 @@ class StManColumn : public StManColumnBase {
   virtual void putScalarColumndoubleV(const Vector<double>* dataPtr);
   virtual void putScalarColumnComplexV(const Vector<Complex>* dataPtr);
   virtual void putScalarColumnDComplexV(const Vector<DComplex>* dataPtr);
-  virtual void putScalarColumnStringV(const Vector<String>* dataPtr);
+  virtual void putScalarColumnStringV(const Vector<std::string>* dataPtr);
   // </group>
 
   // Get the scalar values in some cells of the column.
@@ -363,7 +365,7 @@ class StManColumn : public StManColumnBase {
   virtual void getScalarColumnCellsdoubleV(const RefRows& rownrs, Vector<double>* dataPtr);
   virtual void getScalarColumnCellsComplexV(const RefRows& rownrs, Vector<Complex>* dataPtr);
   virtual void getScalarColumnCellsDComplexV(const RefRows& rownrs, Vector<DComplex>* dataPtr);
-  virtual void getScalarColumnCellsStringV(const RefRows& rownrs, Vector<String>* dataPtr);
+  virtual void getScalarColumnCellsStringV(const RefRows& rownrs, Vector<std::string>* dataPtr);
   // </group>
 
   // Put the scalar values into some cells of the column.
@@ -386,7 +388,7 @@ class StManColumn : public StManColumnBase {
   virtual void putScalarColumnCellsComplexV(const RefRows& rownrs, const Vector<Complex>* dataPtr);
   virtual void putScalarColumnCellsDComplexV(const RefRows& rownrs,
                                              const Vector<DComplex>* dataPtr);
-  virtual void putScalarColumnCellsStringV(const RefRows& rownrs, const Vector<String>* dataPtr);
+  virtual void putScalarColumnCellsStringV(const RefRows& rownrs, const Vector<std::string>* dataPtr);
   // </group>
 
   // Get the array value in the given row.
@@ -405,7 +407,7 @@ class StManColumn : public StManColumnBase {
   virtual void getArraydoubleV(unsigned int rownr, Array<double>* dataPtr);
   virtual void getArrayComplexV(unsigned int rownr, Array<Complex>* dataPtr);
   virtual void getArrayDComplexV(unsigned int rownr, Array<DComplex>* dataPtr);
-  virtual void getArrayStringV(unsigned int rownr, Array<String>* dataPtr);
+  virtual void getArrayStringV(unsigned int rownr, Array<std::string>* dataPtr);
   // </group>
 
   // Put the array value into the given row.
@@ -424,7 +426,7 @@ class StManColumn : public StManColumnBase {
   virtual void putArraydoubleV(unsigned int rownr, const Array<double>* dataPtr);
   virtual void putArrayComplexV(unsigned int rownr, const Array<Complex>* dataPtr);
   virtual void putArrayDComplexV(unsigned int rownr, const Array<DComplex>* dataPtr);
-  virtual void putArrayStringV(unsigned int rownr, const Array<String>* dataPtr);
+  virtual void putArrayStringV(unsigned int rownr, const Array<std::string>* dataPtr);
   // </group>
 
   // Get the array values in the entire column.
@@ -443,7 +445,7 @@ class StManColumn : public StManColumnBase {
   virtual void getArrayColumndoubleV(Array<double>* dataPtr);
   virtual void getArrayColumnComplexV(Array<Complex>* dataPtr);
   virtual void getArrayColumnDComplexV(Array<DComplex>* dataPtr);
-  virtual void getArrayColumnStringV(Array<String>* dataPtr);
+  virtual void getArrayColumnStringV(Array<std::string>* dataPtr);
   // </group>
 
   // Put the array values into the entire column.
@@ -462,7 +464,7 @@ class StManColumn : public StManColumnBase {
   virtual void putArrayColumndoubleV(const Array<double>* dataPtr);
   virtual void putArrayColumnComplexV(const Array<Complex>* dataPtr);
   virtual void putArrayColumnDComplexV(const Array<DComplex>* dataPtr);
-  virtual void putArrayColumnStringV(const Array<String>* dataPtr);
+  virtual void putArrayColumnStringV(const Array<std::string>* dataPtr);
   // </group>
 
   // Get the array values in some cells of the column.
@@ -481,7 +483,7 @@ class StManColumn : public StManColumnBase {
   virtual void getArrayColumnCellsdoubleV(const RefRows& rownrs, Array<double>* dataPtr);
   virtual void getArrayColumnCellsComplexV(const RefRows& rownrs, Array<Complex>* dataPtr);
   virtual void getArrayColumnCellsDComplexV(const RefRows& rownrs, Array<DComplex>* dataPtr);
-  virtual void getArrayColumnCellsStringV(const RefRows& rownrs, Array<String>* dataPtr);
+  virtual void getArrayColumnCellsStringV(const RefRows& rownrs, Array<std::string>* dataPtr);
   // </group>
 
   // Put the array values into some cells of the column.
@@ -502,7 +504,7 @@ class StManColumn : public StManColumnBase {
   virtual void putArrayColumnCellsdoubleV(const RefRows& rownrs, const Array<double>* dataPtr);
   virtual void putArrayColumnCellsComplexV(const RefRows& rownrs, const Array<Complex>* dataPtr);
   virtual void putArrayColumnCellsDComplexV(const RefRows& rownrs, const Array<DComplex>* dataPtr);
-  virtual void putArrayColumnCellsStringV(const RefRows& rownrs, const Array<String>* dataPtr);
+  virtual void putArrayColumnCellsStringV(const RefRows& rownrs, const Array<std::string>* dataPtr);
   // </group>
 
   // Get the array value in the given row.
@@ -522,7 +524,7 @@ class StManColumn : public StManColumnBase {
   virtual void getSlicedoubleV(unsigned int rownr, const Slicer& ns, Array<double>* dataPtr);
   virtual void getSliceComplexV(unsigned int rownr, const Slicer& ns, Array<Complex>* dataPtr);
   virtual void getSliceDComplexV(unsigned int rownr, const Slicer& ns, Array<DComplex>* dataPtr);
-  virtual void getSliceStringV(unsigned int rownr, const Slicer& ns, Array<String>* dataPtr);
+  virtual void getSliceStringV(unsigned int rownr, const Slicer& ns, Array<std::string>* dataPtr);
   // </group>
 
   // Put the array value into the given row.
@@ -546,7 +548,7 @@ class StManColumn : public StManColumnBase {
                                 const Array<Complex>* dataPtr);
   virtual void putSliceDComplexV(unsigned int rownr, const Slicer& ns,
                                  const Array<DComplex>* dataPtr);
-  virtual void putSliceStringV(unsigned int rownr, const Slicer& ns, const Array<String>* dataPtr);
+  virtual void putSliceStringV(unsigned int rownr, const Slicer& ns, const Array<std::string>* dataPtr);
   // </group>
 
   // Get the array values in the entire column.
@@ -565,7 +567,7 @@ class StManColumn : public StManColumnBase {
   virtual void getColumnSlicedoubleV(const Slicer& ns, Array<double>* dataPtr);
   virtual void getColumnSliceComplexV(const Slicer& ns, Array<Complex>* dataPtr);
   virtual void getColumnSliceDComplexV(const Slicer& ns, Array<DComplex>* dataPtr);
-  virtual void getColumnSliceStringV(const Slicer& ns, Array<String>* dataPtr);
+  virtual void getColumnSliceStringV(const Slicer& ns, Array<std::string>* dataPtr);
   // </group>
 
   // Put the array values into the entire column.
@@ -584,7 +586,7 @@ class StManColumn : public StManColumnBase {
   virtual void putColumnSlicedoubleV(const Slicer& ns, const Array<double>* dataPtr);
   virtual void putColumnSliceComplexV(const Slicer& ns, const Array<Complex>* dataPtr);
   virtual void putColumnSliceDComplexV(const Slicer& ns, const Array<DComplex>* dataPtr);
-  virtual void putColumnSliceStringV(const Slicer& ns, const Array<String>* dataPtr);
+  virtual void putColumnSliceStringV(const Slicer& ns, const Array<std::string>* dataPtr);
   // </group>
 
   // Get the array values in some cells of the column.
@@ -615,7 +617,7 @@ class StManColumn : public StManColumnBase {
   virtual void getColumnSliceCellsDComplexV(const RefRows& rownrs, const Slicer& ns,
                                             Array<DComplex>* dataPtr);
   virtual void getColumnSliceCellsStringV(const RefRows& rownrs, const Slicer& ns,
-                                          Array<String>* dataPtr);
+                                          Array<std::string>* dataPtr);
   // </group>
 
   // Put the array values into some cells of the column.
@@ -646,7 +648,7 @@ class StManColumn : public StManColumnBase {
   virtual void putColumnSliceCellsDComplexV(const RefRows& rownrs, const Slicer& ns,
                                             const Array<DComplex>* dataPtr);
   virtual void putColumnSliceCellsStringV(const RefRows& rownrs, const Slicer& ns,
-                                          const Array<String>* dataPtr);
+                                          const Array<std::string>* dataPtr);
   // </group>
 };
 

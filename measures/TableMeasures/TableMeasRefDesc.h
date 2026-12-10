@@ -33,6 +33,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -172,15 +174,15 @@ class TableMeasRefDesc {
 
   // Define a variable reference by supplying the name of the column
   // in which the reference is to be stored.  Either an <src>Int</src> or
-  // <src>String</src> column can be specified.  This determines how
+  // <src>std::string</src> column can be specified.  This determines how
   // references are stored.  <src>Int</src> columns are likely to be
   // faster but storing
   // references as <src>Strings</src> may be useful if there is a need to
   // browse tables manually.  Optionally supply a Measure offset.
   // The reference code and offset should not need a reference frame.
   // <group>
-  TableMeasRefDesc(const TableDesc&, const String& column);
-  TableMeasRefDesc(const TableDesc&, const String& column, const TableMeasOffsetDesc&);
+  TableMeasRefDesc(const TableDesc&, const std::string& column);
+  TableMeasRefDesc(const TableDesc&, const std::string& column, const TableMeasOffsetDesc&);
   // </group>
 
   // Reconstruct the object from the MEASINFO record.
@@ -203,7 +205,7 @@ class TableMeasRefDesc {
   bool isRefCodeVariable() const { return (!itsColumn.empty()); }
 
   // Return the name of its variable reference code column.
-  const String& columnName() const { return itsColumn; }
+  const std::string& columnName() const { return itsColumn; }
 
   // Is the reference code variable and stored in an integer column?
   bool isRefCodeColumnInt() const { return itsRefCodeColInt; }
@@ -228,7 +230,7 @@ class TableMeasRefDesc {
 
   // Return the name of the Measure offset column.
   // An empty string is returned if no variable offset is used.
-  const String& offsetColumnName() const { return itsOffset->columnName(); }
+  const std::string& offsetColumnName() const { return itsOffset->columnName(); }
 
   // Reset the refCode or offset.
   // It overwrites the value used when defining the TableMeasDesc.
@@ -264,9 +266,9 @@ class TableMeasRefDesc {
   // to add extra codes when testing.
   // <br> The default function simply calls MeasureHolder.asMeasure.allTypes.
   // <group>
-  typedef void TypesFunc(Vector<String>& types, Vector<unsigned int>& codes, const MeasureHolder&);
+  typedef void TypesFunc(Vector<std::string>& types, Vector<unsigned int>& codes, const MeasureHolder&);
   static void setTypesFunc(TypesFunc* func) { theirTypesFunc = func; }
-  static void defaultTypesFunc(Vector<String>& types, Vector<unsigned int>& codes,
+  static void defaultTypesFunc(Vector<std::string>& types, Vector<unsigned int>& codes,
                                const MeasureHolder&);
   static TypesFunc* theirTypesFunc;
   // </group>
@@ -274,7 +276,7 @@ class TableMeasRefDesc {
  private:
   unsigned int itsRefCode;
   // The name of column containing its variable references.
-  String itsColumn;
+  std::string itsColumn;
   // Is the reference code column a string column?
   bool itsRefCodeColInt;
   // Do the keywords contain the reference codes and types?
@@ -284,7 +286,7 @@ class TableMeasRefDesc {
   // # Define the vectors holding the measref codes and types.
   // # These are the codes as used in the table, which might be different
   // # from the current values.
-  Vector<String> itsTabRefTypes;
+  Vector<std::string> itsTabRefTypes;
   Vector<unsigned int> itsTabRefCodes;
   // # Define the mappings of table measref codes to current ones and back.
   // # There are only filled in and used if a variable reference code is used.
@@ -296,8 +298,8 @@ class TableMeasRefDesc {
   void initTabRefMap();
   void fillTabRefMap(const MeasureHolder& measHolder);
   unsigned int fillMap(Block<int>& f2t, const Vector<unsigned int>& codesf,
-                       const Vector<String>& typesf, Vector<unsigned int>& codest,
-                       Vector<String>& typest, int maxnr);
+                       const Vector<std::string>& typesf, Vector<unsigned int>& codest,
+                       Vector<std::string>& typest, int maxnr);
   // </group>
 
   // Write the actual keywords.

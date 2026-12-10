@@ -34,12 +34,14 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     cout << "Demonstrate measure class to provide field rotations" << endl;
     cout << "----------------------------------------------------" << endl;
 
-    String epoch;
+    std::string epoch;
     while (epoch != "B1950" && epoch != "J2000") {
       cout << "Specify the base epoch (B1950, J2000) [B1950]: ";
       // The following and other flush() are necessary for cfront (although

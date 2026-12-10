@@ -70,6 +70,8 @@
 #include <casacore/scimath/StatsFramework/FitToHalfStatistics.h>
 #include <casacore/scimath/StatsFramework/HingesFencesStatistics.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -1528,7 +1530,7 @@ bool LatticeStatistics<T>::listStats(bool hasBeam, const IPosition& dPos,
   unsigned int ndim = pInLattice_p->ndim();
   IPosition shape = pInLattice_p->shape();
   if (nDisplayAxes > 1) {
-    Vector<String> sWorld(1);
+    Vector<std::string> sWorld(1);
     Vector<double> pixels(1);
     IPosition blc(ndim, 0);
     IPosition trc(shape - 1);
@@ -1543,7 +1545,7 @@ bool LatticeStatistics<T>::listStats(bool hasBeam, const IPosition& dPos,
   // Find the width of the field into which we are going to write the coordinate value
   // of the first display axis.  Do this by formatting a dummy value.
 
-  Vector<String> sWorld(1);
+  Vector<std::string> sWorld(1);
   Vector<double> pixels(1);
   pixels(0) = 1.0;
   IPosition blc(ndim, 0);
@@ -1628,7 +1630,7 @@ bool LatticeStatistics<T>::listStats(bool hasBeam, const IPosition& dPos,
 }
 
 template <class T>
-bool LatticeStatistics<T>::getLayerStats(String& stats, double area, int zAxis, int zLayer,
+bool LatticeStatistics<T>::getLayerStats(std::string& stats, double area, int zAxis, int zLayer,
                                          int hAxis, int hLayer) {
   if (!goodParameterStatus_p) {
     return false;
@@ -1968,7 +1970,7 @@ bool LatticeStatistics<T>::getLayerStats(stat_list& stats, double area, int zAxi
 
     // Int oPrec = 6;
 
-    Vector<String> sWorld(1);
+    Vector<std::string> sWorld(1);
     Vector<double> pixels(1);
     pixels(0) = 1.0;
     IPosition blc(pInLattice_p->ndim(), 0);
@@ -2032,7 +2034,7 @@ bool LatticeStatistics<T>::listLayerStats(const Matrix<AccumType>& stats, ostrin
   int oPrec = 6;
 
   setStream(os, oPrec);
-  Vector<String> sWorld(1);
+  Vector<std::string> sWorld(1);
   Vector<double> pixels(1);
   pixels(0) = 1.0;
   IPosition blc(pInLattice_p->ndim(), 0);

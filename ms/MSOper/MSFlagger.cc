@@ -51,6 +51,8 @@
 #include <casacore/ms/MSSel/MSSelUtil.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSFlagger::MSFlagger() : msSel_p(nullptr) {}
@@ -71,10 +73,10 @@ void MSFlagger::setMSSelector(MSSelector& msSel) {
   buffer_p = Record(RecordInterface::Variable);
 }
 
-bool MSFlagger::fillDataBuffer(const String& item, bool ifrAxis) {
+bool MSFlagger::fillDataBuffer(const std::string& item, bool ifrAxis) {
   LogIO os;
   if (!check()) return false;
-  String itm = downcase(item);
+  std::string itm = downcase(item);
   int fld = MSS::field(itm);
   switch (fld) {
     case MSS::AMPLITUDE:
@@ -102,7 +104,7 @@ bool MSFlagger::fillDataBuffer(const String& item, bool ifrAxis) {
     case MSS::MODEL_REAL:
     case MSS::RESIDUAL_REAL:
     case MSS::OBS_RESIDUAL_REAL: {
-      Vector<String> items(3);
+      Vector<std::string> items(3);
       items(0) = item;
       items(1) = "FLAG";
       items(2) = "FLAG_ROW";
@@ -116,10 +118,10 @@ bool MSFlagger::fillDataBuffer(const String& item, bool ifrAxis) {
   return false;
 }
 
-Record MSFlagger::diffDataBuffer(const String& direction, int window, bool doMedian) {
+Record MSFlagger::diffDataBuffer(const std::string& direction, int window, bool doMedian) {
   Record retVal(RecordInterface::Variable);
   LogIO os;
-  String dir = downcase(direction);
+  std::string dir = downcase(direction);
   if (dir != "time" && dir != "channel") {
     os << LogIO::WARN << "Unrecognized direction " << direction << ", specify TIME or CHANNEL"
        << LogIO::POST;
@@ -132,7 +134,7 @@ Record MSFlagger::diffDataBuffer(const String& direction, int window, bool doMed
     os << LogIO::WARN << "Buffer is empty, use fillbuffer first" << LogIO::POST;
     return retVal;
   }
-  String item = buffer_p.asString(RecordFieldId("datafield"));
+  std::string item = buffer_p.asString(RecordFieldId("datafield"));
   Array<bool> flag = buffer_p.asArrayBool(RecordFieldId("flag"));
   Array<bool> flagRow = buffer_p.asArrayBool(RecordFieldId("flag_row"));
   ;
@@ -416,7 +418,7 @@ void MSFlagger::diffMedian(Array<float>& out, const Array<float>& in, int axis,
   out.putStorage(pout, deleteOut);
 }
 
-inline String multiple(int n) { return n != 1 ? "s" : ""; }
+inline std::string multiple(int n) { return n != 1 ? "s" : ""; }
 
 bool MSFlagger::clipDataBuffer(float pixelLevel, float timeLevel, float channelLevel) {
   LogIO os;
@@ -425,7 +427,7 @@ bool MSFlagger::clipDataBuffer(float pixelLevel, float timeLevel, float channelL
        << LogIO::POST;
     return false;
   }
-  String item = buffer_p.asString(RecordFieldId("datafield"));
+  std::string item = buffer_p.asString(RecordFieldId("datafield"));
   if (item.find("data") != std::string::npos) {
     os << LogIO::WARN << "Can't clip complex data,"
        << " use diffbuffer first or load a derived quantity" << LogIO::POST;
@@ -646,10 +648,10 @@ bool MSFlagger::createFlagHistory(int nHis) {
     return false;
   }
   // Look for the FLAG column among the hypercolumns
-  String flagHypercubeId = "";
+  std::string flagHypercubeId = "";
   bool found = findHypercubeId(flagHypercubeId, MS::columnName(MS::FLAG), tab);
 
-  Vector<String> coordColNames(0), idColNames(1);
+  Vector<std::string> coordColNames(0), idColNames(1);
   TableDesc td1;
   if (!found) {
     // If there's no id, assume the data is fixed shape throughout
@@ -725,15 +727,15 @@ bool MSFlagger::createFlagHistory(int nHis) {
   return true;
 }
 
-bool MSFlagger::findHypercubeId(String& hypercubeId, const String& column, const Table& tab) {
+bool MSFlagger::findHypercubeId(std::string& hypercubeId, const std::string& column, const Table& tab) {
   // to find the corresponding id column (if any)
   TableDesc td(tab.tableDesc());
-  Vector<String> hypercolumnNames = td.hypercolumnNames();
+  Vector<std::string> hypercolumnNames = td.hypercolumnNames();
   bool found = false;
   hypercubeId = "";
   if (hypercolumnNames.nelements() > 0) {
     for (unsigned int i = 0; i < hypercolumnNames.nelements(); i++) {
-      Vector<String> colNames, coordColNames, idColNames;
+      Vector<std::string> colNames, coordColNames, idColNames;
       td.hypercolumnDesc(hypercolumnNames(i), colNames, coordColNames, idColNames);
       for (unsigned int j = 0; j < colNames.nelements(); j++) {
         if (colNames(j) == column) {
@@ -821,7 +823,7 @@ bool MSFlagger::saveFlags(bool newLevel) {
     }
   }
 
-  String hypercubeId;
+  std::string hypercubeId;
   bool found = findHypercubeId(hypercubeId, MS::columnName(MS::FLAG_CATEGORY), tab);
   if (!found) {
     // data has fixed shape
@@ -893,7 +895,7 @@ bool MSFlagger::restoreFlags(int level) {
     os << LogIO::WARN << "Invalid flag level (" << flagLevel + 1 << ")" << LogIO::POST;
     return false;
   }
-  String hypercubeId;
+  std::string hypercubeId;
   bool found = findHypercubeId(hypercubeId, MS::columnName(MS::FLAG_CATEGORY), tab);
   if (!found) {
     // data has fixed shape

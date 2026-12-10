@@ -27,23 +27,25 @@
 #include <casacore/casa/OS/EnvVar.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LogOrigin::LogOrigin() : node_p(getNode()) {}
 
-LogOrigin::LogOrigin(const String &globalFunctionName)
+LogOrigin::LogOrigin(const std::string &globalFunctionName)
     : function_p(globalFunctionName), node_p(getNode()) {}
 
-LogOrigin::LogOrigin(const String &globalFunctionName, const SourceLocation &where)
+LogOrigin::LogOrigin(const std::string &globalFunctionName, const SourceLocation &where)
     : function_p(globalFunctionName),
       line_p(where.lineNumber),
       file_p(where.fileName),
       node_p(getNode()) {}
 
-LogOrigin::LogOrigin(const String &className, const String &memberFuncName)
+LogOrigin::LogOrigin(const std::string &className, const std::string &memberFuncName)
     : function_p(memberFuncName), class_p(className), node_p(getNode()) {}
 
-LogOrigin::LogOrigin(const String &className, const String &memberFuncName,
+LogOrigin::LogOrigin(const std::string &className, const std::string &memberFuncName,
                      const SourceLocation &where)
     : function_p(memberFuncName),
       class_p(className),
@@ -51,10 +53,10 @@ LogOrigin::LogOrigin(const String &className, const String &memberFuncName,
       file_p(where.fileName),
       node_p(getNode()) {}
 
-LogOrigin::LogOrigin(const String &className, const String &memberFuncName, const ObjectID &id)
+LogOrigin::LogOrigin(const std::string &className, const std::string &memberFuncName, const ObjectID &id)
     : function_p(memberFuncName), class_p(className), id_p(id), node_p(getNode()) {}
 
-LogOrigin::LogOrigin(const String &className, const String &memberFuncName, const ObjectID &id,
+LogOrigin::LogOrigin(const std::string &className, const std::string &memberFuncName, const ObjectID &id,
                      const SourceLocation &where)
     : function_p(memberFuncName),
       class_p(className),
@@ -69,23 +71,23 @@ LogOrigin &LogOrigin::operator=(const LogOrigin &other) = default;
 
 LogOrigin::~LogOrigin() = default;
 
-const String &LogOrigin::taskName() const { return task_p; }
+const std::string &LogOrigin::taskName() const { return task_p; }
 
-LogOrigin &LogOrigin::taskName(const String &funcName) {
+LogOrigin &LogOrigin::taskName(const std::string &funcName) {
   task_p = funcName;
   return *this;
 }
 
-const String &LogOrigin::functionName() const { return function_p; }
+const std::string &LogOrigin::functionName() const { return function_p; }
 
-LogOrigin &LogOrigin::functionName(const String &funcName) {
+LogOrigin &LogOrigin::functionName(const std::string &funcName) {
   function_p = funcName;
   return *this;
 }
 
-const String &LogOrigin::className() const { return class_p; }
+const std::string &LogOrigin::className() const { return class_p; }
 
-LogOrigin &LogOrigin::className(const String &cn) {
+LogOrigin &LogOrigin::className(const std::string &cn) {
   class_p = cn;
   return *this;
 }
@@ -104,9 +106,9 @@ LogOrigin &LogOrigin::line(unsigned int which) {
   return *this;
 }
 
-const String &LogOrigin::fileName() const { return file_p; }
+const std::string &LogOrigin::fileName() const { return file_p; }
 
-LogOrigin &LogOrigin::fileName(const String &fn) {
+LogOrigin &LogOrigin::fileName(const std::string &fn) {
   file_p = fn;
   return *this;
 }
@@ -124,17 +126,17 @@ LogOrigin &LogOrigin::sourceLocation(const SourceLocation *where) {
   return *this;
 }
 
-String LogOrigin::fullName() const {
-  String nameTag("");
+std::string LogOrigin::fullName() const {
+  std::string nameTag("");
   if (task_p.length()) nameTag = task_p + "::";
   nameTag += className() + "::" + functionName();
   if (node_p.length()) nameTag += "::" + node_p;
   return nameTag;
 }
 
-String LogOrigin::location() const {
+std::string LogOrigin::location() const {
   ostringstream os;
-  String nullString;
+  std::string nullString;
   os << fullName();
   if (fileName() != nullString) {
     os << " (file " << fileName();
@@ -146,8 +148,8 @@ String LogOrigin::location() const {
   return os.str();
 }
 
-String LogOrigin::toString() const {
-  String retval = location();
+std::string LogOrigin::toString() const {
+  std::string retval = location();
   if (!objectID().isNull()) {
     ostringstream os;
     os << " ObjectID=" << objectID();
@@ -178,13 +180,13 @@ SourceLocation SourceLocation::canonicalize(const char *file, int line) {
 // If a program is started without mpirun, LogOrigin will print nothing
 // for node_p. If it is started with mpirun, each instance
 // running on an MPI server will print its rank at the LogOrigin
-String LogOrigin::getNode() {
+std::string LogOrigin::getNode() {
   // Note, MPI rank 0 means the MPIClient from mpi4py is running, not a server,
   // therefore it should print nothing
-  String rank = EnvironmentVariable::get("OMPI_COMM_WORLD_RANK");
+  std::string rank = EnvironmentVariable::get("OMPI_COMM_WORLD_RANK");
   if (!rank.empty()) {
     if (rank == "0") {
-      rank = String();
+      rank = std::string();
     } else {
       rank = "MPIServer-" + rank;
     }

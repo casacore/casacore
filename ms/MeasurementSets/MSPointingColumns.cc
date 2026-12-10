@@ -31,6 +31,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSPointingColumns::MSPointingColumns() {}
@@ -61,28 +63,28 @@ void MSPointingColumns::attach(const MSPointing& msPointing) {
 
 void MSPointingColumns::attachOptionalCols(const MSPointing& msPointing) {
   const ColumnDescSet& cds = msPointing.tableDesc().columnDescSet();
-  const String& encoder = MSPointing::columnName(MSPointing::ENCODER);
+  const std::string& encoder = MSPointing::columnName(MSPointing::ENCODER);
   if (cds.isDefined(encoder)) {
     encoder_p.attach(msPointing, encoder);
     encoderMeas_p.attach(msPointing, encoder);
   }
-  const String& onSource = MSPointing::columnName(MSPointing::ON_SOURCE);
+  const std::string& onSource = MSPointing::columnName(MSPointing::ON_SOURCE);
   if (cds.isDefined(onSource)) onSource_p.attach(msPointing, onSource);
-  const String& pointingModelId = MSPointing::columnName(MSPointing::POINTING_MODEL_ID);
+  const std::string& pointingModelId = MSPointing::columnName(MSPointing::POINTING_MODEL_ID);
   if (cds.isDefined(pointingModelId)) {
     pointingModelId_p.attach(msPointing, pointingModelId);
   }
-  const String& pointingOffset = MSPointing::columnName(MSPointing::POINTING_OFFSET);
+  const std::string& pointingOffset = MSPointing::columnName(MSPointing::POINTING_OFFSET);
   if (cds.isDefined(pointingOffset)) {
     pointingOffset_p.attach(msPointing, pointingOffset);
     pointingOffsetMeas_p.attach(msPointing, pointingOffset);
   }
-  const String& sourceOffset = MSPointing::columnName(MSPointing::SOURCE_OFFSET);
+  const std::string& sourceOffset = MSPointing::columnName(MSPointing::SOURCE_OFFSET);
   if (cds.isDefined(sourceOffset)) {
     sourceOffset_p.attach(msPointing, sourceOffset);
     sourceOffsetMeas_p.attach(msPointing, sourceOffset);
   }
-  const String& overTheTop = MSPointing::columnName(MSPointing::OVER_THE_TOP);
+  const std::string& overTheTop = MSPointing::columnName(MSPointing::OVER_THE_TOP);
   if (cds.isDefined(overTheTop)) overTheTop_p.attach(msPointing, overTheTop);
 }
 

@@ -28,6 +28,8 @@
 #include <casacore/casa/Quanta/QuantumHolder.h>
 #include <casacore/casa/Quanta/QLogical.h>
 
+#include <string>
+
 namespace casacore {
 
 const GaussianBeam GaussianBeam::NULL_BEAM = GaussianBeam();
@@ -151,8 +153,8 @@ double GaussianBeam::getArea(const Unit& unit) const {
   }
 }
 
-const String& GaussianBeam::className() {
-  static const String c = "GaussianBeam";
+const std::string& GaussianBeam::className() {
+  static const std::string c = "GaussianBeam";
   return c;
 }
 
@@ -160,7 +162,7 @@ Record GaussianBeam::toRecord() const {
   Record outRec;
   QuantumHolder qh(_major);
   Record tmp;
-  String error;
+  std::string error;
   // there's no need for error checking, this object holds bona-fide quantities.
   qh.toRecord(error, tmp);
   outRec.defineRecord("major", tmp);
@@ -182,7 +184,7 @@ GaussianBeam GaussianBeam::fromRecord(const Record& rec) {
     throw AipsError("Field major missing from restoring beam record");
   }
   const RecordInterface& subRec0 = rec.asRecord("major");
-  String error;
+  std::string error;
   if (!qh.fromRecord(error, subRec0)) {
     throw AipsError(error);
   }
@@ -229,7 +231,7 @@ Vector<Quantity> GaussianBeam::toVector(const bool unwrap) const {
   return beam;
 }
 
-void GaussianBeam::convert(const String& majUnit, const String& minUnit, const String& paUnit) {
+void GaussianBeam::convert(const std::string& majUnit, const std::string& minUnit, const std::string& paUnit) {
   _major.convert(majUnit);
   _minor.convert(minUnit);
   _pa.convert(paUnit);

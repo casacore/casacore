@@ -36,6 +36,8 @@
 #include <casacore/casa/Quanta/MVPosition.h>
 #include <casacore/measures/Measures/MDirection.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -125,9 +127,9 @@ class MeasComet {
   //  Construct using the aipsrc value (measures.comet.file)
   MeasComet();
   // Construct a table from the named path.
-  explicit MeasComet(const String &path);
+  explicit MeasComet(const std::string &path);
   // Construct a table from the name and the input table
-  MeasComet(const Table &tabin, const String &path);
+  MeasComet(const Table &tabin, const std::string &path);
   // Copy constructor
   MeasComet(const MeasComet &other);
   // Copy assign
@@ -140,7 +142,7 @@ class MeasComet {
   //  Is it a valid comet class (i.e. can it be used)
   bool ok() const { return measured_p; };
   // Get the name of the comet
-  const String &getName() const;
+  const std::string &getName() const;
   // Get the topo position
   const MVPosition &getTopo() const;
   // Get the direction type
@@ -175,12 +177,12 @@ class MeasComet {
 
   // Convenience function that returns ks[kw] in units of unit, setting
   // success.
-  static double get_Quantity_keyword(const TableRecord &ks, const String &kw, const Unit &unit,
+  static double get_Quantity_keyword(const TableRecord &ks, const std::string &kw, const Unit &unit,
                                      bool &success);
 
   // Convenience function that returns the absolute path to the ephemeris table
   // connected to the MeasComet object
-  String getTablePath();
+  std::string getTablePath();
   ////Comet table has posrefsys defined
   bool hasPosrefsys() const;
   /// Get the posrefsys dir type
@@ -189,7 +191,7 @@ class MeasComet {
  private:
   // # General member functions
   //  Initialise table from the name given
-  bool initMeas(const String &which, const Table *tabin = nullptr);
+  bool initMeas(const std::string &which, const Table *tabin = nullptr);
   // Fill Table lines
   bool fillMeas(double utf) const;
 
@@ -227,7 +229,7 @@ class MeasComet {
   // Number of rows
   int nrow_p;
   // Name of comet
-  String name_p;
+  std::string name_p;
   // Position on Earth
   MVPosition topo_p;
   // Type of coordinates
@@ -235,7 +237,7 @@ class MeasComet {
   // Message given
   bool msgDone_p;
   // File names
-  String tp_p;
+  std::string tp_p;
 
   // Whether or not the sub-observer longitude and latitude are available.
   bool haveDiskLongLat_p;

@@ -30,6 +30,8 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -109,12 +111,12 @@ const T &FunctionOrder<T>::getPar(const unsigned int n) const {
 }
 
 template <class T>
-String &FunctionOrder<T>::getString() {
+std::string &FunctionOrder<T>::getString() {
   return string_p;
 }
 
 template <class T>
-const String &FunctionOrder<T>::getString() const {
+const std::string &FunctionOrder<T>::getString() const {
   return string_p;
 }
 
@@ -207,24 +209,24 @@ ostream &FunctionOrder<T>::print(ostream &os) const {
 }
 
 template <class T>
-bool FunctionOrder<T>::fromRecord(String &, const RecordInterface &in) {
-  if (in.isDefined(String("ord"))) in.get(RecordFieldId("ord"), int_p);
-  if (in.isDefined(String("par"))) in.get(RecordFieldId("par"), double_p);
-  if (in.isDefined(String("str"))) in.get(RecordFieldId("str"), string_p);
-  if (in.isDefined(String("sca"))) in.get(RecordFieldId("sca"), scale_p);
-  if (in.isDefined(String("cen"))) in.get(RecordFieldId("cen"), center_p);
-  if (in.isDefined(String("wid"))) in.get(RecordFieldId("wid"), width_p);
+bool FunctionOrder<T>::fromRecord(std::string &, const RecordInterface &in) {
+  if (in.isDefined(std::string("ord"))) in.get(RecordFieldId("ord"), int_p);
+  if (in.isDefined(std::string("par"))) in.get(RecordFieldId("par"), double_p);
+  if (in.isDefined(std::string("str"))) in.get(RecordFieldId("str"), string_p);
+  if (in.isDefined(std::string("sca"))) in.get(RecordFieldId("sca"), scale_p);
+  if (in.isDefined(std::string("cen"))) in.get(RecordFieldId("cen"), center_p);
+  if (in.isDefined(std::string("wid"))) in.get(RecordFieldId("wid"), width_p);
   return true;
 }
 
 template <class T>
-bool FunctionOrder<T>::fromString(String &, const String &in) {
+bool FunctionOrder<T>::fromString(std::string &, const std::string &in) {
   string_p = in;
   return true;
 }
 
 template <class T>
-bool FunctionOrder<T>::toRecord(String &, RecordInterface &out) const {
+bool FunctionOrder<T>::toRecord(std::string &, RecordInterface &out) const {
   out.define(RecordFieldId("ord"), int_p);
   out.define(RecordFieldId("par"), double_p);
   out.define(RecordFieldId("str"), string_p);
@@ -236,8 +238,8 @@ bool FunctionOrder<T>::toRecord(String &, RecordInterface &out) const {
 }
 
 template <class T>
-const String &FunctionOrder<T>::ident() const {
-  static String myid = "fncord";
+const std::string &FunctionOrder<T>::ident() const {
+  static std::string myid = "fncord";
   return myid;
 }
 

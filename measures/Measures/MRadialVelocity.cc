@@ -32,6 +32,8 @@
 #include <casacore/measures/Measures/MCDoppler.h>
 #include <casacore/measures/Measures/MeasConvert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -69,10 +71,10 @@ MRadialVelocity::~MRadialVelocity() {}
 
 // # Member functions
 
-const String &MRadialVelocity::tellMe() const { return MRadialVelocity::showMe(); }
+const std::string &MRadialVelocity::tellMe() const { return MRadialVelocity::showMe(); }
 
-const String &MRadialVelocity::showMe() {
-  static const String name("Radialvelocity");
+const std::string &MRadialVelocity::showMe() {
+  static const std::string name("Radialvelocity");
   return name;
 }
 
@@ -88,22 +90,22 @@ MRadialVelocity::Types MRadialVelocity::castType(unsigned int tp) {
   return static_cast<MRadialVelocity::Types>(tp);
 }
 
-const String &MRadialVelocity::showType(MRadialVelocity::Types tp) {
-  static const String tname[MRadialVelocity::N_Types] = {"LSRK", "LSRD",    "BARY",   "GEO",
+const std::string &MRadialVelocity::showType(MRadialVelocity::Types tp) {
+  static const std::string tname[MRadialVelocity::N_Types] = {"LSRK", "LSRD",    "BARY",   "GEO",
                                                          "TOPO", "GALACTO", "LGROUP", "CMB"};
 
   MRadialVelocity::checkMyTypes();
   return tname[tp];
 }
 
-const String &MRadialVelocity::showType(unsigned int tp) {
+const std::string &MRadialVelocity::showType(unsigned int tp) {
   return MRadialVelocity::showType(MRadialVelocity::castType(tp));
 }
 
-const String *MRadialVelocity::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
+const std::string *MRadialVelocity::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 8;
   static const int N_extra = 0;
-  static const String tname[N_name] = {"LSRK", "LSRD",    "BARY",   "GEO",
+  static const std::string tname[N_name] = {"LSRK", "LSRD",    "BARY",   "GEO",
                                        "TOPO", "GALACTO", "LGROUP", "CMB"};
 
   static const unsigned int oname[N_name] = {MRadialVelocity::LSRK,   MRadialVelocity::LSRD,
@@ -118,7 +120,7 @@ const String *MRadialVelocity::allMyTypes(int &nall, int &nextra, const unsigned
   return tname;
 }
 
-const String *MRadialVelocity::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *MRadialVelocity::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
   return MRadialVelocity::allMyTypes(nall, nextra, typ);
 }
 
@@ -131,7 +133,7 @@ void MRadialVelocity::checkMyTypes() {
     first = false;
     int nall, nex;
     const unsigned int *typ;
-    const String *const tps = MRadialVelocity::allMyTypes(nall, nex, typ);
+    const std::string *const tps = MRadialVelocity::allMyTypes(nall, nex, typ);
     MRadialVelocity::Types tp;
     for (int i = 0; i < nall; i++) {
       AlwaysAssert(MRadialVelocity::getType(tp, MRadialVelocity::showType(typ[i])) &&
@@ -146,10 +148,10 @@ void MRadialVelocity::checkMyTypes() {
   }
 }
 
-bool MRadialVelocity::getType(MRadialVelocity::Types &tp, const String &in) {
+bool MRadialVelocity::getType(MRadialVelocity::Types &tp, const std::string &in) {
   const unsigned int *oname;
   int nall, nex;
-  const String *tname = MRadialVelocity::allMyTypes(nall, nex, oname);
+  const std::string *tname = MRadialVelocity::allMyTypes(nall, nex, oname);
 
   int i = Measure::giveMe(in, nall, tname);
 
@@ -160,7 +162,7 @@ bool MRadialVelocity::getType(MRadialVelocity::Types &tp, const String &in) {
   return true;
 }
 
-bool MRadialVelocity::giveMe(MRadialVelocity::Ref &mr, const String &in) {
+bool MRadialVelocity::giveMe(MRadialVelocity::Ref &mr, const std::string &in) {
   MRadialVelocity::Types tp;
   if (MRadialVelocity::getType(tp, in))
     mr = MRadialVelocity::Ref(tp);
@@ -177,7 +179,7 @@ bool MRadialVelocity::setOffset(const Measure &in) {
   return true;
 }
 
-bool MRadialVelocity::setRefString(const String &in) {
+bool MRadialVelocity::setRefString(const std::string &in) {
   MRadialVelocity::Types tp;
   if (MRadialVelocity::getType(tp, in)) {
     ref.setType(tp);
@@ -187,11 +189,11 @@ bool MRadialVelocity::setRefString(const String &in) {
   return false;
 }
 
-const String &MRadialVelocity::getDefaultType() const {
+const std::string &MRadialVelocity::getDefaultType() const {
   return MRadialVelocity::showType(MRadialVelocity::DEFAULT);
 }
 
-String MRadialVelocity::getRefString() const { return MRadialVelocity::showType(ref.getType()); }
+std::string MRadialVelocity::getRefString() const { return MRadialVelocity::showType(ref.getType()); }
 
 Quantity MRadialVelocity::get(const Unit &un) const { return data.get(un); }
 

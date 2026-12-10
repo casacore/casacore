@@ -30,6 +30,8 @@
 #include <casacore/ms/MeasurementSets/MSTable.h>
 #include <casacore/ms/MeasurementSets/MSDopplerEnums.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -85,8 +87,8 @@ class MSDoppler : public MSDopplerEnums, public MSTable<MSDopplerEnums> {
   //   <li> AipsError
   // </thrown>
   // <group name=tableLikeConstructors>
-  MSDoppler(const String &tableName, TableOption = Table::Old);
-  MSDoppler(const String &tableName, const String &tableDescName, TableOption = Table::Old);
+  MSDoppler(const std::string &tableName, TableOption = Table::Old);
+  MSDoppler(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
   MSDoppler(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSDoppler(const Table &table);
   MSDoppler(const MSDoppler &other);
@@ -110,7 +112,7 @@ class MSDoppler : public MSDopplerEnums, public MSTable<MSDopplerEnums> {
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSDoppler referenceCopy(const String &newTableName, const Block<String> &writableColumns) const;
+  MSDoppler referenceCopy(const std::string &newTableName, const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

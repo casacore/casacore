@@ -39,6 +39,7 @@
 #include <ostream>
 #include <sstream>
 #include <iomanip>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -147,7 +148,7 @@ void HelpMeasUDF::showFuncsPosition(ostream& os, bool showTypes) {
   os << "       WGSHEIGHT is a synonym for WGSH" << endl;
   if (showTypes) {
     os << endl << "Known observatory positions (names are case-insenstive):" << endl;
-    Vector<String> obs = MeasTable::Observatories().copy();
+    Vector<std::string> obs = MeasTable::Observatories().copy();
     genSort(obs);
     unsigned int maxLen = 0;
     for (unsigned int i = 0; i < obs.size(); ++i) {
@@ -278,7 +279,7 @@ void HelpMeasUDF::showFuncsDoppler(ostream& os, bool showTypes) {
   }
 }
 
-UDFBase* HelpMeasUDF::makeHELP(const String&) { return new HelpMeasUDF(); }
+UDFBase* HelpMeasUDF::makeHELP(const std::string&) { return new HelpMeasUDF(); }
 
 void HelpMeasUDF::setup(const Table&, const TaQLStyle&) {
   AlwaysAssert(operands().size() <= 1, AipsError);
@@ -293,9 +294,9 @@ void HelpMeasUDF::setup(const Table&, const TaQLStyle&) {
   setConstant(true);
 }
 
-String HelpMeasUDF::getString(const TableExprId& id) {
+std::string HelpMeasUDF::getString(const TableExprId& id) {
   ostringstream os;
-  String type;
+  std::string type;
   if (operands().size() == 1) {
     type = operands()[0]->getString(id);
     ToLowerCaseInPlace(type);

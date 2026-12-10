@@ -34,6 +34,8 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/stdio.h>  //# for snprintf
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Define a macro which gets the pointer for the given row
@@ -122,7 +124,7 @@ void StManColumnIndArrayAipsIO::setShape(rownr_t rownr, const IPosition& shape) 
 StIndArray* StManColumnIndArrayAipsIO::getShape(rownr_t rownr) {
   StIndArray* ptr = STMANINDGETBLOCK(rownr);
   if (ptr == nullptr) {
-    throw(DataManInvOper("ASM: no array in row " + String(std::to_string(rownr)) + " of " +
+    throw(DataManInvOper("ASM: no array in row " + std::string(std::to_string(rownr)) + " of " +
                          stmanPtr_p->fileName()));
   }
   ptr->getShape(*iosfile_p);

@@ -30,6 +30,8 @@
 #include <casacore/ms/MeasurementSets/MSTable.h>
 #include <casacore/ms/MeasurementSets/MSObsEnums.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -85,8 +87,8 @@ class MSObservation : public MSObservationEnums, public MSTable<MSObservationEnu
   //   <li> AipsError
   // </thrown>
   // <group name=tableLikeConstructors>
-  MSObservation(const String &tableName, TableOption = Table::Old);
-  MSObservation(const String &tableName, const String &tableDescName, TableOption = Table::Old);
+  MSObservation(const std::string &tableName, TableOption = Table::Old);
+  MSObservation(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
   MSObservation(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSObservation(const Table &table);
   MSObservation(const MSObservation &other);
@@ -110,8 +112,8 @@ class MSObservation : public MSObservationEnums, public MSTable<MSObservationEnu
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSObservation referenceCopy(const String &newTableName,
-                              const Block<String> &writableColumns) const;
+  MSObservation referenceCopy(const std::string &newTableName,
+                              const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

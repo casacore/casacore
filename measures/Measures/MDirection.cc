@@ -33,6 +33,8 @@
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/Quanta/QMath.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -77,7 +79,7 @@ MDirection::MDirection(MDirection::Types rf) : MeasBase<MVDirection, MDirection:
 // # Destructor
 MDirection::~MDirection() {}
 
-MDirection MDirection::makeMDirection(const String &sourceName) {
+MDirection MDirection::makeMDirection(const std::string &sourceName) {
   // Look if it is a known moving source.
   MDirection::Types refType;
   if (MDirection::getType(refType, sourceName)) {
@@ -90,7 +92,7 @@ MDirection MDirection::makeMDirection(const String &sourceName) {
   MVDirection mvdir;
   bool fnd = true;
   // Make it case-insensitive.
-  String name(sourceName);
+  std::string name(sourceName);
   ToUpperCaseInPlace(name);
   if (name == "ZENITH") {
     return MDirection(MVDirection(), MDirection::AZEL);
@@ -126,10 +128,10 @@ MDirection MDirection::makeMDirection(const String &sourceName) {
 
 // # Member functions
 
-const String &MDirection::tellMe() const { return MDirection::showMe(); }
+const std::string &MDirection::tellMe() const { return MDirection::showMe(); }
 
-const String &MDirection::showMe() {
-  static const String name("Direction");
+const std::string &MDirection::showMe() {
+  static const std::string name("Direction");
   return name;
 }
 
@@ -150,12 +152,12 @@ MDirection::Types MDirection::castType(unsigned int tp) {
   return static_cast<MDirection::Types>(tp);
 }
 
-const String &MDirection::showType(MDirection::Types tp) {
-  static const String tname[MDirection::N_Types] = {
+const std::string &MDirection::showType(MDirection::Types tp) {
+  static const std::string tname[MDirection::N_Types] = {
       "J2000",     "JMEAN",     "JTRUE",    "APP",    "B1950",   "B1950_VLA", "BMEAN", "BTRUE",
       "GALACTIC",  "HADEC",     "AZEL",     "AZELSW", "AZELGEO", "AZELSWGEO", "JNAT",  "ECLIPTIC",
       "MECLIPTIC", "TECLIPTIC", "SUPERGAL", "ITRF",   "TOPO",    "ICRS"};
-  static const String pname[MDirection::N_Planets - MDirection::MERCURY] = {
+  static const std::string pname[MDirection::N_Planets - MDirection::MERCURY] = {
       "MERCURY", "VENUS", "MARS", "JUPITER", "SATURN", "URANUS",
       "NEPTUNE", "PLUTO", "SUN",  "MOON",    "COMET"};
 
@@ -164,14 +166,14 @@ const String &MDirection::showType(MDirection::Types tp) {
   return pname[tp & ~MDirection::EXTRA];
 }
 
-const String &MDirection::showType(unsigned int tp) {
+const std::string &MDirection::showType(unsigned int tp) {
   return MDirection::showType(MDirection::castType(tp));
 }
 
-const String *MDirection::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
+const std::string *MDirection::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 35;
   static const int N_extra = 11;
-  static const String tname[N_name] = {
+  static const std::string tname[N_name] = {
       "J2000",     "JMEAN",     "JTRUE",   "APP",      "B1950",     "B1950_VLA", "BMEAN",
       "BTRUE",     "GALACTIC",  "HADEC",   "AZEL",     "AZELSW",    "AZELNE",    "AZELGEO",
       "AZELSWGEO", "AZELNEGEO", "JNAT",    "ECLIPTIC", "MECLIPTIC", "TECLIPTIC", "SUPERGAL",
@@ -196,7 +198,7 @@ const String *MDirection::allMyTypes(int &nall, int &nextra, const unsigned int 
   return tname;
 }
 
-const String *MDirection::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *MDirection::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
   return MDirection::allMyTypes(nall, nextra, typ);
 }
 
@@ -209,7 +211,7 @@ void MDirection::checkMyTypes() {
     first = false;
     int nall, nex;
     const unsigned int *typ;
-    const String *const tps = MDirection::allMyTypes(nall, nex, typ);
+    const std::string *const tps = MDirection::allMyTypes(nall, nex, typ);
     MDirection::Types tp;
     for (int i = 0; i < nall; i++) {
       AlwaysAssert(MDirection::getType(tp, MDirection::showType(typ[i])) && tp == int(typ[i]) &&
@@ -225,10 +227,10 @@ void MDirection::checkMyTypes() {
   }
 }
 
-bool MDirection::getType(MDirection::Types &tp, const String &in) {
+bool MDirection::getType(MDirection::Types &tp, const std::string &in) {
   const unsigned int *oname;
   int nall, nex;
-  const String *tname = MDirection::allMyTypes(nall, nex, oname);
+  const std::string *tname = MDirection::allMyTypes(nall, nex, oname);
 
   int i = Measure::giveMe(in, nall, tname);
 
@@ -239,7 +241,7 @@ bool MDirection::getType(MDirection::Types &tp, const String &in) {
   return true;
 }
 
-bool MDirection::giveMe(MDirection::Ref &mr, const String &in) {
+bool MDirection::giveMe(MDirection::Ref &mr, const std::string &in) {
   MDirection::Types tp;
   if (MDirection::getType(tp, in))
     mr = MDirection::Ref(tp);
@@ -270,7 +272,7 @@ bool MDirection::setOffset(const Measure &in) {
   return true;
 }
 
-bool MDirection::setRefString(const String &in) {
+bool MDirection::setRefString(const std::string &in) {
   MDirection::Types tp;
   if (MDirection::getType(tp, in)) {
     ref.setType(tp);
@@ -280,11 +282,11 @@ bool MDirection::setRefString(const String &in) {
   return false;
 }
 
-const String &MDirection::getDefaultType() const {
+const std::string &MDirection::getDefaultType() const {
   return MDirection::showType(MDirection::DEFAULT);
 }
 
-String MDirection::getRefString() const { return MDirection::showType(ref.getType()); }
+std::string MDirection::getRefString() const { return MDirection::showType(ref.getType()); }
 
 bool MDirection::isModel() const { return ((ref.getType() & MDirection::EXTRA) != 0); }
 
@@ -322,23 +324,23 @@ void MDirection::shiftAngle(double off, double pa) { data.shiftAngle(off, pa); }
 
 Measure *MDirection::clone() const { return (new MDirection(*this)); }
 
-String MDirection::toString() const {
+std::string MDirection::toString() const {
   Quantity longitude = getValue().getLong("deg");
   Quantity lat = getValue().getLat("deg");
   Types type = castType(ref.getType());
-  String output;
+  std::string output;
   if (type == J2000 || type == JMEAN || type == JTRUE || type == APP || type == B1950 ||
       type == B1950_VLA || type == BMEAN || type == BTRUE) {
-    String ra = MVTime(longitude).string(MVTime::TIME, 12);
-    String dec = MVAngle(abs(lat)).string(MVAngle::ANGLE_CLEAN, 11);
+    std::string ra = MVTime(longitude).string(MVTime::TIME, 12);
+    std::string dec = MVAngle(abs(lat)).string(MVAngle::ANGLE_CLEAN, 11);
     TrimInPlace(dec);
     if (lat.getValue() < 0) {
       dec = "-" + dec;
     }
     output = ra + " " + dec;
   } else {
-    String longStr = MVAngle(longitude).string(MVAngle::ANGLE, 11);
-    String latStr = MVAngle(lat).string(MVAngle::ANGLE, 11);
+    std::string longStr = MVAngle(longitude).string(MVAngle::ANGLE, 11);
+    std::string latStr = MVAngle(lat).string(MVAngle::ANGLE, 11);
     output = longStr + " " + latStr;
   }
   output += " " + showType(type);

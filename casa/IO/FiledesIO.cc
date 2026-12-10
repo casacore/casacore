@@ -31,17 +31,18 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <errno.h>                 // needed for errno
+#include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 FiledesIO::FiledesIO() : itsSeekable(false), itsReadable(false), itsWritable(false), itsFile(-1) {}
 
-FiledesIO::FiledesIO(int fd, const String& fileName) : itsFile(-1) { attach(fd, fileName); }
+FiledesIO::FiledesIO(int fd, const std::string& fileName) : itsFile(-1) { attach(fd, fileName); }
 
 FiledesIO::~FiledesIO() { detach(); }
 
-void FiledesIO::attach(int fd, const String& fileName) {
+void FiledesIO::attach(int fd, const std::string& fileName) {
   AlwaysAssert(itsFile == -1, AipsError);
   itsFile = fd;
   itsFileName = fileName;
@@ -167,7 +168,7 @@ bool FiledesIO::isWritable() const { return itsWritable; }
 
 bool FiledesIO::isSeekable() const { return itsSeekable; }
 
-String FiledesIO::fileName() const { return itsFileName; }
+std::string FiledesIO::fileName() const { return itsFileName; }
 
 void FiledesIO::fsync() { ::fsync(itsFile); }
 
@@ -179,7 +180,7 @@ int FiledesIO::create(const char* name, int mode) {
   int fd = ::trace3OPEN((char*)name, O_RDWR | O_CREAT | O_TRUNC, mode);
   int error = errno;
   if (fd == -1) {
-    throw AipsError("FiledesIO: file " + String(name) +
+    throw AipsError("FiledesIO: file " + std::string(name) +
                     " could not be created: " + strerror(error));
   }
   return fd;
@@ -194,7 +195,7 @@ int FiledesIO::open(const char* name, bool writable, bool throwExcp) {
   }
   int error = errno;
   if (throwExcp && fd == -1) {
-    throw AipsError("FiledesIO: file " + String(name) + " could not be opened: " + strerror(error));
+    throw AipsError("FiledesIO: file " + std::string(name) + " could not be opened: " + strerror(error));
   }
   return fd;
 }
@@ -203,7 +204,7 @@ void FiledesIO::close(int fd) {
   if (fd >= 0) {
     if (::traceCLOSE(fd) == -1) {
       int error = errno;
-      throw AipsError(String("FiledesIO: file could not be closed: ") + strerror(error));
+      throw AipsError(std::string("FiledesIO: file could not be closed: ") + strerror(error));
     }
   }
 }

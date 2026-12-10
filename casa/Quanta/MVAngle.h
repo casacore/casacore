@@ -31,10 +31,11 @@
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class MUString;
 
 // # Constants (SUN compiler does not accept non-simple default arguments)
@@ -185,7 +186,7 @@ class MUString;
 // a <src>print</src> or <src>string</src> that accepts a Format object.
 //
 // Strings and input can be converted to an MVAngle (or Quantity) by
-// <src>bool read(Quantity &out, const String &in)</src> and
+// <src>bool read(Quantity &out, const std::string &in)</src> and
 // <src> istream >> MVAngle &</src>. In the latter case the actual
 // reading is done by the String read, which reads between white-spaces.<br>
 // The following input formats (note no blanks allowed) are supported
@@ -330,16 +331,16 @@ class MVAngle {
   //  Normalisation between pi*norm and pi*norm + pi
   const MVAngle &binorm(double norm);
   // Check if String unit
-  static bool unitString(UnitVal &uv, String &us, MUString &in);
+  static bool unitString(UnitVal &uv, std::string &us, MUString &in);
 
   // Make res angle Quantity from string in angle/time-like format. In the
   // case of String input, also quantities are recognised.
   // chk=True means that the entire string should be consumed.
   // throwExcp=True means that an exception is thrown in case of an error.
   // <group>
-  static bool read(Quantity &res, const String &in, bool chk = true);
+  static bool read(Quantity &res, const std::string &in, bool chk = true);
   static bool read(Quantity &res, MUString &in, bool chk = true);
-  static bool read(Quantity &res, const String &in, bool chk, bool throwExcp);
+  static bool read(Quantity &res, const std::string &in, bool chk, bool throwExcp);
   static bool read(Quantity &res, MUString &in, bool chk, bool throwExcp);
   // </group>
   // Handle a read error. An exception is thrown if indicated so.
@@ -363,11 +364,11 @@ class MVAngle {
   // The other functions are thread-safe because the format is directly given.
   // </note>
   // <group>
-  String string() const;
-  String string(MVAngle::formatTypes intyp, unsigned int inprec = 0) const;
-  String string(unsigned int intyp, unsigned int inprec) const;
-  String string(unsigned int inprec) const;
-  String string(const MVAngle::Format &form) const;
+  std::string string() const;
+  std::string string(MVAngle::formatTypes intyp, unsigned int inprec = 0) const;
+  std::string string(unsigned int intyp, unsigned int inprec) const;
+  std::string string(unsigned int inprec) const;
+  std::string string(const MVAngle::Format &form) const;
   void print(ostream &oss, const MVAngle::Format &form) const;
   void print(ostream &oss, const MVAngle::Format &form, bool loc) const;
   // </group>
@@ -386,7 +387,7 @@ class MVAngle {
   // Get default format
   static Format getFormat();
   // Get code belonging to string. 0 if not known
-  static MVAngle::formatTypes giveMe(const String &in);
+  static MVAngle::formatTypes giveMe(const std::string &in);
   // Get time zone offset (in days)
   static double timeZone();
 

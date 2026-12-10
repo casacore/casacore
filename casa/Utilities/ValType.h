@@ -36,6 +36,7 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/iosfwd.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -60,9 +61,9 @@ class TableRecord;
 // "undefined values".
 //
 // Supported are built-in data types, <src>Bool</src>,
-// <src>String</src>, <src>Complex</src> and <src>DComplex</src>.
+// <src>std::string</src>, <src>Complex</src> and <src>DComplex</src>.
 // As a rule, the smallest possible value of a data type is used as its
-// "undefined value"; for <src>String</src> we use the null string, and
+// "undefined value"; for <src>std::string</src> we use the null string, and
 // for <src>Bool</src> the value <em>false</em>.
 //
 // The class does not contain data. It merely defines constants and
@@ -88,7 +89,7 @@ class ValType {
   static double undefDouble();
   static Complex undefComplex();
   static DComplex undefDComplex();
-  static String undefString();
+  static std::string undefString();
   //</group>
 
   // Get the "undefined value" for this data type in the argument.
@@ -107,7 +108,7 @@ class ValType {
   static void getUndef(double*);
   static void getUndef(Complex*);
   static void getUndef(DComplex*);
-  static void getUndef(String*);
+  static void getUndef(std::string*);
   static void getUndef(void*);
   //</group>
 
@@ -126,7 +127,7 @@ class ValType {
   static DataType getType(const double*);
   static DataType getType(const Complex*);
   static DataType getType(const DComplex*);
-  static DataType getType(const String*);
+  static DataType getType(const std::string*);
   static DataType getType(const TableRecord*);
   static DataType getType(const void*);
   //</group>
@@ -134,22 +135,22 @@ class ValType {
   // Get the name of the data type. The <src>void*</src> returns
   // the string "Other   ".
   //<group>
-  static const String& getTypeStr(DataType);
-  static const String& getTypeStr(const bool*);
-  static const String& getTypeStr(const char*);
-  static const String& getTypeStr(const unsigned char*);
-  static const String& getTypeStr(const short*);
-  static const String& getTypeStr(const unsigned short*);
-  static const String& getTypeStr(const int*);
-  static const String& getTypeStr(const unsigned int*);
-  static const String& getTypeStr(const int64_t*);
-  static const String& getTypeStr(const float*);
-  static const String& getTypeStr(const double*);
-  static const String& getTypeStr(const Complex*);
-  static const String& getTypeStr(const DComplex*);
-  static const String& getTypeStr(const String*);
-  static const String& getTypeStr(const TableRecord*);
-  static const String& getTypeStr(const void*);
+  static const std::string& getTypeStr(DataType);
+  static const std::string& getTypeStr(const bool*);
+  static const std::string& getTypeStr(const char*);
+  static const std::string& getTypeStr(const unsigned char*);
+  static const std::string& getTypeStr(const short*);
+  static const std::string& getTypeStr(const unsigned short*);
+  static const std::string& getTypeStr(const int*);
+  static const std::string& getTypeStr(const unsigned int*);
+  static const std::string& getTypeStr(const int64_t*);
+  static const std::string& getTypeStr(const float*);
+  static const std::string& getTypeStr(const double*);
+  static const std::string& getTypeStr(const Complex*);
+  static const std::string& getTypeStr(const DComplex*);
+  static const std::string& getTypeStr(const std::string*);
+  static const std::string& getTypeStr(const TableRecord*);
+  static const std::string& getTypeStr(const void*);
   //</group>
 
   // Get the size of data type (in local format).
@@ -195,7 +196,7 @@ class ValType {
   static void put(AipsIO&, const double*);
   static void put(AipsIO&, const Complex*);
   static void put(AipsIO&, const DComplex*);
-  static void put(AipsIO&, const String*);
+  static void put(AipsIO&, const std::string*);
   static void put(AipsIO&, const void*);
   //</group>
 
@@ -215,7 +216,7 @@ class ValType {
   static void get(AipsIO&, double*);
   static void get(AipsIO&, Complex*);
   static void get(AipsIO&, DComplex*);
-  static void get(AipsIO&, String*);
+  static void get(AipsIO&, std::string*);
   static void get(AipsIO&, void*);
   //</group>
 
@@ -235,7 +236,7 @@ class ValType {
   static void put(ostream&, const double*);
   static void put(ostream&, const Complex*);
   static void put(ostream&, const DComplex*);
-  static void put(ostream&, const String*);
+  static void put(ostream&, const std::string*);
   static void put(ostream&, const void*);
   //</group>
 
@@ -256,7 +257,7 @@ class ValType {
   static int isDefined(const double* value, const double* undef);
   static int isDefined(const Complex* value, const Complex* undef);
   static int isDefined(const DComplex* value, const DComplex* undef);
-  static int isDefined(const String* value, const String* undef);
+  static int isDefined(const std::string* value, const std::string* undef);
   static int isDefined(const void* value, const void* undef);
   //</group>
 
@@ -273,74 +274,74 @@ class ValType {
   static const double undefdouble;
   static const Complex undefcomplex;
   static const DComplex undefdcomplex;
-  static const String undefstring;
+  static const std::string undefstring;
 
-  static const String& strbool() {
-    static String result("Bool    ");
+  static const std::string& strbool() {
+    static std::string result("Bool    ");
     return result;
   }
-  static const String& strchar() {
-    static String result("Char    ");
+  static const std::string& strchar() {
+    static std::string result("Char    ");
     return result;
   }
-  static const String& struchar() {
-    static String result("uChar   ");
+  static const std::string& struchar() {
+    static std::string result("uChar   ");
     return result;
   }
-  static const String& strshort() {
-    static String result("Short   ");
+  static const std::string& strshort() {
+    static std::string result("Short   ");
     return result;
   }
-  static const String& strushort() {
-    static String result("uShort  ");
+  static const std::string& strushort() {
+    static std::string result("uShort  ");
     return result;
   }
-  static const String& strint() {
-    static String result("Int     ");
+  static const std::string& strint() {
+    static std::string result("Int     ");
     return result;
   }
-  static const String& struint() {
-    static String result("uInt    ");
+  static const std::string& struint() {
+    static std::string result("uInt    ");
     return result;
   }
-  static const String& strint64() {
-    static String result("Int64   ");
+  static const std::string& strint64() {
+    static std::string result("Int64   ");
     return result;
   }
-  static const String& strfloat() {
-    static String result("float   ");
+  static const std::string& strfloat() {
+    static std::string result("float   ");
     return result;
   }
-  static const String& strdouble() {
-    static String result("double  ");
+  static const std::string& strdouble() {
+    static std::string result("double  ");
     return result;
   }
-  static const String& strcomplex() {
-    static String result("Complex ");
+  static const std::string& strcomplex() {
+    static std::string result("Complex ");
     return result;
   }
-  static const String& strdcomplex() {
-    static String result("DComplex");
+  static const std::string& strdcomplex() {
+    static std::string result("DComplex");
     return result;
   }
-  static const String& strstring() {
-    static String result("String  ");
+  static const std::string& strstring() {
+    static std::string result("String  ");
     return result;
   }
-  static const String& strrecord() {
-    static String result("Record  ");
+  static const std::string& strrecord() {
+    static std::string result("Record  ");
     return result;
   }
-  static const String& strtable() {
-    static String result("Table   ");
+  static const std::string& strtable() {
+    static std::string result("Table   ");
     return result;
   }
-  static const String& strother() {
-    static String result("Other   ");
+  static const std::string& strother() {
+    static std::string result("Other   ");
     return result;
   }
-  static const String& strunknown() {
-    static String result("unknown ");
+  static const std::string& strunknown() {
+    static std::string result("unknown ");
     return result;
   }
   //
@@ -361,7 +362,7 @@ inline float ValType::undefFloat() { return undeffloat; }
 inline double ValType::undefDouble() { return undefdouble; }
 inline Complex ValType::undefComplex() { return undefcomplex; }
 inline DComplex ValType::undefDComplex() { return undefdcomplex; }
-inline String ValType::undefString() { return undefstring; }
+inline std::string ValType::undefString() { return undefstring; }
 
 inline void ValType::getUndef(bool* val) { *val = undefbool; }
 inline void ValType::getUndef(char* val) { *val = undefchar; }
@@ -375,7 +376,7 @@ inline void ValType::getUndef(float* val) { *val = undeffloat; }
 inline void ValType::getUndef(double* val) { *val = undefdouble; }
 inline void ValType::getUndef(Complex* val) { *val = undefcomplex; }
 inline void ValType::getUndef(DComplex* val) { *val = undefdcomplex; }
-inline void ValType::getUndef(String* val) { *val = undefstring; }
+inline void ValType::getUndef(std::string* val) { *val = undefstring; }
 inline void ValType::getUndef(void*) {}
 
 inline DataType ValType::getType(const bool*) { return TpBool; }
@@ -390,25 +391,25 @@ inline DataType ValType::getType(const float*) { return TpFloat; }
 inline DataType ValType::getType(const double*) { return TpDouble; }
 inline DataType ValType::getType(const Complex*) { return TpComplex; }
 inline DataType ValType::getType(const DComplex*) { return TpDComplex; }
-inline DataType ValType::getType(const String*) { return TpString; }
+inline DataType ValType::getType(const std::string*) { return TpString; }
 inline DataType ValType::getType(const TableRecord*) { return TpRecord; }
 inline DataType ValType::getType(const void*) { return TpOther; }
 
-inline const String& ValType::getTypeStr(const bool*) { return strbool(); }
-inline const String& ValType::getTypeStr(const char*) { return strchar(); }
-inline const String& ValType::getTypeStr(const unsigned char*) { return struchar(); }
-inline const String& ValType::getTypeStr(const short*) { return strshort(); }
-inline const String& ValType::getTypeStr(const unsigned short*) { return strushort(); }
-inline const String& ValType::getTypeStr(const int*) { return strint(); }
-inline const String& ValType::getTypeStr(const unsigned int*) { return struint(); }
-inline const String& ValType::getTypeStr(const int64_t*) { return strint64(); }
-inline const String& ValType::getTypeStr(const float*) { return strfloat(); }
-inline const String& ValType::getTypeStr(const double*) { return strdouble(); }
-inline const String& ValType::getTypeStr(const Complex*) { return strcomplex(); }
-inline const String& ValType::getTypeStr(const DComplex*) { return strdcomplex(); }
-inline const String& ValType::getTypeStr(const String*) { return strstring(); }
-inline const String& ValType::getTypeStr(const TableRecord*) { return strrecord(); }
-inline const String& ValType::getTypeStr(const void*) { return strother(); }
+inline const std::string& ValType::getTypeStr(const bool*) { return strbool(); }
+inline const std::string& ValType::getTypeStr(const char*) { return strchar(); }
+inline const std::string& ValType::getTypeStr(const unsigned char*) { return struchar(); }
+inline const std::string& ValType::getTypeStr(const short*) { return strshort(); }
+inline const std::string& ValType::getTypeStr(const unsigned short*) { return strushort(); }
+inline const std::string& ValType::getTypeStr(const int*) { return strint(); }
+inline const std::string& ValType::getTypeStr(const unsigned int*) { return struint(); }
+inline const std::string& ValType::getTypeStr(const int64_t*) { return strint64(); }
+inline const std::string& ValType::getTypeStr(const float*) { return strfloat(); }
+inline const std::string& ValType::getTypeStr(const double*) { return strdouble(); }
+inline const std::string& ValType::getTypeStr(const Complex*) { return strcomplex(); }
+inline const std::string& ValType::getTypeStr(const DComplex*) { return strdcomplex(); }
+inline const std::string& ValType::getTypeStr(const std::string*) { return strstring(); }
+inline const std::string& ValType::getTypeStr(const TableRecord*) { return strrecord(); }
+inline const std::string& ValType::getTypeStr(const void*) { return strother(); }
 
 inline void ValType::put(AipsIO& ios, const bool* value) { ios << *value; }
 inline void ValType::put(AipsIO& ios, const char* value) { ios << *value; }
@@ -422,7 +423,7 @@ inline void ValType::put(AipsIO& ios, const float* value) { ios << *value; }
 inline void ValType::put(AipsIO& ios, const double* value) { ios << *value; }
 inline void ValType::put(AipsIO& ios, const Complex* value) { ios << *value; }
 inline void ValType::put(AipsIO& ios, const DComplex* value) { ios << *value; }
-inline void ValType::put(AipsIO& ios, const String* value) { ios << *value; }
+inline void ValType::put(AipsIO& ios, const std::string* value) { ios << *value; }
 inline void ValType::put(AipsIO&, const void*) {}
 
 inline void ValType::get(AipsIO& ios, bool* value) { ios >> *value; }
@@ -437,7 +438,7 @@ inline void ValType::get(AipsIO& ios, float* value) { ios >> *value; }
 inline void ValType::get(AipsIO& ios, double* value) { ios >> *value; }
 inline void ValType::get(AipsIO& ios, Complex* value) { ios >> *value; }
 inline void ValType::get(AipsIO& ios, DComplex* value) { ios >> *value; }
-inline void ValType::get(AipsIO& ios, String* value) { ios >> *value; }
+inline void ValType::get(AipsIO& ios, std::string* value) { ios >> *value; }
 inline void ValType::get(AipsIO&, void*) {}
 
 inline void ValType::put(ostream& ios, const bool* value) { ios << *value; }
@@ -452,7 +453,7 @@ inline void ValType::put(ostream& ios, const float* value) { ios << *value; }
 inline void ValType::put(ostream& ios, const double* value) { ios << *value; }
 inline void ValType::put(ostream& ios, const Complex* value) { ios << *value; }
 inline void ValType::put(ostream& ios, const DComplex* value) { ios << *value; }
-inline void ValType::put(ostream& ios, const String* value) { ios << *value; }
+inline void ValType::put(ostream& ios, const std::string* value) { ios << *value; }
 inline void ValType::put(ostream&, const void*) {}
 
 inline int ValType::isDefined(const bool* value, const bool* undef) { return *value != *undef; }
@@ -479,7 +480,7 @@ inline int ValType::isDefined(const Complex* value, const Complex* undef) {
 inline int ValType::isDefined(const DComplex* value, const DComplex* undef) {
   return *value != *undef;
 }
-inline int ValType::isDefined(const String* value, const String* undef) { return *value != *undef; }
+inline int ValType::isDefined(const std::string* value, const std::string* undef) { return *value != *undef; }
 inline int ValType::isDefined(const void*, const void*) { return 1; }
 
 }  // namespace casacore

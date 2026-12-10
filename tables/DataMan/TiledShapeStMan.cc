@@ -38,6 +38,8 @@
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Allocate an empty record to avoid reconstructing it over and over
@@ -46,14 +48,14 @@ static Record emptyRecord;
 
 TiledShapeStMan::TiledShapeStMan() : TiledStMan(), nrUsedRowMap_p(0), lastHC_p(-1) {}
 
-TiledShapeStMan::TiledShapeStMan(const String& hypercolumnName, const IPosition& defaultTileShape,
+TiledShapeStMan::TiledShapeStMan(const std::string& hypercolumnName, const IPosition& defaultTileShape,
                                  uint64_t maximumCacheSize)
     : TiledStMan(hypercolumnName, maximumCacheSize),
       defaultTileShape_p(defaultTileShape),
       nrUsedRowMap_p(0),
       lastHC_p(-1) {}
 
-TiledShapeStMan::TiledShapeStMan(const String& hypercolumnName, const Record& spec)
+TiledShapeStMan::TiledShapeStMan(const std::string& hypercolumnName, const Record& spec)
     : TiledStMan(hypercolumnName, 0), nrUsedRowMap_p(0), lastHC_p(-1) {
   if (spec.isDefined("DEFAULTTILESHAPE")) {
     defaultTileShape_p = IPosition(spec.toArrayInt("DEFAULTTILESHAPE"));
@@ -71,12 +73,12 @@ DataManager* TiledShapeStMan::clone() const {
   return smp;
 }
 
-DataManager* TiledShapeStMan::makeObject(const String& group, const Record& spec) {
+DataManager* TiledShapeStMan::makeObject(const std::string& group, const Record& spec) {
   TiledShapeStMan* smp = new TiledShapeStMan(group, spec);
   return smp;
 }
 
-String TiledShapeStMan::dataManagerType() const { return "TiledShapeStMan"; }
+std::string TiledShapeStMan::dataManagerType() const { return "TiledShapeStMan"; }
 
 Record TiledShapeStMan::dataManagerSpec() const {
   Record rec = TiledStMan::dataManagerSpec();
@@ -134,7 +136,7 @@ int TiledShapeStMan::findHypercube(const IPosition& shape) {
 }
 
 void TiledShapeStMan::setupCheck(const TableDesc& tableDesc,
-                                 const Vector<String>& dataNames) const {
+                                 const Vector<std::string>& dataNames) const {
   // The data columns may only contain arrays with the correct
   // dimensionality, which should be one less than the hypercube
   // dimensionality.

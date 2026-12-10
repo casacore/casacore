@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>Abstract base class for IO on a byte stream.</summary>
@@ -139,7 +141,7 @@ class ByteIO {
 
   // Get the file name of the file attached.
   // The default implementation returns an empty string.
-  virtual String fileName() const;
+  virtual std::string fileName() const;
 
   // Get the length of the byte stream.
   virtual int64_t length() = 0;

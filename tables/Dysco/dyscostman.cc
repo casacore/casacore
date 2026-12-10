@@ -6,13 +6,15 @@
 
 #include "header.h"
 
+#include <string>
+
 void register_dyscostman() { dyscostman::DyscoStMan::registerClass(); }
 
 namespace dyscostman {
 
 const unsigned short DyscoStMan::VERSION_MAJOR = 1, DyscoStMan::VERSION_MINOR = 0;
 
-DyscoStMan::DyscoStMan(unsigned dataBitCount, unsigned weightBitCount, const casacore::String &name)
+DyscoStMan::DyscoStMan(unsigned dataBitCount, unsigned weightBitCount, const std::string &name)
     : DataManager(),
       _nRow(0),
       _nBlocksInFile(0),
@@ -29,7 +31,7 @@ DyscoStMan::DyscoStMan(unsigned dataBitCount, unsigned weightBitCount, const cas
       _distributionTruncation(2.5),
       _staticSeed(false) {}
 
-DyscoStMan::DyscoStMan(const casacore::String &name, const casacore::Record &spec)
+DyscoStMan::DyscoStMan(const std::string &name, const casacore::Record &spec)
     : DataManager(),
       _nRow(0),
       _nBlocksInFile(0),
@@ -286,18 +288,18 @@ casacore::rownr_t DyscoStMan::open64(casacore::rownr_t nRow, casacore::AipsIO &)
   return nRow;
 }
 
-casacore::DataManagerColumn *DyscoStMan::makeScalarColumn(const casacore::String & /*name*/,
+casacore::DataManagerColumn *DyscoStMan::makeScalarColumn(const std::string & /*name*/,
                                                           int dataType,
-                                                          const casacore::String &dataTypeID) {
+                                                          const std::string &dataTypeID) {
   std::ostringstream s;
   s << "Can not create scalar columns with DyscoStMan! (requested datatype: '" << dataTypeID
     << "' (" << dataType << ")";
   throw DyscoStManError(s.str());
 }
 
-casacore::DataManagerColumn *DyscoStMan::makeDirArrColumn(const casacore::String &name,
+casacore::DataManagerColumn *DyscoStMan::makeDirArrColumn(const std::string &name,
                                                           int dataType,
-                                                          const casacore::String & /*dataTypeID*/) {
+                                                          const std::string & /*dataTypeID*/) {
   std::unique_ptr<DyscoStManColumn> col;
 
   if (name == "WEIGHT_SPECTRUM") {
@@ -314,9 +316,9 @@ casacore::DataManagerColumn *DyscoStMan::makeDirArrColumn(const casacore::String
   return _columns.back().get();
 }
 
-casacore::DataManagerColumn *DyscoStMan::makeIndArrColumn(const casacore::String & /*name*/,
+casacore::DataManagerColumn *DyscoStMan::makeIndArrColumn(const std::string & /*name*/,
                                                           int /*dataType*/,
-                                                          const casacore::String & /*dataTypeID*/) {
+                                                          const std::string & /*dataTypeID*/) {
   throw DyscoStManError(
       "makeIndArrColumn() called on DyscoStMan. DyscoStMan can only created "
       "direct columns!\nUse casacore::ColumnDesc::Direct as option in your "

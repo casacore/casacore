@@ -36,11 +36,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSFreqOffset::MSFreqOffset() : hasBeenDestroyed_p(true) {}
 
-MSFreqOffset::MSFreqOffset(const String &tableName, TableOption option)
+MSFreqOffset::MSFreqOffset(const std::string &tableName, TableOption option)
     : MSTable<MSFreqOffsetEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -49,7 +51,7 @@ MSFreqOffset::MSFreqOffset(const String &tableName, TableOption option)
                   "table is not a valid MSFreqOffset"));
 }
 
-MSFreqOffset::MSFreqOffset(const String &tableName, const String &tableDescName, TableOption option)
+MSFreqOffset::MSFreqOffset(const std::string &tableName, const std::string &tableDescName, TableOption option)
     : MSTable<MSFreqOffsetEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -141,8 +143,8 @@ MSTableMaps MSFreqOffset::initMaps() {
   return maps;
 }
 
-MSFreqOffset MSFreqOffset::referenceCopy(const String &newTableName,
-                                         const Block<String> &writableColumns) const {
+MSFreqOffset MSFreqOffset::referenceCopy(const std::string &newTableName,
+                                         const Block<std::string> &writableColumns) const {
   return MSFreqOffset(MSTable<MSFreqOffsetEnums>::referenceCopy(newTableName, writableColumns));
 }
 

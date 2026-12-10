@@ -32,6 +32,8 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/string.h>  // for memcpy
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Define a macro which gets the pointer for the given row
@@ -69,7 +71,7 @@ void MSMIndColumn::setShape(rownr_t rownr, const IPosition& shape) {
 MSMIndColumn::Data* MSMIndColumn::getShape(rownr_t rownr) {
   void* ptr = getArrayPtr(rownr);
   if (ptr == nullptr) {
-    throw(DataManInvOper("MSM: no array in row " + String(std::to_string(rownr)) + " in column " +
+    throw(DataManInvOper("MSM: no array in row " + std::string(std::to_string(rownr)) + " in column " +
                          columnName() + " of " + stmanPtr_p->fileName()));
   }
   return static_cast<Data*>(ptr);
@@ -91,7 +93,7 @@ void MSMIndColumn::getArrayV(rownr_t rownr, ArrayBase& arr) {
   bool deleteIt;
   void* arrData = arr.getVStorage(deleteIt);
   if (dtype() == TpString) {
-    objcopy(static_cast<String*>(arrData), static_cast<const String*>(data->data()), arr.size());
+    objcopy(static_cast<std::string*>(arrData), static_cast<const std::string*>(data->data()), arr.size());
   } else {
     memcpy(static_cast<char*>(arrData), static_cast<const char*>(data->data()),
            elemSize() * arr.size());
@@ -105,7 +107,7 @@ void MSMIndColumn::putArrayV(rownr_t rownr, const ArrayBase& arr) {
   bool deleteIt;
   const void* arrData = arr.getVStorage(deleteIt);
   if (dtype() == TpString) {
-    objcopy(static_cast<String*>(data->data()), static_cast<const String*>(arrData), arr.size());
+    objcopy(static_cast<std::string*>(data->data()), static_cast<const std::string*>(arrData), arr.size());
   } else {
     memcpy(static_cast<char*>(data->data()), static_cast<const char*>(arrData),
            elemSize() * arr.size());
@@ -167,7 +169,7 @@ void MSMIndColumn::getSliceV(rownr_t rownr, const Slicer& ns, ArrayBase& arr) {
           Array<DComplex>(shp, static_cast<DComplex*>(data->data()), SHARE)(blc, trc, inc), false);
       break;
     case TpString:
-      arr.assignBase(Array<String>(shp, static_cast<String*>(data->data()), SHARE)(blc, trc, inc),
+      arr.assignBase(Array<std::string>(shp, static_cast<std::string*>(data->data()), SHARE)(blc, trc, inc),
                      false);
       break;
     default:
@@ -225,7 +227,7 @@ void MSMIndColumn::putSliceV(rownr_t rownr, const Slicer& ns, const ArrayBase& a
           .assignBase(arr, false);
       break;
     case TpString:
-      Array<String>(shp, static_cast<String*>(data->data()), SHARE)(blc, trc, inc)
+      Array<std::string>(shp, static_cast<std::string*>(data->data()), SHARE)(blc, trc, inc)
           .assignBase(arr, false);
       break;
     default:
@@ -248,7 +250,7 @@ MSMIndColumn::Data::Data(const IPosition& shape, int dtype, int elemSize)
     : shape_p(shape), data_p(nullptr), data_is_string(dtype == TpString) {
   int64_t nelem = shape.product();
   if (data_is_string) {
-    data_p = new String[nelem];
+    data_p = new std::string[nelem];
   } else {
     data_p = new char[nelem * elemSize];
   }
@@ -256,7 +258,7 @@ MSMIndColumn::Data::Data(const IPosition& shape, int dtype, int elemSize)
 
 MSMIndColumn::Data::~Data() {
   if (data_is_string) {
-    delete[] static_cast<String*>(data_p);
+    delete[] static_cast<std::string*>(data_p);
   } else {
     delete[] static_cast<char*>(data_p);
   }

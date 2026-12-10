@@ -26,13 +26,15 @@
 #include <casacore/casa/System/PGPlotterInterface.h>
 #include <casacore/casa/Logging/LogIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 PGPlotterInterface::~PGPlotterInterface() {
   // Nothing
 }
 
-void PGPlotterInterface::message(const String &text) {
+void PGPlotterInterface::message(const std::string &text) {
   // On the logger we want to suppres blank lines.
   if (text != "") {
     LogIO os;

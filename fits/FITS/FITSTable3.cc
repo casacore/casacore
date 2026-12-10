@@ -40,9 +40,11 @@
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iomanip.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-FITSGroupWriter::FITSGroupWriter(const String &fileName, const RecordDesc &description,
+FITSGroupWriter::FITSGroupWriter(const std::string &fileName, const RecordDesc &description,
                                  unsigned int nrows, const Record &extraKeywords, bool freeOutput)
     : delete_writer_p(freeOutput),
       writer_p(nullptr),
@@ -130,7 +132,7 @@ FITSGroupWriter::FITSGroupWriter(const String &fileName, const RecordDesc &descr
   // ORIGIN
   ostringstream buffer;
   buffer << setfill('0') << "casacore ";
-  String version(buffer.str());
+  std::string version(buffer.str());
   kw.mk(FITS::ORIGIN, version.c_str());
 
   kw.spaces();

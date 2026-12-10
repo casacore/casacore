@@ -32,6 +32,7 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -66,17 +67,17 @@ class MSSelectionErrorHandler {
   virtual MSSelectionErrorHandler* clone() { return new MSSelectionErrorHandler(); };
   virtual ~MSSelectionErrorHandler();
 
-  virtual void reportError(const char* token, const String source = String(""));
-  virtual String constructMessage();
+  virtual void reportError(const char* token, const std::string source = std::string(""));
+  virtual std::string constructMessage();
 
   virtual void reset();
   virtual void handleError(MSSelectionError&);
 
-  const std::vector<String>& getMessages() const { return messageList; }
+  const std::vector<std::string>& getMessages() const { return messageList; }
   int nMessages() const { return messageList.size(); }
 
  protected:
-  std::vector<String> tokenList, messageList;
+  std::vector<std::string> tokenList, messageList;
 };
 
 // <synopsis>
@@ -93,7 +94,7 @@ class MSSelectionLogError : public MSSelectionErrorHandler {
   virtual ~MSSelectionLogError() {}
   virtual void handleError(MSSelectionError& mssErrorType) {
     if (messageList.size() > 0) {
-      String mesg(constructMessage());
+      std::string mesg(constructMessage());
       mssErrorType.addMessage(mesg);
       LogIO logIO;
       logIO << mssErrorType.getMesg() << LogIO::WARN;

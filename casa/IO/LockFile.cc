@@ -34,6 +34,7 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <string>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
@@ -68,7 +69,7 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-LockFile::LockFile(const String& fileName, double inspectInterval, bool create, bool setRequestFlag,
+LockFile::LockFile(const std::string& fileName, double inspectInterval, bool create, bool setRequestFlag,
                    bool mustExist, unsigned int seqnr, bool permLocking, bool noLocking)
     : itsWritable(true),
       itsAddToList(setRequestFlag),
@@ -363,10 +364,10 @@ void LockFile::getReqId() {
   }
 }
 
-unsigned int LockFile::showLock(unsigned int& pid, bool& permLocked, const String& fileName) {
+unsigned int LockFile::showLock(unsigned int& pid, bool& permLocked, const std::string& fileName) {
   pid = 0;
   permLocked = false;
-  String fullName = Path(fileName).absoluteName();
+  std::string fullName = Path(fileName).absoluteName();
   File f(fullName);
   if (!f.exists()) {
     throw AipsError("LockFile::showLock - File " + fileName + " does not exist");

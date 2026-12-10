@@ -32,6 +32,8 @@
 #include <casacore/casa/Quanta/MVAngle.h>
 #include <casacore/casa/BasicMath/Math.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -355,7 +357,7 @@ class TableExprFuncNode : public TableExprNodeMulti {
   int64_t getInt(const TableExprId& id);
   double getDouble(const TableExprId& id);
   DComplex getDComplex(const TableExprId& id);
-  String getString(const TableExprId& id);
+  std::string getString(const TableExprId& id);
   TaqlRegex getRegex(const TableExprId& id);
   MVTime getDate(const TableExprId& id);
   // </group>
@@ -388,15 +390,15 @@ class TableExprFuncNode : public TableExprNodeMulti {
   // </group>
 
   // Get the possible print format, width, and/or precision.
-  static void getPrintFormat(String& fmt, int& width, int& prec,
+  static void getPrintFormat(std::string& fmt, int& width, int& prec,
                              const std::vector<TENShPtr>& operands, const TableExprId& id);
 
   // Convert the date and/or time to a string.
   // <group>
-  static String stringDT(const MVTime& dt, int prec, MVTime::formatTypes);
-  static String stringDateTime(const MVTime& dt, int prec);
-  static String stringDate(const MVTime& dt);
-  static String stringTime(const MVTime& dt, int prec);
+  static std::string stringDT(const MVTime& dt, int prec, MVTime::formatTypes);
+  static std::string stringDateTime(const MVTime& dt, int prec);
+  static std::string stringDate(const MVTime& dt);
+  static std::string stringTime(const MVTime& dt, int prec);
   // </group>
 
   // Convert a value to a string.
@@ -404,25 +406,25 @@ class TableExprFuncNode : public TableExprNodeMulti {
   // Otherwise the printf-like format is used.
   // If possible, a double value is converted to radians if formatted as angle.
   // <group>
-  static String stringValue(bool val, const String& fmt, int width);
-  static String stringValue(int64_t val, const String& fmt, int width);
-  static String stringValue(double val, const String& fmt, int width, int prec,
+  static std::string stringValue(bool val, const std::string& fmt, int width);
+  static std::string stringValue(int64_t val, const std::string& fmt, int width);
+  static std::string stringValue(double val, const std::string& fmt, int width, int prec,
                             const std::pair<int, int>& mvFormat, const Unit& unit);
-  static String stringValue(const DComplex& val, const String& fmt, int width, int prec);
-  static String stringValue(const String& val, const String& fmt, int width);
-  static String stringValue(const MVTime& val, const String& fmt, int width,
+  static std::string stringValue(const DComplex& val, const std::string& fmt, int width, int prec);
+  static std::string stringValue(const std::string& val, const std::string& fmt, int width);
+  static std::string stringValue(const MVTime& val, const std::string& fmt, int width,
                             const std::pair<int, int>& mvFormat);
 
   // Convert angle to a string (hms or dms).
   // <group>
-  static String stringAngle(double val, int prec, MVAngle::formatTypes type);
-  static String stringHMS(double val, int prec);
-  static String stringDMS(double val, int prec);
+  static std::string stringAngle(double val, int prec, MVAngle::formatTypes type);
+  static std::string stringHMS(double val, int prec);
+  static std::string stringDMS(double val, int prec);
   // </group>
 
   // Get the MVTime/Angle format and optional precision.
   // 0,0 is returned if empty or unknown format.
-  static std::pair<int, int> getMVFormat(const String& fmt);
+  static std::pair<int, int> getMVFormat(const std::string& fmt);
 
   // Get the angular distance between two positions on a sphere.
   static double angdist(double ra1, double dec1, double ra2, double dec2) {
@@ -430,10 +432,10 @@ class TableExprFuncNode : public TableExprNodeMulti {
   }
 
   // Read a string as an integer, double, complex or bool.
-  static int64_t string2Int(const String&);
-  static double string2Real(const String&);
-  static DComplex string2Complex(const String&);
-  static bool string2Bool(const String&);
+  static int64_t string2Int(const std::string&);
+  static double string2Real(const std::string&);
+  static DComplex string2Complex(const std::string&);
+  static bool string2Bool(const std::string&);
 
  private:
   // Try if the function gives a constant result.

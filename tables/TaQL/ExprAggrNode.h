@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/TaQL/ExprFuncNode.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations.
@@ -107,7 +109,7 @@ class TableExprAggrNode : public TableExprFuncNode {
   virtual int64_t getInt(const TableExprId& id);
   virtual double getDouble(const TableExprId& id);
   virtual DComplex getDComplex(const TableExprId& id);
-  virtual String getString(const TableExprId& id);
+  virtual std::string getString(const TableExprId& id);
   virtual MVTime getDate(const TableExprId& id);
   // </group>
 

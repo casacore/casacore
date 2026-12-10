@@ -32,6 +32,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 RegionHandlerTable::RegionHandlerTable(GetCallback* callback, void* objectPtr)
@@ -56,7 +58,7 @@ void RegionHandlerTable::setObjectPtr(void* objectPtr) { itsObjectPtr = objectPt
 
 bool RegionHandlerTable::canDefineRegion() const { return true; }
 
-void RegionHandlerTable::setDefaultMask(const String& regionName) {
+void RegionHandlerTable::setDefaultMask(const std::string& regionName) {
   Table& tab = rwTable();
   // Store the new default name (when writable).
   if (tab.isWritable()) {
@@ -72,7 +74,7 @@ void RegionHandlerTable::setDefaultMask(const String& regionName) {
   }
 }
 
-String RegionHandlerTable::getDefaultMask() const {
+std::string RegionHandlerTable::getDefaultMask() const {
   const Table& tab = table();
   const TableRecord& keys = tab.keywordSet();
   int field = keys.fieldNumber("Image_defaultmask");
@@ -82,7 +84,7 @@ String RegionHandlerTable::getDefaultMask() const {
   return keys.asString(field);
 }
 
-bool RegionHandlerTable::defineRegion(const String& name, const ImageRegion& region,
+bool RegionHandlerTable::defineRegion(const std::string& name, const ImageRegion& region,
                                       RegionHandler::GroupType type, bool overwrite) {
   Table& tab = rwTable();
   if (!tab.isWritable()) {
@@ -104,7 +106,7 @@ bool RegionHandlerTable::defineRegion(const String& name, const ImageRegion& reg
   }
   // Okay, we can define the region now.
   // Define the "regions" or "masks" group when needed.
-  String groupName = "regions";
+  std::string groupName = "regions";
   if (type == RegionHandler::Masks) {
     groupName = "masks";
   }
@@ -116,11 +118,11 @@ bool RegionHandlerTable::defineRegion(const String& name, const ImageRegion& reg
   return true;
 }
 
-bool RegionHandlerTable::hasRegion(const String& name, RegionHandler::GroupType type) const {
+bool RegionHandlerTable::hasRegion(const std::string& name, RegionHandler::GroupType type) const {
   return (findRegionGroup(name, type, false) >= 0);
 }
 
-bool RegionHandlerTable::renameRegion(const String& newName, const String& oldName,
+bool RegionHandlerTable::renameRegion(const std::string& newName, const std::string& oldName,
                                       RegionHandler::GroupType type, bool overwrite) {
   Table& tab = rwTable();
   if (!tab.isWritable()) {
@@ -169,7 +171,7 @@ bool RegionHandlerTable::renameRegion(const String& newName, const String& oldNa
   return true;
 }
 
-bool RegionHandlerTable::removeRegion(const String& name, RegionHandler::GroupType type,
+bool RegionHandlerTable::removeRegion(const std::string& name, RegionHandler::GroupType type,
                                       bool throwIfUnknown) {
   Table& tab = rwTable();
   if (!tab.isWritable()) {
@@ -183,7 +185,7 @@ bool RegionHandlerTable::removeRegion(const String& name, RegionHandler::GroupTy
     // We need to clone it to make it non-const.
     if (regPtr->isLCRegion()) {
       LCRegion* lcPtr = regPtr->asLCRegion().cloneRegion();
-      String msg;
+      std::string msg;
       bool error = false;
       try {
         lcPtr->handleDelete();
@@ -208,7 +210,7 @@ bool RegionHandlerTable::removeRegion(const String& name, RegionHandler::GroupTy
   return true;
 }
 
-Vector<String> RegionHandlerTable::regionNames(RegionHandler::GroupType type) const {
+Vector<std::string> RegionHandlerTable::regionNames(RegionHandler::GroupType type) const {
   const Table& tab = table();
   unsigned int nreg = 0;
   unsigned int nmask = 0;
@@ -229,7 +231,7 @@ Vector<String> RegionHandlerTable::regionNames(RegionHandler::GroupType type) co
       nmask = masks->nfields();
     }
   }
-  Vector<String> names(nreg + nmask);
+  Vector<std::string> names(nreg + nmask);
   unsigned int i;
   for (i = 0; i < nreg; i++) {
     names(i) = regs->name(i);
@@ -240,7 +242,7 @@ Vector<String> RegionHandlerTable::regionNames(RegionHandler::GroupType type) co
   return names;
 }
 
-ImageRegion* RegionHandlerTable::getRegion(const String& name, RegionHandler::GroupType type,
+ImageRegion* RegionHandlerTable::getRegion(const std::string& name, RegionHandler::GroupType type,
                                            bool throwIfUnknown) const {
   const Table& tab = table();
   int groupField = findRegionGroup(name, type, throwIfUnknown);
@@ -254,7 +256,7 @@ ImageRegion* RegionHandlerTable::getRegion(const String& name, RegionHandler::Gr
   return nullptr;
 }
 
-int RegionHandlerTable::findRegionGroup(const String& regionName, RegionHandler::GroupType type,
+int RegionHandlerTable::findRegionGroup(const std::string& regionName, RegionHandler::GroupType type,
                                         bool throwIfUnknown) const {
   const Table& tab = table();
   // Check if the region is defined in "regions" or "masks".
@@ -279,7 +281,7 @@ int RegionHandlerTable::findRegionGroup(const String& regionName, RegionHandler:
     }
   }
   if (throwIfUnknown) {
-    String typeName = "region/mask ";
+    std::string typeName = "region/mask ";
     if (type == RegionHandler::Regions) {
       typeName = "region ";
     } else if (type == RegionHandler::Masks) {
@@ -291,7 +293,7 @@ int RegionHandlerTable::findRegionGroup(const String& regionName, RegionHandler:
   return -1;
 }
 
-ImageRegion RegionHandlerTable::makeMask(const LatticeBase& lattice, const String& name) {
+ImageRegion RegionHandlerTable::makeMask(const LatticeBase& lattice, const std::string& name) {
   if (!lattice.isPaged()) {
     throw(
         AipsError("RegionHandlerTable::makeMask - "

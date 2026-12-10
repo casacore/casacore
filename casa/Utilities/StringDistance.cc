@@ -25,6 +25,8 @@
 
 #include <casacore/casa/Utilities/StringDistance.h>
 
+#include <string>
+
 using namespace std;
 
 namespace casacore {
@@ -32,7 +34,7 @@ namespace casacore {
 StringDistance::StringDistance()
     : itsMaxDistance(0), itsCountSwaps(false), itsIgnoreBlanks(false), itsCaseInsensitive(false) {}
 
-StringDistance::StringDistance(const String& source, int maxDistance, bool countSwaps,
+StringDistance::StringDistance(const std::string& source, int maxDistance, bool countSwaps,
                                bool ignoreBlanks, bool caseInsensitive)
     : itsSource(source),
       itsMaxDistance(maxDistance),
@@ -53,8 +55,8 @@ StringDistance::StringDistance(const String& source, int maxDistance, bool count
   itsMatrix = -1;
 }
 
-bool StringDistance::match(const String& target) const {
-  String t(target);
+bool StringDistance::match(const std::string& target) const {
+  std::string t(target);
   if (itsIgnoreBlanks) {
     t = removeBlanks(target);
   }
@@ -72,8 +74,8 @@ bool StringDistance::match(const String& target) const {
   return doDistance(itsSource, t, itsCountSwaps, itsMatrix) <= itsMaxDistance;
 }
 
-int StringDistance::distance(const String& target) const {
-  String t(target);
+int StringDistance::distance(const std::string& target) const {
+  std::string t(target);
   if (itsIgnoreBlanks) {
     t = removeBlanks(target);
   }
@@ -86,12 +88,12 @@ int StringDistance::distance(const String& target) const {
   return doDistance(itsSource, t, itsCountSwaps, itsMatrix);
 }
 
-int StringDistance::distance(const String& source, const String& target, bool countSwaps) {
+int StringDistance::distance(const std::string& source, const std::string& target, bool countSwaps) {
   Matrix<int> matrix(source.size() + 1, target.size() + 1);
   return doDistance(source, target, countSwaps, matrix);
 }
 
-int StringDistance::doDistance(const String& source, const String& target, bool countSwaps,
+int StringDistance::doDistance(const std::string& source, const std::string& target, bool countSwaps,
                                Matrix<int>& matrix) {
   int n = source.size();
   int m = target.size();
@@ -138,8 +140,8 @@ int StringDistance::doDistance(const String& source, const String& target, bool 
   return matrix(n, m);
 }
 
-String StringDistance::removeBlanks(const String& source) {
-  String dest;
+std::string StringDistance::removeBlanks(const std::string& source) {
+  std::string dest;
   int n = source.size();
   dest.reserve(n);
   for (int i = 0; i < n; ++i) {

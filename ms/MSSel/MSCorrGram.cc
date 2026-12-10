@@ -36,6 +36,8 @@
 #include <casacore/tables/TaQL/TableParse.h>  // routines used by bison actions
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
 // # Bison defines WHERE, which is also defined in LogOrigin.h (which
@@ -68,7 +70,7 @@ static int posMSCorrGram = 0;
 
 // # Parse the command.
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-int msCorrGramParseCommand(const MeasurementSet* ms, const String& command) {
+int msCorrGramParseCommand(const MeasurementSet* ms, const std::string& command) {
   MSCorrGramrestart(MSCorrGramin);
   yy_start = 1;
   strpMSCorrGram = command.c_str();  // get pointer to command string
@@ -97,11 +99,11 @@ int msCorrGramInput(char* buf, int max_size) {
 }
 
 void MSCorrGramerror(const char*) {
-  throw(AipsError("Corr Expression: Parse error at or near '" + String(MSCorrGramtext) + "'"));
+  throw(AipsError("Corr Expression: Parse error at or near '" + std::string(MSCorrGramtext) + "'"));
 }
 
-String msCorrGramRemoveEscapes(const String& in) {
-  String out;
+std::string msCorrGramRemoveEscapes(const std::string& in) {
+  std::string out;
   int leng = in.length();
   for (int i = 0; i < leng; i++) {
     if (in[i] == '\\') {
@@ -112,11 +114,11 @@ String msCorrGramRemoveEscapes(const String& in) {
   return out;
 }
 
-String msCorrGramRemoveQuotes(const String& in) {
+std::string msCorrGramRemoveQuotes(const std::string& in) {
   // # A string is formed as "..."'...''...' etc.
   // # All ... parts will be extracted and concatenated into an output string.
-  String out;
-  String str = in;
+  std::string out;
+  std::string str = in;
   int leng = str.length();
   int pos = 0;
   while (pos < leng) {

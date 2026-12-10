@@ -30,11 +30,11 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/TableColumn.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class Table;
 class TableMeasDescBase;
 
@@ -102,7 +102,7 @@ class TableMeasColumn {
   TableMeasColumn();
 
   // Create the ScalarMeasColumn from the table and column Name.
-  TableMeasColumn(const Table& tab, const String& columnName);
+  TableMeasColumn(const Table& tab, const std::string& columnName);
 
   // Copy constructor (copy semantics).
   TableMeasColumn(const TableMeasColumn& that);
@@ -113,7 +113,7 @@ class TableMeasColumn {
   void reference(const TableMeasColumn& that);
 
   // Attach another column to the object.
-  void attach(const Table& tab, const String& columnName);
+  void attach(const Table& tab, const std::string& columnName);
 
   // Tests if a row contains a Measure (i.e., if the row has a defined
   // value).
@@ -132,7 +132,7 @@ class TableMeasColumn {
   void throwIfNull() const;
 
   // Get the name of the column.
-  const String& columnName() const;
+  const std::string& columnName() const;
 
   // Get the Table object this column belongs to.
   Table table() const;

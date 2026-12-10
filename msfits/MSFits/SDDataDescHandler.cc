@@ -36,6 +36,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SDDataDescHandler::SDDataDescHandler()
@@ -117,7 +119,7 @@ void SDDataDescHandler::initAll(MeasurementSet &ms) {
   msDataDescCols_p = new MSDataDescColumns(*msDataDesc_p);
   AlwaysAssert(msDataDescCols_p, AipsError);
 
-  Vector<String> indexCols(2);
+  Vector<std::string> indexCols(2);
   indexCols(0) = MSDataDescription::columnName(MSDataDescription::SPECTRAL_WINDOW_ID);
   indexCols(1) = MSDataDescription::columnName(MSDataDescription::POLARIZATION_ID);
   index_p = new ColumnsIndex(*msDataDesc_p, indexCols);

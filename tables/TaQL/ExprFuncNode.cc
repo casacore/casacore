@@ -43,6 +43,7 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <iomanip>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -405,15 +406,15 @@ bool TableExprFuncNode::getBool(const TableExprId& id) {
     case iscolFUNC:
       return table_p.tableDesc().isColumn(operands_p[0]->getString(id));
     case iskeyFUNC: {
-      String name = operands_p[0]->getString(id);
-      String shand, columnName;
-      Vector<String> fieldNames;
+      std::string name = operands_p[0]->getString(id);
+      std::string shand, columnName;
+      Vector<std::string> fieldNames;
       TableParseUtil::splitName(shand, columnName, fieldNames, name, true, true, false);
       if (!shand.empty()) {
         return false;
       }
       const TableRecord* rec;
-      String fullName;
+      std::string fullName;
       try {
         if (columnName.empty()) {
           rec = TableExprNode::findLastKeyRec(table_p.keywordSet(), fieldNames, fullName);
@@ -425,7 +426,7 @@ bool TableExprFuncNode::getBool(const TableExprId& id) {
       } catch (const std::exception&) {
         return false;
       }
-      String keyName = fieldNames[fieldNames.size() - 1];
+      std::string keyName = fieldNames[fieldNames.size() - 1];
       return rec->isDefined(keyName);
     }
     case near2FUNC:
@@ -909,60 +910,60 @@ DComplex TableExprFuncNode::getDComplex(const TableExprId& id) {
   return DComplex(0., 0.);
 }
 
-String TableExprFuncNode::getString(const TableExprId& id) {
+std::string TableExprFuncNode::getString(const TableExprId& id) {
   static Regex leadingWS("^[ \t]*");
   static Regex trailingWS("[ \t]*$");
   switch (funcType_p) {
     case upcaseFUNC: {
-      String str = operands_p[0]->getString(id);
+      std::string str = operands_p[0]->getString(id);
       ToUpperCaseInPlace(str);
       return str;
     }
     case downcaseFUNC: {
-      String str = operands_p[0]->getString(id);
+      std::string str = operands_p[0]->getString(id);
       ToLowerCaseInPlace(str);
       return str;
     }
     case capitalizeFUNC: {
-      String str = operands_p[0]->getString(id);
+      std::string str = operands_p[0]->getString(id);
       CapitalizeStringInPlace(str);
       return str;
     }
     case sreverseFUNC: {
-      String str = operands_p[0]->getString(id);
+      std::string str = operands_p[0]->getString(id);
       std::reverse(str.begin(), str.end());
       return str;
     }
     case trimFUNC: {
-      String str = operands_p[0]->getString(id);
+      std::string str = operands_p[0]->getString(id);
       TrimInPlace(str);
       return str;
     }
     case ltrimFUNC: {
-      String str = operands_p[0]->getString(id);
-      RegexReplaceAll(str, leadingWS, String());
+      std::string str = operands_p[0]->getString(id);
+      RegexReplaceAll(str, leadingWS, std::string());
       return str;
     }
     case rtrimFUNC: {
-      String str = operands_p[0]->getString(id);
-      RegexReplaceAll(str, trailingWS, String());
+      std::string str = operands_p[0]->getString(id);
+      RegexReplaceAll(str, trailingWS, std::string());
       return str;
     }
     case substrFUNC: {
-      String str = operands_p[0]->getString(id);
+      std::string str = operands_p[0]->getString(id);
       int64_t st = operands_p[1]->getInt(id);
       if (st < 0) st += str.size();
       if (st < 0) st = 0;
       if (st > int64_t(str.size())) st = str.size();
-      int64_t sz = String::npos;
+      int64_t sz = std::string::npos;
       if (operands_p.size() > 2) {
         sz = std::max(int64_t(0), operands_p[2]->getInt(id));
       }
       return str.substr(st, sz);
     }
     case replaceFUNC: {
-      String str = operands_p[0]->getString(id);
-      String repl;
+      std::string str = operands_p[0]->getString(id);
+      std::string repl;
       if (operands_p.size() > 2) {
         repl = operands_p[2]->getString(id);
       }
@@ -984,7 +985,7 @@ String TableExprFuncNode::getString(const TableExprId& id) {
     case ctimeFUNC:
       return stringTime(operands_p[0]->getDate(id), 9);
     case stringFUNC: {
-      String fmt;
+      std::string fmt;
       int width, prec;
       getPrintFormat(fmt, width, prec, operands_p, id);
       if (operands_p[0]->dataType() == NTBool) {
@@ -1060,7 +1061,7 @@ MVTime TableExprFuncNode::getDate(const TableExprId& id) {
   return MVTime();
 }
 
-void TableExprFuncNode::getPrintFormat(String& fmt, int& width, int& prec,
+void TableExprFuncNode::getPrintFormat(std::string& fmt, int& width, int& prec,
                                        const vector<TENShPtr>& operands, const TableExprId& id) {
   width = 0;
   prec = 0;
@@ -1081,17 +1082,17 @@ void TableExprFuncNode::getPrintFormat(String& fmt, int& width, int& prec,
     }
   }
 }
-std::pair<int, int> TableExprFuncNode::getMVFormat(const String& fmt) {
+std::pair<int, int> TableExprFuncNode::getMVFormat(const std::string& fmt) {
   int mvFormat = 0;
   int prec = 6;
   if (!fmt.empty()) {
     // The format can consist of the various MVTime/Angle format specifiers
     // (separated by vertical bars or commas with optional spaces).
     char separator = ',';
-    if (fmt.find('|') != String::npos) {
+    if (fmt.find('|') != std::string::npos) {
       separator = '|';
     }
-    Vector<String> fmts = stringToVector(fmt, separator);
+    Vector<std::string> fmts = stringToVector(fmt, separator);
     bool ok = true;
     for (unsigned int i = 0; i < fmts.size(); ++i) {
       TrimInPlace(fmts[i]);
@@ -1120,34 +1121,34 @@ std::pair<int, int> TableExprFuncNode::getMVFormat(const String& fmt) {
   }
   return std::make_pair(mvFormat, prec);
 }
-String TableExprFuncNode::stringDT(const MVTime& dt, int prec, MVTime::formatTypes type) {
+std::string TableExprFuncNode::stringDT(const MVTime& dt, int prec, MVTime::formatTypes type) {
   MVTime::setFormat(type, prec);
   ostringstream ostr;
   ostr << dt;
   return ostr.str();
 }
-String TableExprFuncNode::stringAngle(double val, int prec, MVAngle::formatTypes type) {
+std::string TableExprFuncNode::stringAngle(double val, int prec, MVAngle::formatTypes type) {
   MVAngle::setFormat(type, prec);
   ostringstream ostr;
   ostr << MVAngle(val);
   return ostr.str();
 }
-String TableExprFuncNode::stringDateTime(const MVTime& dt, int prec) {
+std::string TableExprFuncNode::stringDateTime(const MVTime& dt, int prec) {
   return stringDT(dt, prec, MVTime::YMD);
 }
-String TableExprFuncNode::stringDate(const MVTime& dt) {
+std::string TableExprFuncNode::stringDate(const MVTime& dt) {
   return stringDT(dt, 0, MVTime::formatTypes(MVTime::DMY + MVTime::NO_TIME));
 }
-String TableExprFuncNode::stringTime(const MVTime& dt, int prec) {
+std::string TableExprFuncNode::stringTime(const MVTime& dt, int prec) {
   return stringDT(dt, prec, MVTime::TIME);
 }
-String TableExprFuncNode::stringValue(bool val, const String& fmt, int width) {
+std::string TableExprFuncNode::stringValue(bool val, const std::string& fmt, int width) {
   if (fmt.empty()) {
-    return stringValue(String(val ? "True " : "False"), fmt, width);
+    return stringValue(std::string(val ? "True " : "False"), fmt, width);
   }
   return FormatString(fmt.c_str(), val);
 }
-String TableExprFuncNode::stringValue(int64_t val, const String& fmt, int width) {
+std::string TableExprFuncNode::stringValue(int64_t val, const std::string& fmt, int width) {
   if (fmt.empty()) {
     ostringstream os;
     if (width > 0) os << std::setw(width);
@@ -1156,7 +1157,7 @@ String TableExprFuncNode::stringValue(int64_t val, const String& fmt, int width)
   }
   return FormatString(fmt.c_str(), val);
 }
-String TableExprFuncNode::stringValue(double val, const String& fmt, int width, int prec,
+std::string TableExprFuncNode::stringValue(double val, const std::string& fmt, int width, int prec,
                                       const std::pair<int, int>& mvFormat, const Unit& unit) {
   if (fmt.empty()) {
     ostringstream os;
@@ -1174,7 +1175,7 @@ String TableExprFuncNode::stringValue(double val, const String& fmt, int width, 
   }
   return FormatString(fmt.c_str(), val);
 }
-String TableExprFuncNode::stringValue(const DComplex& val, const String& fmt, int width, int prec) {
+std::string TableExprFuncNode::stringValue(const DComplex& val, const std::string& fmt, int width, int prec) {
   if (fmt.empty()) {
     ostringstream os;
     if (width <= 0 && prec <= 0) {
@@ -1192,7 +1193,7 @@ String TableExprFuncNode::stringValue(const DComplex& val, const String& fmt, in
   }
   return FormatString(fmt.c_str(), val.real(), val.imag());
 }
-String TableExprFuncNode::stringValue(const String& val, const String& fmt, int width) {
+std::string TableExprFuncNode::stringValue(const std::string& val, const std::string& fmt, int width) {
   if (fmt.empty()) {
     if (width <= 0) return val;
     ostringstream os;
@@ -1202,7 +1203,7 @@ String TableExprFuncNode::stringValue(const String& val, const String& fmt, int 
   }
   return FormatString(fmt.c_str(), val.c_str());
 }
-String TableExprFuncNode::stringValue(const MVTime& val, const String& fmt, int width,
+std::string TableExprFuncNode::stringValue(const MVTime& val, const std::string& fmt, int width,
                                       const std::pair<int, int>& mvFormat) {
   if (fmt.empty()) {
     if (width <= 0) width = 6;
@@ -1213,9 +1214,9 @@ String TableExprFuncNode::stringValue(const MVTime& val, const String& fmt, int 
   }
   return FormatString(fmt.c_str(), val.day());
 }
-String TableExprFuncNode::stringHMS(double val, int prec) {
+std::string TableExprFuncNode::stringHMS(double val, int prec) {
   // Replace : by h and m.
-  String s = stringAngle(val, prec, MVAngle::TIME);
+  std::string s = stringAngle(val, prec, MVAngle::TIME);
   char r = 'h';
   for (unsigned int i = 0; i < s.size(); ++i) {
     if (s[i] == ':') {
@@ -1225,8 +1226,8 @@ String TableExprFuncNode::stringHMS(double val, int prec) {
   }
   return s;
 }
-String TableExprFuncNode::stringDMS(double val, int prec) {
-  String s = stringAngle(val, prec, MVAngle::ANGLE);
+std::string TableExprFuncNode::stringDMS(double val, int prec) {
+  std::string s = stringAngle(val, prec, MVAngle::ANGLE);
   char r = 'd';
   for (unsigned int i = 0; i < s.size(); ++i) {
     if (s[i] == '.') {
@@ -1838,7 +1839,7 @@ TableExprNodeRep::NodeDataType TableExprFuncNode::checkOperands(Block<int>& dtyp
   return NTNumeric;
 }
 
-int64_t TableExprFuncNode::string2Int(const String& str) {
+int64_t TableExprFuncNode::string2Int(const std::string& str) {
   istringstream istr(str);
   // Initialize to 0 to make sure an empty string is handled correctly.
   int64_t v = 0;
@@ -1846,14 +1847,14 @@ int64_t TableExprFuncNode::string2Int(const String& str) {
   return v;
 }
 
-double TableExprFuncNode::string2Real(const String& str) {
+double TableExprFuncNode::string2Real(const std::string& str) {
   istringstream istr(str);
   double v = 0;
   istr >> v;
   return v;
 }
 
-DComplex TableExprFuncNode::string2Complex(const String& str) {
+DComplex TableExprFuncNode::string2Complex(const std::string& str) {
   istringstream istr(str);
   double r = 0, i = 0;
   char c = ' ';
@@ -1870,8 +1871,8 @@ DComplex TableExprFuncNode::string2Complex(const String& str) {
   return DComplex(r, i);
 }
 
-bool TableExprFuncNode::string2Bool(const String& str) {
-  String s(str);
+bool TableExprFuncNode::string2Bool(const std::string& str) {
+  std::string s(str);
   TrimInPlace(s);
   ToLowerCaseInPlace(s);
   if (s.empty() || s == "f" || s == "false" || s == "0" || s == "-" || s == "n" || s == "no") {

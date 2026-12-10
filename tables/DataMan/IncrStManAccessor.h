@@ -31,13 +31,14 @@
 #include <casacore/tables/DataMan/DataManAccessor.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class ISMBase;
 class DataManager;
 class Table;
-class String;
 
 // <summary>
 // Give access to some IncrementalStMan functions
@@ -100,7 +101,7 @@ class ROIncrementalStManAccessor : public RODataManAccessor {
   // of the data manager or the column.
   // An exception is thrown if the data manager type is not the incremental
   // storage manager.
-  ROIncrementalStManAccessor(const Table& table, const String& name, bool byColumn = false);
+  ROIncrementalStManAccessor(const Table& table, const std::string& name, bool byColumn = false);
 
   virtual ~ROIncrementalStManAccessor();
 

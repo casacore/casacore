@@ -34,6 +34,8 @@
 #include <casacore/scimath/StatsFramework/FitToHalfStatistics.h>
 #include <casacore/scimath/StatsFramework/HingesFencesStatistics.h>
 
+#include <string>
+
 namespace casacore {
 
 CASA_STATD
@@ -183,7 +185,7 @@ StatisticsAlgorithmFactory<CASA_STATP>::fromRecord(const Record& r) {
   DataType dt = r.type(fieldNum);
   StatisticsData::ALGORITHM algorithm;
   if (dt == TpString) {
-    String rAlg = r.asString(fieldNum);
+    std::string rAlg = r.asString(fieldNum);
     ToLowerCaseInPlace(rAlg);
     if (rAlg.starts_with("b")) {
       algorithm = StatisticsData::BIWEIGHT;

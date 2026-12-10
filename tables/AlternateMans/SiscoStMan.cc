@@ -2,6 +2,8 @@
 
 #include "SiscoStManColumn.h"
 
+#include <string>
+
 void register_SiscoStMan() { casacore::SiscoStMan::registerClass(); }
 
 namespace casacore {
@@ -11,12 +13,12 @@ namespace {
  * This methods gets registered in the SiscoStMan "constructor" map.
  * The caller has to delete the object.
  */
-static casacore::DataManager *Make(const casacore::String &name, const casacore::Record &spec) {
+static casacore::DataManager *Make(const std::string &name, const casacore::Record &spec) {
   return new SiscoStMan(name, spec);
 }
 }  // namespace
 
-SiscoStMan::SiscoStMan(const casacore::String & /*name*/, const casacore::Record &spec)
+SiscoStMan::SiscoStMan(const std::string & /*name*/, const casacore::Record &spec)
     : DataManager() {
   const std::string kDeflateLevelKey = "deflate_level";
   const std::string kPredictLevelKey = "predict_level";
@@ -73,24 +75,24 @@ void SiscoStMan::create64(casacore::rownr_t) {}
 
 casacore::rownr_t SiscoStMan::open64(casacore::rownr_t n_row, casacore::AipsIO &) { return n_row; }
 
-casacore::DataManagerColumn *SiscoStMan::makeScalarColumn(const casacore::String & /*name*/,
+casacore::DataManagerColumn *SiscoStMan::makeScalarColumn(const std::string & /*name*/,
                                                           int dataType,
-                                                          const casacore::String &dataTypeID) {
+                                                          const std::string &dataTypeID) {
   std::ostringstream s;
   s << "Can not create scalar columns with SiscoStMan! (requested datatype: '" << dataTypeID
     << "' (" << dataType << ")";
   throw std::runtime_error(s.str());
 }
 
-casacore::DataManagerColumn *SiscoStMan::makeDirArrColumn(const casacore::String &name,
+casacore::DataManagerColumn *SiscoStMan::makeDirArrColumn(const std::string &name,
                                                           int dataType,
-                                                          const casacore::String &dataTypeID) {
+                                                          const std::string &dataTypeID) {
   return makeIndArrColumn(name, dataType, dataTypeID);
 }
 
 casacore::DataManagerColumn *SiscoStMan::makeIndArrColumn(
-    [[maybe_unused]] const casacore::String &name, int dataType,
-    [[maybe_unused]] const casacore::String &dataTypeID) {
+    [[maybe_unused]] const std::string &name, int dataType,
+    [[maybe_unused]] const std::string &dataTypeID) {
   column_ = std::make_unique<SiscoStManColumn>(*this, static_cast<DataType>(dataType), store_mode_);
   return column_.get();
 }

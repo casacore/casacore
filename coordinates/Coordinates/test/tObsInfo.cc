@@ -36,6 +36,8 @@
 #include <casacore/casa/sstream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   // Default constructor
 
@@ -112,7 +114,7 @@ int main() {
   // Record interface
 
   Record rec;
-  String error;
+  std::string error;
   AlwaysAssertExit(oi.toRecord(error, rec));
   ObsInfo oi3;
   AlwaysAssertExit(oi3.fromRecord(error, rec));
@@ -194,7 +196,7 @@ int main() {
 
   // FITS
 
-  Vector<String> error2;
+  Vector<std::string> error2;
   Record rec2;
   cerr << oi << endl;
   AlwaysAssertExit(oi.toFITS(error, rec2));
@@ -273,7 +275,7 @@ int main() {
 
   // This is a fragile test, but probably better to do it than not.
 
-  Vector<String> vs = ObsInfo::keywordNamesFITS();
+  Vector<std::string> vs = ObsInfo::keywordNamesFITS();
   AlwaysAssertExit(vs.nelements() == 9);
   AlwaysAssertExit(vs(0) == "telescop" && vs(1) == "observer" && vs(2) == "date-obs" &&
                    vs(3) == "timesys" && vs(4) == "obsra" && vs(5) == "obsdec" &&

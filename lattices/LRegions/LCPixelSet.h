@@ -31,6 +31,8 @@
 #include <casacore/lattices/LRegions/LCBox.h>
 #include <casacore/casa/Arrays/Slicer.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -80,16 +82,16 @@ class LCPixelSet : public LCRegionFixed {
   LCRegion* cloneRegion() const override;
 
   // Get the class name (to store in the record).
-  static String className();
+  static std::string className();
 
   // Get the region type.  Returns className().
-  String type() const override;
+  std::string type() const override;
 
   // Convert the (derived) object to a record.
-  TableRecord toRecord(const String& tableName) const override;
+  TableRecord toRecord(const std::string& tableName) const override;
 
   // Convert correct object from a record.
-  static LCPixelSet* fromRecord(const TableRecord&, const String& tablename);
+  static LCPixelSet* fromRecord(const TableRecord&, const std::string& tablename);
 
  protected:
   // Comparison

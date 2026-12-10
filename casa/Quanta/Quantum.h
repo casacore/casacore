@@ -30,6 +30,8 @@
 #include <casacore/casa/Quanta/QBase.h>
 #include <casacore/casa/iosstrfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -371,7 +373,7 @@ class Quantum : public QBase {
   // it could easily be changed. In addition recognition of date/time/angle
   // still has to be added </note>
   // <group>
-  static bool read(Quantity &res, const String &in);
+  static bool read(Quantity &res, const std::string &in);
   static bool read(Quantity &res, MUString &in);
   // </group>
   // </group>
@@ -435,7 +437,7 @@ class Quantum : public QBase {
 // only Quantity is supported on input
 istream &operator>>(istream &is, Quantity &ku);
 bool readQuantity(Quantity &res, MUString &in);
-bool readQuantity(Quantity &res, const String &in);
+bool readQuantity(Quantity &res, const std::string &in);
 // </group>
 
 // # Declare extern templates for often used types.

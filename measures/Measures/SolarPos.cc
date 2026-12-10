@@ -30,6 +30,8 @@
 #include <casacore/measures/Measures/MeasTable.h>
 #include <casacore/casa/System/AipsrcValue.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -167,9 +169,9 @@ const MVPosition &SolarPos::barySunDerivative(double epoch) {
 
 void SolarPos::initialize_statics() {
   // Get the interpolation interval
-  interval_reg = AipsrcValue<double>::registerRC(String("measures.solarpos.d_interval"), Unit("d"),
+  interval_reg = AipsrcValue<double>::registerRC(std::string("measures.solarpos.d_interval"), Unit("d"),
                                                  Unit("d"), SolarPos::INTV);
-  usejpl_reg = AipsrcValue<bool>::registerRC(String("measures.solarpos.b_usejpl"), false);
+  usejpl_reg = AipsrcValue<bool>::registerRC(std::string("measures.solarpos.b_usejpl"), false);
 }
 
 void SolarPos::refresh() {

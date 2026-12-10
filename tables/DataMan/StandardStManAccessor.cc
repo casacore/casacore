@@ -31,9 +31,11 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-ROStandardStManAccessor::ROStandardStManAccessor(const Table& table, const String& name,
+ROStandardStManAccessor::ROStandardStManAccessor(const Table& table, const std::string& name,
                                                  bool byColumn)
     : RODataManAccessor(table, name, byColumn), itsSSMPtr(nullptr) {
   itsSSMPtr = dynamic_cast<SSMBase*>(baseDataManager());

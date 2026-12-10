@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/measures/Measures/MeasureHolder.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -39,7 +41,6 @@ class Measure;
 class Table;
 class TableDesc;
 class TableRecord;
-class String;
 
 // <summary>
 // Definition of a Measure Offset in a Table.
@@ -159,7 +160,7 @@ class TableMeasOffsetDesc {
   TableMeasOffsetDesc& operator=(const TableMeasOffsetDesc& that);
 
   // Reconstructs the TableMeasOffsetDesc from the measInfo TableRecord.
-  static TableMeasOffsetDesc* reconstruct(const TableRecord& measInfo, const String& prefix,
+  static TableMeasOffsetDesc* reconstruct(const TableRecord& measInfo, const std::string& prefix,
                                           const Table& tab);
 
   // Get the (non-variable) measure offset for this column.  If it doesn't
@@ -174,7 +175,7 @@ class TableMeasOffsetDesc {
 
   // Gets the name of the column which stores the variable offset.
   // "" is returned if the offset is not variable.
-  const String& columnName() const { return itsVarColName; }
+  const std::string& columnName() const { return itsVarColName; }
 
   // Reset the offset.
   // It overwrites the value used when defining the TableMeasDesc.
@@ -183,21 +184,21 @@ class TableMeasOffsetDesc {
 
   // Write the information into the record.
   // <group>
-  void write(TableDesc&, TableRecord& measInfo, const String& prefix);
-  void write(Table&, TableRecord& measInfo, const String& prefix);
+  void write(TableDesc&, TableRecord& measInfo, const std::string& prefix);
+  void write(Table&, TableRecord& measInfo, const std::string& prefix);
   // </group>
 
  private:
   TableMeasDescBase* itsTMDesc;  // # Stores variable offset if applicable
   MeasureHolder itsMeasure;      // # The offset if non-variable.
-  String itsVarColName;          // # "" if offset non-variable.
+  std::string itsVarColName;          // # "" if offset non-variable.
   bool itsVarPerArr;             // # Is variable per array element.
 
   // Constructor which uses the measInfo TableRecord.
-  TableMeasOffsetDesc(const TableRecord& measInfo, const String& prefix, const Table&);
+  TableMeasOffsetDesc(const TableRecord& measInfo, const std::string& prefix, const Table&);
 
   // Write the actual keywords.
-  void writeKeys(TableRecord& measInfo, const String& prefix);
+  void writeKeys(TableRecord& measInfo, const std::string& prefix);
 };
 
 }  // namespace casacore

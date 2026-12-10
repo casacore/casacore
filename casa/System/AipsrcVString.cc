@@ -1,4 +1,4 @@
-// # AipsrcVString.cc: Specialisation for AipsrcVector<String>
+// # AipsrcVString.cc: Specialisation for AipsrcVector<std::string>
 // # Copyright (C) 1995,1996,1997,1998,2000,2001,2002,2003
 // # Associated Universities, Inc. Washington DC, USA.
 // #
@@ -31,18 +31,20 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-bool AipsrcVector<String>::find(Vector<String> &value, const String &keyword) {
-  String res;
+bool AipsrcVector<std::string>::find(Vector<std::string> &value, const std::string &keyword) {
+  std::string res;
   bool x = Aipsrc::find(res, keyword, 0);
   if (x) {
     const Regex ws("[ 	]+");
     RegexReplaceAll(res, ws, " ");
     int m = std::count(res.begin(), res.end(), ' ') + 1;
-    String *nres = new String[m];
+    std::string *nres = new std::string[m];
     m = split(res, nres, m, " ");
-    value = Vector<String>(m);
+    value = Vector<std::string>(m);
     for (int i = 0; i < m; i++) {
       value(i) = nres[i];
     }
@@ -51,12 +53,12 @@ bool AipsrcVector<String>::find(Vector<String> &value, const String &keyword) {
   return x;
 }
 
-bool AipsrcVector<String>::find(Vector<String> &value, const String &keyword,
-                                const Vector<String> &deflt) {
+bool AipsrcVector<std::string>::find(Vector<std::string> &value, const std::string &keyword,
+                                const Vector<std::string> &deflt) {
   return (find(value, keyword) ? true : (value = deflt, false));
 }
 
-unsigned int AipsrcVector<String>::registerRC(const String &keyword, const Vector<String> &deflt) {
+unsigned int AipsrcVector<std::string>::registerRC(const std::string &keyword, const Vector<std::string> &deflt) {
   std::lock_guard<std::mutex> lock(theirMutex);
   const unsigned int n = Aipsrc::registerRC(keyword, ntlst);
   if (n > tlst.size()) tlst.resize(n);
@@ -64,20 +66,20 @@ unsigned int AipsrcVector<String>::registerRC(const String &keyword, const Vecto
   return n;
 }
 
-const Vector<String> AipsrcVector<String>::get(unsigned int keyword) {
+const Vector<std::string> AipsrcVector<std::string>::get(unsigned int keyword) {
   std::lock_guard<std::mutex> lock(theirMutex);
   AlwaysAssert(keyword > 0 && keyword <= tlst.size(), AipsError);
   return tlst[keyword - 1];
 }
 
-void AipsrcVector<String>::set(unsigned int keyword, const Vector<String> &deflt) {
+void AipsrcVector<std::string>::set(unsigned int keyword, const Vector<std::string> &deflt) {
   std::lock_guard<std::mutex> lock(theirMutex);
   AlwaysAssert(keyword > 0 && keyword <= tlst.size(), AipsError);
   tlst[keyword - 1].resize(deflt.nelements());
   tlst[keyword - 1] = deflt;
 }
 
-void AipsrcVector<String>::save(unsigned int keyword) {
+void AipsrcVector<std::string>::save(unsigned int keyword) {
   std::lock_guard<std::mutex> lock(theirMutex);
   AlwaysAssert(keyword > 0 && keyword <= tlst.size(), AipsError);
   ostringstream oss;

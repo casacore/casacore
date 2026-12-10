@@ -27,6 +27,7 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Logging/LogIO.h>
 #include <unistd.h>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -40,7 +41,7 @@ TableLockData::TableLockData(const TableLock& lockOptions,
 
 TableLockData::~TableLockData() { delete itsLock; }
 
-void TableLockData::makeLock(const String& name, bool create, FileLocker::LockType type,
+void TableLockData::makeLock(const std::string& name, bool create, FileLocker::LockType type,
                              unsigned int locknr) {
   // # Create lock file object only when not created yet.
   // # It is acceptable that no lock file exists for a readonly table
@@ -72,7 +73,7 @@ bool TableLockData::acquire(MemoryIO* info, FileLocker::LockType type, unsigned 
   }
   bool status = itsLock->acquire(info, type, n);
   if (!status && n != nattempts) {
-    String s = "read";
+    std::string s = "read";
     if (type == FileLocker::Write) {
       s = "write";
     }

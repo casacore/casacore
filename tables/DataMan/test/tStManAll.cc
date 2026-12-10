@@ -51,6 +51,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for the various storage managers.
 // It tests if all storage managers work well for all data types and for all
@@ -71,8 +73,8 @@
   funcName<double>(tab, prefix + "d", DoubleArrays);          \
   funcName<Complex>(tab, prefix + "cx", ComplexArrays);       \
   funcName<DComplex>(tab, prefix + "dcx", DComplexArrays);    \
-  funcName<String>(tab, prefix + "sf", FStringArrays);        \
-  funcName<String>(tab, prefix + "sv", VStringArrays);
+  funcName<std::string>(tab, prefix + "sf", FStringArrays);        \
+  funcName<std::string>(tab, prefix + "sv", VStringArrays);
 
 #define updateTable(funcName)                        \
   {                                                  \
@@ -80,7 +82,7 @@
     if (!keepTable) {                                \
       tab = Table("tStMan_tmp.data", Table::Update); \
     }                                                \
-    ExecFunc(funcName, tab, String());               \
+    ExecFunc(funcName, tab, std::string());               \
   }                                                  \
   checktab(table);
 
@@ -98,8 +100,8 @@ Array<float> FloatArrays[4];
 Array<double> DoubleArrays[4];
 Array<Complex> ComplexArrays[4];
 Array<DComplex> DComplexArrays[4];
-Array<String> FStringArrays[4];
-Array<String> VStringArrays[4];
+Array<std::string> FStringArrays[4];
+Array<std::string> VStringArrays[4];
 
 // Create an array and fill it using start value and increment.
 // Note that a Bool andf String array are specialized below.
@@ -118,10 +120,10 @@ Array<bool> makeArray(const IPosition& shape, bool, bool) {
   return arr;
 }
 template <>
-Array<String> makeArray(const IPosition& shape, String value, String) {
-  Array<String> arr(shape);
+Array<std::string> makeArray(const IPosition& shape, std::string value, std::string) {
+  Array<std::string> arr(shape);
   for (unsigned int i = 0; i < arr.size(); ++i) {
-    arr.data()[i] = value + String(std::to_string(i));
+    arr.data()[i] = value + std::string(std::to_string(i));
   }
   return arr;
 }
@@ -144,8 +146,8 @@ void incrArray(Array<bool>& arr, int, bool incr) {
   }
 }
 template <>
-void incrArray(Array<String>& arr, int incr, bool) {
-  arr += String(std::to_string(abs(incr) % 10));
+void incrArray(Array<std::string>& arr, int incr, bool) {
+  arr += std::string(std::to_string(abs(incr) % 10));
 }
 
 // Create all global arrays using the globally defined array shapes.
@@ -163,17 +165,17 @@ void createArrays(unsigned int nrow) {
     DoubleArrays[i].reference(makeArray<double>(shape, -100.3, 22));
     ComplexArrays[i].reference(makeArray<Complex>(shape, Complex(-10.5, 20), Complex(1, 3.1)));
     DComplexArrays[i].reference(makeArray<DComplex>(shape, DComplex(-100.3, -5), DComplex(2, 1.7)));
-    FStringArrays[i].reference(makeArray<String>(shape, String("maxstr"), String()));
-    VStringArrays[i].reference(makeArray<String>(shape, String(), String("varstr")));
+    FStringArrays[i].reference(makeArray<std::string>(shape, std::string("maxstr"), std::string()));
+    VStringArrays[i].reference(makeArray<std::string>(shape, std::string(), std::string("varstr")));
   }
 }
 
 // Add 4 columns for the given data type to the table description.
 // These are: Scalar, Direct Array, Indirect FixedShape Array, Indirect Array.
 template <typename T>
-void addColDesc(TableDesc& td, const String& name, bool addVirtual, unsigned int maxLength = 0) {
+void addColDesc(TableDesc& td, const std::string& name, bool addVirtual, unsigned int maxLength = 0) {
   // Give the scalars the group name 'scalar'.
-  ScalarColumnDesc<T> s1(name + "s1", String(), String(), "scalar");
+  ScalarColumnDesc<T> s1(name + "s1", std::string(), std::string(), "scalar");
   if (maxLength > 0) s1.setMaxLength(maxLength);
   td.addColumn(s1);
   ArrayColumnDesc<T> a1(name + "a1", arrShapes[1], ColumnDesc::Direct);
@@ -197,7 +199,7 @@ void addColDesc(TableDesc& td, const String& name, bool addVirtual, unsigned int
 // For TiledStMan arrays are always defined.
 // Optionally check the value (used for strings).
 template <typename T>
-void checkDefined(Table& tab, const String& name, bool tiled, const IPosition& shape = IPosition(),
+void checkDefined(Table& tab, const std::string& name, bool tiled, const IPosition& shape = IPosition(),
                   bool checkValue = false) {
   ScalarColumn<T> s1(tab, name + "s1");
   ArrayColumn<T> a1(tab, name + "a1");
@@ -254,7 +256,7 @@ bool testEQ(Array<std::complex<T>> v1, Array<std::complex<T>> v2) {
 
 // Write per row the data into scalar and array columns of a data type.
 template <typename T>
-void writeRows(Table& tab, const String& name, const Array<T>* values) {
+void writeRows(Table& tab, const std::string& name, const Array<T>* values) {
   ScalarColumn<T> s1(tab, name + "s1");
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
@@ -269,7 +271,7 @@ void writeRows(Table& tab, const String& name, const Array<T>* values) {
 
 // Check per row the data in scalar and array columns of a data type.
 template <typename T>
-void checkRows(Table& tab, const String& name, const Array<T>* values) {
+void checkRows(Table& tab, const std::string& name, const Array<T>* values) {
   ScalarColumn<T> s1(tab, name + "s1");
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
@@ -284,7 +286,7 @@ void checkRows(Table& tab, const String& name, const Array<T>* values) {
 
 // Write the full column data into scalar and array columns of a data type.
 template <typename T>
-void writeColumns(Table& tab, const String& name, Array<T>* values) {
+void writeColumns(Table& tab, const std::string& name, Array<T>* values) {
   ScalarColumn<T> s1(tab, name + "s1");
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
@@ -301,7 +303,7 @@ void writeColumns(Table& tab, const String& name, Array<T>* values) {
 
 // Check the full column data in scalar and array columns of a data type.
 template <typename T>
-void checkColumns(Table& tab, const String& name, const Array<T>* values) {
+void checkColumns(Table& tab, const std::string& name, const Array<T>* values) {
   ScalarColumn<T> s1(tab, name + "s1");
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
@@ -315,7 +317,7 @@ void checkColumns(Table& tab, const String& name, const Array<T>* values) {
 // Write a column range data into scalar and array columns of a data type.
 // The array values are updated.
 template <typename T>
-void writeRange(Table& tab, const String& name, Array<T>* values) {
+void writeRange(Table& tab, const std::string& name, Array<T>* values) {
   ScalarColumn<T> s1(tab, name + "s1");
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
@@ -350,7 +352,7 @@ void writeRange(Table& tab, const String& name, Array<T>* values) {
 
 // Check a column range data in scalar and array columns of a data type.
 template <typename T>
-void checkRange(Table& tab, const String& name, const Array<T>* values) {
+void checkRange(Table& tab, const std::string& name, const Array<T>* values) {
   ScalarColumn<T> s1(tab, name + "s1");
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
@@ -377,7 +379,7 @@ void checkRange(Table& tab, const String& name, const Array<T>* values) {
 
 // Write per row a data slice into array columns of a data type.
 template <typename T>
-void writeRowSlice(Table& tab, const String& name, Array<T>* values) {
+void writeRowSlice(Table& tab, const std::string& name, Array<T>* values) {
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
   ArrayColumn<T> a3(tab, name + "a3");
@@ -402,7 +404,7 @@ void writeRowSlice(Table& tab, const String& name, Array<T>* values) {
 
 // Check per row a data slice in scalar and array columns of a data type.
 template <typename T>
-void checkRowSlice(Table& tab, const String& name, const Array<T>* values) {
+void checkRowSlice(Table& tab, const std::string& name, const Array<T>* values) {
   ScalarColumn<T> s1(tab, name + "s1");
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
@@ -423,7 +425,7 @@ void checkRowSlice(Table& tab, const String& name, const Array<T>* values) {
 
 // Write a column data slice into array columns of a data type.
 template <typename T>
-void writeColumnSlice(Table& tab, const String& name, Array<T>* values) {
+void writeColumnSlice(Table& tab, const std::string& name, Array<T>* values) {
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
   ArrayColumn<T> a3(tab, name + "a3");
@@ -449,7 +451,7 @@ void writeColumnSlice(Table& tab, const String& name, Array<T>* values) {
 
 // Check a column data slice in array columns of a data type.
 template <typename T>
-void checkColumnSlice(Table& tab, const String& name, const Array<T>* values) {
+void checkColumnSlice(Table& tab, const std::string& name, const Array<T>* values) {
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
   ArrayColumn<T> a3(tab, name + "a3");
@@ -469,7 +471,7 @@ void checkColumnSlice(Table& tab, const String& name, const Array<T>* values) {
 
 // Write a data slice range into array columns of a data type.
 template <typename T>
-void writeRangeSlice(Table& tab, const String& name, const Array<T>* values) {
+void writeRangeSlice(Table& tab, const std::string& name, const Array<T>* values) {
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
   ArrayColumn<T> a3(tab, name + "a3");
@@ -505,7 +507,7 @@ void writeRangeSlice(Table& tab, const String& name, const Array<T>* values) {
 
 // Check a data slice range in array columns of a data type.
 template <typename T>
-void checkRangeSlice(Table& tab, const String& name, const Array<T>* values) {
+void checkRangeSlice(Table& tab, const std::string& name, const Array<T>* values) {
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");
   ArrayColumn<T> a3(tab, name + "a3");
@@ -535,7 +537,7 @@ void checkRangeSlice(Table& tab, const String& name, const Array<T>* values) {
 
 // Do a check in all kind of ways to test all get variants.
 template <typename T>
-void checkAll(Table& tab, const String& name, const Array<T>* values) {
+void checkAll(Table& tab, const std::string& name, const Array<T>* values) {
   checkRows(tab, name, values);
   checkColumns(tab, name, values);
   checkRange(tab, name, values);
@@ -545,7 +547,7 @@ void checkAll(Table& tab, const String& name, const Array<T>* values) {
 }
 
 // Bind a VirtualTaQLColumn.
-void bindVirtual(SetupNewTable& newtab, const String& name) {
+void bindVirtual(SetupNewTable& newtab, const std::string& name) {
   newtab.bindColumn("vt_" + name + "s1", VirtualTaQLColumn(name + "s1"));
   newtab.bindColumn("vt_" + name + "a1", VirtualTaQLColumn(name + "a1"));
   newtab.bindColumn("vt_" + name + "a2", VirtualTaQLColumn(name + "a2"));
@@ -555,7 +557,7 @@ void bindVirtual(SetupNewTable& newtab, const String& name) {
 // Create a new table and fill a few cells with an empty array.
 // An empty table name defaults to tStMan_tmp.data.
 Table maketab(unsigned int nrrow, const DataManager& stman, bool tiled,
-              const String& tabName = String(), bool addVirtual = false) {
+              const std::string& tabName = std::string(), bool addVirtual = false) {
   // Build the table description.
   TableDesc td("", "1", TableDesc::Scratch);
   addColDesc<bool>(td, "b", addVirtual);
@@ -569,10 +571,10 @@ Table maketab(unsigned int nrrow, const DataManager& stman, bool tiled,
   addColDesc<double>(td, "d", addVirtual);
   addColDesc<Complex>(td, "cx", addVirtual);
   addColDesc<DComplex>(td, "dcx", addVirtual);
-  addColDesc<String>(td, "sv", addVirtual);      // variable length string
-  addColDesc<String>(td, "sf", addVirtual, 40);  // fixed length string
+  addColDesc<std::string>(td, "sv", addVirtual);      // variable length string
+  addColDesc<std::string>(td, "sf", addVirtual, 40);  // fixed length string
   // Now create a new table from the description.
-  String tname(tabName.empty() ? "tStMan_tmp.data" : tabName);
+  std::string tname(tabName.empty() ? "tStMan_tmp.data" : tabName);
   SetupNewTable newtab(tname, td, Table::New);
   // Bind all columns to the storage manager and set the fixed shapes.
   newtab.bindAll(stman);
@@ -629,8 +631,8 @@ Table maketab(unsigned int nrrow, const DataManager& stman, bool tiled,
   checkDefined<double>(tab, "d", tiled);
   checkDefined<Complex>(tab, "cx", tiled);
   checkDefined<DComplex>(tab, "dcx", tiled);
-  checkDefined<String>(tab, "sv", false, arrShapes[1], true);
-  checkDefined<String>(tab, "sf", false, arrShapes[1], true);
+  checkDefined<std::string>(tab, "sv", false, arrShapes[1], true);
+  checkDefined<std::string>(tab, "sf", false, arrShapes[1], true);
   // Write Bool arrays to avoid valgrind errors in Conversion::boolToBit.
   ScalarColumn<bool> bs1(tab, "bs1");
   ArrayColumn<bool> ba1(tab, "ba1");
@@ -682,8 +684,8 @@ void checknewtab(const Table& table, unsigned int nrrow, bool tiled) {
   checkDefined<double>(tab, "d", tiled);
   checkDefined<Complex>(tab, "cx", tiled);
   checkDefined<DComplex>(subtab, "dcx", tiled);
-  checkDefined<String>(tab, "sv", false, arrShapes[1], true);
-  checkDefined<String>(tab, "sf", false, arrShapes[1], true);
+  checkDefined<std::string>(tab, "sv", false, arrShapes[1], true);
+  checkDefined<std::string>(tab, "sf", false, arrShapes[1], true);
   // Check the last row where an empty array has been put.
   ArrayColumn<float> fa3(tab, "fa3");
   ArrayColumn<DComplex> dca3(tab, "dcxa3");
@@ -698,7 +700,7 @@ void checktab(const Table& table) {
   if (tab.isNull()) {
     tab = Table("tStMan_tmp.data");
   }
-  ExecFunc(checkAll, tab, String());
+  ExecFunc(checkAll, tab, std::string());
 }
 
 void doTest(unsigned int nrrow, const DataManager& stman, bool keepTable, bool tiled,
@@ -790,7 +792,7 @@ int main(int argc, const char* argv[]) {
       // Note that the second argument does not matter.
       doTest(tab.nrow(), stman, true, false, tab(rows));
       // Test if underlying table is correct.
-      ExecFunc(checkRows, tab, String());
+      ExecFunc(checkRows, tab, std::string());
     }
     {
       cout << "Testing ConcatTable ..." << endl;
@@ -800,15 +802,15 @@ int main(int argc, const char* argv[]) {
       // Note that the second argument does not matter.
       doTest(tab.nrow(), stman, true, false, ctab);
       // Test if underlying table is correct.
-      ExecFunc(checkRows, tab, String());
+      ExecFunc(checkRows, tab, std::string());
     }
     {
       cout << "Testing VirtualTaQLColumn ..." << endl;
       StandardStMan stman(2000);
       bool keepTable = false;
-      Table table = maketab(nrrow, stman, keepTable, String(), true);
+      Table table = maketab(nrrow, stman, keepTable, std::string(), true);
       updateTable(writeRows);
-      ExecFunc(checkAll, table, String("vt_"));
+      ExecFunc(checkAll, table, std::string("vt_"));
     }
 
   } catch (const std::exception& x) {

@@ -27,6 +27,8 @@
 #include <casacore/tables/TaQL/ExprNodeUtil.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 namespace TableExprNodeUtil {
@@ -67,7 +69,7 @@ std::vector<Table> getNodeTables(TableExprNodeRep* node, bool properMain) {
   std::vector<TableExprNodeRep*> allNodes;
   node->flattenTree(allNodes);
   std::vector<Table> tables;
-  std::vector<String> aliases;
+  std::vector<std::string> aliases;
   for (auto nodeP : allNodes) {
     TableExprInfo tabInfo = nodeP->getTableInfo();
     if (!tabInfo.table().isNull()) {

@@ -32,6 +32,8 @@
 #include <casacore/scimath/Functionals/Function.h>
 #include <casacore/scimath/Functionals/FuncExpression.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -127,17 +129,17 @@ class CompiledParam : public Function<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("compiled");
+  virtual const std::string &name() const {
+    static std::string x("compiled");
     return x;
   }
 
   // Set a function. The return will be false (and an error message will be
   // set) if a compilation error occurs
-  bool setFunction(const String &newFunction);
+  bool setFunction(const std::string &newFunction);
 
   // Return the error message of the compilation
-  const String &errorMessage() const { return msg_p; }
+  const std::string &errorMessage() const { return msg_p; }
 
   // Return the expression
   const FuncExpression &function() const;
@@ -146,7 +148,7 @@ class CompiledParam : public Function<T> {
   virtual unsigned int ndim() const { return ndim_p; }
 
   // Returns the text of the function string
-  const String &getText() const { return text_p; }
+  const std::string &getText() const { return text_p; }
 
   // Returns the function pointer (for debugging)
   const FuncExpression *getFunctionPtr() const { return functionPtr_p; }
@@ -156,9 +158,9 @@ class CompiledParam : public Function<T> {
   //  Number of dimensions of underlying function
   unsigned int ndim_p;
   // Possible error message
-  String msg_p;
+  std::string msg_p;
   // Input text string
-  String text_p;
+  std::string text_p;
 
   // Pointer to function
   FuncExpression *functionPtr_p;

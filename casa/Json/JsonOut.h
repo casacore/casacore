@@ -34,6 +34,7 @@
 #include <casacore/casa/vector.h>
 #include <iostream>
 #include <fstream>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -90,7 +91,7 @@ class ValueHolder;
 // jout.write ("Version", 1);
 // jout.write ("DataType", "float");
 // jout.write ("Axis", latticeConcat_p.axis());
-// jout.write ("Images", Array<String>(latticeNames));
+// jout.write ("Images", Array<std::string>(latticeNames));
 // // End the JSON struct.
 // jout.end();
 // </srcblock>
@@ -111,7 +112,7 @@ class JsonOut {
   JsonOut();
 
   // Create the file with the given name using an ofstream object.
-  JsonOut(const String& name);
+  JsonOut(const std::string& name);
 
   // Create the object using the given ostream object.
   JsonOut(std::ostream& os);
@@ -124,8 +125,8 @@ class JsonOut {
   // It is possible to define the comment delimiters
   // (e.g., / * and * /  or  // and empty).
   // If commentStart is empty, possible comments are ignored.
-  void start(const String& commentStart = String(), const String& commentEnd = String(),
-             const String& indent = "  ");
+  void start(const std::string& commentStart = std::string(), const std::string& commentEnd = std::string(),
+             const std::string& indent = "  ");
 
   // End a structure by clearing the indentation and writing a }.
   // It checks if inside a JSON structure.
@@ -134,7 +135,7 @@ class JsonOut {
   // Start a nested structure; i.e., a field with a structured value.
   // It writes the name and opening brace and increments the indentation.
   // If supported, the comment is written on a line preceeding the key line.
-  void startNested(const String& name, const String& comment = String());
+  void startNested(const std::string& name, const std::string& comment = std::string());
 
   // End a nested structure.
   // It decrements the indentation and writes the closing brace.
@@ -147,11 +148,11 @@ class JsonOut {
   // If supported, the comment is written on a line preceeding the
   // 'key:value' line.
   template <typename T>
-  void write(const String& name, T value, const String& comment = String());
+  void write(const std::string& name, T value, const std::string& comment = std::string());
 
   // Write a comment on a separate line.
   // If comments are not supported, an empty line is written.
-  void writeComment(const String& comment);
+  void writeComment(const std::string& comment);
 
   // Write a null value.
   void putNull();
@@ -171,7 +172,7 @@ class JsonOut {
   void put(const Complex& value);
   void put(const DComplex& value);
   void put(const char* value);
-  void put(const String& value);
+  void put(const std::string& value);
   // </group>
 
   // Put a line defining an array value. Multi-dim arrays are written as
@@ -180,13 +181,13 @@ class JsonOut {
   // but for string values a line per value is used.
   // <br>These functions are meant for internal use by the 'write' function.
   template <typename T>
-  void putArray(const Array<T>& value, const String& indent, bool firstLine);
-  void putArray(const Array<String>& value, const String& indent, bool firstLine);
+  void putArray(const Array<T>& value, const std::string& indent, bool firstLine);
+  void putArray(const Array<std::string>& value, const std::string& indent, bool firstLine);
   template <typename T>
-  void putArray(const Array<T>& value, const String& indent, bool firstLine, bool valueEndl);
+  void putArray(const Array<T>& value, const std::string& indent, bool firstLine, bool valueEndl);
 
   // Escape special characters (including control characters) in a string.
-  static String escapeString(const String& in);
+  static std::string escapeString(const std::string& in);
 
  private:
   // Copy constructor cannot be used.
@@ -196,19 +197,19 @@ class JsonOut {
   JsonOut& operator=(const JsonOut& other);
 
   // Write the name.
-  void putName(const String& name);
+  void putName(const std::string& name);
 
   // General function to write a key and value.
   // Specializations exist for particular data types.
   template <typename T>
-  void writeKV(const String& name, T value);
+  void writeKV(const std::string& name, T value);
 
   // Write a key and array value.
   template <typename T>
-  void writeKV(const String& name, const Array<T>& value);
+  void writeKV(const std::string& name, const Array<T>& value);
 
   // Write a key and valueholder.
-  void writeKV(const String& name, const ValueHolder& vh);
+  void writeKV(const std::string& name, const ValueHolder& vh);
 
   // Put a Record which is written as a {} structure.
   // The Record can be nested.
@@ -217,16 +218,16 @@ class JsonOut {
   // Get the indentation after a name.
   // It indents with the length of the name (including quotes and colon)
   // with a maximum of 20 spaces.
-  String indentValue(const std::string& indent, const std::string& name) const;
+  std::string indentValue(const std::string& indent, const std::string& name) const;
 
   // # Data fields.
   std::ofstream itsFile;
   std::ostream& itsStream;
-  String itsIndent;
-  String itsIndentStep;
+  std::string itsIndent;
+  std::string itsIndentStep;
   int itsLevel;
-  String itsCommentStart;
-  String itsCommentEnd;
+  std::string itsCommentStart;
+  std::string itsCommentEnd;
   vector<bool> itsFirstName;
 };
 

@@ -30,6 +30,7 @@
 #include <casacore/lattices/Lattices/TiledShape.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -40,7 +41,6 @@ template <class T>
 class Quantum;
 class CoordinateSystem;
 class Coordinate;
-class String;
 class IPosition;
 class LogIO;
 class AxesSpecifier;
@@ -86,13 +86,13 @@ class ImageUtilities {
   // applied.
   //  <group>
   template <class T>
-  static void openImage(std::unique_ptr<ImageInterface<T>>& image, const String& fileName);
+  static void openImage(std::unique_ptr<ImageInterface<T>>& image, const std::string& fileName);
 
   template <class T>
-  static void openImage(ImageInterface<T>*& image, const String& fileName);
+  static void openImage(ImageInterface<T>*& image, const std::string& fileName);
 
   template <class T>
-  static std::shared_ptr<ImageInterface<T>> openImage(const String& fileName);
+  static std::shared_ptr<ImageInterface<T>> openImage(const std::string& fileName);
   //  </group>
 
   // Copy MiscInfo, ImageInfo, brightness unit and logger (history) from in to out
@@ -102,8 +102,8 @@ class ImageUtilities {
 
   // Copy a mask from one image to another
   template <typename T, typename U>
-  static void copyMask(ImageInterface<T>& out, const ImageInterface<U>& in, const String& maskOut,
-                       const String& maskIn, AxesSpecifier axesSpecifier);
+  static void copyMask(ImageInterface<T>& out, const ImageInterface<U>& in, const std::string& maskOut,
+                       const std::string& maskIn, AxesSpecifier axesSpecifier);
 
   // Copy the attributes from one image to another.
   static void copyAttributes(ImageAttrHandler& out, ImageAttrHandler& in);
@@ -113,8 +113,8 @@ class ImageUtilities {
   // If the outfile string is empty, the new image is a TempImage.
   template <typename T>
   static void addDegenerateAxes(LogIO& os, std::unique_ptr<ImageInterface<T>>& outImage,
-                                const ImageInterface<T>& inImage, const String& outFile,
-                                bool direction, bool spectral, const String& stokes, bool linear,
+                                const ImageInterface<T>& inImage, const std::string& outFile,
+                                bool direction, bool spectral, const std::string& stokes, bool linear,
                                 bool tabular, bool overwrite, bool silent = false);
 
   // Function to bin up (average data) one axis of an N-D MaskedArray. The interface
@@ -141,7 +141,7 @@ class ImageUtilities {
   // element is returned as "?"    Returns <src>false</src> if the lengths of
   // <<src>blc</src> and <src>trc</src> are not equal to the number of pixel axes
   // in the coordinate system.
-  static bool pixToWorld(Vector<String>& sWorld, const CoordinateSystem& cSys, const int& pixelAxis,
+  static bool pixToWorld(Vector<std::string>& sWorld, const CoordinateSystem& cSys, const int& pixelAxis,
                          const Vector<int>& cursorAxes, const IPosition& blc, const IPosition& trc,
                          const Vector<double>& pixels, const int& prec,
                          const bool usePrecForMixed = false);
@@ -149,19 +149,19 @@ class ImageUtilities {
   // Convert long axis names "Right Ascension", "Declination", "Frequency" and
   // "Velocity" to "RA", "Dec", "Freq", "Vel" respectively.  Unknown strings
   // are returned as given.
-  static String shortAxisName(const String& axisName);
+  static std::string shortAxisName(const std::string& axisName);
 
   // write the specified image and add the specified pixels to it.
   // Currently no checks are done to ensure the pixel array size and
   // mapShape are compatible; the caller is responsible for this check.
   static void writeImage(const TiledShape& mapShape, const CoordinateSystem& coordinateInfo,
-                         const String& imageName, const Array<float>& pixels, LogIO& log,
+                         const std::string& imageName, const Array<float>& pixels, LogIO& log,
                          const Array<bool>& pixelMask = Array<bool>());
 
   static GaussianBeam makeFakeBeam(LogIO& logIO, const CoordinateSystem& csys,
                                    bool suppressWarnings = false);
 
-  static void getUnitAndDoppler(String& xUnit, String& doppler, const unsigned int axis,
+  static void getUnitAndDoppler(std::string& xUnit, std::string& doppler, const unsigned int axis,
                                 const CoordinateSystem& csys);
 };
 

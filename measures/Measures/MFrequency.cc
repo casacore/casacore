@@ -30,6 +30,8 @@
 #include <casacore/measures/Measures/MCDoppler.h>
 #include <casacore/measures/Measures/MeasConvert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -65,10 +67,10 @@ MFrequency::~MFrequency() {}
 
 // # Member functions
 
-const String &MFrequency::tellMe() const { return MFrequency::showMe(); }
+const std::string &MFrequency::tellMe() const { return MFrequency::showMe(); }
 
-const String &MFrequency::showMe() {
-  static const String name("Frequency");
+const std::string &MFrequency::showMe() {
+  static const std::string name("Frequency");
   return name;
 }
 
@@ -90,24 +92,24 @@ MFrequency::Types MFrequency::castType(unsigned int tp) {
   return static_cast<MFrequency::Types>(tp);
 }
 
-const String &MFrequency::showType(MFrequency::Types tp) {
-  static const String tname[MFrequency::N_Types] = {"REST", "LSRK",    "LSRD",   "BARY", "GEO",
+const std::string &MFrequency::showType(MFrequency::Types tp) {
+  static const std::string tname[MFrequency::N_Types] = {"REST", "LSRK",    "LSRD",   "BARY", "GEO",
                                                     "TOPO", "GALACTO", "LGROUP", "CMB"};
-  static const String ename[MFrequency::N_Other - MFrequency::EXTRA] = {"Undefined"};
+  static const std::string ename[MFrequency::N_Other - MFrequency::EXTRA] = {"Undefined"};
 
   MFrequency::checkMyTypes();
   if ((tp & MFrequency::EXTRA) == 0) return tname[tp];
   return ename[tp & ~MFrequency::EXTRA];
 }
 
-const String &MFrequency::showType(unsigned int tp) {
+const std::string &MFrequency::showType(unsigned int tp) {
   return MFrequency::showType(MFrequency::castType(tp));
 }
 
-const String *MFrequency::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
+const std::string *MFrequency::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 10;
   static const int N_extra = 1;
-  static const String tname[N_name] = {"REST", "LSRK",    "LSRD",   "BARY", "GEO",
+  static const std::string tname[N_name] = {"REST", "LSRK",    "LSRD",   "BARY", "GEO",
                                        "TOPO", "GALACTO", "LGROUP", "CMB",  "Undefined"};
 
   static const unsigned int oname[N_name] = {
@@ -122,14 +124,14 @@ const String *MFrequency::allMyTypes(int &nall, int &nextra, const unsigned int 
   return tname;
 }
 
-const String *MFrequency::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *MFrequency::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
   return MFrequency::allMyTypes(nall, nextra, typ);
 }
 
-bool MFrequency::getType(MFrequency::Types &tp, const String &in) {
+bool MFrequency::getType(MFrequency::Types &tp, const std::string &in) {
   const unsigned int *oname;
   int nall, nex;
-  const String *tname = MFrequency::allMyTypes(nall, nex, oname);
+  const std::string *tname = MFrequency::allMyTypes(nall, nex, oname);
 
   int i = Measure::giveMe(in, nall, tname);
 
@@ -140,7 +142,7 @@ bool MFrequency::getType(MFrequency::Types &tp, const String &in) {
   return true;
 }
 
-MFrequency::Types MFrequency::typeFromString(const String &in) {
+MFrequency::Types MFrequency::typeFromString(const std::string &in) {
   MFrequency::Types tp;
   ThrowIf(!getType(tp, in), in + " is not a recognized type identifier");
   return tp;
@@ -154,7 +156,7 @@ void MFrequency::checkMyTypes() {
     first = false;
     int nall, nex;
     const unsigned int *typ;
-    const String *const tps = MFrequency::allMyTypes(nall, nex, typ);
+    const std::string *const tps = MFrequency::allMyTypes(nall, nex, typ);
     MFrequency::Types tp;
     for (int i = 0; i < nall; i++) {
       AlwaysAssert(MFrequency::getType(tp, MFrequency::showType(typ[i])) && tp == int(typ[i]) &&
@@ -167,7 +169,7 @@ void MFrequency::checkMyTypes() {
   }
 }
 
-bool MFrequency::giveMe(MFrequency::Ref &mr, const String &in) {
+bool MFrequency::giveMe(MFrequency::Ref &mr, const std::string &in) {
   MFrequency::Types tp;
   if (MFrequency::getType(tp, in))
     mr = MFrequency::Ref(tp);
@@ -184,7 +186,7 @@ bool MFrequency::setOffset(const Measure &in) {
   return true;
 }
 
-bool MFrequency::setRefString(const String &in) {
+bool MFrequency::setRefString(const std::string &in) {
   MFrequency::Types tp;
   if (MFrequency::getType(tp, in)) {
     ref.setType(tp);
@@ -194,11 +196,11 @@ bool MFrequency::setRefString(const String &in) {
   return false;
 }
 
-const String &MFrequency::getDefaultType() const {
+const std::string &MFrequency::getDefaultType() const {
   return MFrequency::showType(MFrequency::DEFAULT);
 }
 
-String MFrequency::getRefString() const { return MFrequency::showType(ref.getType()); }
+std::string MFrequency::getRefString() const { return MFrequency::showType(ref.getType()); }
 
 Quantity MFrequency::get(const Unit &un) const { return data.get(un); }
 

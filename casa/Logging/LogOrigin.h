@@ -31,6 +31,8 @@
 #include <casacore/casa/System/ObjectID.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 struct SourceLocation;
@@ -97,21 +99,21 @@ class LogOrigin {
   // Use this constructor if the log message origination is from a
   // global function. Normally <src>where</src> is provided using
   // the <src>WHERE</src> macro.
-  LogOrigin(const String &globalFunctionName);
-  LogOrigin(const String &globalFunctionName, const SourceLocation &where);
+  LogOrigin(const std::string &globalFunctionName);
+  LogOrigin(const std::string &globalFunctionName, const SourceLocation &where);
 
   // Use this constructor if the log message origination is from a
   // class member function. Normally <src>where</src> is provided using
   // the <src>WHERE</src> macro.
-  LogOrigin(const String &className, const String &memberFuncName);
-  LogOrigin(const String &className, const String &memberFuncName, const SourceLocation &where);
+  LogOrigin(const std::string &className, const std::string &memberFuncName);
+  LogOrigin(const std::string &className, const std::string &memberFuncName, const SourceLocation &where);
 
   // Use this constructor if the log message origination is from a
   // distributed object (don't worry if you don't know what this
   // means). Normally <src>where</src> is provided using the
   // <src>WHERE</src> macro.
-  LogOrigin(const String &className, const String &memberFuncName, const ObjectID &id);
-  LogOrigin(const String &className, const String &memberFuncName, const ObjectID &id,
+  LogOrigin(const std::string &className, const std::string &memberFuncName, const ObjectID &id);
+  LogOrigin(const std::string &className, const std::string &memberFuncName, const ObjectID &id,
             const SourceLocation &where);
 
   // Make <src>this</src> LogOrigin a copy of <src>other</src>.
@@ -130,14 +132,14 @@ class LogOrigin {
   // where.function("anotherFunc").line(__LINE__);
   // </srcBlock>
   // <group>
-  const String &taskName() const;
-  LogOrigin &taskName(const String &funcName);
+  const std::string &taskName() const;
+  LogOrigin &taskName(const std::string &funcName);
 
-  const String &functionName() const;
-  LogOrigin &functionName(const String &funcName);
+  const std::string &functionName() const;
+  LogOrigin &functionName(const std::string &funcName);
 
-  const String &className() const;
-  LogOrigin &className(const String &className);
+  const std::string &className() const;
+  LogOrigin &className(const std::string &className);
 
   const ObjectID &objectID() const;
   LogOrigin &objectID(const ObjectID &id);
@@ -145,8 +147,8 @@ class LogOrigin {
   unsigned int line() const;
   LogOrigin &line(unsigned int which);
 
-  const String &fileName() const;
-  LogOrigin &fileName(const String &fileName);
+  const std::string &fileName() const;
+  LogOrigin &fileName(const std::string &fileName);
   // </group>
 
   // Set the file name and line number at the same time. Normally
@@ -155,29 +157,29 @@ class LogOrigin {
 
   // Returns <src>class\::function</src> for a member function, or
   // <src>\::function</src> for a global function.
-  String fullName() const;
+  std::string fullName() const;
 
   // Turn the entire origin into a String.
-  String toString() const;
+  std::string toString() const;
 
   // Turns the entire origin except for the ObjectID into a String. The
   // ObjectID can be turned into a string vie ObjectID::toString.
-  String location() const;
+  std::string location() const;
 
   // Return true if the line number and file name are not set.
   bool isUnset() const;
 
  private:
-  String task_p;
-  String function_p;
-  String class_p;
+  std::string task_p;
+  std::string function_p;
+  std::string class_p;
   ObjectID id_p = true;
   unsigned int line_p = 0;
-  String file_p;
-  String node_p;
+  std::string file_p;
+  std::string node_p;
 
   // Return a String with the MPI rank
-  String getNode();
+  std::string getNode();
 
   // Provide common implementation for copy constructor and
   // assignment operator.

@@ -32,10 +32,11 @@
 #include <casacore/casa/iosfwd.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // forward declarations:
-class String;
 
 // <reviewed reviewer="" date="" tests="tHistAcc" demos="">
 
@@ -171,7 +172,7 @@ class HistAcc {
 
   // Print histogram.
   // <group>
-  void printHistogram(ostream&, const String& caption);
+  void printHistogram(ostream&, const std::string& caption);
   // </group>
 
  private:

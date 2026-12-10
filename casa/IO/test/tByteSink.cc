@@ -33,6 +33,8 @@
 #include <casacore/casa/OS/Path.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 const int nrOfTests = 1;
 
 int main() {
@@ -50,7 +52,7 @@ int main() {
     DComplex testDComplex(2.5, 3.8);
     char testChar = 'A';
     unsigned char testuChar = 'B';
-    String testString("This is a teststring");
+    std::string testString("This is a teststring");
 
     auto regularFileIO = std::make_shared<RegularFileIO>(Path("tByteSink_tmp.dat"), ByteIO::New);
     auto canonicalIO = std::make_shared<CanonicalIO>(regularFileIO);
@@ -103,7 +105,7 @@ int main() {
     DComplex testDComplex;
     char testChar;
     unsigned char testuChar;
-    String testString;
+    std::string testString;
 
     auto regularFileIO = std::make_shared<RegularFileIO>(Path("tByteSink_tmp.dat"));
     auto canonicalIO = std::make_shared<CanonicalIO>(regularFileIO);

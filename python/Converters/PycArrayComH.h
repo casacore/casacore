@@ -64,16 +64,16 @@ struct ArrayCopy<DComplex> {
 };
 
 template <>
-struct ArrayCopy<String> {
-  static void toPy(void* to, const String* from, size_t nr);
-  static void fromPy(String* to, const void* from, size_t nr);
-  static Array<String> toArray(const IPosition& shape, void* data, bool copy);
+struct ArrayCopy<std::string> {
+  static void toPy(void* to, const std::string* from, size_t nr);
+  static void fromPy(std::string* to, const void* from, size_t nr);
+  static Array<std::string> toArray(const IPosition& shape, void* data, bool copy);
 };
 // </group>
 
-Array<String> ArrayCopyStr_toArray(const IPosition& shape, void* data, size_t slen);
+Array<std::string> ArrayCopyStr_toArray(const IPosition& shape, void* data, size_t slen);
 
-Array<String> ArrayCopyUnicode_toArray(const IPosition& shape, void* data, size_t slen);
+Array<std::string> ArrayCopyUnicode_toArray(const IPosition& shape, void* data, size_t slen);
 
 // Convert a Casacore array to a Python array object.
 template <typename T>

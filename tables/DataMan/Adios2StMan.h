@@ -69,22 +69,22 @@ class Adios2StMan : public DataManager {
   virtual ~Adios2StMan();
 
   virtual DataManager *clone() const;
-  virtual String dataManagerType() const;
-  void setDataManagerName(const String &aName);
-  virtual String dataManagerName() const;
+  virtual std::string dataManagerType() const;
+  void setDataManagerName(const std::string &aName);
+  virtual std::string dataManagerName() const;
   virtual void create64(rownr_t aNrRows);
   virtual rownr_t open64(rownr_t aRowNr, AipsIO &ios);
   virtual rownr_t resync64(rownr_t aRowNr);
   virtual bool flush(AipsIO &, bool doFsync);
-  virtual DataManagerColumn *makeScalarColumn(const String &aName, int aDataType,
-                                              const String &aDataTypeID);
-  virtual DataManagerColumn *makeDirArrColumn(const String &aName, int aDataType,
-                                              const String &aDataTypeID);
-  virtual DataManagerColumn *makeIndArrColumn(const String &aName, int aDataType,
-                                              const String &aDataTypeID);
+  virtual DataManagerColumn *makeScalarColumn(const std::string &aName, int aDataType,
+                                              const std::string &aDataTypeID);
+  virtual DataManagerColumn *makeDirArrColumn(const std::string &aName, int aDataType,
+                                              const std::string &aDataTypeID);
+  virtual DataManagerColumn *makeIndArrColumn(const std::string &aName, int aDataType,
+                                              const std::string &aDataTypeID);
   virtual void deleteManager();
   virtual void addRow64(rownr_t aNrRows);
-  static DataManager *makeObject(const String &aDataManType, const Record &spec);
+  static DataManager *makeObject(const std::string &aDataManType, const Record &spec);
   Record dataManagerSpec() const;
   rownr_t getNrRows();
 

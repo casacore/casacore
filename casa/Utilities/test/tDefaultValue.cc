@@ -34,8 +34,10 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // a bogus test case of a specializtion for Strings
-static void defaultValue(String& val) { val = "defaultval"; }
+static void defaultValue(std::string& val) { val = "defaultval"; }
 
 int main() {
   try {
@@ -52,9 +54,9 @@ int main() {
     AlwaysAssert(foo2 == 0.0f, AipsError);
 
     // test specializations
-    String foo3;
+    std::string foo3;
     defaultValue(foo3);
-    AlwaysAssert(foo3 == String("defaultval"), AipsError);
+    AlwaysAssert(foo3 == std::string("defaultval"), AipsError);
 
   } catch (std::exception& x) {
     cout << "\nCaught an exception: " << x.what() << endl;

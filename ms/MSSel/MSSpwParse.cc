@@ -31,6 +31,8 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/ms/MSSel/MSSelectionErrorHandler.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSSpwParse* MSSpwParse::thisMSSParser = nullptr;  // Global pointer to the parser object
@@ -85,7 +87,7 @@ const TableExprNode* MSSpwParse::selectSpwIdsFromIDList(const Vector<int>& SpwId
   int nDDIDRows;
   bool Found;
   TableExprNode condition;
-  const String DATA_DESC_ID = MS::columnName(MS::DATA_DESC_ID), FLAG_COL = MS::columnName(MS::FLAG);
+  const std::string DATA_DESC_ID = MS::columnName(MS::DATA_DESC_ID), FLAG_COL = MS::columnName(MS::FLAG);
 
   nDDIDRows = msDataDescSubTable.nrow();
   mapDDID2SpwID.resize(nDDIDRows);
@@ -148,7 +150,7 @@ const TableExprNode* MSSpwParse::selectSpwIdsFromFreqList(const Vector<float>& f
   int nSpwRows, nDDIDRows;
   bool Found;
   TableExprNode condition;
-  const String DATA_DESC_ID = MS::columnName(MS::DATA_DESC_ID);
+  const std::string DATA_DESC_ID = MS::columnName(MS::DATA_DESC_ID);
 
   nSpwRows = msSpwSubTable.nrow();
   nDDIDRows = msDataDescSubTable.nrow();

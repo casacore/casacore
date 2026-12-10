@@ -46,9 +46,11 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // Remove the dirname from the table name in an error message.
-String removeDir(const String& msg) {
-  String s = msg;
+std::string removeDir(const std::string& msg) {
+  std::string s = msg;
   RegexReplaceAll(s, Regex("/.*/t"), "t");
   return s;
 }

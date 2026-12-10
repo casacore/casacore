@@ -36,11 +36,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSPointing::MSPointing() : hasBeenDestroyed_p(true) {}
 
-MSPointing::MSPointing(const String &tableName, TableOption option)
+MSPointing::MSPointing(const std::string &tableName, TableOption option)
     : MSTable<MSPointingEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -49,7 +51,7 @@ MSPointing::MSPointing(const String &tableName, TableOption option)
                   "table is not a valid MSPointing"));
 }
 
-MSPointing::MSPointing(const String &tableName, const String &tableDescName, TableOption option)
+MSPointing::MSPointing(const std::string &tableName, const std::string &tableDescName, TableOption option)
     : MSTable<MSPointingEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -162,8 +164,8 @@ MSTableMaps MSPointing::initMaps() {
   return maps;
 }
 
-MSPointing MSPointing::referenceCopy(const String &newTableName,
-                                     const Block<String> &writableColumns) const {
+MSPointing MSPointing::referenceCopy(const std::string &newTableName,
+                                     const Block<std::string> &writableColumns) const {
   return MSPointing(MSTable<MSPointingEnums>::referenceCopy(newTableName, writableColumns));
 }
 

@@ -31,6 +31,8 @@
 #include <casacore/tables/TaQL/ExprNode.h>
 #include <casacore/tables/TaQL/ExprNodeSet.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
+
+#include <string>
 // #include <casacore/ms/MeasurementSets/MSSpwColumns.h>
 #include <casacore/ms/MSSel/MSSpwGram.h>
 #include <casacore/ms/MSSel/MSSpwParse.h>
@@ -73,7 +75,7 @@ static int posMSSpwGram = 0;
 
 // # Parse the command.
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-int msSpwGramParseCommand(const MeasurementSet* ms, const String& command) {
+int msSpwGramParseCommand(const MeasurementSet* ms, const std::string& command) {
   try {
     int ret;
     MSSpwGramrestart(MSSpwGramin);
@@ -86,14 +88,14 @@ int msSpwGramParseCommand(const MeasurementSet* ms, const String& command) {
     ret = MSSpwGramparse();  // parse command string
     return ret;
   } catch (MSSelectionSpwError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msSpwGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
   }
 }
 
-int baseMSSpwGramParseCommand(MSSpwParse* parser, const String& command, Vector<int>& selectedIDs,
+int baseMSSpwGramParseCommand(MSSpwParse* parser, const std::string& command, Vector<int>& selectedIDs,
                               Matrix<int>& selectedChans, Vector<int>& selectedDDIDs) {
   try {
     int ret;
@@ -111,7 +113,7 @@ int baseMSSpwGramParseCommand(MSSpwParse* parser, const String& command, Vector<
       throw(MSSelectionSpwParseError("No valid SPW & Chan combination found"));
     return ret;
   } catch (MSSelectionSpwError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msSpwGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
@@ -119,14 +121,14 @@ int baseMSSpwGramParseCommand(MSSpwParse* parser, const String& command, Vector<
 }
 
 int msSpwGramParseCommand(const MSSpectralWindow& spwSubTable, const MSDataDescription& ddSubTable,
-                          const TableExprNode& colAsTEN, const String& command,
+                          const TableExprNode& colAsTEN, const std::string& command,
                           Vector<int>& selectedIDs, Matrix<int>& selectedChans,
                           Vector<int>& selectedDDIDs) {
   MSSpwParse thisParser(spwSubTable, ddSubTable, colAsTEN);
   return baseMSSpwGramParseCommand(&thisParser, command, selectedIDs, selectedChans, selectedDDIDs);
 }
 
-int msSpwGramParseCommand(const MeasurementSet* ms, const String& command, Vector<int>& selectedIDs,
+int msSpwGramParseCommand(const MeasurementSet* ms, const std::string& command, Vector<int>& selectedIDs,
                           Matrix<int>& selectedChans) {
   try {
     int ret;
@@ -144,7 +146,7 @@ int msSpwGramParseCommand(const MeasurementSet* ms, const String& command, Vecto
       throw(MSSelectionSpwParseError("No valie SPW & Chan combination found"));
     return ret;
   } catch (MSSelectionSpwError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msSpwGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
@@ -173,7 +175,7 @@ int msSpwGramInput(char* buf, int max_size) {
 
 void MSSpwGramerror(const char*) {
   throw(MSSelectionSpwParseError("Spw Expression: Parse error at or near '" +
-                                 String(MSSpwGramtext) + "'"));
+                                 std::string(MSSpwGramtext) + "'"));
 }
 
 }  // namespace casacore

@@ -31,6 +31,8 @@
 #include <casacore/ms/MSSel/MSParse.h>
 #include <casacore/casa/Arrays/Matrix.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -91,7 +93,7 @@ class MSUvDistParse : public MSParse {
 
   //    ~MSUvDistParse() {if (node_p) delete node_p;node_p=0x0;}
 
-  const TableExprNode* selectUVRange(const double& startUV, const double& endUV, const String& unit,
+  const TableExprNode* selectUVRange(const double& startUV, const double& endUV, const std::string& unit,
                                      bool doSlow = false);
 
   Vector<bool> selectedUnits() { return meterUnits_p; }

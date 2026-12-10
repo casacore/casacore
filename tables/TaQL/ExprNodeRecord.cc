@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprNodeRecordField::TableExprNodeRecordField(DataType dtype, const Block<int>& fieldNumbers)
@@ -139,7 +141,7 @@ DComplex TableExprNodeRecordField::getDComplex(const TableExprId& id) {
   }
   return getRecord(id).asDComplex(fieldNrs_p[lastEntry_p]);
 }
-String TableExprNodeRecordField::getString(const TableExprId& id) {
+std::string TableExprNodeRecordField::getString(const TableExprId& id) {
   if (id.byData()) {
     return id.data().getString(fieldNrs_p);
   }
@@ -269,11 +271,11 @@ MArray<DComplex> TableExprNodeRecordFieldArray::getArrayDComplex(const TableExpr
   return MArray<DComplex>(getRecord(id).toArrayDComplex(fieldNrs_p[lastEntry_p]));
 }
 
-MArray<String> TableExprNodeRecordFieldArray::getArrayString(const TableExprId& id) {
+MArray<std::string> TableExprNodeRecordFieldArray::getArrayString(const TableExprId& id) {
   if (id.byData()) {
-    return MArray<String>(id.data().getArrayString(fieldNrs_p));
+    return MArray<std::string>(id.data().getArrayString(fieldNrs_p));
   }
-  return MArray<String>(getRecord(id).asArrayString(fieldNrs_p[lastEntry_p]));
+  return MArray<std::string>(getRecord(id).asArrayString(fieldNrs_p[lastEntry_p]));
 }
 
 const RecordInterface& TableExprNodeRecordFieldArray::getRecord(const TableExprId& id) const {

@@ -41,6 +41,8 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {
 
 // Define the constants as used in the Column classes.
@@ -56,11 +58,11 @@ class LofarStMan final : public DataManager {
  public:
   // Create a Lofar storage manager with the given name.
   // If no name is used, it is set to "LofarStMan"
-  explicit LofarStMan(const String& dataManagerName = "LofarStMan");
+  explicit LofarStMan(const std::string& dataManagerName = "LofarStMan");
 
   // Create a Lofar storage manager with the given name.
   // The specifications are part of the record (as created by dataManagerSpec).
-  LofarStMan(const String& dataManagerName, const Record& spec);
+  LofarStMan(const std::string& dataManagerName, const Record& spec);
 
   ~LofarStMan() override;
 
@@ -68,10 +70,10 @@ class LofarStMan final : public DataManager {
   DataManager* clone() const override;
 
   // Get the type name of the data manager (i.e. LofarStMan).
-  String dataManagerType() const override;
+  std::string dataManagerType() const override;
 
   // Get the name given to the storage manager (in the constructor).
-  String dataManagerName() const override;
+  std::string dataManagerName() const override;
 
   // Record a record containing data manager specifications.
   Record dataManagerSpec() const override;
@@ -94,7 +96,7 @@ class LofarStMan final : public DataManager {
   // Make the object from the type name string.
   // This function gets registered in the DataManager "constructor" map.
   // The caller has to delete the object.
-  static DataManager* makeObject(const String& aDataManType, const Record& spec);
+  static DataManager* makeObject(const std::string& aDataManType, const Record& spec);
 
   // Register the class name and the static makeObject "constructor".
   // This will make the engine known to the table system.
@@ -164,19 +166,19 @@ class LofarStMan final : public DataManager {
   // The caller has to delete the newly created object.
   // <group>
   // Create a scalar column.
-  DataManagerColumn* makeScalarColumn(const String& aName, int aDataType,
-                                      const String& aDataTypeID) override;
+  DataManagerColumn* makeScalarColumn(const std::string& aName, int aDataType,
+                                      const std::string& aDataTypeID) override;
   // Create a direct array column.
-  DataManagerColumn* makeDirArrColumn(const String& aName, int aDataType,
-                                      const String& aDataTypeID) override;
+  DataManagerColumn* makeDirArrColumn(const std::string& aName, int aDataType,
+                                      const std::string& aDataTypeID) override;
   // Create an indirect array column.
-  DataManagerColumn* makeIndArrColumn(const String& aName, int aDataType,
-                                      const String& aDataTypeID) override;
+  DataManagerColumn* makeIndArrColumn(const std::string& aName, int aDataType,
+                                      const std::string& aDataTypeID) override;
   // </group>
 
   // # Declare member variables.
   //  Name of data manager.
-  String itsDataManName;
+  std::string itsDataManName;
   // The column objects.
   vector<LofarColumn*> itsColumns;
 };
@@ -427,9 +429,9 @@ IPosition FlagCatColumn::shape(unsigned int) {
   throw DataManError("LofarStMan: no data in column FLAG_CATEGORY");
 }
 
-LofarStMan::LofarStMan(const String& dataManName) : DataManager(), itsDataManName(dataManName) {}
+LofarStMan::LofarStMan(const std::string& dataManName) : DataManager(), itsDataManName(dataManName) {}
 
-LofarStMan::LofarStMan(const String& dataManName, const Record&)
+LofarStMan::LofarStMan(const std::string& dataManName, const Record&)
     : DataManager(), itsDataManName(dataManName) {}
 
 LofarStMan::LofarStMan(const LofarStMan& that)
@@ -443,13 +445,13 @@ LofarStMan::~LofarStMan() {
 
 DataManager* LofarStMan::clone() const { return new LofarStMan(*this); }
 
-String LofarStMan::dataManagerType() const { return "LofarStMan"; }
+std::string LofarStMan::dataManagerType() const { return "LofarStMan"; }
 
-String LofarStMan::dataManagerName() const { return itsDataManName; }
+std::string LofarStMan::dataManagerName() const { return itsDataManName; }
 
 Record LofarStMan::dataManagerSpec() const { return Record(); }
 
-DataManagerColumn* LofarStMan::makeScalarColumn(const String& name, int dtype, const String&) {
+DataManagerColumn* LofarStMan::makeScalarColumn(const std::string& name, int dtype, const std::string&) {
   LofarColumn* col;
   if (name == "TIME" || name == "TIME_CENTROID") {
     col = new TimeColumn(this, dtype);
@@ -468,12 +470,12 @@ DataManagerColumn* LofarStMan::makeScalarColumn(const String& name, int dtype, c
   return col;
 }
 
-DataManagerColumn* LofarStMan::makeDirArrColumn(const String& name, int dataType,
-                                                const String& dataTypeId) {
+DataManagerColumn* LofarStMan::makeDirArrColumn(const std::string& name, int dataType,
+                                                const std::string& dataTypeId) {
   return makeIndArrColumn(name, dataType, dataTypeId);
 }
 
-DataManagerColumn* LofarStMan::makeIndArrColumn(const String& name, int dtype, const String&) {
+DataManagerColumn* LofarStMan::makeIndArrColumn(const std::string& name, int dtype, const std::string&) {
   LofarColumn* col;
   if (name == "UVW") {
     col = new UvwColumn(this, dtype);
@@ -496,7 +498,7 @@ DataManagerColumn* LofarStMan::makeIndArrColumn(const String& name, int dtype, c
   return col;
 }
 
-DataManager* LofarStMan::makeObject(const String& group, const Record& spec) {
+DataManager* LofarStMan::makeObject(const std::string& group, const Record& spec) {
   // This function is called when reading a table back.
   return new LofarStMan(group, spec);
 }
@@ -600,7 +602,7 @@ void readTable() {
   AlwaysAssertExit(ntime * nbasel == nrow);
   AlwaysAssertExit(!tab.canAddRow());
   AlwaysAssertExit(!tab.canRemoveRow());
-  AlwaysAssertExit(tab.canRemoveColumn(Vector<String>(1, "DATA")));
+  AlwaysAssertExit(tab.canRemoveColumn(Vector<std::string>(1, "DATA")));
   // Create objects for all mandatory MS columns.
   ArrayColumn<Complex> dataCol(tab, "DATA");
   ArrayColumn<float> weightCol(tab, "WEIGHT");

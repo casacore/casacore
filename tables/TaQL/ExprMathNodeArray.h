@@ -30,6 +30,8 @@
 #include <casacore/tables/TaQL/ExprNodeArray.h>
 #include <casacore/casa/Arrays/Array.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -181,7 +183,7 @@ class TableExprNodeArrayPlusString : public TableExprNodeArrayPlus {
  public:
   TableExprNodeArrayPlusString(const TableExprNodeRep&);
   ~TableExprNodeArrayPlusString();
-  MArray<String> getArrayString(const TableExprId& id);
+  MArray<std::string> getArrayString(const TableExprId& id);
 };
 
 // <summary>

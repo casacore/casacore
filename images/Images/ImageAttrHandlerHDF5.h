@@ -32,6 +32,7 @@
 #include <casacore/images/Images/ImageAttrGroupHDF5.h>
 #include <casacore/casa/HDF5/HDF5Group.h>
 #include <map>
+#include <string>
 
 namespace casacore {
 
@@ -74,7 +75,7 @@ namespace casacore {
 //   // Get access to attibute handler LOFAR_SOURCE.
 //   ImageExtrAttr& = myimage.attrHandler ("LOFAR_SOURCE");
 //   // Get the data for some field.
-//   Vector<String> names = ImageExtrAttr->getString("NAME");
+//   Vector<std::string> names = ImageExtrAttr->getString("NAME");
 // </srcblock>
 // </example>
 //
@@ -109,25 +110,25 @@ class ImageAttrHandlerHDF5 : public ImageAttrHandler {
   virtual void flush();
 
   // Test if the given attribute group is present.
-  virtual bool hasGroup(const String& name);
+  virtual bool hasGroup(const std::string& name);
 
   // Get all attribute group names.
-  virtual Vector<String> groupNames() const;
+  virtual Vector<std::string> groupNames() const;
 
   // Get access to a group.
-  virtual ImageAttrGroup& openGroup(const String& groupName);
+  virtual ImageAttrGroup& openGroup(const std::string& groupName);
 
   // Create an attribute group with the given name.
-  virtual ImageAttrGroup& createGroup(const String& groupName);
+  virtual ImageAttrGroup& createGroup(const std::string& groupName);
 
   // Close the group with the given name. It will flush its attributes.
   // Nothing is done if it is not open.
-  virtual void closeGroup(const String& groupName);
+  virtual void closeGroup(const std::string& groupName);
 
  private:
   bool itsCanWrite;                                  // # writable?
   std::shared_ptr<HDF5Group> itsGroup;               // # HDF5 group to add to
-  std::map<String, ImageAttrGroupHDF5> itsGroupMap;  // # attribute groups
+  std::map<std::string, ImageAttrGroupHDF5> itsGroupMap;  // # attribute groups
 };
 
 }  // namespace casacore

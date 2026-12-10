@@ -30,17 +30,19 @@
 #include <casacore/tables/DataMan/VACEngine.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
-VACEngine<T>::VACEngine(const String& sourceColumnName) : sourceName_p(sourceColumnName) {}
+VACEngine<T>::VACEngine(const std::string& sourceColumnName) : sourceName_p(sourceColumnName) {}
 
 template <class T>
 VACEngine<T>::VACEngine(const VACEngine<T>& that)
     : VirtualColumnEngine(), VirtualArrayColumn<T>(), sourceName_p(that.sourceName_p) {}
 
 template <class T>
-String VACEngine<T>::dataManagerType() const {
+std::string VACEngine<T>::dataManagerType() const {
   return dataTypeId() + "VACEngine";
 }
 
@@ -51,13 +53,13 @@ bool VACEngine<T>::isWritable() const {
 }
 
 template <class T>
-DataManagerColumn* VACEngine<T>::makeDirArrColumn(const String& columnName, int dataType,
-                                                  const String& dataTypeId) {
+DataManagerColumn* VACEngine<T>::makeDirArrColumn(const std::string& columnName, int dataType,
+                                                  const std::string& dataTypeId) {
   return makeIndArrColumn(columnName, dataType, dataTypeId);
 }
 
 template <class T>
-DataManagerColumn* VACEngine<T>::makeIndArrColumn(const String& columnName, int, const String&) {
+DataManagerColumn* VACEngine<T>::makeIndArrColumn(const std::string& columnName, int, const std::string&) {
   if (sourceName_p.empty()) {
     sourceName_p = columnName;
   } else {

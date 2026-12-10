@@ -35,6 +35,8 @@
 #include <casacore/images/Images/ImageExprParse.h>  // needed for bison actions
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
 // # Bison defines WHERE, which is also defined in LogOrigin.h (which
@@ -85,7 +87,7 @@ class ImageExprGramState {
 };
 
 // # Parse the command.
-int imageExprGramParseCommand(const String& command) {
+int imageExprGramParseCommand(const std::string& command) {
   // Save current state for re-entrancy.
   int sav_yy_start = yy_start;
   const char* savStrpImageExprGram = strpImageExprGram;
@@ -124,11 +126,11 @@ int imageExprGramInput(char* buf, int max_size) {
 }
 
 void ImageExprGramerror(const char*) {
-  throw(AipsError("Image Expression: Parse error at or near '" + String(ImageExprGramtext) + "'"));
+  throw(AipsError("Image Expression: Parse error at or near '" + std::string(ImageExprGramtext) + "'"));
 }
 
-String imageExprGramRemoveEscapes(const String& in) {
-  String out;
+std::string imageExprGramRemoveEscapes(const std::string& in) {
+  std::string out;
   int leng = in.length();
   for (int i = 0; i < leng; i++) {
     if (in[i] == '\\') {
@@ -139,11 +141,11 @@ String imageExprGramRemoveEscapes(const String& in) {
   return out;
 }
 
-String imageExprGramRemoveQuotes(const String& in) {
+std::string imageExprGramRemoveQuotes(const std::string& in) {
   // # A string is formed as "..."'...''...' etc.
   // # All ... parts will be extracted and concatenated into an output string.
-  String out;
-  String str = in;
+  std::string out;
+  std::string str = in;
   int leng = str.length();
   int pos = 0;
   while (pos < leng) {

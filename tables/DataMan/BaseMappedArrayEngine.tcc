@@ -35,6 +35,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class VirtualType, class StoredType>
@@ -49,7 +51,7 @@ BaseMappedArrayEngine<VirtualType, StoredType>::BaseMappedArrayEngine()
 
 template <class VirtualType, class StoredType>
 BaseMappedArrayEngine<VirtualType, StoredType>::BaseMappedArrayEngine(
-    const String& virtualColumnName, const String& storedColumnName)
+    const std::string& virtualColumnName, const std::string& storedColumnName)
     : virtualName_p(virtualColumnName),
       storedName_p(storedColumnName),
       isWritable_p(true),
@@ -97,7 +99,7 @@ bool BaseMappedArrayEngine<VirtualType, StoredType>::isWritable() const {
 // This merely checks if the virtual column name matches.
 template <class VirtualType, class StoredType>
 DataManagerColumn* BaseMappedArrayEngine<VirtualType, StoredType>::makeIndArrColumn(
-    const String& columnName, int, const String&) {
+    const std::string& columnName, int, const std::string&) {
   // # Check if the column name matches the virtual column name.
   // # The virtual name is only filled in case of creating a new table.
   // # In case the table is read back, makeIndArrColumn is called
@@ -113,7 +115,7 @@ DataManagerColumn* BaseMappedArrayEngine<VirtualType, StoredType>::makeIndArrCol
 
 template <class VirtualType, class StoredType>
 TableColumn BaseMappedArrayEngine<VirtualType, StoredType>::makeTableColumn(
-    const String& columnName) {
+    const std::string& columnName) {
   tempWritable_p = true;
   TableColumn thisCol(table(), columnName);
   tempWritable_p = false;

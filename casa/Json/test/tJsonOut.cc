@@ -29,12 +29,13 @@
 #include <casacore/casa/Containers/ValueHolder.h>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 
 using namespace casacore;
 
 int main() {
   try {
-    String indent("     ");
+    std::string indent("     ");
     JsonOut os("tJsonOut_tmp.txt");
     os.start("#");
     for (int ndim = 0; ndim < 4; ++ndim) {
@@ -42,7 +43,7 @@ int main() {
       indgen(a);
       os.write("arr", a);
     }
-    Array<String> as(IPosition(2, 2, 2));
+    Array<std::string> as(IPosition(2, 2, 2));
     as.data()[0] = "s0";
     as.data()[1] = "s1";
     as.data()[2] = "s\n2";
@@ -64,7 +65,7 @@ int main() {
     os.write("key7", ValueHolder(DComplex(3, -4)));
     os.write("key8", "string");
     os.write("key9", "\t str\\\"ing\n ");  // str\"ing
-    os.write("key10", String("ab") + char(1) + "cd");
+    os.write("key10", std::string("ab") + char(1) + "cd");
     os.write("null1", ValueHolder());  // null value
     os.write("null2", floatNaN());     // null value
     os.write("null3", doubleNaN());    // null value

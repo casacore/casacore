@@ -26,11 +26,13 @@
 #include <casacore/casa/Logging/NullLogSink.h>
 #include <casacore/casa/Logging/LogFilter.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-String NullLogSink::localId() { return String("NullLogSink"); }
+std::string NullLogSink::localId() { return std::string("NullLogSink"); }
 
-String NullLogSink::id() const { return String("NullLogSink"); }
+std::string NullLogSink::id() const { return std::string("NullLogSink"); }
 
 NullLogSink::NullLogSink() {
   // Nothing

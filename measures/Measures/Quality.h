@@ -30,6 +30,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -77,15 +79,15 @@ class Quality {
   // it is an unrecognized string.  The valid strings are the
   // same as the characters used in the enum above (i.e.
   // "DATA" returns Quality::DATA, "ERROR" returns Quality::ERROR, etc).
-  static QualityTypes type(const String& quality);
+  static QualityTypes type(const std::string& quality);
 
   // Convert QualityTypes to String, Quality::Undefined returns
   // "??".
-  static String name(QualityTypes qualityType);
+  static std::string name(QualityTypes qualityType);
 
   // Get all recognized quality names in no guaranteed order.
   // The undefined type can be included.
-  static Vector<String> allNames(bool includeUndefined = false);
+  static Vector<std::string> allNames(bool includeUndefined = false);
 
  private:
 };

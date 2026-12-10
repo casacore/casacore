@@ -32,6 +32,7 @@
 
 #include <mutex>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -162,8 +163,8 @@ class AipsrcValue : public Aipsrc {
   //  of a matched keyword found in the files. If no match found the
   //  function will be false, and the default returned if specified.
   //  <group>
-  static bool find(T &value, const String &keyword);
-  static bool find(T &value, const String &keyword, const T &deflt);
+  static bool find(T &value, const std::string &keyword);
+  static bool find(T &value, const std::string &keyword, const T &deflt);
   // </group>
   // These <src>find()</src> functions will, given a keyword, read the value
   // of a matched keyword as a Quantity. If no unit has been given in the
@@ -171,16 +172,16 @@ class AipsrcValue : public Aipsrc {
   // will be converted to the result_unit Unit. If no match found, the default
   // value is returned (see example above).
   // <group>
-  static bool find(T &value, const String &keyword, const Unit &default_unit,
+  static bool find(T &value, const std::string &keyword, const Unit &default_unit,
                    const Unit &result_unit);
-  static bool find(T &value, const String &keyword, const Unit &default_unit,
+  static bool find(T &value, const std::string &keyword, const Unit &default_unit,
                    const Unit &result_unit, const T &deflt);
   // </group>
   // Functions to register keywords for later use in get() and set(). The
   // returned value is the index for get() and set().
   // <group>
-  static unsigned int registerRC(const String &keyword, const T &deflt);
-  static unsigned int registerRC(const String &keyword, const Unit &default_unit,
+  static unsigned int registerRC(const std::string &keyword, const T &deflt);
+  static unsigned int registerRC(const std::string &keyword, const Unit &default_unit,
                                  const Unit &result_unit, const T &deflt);
   // </group>
 
@@ -207,12 +208,12 @@ class AipsrcValue : public Aipsrc {
   // Register list
   // <group>
   inline static std::vector<T> tlst;
-  inline static std::vector<String> ntlst;
+  inline static std::vector<std::string> ntlst;
   // </group>
 };
 
 template <>
-bool AipsrcValue<String>::find(String &value, const String &keyword, const Unit &defun,
+bool AipsrcValue<std::string>::find(std::string &value, const std::string &keyword, const Unit &defun,
                                const Unit &resun);
 
 // <summary> Specialization of AipsrcValue for Bool </summary>
@@ -223,9 +224,9 @@ bool AipsrcValue<String>::find(String &value, const String &keyword, const Unit 
 template <>
 class AipsrcValue<bool> : public Aipsrc {
  public:
-  static bool find(bool &value, const String &keyword);
-  static bool find(bool &value, const String &keyword, const bool &deflt);
-  static unsigned int registerRC(const String &keyword, const bool &deflt);
+  static bool find(bool &value, const std::string &keyword);
+  static bool find(bool &value, const std::string &keyword, const bool &deflt);
+  static unsigned int registerRC(const std::string &keyword, const bool &deflt);
   static bool get(unsigned int keyword);
   static void set(unsigned int keyword, const bool &deflt);
   static void save(unsigned int keyword);
@@ -234,14 +235,14 @@ class AipsrcValue<bool> : public Aipsrc {
   inline static std::mutex theirMutex;
   static_assert(sizeof(unsigned char) == sizeof(bool));
   inline static std::vector<unsigned char> tlst;
-  inline static std::vector<String> ntlst;
+  inline static std::vector<std::string> ntlst;
 };
 
 // # Declare extern templates for often used types.
 extern template class AipsrcValue<bool>;
 extern template class AipsrcValue<int>;
 extern template class AipsrcValue<double>;
-extern template class AipsrcValue<String>;
+extern template class AipsrcValue<std::string>;
 
 }  // namespace casacore
 

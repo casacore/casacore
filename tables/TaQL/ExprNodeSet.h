@@ -32,6 +32,7 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -172,7 +173,7 @@ class TableExprNodeSet : public TableExprNodeRep {
   MArray<int64_t> getArrayInt(const TableExprId& id) override;
   MArray<double> getArrayDouble(const TableExprId& id) override;
   MArray<DComplex> getArrayDComplex(const TableExprId& id) override;
-  MArray<String> getArrayString(const TableExprId& id) override;
+  MArray<std::string> getArrayString(const TableExprId& id) override;
   MArray<MVTime> getArrayDate(const TableExprId& id) override;
   // </group>
 
@@ -182,19 +183,19 @@ class TableExprNodeSet : public TableExprNodeRep {
   bool contains(const TableExprId& id, int64_t value) override;
   bool contains(const TableExprId& id, double value) override;
   bool contains(const TableExprId& id, DComplex value) override;
-  bool contains(const TableExprId& id, String value) override;
+  bool contains(const TableExprId& id, std::string value) override;
   bool contains(const TableExprId& id, MVTime value) override;
   MArray<bool> contains(const TableExprId& id, const MArray<bool>& value) override;
   MArray<bool> contains(const TableExprId& id, const MArray<int64_t>& value) override;
   MArray<bool> contains(const TableExprId& id, const MArray<double>& value) override;
   MArray<bool> contains(const TableExprId& id, const MArray<DComplex>& value) override;
-  MArray<bool> contains(const TableExprId& id, const MArray<String>& value) override;
+  MArray<bool> contains(const TableExprId& id, const MArray<std::string>& value) override;
   MArray<bool> contains(const TableExprId& id, const MArray<MVTime>& value) override;
   // </group>
 
   // Useful to make overloading clearer (mainly for test programs).
   bool contains(const TableExprId& id, int value) { return contains(id, int64_t(value)); }
-  bool contains(const TableExprId& id, const char* value) { return contains(id, String(value)); }
+  bool contains(const TableExprId& id, const char* value) { return contains(id, std::string(value)); }
 
   // Let a set node convert itself to the given unit.
   void adaptSetUnits(const Unit&) override;
@@ -220,7 +221,7 @@ class TableExprNodeSet : public TableExprNodeRep {
   void getArray(MArray<DComplex>& marr, const TENShPtr& node, const TableExprId& id) const {
     marr.reference(node->getArrayDComplex(id));
   }
-  void getArray(MArray<String>& marr, const TENShPtr& node, const TableExprId& id) const {
+  void getArray(MArray<std::string>& marr, const TENShPtr& node, const TableExprId& id) const {
     marr.reference(node->getArrayString(id));
   }
   void getArray(MArray<MVTime>& marr, const TENShPtr& node, const TableExprId& id) const {

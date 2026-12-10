@@ -33,6 +33,7 @@
 #include <casacore/casa/BasicSL/Complex.h>
 #include <memory>
 #include <type_traits>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -170,7 +171,7 @@ class DataManagerColumn {
   // The default implementation returns an emptry string.
   // This function is required for virtual column engines handling
   // non-standard data types. It is used to check the data type.
-  virtual String dataTypeId() const;
+  virtual std::string dataTypeId() const;
 
   // Test if data can be put into this column.
   // This does not test if the data file is writable, only if
@@ -245,7 +246,7 @@ class DataManagerColumn {
   void get(rownr_t rownr, double* dataPtr) { getdouble(rownr, dataPtr); }
   void get(rownr_t rownr, Complex* dataPtr) { getComplex(rownr, dataPtr); }
   void get(rownr_t rownr, DComplex* dataPtr) { getDComplex(rownr, dataPtr); }
-  void get(rownr_t rownr, String* dataPtr) { getString(rownr, dataPtr); }
+  void get(rownr_t rownr, std::string* dataPtr) { getString(rownr, dataPtr); }
   // This function is the get for all non-standard data types.
   void get(rownr_t rownr, void* dataPtr) { getOther(rownr, dataPtr); }
   // </group>
@@ -269,7 +270,7 @@ class DataManagerColumn {
   void put(rownr_t rownr, const double* dataPtr) { putdouble(rownr, dataPtr); }
   void put(rownr_t rownr, const Complex* dataPtr) { putComplex(rownr, dataPtr); }
   void put(rownr_t rownr, const DComplex* dataPtr) { putDComplex(rownr, dataPtr); }
-  void put(rownr_t rownr, const String* dataPtr) { putString(rownr, dataPtr); }
+  void put(rownr_t rownr, const std::string* dataPtr) { putString(rownr, dataPtr); }
   // This function is the put for all non-standard data types.
   void put(rownr_t rownr, const void* dataPtr) { putOther(rownr, dataPtr); }
   // </group>
@@ -380,10 +381,10 @@ class DataManagerColumn {
   void throwPut() const;
 
   // Set the column name.
-  void setColumnName(const String& colName) { colName_p = colName; }
+  void setColumnName(const std::string& colName) { colName_p = colName; }
 
   // Get rhe column name.
-  const String& columnName() const { return colName_p; }
+  const std::string& columnName() const { return colName_p; }
 
  protected:
   // Get the scalar value in the given row.
@@ -400,7 +401,7 @@ class DataManagerColumn {
   virtual void getdouble(rownr_t rownr, double* dataPtr);
   virtual void getComplex(rownr_t rownr, Complex* dataPtr);
   virtual void getDComplex(rownr_t rownr, DComplex* dataPtr);
-  virtual void getString(rownr_t rownr, String* dataPtr);
+  virtual void getString(rownr_t rownr, std::string* dataPtr);
   // This function is the get for all non-standard data types.
   virtual void getOther(rownr_t rownr, void* dataPtr);
   // </group>
@@ -419,7 +420,7 @@ class DataManagerColumn {
   virtual void putdouble(rownr_t rownr, const double* dataPtr);
   virtual void putComplex(rownr_t rownr, const Complex* dataPtr);
   virtual void putDComplex(rownr_t rownr, const DComplex* dataPtr);
-  virtual void putString(rownr_t rownr, const String* dataPtr);
+  virtual void putString(rownr_t rownr, const std::string* dataPtr);
   // This function is the put for all non-standard data types.
   virtual void putOther(rownr_t rownr, const void* dataPtr);
   // </group>
@@ -448,7 +449,7 @@ class DataManagerColumn {
       getComplex(rownr, dataPtr);
     } else if constexpr (std::is_same_v<T, DComplex>) {
       getDComplex(rownr, dataPtr);
-    } else if constexpr (std::is_same_v<T, String>) {
+    } else if constexpr (std::is_same_v<T, std::string>) {
       getString(rownr, dataPtr);
     } else {
       getOther(rownr, static_cast<void*>(dataPtr));
@@ -479,7 +480,7 @@ class DataManagerColumn {
       putComplex(rownr, dataPtr);
     } else if constexpr (std::is_same_v<T, DComplex>) {
       putDComplex(rownr, dataPtr);
-    } else if constexpr (std::is_same_v<T, String>) {
+    } else if constexpr (std::is_same_v<T, std::string>) {
       putString(rownr, dataPtr);
     } else {
       putOther(rownr, static_cast<const void*>(dataPtr));
@@ -531,7 +532,7 @@ class DataManagerColumn {
 
   // # Data members
   bool isFixedShape_p;
-  String colName_p;
+  std::string colName_p;
   ColumnCache colCache_p;
 };
 

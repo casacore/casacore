@@ -33,6 +33,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/stdio.h>  // for snprintf
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 TSMFile::TSMFile(const TiledStMan* stman, unsigned int fileSequenceNr, const TSMOption& tsmOpt,
                  const std::shared_ptr<MultiFileBase>& mfile)
@@ -40,7 +42,7 @@ TSMFile::TSMFile(const TiledStMan* stman, unsigned int fileSequenceNr, const TSM
   // Create the file.
   char strc[8];
   snprintf(strc, sizeof(strc), "_TSM%i", fileSeqnr_p);
-  String fileName = stman->fileName() + strc;
+  std::string fileName = stman->fileName() + strc;
   bool mapOpt = tsmOpt.option() == TSMOption::MMap;
   unsigned int bufSize = 0;
   if (tsmOpt.option() == TSMOption::Buffer) {
@@ -49,7 +51,7 @@ TSMFile::TSMFile(const TiledStMan* stman, unsigned int fileSequenceNr, const TSM
   file_p = new BucketFile(fileName, bufSize, mapOpt, mfile);
 }
 
-TSMFile::TSMFile(const String& fileName, bool writable, const TSMOption& tsmOpt,
+TSMFile::TSMFile(const std::string& fileName, bool writable, const TSMOption& tsmOpt,
                  const std::shared_ptr<MultiFileBase>& mfile)
     : fileSeqnr_p(0), file_p(nullptr), length_p(0) {
   // Create the file.
@@ -70,7 +72,7 @@ TSMFile::TSMFile(const TiledStMan* stman, AipsIO& ios, unsigned int seqnr, const
   }
   char strc[8];
   snprintf(strc, sizeof(strc), "_TSM%i", fileSeqnr_p);
-  String fileName = stman->fileName() + strc;
+  std::string fileName = stman->fileName() + strc;
   bool mapOpt = tsmOpt.option() == TSMOption::MMap;
   unsigned int bufSize = 0;
   if (tsmOpt.option() == TSMOption::Buffer) {

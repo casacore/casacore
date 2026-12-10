@@ -31,6 +31,8 @@
 #include <casacore/casa/IO/ByteIO.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -90,12 +92,12 @@ class FiledesIO : public ByteIO {
 
   // Construct from the given file descriptor.
   // The file name is only used in possible error messages.
-  explicit FiledesIO(int fd, const String& fileName = String());
+  explicit FiledesIO(int fd, const std::string& fileName = std::string());
 
   // Attach to the given file descriptor.
   // An exception is thrown if it is not in a detached state.
   // The file name is only used in error messages.
-  void attach(int fd, const String& fileName);
+  void attach(int fd, const std::string& fileName);
 
   // Detach from the file descriptor. The file is not closed.
   void detach();
@@ -138,7 +140,7 @@ class FiledesIO : public ByteIO {
   void setWritable() { itsWritable = true; }
 
   // Get the file name of the file attached.
-  virtual String fileName() const;
+  virtual std::string fileName() const;
 
   // Fsync the file (i.e. force the data to be physically written).
   virtual void fsync();
@@ -173,7 +175,7 @@ class FiledesIO : public ByteIO {
   bool itsReadable;
   bool itsWritable;
   int itsFile;
-  String itsFileName;
+  std::string itsFileName;
 
   // Copy constructor, should not be used.
   FiledesIO(const FiledesIO& that);

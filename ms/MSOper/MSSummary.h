@@ -30,6 +30,7 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MeasurementSets/MSColumns.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -96,7 +97,7 @@ class MSSummary {
   // MSMetaData object.
   MSSummary(const MeasurementSet& ms, float maxCacheMB = 50.0);
   MSSummary(const MeasurementSet* ms, float maxCacheMB = 50.0);
-  MSSummary(const MeasurementSet* ms, const String msname, float maxCacheMB = 50.0);
+  MSSummary(const MeasurementSet* ms, const std::string msname, float maxCacheMB = 50.0);
 
   // construct the object using an MSMetaDataObject
   MSSummary(std::shared_ptr<MSMetaData> msmd);
@@ -108,7 +109,7 @@ class MSSummary {
   int64_t nrow() const;
 
   // Retrieve image name
-  String name() const;
+  std::string name() const;
 
   // Set a new MS. <src>maxCacheMB</src> is the maximum cache size of the
   // created MSMetaData tool. If negative, the cache size used when this object
@@ -172,7 +173,7 @@ class MSSummary {
   std::shared_ptr<MSMetaData> _msmd;
 
   // Formatting strings
-  const String dashlin1, dashlin2;
+  const std::string dashlin1, dashlin2;
 
   // Clear formatting flags
   void clearFlags(LogIO& os) const;
@@ -181,7 +182,7 @@ class MSSummary {
   mutable Vector<int> nVisPerField_;
 
   // Name of the MS used in the constructor
-  String msname_p;
+  std::string msname_p;
 
   bool _listUnflaggedRowCount;
 

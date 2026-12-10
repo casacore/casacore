@@ -29,6 +29,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/ValType.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -55,23 +57,23 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
   requires requires { T::dataTypeId(); }
-inline String valDataTypeId(const T*) {
+inline std::string valDataTypeId(const T*) {
   return T::dataTypeId();
 }
-inline String valDataTypeId(const bool* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const char* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const unsigned char* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const short* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const unsigned short* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const int* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const unsigned int* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const int64_t* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const float* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const double* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const Complex* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const DComplex* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const String* obj) { return ValType::getTypeStr(obj); }
-inline String valDataTypeId(const TableRecord* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const bool* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const char* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const unsigned char* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const short* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const unsigned short* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const int* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const unsigned int* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const int64_t* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const float* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const double* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const Complex* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const DComplex* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const std::string* obj) { return ValType::getTypeStr(obj); }
+inline std::string valDataTypeId(const TableRecord* obj) { return ValType::getTypeStr(obj); }
 
 // </group>
 

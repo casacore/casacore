@@ -37,6 +37,7 @@
 #include <casacore/measures/Measures/MEpoch.h>
 #include <casacore/casa/Quanta/Quantum.h>
 #include <memory>
+#include <string>
 
 #include <wcslib/wcs.h>
 
@@ -196,7 +197,7 @@ class SpectralCoordinate : public Coordinate {
   // The velocities must increase or decrease monotonically (otherwise
   // the toPixel lookup would not be possible).
   SpectralCoordinate(MFrequency::Types freqType, MDoppler::Types velType,
-                     const Vector<double>& velocities, const String& velUnit,
+                     const Vector<double>& velocities, const std::string& velUnit,
                      double restFrequency = 0.0);
 
   // Construct a SpectralCoordinate with the specified wavelengths (in mm).
@@ -213,7 +214,7 @@ class SpectralCoordinate : public Coordinate {
   // The wavelengths must increase or decrease monotonically (otherwise
   // the toPixel lookup would not be possible).
   SpectralCoordinate(MFrequency::Types freqType, const Vector<double>& wavelengths,
-                     const String& waveUnit, double restFrequency = 0.0, bool inAir = false);
+                     const std::string& waveUnit, double restFrequency = 0.0, bool inAir = false);
 
   // Construct from wcs structure.  Must hold only a spectral wcs structure
   // Specify whether the absolute pixel coordinates in the wcs structure
@@ -234,7 +235,7 @@ class SpectralCoordinate : public Coordinate {
   virtual Coordinate::Type type() const;
 
   // Always returns the String "Spectral".
-  virtual String showType() const;
+  virtual std::string showType() const;
 
   // Always returns 1.
   // <group>
@@ -319,14 +320,14 @@ class SpectralCoordinate : public Coordinate {
   // state set here.  If the function returns false it means the unit was
   // not valid.  There will be an error message in function <src>errorMessage</src>
   // <group>
-  bool setVelocity(const String& velUnit = String("km/s"),
+  bool setVelocity(const std::string& velUnit = std::string("km/s"),
                    MDoppler::Types velType = MDoppler::RADIO);
 
   MDoppler::Types velocityDoppler() const { return velType_p; };
-  String velocityUnit() const { return velUnit_p; };
+  std::string velocityUnit() const { return velUnit_p; };
   //
-  bool setWavelengthUnit(const String& waveUnit = String("mm"));
-  String wavelengthUnit() const { return waveUnit_p; };
+  bool setWavelengthUnit(const std::string& waveUnit = std::string("mm"));
+  std::string wavelengthUnit() const { return waveUnit_p; };
   //
   bool setNativeType(const SpectralCoordinate::SpecType spcType);
   SpectralCoordinate::SpecType nativeType() const { return nativeType_p; }
@@ -420,7 +421,7 @@ class SpectralCoordinate : public Coordinate {
                           bool append = false);
   void selectRestFrequency(unsigned int which);
   void selectRestFrequency(double frequency);
-  String formatRestFrequencies() const;
+  std::string formatRestFrequencies() const;
   // </group>
 
   // Retrieve/set the frequency system.  Note that setting the
@@ -440,7 +441,7 @@ class SpectralCoordinate : public Coordinate {
 
   // Report the value of the requested attribute.
   // <group>
-  virtual Vector<String> worldAxisNames() const;
+  virtual Vector<std::string> worldAxisNames() const;
   virtual Vector<double> referencePixel() const;
   virtual Matrix<double> linearTransform() const;
   virtual Vector<double> increment() const;
@@ -450,7 +451,7 @@ class SpectralCoordinate : public Coordinate {
   // Set the value of the requested attribute. Note that these just
   // change the internal values, they do not cause any recomputation.
   // <group>
-  virtual bool setWorldAxisNames(const Vector<String>& names);
+  virtual bool setWorldAxisNames(const Vector<std::string>& names);
   virtual bool setReferencePixel(const Vector<double>& refPix);
   virtual bool setLinearTransform(const Matrix<double>& xform);
   virtual bool setIncrement(const Vector<double>& inc);
@@ -469,8 +470,8 @@ class SpectralCoordinate : public Coordinate {
   // reference value by the ratio of the old and new units.
   // The unit must be compatible with  frequency.
   //<group>
-  virtual bool setWorldAxisUnits(const Vector<String>& units);
-  virtual Vector<String> worldAxisUnits() const;
+  virtual bool setWorldAxisUnits(const Vector<std::string>& units);
+  virtual Vector<std::string> worldAxisUnits() const;
   //</group>
 
   // Comparison function. Any private Double data members are compared
@@ -509,7 +510,7 @@ class SpectralCoordinate : public Coordinate {
   // function <src>setVelocity</src>.  There is no frame conversion.
   // If <src>unit</src> is empty, the unit given by <src>setFormatUnit</src>
   // is used.  If this is turn empty, then native units are used.
-  virtual String format(String& unit, Coordinate::formatType format, double worldValue,
+  virtual std::string format(std::string& unit, Coordinate::formatType format, double worldValue,
                         unsigned int worldAxis, bool isAbsolute = true, bool showAsAbsolute = true,
                         int precision = -1, bool usePrecForFixed = false) const;
 
@@ -519,8 +520,8 @@ class SpectralCoordinate : public Coordinate {
   // This unit is used by the function <src>format</src> when the given
   // unit is empty.
   // <group>
-  String formatUnit() const { return formatUnit_p; }
-  bool setFormatUnit(const String& unit);
+  std::string formatUnit() const { return formatUnit_p; }
+  bool setFormatUnit(const std::string& unit);
   // </group>
 
   // Convert to FITS header record.  When writing the FITS record,
@@ -547,15 +548,15 @@ class SpectralCoordinate : public Coordinate {
 
   // Save the SpectralCoordinate into the supplied record using the supplied field name.
   // The field must not exist, otherwise <src>false</src> is returned.
-  virtual bool save(RecordInterface& container, const String& fieldName) const;
+  virtual bool save(RecordInterface& container, const std::string& fieldName) const;
 
   // Recover the SpectralCoordinate from a record.
   // A null pointer means that the restoration did not succeed.
-  static SpectralCoordinate* restore(const RecordInterface& container, const String& fieldName);
+  static SpectralCoordinate* restore(const RecordInterface& container, const std::string& fieldName);
 
   // Convert from String to spectral type and vice versa.
-  static bool specTypetoString(String& stypeString, const SpecType& specType);
-  static bool stringtoSpecType(SpecType& specType, const String& stypeString);
+  static bool specTypetoString(std::string& stypeString, const SpecType& specType);
+  static bool stringtoSpecType(SpecType& specType, const std::string& stypeString);
 
   // Make a copy of the SpectralCoordinate using new. The caller is responsible for calling
   // delete.
@@ -583,14 +584,14 @@ class SpectralCoordinate : public Coordinate {
   VelocityMachine*
       pVelocityMachine_p;     // The velocity machine does all conversions between world & velocity.
   MDoppler::Types velType_p;  // Velocity Doppler
-  String velUnit_p;           // Velocity unit
+  std::string velUnit_p;           // Velocity unit
                               //
-  String waveUnit_p;          // Wavelength unit for conversions between world & wavelength
+  std::string waveUnit_p;          // Wavelength unit for conversions between world & wavelength
   SpectralCoordinate::SpecType nativeType_p;  // The native spectral type
                                               //
   Unit unit_p;                                // World axis unit
-  String axisName_p;                          // The axis name
-  String formatUnit_p;                        // The default unit for the format function
+  std::string axisName_p;                          // The axis name
+  std::string formatUnit_p;                        // The default unit for the format function
                                               //
   MDirection direction_p;                     // These are a part of the frame set for
   MPosition position_p;                       // the reference conversions machines
@@ -622,11 +623,11 @@ class SpectralCoordinate : public Coordinate {
                              const MDirection& direction);
 
   // Create velocity<->frequency machine
-  void makeVelocityMachine(const String& velUnit, MDoppler::Types velType, const Unit& freqUnit,
+  void makeVelocityMachine(const std::string& velUnit, MDoppler::Types velType, const Unit& freqUnit,
                            MFrequency::Types freqType, double restFreq);
 
   // Make spectral wcs structure (items in Hz)
-  static void makeWCS(wcsprm& wcs, const String& ctype, double refPix, double refVal, double inc,
+  static void makeWCS(wcsprm& wcs, const std::string& ctype, double refPix, double refVal, double inc,
                       double pc, double restFreq);
 
   // Record restoration handling
@@ -650,13 +651,13 @@ class SpectralCoordinate : public Coordinate {
   const Vector<double> toCurrentFactors() const;
 
   // Update Velocity Machine
-  void updateVelocityMachine(const String& velUnit, MDoppler::Types velType);
+  void updateVelocityMachine(const std::string& velUnit, MDoppler::Types velType);
   // Restore wcs stuff from Record
-  static bool wcsRestore(double& crval, double& crpix, double& cdelt, double& pc, String& ctype,
+  static bool wcsRestore(double& crval, double& crpix, double& cdelt, double& pc, std::string& ctype,
                          const RecordInterface& rec);
 
   // Save wcs stuff into Record
-  bool wcsSave(RecordInterface& rec, const wcsprm& wcs, const String& fieldName) const;
+  bool wcsSave(RecordInterface& rec, const wcsprm& wcs, const std::string& fieldName) const;
 
   void _setTabulatedFrequencies(const Vector<double>& freqs);
 };

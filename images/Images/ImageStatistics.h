@@ -35,6 +35,8 @@
 #include <casacore/scimath/Mathematics/NumericTraits.h>
 #include <casacore/casa/iosstrfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -154,7 +156,7 @@ class ImageStatistics : public LatticeStatistics<T> {
 
   inline void recordMessages(const bool rm) { _recordMessages = rm; }
 
-  inline vector<String> getMessages() { return _messages; }
+  inline vector<std::string> getMessages() { return _messages; }
 
   inline void clearMessages() { _messages.resize(0); }
 
@@ -174,17 +176,17 @@ class ImageStatistics : public LatticeStatistics<T> {
   IPosition blc_;
   int precision_;
   bool _showRobust, _recordMessages, _listStats;
-  mutable vector<String> _messages;
+  mutable vector<std::string> _messages;
 
   // Virtual functions.  See LatticeStatistics for more information
   // about these, or see the implementation.
 
   // Get label for higher order axes
-  virtual void getLabels(String& higherOrder, String& xAxis, const IPosition& dPos) const;
+  virtual void getLabels(std::string& higherOrder, std::string& xAxis, const IPosition& dPos) const;
 
   // Get beam area in pixels if possible. Return false if the beam area could not be
   // calculated.
-  virtual bool _getBeamArea(Array<double>& beamArea, String& msg) const;
+  virtual bool _getBeamArea(Array<double>& beamArea, std::string& msg) const;
 
   // List min and max with world coordinates
   virtual void listMinMax(std::ostringstream& osMin, std::ostringstream& osMax, int oWidth,

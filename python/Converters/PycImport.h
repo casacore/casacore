@@ -31,6 +31,8 @@
 
 #include <boost/python.hpp>
 
+#include <string>
+
 namespace casacore {
 namespace python {
 
@@ -52,7 +54,7 @@ namespace python {
 //   casacore::python::register_convert_casa_record();
 //   casacore::python::register_convert_std_vector<Bool>();
 //   casacore::python::register_convert_std_vector<Int>();
-//   casacore::python::register_convert_std_vector<String>();
+//   casacore::python::register_convert_std_vector<std::string>();
 //   // Instantiate the Python class object with possible arguments
 //   // for the __init__ function.
 //   boost::python::object classObject = pyClass(arg1, arg2);
@@ -63,7 +65,7 @@ namespace python {
 //   Record rec = boost::python::extract<Record>(result);
 // </srcblock>
 
-boost::python::object PycImport(const String& moduleName, const String& className);
+boost::python::object PycImport(const std::string& moduleName, const std::string& className);
 
 }  // namespace python
 }  // namespace casacore

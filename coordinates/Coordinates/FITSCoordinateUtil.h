@@ -31,6 +31,8 @@
 #include <casacore/measures/Measures/MFrequency.h>
 #include <casacore/coordinates/Coordinates/ObsInfo.h>
 
+#include <string>
+
 struct wcsprm;
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -116,16 +118,16 @@ class FITSCoordinateUtil {
   // # cf comment in toFITS.
   //<group>
   bool fromFITSHeader(int& stokesFITSValue, CoordinateSystem& coordsys, RecordInterface& recHeader,
-                      const Vector<String>& header, const IPosition& shape,
+                      const Vector<std::string>& header, const IPosition& shape,
                       unsigned int which = 0) const;
   //</group>
 
   // Helper function to create a FITS style CTYPE vector from the
   // axis names from a DirectionCoordinate
-  static Vector<String> cTypeFromDirection(bool& isNCP, const Projection& proj,
-                                           const Vector<String>& axisNames, double refLat,
+  static Vector<std::string> cTypeFromDirection(bool& isNCP, const Projection& proj,
+                                           const Vector<std::string>& axisNames, double refLat,
                                            bool printError);
-  static Vector<String> cTypeFromDirection(const Projection& proj, const Vector<String>& axisNames,
+  static Vector<std::string> cTypeFromDirection(const Projection& proj, const Vector<std::string>& axisNames,
                                            bool printError);
 
  private:
@@ -134,10 +136,10 @@ class FITSCoordinateUtil {
                             Vector<double>& crval, Vector<double>& crpix, Vector<double>& cdelt,
                             // #   Vector<Double>& crota,
                             // #   Vector<Double>& projp,
-                            Vector<double>& pvi_ma, Vector<String>& ctype, Vector<String>& cunit,
+                            Vector<double>& pvi_ma, Vector<std::string>& ctype, Vector<std::string>& cunit,
                             Matrix<double>& pc, const CoordinateSystem& cSys, int skyCoord,
                             int longAxis, int latAxis, int specAxis, int stokesAxis, bool writeWCS,
-                            double offset, const String& sprefix) const;
+                            double offset, const std::string& sprefix) const;
 
   // Special Stokes processing  for conversion to FITS header
   bool toFITSHeaderStokes(Vector<double>& crval, Vector<double>& crpix, Vector<double>& cdelt,
@@ -158,12 +160,12 @@ class FITSCoordinateUtil {
 
   // Decode values from WCS structures which are generated via the wcs FITS parser
   // <group>
-  bool directionSystemFromWCS(LogIO& os, MDirection::Types& type, String& errMsg,
+  bool directionSystemFromWCS(LogIO& os, MDirection::Types& type, std::string& errMsg,
                               const wcsprm& wcs) const;
-  bool frequencySystemFromWCS(LogIO& os, MFrequency::Types& type, String& errMsg,
+  bool frequencySystemFromWCS(LogIO& os, MFrequency::Types& type, std::string& errMsg,
                               const wcsprm& wcs) const;
   bool stokesCoordinateFromWCS(LogIO& os, StokesCoordinate& coord, int& stokesFITSValue,
-                               String& errMSg, const wcsprm& wcs, unsigned int shape,
+                               std::string& errMSg, const wcsprm& wcs, unsigned int shape,
                                bool warnStokes) const;
   // </group>
 
@@ -178,7 +180,7 @@ class FITSCoordinateUtil {
 
   // Decode PC matrix from FITS header (Record interface)
   void getPCFromHeader(LogIO& os, int& rotationAxis, Matrix<double>& pc, unsigned int n,
-                       const RecordInterface& header, const String& sprefix);
+                       const RecordInterface& header, const std::string& sprefix);
 
   // Helper function to convert a wcs structure holding FITS keywords
   // into a Record for later consumption.

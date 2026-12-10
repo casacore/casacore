@@ -32,6 +32,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/Block.h>
 
+#include <string>
+
 // # Forward Declarations
 #include <casacore/casa/iosfwd.h>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -86,7 +88,7 @@ class Regex;
 //		interrogated by the <src>bool status()</src> function.
 //		The string part used in producing the value is also
 //		saved, and can be obtained with
-//		<src>const String &lastGet()</src>.
+//		<src>const std::string &lastGet()</src>.
 //		No saving in case of a simple getChar() is done.
 //   <li> stack -- if it is necessary to save the current position of the
 //		pointer (for maybe later restoration) a <src>void push()</src>
@@ -113,9 +115,9 @@ class Regex;
 // </ul>
 // General string aids are available. The main one a minimax, caseless
 // check of an input String against a vector:
-// <src>static uInt minimaxNC(String in, Int N_name, String name[])</src>
+// <src>static uInt minimaxNC(std::string in, Int N_name, std::string name[])</src>
 // and its vector equivalent:
-// <src>static uInt minimaxNC(String in, Vector<String> name)</src>.
+// <src>static uInt minimaxNC(std::string in, Vector<std::string> name)</src>.
 // Success is indicated by a return value less than N_name or the
 // vector length.
 // </synopsis>
@@ -235,7 +237,7 @@ class MUString {
   MUString();
   // Create from String; setting pointer at start
   // <group>
-  MUString(const String &in);
+  MUString(const std::string &in);
   MUString(const char *in);
   MUString(char in);
   // </group>
@@ -249,7 +251,7 @@ class MUString {
 
   // # Operators
   //  Obtain remaining string (same as <src>get()</src>).
-  String operator()();
+  std::string operator()();
 
   // # General Member Functions
   //  Save current pointer on internal stack
@@ -318,24 +320,24 @@ class MUString {
   bool testNum() const;
   bool testAlphaNum() const;
   char getChar();
-  String getAlpha();
-  String getAlphaNum();
+  std::string getAlpha();
+  std::string getAlphaNum();
   // </group>
 
   // Act on series of characters
   // <group>
   bool testString(const Regex &ex) const;
-  bool testString(const String &ex) const;
-  bool testStringNC(const String &ex) const;
+  bool testString(const std::string &ex) const;
+  bool testStringNC(const std::string &ex) const;
   bool tSkipString(const Regex &ex);
-  bool tSkipString(const String &ex);
-  bool tSkipStringNC(const String &ex);
+  bool tSkipString(const std::string &ex);
+  bool tSkipStringNC(const std::string &ex);
   void skipString(const Regex &ex);
-  void skipString(const String &ex);
-  void skipStringNC(const String &ex);
-  String getString(const Regex &ex);
-  String getString(const String &ex);
-  String getStringNC(const String &ex);
+  void skipString(const std::string &ex);
+  void skipStringNC(const std::string &ex);
+  std::string getString(const Regex &ex);
+  std::string getString(const std::string &ex);
+  std::string getStringNC(const std::string &ex);
   // </group>
 
   // Match a pair of opening(at pointer)/closing characters (e.g. ( and )).
@@ -350,9 +352,9 @@ class MUString {
 
   // Get part of string
   // <group>
-  String get();
-  String get(unsigned int st);
-  String get(unsigned int st, unsigned int nd);
+  std::string get();
+  std::string get(unsigned int st);
+  std::string get(unsigned int st, unsigned int nd);
   // </group>
 
   // Get pointer
@@ -368,18 +370,18 @@ class MUString {
   bool status() const;
 
   // Get String found at last get
-  const String &lastGet() const;
+  const std::string &lastGet() const;
 
   // Do minimax check on list of Strings
   // <group>
-  static unsigned int minimaxNC(const String &in, int N_name, const String tname[]);
-  static unsigned int minimaxNC(const String &in, const Vector<String> &tname);
+  static unsigned int minimaxNC(const std::string &in, int N_name, const std::string tname[]);
+  static unsigned int minimaxNC(const std::string &in, const Vector<std::string> &tname);
   // </group>
 
  private:
   // Data
   // String value
-  String str;
+  std::string str;
   // 0-based pointer into string
   unsigned int ptr;
   // Length of string
@@ -391,7 +393,7 @@ class MUString {
   // Status of last get
   bool stat;
   // String found at last get
-  String lget;
+  std::string lget;
 
   // Member functions
   // Make a new pointer between 0 and len inclusive

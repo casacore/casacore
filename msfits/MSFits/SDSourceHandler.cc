@@ -37,6 +37,8 @@
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/Arrays/ArrayLogical.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SDSourceHandler::SDSourceHandler()
@@ -153,7 +155,7 @@ void SDSourceHandler::fill(const Record &row, int spectralWindowId) {
     bool rowFound, sourceFound;
     rowFound = sourceFound = false;
 
-    String transition = "";
+    std::string transition = "";
     if (transiti_p.isAttached()) transition = *transiti_p;
     if (molecule_p.isAttached()) {
       // always add the "," delimiter so that the molecule string can be recovered on the end
@@ -268,7 +270,7 @@ void SDSourceHandler::fill(const Record &row, int spectralWindowId) {
         msSourceCols_p->numLines().put(rownr, 0);
       }
       if (hasTransition_p) {
-        msSourceCols_p->transition().put(rownr, Vector<String>(1, transition));
+        msSourceCols_p->transition().put(rownr, Vector<std::string>(1, transition));
       }
       if (hasRestFreq_p) {
         msSourceCols_p->restFrequency().put(rownr, Vector<double>(1, restfreq));
@@ -279,7 +281,7 @@ void SDSourceHandler::fill(const Record &row, int spectralWindowId) {
       if (hasPosition_p) {
         msSourceCols_p->position().put(rownr, *positionField_p);
       }
-      String name = "";
+      std::string name = "";
       if (object_p.isAttached()) name = *object_p;
       msSourceCols_p->name().put(rownr, name);
       if (calibrationGroupField_p.isAttached()) {
@@ -287,7 +289,7 @@ void SDSourceHandler::fill(const Record &row, int spectralWindowId) {
       } else {
         msSourceCols_p->calibrationGroup().put(rownr, -1);
       }
-      String code = "";
+      std::string code = "";
       if (obsmode_p.isAttached()) code = *obsmode_p;
       msSourceCols_p->code().put(rownr, code);
       if (directionField_p.isAttached()) {
@@ -389,7 +391,7 @@ void SDSourceHandler::initAll(MeasurementSet &ms, Vector<bool> &handledCols, con
   msSourceCols_p = new MSSourceColumns(*msSource_p);
   AlwaysAssert(msSourceCols_p, AipsError);
 
-  Vector<String> indexCols(2);
+  Vector<std::string> indexCols(2);
   indexCols(0) = MSSource::columnName(MSSource::NAME);
   indexCols(1) = MSSource::columnName(MSSource::CODE);
   index_p = new ColumnsIndex(*msSource_p, indexCols);

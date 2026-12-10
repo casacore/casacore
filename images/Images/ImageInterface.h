@@ -39,6 +39,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Quanta/Unit.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -164,7 +166,7 @@ class ImageInterface : public MaskedLattice<T> {
   // </group>
 
   // Get the image type (returns name of derived class).
-  virtual String imageType() const = 0;
+  virtual std::string imageType() const = 0;
 
   // Function which changes the shape of the image (N.B. the data is thrown
   // away - the Image will be filled with nonsense afterwards)
@@ -182,7 +184,7 @@ class ImageInterface : public MaskedLattice<T> {
   // Return the name of the current ImageInterface object. This will generally
   // be a file name for images that have a persistent form.  Any path
   // before the actual file name can be optionally stripped off.
-  virtual String name(bool stripPath = false) const = 0;
+  virtual std::string name(bool stripPath = false) const = 0;
 
   // Functions to set or replace the coordinate information in the Image
   // Returns false on failure, e.g. if the number of axes do not match.
@@ -249,7 +251,7 @@ class ImageInterface : public MaskedLattice<T> {
   // (by default it will not).
   // <br>Optionally the mask can be defined as an image region/mask
   // and turned in the default mask for the image. By default it will.
-  virtual ImageRegion makeMask(const String& name, bool defineAsRegion = true,
+  virtual ImageRegion makeMask(const std::string& name, bool defineAsRegion = true,
                                bool setAsDefaultMask = true, bool initialize = false,
                                bool value = true);
 
@@ -258,11 +260,11 @@ class ImageInterface : public MaskedLattice<T> {
   // If overwrite=False, an exception will be thrown if the region
   // already exists.
   // <br>An exception is thrown if canDefineRegion is false.
-  virtual void defineRegion(const String& name, const ImageRegion& region, RegionHandler::GroupType,
+  virtual void defineRegion(const std::string& name, const ImageRegion& region, RegionHandler::GroupType,
                             bool overwrite = false);
 
   // Does the image have a region with the given name?
-  virtual bool hasRegion(const String& regionName,
+  virtual bool hasRegion(const std::string& regionName,
                          RegionHandler::GroupType = RegionHandler::Any) const;
 
   // Get a region/mask belonging to the image from the given group
@@ -270,7 +272,7 @@ class ImageInterface : public MaskedLattice<T> {
   // <br>Optionally an exception is thrown if the region does not exist.
   // A zero pointer is returned if the region does not exist.
   // The caller has to delete the <src>ImageRegion</src> object created.
-  virtual ImageRegion* getImageRegionPtr(const String& name,
+  virtual ImageRegion* getImageRegionPtr(const std::string& name,
                                          RegionHandler::GroupType = RegionHandler::Any,
                                          bool throwIfUnknown = true) const;
 
@@ -279,17 +281,17 @@ class ImageInterface : public MaskedLattice<T> {
   // an exception is thrown (depending on <src>overwrite</src>).
   // The region name is looked up in the given group(s).
   // <br>An exception is thrown if the old region name does not exist.
-  virtual void renameRegion(const String& newName, const String& oldName,
+  virtual void renameRegion(const std::string& newName, const std::string& oldName,
                             RegionHandler::GroupType = RegionHandler::Any, bool overwrite = false);
 
   // Remove a region/mask belonging to the image from the given group
   // (which can be Any).
   // <br>Optionally an exception is thrown if the region does not exist.
-  virtual void removeRegion(const String& name, RegionHandler::GroupType = RegionHandler::Any,
+  virtual void removeRegion(const std::string& name, RegionHandler::GroupType = RegionHandler::Any,
                             bool throwIfUnknown = true);
 
   // Get the names of all regions/masks.
-  virtual Vector<String> regionNames(RegionHandler::GroupType = RegionHandler::Any) const;
+  virtual Vector<std::string> regionNames(RegionHandler::GroupType = RegionHandler::Any) const;
 
   // Use the mask as specified.
   // If a mask was already in use, it is replaced by the new one.
@@ -301,15 +303,15 @@ class ImageInterface : public MaskedLattice<T> {
   // the name as a keyword.
   // If the given regionName is the empty string,
   // the default pixelmask is unset.
-  virtual void setDefaultMask(const String& regionName);
+  virtual void setDefaultMask(const std::string& regionName);
 
   // Get the name of the default pixelmask.
   // An empty string is returned if no default pixelmask.
-  virtual String getDefaultMask() const;
+  virtual std::string getDefaultMask() const;
 
   // Get a region belonging to the image.
   // An exception is thrown if the region does not exist.
-  ImageRegion getRegion(const String& regionName,
+  ImageRegion getRegion(const std::string& regionName,
                         RegionHandler::GroupType = RegionHandler::Any) const;
 
   // Make a unique region name from the given root name, thus make it such
@@ -318,14 +320,14 @@ class ImageInterface : public MaskedLattice<T> {
   // Otherwise a number is appended to the root name to make it unique.
   // The number starts at the given number and is incremented until the name
   // is unique.
-  String makeUniqueRegionName(const String& rootName, unsigned int startNumber = 1) const;
+  std::string makeUniqueRegionName(const std::string& rootName, unsigned int startNumber = 1) const;
 
   // Check class invariants.
   virtual bool ok() const = 0;
 
   // Save and restore an ImageInterface object to or from a state Record
-  bool toRecord(String& error, RecordInterface& outRec);
-  bool fromRecord(String& error, const RecordInterface& inRec);
+  bool toRecord(std::string& error, RecordInterface& outRec);
+  bool fromRecord(std::string& error, const RecordInterface& inRec);
 
  protected:
   // Assignment (copy semantics) is only useful for derived classes.

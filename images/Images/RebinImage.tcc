@@ -34,6 +34,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -89,7 +91,7 @@ ImageInterface<T>* RebinImage<T>::cloneII() const {
 }
 
 template <class T>
-String RebinImage<T>::imageType() const {
+std::string RebinImage<T>::imageType() const {
   return "RebinImage";
 }
 
@@ -149,7 +151,7 @@ void RebinImage<T>::resize(const TiledShape&) {
 }
 
 template <class T>
-String RebinImage<T>::name(bool stripPath) const {
+std::string RebinImage<T>::name(bool stripPath) const {
   return itsImagePtr->name(stripPath);
 }
 

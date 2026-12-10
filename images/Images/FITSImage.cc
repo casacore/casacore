@@ -55,9 +55,11 @@
 
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-FITSImage::FITSImage(const String& name, unsigned int whichRep, unsigned int whichHDU)
+FITSImage::FITSImage(const std::string& name, unsigned int whichRep, unsigned int whichHDU)
     : ImageInterface<float>(),
       name_p(name),
       fullname_p(name),
@@ -77,7 +79,7 @@ FITSImage::FITSImage(const String& name, unsigned int whichRep, unsigned int whi
   setup();
 }
 
-FITSImage::FITSImage(const String& name, const MaskSpecifier& maskSpec, unsigned int whichRep,
+FITSImage::FITSImage(const std::string& name, const MaskSpecifier& maskSpec, unsigned int whichRep,
                      unsigned int whichHDU)
     : ImageInterface<float>(),
       name_p(name),
@@ -162,7 +164,7 @@ FITSImage& FITSImage::operator=(const FITSImage& other)
   return *this;
 }
 
-LatticeBase* FITSImage::openFITSImage(const String& name, const MaskSpecifier& spec) {
+LatticeBase* FITSImage::openFITSImage(const std::string& name, const MaskSpecifier& spec) {
   return new FITSImage(name, spec);
 }
 
@@ -171,9 +173,9 @@ void FITSImage::registerOpenFunction() {
 }
 
 //
-String FITSImage::get_fitsname(const String& fullname) {
-  String fullname_l;
-  String fitsname;
+std::string FITSImage::get_fitsname(const std::string& fullname) {
+  std::string fullname_l;
+  std::string fitsname;
   int close_bracepos, open_bracepos, fullname_length;
 
   fullname_l = fullname;
@@ -204,7 +206,7 @@ String FITSImage::get_fitsname(const String& fullname) {
     } else {
       // separate the filename an the extension name
       // extexpr_p = String(fullname_l, open_bracepos+1, fullname_length-open_bracepos-2);
-      fitsname = String(fullname_l, 0, open_bracepos);
+      fitsname = std::string(fullname_l, 0, open_bracepos);
     }
   }
   // cerr << "FITS name: " << fitsname <<endl;
@@ -213,12 +215,12 @@ String FITSImage::get_fitsname(const String& fullname) {
 }
 
 //
-unsigned int FITSImage::get_hdunum(const String& fullname) {
-  String extname = String("");
+unsigned int FITSImage::get_hdunum(const std::string& fullname) {
+  std::string extname = std::string("");
 
-  String fullname_l;
-  String fitsname;
-  String extstring;
+  std::string fullname_l;
+  std::string fitsname;
+  std::string extstring;
   int fullname_length, comma_pos;
 
   int extver = -1;
@@ -237,7 +239,7 @@ unsigned int FITSImage::get_hdunum(const String& fullname) {
   // specification in the full name
   if (fitsname != fullname_l) {
     // isolate the extension specification
-    extstring = String(fullname_l, fitsname.length() + 1, fullname_length - fitsname.length() - 2);
+    extstring = std::string(fullname_l, fitsname.length() + 1, fullname_length - fitsname.length() - 2);
 
     // check for the comma
     comma_pos = extstring.rfind(",", extstring.length());
@@ -258,14 +260,14 @@ unsigned int FITSImage::get_hdunum(const String& fullname) {
       }
     } else {
       // separate the extension name
-      extname = String(extstring, 0, comma_pos);
+      extname = std::string(extstring, 0, comma_pos);
 
       // find the extension version
       const bool correctly_parsed = StringToValue<int>(
-          String(extstring, comma_pos + 1, extstring.length() - 1), extver, false);
+          std::string(extstring, comma_pos + 1, extstring.length() - 1), extver, false);
 
       if (!correctly_parsed) {
-        throw(AipsError(String(extstring, comma_pos + 1, extstring.length() - 1) +
+        throw(AipsError(std::string(extstring, comma_pos + 1, extstring.length() - 1) +
                         " Extension version not an integer"));
         // cerr << "Extension version not an Integer: " << String(extstring, comma_pos+1,
         // extstring.length()-1)<< endl; exit(0);
@@ -302,9 +304,9 @@ unsigned int FITSImage::get_hdunum(const String& fullname) {
 
 ImageInterface<float>* FITSImage::cloneII() const { return new FITSImage(*this); }
 
-String FITSImage::imageType() const { return className(); }
+std::string FITSImage::imageType() const { return className(); }
 
-String FITSImage::className() {
+std::string FITSImage::className() {
   static const std::string x = "FITSImage";
   return x;
 }
@@ -348,7 +350,7 @@ void FITSImage::doPutSlice(const Array<float>&, const IPosition&, const IPositio
                 "is not possible as FITSImage is not writable"));
 }
 
-String FITSImage::name(bool stripPath) const {
+std::string FITSImage::name(bool stripPath) const {
   Path path(name_p);
   if (stripPath) {
     return path.baseName();
@@ -482,7 +484,7 @@ void FITSImage::setup() {
     throw AipsError("FITSImage " + name_p + " has no named masks");
   }
   Path path(name_p);
-  String fullName = path.absoluteName();
+  std::string fullName = path.absoluteName();
 
   // Fish things out of the FITS file
 
@@ -599,7 +601,7 @@ void FITSImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, Ima
                                    Unit& brightnessUnit, RecordInterface& miscInfo, int& recordsize,
                                    int& recordnumber, FITS::ValueType& dataType, float& scale,
                                    float& offset, unsigned char& uCharMagic, short& shortMagic,
-                                   int& longMagic, bool& hasBlanks, const String& name,
+                                   int& longMagic, bool& hasBlanks, const std::string& name,
                                    unsigned int whichRep, unsigned int whichHDU) {
   LogIO os(LogOrigin("FITSImage", "getImageAttributes", WHERE));
   File fitsfile(name);

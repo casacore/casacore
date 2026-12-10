@@ -35,6 +35,7 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -101,7 +102,7 @@ class AipsIO;
 //   <li> Maybe not allocating the row number vector for a projection.
 //          This saves space and time, but each rownr conversion will
 //          take a bit more time because it has to test if there is a vector.
-//   <li> Maybe maintain a Vector<String> telling on which columns
+//   <li> Maybe maintain a Vector<std::string> telling on which columns
 //          the table is ordered. This may speed up selection, but
 //          it is hard to check if the order is changed by a put.
 //   <li> Allow to remove a row or column from the ConcatTable
@@ -122,15 +123,15 @@ class ConcatTable : public BaseTable {
   // be moved to that subdirectory when the concatenated table is written
   // (by writeConcatTable).
   // <group>
-  ConcatTable(const Block<Table>& tables, const Block<String>& subTables, const String& subDirName);
-  ConcatTable(const Block<String>& tableNames, const Block<String>& subTables,
-              const String& subDirName, int option, const TableLock& lockOptions,
+  ConcatTable(const Block<Table>& tables, const Block<std::string>& subTables, const std::string& subDirName);
+  ConcatTable(const Block<std::string>& tableNames, const Block<std::string>& subTables,
+              const std::string& subDirName, int option, const TableLock& lockOptions,
               const TSMOption& tsmOption);
   // </group>
 
   // Create a concat table out of a file (written by writeConcatTable).
   // The referenced tables will also be opened (if not stored in the cache).
-  ConcatTable(AipsIO&, const String& name, rownr_t nrrow, int option, const TableLock& lockOptions,
+  ConcatTable(AipsIO&, const std::string& name, rownr_t nrrow, int option, const TableLock& lockOptions,
               const TSMOption& tsmOption);
 
   // The destructor flushes (i.e. writes) the table if it is opened
@@ -146,7 +147,7 @@ class ConcatTable : public BaseTable {
   ConcatTable& operator=(const ConcatTable&) = delete;
 
   // Get the names of the tables this table consists of.
-  virtual void getPartNames(Block<String>& names, bool recursive) const;
+  virtual void getPartNames(Block<std::string>& names, bool recursive) const;
 
   // Return the layout of a table (i.e. description and #rows).
   // This function has the advantage that only the minimal amount of
@@ -215,11 +216,11 @@ class ConcatTable : public BaseTable {
 
   // This is doing a shallow copy.
   // It gives an error if the ConcatTable has not been stored yet.
-  virtual void copy(const String& newName, int tableOption) const;
+  virtual void copy(const std::string& newName, int tableOption) const;
 
   // Copy the table and all its subtables.
   // It copies the contents of each row to get a real copy.
-  virtual void deepCopy(const String& newName, const Record& dataManagerInfo, const StorageOption&,
+  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo, const StorageOption&,
                         int tableOption, bool, int endianFormat, bool noRows) const;
 
   // It returns the type of the parent table.
@@ -243,7 +244,7 @@ class ConcatTable : public BaseTable {
   virtual BaseColumn* getColumn(unsigned int columnIndex) const;
 
   // Get a column object using its name.
-  virtual BaseColumn* getColumn(const String& columnName) const;
+  virtual BaseColumn* getColumn(const std::string& columnName) const;
 
   // Test if it is possible to remove a row from this table (no).
   virtual bool canRemoveRow() const;
@@ -252,13 +253,13 @@ class ConcatTable : public BaseTable {
   virtual void removeRow(rownr_t rownr);
 
   // Test if columns can be removed (no).
-  virtual bool canRemoveColumn(const Vector<String>& columnNames) const;
+  virtual bool canRemoveColumn(const Vector<std::string>& columnNames) const;
 
   // Add one or more columns to the table.
   // The column is added to the parent tables if told so and if not existing.
   // <group>
   virtual void addColumn(const ColumnDesc& columnDesc, bool addToParent);
-  virtual void addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
+  virtual void addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
                          bool addToParent);
   virtual void addColumn(const ColumnDesc& columnDesc, const DataManager& dataManager,
                          bool addToParent);
@@ -267,32 +268,32 @@ class ConcatTable : public BaseTable {
   // </group>
 
   // Remove a column.
-  virtual void removeColumn(const Vector<String>& columnNames);
+  virtual void removeColumn(const Vector<std::string>& columnNames);
 
   // Test if a column can be renamed (no).
-  virtual bool canRenameColumn(const String& columnName) const;
+  virtual bool canRenameColumn(const std::string& columnName) const;
 
   // Rename a column.
-  virtual void renameColumn(const String& newName, const String& oldName);
+  virtual void renameColumn(const std::string& newName, const std::string& oldName);
 
   // Rename a hypercolumn.
-  virtual void renameHypercolumn(const String& newName, const String& oldName);
+  virtual void renameHypercolumn(const std::string& newName, const std::string& oldName);
 
   // Find the data manager with the given name or for the given column.
-  virtual DataManager* findDataManager(const String& name, bool byColumn) const;
+  virtual DataManager* findDataManager(const std::string& name, bool byColumn) const;
 
   // Get the rows object.
   const ConcatRows& rows() const { return rows_p; }
 
   // Get the column objects in the referenced tables.
-  Block<BaseColumn*> getRefColumns(const String& columnName);
+  Block<BaseColumn*> getRefColumns(const std::string& columnName);
 
  private:
   // Show the extra table structure info (names of used tables).
   void showStructureExtra(std::ostream&) const;
 
   // Open all tables in the required way.
-  void openTables(const Block<String>& tableNames, int option, const TableLock& lockOptions,
+  void openTables(const Block<std::string>& tableNames, int option, const TableLock& lockOptions,
                   const TSMOption& tsmOption);
 
   // Initialize.
@@ -308,7 +309,7 @@ class ConcatTable : public BaseTable {
   // A rename might change the map.
   // <br>Create the ConcatColumn objects.
   // <br>Create the initial TableInfo as a copy of the original BaseTable.
-  void setup(BaseTable* btp, const Vector<String>& columnNames);
+  void setup(BaseTable* btp, const Vector<std::string>& columnNames);
 
   // Add lines containing the concatenated tables to the info.
   void addInfo();
@@ -323,7 +324,7 @@ class ConcatTable : public BaseTable {
   void writeConcatTable(bool fsync);
 
   // Check if the column can be added, thus does not exist yet.
-  void checkAddColumn(const String& name, bool addToParent);
+  void checkAddColumn(const std::string& name, bool addToParent);
 
   // Add a column, with internal bookeeping (columns map).
   void addConcatCol(const ColumnDesc& cd);
@@ -331,10 +332,10 @@ class ConcatTable : public BaseTable {
   void addConcatCol(const TableDesc& tdesc);
 
   // # Data members
-  Block<String> subTableNames_p;
-  String subDirName_p;
+  Block<std::string> subTableNames_p;
+  std::string subDirName_p;
   Block<Table> tables_p;                     // # Tables forming the concat
-  std::map<String, ConcatColumn*> colMap_p;  // # map name to column
+  std::map<std::string, ConcatColumn*> colMap_p;  // # map name to column
   TableRecord keywordSet_p;
   bool changed_p;  // # true = changed since last write
   ConcatRows rows_p;

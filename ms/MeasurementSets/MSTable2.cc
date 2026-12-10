@@ -22,22 +22,24 @@
 // #                        National Radio Astronomy Observatory
 // #                        520 Edgemont Road
 // #                        Charlottesville, VA 22903-2475 USA
+#include <string>
 
 #if defined(__GNUG__) && (__GNUG__ == 2) && (__GNUC_MINOR__ < 91)
 #include <casacore/ms/MeasurementSets/MSTable.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 #define MSTableStatics(ColEnum, KeyEnum)                                            \
-  SimpleOrderedMap<int, String> MSTable<ColEnum, KeyEnum>::columnMap_p("");         \
+  SimpleOrderedMap<int, std::string> MSTable<ColEnum, KeyEnum>::columnMap_p("");         \
   SimpleOrderedMap<int, int> MSTable<ColEnum, KeyEnum>::colDTypeMap_p(TpOther);     \
-  SimpleOrderedMap<int, String> MSTable<ColEnum, KeyEnum>::colCommentMap_p("");     \
-  SimpleOrderedMap<int, String> MSTable<ColEnum, KeyEnum>::colUnitMap_p("");        \
-  SimpleOrderedMap<int, String> MSTable<ColEnum, KeyEnum>::colMeasureTypeMap_p(""); \
-  SimpleOrderedMap<int, String> MSTable<ColEnum, KeyEnum>::keywordMap_p("");        \
+  SimpleOrderedMap<int, std::string> MSTable<ColEnum, KeyEnum>::colCommentMap_p("");     \
+  SimpleOrderedMap<int, std::string> MSTable<ColEnum, KeyEnum>::colUnitMap_p("");        \
+  SimpleOrderedMap<int, std::string> MSTable<ColEnum, KeyEnum>::colMeasureTypeMap_p(""); \
+  SimpleOrderedMap<int, std::string> MSTable<ColEnum, KeyEnum>::keywordMap_p("");        \
   SimpleOrderedMap<int, int> MSTable<ColEnum, KeyEnum>::keyDTypeMap_p(TpOther);     \
-  SimpleOrderedMap<int, String> MSTable<ColEnum, KeyEnum>::keyCommentMap_p("");     \
+  SimpleOrderedMap<int, std::string> MSTable<ColEnum, KeyEnum>::keyCommentMap_p("");     \
   SimpleCountedConstPtr<TableDesc> MSTable<ColEnum, KeyEnum>::requiredTD_p;
 
 MSTableStatics(MS::PredefinedColumns,

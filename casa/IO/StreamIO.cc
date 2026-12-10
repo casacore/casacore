@@ -38,10 +38,11 @@
 #endif
 #include <unistd.h>  // needed for ::close
 #include <cstring>   //# for memcpy with gcc-4.3
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-StreamIO::StreamIO(const String& hostname, unsigned short portNumber) : ByteIO(), itsSockDesc(-1) {
+StreamIO::StreamIO(const std::string& hostname, unsigned short portNumber) : ByteIO(), itsSockDesc(-1) {
 #ifdef AIPS_CRAY_PGI
   throw AipsError("StreamIO is not supported on Cray XT3");
 #else
@@ -84,11 +85,11 @@ void StreamIO::write(int64_t size, const void* buf) {
   while (bytesToWrite > 0) {
     const int64_t bytesWritten = ::write(itsSockDesc, bytePtr, bytesToWrite);
     if (bytesWritten <= 0) {
-      const String fString = "StreamIO::write - cannot write ";
+      const std::string fString = "StreamIO::write - cannot write ";
       if (bytesToWrite == size) {
-        throw(AipsError(fString + String("any data to the socket")));
+        throw(AipsError(fString + std::string("any data to the socket")));
       } else {
-        throw(AipsError(fString + String("all the data to the socket")));
+        throw(AipsError(fString + std::string("all the data to the socket")));
       }
     }
     bytePtr += bytesWritten;
@@ -102,7 +103,7 @@ int64_t StreamIO::read(int64_t size, void* buf, bool throwException) {
   while (bytesToRead > 0) {
     const int64_t bytesRead = ::read(itsSockDesc, bytePtr, bytesToRead);
     if (bytesRead < 0) {
-      throw(AipsError(String("StreamIO::read - ") + String("Error returned by system call")));
+      throw(AipsError(std::string("StreamIO::read - ") + std::string("Error returned by system call")));
     }
     if (bytesRead > bytesToRead) {
       throw(AipsError("StreamIO::read - read more bytes than requested"));

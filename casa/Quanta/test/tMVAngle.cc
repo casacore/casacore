@@ -31,11 +31,13 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 void showTime(MVAngle time, unsigned int format, unsigned int prec) {
   cout << MVAngle::Format(format, prec) << time << endl;
 }
 
-bool testMUS(Quantity& q, const String& str, double exp = 0, bool chk = true) {
+bool testMUS(Quantity& q, const std::string& str, double exp = 0, bool chk = true) {
   MUString mus(str);
   bool res = MVAngle::read(q, mus, chk);
   if (res) {

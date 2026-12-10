@@ -35,23 +35,25 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/BasicSL/Constants.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-String TableLogSink::localId() { return String("TableLogSink"); }
+std::string TableLogSink::localId() { return std::string("TableLogSink"); }
 
-String TableLogSink::id() const { return String("TableLogSink"); }
+std::string TableLogSink::id() const { return std::string("TableLogSink"); }
 
-TableLogSink::TableLogSink(LogMessage::Priority filter, const String& fileName)
+TableLogSink::TableLogSink(LogMessage::Priority filter, const std::string& fileName)
     : LogSinkInterface(LogFilter(filter)) {
   init(fileName);
 }
 
-TableLogSink::TableLogSink(const LogFilterInterface& filter, const String& fileName)
+TableLogSink::TableLogSink(const LogFilterInterface& filter, const std::string& fileName)
     : LogSinkInterface(filter) {
   init(fileName);
 }
 
-void TableLogSink::init(const String& fileName) {
+void TableLogSink::init(const std::string& fileName) {
   LogMessage logMessage(LogOrigin("TableLogSink", "TableLogSink", WHERE));
   if (fileName.empty()) {
     // Create temporary table
@@ -65,7 +67,7 @@ void TableLogSink::init(const String& fileName) {
     log_table_p = Table(fileName, Table::Update);
     logMessage.priority(LogMessage::DEBUGGING)
         .line(__LINE__)
-        .message(String("Opening existing file ") + fileName);
+        .message(std::string("Opening existing file ") + fileName);
     LogSink::postGlobally(logMessage);
   } else if (Table::isReadable(fileName)) {
     // We can read it, but not write it!
@@ -83,7 +85,7 @@ void TableLogSink::init(const String& fileName) {
   attachCols();
 }
 
-TableLogSink::TableLogSink(const String& fileName) : LogSinkInterface() {
+TableLogSink::TableLogSink(const std::string& fileName) : LogSinkInterface() {
   LogMessage logMessage(LogOrigin("TableLogSink", "TableLogSink", WHERE));
   if (!Table::isReadable(fileName)) {
     // Table does not exist.
@@ -95,7 +97,7 @@ TableLogSink::TableLogSink(const String& fileName) : LogSinkInterface() {
     log_table_p = Table(fileName);
     logMessage.priority(LogMessage::DEBUGGING)
         .line(__LINE__)
-        .message(String("Opening readonly ") + fileName);
+        .message(std::string("Opening readonly ") + fileName);
     LogSink::postGlobally(logMessage);
   }
   attachCols();
@@ -162,7 +164,7 @@ bool TableLogSink::postLocally(const LogMessage& message) {
   }
   bool posted = false;
   if (filter().pass(message)) {
-    String tmp;
+    std::string tmp;
     message.origin().objectID().toString(tmp);
     writeLocally(message.messageTime().modifiedJulianDay() * C::day, message.message(),
                  LogMessage::toString(message.priority()), message.origin().location(), tmp);
@@ -177,24 +179,24 @@ double TableLogSink::getTime(unsigned int i) const {
   AlwaysAssert(i < table().nrow(), AipsError);
   return roTime()(i);
 }
-String TableLogSink::getPriority(unsigned int i) const {
+std::string TableLogSink::getPriority(unsigned int i) const {
   AlwaysAssert(i < table().nrow(), AipsError);
   return roPriority()(i);
 }
-String TableLogSink::getMessage(unsigned int i) const {
+std::string TableLogSink::getMessage(unsigned int i) const {
   AlwaysAssert(i < table().nrow(), AipsError);
   return roMessage()(i);
 }
-String TableLogSink::getLocation(unsigned int i) const {
+std::string TableLogSink::getLocation(unsigned int i) const {
   AlwaysAssert(i < table().nrow(), AipsError);
   return roLocation()(i);
 }
-String TableLogSink::getObjectID(unsigned int i) const {
+std::string TableLogSink::getObjectID(unsigned int i) const {
   AlwaysAssert(i < table().nrow(), AipsError);
   return roObjectID()(i);
 }
 
-String TableLogSink::columnName(TableLogSink::Columns which) {
+std::string TableLogSink::columnName(TableLogSink::Columns which) {
   switch (which) {
     case TIME:
       return "TIME";
@@ -217,19 +219,19 @@ TableDesc TableLogSink::logTableDescription() {
   desc.comment() = "Log message table";
 
   desc.addColumn(ScalarColumnDesc<double>(columnName(TIME), "MJD in seconds"));
-  ScalarColumnDesc<String> pdesc(columnName(PRIORITY));
+  ScalarColumnDesc<std::string> pdesc(columnName(PRIORITY));
   pdesc.setMaxLength(9);  // Longest is DEBUGGING
   desc.addColumn(pdesc);
-  desc.addColumn(ScalarColumnDesc<String>(columnName(MESSAGE)));
-  desc.addColumn(ScalarColumnDesc<String>(columnName(LOCATION)));
-  desc.addColumn(ScalarColumnDesc<String>(columnName(OBJECT_ID)));
+  desc.addColumn(ScalarColumnDesc<std::string>(columnName(MESSAGE)));
+  desc.addColumn(ScalarColumnDesc<std::string>(columnName(LOCATION)));
+  desc.addColumn(ScalarColumnDesc<std::string>(columnName(OBJECT_ID)));
   return desc;
 }
 
 void TableLogSink::flush(bool) { log_table_p.flush(); }
 
-void TableLogSink::writeLocally(double mtime, const String& mmessage, const String& mpriority,
-                                const String& mlocation, const String& mobjectID) {
+void TableLogSink::writeLocally(double mtime, const std::string& mmessage, const std::string& mpriority,
+                                const std::string& mlocation, const std::string& mobjectID) {
   unsigned int offset = table().nrow();
   // cout << "writing " << mmessage << " at row " << offset << endl;
   table().addRow(1);
@@ -241,7 +243,7 @@ void TableLogSink::writeLocally(double mtime, const String& mmessage, const Stri
 }
 
 void TableLogSink::clearLocally() {
-  String fileName = log_table_p.tableName();
+  std::string fileName = log_table_p.tableName();
   // Delete current log table.
   log_table_p.markForDelete();
   log_table_p = Table();
@@ -251,7 +253,7 @@ void TableLogSink::clearLocally() {
   attachCols();
 }
 
-LogSink TableLogSink::makeSink(const LogFilterInterface& filter, const String& fileName) {
+LogSink TableLogSink::makeSink(const LogFilterInterface& filter, const std::string& fileName) {
   LogSinkInterface* sink = new TableLogSink(LogFilter(LogMessage::DEBUGGING), fileName);
   return LogSink(filter, std::shared_ptr<LogSinkInterface>(sink));
 }

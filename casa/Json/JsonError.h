@@ -30,6 +30,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {
 // <summary>
 // </summary>
@@ -44,7 +46,7 @@ namespace casacore {
 class JsonError : public AipsError {
  public:
   // Construct the error object with the given message.
-  JsonError(const String& message);
+  JsonError(const std::string& message);
 
   ~JsonError() noexcept;
 };

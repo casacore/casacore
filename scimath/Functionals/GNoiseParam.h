@@ -32,6 +32,8 @@
 #include <casacore/casa/BasicMath/Random.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -104,8 +106,8 @@ class GNoiseParam : public Function<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("gaussnoise");
+  virtual const std::string &name() const {
+    static std::string x("gaussnoise");
     return x;
   }
 

@@ -29,20 +29,22 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableIterator::TableIterator() : tabIterPtr_p(nullptr) {}
 
-TableIterator::TableIterator(const Table& tab, const String& key, Order order, Option option)
+TableIterator::TableIterator(const Table& tab, const std::string& key, Order order, Option option)
     : tabIterPtr_p(nullptr) {
-  Block<String> keys(1, key);
+  Block<std::string> keys(1, key);
   Block<int> ord(1, order);
   Block<std::shared_ptr<BaseCompare>> cmpObj(1);
   tabIterPtr_p = tab.baseTablePtr()->makeIterator(keys, cmpObj, ord, option);
   next();  // get first subtable
 }
 
-TableIterator::TableIterator(const Table& tab, const Block<String>& keys, Order order,
+TableIterator::TableIterator(const Table& tab, const Block<std::string>& keys, Order order,
                              Option option)
     : tabIterPtr_p(nullptr) {
   Block<int> ord(keys.nelements(), order);
@@ -51,7 +53,7 @@ TableIterator::TableIterator(const Table& tab, const Block<String>& keys, Order 
   next();  // get first subtable
 }
 
-TableIterator::TableIterator(const Table& tab, const Block<String>& keys, const Block<int>& orders,
+TableIterator::TableIterator(const Table& tab, const Block<std::string>& keys, const Block<int>& orders,
                              Option option)
     : tabIterPtr_p(nullptr) {
   Block<std::shared_ptr<BaseCompare>> cmpObj(keys.nelements());
@@ -59,7 +61,7 @@ TableIterator::TableIterator(const Table& tab, const Block<String>& keys, const 
   next();  // get first subtable
 }
 
-TableIterator::TableIterator(const Table& tab, const Block<String>& keys,
+TableIterator::TableIterator(const Table& tab, const Block<std::string>& keys,
                              const Block<std::shared_ptr<BaseCompare>>& cmpObjs,
                              const Block<int>& orders, Option option, bool cacheIterationBoundaries)
     : tabIterPtr_p(nullptr) {
@@ -102,7 +104,7 @@ void TableIterator::copyState(const TableIterator& other) {
 }
 
 // Report Name of slowest column that changes at end of current iteration
-const String& TableIterator::keyChangeAtLastNext() const {
+const std::string& TableIterator::keyChangeAtLastNext() const {
   return tabIterPtr_p->keyChangeAtLastNext();
 }
 

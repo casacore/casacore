@@ -35,6 +35,8 @@
 #include <casacore/casa/HDF5/HDF5DataSet.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -122,8 +124,8 @@ class HDF5Lattice : public Lattice<T> {
   // out of scope or is deleted.
   // Optionally the name of an HDF5 group can be given to create the array in.
   // The group is created if not existing yet.
-  HDF5Lattice(const TiledShape& shape, const String& filename, const String& arrayName = "array",
-              const String& groupName = String());
+  HDF5Lattice(const TiledShape& shape, const std::string& filename, const std::string& arrayName = "array",
+              const std::string& groupName = std::string());
 
   // Construct a temporary HDF5Lattice with the specified shape.
   // A scratch file is created in the current working directory to hold
@@ -136,17 +138,17 @@ class HDF5Lattice : public Lattice<T> {
   // Optionally the name of an HDF5 group can be given to create the array in.
   // The group is created if not existing yet.
   HDF5Lattice(const TiledShape& shape, const std::shared_ptr<HDF5File>& file,
-              const String& arrayName, const String& groupName = String());
+              const std::string& arrayName, const std::string& groupName = std::string());
 
   // Reconstruct from a pre-existing HDF5Lattice in the HDF5 file and group
   // with the given names.
-  explicit HDF5Lattice(const String& fileName, const String& arrayName = "array",
-                       const String& groupName = String());
+  explicit HDF5Lattice(const std::string& fileName, const std::string& arrayName = "array",
+                       const std::string& groupName = std::string());
 
   // Reconstruct from a pre-existing HDF5Lattice in the HDF5 file and group
   // with the given name.
-  explicit HDF5Lattice(const std::shared_ptr<HDF5File>& file, const String& arrayName,
-                       const String& groupName = String());
+  explicit HDF5Lattice(const std::shared_ptr<HDF5File>& file, const std::string& arrayName,
+                       const std::string& groupName = std::string());
 
   // The copy constructor which uses reference semantics. Copying by value
   // doesn't make sense, because it would require the creation of a
@@ -178,7 +180,7 @@ class HDF5Lattice : public Lattice<T> {
   // Return the current HDF5 file name.
   // By default this includes the full path.
   // The path preceeding the file name can be stripped off on request.
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // Return the current HDF5File object.
   const std::shared_ptr<HDF5File>& file() const { return itsFile; }
@@ -190,7 +192,7 @@ class HDF5Lattice : public Lattice<T> {
   const std::shared_ptr<HDF5DataSet>& array() const { return itsDataSet; }
 
   // Returns the name of this HDF5Lattice.
-  const String& arrayName() const { return itsDataSet->getName(); }
+  const std::string& arrayName() const { return itsDataSet->getName(); }
 
   // Returns the current tile shape for this HDF5Lattice.
   IPosition tileShape() const;
@@ -242,9 +244,9 @@ class HDF5Lattice : public Lattice<T> {
 
  private:
   // Make the Array in the HDF5 file and group.
-  void makeArray(const TiledShape& shape, const String& arrayName, const String& groupName);
+  void makeArray(const TiledShape& shape, const std::string& arrayName, const std::string& groupName);
   // Open the Array in the HDF5 file and group.
-  void openArray(const String& arrayName, const String& groupName);
+  void openArray(const std::string& arrayName, const std::string& groupName);
   // Check if the file is writable.
   void checkWritable() const;
 

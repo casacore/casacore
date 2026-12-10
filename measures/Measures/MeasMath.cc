@@ -36,6 +36,8 @@
 #include <casacore/measures/Measures/Precession.h>
 #include <casacore/measures/Measures/SolarPos.h>
 
+#include <string>
+
 namespace {
 inline void updatePosition(double const angle0, double const angle1, casacore::MVPosition &pos) {
   if (angle1 == 0) {
@@ -457,7 +459,7 @@ void MeasMath::deapplyHADECtoAZELGEO(MVPosition &in) {
 }
 
 void MeasMath::initializeB1950() {
-  b1950_reg_p = AipsrcValue<double>::registerRC(String("measures.b1950.d_epoch"), Unit("a"),
+  b1950_reg_p = AipsrcValue<double>::registerRC(std::string("measures.b1950.d_epoch"), Unit("a"),
                                                 Unit("a"), 2000.0);
 }
 
@@ -495,7 +497,7 @@ void MeasMath::applyJ2000toB1950(MVPosition &in, double epo, bool doin) {
 
 void MeasMath::deapplyJ2000toB1950(MVPosition &in, bool doin) {
   if (!MeasMath::b1950_reg_p) {
-    b1950_reg_p = AipsrcValue<double>::registerRC(String("measures.b1950.d_epoch"), Unit("a"),
+    b1950_reg_p = AipsrcValue<double>::registerRC(std::string("measures.b1950.d_epoch"), Unit("a"),
                                                   Unit("a"), 2000.0);
   }
   double epo;
@@ -715,7 +717,7 @@ bool MeasMath::getInfo(FrameInfo i, bool ret) {
       }
     } else {
       if (ret) return false;
-      throw(AipsError(String("Missing information in Frame ") + "specified for conversion"));
+      throw(AipsError(std::string("Missing information in Frame ") + "specified for conversion"));
     }
     infoOK_p[i] = true;
   }

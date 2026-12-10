@@ -28,6 +28,8 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Logging/LogIO.h>
+
+#include <string>
 // #include <casacore/casa/Logging/LogSink.h>
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
@@ -160,21 +162,21 @@ class MSLister {
 
   // List the visibilities, with optional data selection and output
   // specification.
-  void list(const String& options = "", const String& datacolumn = "", const String& field = "",
-            const String& spw = "", const String& antenna = "", const String& timerange = "",
-            const String& correlation = "", const String& scan = "", const String& feed = "",
-            const String& array = "", const String& observation = "", const String& uvrange = "",
-            const String& average = "", const bool showflags = false, const String& msSelect = "",
-            const long pagerows = 50, const String& listfile = "");
+  void list(const std::string& options = "", const std::string& datacolumn = "", const std::string& field = "",
+            const std::string& spw = "", const std::string& antenna = "", const std::string& timerange = "",
+            const std::string& correlation = "", const std::string& scan = "", const std::string& feed = "",
+            const std::string& array = "", const std::string& observation = "", const std::string& uvrange = "",
+            const std::string& average = "", const bool showflags = false, const std::string& msSelect = "",
+            const long pagerows = 50, const std::string& listfile = "");
 
   // Set uv-data selection via MSSelection
-  void selectvis(const String& timerange = "", const String& spw = "", const String& scan = "",
-                 const String& field = "", const String& baseline = "", const String& uvrange = "",
-                 const String& chanmode = "none", const int& nchan = 1, const int& start = 0,
+  void selectvis(const std::string& timerange = "", const std::string& spw = "", const std::string& scan = "",
+                 const std::string& field = "", const std::string& baseline = "", const std::string& uvrange = "",
+                 const std::string& chanmode = "none", const int& nchan = 1, const int& start = 0,
                  const int& step = 1, const MRadialVelocity& mStart = MRadialVelocity(),
-                 const MRadialVelocity& mStep = MRadialVelocity(), const String& correlation = "",
-                 const String& array = "", const String& observation = "",
-                 const String& msSelect = "");
+                 const MRadialVelocity& mStep = MRadialVelocity(), const std::string& correlation = "",
+                 const std::string& array = "", const std::string& observation = "",
+                 const std::string& msSelect = "");
 
  private:
   // Initialise the listing.  initList() does things that need to be done
@@ -190,7 +192,7 @@ class MSLister {
 
   // Most of the heavy lifting is in here.  Get the data records and list
   // them.
-  void listData(const int pageRows = 50, const String listfile = "");
+  void listData(const int pageRows = 50, const std::string listfile = "");
 
   // Column header line for pagination of output.
   void listColumnHeader(ostream& myout);
@@ -204,10 +206,10 @@ class MSLister {
   // Parse the correlation parameter value; fill indexPols_p to output
   // selected polarizations.  If correlation is empty, all polarizations
   // are selected.
-  void polarizationParse(String correlation);
+  void polarizationParse(std::string correlation);
 
-  // Calculate column width for a Vector<String>
-  int columnWidth(const Vector<String> antNames);
+  // Calculate column width for a Vector<std::string>
+  int columnWidth(const Vector<std::string> antNames);
 
   // Pointer to the MS
   MeasurementSet* pMS_p;
@@ -217,7 +219,7 @@ class MSLister {
   LogIO logStream_p;
 
   // A formatting string for convenience
-  const String dashline_p;
+  const std::string dashline_p;
 
   // The MSSelector object used in list() etc.
   MSSelector mss_p;
@@ -231,7 +233,7 @@ class MSLister {
   unsigned int npols_p;
 
   // SpW/Pol info from subtables
-  Vector<String> pols_p;
+  Vector<std::string> pols_p;
   Vector<double> freqs_p;
 
   // SpWId map from DDIs:
@@ -262,10 +264,10 @@ class MSLister {
 
   // Page params
   int pageWidth_p, pageHeight_p, nDecimal_p;
-  String date_p, lastdate_p;
+  std::string date_p, lastdate_p;
 
   // for assigning desired columns from the ms
-  Vector<String> items_p;
+  Vector<std::string> items_p;
 
   // Bools for column showing and to identify FLOAT_DATA column of single dish
   bool doFld_p, doSpW_p, doChn_p, is_float;
@@ -275,7 +277,7 @@ class MSLister {
   // corrected --> "corrected_amplitude", "corrected_phase"
   // model --> "model_amplitude", "model_phase"
   // residual --> "residual_amplitude", "residual_phase"
-  Vector<String> dataColSel;
+  Vector<std::string> dataColSel;
 
   // The Record object containing the MSSelector ranges
   Record ranges_p;

@@ -30,6 +30,8 @@
 #include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Example for a non-standard column in a table description
 // </summary>
@@ -52,7 +54,7 @@ class ExampleDesc {
  public:
   ExampleDesc() : x_p(0), y_p(0) {}
   ExampleDesc(int x, float y) : x_p(x), y_p(y) {}
-  static String dataTypeId() { return "ExampleDesc"; }
+  static std::string dataTypeId() { return "ExampleDesc"; }
   int x() const { return x_p; }
   float y() const { return y_p; }
   int& x() { return x_p; }

@@ -32,9 +32,11 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TableParseUpdate::TableParseUpdate(const String& columnName, const String& columnNameMask,
+TableParseUpdate::TableParseUpdate(const std::string& columnName, const std::string& columnNameMask,
                                    const TableExprNode& node, bool checkAggr)
     : columnName_p(columnName),
       columnNameMask_p(columnNameMask),
@@ -46,7 +48,7 @@ TableParseUpdate::TableParseUpdate(const String& columnName, const String& colum
   }
 }
 
-TableParseUpdate::TableParseUpdate(const String& columnName, const String& columnNameMask,
+TableParseUpdate::TableParseUpdate(const std::string& columnName, const std::string& columnNameMask,
                                    const TableExprNodeSet& indices, const TableExprNode& node,
                                    const TaQLStyle& style)
     : columnName_p(columnName),
@@ -66,7 +68,7 @@ TableParseUpdate::TableParseUpdate(const String& columnName, const String& colum
   }
 }
 
-TableParseUpdate::TableParseUpdate(const String& columnName, const String& columnNameMask,
+TableParseUpdate::TableParseUpdate(const std::string& columnName, const std::string& columnNameMask,
                                    const TableExprNodeSet& indices1,
                                    const TableExprNodeSet& indices2, const TableExprNode& node,
                                    const TaQLStyle& style)
@@ -338,7 +340,7 @@ void TableParseUpdate::updateColumn(TableColumn& col, ArrayColumn<bool>& maskCol
     case TableExprNodeRep::NTString:
       switch (col.columnDesc().dataType()) {
         case TpString:
-          updateValue<String, String>(row, rowid, isScalarCol, node_p, mask.array(), col, slicerPtr,
+          updateValue<std::string, std::string>(row, rowid, isScalarCol, node_p, mask.array(), col, slicerPtr,
                                       maskCol);
           break;
         default:

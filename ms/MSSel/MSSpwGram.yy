@@ -26,6 +26,7 @@
 */
 
 %{
+#include <string>
   using namespace casacore;
 %}
 
@@ -116,13 +117,13 @@ PhyVal: FNUMBER
 
 UnitCode: UNIT 
           {
-	    String str($1);
+	    std::string str($1);
 	    ToLowerCaseInPlace(str);
 	    if (str.find("hz") != std::string::npos) $$[0]=MSSpwIndex::MSSPW_UNITHZ;
 	    else // Only Frequency and velocity units will make to the parser.
 	      {
 		$$[0] = MSSpwIndex::MSSPW_UNITVELOCITY;
-		throw(MSSelectionSpwParseError(String("Spw expression: Velocity units "
+		throw(MSSelectionSpwParseError(std::string("Spw expression: Velocity units "
 						      "support temporarily disabled.")));
 	      }
 
@@ -141,14 +142,14 @@ Physical: PhyVal UnitCode
 PhyRange: Physical DASH Physical 
            {
 	     if ($1[0] > $3[0])
-	       throw(MSSelectionSpwParseError(String("Spw expression: Start of "
+	       throw(MSSelectionSpwParseError(std::string("Spw expression: Start of "
 						     "range greater than end of range")));
 	     $$[0] = $1[0];
 	     $$[1] = $3[0];
 	     //	     $$[2] = 0;     // The Step
 	     $$[2] = 0;     // The Step
 	     if ($1[1] != $3[1])
-	       throw(MSSelectionSpwParseError(String("Spw expression: Start and stop specification"
+	       throw(MSSelectionSpwParseError(std::string("Spw expression: Start and stop specification"
 						     " not in the same units.")));
 	       
 	     $$[3] = $3[1]; // The Unit
@@ -156,7 +157,7 @@ PhyRange: Physical DASH Physical
         | PhyVal DASH PhyVal UnitCode
            {
 	     if ($1 > $3)
-	       throw(MSSelectionSpwParseError(String("Spw expression: Start of "
+	       throw(MSSelectionSpwParseError(std::string("Spw expression: Start of "
 						     "range greater than end of range")));
 	     //	     MSSpwIndex myMSSI(MSSpwParse::thisMSSParser->ms()->spectralWindow());
 	     MSSpwIndex myMSSI(MSSpwParse::thisMSSParser->subTable());
@@ -169,20 +170,20 @@ PhyRange: Physical DASH Physical
         | PhyRange CARET Physical
            {
 	     if ($1[3] != $3[1])
-	       throw(MSSelectionSpwParseError(String("Spw expression: Range and step specifications"
+	       throw(MSSelectionSpwParseError(std::string("Spw expression: Range and step specifications"
 						     " not in the same units.")));
 	     $$[2] = $3[0];  // Load the step
 	   } 
         | CARET Physical
            {
-	       throw(MSSelectionSpwParseError(String("Spw expression: A lone \"^PhyUnits\""
+	       throw(MSSelectionSpwParseError(std::string("Spw expression: A lone \"^PhyUnits\""
 						     " not yet supported.")));
 	   }
 ;
 IndexRange: PhyVal DASH PhyVal
              { 
 	       if ($1 > $3)
-		 throw(MSSelectionSpwParseError(String("Spw expression: Start of "
+		 throw(MSSelectionSpwParseError(std::string("Spw expression: Start of "
 						       "range greater than end of range")));
 	       $$[0] = (int)$1;
 	       $$[1] = (int)$3;

@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -81,7 +83,7 @@ class LELLattCoordBase {
   virtual bool hasCoordinates() const = 0;
 
   // The name of the class.
-  virtual String classname() const = 0;
+  virtual std::string classname() const = 0;
 
   // Get the coordinates of the spectral axis for the given shape.
   // It returns the pixel axis number of the spectral coordinates.

@@ -30,6 +30,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LELRegion::LELRegion(const LattRegionHolder& region) : region_p(region.clone()) {
@@ -53,7 +55,7 @@ LELScalar<bool> LELRegion::getScalar() const {
 
 bool LELRegion::prepareScalarExpr() { return false; }
 
-String LELRegion::className() const { return "LELRegion"; }
+std::string LELRegion::className() const { return "LELRegion"; }
 
 LELRegion* LELRegion::makeUnion(const LELInterface<bool>& left, const LELInterface<bool>& right) {
   const LattRegionHolder& r1 = LELRegion::region(left);
@@ -141,6 +143,6 @@ LELScalar<bool> LELRegionAsBool::getScalar() const {
 
 bool LELRegionAsBool::prepareScalarExpr() { return false; }
 
-String LELRegionAsBool::className() const { return "LELRegionAsBool"; }
+std::string LELRegionAsBool::className() const { return "LELRegionAsBool"; }
 
 }  // namespace casacore

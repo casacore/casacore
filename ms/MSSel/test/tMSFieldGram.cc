@@ -54,6 +54,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main(int argc, const char* argv[]) {
   try {
     if (argc < 3) {
@@ -61,7 +63,7 @@ int main(int argc, const char* argv[]) {
       return 0;
     }
 
-    const String msName = argv[1];
+    const std::string msName = argv[1];
     MeasurementSet ms(msName);
     MeasurementSet* mssel;
     cout << "Original table has rows " << ms.nrow() << std::endl;

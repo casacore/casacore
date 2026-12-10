@@ -31,6 +31,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     // default constructor
@@ -61,7 +63,7 @@ int main() {
     //</group>
 
     // get a String parameter value; prompt if switch is TRUE
-    AlwaysAssertExit(String("value") == deflt.getString());
+    AlwaysAssertExit(std::string("value") == deflt.getString());
 
     // set new parameter value; return FALSE if invalid value
     AlwaysAssertExit(deflt.put("5.0"));
@@ -81,7 +83,7 @@ int main() {
     for (i = 0; i < 3; i++) AlwaysAssertExit(5 == deflt.getIntArray()[i]);
 
     // this function doesn't work
-    // get a Block<String> parameter value; prompt if switch is TRUE
+    // get a Block<std::string> parameter value; prompt if switch is TRUE
     //    for (i=0;i<3;i++) cout << deflt.getStringArray()[i] << endl;
     //    for (i=0;i<3;i++) AlwaysAssertExit(String("5") == deflt.getStringArray()[i]);
 
@@ -90,25 +92,25 @@ int main() {
     AlwaysAssertExit(deflt.getBool());
 
     // get parameter value as a string
-    AlwaysAssertExit(String("True") == deflt.get());
+    AlwaysAssertExit(std::string("True") == deflt.get());
 
     // get parameter help string
-    AlwaysAssertExit(String("help") == deflt.getHelp());
+    AlwaysAssertExit(std::string("help") == deflt.getHelp());
 
     // get parameter name
-    AlwaysAssertExit(String("key") == deflt.getKey());
+    AlwaysAssertExit(std::string("key") == deflt.getKey());
 
     // get the string `key = value' for the parameter
-    AlwaysAssertExit(String("key=True") == deflt.keyVal());
+    AlwaysAssertExit(std::string("key=True") == deflt.keyVal());
 
     // get the type of a parameter
-    AlwaysAssertExit(String("type") == deflt.getType());
+    AlwaysAssertExit(std::string("type") == deflt.getType());
 
     // get the valid range of a parameter
-    AlwaysAssertExit(String("range") == deflt.getRange());
+    AlwaysAssertExit(std::string("range") == deflt.getRange());
 
     // get the units of a parameter
-    AlwaysAssertExit(String("unit") == deflt.getUnit());
+    AlwaysAssertExit(std::string("unit") == deflt.getUnit());
 
     // set a parameter as a system parameter
     deflt.setSystem(true);

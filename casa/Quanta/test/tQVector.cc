@@ -27,6 +27,8 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     QVector<double> x;
@@ -34,7 +36,7 @@ int main() {
 
     Vector<double> vy(2);
     vy.set(4.0);
-    String unit = "g";
+    std::string unit = "g";
     QVector<double> y(vy, unit);
     AlwaysAssert(y.size() == vy.size(), AipsError);
     AlwaysAssert(y[0].getValue() == vy[0], AipsError);

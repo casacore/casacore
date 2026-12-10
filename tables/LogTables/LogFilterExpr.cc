@@ -31,9 +31,11 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-LogFilterExpr::LogFilterExpr(const String& expr) : itsExpr(nullptr) {
+LogFilterExpr::LogFilterExpr(const std::string& expr) : itsExpr(nullptr) {
   // Make a description for the parser.
   RecordDesc desc;
   desc.addField("TIME", TpDouble);
@@ -81,7 +83,7 @@ double LogFilterExpr::getDouble(const Block<int>& fieldNrs) const {
   }
 }
 
-String LogFilterExpr::getString(const Block<int>& fieldNrs) const {
+std::string LogFilterExpr::getString(const Block<int>& fieldNrs) const {
   switch (fieldNrs[0]) {
     case 1:
       return itsMessage->LogMessage::toString(itsMessage->priority());
@@ -90,7 +92,7 @@ String LogFilterExpr::getString(const Block<int>& fieldNrs) const {
     case 3:
       return itsMessage->origin().location();
     case 4: {
-      String tmp;
+      std::string tmp;
       itsMessage->origin().objectID().toString(tmp);
       return tmp;
     }

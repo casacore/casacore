@@ -44,6 +44,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Define pointer blocks holding temporary lattices and regions.
@@ -51,7 +53,7 @@ static const Block<LatticeExprNode>* theTempLattices;
 static const Block<const ImageRegion*>* theTempRegions;
 
 // # Define static for holding the global directory name.
-static String theDirName;
+static std::string theDirName;
 
 // # Define a block holding allocated nodes.
 // # They will be deleted when the expression is parsed.
@@ -69,7 +71,7 @@ static std::shared_ptr<HDF5File> theLastHDF5;
 #define SAVE_GLOBALS                                                \
   const Block<LatticeExprNode>* savTempLattices = theTempLattices;  \
   const Block<const ImageRegion*>* savTempRegions = theTempRegions; \
-  String savDirName = theDirName;                                   \
+  std::string savDirName = theDirName;                                   \
   Block<void*> savNodes = theNodes;                                 \
   Block<bool> savNodesType = theNodesType;                          \
   unsigned int savNrNodes = theNrNodes;                             \
@@ -98,7 +100,7 @@ bool imageExprParse_hasNoLast() { return (theLastTable.isNull() && !theLastHDF5)
 
 // # Initialize static members.
 LatticeExprNode ImageExprParse::theirNode;
-vector<String> ImageExprParse::theirNames;
+vector<std::string> ImageExprParse::theirNames;
 int ImageExprParse::theirLevel = 0;
 
 ImageExprParse::ImageExprParse(bool value) : itsType(TpBool), itsBval(value) {}
@@ -113,11 +115,11 @@ ImageExprParse::ImageExprParse(const Complex& value) : itsType(TpComplex), itsCv
 
 ImageExprParse::ImageExprParse(const DComplex& value) : itsType(TpDComplex), itsDCval(value) {}
 
-ImageExprParse::ImageExprParse(const char* value) : itsType(TpString), itsSval(String(value)) {
+ImageExprParse::ImageExprParse(const char* value) : itsType(TpString), itsSval(std::string(value)) {
   ThrowIf(itsSval.empty(), "Illegal empty expression");
 }
 
-ImageExprParse::ImageExprParse(const String& value) : itsType(TpString), itsSval(value) {
+ImageExprParse::ImageExprParse(const std::string& value) : itsType(TpString), itsSval(value) {
   ThrowIf(itsSval.empty(), "Illegal empty expression");
 }
 
@@ -154,17 +156,17 @@ void ImageExprParse::deleteNodes() {
   theNrNodes = 0;
 }
 
-LatticeExprNode ImageExprParse::command(const String& str, const String& dirName) {
+LatticeExprNode ImageExprParse::command(const std::string& str, const std::string& dirName) {
   Block<LatticeExprNode> dummyLat;
   Block<const ImageRegion*> dummyReg;
   return command(str, dummyLat, dummyReg, dirName);
 }
-LatticeExprNode ImageExprParse::command(const String& str,
+LatticeExprNode ImageExprParse::command(const std::string& str,
                                         const Block<LatticeExprNode>& tempLattices,
                                         const Block<const ImageRegion*>& tempRegions,
-                                        const String& dirName) {
+                                        const std::string& dirName) {
   // Clear the image names if at the top level.
-  vector<String> savNames = theirNames;
+  vector<std::string> savNames = theirNames;
   if (theirLevel == 0) {
     theirNames.clear();
   }
@@ -177,7 +179,7 @@ LatticeExprNode ImageExprParse::command(const String& str,
   theDirName = dirName;
   imageExprParse_clear();
   std::string message;
-  String command = str + '\n';
+  std::string command = str + '\n';
   bool error = false;
   theirLevel++;
   try {
@@ -212,7 +214,7 @@ LatticeExprNode ImageExprParse::command(const String& str,
 
 LatticeExprNode ImageExprParse::makeFuncNode() const {
   AlwaysAssert(itsType == TpString, AipsError);
-  String val(itsSval);
+  std::string val(itsSval);
   ToLowerCaseInPlace(val);
   if (val == "pi") {
     return LatticeExprNode(M_PI);
@@ -226,7 +228,7 @@ LatticeExprNode ImageExprParse::makeFuncNode() const {
 
 LatticeExprNode ImageExprParse::makeFuncNode(const LatticeExprNode& arg1) const {
   AlwaysAssert(itsType == TpString, AipsError);
-  String val(itsSval);
+  std::string val(itsSval);
   ToLowerCaseInPlace(val);
   if (val == "sin") {
     return sin(arg1);
@@ -327,7 +329,7 @@ LatticeExprNode ImageExprParse::makeFuncNode(const LatticeExprNode& arg1) const 
 LatticeExprNode ImageExprParse::makeFuncNode(const LatticeExprNode& arg1,
                                              const LatticeExprNode& arg2) const {
   AlwaysAssert(itsType == TpString, AipsError);
-  String val(itsSval);
+  std::string val(itsSval);
   ToLowerCaseInPlace(val);
   if (val == "atan2") {
     return atan2(arg1, arg2);
@@ -367,7 +369,7 @@ LatticeExprNode ImageExprParse::makeFuncNode(const LatticeExprNode& arg1,
                                              const LatticeExprNode& arg2,
                                              const LatticeExprNode& arg3) const {
   AlwaysAssert(itsType == TpString, AipsError);
-  String val(itsSval);
+  std::string val(itsSval);
   ToLowerCaseInPlace(val);
   if (val == "iif") {
     return iif(arg1, arg2, arg3);
@@ -546,9 +548,9 @@ LatticeExprNode ImageExprParse::makeLRNode() const {
   // A true name has been given.
   // Split it using : as separator (:: is full separator).
   // However, ignore if : is escaped with a backslash.
-  std::vector<String> names;
+  std::vector<std::string> names;
   int leng = itsSval.length();
-  String part;
+  std::string part;
   for (int i = 0; i < leng; ++i) {
     if (itsSval[i] == ':') {
       // Split at :
@@ -602,7 +604,7 @@ LatticeExprNode ImageExprParse::makeLRNode() const {
     }
   } else {
     // The first name is given; see if it is a readable table or HDF5 file.
-    String fileName = addDir(names[0]);
+    std::string fileName = addDir(names[0]);
     theirNames.push_back(names[0]);
     if (Table::isReadable(fileName)) {
       Table table(fileName);
@@ -637,29 +639,29 @@ LatticeExprNode ImageExprParse::makeLRNode() const {
   return node;
 }
 
-String ImageExprParse::setAddDir(const String& dirName, const String& fileName) {
+std::string ImageExprParse::setAddDir(const std::string& dirName, const std::string& fileName) {
   theDirName = dirName;
   return addDir(fileName);
 }
 
-String ImageExprParse::addDir(const String& fileName) {
+std::string ImageExprParse::addDir(const std::string& fileName) {
   // Prepend file name with directory if needed.
   if (theDirName.empty() || fileName.empty()) {
     return fileName;
   }
   // Expand file name to deal with cases like $HOME.
-  String name = Path(fileName).expandedName();
+  std::string name = Path(fileName).expandedName();
   if (name[0] == '/') {
     return fileName;
   }
   return theDirName + '/' + fileName;
 }
 
-bool ImageExprParse::tryLatticeNode(LatticeExprNode& node, const String& name) const {
+bool ImageExprParse::tryLatticeNode(LatticeExprNode& node, const std::string& name) const {
   // Try to open the image in a standard way.
   LatticeBase* pLatt = ImageOpener::openImage(name);
   if (pLatt) {
-    String type;
+    std::string type;
     switch (pLatt->dataType()) {
       case TpFloat: {
         ImageInterface<float>* img = dynamic_cast<ImageInterface<float>*>(pLatt);
@@ -710,7 +712,7 @@ bool ImageExprParse::tryLatticeNode(LatticeExprNode& node, const String& name) c
     return false;
   }
   Table table(name);
-  String type = table.tableInfo().type();
+  std::string type = table.tableInfo().type();
   if (type != TableInfo::type(TableInfo::PAGEDARRAY)) {
     return false;
   }
@@ -720,7 +722,7 @@ bool ImageExprParse::tryLatticeNode(LatticeExprNode& node, const String& name) c
                   "Images with 1 row"));
   }
   DataType dtype = TpOther;
-  String colName;
+  std::string colName;
   ColumnDesc cdesc = table.tableDesc()[0];
   if (cdesc.isArray()) {
     dtype = cdesc.dataType();
@@ -752,12 +754,12 @@ bool ImageExprParse::tryLatticeNode(LatticeExprNode& node, const String& name) c
   return true;
 }
 
-LatticeExprNode ImageExprParse::makeImageNode(const String& name, const String& mask) const {
+LatticeExprNode ImageExprParse::makeImageNode(const std::string& name, const std::string& mask) const {
   // Look if we need a mask for the image.
   // By default we do need one.
   MaskSpecifier spec(true);
   if (!mask.empty()) {
-    String maskName = mask;
+    std::string maskName = mask;
     ToUpperCaseInPlace(maskName);
     if (maskName == "NOMASK") {
       spec = MaskSpecifier(false);
@@ -780,7 +782,7 @@ LatticeExprNode ImageExprParse::makeImageNode(const String& name, const String& 
     return node;
   }
   Table table(name);
-  String type = table.tableInfo().type();
+  std::string type = table.tableInfo().type();
   if (type != TableInfo::type(TableInfo::PAGEDIMAGE)) {
     throw(AipsError("ImageExprParse: " + name + " is not a PagedImage"));
   }

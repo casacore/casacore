@@ -32,6 +32,8 @@
 #include <casacore/ms/MeasurementSets/MSFeedColumns.h>
 #include <casacore/casa/Containers/RecordField.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # forward declarations
@@ -96,7 +98,7 @@ class MSFeedIndex : public MSTableIndex {
 
   // return feed id.'s (and associated row numbers) for a given antenna id.,
   // polzn type and receptor angle
-  Vector<int> matchFeedPolznAndAngle(const int& antennaId, const Vector<String>& polznType,
+  Vector<int> matchFeedPolznAndAngle(const int& antennaId, const Vector<std::string>& polznType,
                                      const Vector<float>& receptorAngle, const float& tol,
                                      Vector<int>& rowNumbers);
 

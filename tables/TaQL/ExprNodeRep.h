@@ -41,6 +41,7 @@
 #include <casacore/casa/Utilities/StringDistance.h>
 #include <casacore/casa/iosfwd.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -85,7 +86,7 @@ class TaqlRegex {
   explicit TaqlRegex(const StringDistance& dist) : itsDist(dist) {}
 
   // Does the regex or maximum string distance match?
-  bool match(const String& str) const {
+  bool match(const std::string& str) const {
     return itsRegex.regexp().empty() ? itsDist.match(str) : RegexMatches(str, itsRegex);
   }
 
@@ -115,14 +116,14 @@ class TaqlRegex {
 class TableExprInfo {
  public:
   // Construct from a table and its alias.
-  explicit TableExprInfo(const Table& table = Table(), const String& alias = String(),
+  explicit TableExprInfo(const Table& table = Table(), const std::string& alias = std::string(),
                          bool isJoinTable = false);
 
   // Get the Table object.
   const Table& table() const { return itsTable; }
 
   // Get the alias.
-  const String& alias() const { return itsAlias; }
+  const std::string& alias() const { return itsAlias; }
 
   // Is the table a join table?
   bool isJoinTable() const { return itsIsJoinTable; }
@@ -132,7 +133,7 @@ class TableExprInfo {
 
  private:
   Table itsTable;
-  String itsAlias;
+  std::string itsAlias;
   bool itsIsJoinTable;
 };
 
@@ -308,7 +309,7 @@ class TableExprNodeRep {
   virtual int64_t getInt(const TableExprId& id);
   virtual double getDouble(const TableExprId& id);
   virtual DComplex getDComplex(const TableExprId& id);
-  virtual String getString(const TableExprId& id);
+  virtual std::string getString(const TableExprId& id);
   virtual TaqlRegex getRegex(const TableExprId& id);
   virtual MVTime getDate(const TableExprId& id);
   // </group>
@@ -322,7 +323,7 @@ class TableExprNodeRep {
   virtual MArray<int64_t> getArrayInt(const TableExprId& id);
   virtual MArray<double> getArrayDouble(const TableExprId& id);
   virtual MArray<DComplex> getArrayDComplex(const TableExprId& id);
-  virtual MArray<String> getArrayString(const TableExprId& id);
+  virtual MArray<std::string> getArrayString(const TableExprId& id);
   virtual MArray<MVTime> getArrayDate(const TableExprId& id);
   // </group>
 
@@ -333,13 +334,13 @@ class TableExprNodeRep {
   void get(const TableExprId& id, double& value) { value = getDouble(id); }
   void get(const TableExprId& id, DComplex& value) { value = getDComplex(id); }
   void get(const TableExprId& id, MVTime& value) { value = getDate(id); }
-  void get(const TableExprId& id, String& value) { value = getString(id); }
+  void get(const TableExprId& id, std::string& value) { value = getString(id); }
   void get(const TableExprId& id, MArray<bool>& value) { value = getArrayBool(id); }
   void get(const TableExprId& id, MArray<int64_t>& value) { value = getArrayInt(id); }
   void get(const TableExprId& id, MArray<double>& value) { value = getArrayDouble(id); }
   void get(const TableExprId& id, MArray<DComplex>& value) { value = getArrayDComplex(id); }
   void get(const TableExprId& id, MArray<MVTime>& value) { value = getArrayDate(id); }
-  void get(const TableExprId& id, MArray<String>& value) { value = getArrayString(id); }
+  void get(const TableExprId& id, MArray<std::string>& value) { value = getArrayString(id); }
   // </group>
 
   // Get a value as an array, even it it is a scalar.
@@ -349,7 +350,7 @@ class TableExprNodeRep {
   MArray<int64_t> getIntAS(const TableExprId& id);
   MArray<double> getDoubleAS(const TableExprId& id);
   MArray<DComplex> getDComplexAS(const TableExprId& id);
-  MArray<String> getStringAS(const TableExprId& id);
+  MArray<std::string> getStringAS(const TableExprId& id);
   MArray<MVTime> getDateAS(const TableExprId& id);
   // </group>
 
@@ -361,13 +362,13 @@ class TableExprNodeRep {
   virtual bool contains(const TableExprId& id, int64_t value);
   virtual bool contains(const TableExprId& id, double value);
   virtual bool contains(const TableExprId& id, DComplex value);
-  virtual bool contains(const TableExprId& id, String value);
+  virtual bool contains(const TableExprId& id, std::string value);
   virtual bool contains(const TableExprId& id, MVTime value);
   virtual MArray<bool> contains(const TableExprId& id, const MArray<bool>& value);
   virtual MArray<bool> contains(const TableExprId& id, const MArray<int64_t>& value);
   virtual MArray<bool> contains(const TableExprId& id, const MArray<double>& value);
   virtual MArray<bool> contains(const TableExprId& id, const MArray<DComplex>& value);
-  virtual MArray<bool> contains(const TableExprId& id, const MArray<String>& value);
+  virtual MArray<bool> contains(const TableExprId& id, const MArray<std::string>& value);
   virtual MArray<bool> contains(const TableExprId& id, const MArray<MVTime>& value);
   // </group>
 
@@ -397,7 +398,7 @@ class TableExprNodeRep {
   virtual Array<double> getColumnDouble(const Vector<rownr_t>& rownrs);
   virtual Array<Complex> getColumnComplex(const Vector<rownr_t>& rownrs);
   virtual Array<DComplex> getColumnDComplex(const Vector<rownr_t>& rownrs);
-  virtual Array<String> getColumnString(const Vector<rownr_t>& rownrs);
+  virtual Array<std::string> getColumnString(const Vector<rownr_t>& rownrs);
   // </group>
 
   // Convert the tree to a number of range vectors which at least
@@ -481,10 +482,10 @@ class TableExprNodeRep {
   static void createRange(Block<TableExprRange>&);
 
   // Convert a NodeDataType to a string.
-  static String typeString(NodeDataType);
+  static std::string typeString(NodeDataType);
 
   // Convert a ValueType to a string.
-  static String typeString(ValueType);
+  static std::string typeString(ValueType);
 
  protected:
   NodeDataType dtype_p;  // # data type of the operation

@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <wcslib/wcs.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -176,8 +178,8 @@ class Coordinate {
   // List the type of this Coordinate object.
   // <group>
   virtual Type type() const = 0;
-  virtual String showType() const = 0;
-  static String typeToString(Coordinate::Type type);
+  virtual std::string showType() const = 0;
+  static std::string typeToString(Coordinate::Type type);
   // </group>
 
   // How many world/pixel axes are there in this Coordinate? While the number
@@ -304,18 +306,18 @@ class Coordinate {
 
   // Return the requested attributed.
   // <group>
-  virtual Vector<String> worldAxisNames() const = 0;
+  virtual Vector<std::string> worldAxisNames() const = 0;
   virtual Vector<double> referencePixel() const = 0;
   virtual Matrix<double> linearTransform() const = 0;
   virtual Vector<double> increment() const = 0;
   virtual Vector<double> referenceValue() const = 0;
-  virtual Vector<String> worldAxisUnits() const = 0;
+  virtual Vector<std::string> worldAxisUnits() const = 0;
   // </group>
 
   // Set the requested attribute.  Note that these just
   // change the internal values, they do not cause any recomputation.
   // <group>
-  virtual bool setWorldAxisNames(const Vector<String>& names) = 0;
+  virtual bool setWorldAxisNames(const Vector<std::string>& names) = 0;
   virtual bool setReferencePixel(const Vector<double>& refPix) = 0;
   virtual bool setLinearTransform(const Matrix<double>& xform) = 0;
   virtual bool setIncrement(const Vector<double>& inc) = 0;
@@ -329,7 +331,7 @@ class Coordinate {
   //
   // A default implementation is available which does everything except set
   // the units vector, which must be done in the derived class.
-  virtual bool setWorldAxisUnits(const Vector<String>& units) = 0;
+  virtual bool setWorldAxisUnits(const Vector<std::string>& units) = 0;
 
   // Find the Coordinate for when we Fourier Transform ourselves.  This pointer
   // must be deleted by the caller. Axes specifies which axes of the Coordinate
@@ -343,7 +345,7 @@ class Coordinate {
   // error, report that error. If the last conversion succeeded, it is
   // undefined what this will return (it might well contain the last error
   // message).
-  const String& errorMessage() const;
+  const std::string& errorMessage() const;
 
   // Comparison to fractional tolerance (for floating point values).
   // Don't compare on specified axes in Coordinate. If the comparison
@@ -413,11 +415,11 @@ class Coordinate {
   //<group>
   virtual void getPrecision(int& precision, Coordinate::formatType& format, bool showAsAbsolute,
                             int defPrecScientific, int defPrecFixed, int defPrecTime) const;
-  virtual String format(String& units, Coordinate::formatType format, double worldValue,
+  virtual std::string format(std::string& units, Coordinate::formatType format, double worldValue,
                         unsigned int axis, bool isAbsolute = true, bool showAsAbsolute = true,
                         int precision = -1, bool usePrecForMixed = false) const;
 
-  String formatQuantity(String& units, Coordinate::formatType format,
+  std::string formatQuantity(std::string& units, Coordinate::formatType format,
                         const Quantum<double>& worldValue, unsigned int axis,
                         bool isAbsolute = true, bool showAsAbsolute = true, int precision = -1);
   //</group>
@@ -425,7 +427,7 @@ class Coordinate {
   // Used for persistence. Derived classes will have similar static
   // restore methods. It will typically only return false if fieldName
   // has already been defined.
-  virtual bool save(RecordInterface& container, const String& fieldName) const = 0;
+  virtual bool save(RecordInterface& container, const std::string& fieldName) const = 0;
 
   // Make a copy of ourself. This pointer has been allocated with
   // <src>new</src> and must be deleted by the caller.
@@ -468,17 +470,17 @@ class Coordinate {
   Coordinate& operator=(const Coordinate& other);
 
   // Set error message
-  void set_error(const String& errorMsg) const;
+  void set_error(const std::string& errorMsg) const;
 
   //
-  bool find_scale_factor(String& error, Vector<double>& factor, const Vector<String>& units,
-                         const Vector<String>& oldUnits);
+  bool find_scale_factor(std::string& error, Vector<double>& factor, const Vector<std::string>& units,
+                         const Vector<std::string>& oldUnits);
 
   // Tries to find a canonical unit for input unit (e.g.  GHz -> Hz), and
   // tells you the output name and unit for the Fourier coordinate
   // pairing with the canonical unit
-  void fourierUnits(String& nameOut, String& unitOut, String& unitInCanon, Coordinate::Type type,
-                    int axis, const String& unitIn, const String& nameIn) const;
+  void fourierUnits(std::string& nameOut, std::string& unitOut, std::string& unitInCanon, Coordinate::Type type,
+                    int axis, const std::string& unitIn, const std::string& nameIn) const;
 
   // Functions to interconvert pixel<->world via wcs.  These functions are called
   // explicitly by the to{world,Pixel} functions in the appropriate wcs-based derived
@@ -525,7 +527,7 @@ class Coordinate {
   Vector<double> worldMin_p, worldMax_p;
 
  private:
-  mutable String error_p;
+  mutable std::string error_p;
 
   // Check format type
   void checkFormat(Coordinate::formatType& format, const bool absolute) const;
@@ -536,7 +538,7 @@ class Coordinate {
 
 // ###### Inlines
 
-inline const String& Coordinate::errorMessage() const { return error_p; }
+inline const std::string& Coordinate::errorMessage() const { return error_p; }
 
 }  // namespace casacore
 

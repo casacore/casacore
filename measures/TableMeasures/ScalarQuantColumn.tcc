@@ -38,6 +38,8 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -45,14 +47,14 @@ ScalarQuantColumn<T>::ScalarQuantColumn()
     : itsDataCol(nullptr), itsUnitsCol(nullptr), itsConvOut(false) {}
 
 template <class T>
-ScalarQuantColumn<T>::ScalarQuantColumn(const Table& tab, const String& columnName)
+ScalarQuantColumn<T>::ScalarQuantColumn(const Table& tab, const std::string& columnName)
     : itsDataCol(nullptr), itsUnitsCol(nullptr), itsConvOut(false) {
   init(tab, columnName);
   itsUnitOut = itsUnit;
 }
 
 template <class T>
-ScalarQuantColumn<T>::ScalarQuantColumn(const Table& tab, const String& columnName, const Unit& u)
+ScalarQuantColumn<T>::ScalarQuantColumn(const Table& tab, const std::string& columnName, const Unit& u)
     : itsDataCol(nullptr), itsUnitsCol(nullptr) {
   init(tab, columnName);
   itsUnitOut = u;
@@ -79,12 +81,12 @@ ScalarQuantColumn<T>::ScalarQuantColumn(const ScalarQuantColumn<T>& that)
 }
 
 template <class T>
-void ScalarQuantColumn<T>::init(const Table& tab, const String& columnName) {
+void ScalarQuantColumn<T>::init(const Table& tab, const std::string& columnName) {
   TableQuantumDesc* tqDesc = TableQuantumDesc::reconstruct(tab.tableDesc(), columnName);
   if (tqDesc->isUnitVariable()) {
-    itsUnitsCol = new ScalarColumn<String>(tab, tqDesc->unitColumnName());
+    itsUnitsCol = new ScalarColumn<std::string>(tab, tqDesc->unitColumnName());
   } else {
-    Vector<String> units(tqDesc->getUnits());
+    Vector<std::string> units(tqDesc->getUnits());
     if (units.nelements() > 0) {
       if (units.nelements() > 1) {
         throw(AipsError("ScalarQuantColumn is used for column " + columnName +
@@ -107,17 +109,17 @@ void ScalarQuantColumn<T>::reference(const ScalarQuantColumn<T>& that) {
     itsDataCol = new ScalarColumn<T>(*that.itsDataCol);
   }
   if (that.itsUnitsCol != nullptr) {
-    itsUnitsCol = new ScalarColumn<String>(*that.itsUnitsCol);
+    itsUnitsCol = new ScalarColumn<std::string>(*that.itsUnitsCol);
   }
 }
 
 template <class T>
-void ScalarQuantColumn<T>::attach(const Table& tab, const String& columnName) {
+void ScalarQuantColumn<T>::attach(const Table& tab, const std::string& columnName) {
   reference(ScalarQuantColumn<T>(tab, columnName));
 }
 
 template <class T>
-void ScalarQuantColumn<T>::attach(const Table& tab, const String& columnName, const Unit& u) {
+void ScalarQuantColumn<T>::attach(const Table& tab, const std::string& columnName, const Unit& u) {
   reference(ScalarQuantColumn<T>(tab, columnName, u));
 }
 

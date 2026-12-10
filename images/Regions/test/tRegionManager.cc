@@ -28,9 +28,10 @@
 #include <casacore/images/Images/FITSImage.h>
 
 #include <iostream>
+#include <string>
 #include <casacore/casa/namespace.h>
 
-void writeTestString(const String& test) { cout << "\n" << "*** " << test << " ***" << endl; }
+void writeTestString(const std::string& test) { cout << "\n" << "*** " << test << " ***" << endl; }
 
 Vector<double> recToVec(const Record& rec) {
   unsigned int nfields = rec.nfields();
@@ -59,7 +60,7 @@ int main() {
   const ImageInterface<float>* myImageNoSpec = new FITSImage("imregion_nospec.fits");
   const ImageInterface<float>* myImageDirOnly = new FITSImage("imregion_dironly.fits");
 
-  String test, diagnostics, stokes, chans, box;
+  std::string test, diagnostics, stokes, chans, box;
   unsigned int nSelectedChannels;
   Vector<unsigned int> chanEndPoints, polEndPoints;
   RegionManager::StokesControl stokesControl;
@@ -756,7 +757,7 @@ int main() {
     {
       RegionManager rm(myImageDirOnly->coordinates());
       IPosition imShape = myImageDirOnly->shape();
-      String imname = myImageDirOnly->name();
+      std::string imname = myImageDirOnly->name();
       diagnostics = "";
       nSelectedChannels = 0;
       stokes = "";

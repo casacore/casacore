@@ -43,6 +43,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main(int argc, const char* argv[]) {
   try {
     cout << ">>>" << endl;
@@ -65,7 +67,7 @@ int main(int argc, const char* argv[]) {
     // and initialise it to zero. This will create a directory on disk
     // called "dPagedArray_tmp.data" that contains files that
     // exceed 512*512*4*32*4 (=128MBytes) in size.
-    const String filename("dPagedArray_tmp.data");
+    const std::string filename("dPagedArray_tmp.data");
     {
       ///      const IPosition arrayShape(4,512,512,4,32);
       PagedArray<float> diskArray(arrayShape, filename);

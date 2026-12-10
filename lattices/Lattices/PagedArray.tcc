@@ -48,6 +48,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -56,7 +58,7 @@ PagedArray<T>::PagedArray() : itsIsClosed(true), itsMarkDelete(false), itsWritab
 }
 
 template <class T>
-PagedArray<T>::PagedArray(const TiledShape& shape, const String& filename)
+PagedArray<T>::PagedArray(const TiledShape& shape, const std::string& filename)
     : itsColumnName(defaultColumn()), itsRowNumber(defaultRow()), itsIsClosed(true) {
   makeTable(filename, Table::New);
   makeArray(shape);
@@ -67,7 +69,7 @@ PagedArray<T>::PagedArray(const TiledShape& shape, const String& filename)
 template <class T>
 PagedArray<T>::PagedArray(const TiledShape& shape)
     : itsColumnName(defaultColumn()), itsRowNumber(defaultRow()), itsIsClosed(true) {
-  Path filename = File::newUniqueName(String("./"), String("pagedArray"));
+  Path filename = File::newUniqueName(std::string("./"), std::string("pagedArray"));
   makeTable(filename.absoluteName(), Table::Scratch);
   makeArray(shape);
   setTableType();
@@ -88,7 +90,7 @@ PagedArray<T>::PagedArray(const TiledShape& shape, Table& file)
 }
 
 template <class T>
-PagedArray<T>::PagedArray(const TiledShape& shape, Table& file, const String& columnName,
+PagedArray<T>::PagedArray(const TiledShape& shape, Table& file, const std::string& columnName,
                           unsigned int rowNumber)
     : itsTable(file),
       itsColumnName(columnName),
@@ -102,7 +104,7 @@ PagedArray<T>::PagedArray(const TiledShape& shape, Table& file, const String& co
 }
 
 template <class T>
-PagedArray<T>::PagedArray(const String& filename)
+PagedArray<T>::PagedArray(const std::string& filename)
     : itsTable(filename),
       itsColumnName(defaultColumn()),
       itsRowNumber(defaultRow()),
@@ -128,7 +130,7 @@ PagedArray<T>::PagedArray(Table& file)
 }
 
 template <class T>
-PagedArray<T>::PagedArray(Table& file, const String& columnName, unsigned int rowNumber)
+PagedArray<T>::PagedArray(Table& file, const std::string& columnName, unsigned int rowNumber)
     : itsTable(file),
       itsColumnName(columnName),
       itsRowNumber(rowNumber),
@@ -208,14 +210,14 @@ bool PagedArray<T>::isWritable() const {
 }
 
 template <class T>
-const String& PagedArray<T>::tableName() const {
+const std::string& PagedArray<T>::tableName() const {
   // Make sure the table is open, so it knows about a possible rename
   // (e.g. if an LCPagedMask (which uses Lattice<Bool>) gets renamed).
   return table().tableName();
 }
 
 template <class T>
-String PagedArray<T>::name(bool stripPath) const {
+std::string PagedArray<T>::name(bool stripPath) const {
   Path path(tableName());
   if (!stripPath) {
     return path.absoluteName();
@@ -433,13 +435,13 @@ void PagedArray<T>::setTableType() {
   AlwaysAssert(!itsTable.isNull(), AipsError);
   TableInfo& info(itsTable.tableInfo());
   {
-    const String reqdType = info.type(TableInfo::PAGEDARRAY);
+    const std::string reqdType = info.type(TableInfo::PAGEDARRAY);
     if (info.type() != reqdType) {
       info.setType(reqdType);
     }
   }
   {
-    const String reqdSubType = info.subType(TableInfo::PAGEDARRAY);
+    const std::string reqdSubType = info.subType(TableInfo::PAGEDARRAY);
     if (info.subType() != reqdSubType) {
       info.setSubType(reqdSubType);
     }
@@ -447,7 +449,7 @@ void PagedArray<T>::setTableType() {
 }
 
 template <class T>
-void PagedArray<T>::makeTable(const String& filename, Table::TableOption option) {
+void PagedArray<T>::makeTable(const std::string& filename, Table::TableOption option) {
   SetupNewTable setupTable(filename, TableDesc(), option);
   itsTable = Table(setupTable);
   itsIsClosed = false;
@@ -456,8 +458,8 @@ void PagedArray<T>::makeTable(const String& filename, Table::TableOption option)
 }
 
 template <class T>
-String PagedArray<T>::defaultComment() {
-  return String("version 4.0");
+std::string PagedArray<T>::defaultComment() {
+  return std::string("version 4.0");
 }
 
 template <class T>

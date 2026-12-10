@@ -37,6 +37,7 @@
 #include <iosfwd>
 #include <map>
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -64,7 +65,7 @@ class AipsIO;
 // DataManagerCtor is the type of the constructor functions.
 // </synopsis>
 // <group name=DataManagerCtor>
-typedef DataManager* (*DataManagerCtor)(const String& dataManagerType, const Record& spec);
+typedef DataManager* (*DataManagerCtor)(const std::string& dataManagerType, const Record& spec);
 // </group>
 
 // <summary>
@@ -233,14 +234,14 @@ class DataManager {
   // Return the name of the data manager. This is the name of this
   // instantiation of the data manager, thus not its type name.
   // By default it returns an empty string.
-  virtual String dataManagerName() const;
+  virtual std::string dataManagerName() const;
 
   // Return the type name of the data manager (in fact its class name).
   // It has to be a unique name, thus if the class is templated
   // the template parameter has to be part of the name.
   // This is used by the open/flush mechanism to be able to reconstruct
   // the correct data manager.
-  virtual String dataManagerType() const = 0;
+  virtual std::string dataManagerType() const = 0;
 
   // Add SEQNR and SPEC (the DataManagerSpec subrecord) to the info.
   void dataManagerInfo(Record& info) const;
@@ -294,10 +295,10 @@ class DataManager {
   // sequence number (e.g. key_0).
   // This makes the keyword name unique if multiple data managers
   // are used with the same type.
-  String keywordName(const String& keyword) const;
+  std::string keywordName(const std::string& keyword) const;
 
   // Compose a unique filename from the table name and sequence number.
-  String fileName() const;
+  std::string fileName() const;
 
   // Get the AipsIO option of the underlying file.
   ByteIO::OpenOption fileOption() const;
@@ -347,14 +348,14 @@ class DataManager {
   // the correctness of the column data type.
   // <br>Storage managers only handle standard data types and
   // can readily ignore this argument.
-  DataManagerColumn* createScalarColumn(const String& columnName, int dataType,
-                                        const String& dataTypeId);
+  DataManagerColumn* createScalarColumn(const std::string& columnName, int dataType,
+                                        const std::string& dataTypeId);
   // Create a direct array column.
-  DataManagerColumn* createDirArrColumn(const String& columnName, int dataType,
-                                        const String& dataTypeId);
+  DataManagerColumn* createDirArrColumn(const std::string& columnName, int dataType,
+                                        const std::string& dataTypeId);
   // Create an indirect array column.
-  DataManagerColumn* createIndArrColumn(const String& columnName, int dataType,
-                                        const String& dataTypeId);
+  DataManagerColumn* createIndArrColumn(const std::string& columnName, int dataType,
+                                        const std::string& dataTypeId);
   // </group>
 
   // The data manager will be deleted (because all its columns are
@@ -385,7 +386,7 @@ class DataManager {
   // Throw an exception in case data type is TpOther, because the
   // storage managers (and maybe other data managers) do not support
   // such columns.
-  void throwDataTypeOther(const String& columnName, int dataType) const;
+  void throwDataTypeOther(const std::string& columnName, int dataType) const;
 
  private:
   unsigned int nrcol_p;  // # #columns in this st.man.
@@ -401,19 +402,19 @@ class DataManager {
   // # declaration gave internal CFront error.
   // <group>
   // Create a scalar column.
-  virtual DataManagerColumn* makeScalarColumn(const String& columnName, int dataType,
-                                              const String& dataTypeId) = 0;
+  virtual DataManagerColumn* makeScalarColumn(const std::string& columnName, int dataType,
+                                              const std::string& dataTypeId) = 0;
   // Create a direct array column.
-  virtual DataManagerColumn* makeDirArrColumn(const String& columnName, int dataType,
-                                              const String& dataTypeId) = 0;
+  virtual DataManagerColumn* makeDirArrColumn(const std::string& columnName, int dataType,
+                                              const std::string& dataTypeId) = 0;
   // Create an indirect array column.
-  virtual DataManagerColumn* makeIndArrColumn(const String& columnName, int dataType,
-                                              const String& dataTypeId) = 0;
+  virtual DataManagerColumn* makeIndArrColumn(const std::string& columnName, int dataType,
+                                              const std::string& dataTypeId) = 0;
   // </group>
 
   // Check if the data type of the created data manager column is correct.
-  void checkDataType(const DataManagerColumn* colPtr, const String& columnName, int dataType,
-                     const String& dataTypeId) const;
+  void checkDataType(const DataManagerColumn* colPtr, const std::string& columnName, int dataType,
+                     const std::string& dataTypeId) const;
 
   // Add rows to all columns.
   // <br>The default implementation calls the uInt version.
@@ -490,7 +491,7 @@ class DataManager {
 
   // Declare the mapping of the data manager type name to a static
   // "makeObject" function.
-  static std::map<String, DataManagerCtor> theirRegisterMap;
+  static std::map<std::string, DataManagerCtor> theirRegisterMap;
   static std::recursive_mutex theirMutex;
 
  public:
@@ -502,20 +503,20 @@ class DataManager {
 
   // Register a mapping of a data manager type to its static construction
   // function. It is fully thread-safe.
-  static void registerCtor(const String& type, DataManagerCtor func);
+  static void registerCtor(const std::string& type, DataManagerCtor func);
 
   // Get the "constructor" of a data manager (thread-safe).
-  static DataManagerCtor getCtor(const String& dataManagerType);
+  static DataManagerCtor getCtor(const std::string& dataManagerType);
 
   // Test if a data manager is registered (thread-safe).
-  static bool isRegistered(const String& dataManagerType);
+  static bool isRegistered(const std::string& dataManagerType);
 
   // Serve as default function for theirRegisterMap, which catches all
   // unknown data manager types.
   // <thrown>
   //   <li> TableUnknownDataManager
   // </thrown>
-  static DataManager* unknownDataManager(const String& dataManagerType, const Record& spec);
+  static DataManager* unknownDataManager(const std::string& dataManagerType, const Record& spec);
 
   // Define the highest row number that can be represented as signed 32-bit.
   // In principle it is the maximum uInt number, but for test purposes it
@@ -524,7 +525,7 @@ class DataManager {
 
  private:
   // Register the main data managers.
-  static std::map<String, DataManagerCtor> initRegisterMap();
+  static std::map<std::string, DataManagerCtor> initRegisterMap();
 };
 
 }  // namespace casacore

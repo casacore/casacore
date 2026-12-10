@@ -38,15 +38,17 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-WCRegion* WCRegion::fromRecord(const TableRecord& rec, const String& tableName) {
+WCRegion* WCRegion::fromRecord(const TableRecord& rec, const std::string& tableName) {
   if (!rec.isDefined("isRegion") || rec.asInt("isRegion") != RegionType::WC) {
     throw(
         AipsError("WCRegion::fromRecord - "
                   "record does not contain an WC region"));
   }
-  const String& name = rec.asString("name");
+  const std::string& name = rec.asString("name");
   WCRegion* regPtr = nullptr;
   if (name == WCBox::className()) {
     regPtr = WCBox::fromRecord(rec, tableName);

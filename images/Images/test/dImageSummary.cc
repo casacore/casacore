@@ -39,17 +39,19 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main(int argc, const char* argv[]) {
   try {
     Input inputs(1);
     inputs.version("$Revision$");
 
-    String name = "test_image.im";
+    std::string name = "test_image.im";
     inputs.create("in", name, "Input image name?");
     inputs.create("type", "RADIO", "Velocity type ?");
     inputs.readArguments(argc, argv);
-    const String in = inputs.getString("in");
-    const String velocityType = inputs.getString("type");
+    const std::string in = inputs.getString("in");
+    const std::string velocityType = inputs.getString("type");
 
     // Open image, construct helper class object and list header
 

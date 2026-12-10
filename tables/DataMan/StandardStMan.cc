@@ -25,12 +25,14 @@
 
 #include <casacore/tables/DataMan/StandardStMan.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 StandardStMan::StandardStMan(int bucketSize, unsigned int cacheSize)
     : SSMBase(bucketSize, cacheSize) {}
 
-StandardStMan::StandardStMan(const String& dataManagerName, int bucketSize, unsigned int cacheSize)
+StandardStMan::StandardStMan(const std::string& dataManagerName, int bucketSize, unsigned int cacheSize)
     : SSMBase(dataManagerName, bucketSize, cacheSize) {}
 
 StandardStMan::~StandardStMan() {}

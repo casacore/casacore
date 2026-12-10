@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -108,12 +110,12 @@ class TableMeasValueDesc {
   // Construct the MeasValue column descriptor for the given column.
   // The column must be a column of type Double and should exist in
   // the TableDesc.
-  TableMeasValueDesc(const TableDesc&, const String& columnName);
+  TableMeasValueDesc(const TableDesc&, const std::string& columnName);
 
   // Construct the MeasValue column descriptor for the given column.
   // Checking if the column exists is done in the write function.
   // <group>
-  TableMeasValueDesc(const String& columnName) : itsColumn(columnName) {}
+  TableMeasValueDesc(const std::string& columnName) : itsColumn(columnName) {}
   TableMeasValueDesc(const char* columnName) : itsColumn(columnName) {}
   // </group>
 
@@ -133,10 +135,10 @@ class TableMeasValueDesc {
   // </group>
 
   // Get the name of the underlying column.
-  const String& columnName() const { return itsColumn; }
+  const std::string& columnName() const { return itsColumn; }
 
  private:
-  String itsColumn;  // # MeasValue column name.
+  std::string itsColumn;  // # MeasValue column name.
 
   // Write the actual keywords.
   void writeKeys(TableRecord& columnKeyset, const TableRecord& measInfo);

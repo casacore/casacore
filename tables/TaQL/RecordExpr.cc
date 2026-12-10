@@ -32,6 +32,8 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprNode makeRecordExpr(const RecordDesc& desc, int fieldNumber) {
@@ -45,7 +47,7 @@ TableExprNode makeRecordExpr(const RecordDesc& desc, int fieldNumber) {
   return new TableExprNodeRecordField(desc.type(fieldNumber), fieldNrs);
 }
 
-TableExprNode makeRecordExpr(const RecordDesc& desc, const String& fieldName) {
+TableExprNode makeRecordExpr(const RecordDesc& desc, const std::string& fieldName) {
   int fld = desc.fieldNumber(fieldName);
   if (fld < 0) {
     throw TableInvExpr("makeRecordExpr: field name " + fieldName + " is unknown");
@@ -53,13 +55,13 @@ TableExprNode makeRecordExpr(const RecordDesc& desc, const String& fieldName) {
   return makeRecordExpr(desc, fld);
 }
 
-TableExprNode makeRecordExpr(const RecordInterface& record, const String& fieldName) {
-  Vector<String> names(stringToVector(fieldName, '.'));
+TableExprNode makeRecordExpr(const RecordInterface& record, const std::string& fieldName) {
+  Vector<std::string> names(stringToVector(fieldName, '.'));
   if (names.nelements() == 0) {
     throw TableInvExpr("makeRecordExpr: empty field name given");
   }
   Block<int> fieldNrs(names.nelements());
-  String name;
+  std::string name;
   int fld = 0;
   const RecordInterface* recPtr = &record;
   RecordDesc desc(record.description());

@@ -31,6 +31,8 @@
 #include <casacore/casa/Quanta/QMath.h>
 #include <casacore/casa/Utilities/MUString.h>
 #include <casacore/casa/System/AppInfo.h>
+
+#include <string>
 //
 #include <casacore/casa/Logging/LogIO.h>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -134,16 +136,16 @@ MVAngle::Format MVAngle::setFormat(const MVAngle::Format &form) {
 
 MVAngle::Format MVAngle::getFormat() { return MVAngle::defaultFormat; }
 
-MVAngle::formatTypes MVAngle::giveMe(const String &in) {
+MVAngle::formatTypes MVAngle::giveMe(const std::string &in) {
   const int N_name = 6;
-  static const String tab[N_name] = {"ANGLE", "TIME", "CLEAN", "NO_D", "NO_DM", "DIG2"};
+  static const std::string tab[N_name] = {"ANGLE", "TIME", "CLEAN", "NO_D", "NO_DM", "DIG2"};
   static const MVAngle::formatTypes nam[N_name] = {MVAngle::ANGLE, MVAngle::TIME,  MVAngle::CLEAN,
                                                    MVAngle::NO_D,  MVAngle::NO_DM, MVAngle::DIG2};
   int t = MUString::minimaxNC(in, N_name, tab);
   return (t < N_name ? nam[t] : (MVAngle::formatTypes)0);
 }
 
-String MVAngle::string() const {
+std::string MVAngle::string() const {
   if (MVAngle::interimSet) {
     MVAngle::interimSet = false;
     return string(MVAngle::interimFormat);
@@ -151,17 +153,17 @@ String MVAngle::string() const {
   return string(MVAngle::defaultFormat);
 }
 
-String MVAngle::string(unsigned int inprec) const { return string(MVAngle::Format(inprec)); }
+std::string MVAngle::string(unsigned int inprec) const { return string(MVAngle::Format(inprec)); }
 
-String MVAngle::string(MVAngle::formatTypes intyp, unsigned int inprec) const {
+std::string MVAngle::string(MVAngle::formatTypes intyp, unsigned int inprec) const {
   return string(MVAngle::Format(intyp, inprec));
 }
 
-String MVAngle::string(unsigned int intyp, unsigned int inprec) const {
+std::string MVAngle::string(unsigned int intyp, unsigned int inprec) const {
   return string(MVAngle::Format(intyp, inprec));
 }
 
-String MVAngle::string(const MVAngle::Format &form) const {
+std::string MVAngle::string(const MVAngle::Format &form) const {
   ostringstream oss;
   print(oss, form);
   return oss.str();
@@ -300,7 +302,7 @@ const MVAngle &MVAngle::binorm(double norm) {
   return *this;
 }
 
-bool MVAngle::unitString(UnitVal &uv, String &us, MUString &in) {
+bool MVAngle::unitString(UnitVal &uv, std::string &us, MUString &in) {
   in.skipBlank();
   us = in.get();
   return UnitVal::check(in.get(), uv);
@@ -405,13 +407,13 @@ bool MVAngle::read(Quantity &res, MUString &in, bool chk, bool throwExcp) {
   return true;
 }
 
-bool MVAngle::read(Quantity &res, const String &in, bool chk) { return read(res, in, chk, false); }
-bool MVAngle::read(Quantity &res, const String &in, bool chk, bool throwExcp) {
+bool MVAngle::read(Quantity &res, const std::string &in, bool chk) { return read(res, in, chk, false); }
+bool MVAngle::read(Quantity &res, const std::string &in, bool chk, bool throwExcp) {
   MUString tmp(in);  // Pointed non-const String
   if (!MVAngle::read(res, tmp, chk, throwExcp)) {
     double r = tmp.getDouble();
     UnitVal u;
-    String us;
+    std::string us;
     if (!MVAngle::unitString(u, us, tmp)) {
       return handleReadError(tmp, throwExcp);
     }
@@ -439,7 +441,7 @@ ostream &operator<<(ostream &os, const MVAngle &meas) {
 }
 
 istream &operator>>(istream &is, MVAngle &meas) {
-  String str;
+  std::string str;
   is >> str;
   if (ios::failbit & is.rdstate()) return is;
   Quantity t;

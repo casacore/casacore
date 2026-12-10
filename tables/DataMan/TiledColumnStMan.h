@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -164,9 +166,9 @@ class TiledColumnStMan : public TiledStMan {
   // the name of the arguments in uppercase. If not defined, their
   // default value is used.
   // <group>
-  TiledColumnStMan(const String& hypercolumnName, const IPosition& tileShape,
+  TiledColumnStMan(const std::string& hypercolumnName, const IPosition& tileShape,
                    uint64_t maximumCacheSize = 0);
-  TiledColumnStMan(const String& hypercolumnName, const Record& spec);
+  TiledColumnStMan(const std::string& hypercolumnName, const Record& spec);
   // </group>
 
   ~TiledColumnStMan();
@@ -185,11 +187,11 @@ class TiledColumnStMan : public TiledStMan {
   virtual bool canAccessColumn() const;
 
   // Get the type name of the data manager (i.e. TiledColumnStMan).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Make the object from the type name string.
   // This function gets registered in the DataManager "constructor" map.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 
  private:
   // Create a TiledColumnStMan.
@@ -212,7 +214,7 @@ class TiledColumnStMan : public TiledStMan {
   virtual TSMCube* getHypercube(rownr_t rownr, IPosition& position);
 
   // Check if the hypercolumn definition fits this storage manager.
-  virtual void setupCheck(const TableDesc& tableDesc, const Vector<String>& dataNames) const;
+  virtual void setupCheck(const TableDesc& tableDesc, const Vector<std::string>& dataNames) const;
 
   // Flush and optionally fsync the data.
   // It returns a true status if it had to flush (i.e. if data have changed).

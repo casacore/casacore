@@ -32,6 +32,8 @@
 #include <casacore/scimath/Mathematics/NumericTraits.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -140,28 +142,28 @@ class LatticeFFT {
 
 template <>
 inline void LatticeFFT::cfft2d(Lattice<float> &, const bool) {
-  ThrowCc(String(__func__) + ": This method does not support real-valued lattices");
+  ThrowCc(std::string(__func__) + ": This method does not support real-valued lattices");
 }
 
 template <>
 inline void LatticeFFT::cfft2d(Lattice<double> &, const bool) {
-  ThrowCc(String(__func__) + ": This method does not support real-valued lattices");
+  ThrowCc(std::string(__func__) + ": This method does not support real-valued lattices");
 }
 
 template <>
 inline void LatticeFFT::cfft(Lattice<float> &, const Vector<bool> &, const bool) {
-  ThrowCc(String(__func__) + ": This method does not support real-valued lattices");
+  ThrowCc(std::string(__func__) + ": This method does not support real-valued lattices");
 }
 
 template <>
 inline void LatticeFFT::cfft(Lattice<double> &, const Vector<bool> &, const bool) {
-  ThrowCc(String(__func__) + ": This method does not support real-valued lattices");
+  ThrowCc(std::string(__func__) + ": This method does not support real-valued lattices");
 }
 
 template <>
 inline void LatticeFFT::rcfft(Lattice<float> &, const Lattice<Complex> &, const Vector<bool> &,
                               const bool, bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the real -> complex version, you've "
           "called it with the wrong parameters");
 }
@@ -169,7 +171,7 @@ inline void LatticeFFT::rcfft(Lattice<float> &, const Lattice<Complex> &, const 
 template <>
 inline void LatticeFFT::rcfft(Lattice<double> &, const Lattice<DComplex> &, const Vector<bool> &,
                               const bool, bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the real -> complex version, you've "
           "called it with the wrong parameters");
 }
@@ -177,7 +179,7 @@ inline void LatticeFFT::rcfft(Lattice<double> &, const Lattice<DComplex> &, cons
 template <>
 inline void LatticeFFT::myrcfft(Lattice<float> &, const Lattice<Complex> &, const Vector<bool> &,
                                 const bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the real -> complex version, you've "
           "called it with the wrong parameters");
 }
@@ -185,35 +187,35 @@ inline void LatticeFFT::myrcfft(Lattice<float> &, const Lattice<Complex> &, cons
 template <>
 inline void LatticeFFT::myrcfft(Lattice<double> &, const Lattice<DComplex> &, const Vector<bool> &,
                                 const bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the real -> complex version, you've "
           "called it with the wrong parameters");
 }
 
 template <>
 inline void LatticeFFT::rcfft(Lattice<float> &, const Lattice<Complex> &, const bool, bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the real -> complex version, you've "
           "called it with the wrong parameters");
 }
 
 template <>
 inline void LatticeFFT::rcfft(Lattice<double> &, const Lattice<DComplex> &, const bool, bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the real -> complex version, you've "
           "called it with the wrong parameters");
 }
 
 template <>
 inline void LatticeFFT::myrcfft(Lattice<float> &, const Lattice<Complex> &, const bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the real -> complex version, you've "
           "called it with the wrong parameters");
 }
 
 template <>
 inline void LatticeFFT::myrcfft(Lattice<double> &, const Lattice<DComplex> &, const bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the real -> complex version, you've "
           "called it with the wrong parameters");
 }
@@ -221,7 +223,7 @@ inline void LatticeFFT::myrcfft(Lattice<double> &, const Lattice<DComplex> &, co
 template <>
 inline void LatticeFFT::crfft(Lattice<Complex> &, Lattice<float> &, const Vector<bool> &,
                               const bool, bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the complex -> real version, you've "
           "called it with the wrong parameters");
 }
@@ -229,35 +231,35 @@ inline void LatticeFFT::crfft(Lattice<Complex> &, Lattice<float> &, const Vector
 template <>
 inline void LatticeFFT::crfft(Lattice<DComplex> &, Lattice<double> &, const Vector<bool> &,
                               const bool, bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the complex -> real version, you've "
           "called it with the wrong parameters");
 }
 
 template <>
 inline void LatticeFFT::crfft(Lattice<Complex> &, Lattice<float> &, const bool, bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the complex -> real version, you've "
           "called it with the wrong parameters");
 }
 
 template <>
 inline void LatticeFFT::crfft(Lattice<DComplex> &, Lattice<double> &, const bool, bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the complex -> real version, you've "
           "called it with the wrong parameters");
 }
 
 template <>
 inline void LatticeFFT::crfft(Lattice<Complex> &, const Lattice<float> &, const bool, bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the complex -> real version, you've "
           "called it with the wrong parameters");
 }
 
 template <>
 inline void LatticeFFT::crfft(Lattice<DComplex> &, const Lattice<double> &, const bool, bool) {
-  ThrowCc(String(__func__) +
+  ThrowCc(std::string(__func__) +
           ": This is the complex -> real version, you've "
           "called it with the wrong parameters");
 }

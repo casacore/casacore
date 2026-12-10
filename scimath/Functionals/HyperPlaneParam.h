@@ -30,6 +30,8 @@
 #include <casacore/scimath/Functionals/Function.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary> Parameter handling for a hyper plane function.
@@ -140,8 +142,8 @@ class HyperPlaneParam : public Function<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("hyperplane");
+  virtual const std::string &name() const {
+    static std::string x("hyperplane");
     return x;
   }
 

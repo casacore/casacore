@@ -34,12 +34,13 @@
 #include <casacore/tables/Tables/ScalarColumn.h>
 #include <casacore/tables/Tables/ColumnsIndex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
 class Record;
 // class ColumnsIndex;
-class String;
 
 // <summary>
 // </summary>
@@ -85,7 +86,7 @@ class MSTableIndex {
   // using the indicated index columns.  All index columns must be scalar integer
   // columns.  TIME and INTERVAL will be used when present.  A compare function
   // can be provided to over-ride literal matching of column values.
-  MSTableIndex(const Table &subTable, const Vector<String> &indexCols,
+  MSTableIndex(const Table &subTable, const Vector<std::string> &indexCols,
                ColumnsIndex::Compare *compareFunction = nullptr);
 
   // construct one from another
@@ -97,7 +98,7 @@ class MSTableIndex {
   MSTableIndex &operator=(const MSTableIndex &other);
 
   // attach this to a subtable using indexCols
-  void attach(const Table &subTable, const Vector<String> &indexCols,
+  void attach(const Table &subTable, const Vector<std::string> &indexCols,
               ColumnsIndex::Compare *compareFunction = nullptr);
 
   // Call this when an index in an existing row has changed.  There is no need to

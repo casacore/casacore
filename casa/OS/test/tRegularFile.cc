@@ -31,6 +31,7 @@
 #include <casacore/casa/iostream.h>
 
 #include <unistd.h>
+#include <string>
 #include <sys/types.h>
 
 #include <casacore/casa/namespace.h>
@@ -53,7 +54,7 @@ void doIt(bool doExcp) {
 
   // Test the constructors.
   RegularFile risFile(Path("tRegularFile_tmp/isFile"));  // reg.file
-  RegularFile raName(String("tRegularFile_tmp/aName"));  // creatable
+  RegularFile raName(std::string("tRegularFile_tmp/aName"));  // creatable
   RegularFile risLink1(isLink1);                         // resolves
   RegularFile rFile5(risLink1);                          // copy ctor
   AlwaysAssertExit(rFile5.path().originalName() == "tRegularFile_tmp/isLink1");

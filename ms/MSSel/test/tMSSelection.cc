@@ -33,6 +33,8 @@
 #include <casacore/casa/Inputs.h>
 #include <casacore/casa/BasicSL/STLIO.h>
 
+#include <string>
+
 using namespace std;
 using namespace casacore;
 
@@ -83,7 +85,7 @@ void UI(int argc, char** argv, string& MSNBuf, string& OutMSBuf, bool& deepCopy,
 //
 void showTableCache() {
   const TableCache& cache = PlainTable::tableCache();
-  Vector<String> lockedTables = cache.getTableNames();
+  Vector<std::string> lockedTables = cache.getTableNames();
 
   int n = lockedTables.nelements();
   if (n > 0)

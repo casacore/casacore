@@ -27,6 +27,7 @@
 #define TABLES_DATAMANINFO_H
 
 #include <ostream>
+#include <string>
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/Vector.h>
@@ -93,7 +94,7 @@ class DataManInfo {
   // It is possible to specify the new data manager type to use.
   // This is needed for special storage managers like LofarStMan.
   // If replaceMSM is set, MemoryStMan is also replaced.
-  static Record adjustStMan(const Record& dminfo, const String& dmType, bool replaceMSM = true);
+  static Record adjustStMan(const Record& dminfo, const std::string& dmType, bool replaceMSM = true);
 
   // Ensure all data manager names in <src>dminfo</src> are unique by
   // adding a unique suffix as needed (using function <src>uniqueName</src>).
@@ -104,7 +105,7 @@ class DataManInfo {
   // exist in of the the dm-s in the <src>dminfo</src> record.
   // If so, a suffix _i is added where i makes the name unique.
   // The excludeDM-th dm is excluded, so comparing to itself can be avoided.
-  static String uniqueName(const Record& dminfo, const String& name, int excludeDM = -1);
+  static std::string uniqueName(const Record& dminfo, const std::string& name, int excludeDM = -1);
 
   // Merge the second DataManagerInfo record into the first one.
   // If the same column occurs in both records, the second one is used.
@@ -129,15 +130,15 @@ class DataManInfo {
   // The columns are combined in a single storage manager, so the function
   // has to be called multiple times if, say, one per column is needed.
   // The columns already having a tiled storage manager are not changed.
-  static void setTiledStMan(Record& dminfo, const Vector<String>& columns, const String& dmType,
-                            const String& dmName, const IPosition& defaultTileShape);
+  static void setTiledStMan(Record& dminfo, const Vector<std::string>& columns, const std::string& dmType,
+                            const std::string& dmName, const IPosition& defaultTileShape);
 
   // Remove the given columns from the dminfo record and return a vector
   // containing the names of the columns actually removed.
   // The columns having a data manager matching <src>keepType</src> are not
   // removed. Matching means that the beginning of the data manager name
   // has to match, so "Tiled" matches all tiled storagemanagers.
-  static Vector<String> removeDminfoColumns(Record& dminfo, const Vector<String>& columns,
+  static Vector<std::string> removeDminfoColumns(Record& dminfo, const Vector<std::string>& columns,
                                             const std::string& keepType = std::string());
 
   // Adjust the data manager types and groups and the

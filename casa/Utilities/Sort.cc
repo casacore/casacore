@@ -32,6 +32,8 @@
 /// #include <casacore/casa/Containers/BlockIO.h>
 
 #include <casacore/casa/stdlib.h>  // for rand
+#include <string>
+
 #ifdef _OPENMP
 #include <omp.h>
 #endif
@@ -95,8 +97,8 @@ unsigned int SortKey::tryGenSort(Vector<unsigned int>& indexVector, unsigned int
                                                           opt);
     }
   } else if (dtype == TpString) {
-    if (incr_p == sizeof(String)) {
-      return GenSortIndirect<String, unsigned int>::sort(indexVector, (String*)data_p, nrrec, ord,
+    if (incr_p == sizeof(std::string)) {
+      return GenSortIndirect<std::string, unsigned int>::sort(indexVector, (std::string*)data_p, nrrec, ord,
                                                          opt);
     }
   }
@@ -129,8 +131,8 @@ uint64_t SortKey::tryGenSort(Vector<uint64_t>& indexVector, uint64_t nrrec, int 
                                                       opt);
     }
   } else if (dtype == TpString) {
-    if (incr_p == sizeof(String)) {
-      return GenSortIndirect<String, uint64_t>::sort(indexVector, (String*)data_p, nrrec, ord, opt);
+    if (incr_p == sizeof(std::string)) {
+      return GenSortIndirect<std::string, uint64_t>::sort(indexVector, (std::string*)data_p, nrrec, ord, opt);
     }
   }
   return 0;

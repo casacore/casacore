@@ -46,6 +46,7 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>
 #include <map>
+#include <string>
 
 #include <casacore/casa/namespace.h>
 // <summary>
@@ -53,8 +54,8 @@
 // </summary>
 
 // Remove the dirname from the table name in an error message.
-String removeDir(const String& msg) {
-  String s = msg;
+std::string removeDir(const std::string& msg) {
+  std::string s = msg;
   RegexReplaceAll(s, Regex("/.*/t"), "t");
   return s;
 }
@@ -63,7 +64,7 @@ String removeDir(const String& msg) {
 TableDesc makeDesc(bool ask) {
   // Build the table description.
   TableDesc td("", "1", TableDesc::Scratch);
-  String stman, stmanname;
+  std::string stman, stmanname;
   int op;
   while (true) {
     try {
@@ -75,21 +76,21 @@ TableDesc makeDesc(bool ask) {
         if (ask) {
           cout << "Column name,stman (a=aipsio s=ssm i=ism t=tsm),stmanname: ";
         }
-        String str;
+        std::string str;
         cin >> str;
-        Vector<String> strs = stringToVector(str);
+        Vector<std::string> strs = stringToVector(str);
         AlwaysAssert(strs.nelements() >= 1 && strs.nelements() <= 3, AipsError);
         stman = "StandardStMan";
         stmanname = "";
         if (strs.nelements() > 1) {
           ToLowerCaseInPlace(strs(1));
-          if (strs(1) == 'a') {
+          if (strs(1) == "a") {
             stman = "StManAipsIO";
-          } else if (strs(1) == 'i') {
+          } else if (strs(1) == "i") {
             stman = "IncrementalStMan";
-          } else if (strs(1) == 't') {
+          } else if (strs(1) == "t") {
             stman = "TiledShapeStMan";
-          } else if (strs(1) != 's') {
+          } else if (strs(1) != "s") {
             throw AipsError("Invalid StMan given");
           }
           stmanname = stman;
@@ -117,11 +118,11 @@ TableDesc makeDesc(bool ask) {
     }
   }
   // Create the hypercolumn descriptions for all tiled columns.
-  std::map<String, String> hcmap;
+  std::map<std::string, std::string> hcmap;
   for (unsigned int i = 0; i < td.ncolumn(); i++) {
     const ColumnDesc& cd = td.columnDesc(i);
     if (cd.dataManagerType() == "TiledShapeStMan") {
-      std::map<String, String>::iterator iter = hcmap.find(cd.dataManagerGroup());
+      std::map<std::string, std::string>::iterator iter = hcmap.find(cd.dataManagerGroup());
       if (iter == hcmap.end()) {
         hcmap.insert(make_pair(cd.dataManagerGroup(), cd.name()));
       } else {
@@ -130,7 +131,7 @@ TableDesc makeDesc(bool ask) {
     }
   }
   for (auto& x : hcmap) {
-    Vector<String> vec = stringToVector(x.second);
+    Vector<std::string> vec = stringToVector(x.second);
     unsigned int ndim = 2;
     if (td.columnDesc(vec(0)).isScalar()) {
       ndim = 1;
@@ -233,7 +234,7 @@ void doTable(bool ask, const TableDesc& td) {
       } else if (op == 2) {
         addCols(ask, tab);
       } else if (op == 3) {
-        String str;
+        std::string str;
         if (ask) {
           cout << "Column names: ";
         }
@@ -246,12 +247,12 @@ void doTable(bool ask, const TableDesc& td) {
         putData(tab, tab.tableDesc(), n, 1);
         cout << " Added and initialized 1 row" << endl;
       } else if (op == 8) {
-        String str;
+        std::string str;
         if (ask) {
           cout << "Column names: ";
         }
         cin >> str;
-        Block<String> cols = makeBlock(stringToVector(str));
+        Block<std::string> cols = makeBlock(stringToVector(str));
         tab = tab.project(cols);
       } else if (op == 5) {
         tab.actualTableDesc().show(cout);

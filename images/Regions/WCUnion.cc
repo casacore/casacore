@@ -28,6 +28,8 @@
 #include <casacore/lattices/LRegions/LCUnion.h>
 #include <casacore/tables/Tables/TableRecord.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 WCUnion::WCUnion(const ImageRegion& region1, const ImageRegion& region2)
@@ -67,18 +69,18 @@ LCRegion* WCUnion::doToLCRegion(const CoordinateSystem& cSys, const IPosition& s
   return new LCUnion(true, regions);
 }
 
-String WCUnion::className() { return "WCUnion"; }
+std::string WCUnion::className() { return "WCUnion"; }
 
-String WCUnion::type() const { return className(); }
+std::string WCUnion::type() const { return className(); }
 
-TableRecord WCUnion::toRecord(const String& tableName) const {
+TableRecord WCUnion::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("regions", makeRecord(tableName));
   return rec;
 }
 
-WCUnion* WCUnion::fromRecord(const TableRecord& rec, const String& tableName) {
+WCUnion* WCUnion::fromRecord(const TableRecord& rec, const std::string& tableName) {
   Block<const WCRegion*> regions;
   unmakeRecord(regions, rec.asRecord("regions"), tableName);
   return new WCUnion(true, regions);

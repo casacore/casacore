@@ -44,6 +44,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 void testVectorROIter(const Lattice<bool>& lattice, bool firstValue, bool alternates) {
   int nstep;
   const IPosition latticeShape(lattice.shape());
@@ -76,7 +78,7 @@ int main() {
     image.flush();
     ArrayLattice<float> arrlat(arr);
     {
-      WCLELMask mask(String("fmod(floor(tWCLELMask_tmp.img / 4), 2) == 0"));
+      WCLELMask mask(std::string("fmod(floor(tWCLELMask_tmp.img / 4), 2) == 0"));
       AlwaysAssertExit(mask.ndim() == latticeShape.nelements());
       LCRegion* lc = mask.toLCRegion(cSys, latticeShape);
       AlwaysAssertExit(lc->hasMask());

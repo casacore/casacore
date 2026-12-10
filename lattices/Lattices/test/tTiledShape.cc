@@ -33,6 +33,8 @@
 #include <casacore/casa/IO/ArrayIO.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for TiledShape class.
 // </summary>
@@ -70,15 +72,15 @@ void testClass() {
   }
 }
 
-IPosition getVec(unsigned int nrdim, const String& prompt) {
+IPosition getVec(unsigned int nrdim, const std::string& prompt) {
   while (true) {
     cout << prompt;
-    String str;
+    std::string str;
     cin >> str;
     if (str == "end") {
       return IPosition();
     }
-    Vector<String> vec = stringToVector(str);
+    Vector<std::string> vec = stringToVector(str);
     if (vec.nelements() > nrdim) {
       cout << "value can contain max. " << nrdim << " values" << endl;
     } else {

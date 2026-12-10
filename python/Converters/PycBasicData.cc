@@ -28,6 +28,8 @@
 #include <casacore/python/Converters/PycBasicData.h>
 #include <casacore/python/Converters/PycArrayNP.h>
 
+#include <string>
+
 using namespace boost::python;
 
 namespace casacore {
@@ -37,14 +39,7 @@ std::map<std::string, bool> pyregistry::_registry;
 bool pyregistry::get(const std::string& name) { return _registry[name]; }
 void pyregistry::set(const std::string& name) { _registry[name] = true; }
 
-void convert_casa_string::reg() {
-  std::string tname(typeid(casacore::String).name());
-  if (!pyregistry::get(tname)) {
-    pyregistry::set(tname);
-    boost::python::to_python_converter<String, casa_string_to_python_str>();
-    casa_string_from_python_str();
-  }
-}
+void convert_casa_string::reg() {}
 
 void convert_casa_iposition::reg() {
   std::string tname(typeid(casacore::IPosition).name());
@@ -57,7 +52,6 @@ void convert_casa_iposition::reg() {
 
 void register_convert_basicdata() {
   casacore::python::numpy::register_convert_arrayscalars();
-  casacore::python::register_convert_casa_string();
   casacore::python::register_convert_casa_iposition();
   casacore::python::register_convert_casa_vector<bool>();
   casacore::python::register_convert_casa_vector<int>();
@@ -65,7 +59,7 @@ void register_convert_basicdata() {
   casacore::python::register_convert_casa_vector<double>();
   casacore::python::register_convert_casa_vector<float>();
   casacore::python::register_convert_casa_vector<casacore::DComplex>();
-  casacore::python::register_convert_casa_vector<casacore::String>();
+  casacore::python::register_convert_casa_vector<std::string>();
 }
 
 bool getSeqObject(object& py_obj) {

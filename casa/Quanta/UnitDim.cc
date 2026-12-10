@@ -28,6 +28,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/UnitDim.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 void UnitDim::init() {
@@ -116,21 +118,21 @@ bool UnitDim::operator!=(const UnitDim &other) const {
   return false;
 }
 
-const String &UnitDim::dimName(unsigned int which) {
-  static const String Nlist[UnitDim::Dnumber] = {"m",  "kg",  "s",   "A",  "K",
+const std::string &UnitDim::dimName(unsigned int which) {
+  static const std::string Nlist[UnitDim::Dnumber] = {"m",  "kg",  "s",   "A",  "K",
                                                  "cd", "mol", "rad", "sr", "_"};
   return Nlist[which];
 }
 
-const String &UnitDim::dimFull(unsigned int which) {
-  static const String Flist[UnitDim::Dnumber] = {"metre",     "kilogram",     "second", "ampere",
+const std::string &UnitDim::dimFull(unsigned int which) {
+  static const std::string Flist[UnitDim::Dnumber] = {"metre",     "kilogram",     "second", "ampere",
                                                  "kelvin",    "candela",      "mole",   "radian",
                                                  "steradian", "undimensioned"};
   return Flist[which];
 }
 
 ostream &operator<<(ostream &os, const UnitDim &du) {
-  String chck(" ");
+  std::string chck(" ");
   for (int i = 0; i < UnitDim::Dnumber; i++) {
     if (du.unitDim[i] != 0) {
       if (du.unitDim[i] == 1) {

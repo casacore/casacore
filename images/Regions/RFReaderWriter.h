@@ -32,6 +32,8 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/coordinates/Coordinates/CoordinateSystem.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -68,7 +70,7 @@ class RFError {
   RFError();
 
   // Constructor, error with the given text and isFatal flag.
-  RFError(const String& error, bool isFatal = false);
+  RFError(const std::string& error, bool isFatal = false);
 
   // Destructor.
   ~RFError();
@@ -77,13 +79,13 @@ class RFError {
   bool isFatal() const;
 
   // Returns this error's text.
-  const String& error() const;
+  const std::string& error() const;
 
   // Sets the error.
-  void set(const String& error, bool isFatal = false);
+  void set(const std::string& error, bool isFatal = false);
 
  private:
-  String error_p;
+  std::string error_p;
   bool fatal_p;
 };
 
@@ -119,17 +121,17 @@ class RFReaderWriter {
 
   // Converts between enum and String for SupportedType.
   // <group>
-  static SupportedType supportedTypes(String type);
-  static String supportedTypes(SupportedType type);
+  static SupportedType supportedTypes(std::string type);
+  static std::string supportedTypes(SupportedType type);
   // </group>
 
   // Returns the file extension for the given SupportedType.
-  static String extensionForType(SupportedType type);
+  static std::string extensionForType(SupportedType type);
 
   // Returns all known SupportedTypes.
   // <group>
   static Vector<SupportedType> supportedTypes();
-  static Vector<String> supportedTypeStrings();
+  static Vector<std::string> supportedTypeStrings();
   // </group>
 
   // Returns an appropriate child RFReader class for the given
@@ -151,20 +153,20 @@ class RFReaderWriter {
   virtual ~RFReaderWriter() {}
 
   // Sets the file to be read/written to the given.
-  virtual void setFile(const String& filename);
+  virtual void setFile(const std::string& filename);
 
   // Sets the region name associated withe the file to be read or written.
-  virtual void setName(const String& regionName);
+  virtual void setName(const std::string& regionName);
 
   // Returns the last error set during read/write.
   virtual const RFError& lastError() const;
 
  protected:
   // Filename to be read/written.
-  String* pFilename_p;
+  std::string* pFilename_p;
 
   // Name to be assigned to the region
-  String* pRegionName_p;
+  std::string* pRegionName_p;
 
   // Last error seen during read/write.
   RFError lastError_p;
@@ -173,7 +175,7 @@ class RFReaderWriter {
   Record options_p;
 
   // Convenience method for setting last error during read/write.
-  virtual void setError(const String& error, bool fatal = false) const;
+  virtual void setError(const std::string& error, bool fatal = false) const;
 };
 
 // <summary>
@@ -228,7 +230,7 @@ class RFReader : public virtual RFReaderWriter {
   virtual bool read(Record& region) = 0;
 
   // Calls setFile() then read().
-  virtual bool readFile(const String& file, Record& region) {
+  virtual bool readFile(const std::string& file, Record& region) {
     setFile(file);
     return read(region);
   }
@@ -287,7 +289,7 @@ class RFWriter : public virtual RFReaderWriter {
   virtual bool write(const Record& region) const = 0;
 
   // Calls setFile then write.
-  virtual bool writeFile(const String& filename, const Record& regions) {
+  virtual bool writeFile(const std::string& filename, const Record& regions) {
     setFile(filename);
     return write(regions);
   }

@@ -32,18 +32,19 @@
 #include <sys/utsname.h>
 
 #include <chrono>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-String HostInfo::hostName() {
-  String retval;
+std::string HostInfo::hostName() {
+  std::string retval;
 #if defined(AIPS_IRIX)
   // This is a kludge to get around a problem with
   // losing environment variable names on some IRIX machines
   // at NCSA in Urbana IL.
   char buf[65];
   if (gethostname(buf, 64) >= 0) {
-    retval = String(buf);
+    retval = std::string(buf);
   }
 #else
   struct utsname name;
@@ -63,9 +64,9 @@ double HostInfo::secondsFrom1970() {
 
 #define HOSTINFO_IMPLEMENT_MEMBERS                                                      \
   int HostInfo::numCPUs(bool use_aipsrc) {                                              \
-    static const String keyword("system.resources.cores");                              \
+    static const std::string keyword("system.resources.cores");                              \
     if (use_aipsrc) {                                                                   \
-      String value;                                                                     \
+      std::string value;                                                                     \
       if (resources_numCPUs > 0) {                                                      \
         return resources_numCPUs;                                                       \
       } else if (Aipsrc::find(value, keyword)) {                                        \
@@ -79,13 +80,13 @@ double HostInfo::secondsFrom1970() {
   }                                                                                     \
                                                                                         \
   ptrdiff_t HostInfo::memoryTotal(bool use_aipsrc) {                                    \
-    static const String memory("system.resources.memory");                              \
-    static const String fraction("system.resources.memfrac");                           \
+    static const std::string memory("system.resources.memory");                              \
+    static const std::string fraction("system.resources.memfrac");                           \
     int frac = 0;                                                                       \
     /** aipsrc memory is in megabytes whereas this **/                                  \
     /** returns the memory in kilobytes...         **/                                  \
     if (use_aipsrc) {                                                                   \
-      String value;                                                                     \
+      std::string value;                                                                     \
       if (resources_memory > 0) {                                                       \
         return resources_memory;                                                        \
       } else if (Aipsrc::find(value, memory)) {                                         \

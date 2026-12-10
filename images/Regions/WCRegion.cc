@@ -37,6 +37,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Quanta/UnitMap.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 WCRegion::WCRegion() {}
@@ -61,7 +63,7 @@ bool WCRegion::operator==(const WCRegion& other) const {
 
 unsigned int WCRegion::ndim() const { return itsAxesDesc.nfields(); }
 
-void WCRegion::defineRecordFields(RecordInterface& record, const String& className) const {
+void WCRegion::defineRecordFields(RecordInterface& record, const std::string& className) const {
   record.define("isRegion", int(RegionType::WC));
   record.define("name", className);
   record.define("comment", itsComment);
@@ -139,7 +141,7 @@ Record WCRegion::makeAxisDesc(const CoordinateSystem& cSys, unsigned int axis) c
       break;
     }
     default:
-      Vector<String> names = cSys.coordinate(coord).worldAxisNames();
+      Vector<std::string> names = cSys.coordinate(coord).worldAxisNames();
       axisrec.define("name", names(axisInCoord));
   }
   return axisrec;
@@ -300,11 +302,11 @@ void WCRegion::unitInit() {
 }
 
 void WCRegion::checkAxes(const IPosition& pixelAxes, const CoordinateSystem& cSys,
-                         const Vector<String>& quantityUnits) const {
+                         const Vector<std::string>& quantityUnits) const {
   // Make sure we have world axes for these pixel axes
 
   Vector<int> worldAxes(pixelAxes.size());
-  Vector<String> units = cSys.worldAxisUnits();
+  Vector<std::string> units = cSys.worldAxisUnits();
 
   for (unsigned int i = 0; i < pixelAxes.size(); i++) {
     worldAxes[i] = cSys.pixelAxisToWorldAxis(pixelAxes[i]);
@@ -315,7 +317,7 @@ void WCRegion::checkAxes(const IPosition& pixelAxes, const CoordinateSystem& cSy
     }
     std::string unit = quantityUnits[i];
     if (unit == "default") {
-      throw(AipsError("WCRegion::" + String(__FUNCTION__) + "from " + type() +
+      throw(AipsError("WCRegion::" + std::string(__FUNCTION__) + "from " + type() +
                       ": default units are not allowed"));
     }
     if (unit != "pix" && unit != "frac") {
@@ -329,7 +331,7 @@ void WCRegion::checkAxes(const IPosition& pixelAxes, const CoordinateSystem& cSy
   }
 }
 
-void WCRegion::convertPixel(double& pixel, const double& value, const String& unit,
+void WCRegion::convertPixel(double& pixel, const double& value, const std::string& unit,
                             const int absRel, const double refPix, const int shape) {
   bool isWorld = true;
   if (unit == "pix") {

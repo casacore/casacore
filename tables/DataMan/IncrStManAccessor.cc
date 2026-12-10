@@ -30,9 +30,11 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-ROIncrementalStManAccessor::ROIncrementalStManAccessor(const Table& table, const String& name,
+ROIncrementalStManAccessor::ROIncrementalStManAccessor(const Table& table, const std::string& name,
                                                        bool byColumn)
     : RODataManAccessor(table, name, byColumn), dataManPtr_p(nullptr) {
   dataManPtr_p = dynamic_cast<ISMBase*>(baseDataManager());

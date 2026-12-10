@@ -35,6 +35,7 @@
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <iostream>
+#include <string>
 
 namespace casacore {
 namespace python {
@@ -70,7 +71,7 @@ struct casa_array_from_python {
   // destructed before the Python array.
   static ValueHolder makeArray(PyObject* obj_ptr, bool copyData = false);
 
-  // Construct an Array<String> from a special Python dict object.
+  // Construct an Array<std::string> from a special Python dict object.
   static ValueHolder makeArrayFromDict(PyObject* obj_ptr);
 
   // Construct a scalar from an array scalar (i.e. element in array).
@@ -83,7 +84,7 @@ struct casa_array_from_python {
 template <typename T>
 boost::python::object makePyArrayObject(casacore::Array<T> const& arr);
 template <>
-boost::python::object makePyArrayObject(casacore::Array<String> const& arr);
+boost::python::object makePyArrayObject(casacore::Array<std::string> const& arr);
 // </group>
 
 // Convert Array to Python.

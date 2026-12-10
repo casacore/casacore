@@ -52,6 +52,8 @@
 #include <casacore/casa/stdio.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the Table classes
 // </summary>
@@ -61,16 +63,16 @@
 // compares the results with the reference output file.
 
 // Define the callback for handling (scratch) tables.
-void cbFunc(const String& name, bool isScratch, const String& oldname) {
-  String nm1 = name.empty() ? name : Path(name).baseName();
-  String nm2 = oldname.empty() ? oldname : Path(oldname).baseName();
+void cbFunc(const std::string& name, bool isScratch, const std::string& oldname) {
+  std::string nm1 = name.empty() ? name : Path(name).baseName();
+  std::string nm2 = oldname.empty() ? oldname : Path(oldname).baseName();
   cout << "ScratchCallBack:  name=" << nm1 << "  isScratch=" << isScratch << "  oldName=" << nm2
        << endl;
 }
 
 // Remove the dirname from the table name in an error message.
-String removeDir(const String& msg) {
-  String s = msg;
+std::string removeDir(const std::string& msg) {
+  std::string s = msg;
   RegexReplaceAll(s, Regex("/.*/t"), "t");
   return s;
 }
@@ -180,7 +182,7 @@ void a(const StorageOption& stopt, bool doExcp) {
   // Add a few columns with a new storage manager.
   TableDesc tempTD("", "", TableDesc::Scratch);
   tempTD.addColumn(ScalarColumnDesc<float>("ae"));
-  ScalarColumnDesc<String> afcoldesc("af");
+  ScalarColumnDesc<std::string> afcoldesc("af");
   afcoldesc.setMaxLength(10);
   tempTD.addColumn(afcoldesc);
   StManAipsIO stmanAdd;
@@ -188,7 +190,7 @@ void a(const StorageOption& stopt, bool doExcp) {
   tab.tableDesc().show();
   ScalarColumn<int> ac(tab, "ac");
   ScalarColumn<float> ae(tab, "ae");
-  ScalarColumn<String> af(tab, "af");
+  ScalarColumn<std::string> af(tab, "af");
   for (i = 0; i < tab.nrow(); i++) {
     ac.put(i, i + 1);
     ae.put(i, i + 3);
@@ -253,7 +255,7 @@ void b(bool doExcp) {
   ScalarColumn<int> ac(tab, "ac");
   ScalarColumn<unsigned int> ad(tab, "ad");
   ScalarColumn<float> ae(tab, "ae");
-  ScalarColumn<String> af(tab, "af");
+  ScalarColumn<std::string> af(tab, "af");
   ScalarColumn<DComplex> ag(tab, "ag");
   ArrayColumn<float> arr1(tab, "arr1");
   ArrayColumn<float> arr2(tab, "arr2");
@@ -286,7 +288,7 @@ void b(bool doExcp) {
   int abval, acval;
   unsigned int adval;
   float aeval;
-  String afval;
+  std::string afval;
   DComplex agval;
   char str[8];
   Cube<float> arrf(IPosition(3, 2, 3, 4));
@@ -463,7 +465,7 @@ void b(bool doExcp) {
   cout << "#columns in seltab1: " << seltab1.tableDesc().ncolumn() << endl;
 
   // Project the table.
-  Block<String> projname(3);
+  Block<std::string> projname(3);
   projname[0] = "ae";
   projname[1] = "ab";
   projname[2] = "arr1";
@@ -567,11 +569,11 @@ void c(const StorageOption& stopt, bool doExcp) {
   td.addColumn(ScalarColumnDesc<int>("ac"));
   td.addColumn(ScalarColumnDesc<unsigned int>("ad", "comment for ad"));
   td.addColumn(ScalarColumnDesc<float>("ae"));
-  td.addColumn(ScalarColumnDesc<String>("af"));
+  td.addColumn(ScalarColumnDesc<std::string>("af"));
   td.addColumn(ScalarColumnDesc<DComplex>("ag"));
   td.addColumn(ArrayColumnDesc<float>("arr1", 3, ColumnDesc::Direct));
   td.addColumn(ArrayColumnDesc<float>("arr2", 0));
-  td.addColumn(ArrayColumnDesc<String>("arr3", 0, ColumnDesc::Direct));
+  td.addColumn(ArrayColumnDesc<std::string>("arr3", 0, ColumnDesc::Direct));
 
   // Now create a new table from the description.
   SetupNewTable newtab("tTable_tmp.data1", td, Table::New, stopt);
@@ -630,14 +632,14 @@ void c(const StorageOption& stopt, bool doExcp) {
   ScalarColumn<int> ac(tab, "acnew");
   ScalarColumn<unsigned int> ad(tab, "ad");
   ScalarColumn<float> ae(tab, "ae");
-  ScalarColumn<String> af(tab, "af");
+  ScalarColumn<std::string> af(tab, "af");
   TableColumn ag1(tab, "ag");
   ScalarColumn<DComplex> ag(tab, "ag");
   ArrayColumn<float> arr1(tab, "arr1");
   ArrayColumn<float> arr2(tab, "arr2");
-  ArrayColumn<String> arr3(tab, "arr3");
+  ArrayColumn<std::string> arr3(tab, "arr3");
   Cube<float> arrf(IPosition(3, 2, 3, 4));
-  Vector<String> vecstr(
+  Vector<std::string> vecstr(
       stringToVector("0,1,23,4,5,6,7,8,9,100,"
                      "1,2,34,5,6,7,8,9,0,101"));
   unsigned int i;
@@ -727,7 +729,7 @@ void c(const StorageOption& stopt, bool doExcp) {
     }
     cout << arr3(i) << endl;
   }
-  Matrix<String> matstr;
+  Matrix<std::string> matstr;
   arr3.getColumn(matstr);
   cout << matstr << endl;
 }
@@ -741,7 +743,7 @@ void d(const StorageOption& stopt) {
     td.addColumn(ScalarColumnDesc<int>("ab", "Comment for column ab"));
     td.addColumn(ScalarColumnDesc<unsigned int>("ad", "comment for ad"));
     td.addColumn(ScalarColumnDesc<Complex>("ag"));
-    td.addColumn(ArrayColumnDesc<String>("arr1", 1, ColumnDesc::Direct));
+    td.addColumn(ArrayColumnDesc<std::string>("arr1", 1, ColumnDesc::Direct));
     td.addColumn(ArrayColumnDesc<Complex>("arr2", 0));
     td.addColumn(ArrayColumnDesc<int>("arr3", 0, ColumnDesc::Direct));
 
@@ -758,12 +760,12 @@ void d(const StorageOption& stopt) {
     ScalarColumn<int> ab(tab, "ab");
     ScalarColumn<unsigned int> ad(tab, "ad");
     TableColumn ag1(tab, "ag");
-    ArrayColumn<String> arr1(tab, "arr1");
+    ArrayColumn<std::string> arr1(tab, "arr1");
     ArrayColumn<Complex> arr2(tab, "arr2");
     ArrayColumn<int> arr3(tab, "arr3");
     Vector<Complex> arrf(IPosition(1, 3));
     Matrix<int> arri(IPosition(2, 2, 2));
-    Vector<String> arrs(stringToVector("aa,bbb"));
+    Vector<std::string> arrs(stringToVector("aa,bbb"));
     indgen(arrf);
     indgen(arri);
     for (i = 0; i < 10000; i++) {
@@ -783,7 +785,7 @@ void d(const StorageOption& stopt) {
     ScalarColumn<int> ab(tab, "ab");
     ScalarColumn<unsigned int> ad(tab, "ad");
     ScalarColumn<Complex> ag(tab, "ag");
-    ArrayColumn<String> arr1(tab, "arr1");
+    ArrayColumn<std::string> arr1(tab, "arr1");
     ArrayColumn<Complex> arr2(tab, "arr2");
     ArrayColumn<int> arr3(tab, "arr3");
     int abval;
@@ -791,7 +793,7 @@ void d(const StorageOption& stopt) {
     Complex agval;
     Vector<Complex> arrf(IPosition(1, 3));
     Matrix<int> arri(IPosition(2, 2, 2));
-    Vector<String> arrs(stringToVector("aa,bbb"));
+    Vector<std::string> arrs(stringToVector("aa,bbb"));
     indgen(arrf);
     indgen(arri);
     unsigned int i;
@@ -838,7 +840,7 @@ void d(const StorageOption& stopt) {
     ScalarColumn<int> ab(tab, "ab");
     ScalarColumn<unsigned int> ad(tab, "ad");
     ScalarColumn<Complex> ag(tab, "ag");
-    ArrayColumn<String> arr1(tab, "arr1");
+    ArrayColumn<std::string> arr1(tab, "arr1");
     ArrayColumn<Complex> arr2(tab, "arr2");
     ArrayColumn<int> arr3(tab, "arr3");
     int abval;
@@ -846,7 +848,7 @@ void d(const StorageOption& stopt) {
     Complex agval;
     Vector<Complex> arrf(IPosition(1, 3));
     Matrix<int> arri(IPosition(2, 2, 2));
-    Vector<String> arrs(stringToVector("aa,bbb"));
+    Vector<std::string> arrs(stringToVector("aa,bbb"));
     indgen(arrf);
     indgen(arri);
     rownr_t nrow = tab.nrow();
@@ -878,7 +880,7 @@ void d(const StorageOption& stopt) {
       cout << "error in rereading arr2" << endl;
     }
     // Check the locked tables.
-    Vector<String> vec(Table::getLockedTables());
+    Vector<std::string> vec(Table::getLockedTables());
     AlwaysAssertExit(vec.size() == 1);
     AlwaysAssertExit(removeDir(vec[0]) == "tTable_tmp.data3");
   }

@@ -31,6 +31,8 @@
 #include <casacore/measures/TableMeasures/ScalarQuantColumn.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class MSState;
@@ -82,7 +84,7 @@ class MSStateColumns {
   ScalarColumn<bool>& flagRow() { return flagRow_p; }
   ScalarColumn<double>& load() { return load_p; }
   ScalarQuantColumn<double>& loadQuant() { return loadQuant_p; }
-  ScalarColumn<String>& obsMode() { return obsMode_p; }
+  ScalarColumn<std::string>& obsMode() { return obsMode_p; }
   ScalarColumn<bool>& ref() { return ref_p; }
   ScalarColumn<bool>& sig() { return sig_p; }
   ScalarColumn<int>& subScan() { return subScan_p; }
@@ -95,7 +97,7 @@ class MSStateColumns {
   const ScalarColumn<bool>& flagRow() const { return flagRow_p; }
   const ScalarColumn<double>& load() const { return load_p; }
   const ScalarQuantColumn<double>& loadQuant() const { return loadQuant_p; }
-  const ScalarColumn<String>& obsMode() const { return obsMode_p; }
+  const ScalarColumn<std::string>& obsMode() const { return obsMode_p; }
   const ScalarColumn<bool>& ref() const { return ref_p; }
   const ScalarColumn<bool>& sig() const { return sig_p; }
   const ScalarColumn<int>& subScan() const { return subScan_p; }
@@ -112,7 +114,7 @@ class MSStateColumns {
   // positive value greater than the table length will throw an exception
   // (AipsError), when compiled in debug mode.
   int64_t matchState(const Quantum<double>& stateCalQ, const Quantum<double>& stateLoadQ,
-                     const String& stateObsMode, const bool& stateRef, const bool& stateSig,
+                     const std::string& stateObsMode, const bool& stateRef, const bool& stateSig,
                      const int& stateSubScan, const Quantum<double>& tolerance,
                      int64_t tryRow = -1);
 
@@ -134,7 +136,7 @@ class MSStateColumns {
   ScalarColumn<double> cal_p;
   ScalarColumn<bool> flagRow_p;
   ScalarColumn<double> load_p;
-  ScalarColumn<String> obsMode_p;
+  ScalarColumn<std::string> obsMode_p;
   ScalarColumn<bool> ref_p;
   ScalarColumn<bool> sig_p;
   ScalarColumn<int> subScan_p;

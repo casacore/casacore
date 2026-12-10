@@ -36,9 +36,11 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-CompressFloat::CompressFloat(const String& virtualColumnName, const String& storedColumnName,
+CompressFloat::CompressFloat(const std::string& virtualColumnName, const std::string& storedColumnName,
                              float scale, float offset)
     : BaseMappedArrayEngine<float, short>(virtualColumnName, storedColumnName),
       scale_p(scale),
@@ -48,8 +50,8 @@ CompressFloat::CompressFloat(const String& virtualColumnName, const String& stor
       scaleColumn_p(nullptr),
       offsetColumn_p(nullptr) {}
 
-CompressFloat::CompressFloat(const String& virtualColumnName, const String& storedColumnName,
-                             const String& scaleColumnName, const String& offsetColumnName,
+CompressFloat::CompressFloat(const std::string& virtualColumnName, const std::string& storedColumnName,
+                             const std::string& scaleColumnName, const std::string& offsetColumnName,
                              bool autoScale)
     : BaseMappedArrayEngine<float, short>(virtualColumnName, storedColumnName),
       scaleName_p(scaleColumnName),
@@ -105,12 +107,12 @@ CompressFloat::~CompressFloat() {
 DataManager* CompressFloat::clone() const { return new CompressFloat(*this); }
 
 // # Return the type name of the engine (i.e. its class name).
-String CompressFloat::dataManagerType() const { return className(); }
+std::string CompressFloat::dataManagerType() const { return className(); }
 // # Return the class name.
 // # Get the data type names using class ValType.
-String CompressFloat::className() { return "CompressFloat"; }
+std::string CompressFloat::className() { return "CompressFloat"; }
 
-String CompressFloat::dataManagerName() const { return virtualName(); }
+std::string CompressFloat::dataManagerName() const { return virtualName(); }
 
 Record CompressFloat::dataManagerSpec() const {
   Record spec;
@@ -127,7 +129,7 @@ Record CompressFloat::dataManagerSpec() const {
   return spec;
 }
 
-DataManager* CompressFloat::makeObject(const String&, const Record& spec) {
+DataManager* CompressFloat::makeObject(const std::string&, const Record& spec) {
   return new CompressFloat(spec);
 }
 void CompressFloat::registerClass() { DataManager::registerCtor(className(), makeObject); }

@@ -30,19 +30,21 @@
 #include <casacore/casa/Containers/IterError.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableIterProxy::TableIterProxy() : firstTime_p(true) {}
 
-TableIterProxy::TableIterProxy(const TableProxy& tab, const Vector<String>& columns,
-                               const String& order, const String& sortType,
+TableIterProxy::TableIterProxy(const TableProxy& tab, const Vector<std::string>& columns,
+                               const std::string& order, const std::string& sortType,
                                const Vector<double>& iterSteps)
     : firstTime_p(true) {
-  Block<String> names(columns.nelements());
+  Block<std::string> names(columns.nelements());
   for (unsigned int i = 0; i < names.nelements(); i++) {
     names[i] = columns(i);
   }
-  String corder(order);
+  std::string corder(order);
   ToLowerCaseInPlace(corder);
   TableIterator::Order taborder = TableIterator::Ascending;
   if (!corder.empty()) {
@@ -50,7 +52,7 @@ TableIterProxy::TableIterProxy(const TableProxy& tab, const Vector<String>& colu
       taborder = TableIterator::Descending;
     }
   }
-  String csort(sortType);
+  std::string csort(sortType);
   ToLowerCaseInPlace(csort);
   TableIterator::Option tabsort = TableIterator::ParSort;
   if (!csort.empty()) {
@@ -73,7 +75,7 @@ TableIterProxy::TableIterProxy(const TableProxy& tab, const Vector<String>& colu
   }
 }
 
-void TableIterProxy::makeStepIter(const Table& tab, const Block<String>& columns,
+void TableIterProxy::makeStepIter(const Table& tab, const Block<std::string>& columns,
                                   const Vector<double>& iterSteps, TableIterator::Order order,
                                   TableIterator::Option option) {
   // First determine if all columns are scalar and have a valid data type.

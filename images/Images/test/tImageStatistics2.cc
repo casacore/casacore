@@ -36,16 +36,17 @@
 #include <casacore/lattices/LatticeMath/LatticeStatistics.h>
 
 #include <iomanip>
+#include <string>
 
 using namespace casacore;
 
 int main() {
   try {
-    String* parts = new String[2];
-    split(EnvironmentVariable::get("CASAPATH"), parts, 2, String(" "));
-    String datadir = parts[0] + "/data/";
+    std::string* parts = new std::string[2];
+    split(EnvironmentVariable::get("CASAPATH"), parts, 2, std::string(" "));
+    std::string datadir = parts[0] + "/data/";
     delete[] parts;
-    String imageName = datadir + "regression/unittest/stats/stats200M.im";
+    std::string imageName = datadir + "regression/unittest/stats/stats200M.im";
     if (!File(imageName).exists()) {
       cout << "Cannot find image so tests cannot be run" << endl;
       return 0;

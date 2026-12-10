@@ -37,11 +37,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSAntenna::MSAntenna() : hasBeenDestroyed_p(true) {}
 
-MSAntenna::MSAntenna(const String &tableName, TableOption option)
+MSAntenna::MSAntenna(const std::string &tableName, TableOption option)
     : MSTable<MSAntennaEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -50,7 +52,7 @@ MSAntenna::MSAntenna(const String &tableName, TableOption option)
                   "table is not a valid MSAntenna"));
 }
 
-MSAntenna::MSAntenna(const String &tableName, const String &tableDescName, TableOption option)
+MSAntenna::MSAntenna(const std::string &tableName, const std::string &tableDescName, TableOption option)
     : MSTable<MSAntennaEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -159,8 +161,8 @@ MSTableMaps MSAntenna::initMaps() {
   return maps;
 }
 
-MSAntenna MSAntenna::referenceCopy(const String &newTableName,
-                                   const Block<String> &writableColumns) const {
+MSAntenna MSAntenna::referenceCopy(const std::string &newTableName,
+                                   const Block<std::string> &writableColumns) const {
   return MSAntenna(MSTable<MSAntennaEnums>::referenceCopy(newTableName, writableColumns));
 }
 

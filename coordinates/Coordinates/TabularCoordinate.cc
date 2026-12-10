@@ -42,6 +42,8 @@
 
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TabularCoordinate::TabularCoordinate()
@@ -57,8 +59,8 @@ TabularCoordinate::TabularCoordinate()
   setDefaultWorldMixRanges();
 }
 
-TabularCoordinate::TabularCoordinate(double refval, double inc, double refpix, const String &unit,
-                                     const String &axisName)
+TabularCoordinate::TabularCoordinate(double refval, double inc, double refpix, const std::string &unit,
+                                     const std::string &axisName)
     : Coordinate(),
       crval_p(refval),
       cdelt_p(inc),
@@ -72,7 +74,7 @@ TabularCoordinate::TabularCoordinate(double refval, double inc, double refpix, c
 }
 
 TabularCoordinate::TabularCoordinate(const Quantum<double> &refval, const Quantum<double> &inc,
-                                     double refpix, const String &axisName)
+                                     double refpix, const std::string &axisName)
     : Coordinate(),
       crpix_p(refpix),
       matrix_p(1.0),
@@ -96,8 +98,8 @@ TabularCoordinate::TabularCoordinate(const Quantum<double> &refval, const Quantu
 }
 
 TabularCoordinate::TabularCoordinate(const Vector<double> &pixelValues,
-                                     const Vector<double> &worldValues, const String &unit,
-                                     const String &axisName)
+                                     const Vector<double> &worldValues, const std::string &unit,
+                                     const std::string &axisName)
     : Coordinate(),
       crval_p(0.0),
       cdelt_p(0.0),
@@ -113,7 +115,7 @@ TabularCoordinate::TabularCoordinate(const Vector<double> &pixelValues,
 
 TabularCoordinate::TabularCoordinate(const Vector<double> &pixelValues,
                                      const Quantum<Vector<double>> &worldValues,
-                                     const String &axisName)
+                                     const std::string &axisName)
     : Coordinate(),
       crval_p(0.0),
       cdelt_p(0.0),
@@ -179,7 +181,7 @@ TabularCoordinate::~TabularCoordinate() { clear_self(); }
 
 Coordinate::Type TabularCoordinate::type() const { return Coordinate::TABULAR; }
 
-String TabularCoordinate::showType() const { return String("Tabular"); }
+std::string TabularCoordinate::showType() const { return std::string("Tabular"); }
 
 unsigned int TabularCoordinate::nPixelAxes() const { return 1; }
 
@@ -271,14 +273,14 @@ bool TabularCoordinate::toPixelMany(Matrix<double> &pixel, const Matrix<double> 
   return true;
 }
 
-Vector<String> TabularCoordinate::worldAxisNames() const {
-  Vector<String> tmp(1);
+Vector<std::string> TabularCoordinate::worldAxisNames() const {
+  Vector<std::string> tmp(1);
   tmp(0) = name_p;
   return tmp;
 }
 
-Vector<String> TabularCoordinate::worldAxisUnits() const {
-  Vector<String> tmp(1);
+Vector<std::string> TabularCoordinate::worldAxisUnits() const {
+  Vector<std::string> tmp(1);
   tmp(0) = unit_p;
   return tmp;
 }
@@ -307,7 +309,7 @@ Matrix<double> TabularCoordinate::linearTransform() const {
   return tmp;
 }
 
-bool TabularCoordinate::setWorldAxisNames(const Vector<String> &names) {
+bool TabularCoordinate::setWorldAxisNames(const Vector<std::string> &names) {
   bool ok = (names.nelements() == 1);
   if (!ok) {
     set_error("names vector must be of length 1");
@@ -317,7 +319,7 @@ bool TabularCoordinate::setWorldAxisNames(const Vector<String> &names) {
   return ok;
 }
 
-bool TabularCoordinate::setWorldAxisUnits(const Vector<String> &units) {
+bool TabularCoordinate::setWorldAxisUnits(const Vector<std::string> &units) {
   bool ok = (units.nelements() == 1);
   if (!ok) {
     set_error("units vector must be of length 1");
@@ -335,7 +337,7 @@ bool TabularCoordinate::setWorldAxisUnits(const Vector<String> &units) {
   return ok;
 }
 
-bool TabularCoordinate::overwriteWorldAxisUnits(const Vector<String> &units) {
+bool TabularCoordinate::overwriteWorldAxisUnits(const Vector<std::string> &units) {
   bool ok = (units.nelements() == 1);
   if (ok) {
     unit_p = units(0);
@@ -414,7 +416,7 @@ bool TabularCoordinate::near(const Coordinate &other, const Vector<int> &exclude
 
 {
   if (other.type() != this->type()) {
-    set_error(String("Comparison is not with another TabularCoordinate"));
+    set_error(std::string("Comparison is not with another TabularCoordinate"));
     return false;
   }
 
@@ -495,7 +497,7 @@ bool TabularCoordinate::near(const Coordinate &other, const Vector<int> &exclude
   return true;
 }
 
-bool TabularCoordinate::save(RecordInterface &container, const String &fieldName) const {
+bool TabularCoordinate::save(RecordInterface &container, const std::string &fieldName) const {
   bool ok = (!container.isDefined(fieldName));
   if (ok) {
     Record subrec;
@@ -520,7 +522,7 @@ bool TabularCoordinate::save(RecordInterface &container, const String &fieldName
 }
 
 TabularCoordinate *TabularCoordinate::restore(const RecordInterface &container,
-                                              const String &fieldName) {
+                                              const std::string &fieldName) {
   if (!container.isDefined(fieldName)) {
     return nullptr;
   }
@@ -550,13 +552,13 @@ TabularCoordinate *TabularCoordinate::restore(const RecordInterface &container,
   if (!subrec.isDefined("axes")) {
     return nullptr;
   }
-  Vector<String> axes;
+  Vector<std::string> axes;
   subrec.get("axes", axes);
 
   if (!subrec.isDefined("units")) {
     return nullptr;
   }
-  Vector<String> units;
+  Vector<std::string> units;
   subrec.get("units", units);
 
   if (!subrec.isDefined("pixelvalues") || !subrec.isDefined("worldvalues")) {
@@ -606,12 +608,12 @@ Coordinate *TabularCoordinate::makeFourierCoordinate(const Vector<bool> &axes,
     return nullptr;
   }
   //
-  const Vector<String> &units = worldAxisUnits();
-  const Vector<String> &names = worldAxisNames();
+  const Vector<std::string> &units = worldAxisUnits();
+  const Vector<std::string> &names = worldAxisNames();
   //
-  Vector<String> unitsCanon(worldAxisUnits().copy());
-  Vector<String> unitsOut(worldAxisUnits().copy());
-  Vector<String> namesOut(worldAxisNames().copy());
+  Vector<std::string> unitsCanon(worldAxisUnits().copy());
+  Vector<std::string> unitsOut(worldAxisUnits().copy());
+  Vector<std::string> namesOut(worldAxisNames().copy());
   //
   for (unsigned int i = 0; i < nPixelAxes(); i++) {
     if (axes(i)) {

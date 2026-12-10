@@ -36,6 +36,8 @@
 #include <casacore/casa/OS/LECanonicalConversion.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SSMIndColumn::SSMIndColumn(SSMBase* aParent, int aDataType, unsigned int aColNr)
@@ -131,7 +133,7 @@ StIndArray* SSMIndColumn::getShape(rownr_t aRowNr) {
   StIndArray* aPtr = getArrayPtr(aRowNr);
   if (aPtr == nullptr) {
     throw DataManInvOper("SSMIndColumn::getShape: no array in row " +
-                         String(std::to_string(aRowNr)) + " in column " + columnName() +
+                         std::string(std::to_string(aRowNr)) + " in column " + columnName() +
                          " of table " + itsSSMPtr->table().tableName());
   }
   aPtr->getShape(*itsIosFile);

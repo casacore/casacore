@@ -26,12 +26,13 @@
 #include <casacore/tables/Tables.h>
 #include <stdexcept>
 #include <iostream>
+#include <string>
 using namespace casacore;
 using namespace std;
 
 // Remove the dirname from the table name in an error message.
-String removeDir(const String& msg) {
-  String s = msg;
+std::string removeDir(const std::string& msg) {
+  std::string s = msg;
   RegexReplaceAll(s, Regex("/.*/t"), "t");
   return s;
 }
@@ -45,7 +46,7 @@ void testCloneColumn(const DataManager& tsm, bool fixed) {
   } else {
     td.addColumn(ArrayColumnDesc<Complex>("DATA", 1));
   }
-  td.addColumn(ScalarColumnDesc<String>("SCALAR", 1));
+  td.addColumn(ScalarColumnDesc<std::string>("SCALAR", 1));
   td.addColumn(ArrayColumnDesc<int>("ARRAY", 0));
   SetupNewTable newtab("tTableCopy_tmp.data", td, Table::New);
   StandardStMan ssm;
@@ -93,7 +94,7 @@ void testCloneColumn(const DataManager& tsm, bool fixed) {
   TableCopy::fillArrayColumn(tab, "ARRAY", Vector<int>(3, 2));
   // Check if the data are correct.
   ArrayColumn<Complex> col2(tab, "DATA2");
-  ScalarColumn<String> cols(tab, "SCALAR");
+  ScalarColumn<std::string> cols(tab, "SCALAR");
   ScalarColumn<int> cols3(tab, "SCALAR3");
   ArrayColumn<int> cola(tab, "ARRAY");
   for (unsigned int row = 0; row < tab.nrow(); ++row) {
@@ -121,12 +122,12 @@ void testCloneColumns() {
 int main(int argc, const char* argv[]) {
   Table::TableType ttyp = Table::Plain;
   if (argc > 1) {
-    if (String(argv[1]) == String("m")) {
+    if (std::string(argv[1]) == std::string("m")) {
       ttyp = Table::Memory;
     }
   }
   bool noRows = false;
-  if (argc > 2 && String(argv[2]) == String("n")) {
+  if (argc > 2 && std::string(argv[2]) == std::string("n")) {
     noRows = true;
   }
   try {

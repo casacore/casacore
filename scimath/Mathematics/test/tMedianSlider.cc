@@ -32,6 +32,8 @@
 #include <casacore/scimath/Mathematics/MedianSlider.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   MedianSlider me;
   cout << "Create a MedianSlider me by means of call to MedianSlider () with default arguments"
@@ -111,7 +113,7 @@ int main() {
   cout << "\nTest add() that add(0, True) to m1 " << endl;
   cout << "Current median value in m1 window is " << m1.median() << endl;
   cout << "Now the value at the midpoint is " << m1.midpoint(flag);
-  String boolAsString;
+  std::string boolAsString;
   if (flag == 0)
     boolAsString = "False";
   else

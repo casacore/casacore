@@ -37,6 +37,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main(int argc, const char* argv[]) {
   try {
     // Register the FITS and Miriad image types.
@@ -53,20 +55,20 @@ int main(int argc, const char* argv[]) {
     inputs.readArguments(argc, argv);
 
     // Get and check the input specification.
-    String imgin(inputs.getString("in"));
+    std::string imgin(inputs.getString("in"));
     if (imgin == "") {
       throw AipsError(" an input Image or expression must be given");
     }
     cout << "The input image is: " << imgin << endl;
     // Get the fits file name.
-    String ffout(inputs.getString("out"));
+    std::string ffout(inputs.getString("out"));
     if (ffout == "") {
       throw AipsError(" an output FITS file name must be given");
     }
 
     // First try to open as a normal image.
     ImageInterface<float>* img = nullptr;
-    String error;
+    std::string error;
     bool res = true;
     LatticeBase* lattice = ImageOpener::openImage(imgin);
     if (lattice) {

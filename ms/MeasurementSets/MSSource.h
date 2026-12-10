@@ -30,6 +30,8 @@
 #include <casacore/ms/MeasurementSets/MSTable.h>
 #include <casacore/ms/MeasurementSets/MSSourceEnums.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -84,8 +86,8 @@ class MSSource : public MSSourceEnums, public MSTable<MSSourceEnums> {
   //   <li> AipsError
   // </thrown>
   // <group name=tableLikeConstructors>
-  MSSource(const String &tableName, TableOption = Table::Old);
-  MSSource(const String &tableName, const String &tableDescName, TableOption = Table::Old);
+  MSSource(const std::string &tableName, TableOption = Table::Old);
+  MSSource(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
   MSSource(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSSource(const Table &table);
   MSSource(const MSSource &other);
@@ -109,7 +111,7 @@ class MSSource : public MSSourceEnums, public MSTable<MSSourceEnums> {
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSSource referenceCopy(const String &newTableName, const Block<String> &writableColumns) const;
+  MSSource referenceCopy(const std::string &newTableName, const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

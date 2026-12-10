@@ -31,6 +31,7 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Containers/Block.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -120,7 +121,7 @@ class LoggerHolder {
   explicit LoggerHolder(bool nullSink = false);
 
   // Create with a TableLogSink.
-  LoggerHolder(const String& logTableName, bool isWritable);
+  LoggerHolder(const std::string& logTableName, bool isWritable);
 
   // Copy constructor (reference semantics).
   LoggerHolder(const LoggerHolder&);
@@ -236,7 +237,7 @@ class LoggerHolderRep {
   LoggerHolderRep(bool nullSink);
 
   // Create with a TableLogSink.
-  LoggerHolderRep(const String& logTableName, bool isWritable);
+  LoggerHolderRep(const std::string& logTableName, bool isWritable);
 
   // Copy constructor.
   LoggerHolderRep(const LoggerHolderRep&);
@@ -322,7 +323,7 @@ class LoggerHolderRep {
   Block<LoggerHolder> itsParents;
   LogSink itsSink;
   LogIO itsLogger;
-  String itsTableName;
+  std::string itsTableName;
   TableLogSink* itsTablePtr;
   bool itsIsWritable;
   bool itsIsClosed;
@@ -367,10 +368,10 @@ class LogHolderIterEntry {
   // Get the message parts.
   // <group>
   double time() const { return itsSink->getTime(itsIndex); }
-  String message() const { return itsSink->getMessage(itsIndex); }
-  String priority() const { return itsSink->getPriority(itsIndex); }
-  String location() const { return itsSink->getLocation(itsIndex); }
-  String objectID() const { return itsSink->getObjectID(itsIndex); }
+  std::string message() const { return itsSink->getMessage(itsIndex); }
+  std::string priority() const { return itsSink->getPriority(itsIndex); }
+  std::string location() const { return itsSink->getLocation(itsIndex); }
+  std::string objectID() const { return itsSink->getObjectID(itsIndex); }
   // </group>
 
  private:

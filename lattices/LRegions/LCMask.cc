@@ -29,6 +29,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCMask::LCMask() {}
@@ -162,11 +164,11 @@ LCRegion* LCMask::doTranslate(const Vector<float>&, const IPosition&) const {
   return nullptr;
 }
 
-String LCMask::className() { return "LCMask"; }
+std::string LCMask::className() { return "LCMask"; }
 
-String LCMask::type() const { return className(); }
+std::string LCMask::type() const { return className(); }
 
-TableRecord LCMask::toRecord(const String&) const {
+TableRecord LCMask::toRecord(const std::string&) const {
   throw AipsError("LCMask::toRecord is not supported");
   return TableRecord();
   ;

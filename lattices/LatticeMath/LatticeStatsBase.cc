@@ -35,14 +35,16 @@
 
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-Vector<int> LatticeStatsBase::toStatisticTypes(const String& statsU, const std::regex& delimiter) {
-  Vector<String> statsStrings = stringToVector(statsU, delimiter);
+Vector<int> LatticeStatsBase::toStatisticTypes(const std::string& statsU, const std::regex& delimiter) {
+  Vector<std::string> statsStrings = stringToVector(statsU, delimiter);
   return LatticeStatsBase::toStatisticTypes(statsStrings);
 }
 
-Vector<int> LatticeStatsBase::toStatisticTypes(const Vector<String>& statsU) {
+Vector<int> LatticeStatsBase::toStatisticTypes(const Vector<std::string>& statsU) {
   const unsigned int n = statsU.nelements();
   Vector<int> statsToPlot(n);
   int n2 = 0;
@@ -57,8 +59,8 @@ Vector<int> LatticeStatsBase::toStatisticTypes(const Vector<String>& statsU) {
   return statsToPlot;
 }
 
-int LatticeStatsBase::toStatisticType(const String& statU) {
-  String stat = statU;
+int LatticeStatsBase::toStatisticType(const std::string& statU) {
+  std::string stat = statU;
   ToUpperCaseInPlace(stat);
   int statToPlot = -1;
   if (StringContains(stat, "NPTS")) {
@@ -91,13 +93,13 @@ int LatticeStatsBase::toStatisticType(const String& statU) {
   return statToPlot;
 }
 
-String LatticeStatsBase::toStatisticName(int iType) {
+std::string LatticeStatsBase::toStatisticName(int iType) {
   StatisticsTypes type = StatisticsTypes(iType);
   return toStatisticName(type);
 }
 
-String LatticeStatsBase::toStatisticName(StatisticsTypes type) {
-  String name;
+std::string LatticeStatsBase::toStatisticName(StatisticsTypes type) {
+  std::string name;
   if (type == NPTS) {
     name = "NPTS";
   } else if (type == SUM) {

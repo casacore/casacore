@@ -37,6 +37,8 @@
 #include <casacore/scimath/Mathematics/NumericTraits.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -275,7 +277,7 @@ class LatticeHistograms {
   void resetError() { goodParameterStatus_p = true; };
 
   // Recover last error message
-  String errorMessage() const { return error_p; };
+  std::string errorMessage() const { return error_p; };
 
   // Set a MaskedLattice.  A return value of <src>false</src> indicates the
   // lattice had an invalid type or that the internal status of the class is bad.
@@ -288,7 +290,7 @@ class LatticeHistograms {
   LogIO os_p;
   bool goodParameterStatus_p;
   Vector<int> cursorAxes_p, displayAxes_p;
-  String error_p;
+  std::string error_p;
 
   // Given a location in the histogram storage lattice, convert those locations on the
   // non-histogram axis (the first one) relative to the parent or current lattice
@@ -353,10 +355,10 @@ class LatticeHistograms {
 
   // Make a string with pixel coordinates of display axes.  This function
   // is over-ridden by ImageHistograms which inherits from LatticeHistograms.
-  virtual String writeCoordinates(const IPosition& histPos) const;
+  virtual std::string writeCoordinates(const IPosition& histPos) const;
 
   // Write values of display axes on plots
-  bool writeDispAxesValues(const String& coords, PGPlotter& plotter, float nchar) const;
+  bool writeDispAxesValues(const std::string& coords, PGPlotter& plotter, float nchar) const;
 };
 
 // <summary> Generate histograms, tile by tile, from a masked lattice </summary>

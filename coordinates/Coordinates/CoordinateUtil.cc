@@ -63,6 +63,8 @@
 
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // begin namespace casa
 
 void CoordinateUtil::addDirAxes(CoordinateSystem& coords) {
@@ -76,8 +78,8 @@ void CoordinateUtil::addDirAxes(CoordinateSystem& coords) {
                               0.0, 0.0,  // Ref pixel is 0,0
                               999.0, 999.0);
   // reset the increment to 1 minute of arc on both axes
-  Vector<String> units(2);
-  units = String("'");
+  Vector<std::string> units(2);
+  units = std::string("'");
   Vector<double> inc(2);
   inc(0) = -1.0;
   inc(1) = 1.0;
@@ -141,11 +143,11 @@ void CoordinateUtil::addFreqAxis(CoordinateSystem& coords) {
   coords.addCoordinate(freqAxis);
 }
 
-void CoordinateUtil::addLinearAxes(CoordinateSystem& coords, const Vector<String>& names,
+void CoordinateUtil::addLinearAxes(CoordinateSystem& coords, const Vector<std::string>& names,
                                    const IPosition& shape) {
   const unsigned int n = names.nelements();
   //
-  Vector<String> units(n);
+  Vector<std::string> units(n);
   Vector<double> refVal(n);
   Vector<double> refPix(n);
   Vector<double> inc(n);
@@ -158,7 +160,7 @@ void CoordinateUtil::addLinearAxes(CoordinateSystem& coords, const Vector<String
     } else {
       refPix(i) = 0.0;
     }
-    units(i) = String("km");
+    units(i) = std::string("km");
   }
   Matrix<double> pc(n, n);
   pc = 0.0;
@@ -207,7 +209,7 @@ CoordinateSystem CoordinateUtil::defaultCoords(unsigned int dims) {
 }
 
 unsigned int CoordinateUtil::addAxes(CoordinateSystem& csys, bool direction, bool spectral,
-                                     const String& stokes, bool linear, bool tabular, bool silent) {
+                                     const std::string& stokes, bool linear, bool tabular, bool silent) {
   unsigned int nExtra = 0;
   if (direction) {
     if (!csys.hasDirectionCoordinate()) {
@@ -228,7 +230,7 @@ unsigned int CoordinateUtil::addAxes(CoordinateSystem& csys, bool direction, boo
   if (!stokes.empty()) {
     if (!csys.hasPolarizationCoordinate()) {
       Vector<int> which(1);
-      String tmp = upcase(stokes);
+      std::string tmp = upcase(stokes);
       which(0) = Stokes::type(tmp);
       StokesCoordinate sc(which);
       csys.addCoordinate(sc);
@@ -239,8 +241,8 @@ unsigned int CoordinateUtil::addAxes(CoordinateSystem& csys, bool direction, boo
   }
   if (linear) {
     if (!csys.hasLinearCoordinate()) {
-      Vector<String> names(1);
-      Vector<String> units(1);
+      Vector<std::string> names(1);
+      Vector<std::string> units(1);
       Vector<double> refVal(1);
       Vector<double> refPix(1);
       Vector<double> incr(1);
@@ -489,8 +491,8 @@ CoordinateSystem CoordinateUtil::makeCoordinateSystem(const IPosition& shape, bo
   // with this have something sensible
 
   ObsInfo obsInfo;
-  obsInfo.setObserver(String("Karl Jansky"));
-  obsInfo.setTelescope(String("ALMA"));
+  obsInfo.setObserver(std::string("Karl Jansky"));
+  obsInfo.setTelescope(std::string("ALMA"));
 
   // It must be easier than this...  USe 0.0001
   // so that roundoff does not tick the 0 to 24
@@ -503,11 +505,11 @@ CoordinateSystem CoordinateUtil::makeCoordinateSystem(const IPosition& shape, bo
   csys.setObsInfo(obsInfo);
   //
   if (doLinear) {
-    Vector<String> names(n);
+    Vector<std::string> names(n);
     for (unsigned int i = 0; i < n; i++) {
       ostringstream oss;
       oss << (i + 1);
-      String t(oss.str());
+      std::string t(oss.str());
       names(i) = "linear" + t;
     }
     CoordinateUtil::addLinearAxes(csys, names, shape);
@@ -561,12 +563,12 @@ CoordinateSystem CoordinateUtil::makeCoordinateSystem(const IPosition& shape, bo
     const unsigned int nLeft = n - nDone;
     if (nLeft > 0) {
       IPosition shape2(nLeft);
-      Vector<String> names(nLeft);
+      Vector<std::string> names(nLeft);
       for (unsigned int i = 0; i < nLeft; i++) {
         shape2(i) = shape(i + nDone);
         ostringstream oss;
         oss << (i + 1);
-        String t(oss.str());
+        std::string t(oss.str());
         names(i) = "linear" + t;
       }
       CoordinateUtil::addLinearAxes(csys, names, shape2);
@@ -589,8 +591,8 @@ bool CoordinateUtil::makeDirectionMachine(LogIO& os, MDirection::Convert& machin
   double t2 = epochTo.getValue().get();
   bool epochEqual = near(t1, t2);
   //
-  String telFrom = obsFrom.telescope();
-  String telTo = obsTo.telescope();
+  std::string telFrom = obsFrom.telescope();
+  std::string telTo = obsTo.telescope();
   bool posEqual = (telFrom == telTo);
 
   // Everything is the same for input and output so we don't
@@ -651,11 +653,11 @@ bool CoordinateUtil::makeDirectionMachine(LogIO& os, MDirection::Convert& machin
 
   // Now add the position to the machine and see if that works
 
-  if (telFrom == String("UNKNOWN")) {
+  if (telFrom == std::string("UNKNOWN")) {
     os << "The output CoordinateSystem has no valid observatory name - cannot divine its position"
        << LogIO::EXCEPTION;
   }
-  if (telTo == String("UNKNOWN")) {
+  if (telTo == std::string("UNKNOWN")) {
     os << "The input CoordinateSystem has no valid observatory name - cannot divine its position"
        << LogIO::EXCEPTION;
   }
@@ -765,8 +767,8 @@ bool CoordinateUtil::makeFrequencyMachine(LogIO& os, MFrequency::Convert& machin
   const ObsInfo& obsInfoTo = coordsTo.obsInfo();
   const ObsInfo& obsInfoFrom = coordsFrom.obsInfo();
   //
-  String telFrom = obsInfoFrom.telescope();
-  String telTo = obsInfoTo.telescope();
+  std::string telFrom = obsInfoFrom.telescope();
+  std::string telTo = obsInfoTo.telescope();
   MPosition posFrom, posTo;
 
   findObservatoryOrRaiseException(os, posFrom, telFrom);
@@ -776,7 +778,7 @@ bool CoordinateUtil::makeFrequencyMachine(LogIO& os, MFrequency::Convert& machin
                               obsInfoFrom.obsDate(), posTo, posFrom, unit);
 }
 
-void CoordinateUtil::findObservatoryOrRaiseException(LogIO& os, MPosition& pos, const String& tel) {
+void CoordinateUtil::findObservatoryOrRaiseException(LogIO& os, MPosition& pos, const std::string& tel) {
   bool found = MeasTable::Observatory(pos, tel);
 
   if (!found) {
@@ -826,7 +828,7 @@ bool CoordinateUtil::makeFrequencyMachine(LogIO& os, MFrequency::Convert& machin
 
   bool ok = true;
   MFrequency freqTo;
-  Quantum<double> freq(1.0e9, Unit(String("Hz")));
+  Quantum<double> freq(1.0e9, Unit(std::string("Hz")));
   MFrequency freqFrom(freq, typeFrom);
   try {
     freqTo = machine(freqFrom);
@@ -870,19 +872,19 @@ void CoordinateUtil::setNiceAxisLabelUnits(CoordinateSystem& csys) {
   for (unsigned int i = 0; i < csys.nCoordinates(); i++) {
     Coordinate::Type type = csys.type(i);
     if (type == Coordinate::DIRECTION) {
-      setDirectionUnit(csys, String("deg"), i);
+      setDirectionUnit(csys, std::string("deg"), i);
     } else if (type == Coordinate::SPECTRAL) {
       SpectralCoordinate coord(csys.spectralCoordinate(i));
-      Vector<String> str(coord.nWorldAxes());
+      Vector<std::string> str(coord.nWorldAxes());
       for (unsigned int j = 0; j < str.nelements(); j++) str(j) = "km/s";
       MDoppler::Types oldDoppler = coord.velocityDoppler();
-      coord.setVelocity(String("km/s"), oldDoppler);
+      coord.setVelocity(std::string("km/s"), oldDoppler);
       csys.replaceCoordinate(coord, i);
     }
   }
 }
 
-bool CoordinateUtil::findSky(String& errorMessage, int& dC, Vector<int>& pixelAxes,
+bool CoordinateUtil::findSky(std::string& errorMessage, int& dC, Vector<int>& pixelAxes,
                              Vector<int>& worldAxes, const CoordinateSystem& csys)
 //
 // Assumes only one DirectionCoordinate .   {pixel,world}Axes says where
@@ -926,7 +928,7 @@ Stokes::StokesTypes CoordinateUtil::findSingleStokes(LogIO& os, const Coordinate
   return stokes;
 }
 
-String CoordinateUtil::formatCoordinate(const IPosition& pixel, const CoordinateSystem& csys,
+std::string CoordinateUtil::formatCoordinate(const IPosition& pixel, const CoordinateSystem& csys,
                                         int precision) {
   ThrowIf(pixel.size() != csys.nPixelAxes(),
           "Number of elements in pixel (" + std::to_string(pixel.size()) +
@@ -939,18 +941,18 @@ String CoordinateUtil::formatCoordinate(const IPosition& pixel, const Coordinate
   return CoordinateUtil::formatCoordinate(pixel2, csys, precision);
 }
 
-String CoordinateUtil::formatCoordinate(const Vector<double>& pixel, const CoordinateSystem& csys,
+std::string CoordinateUtil::formatCoordinate(const Vector<double>& pixel, const CoordinateSystem& csys,
                                         int precision) {
   Vector<double> world;
   if (!csys.toWorld(world, pixel)) {
-    String err = String("Error converting coordinate position because ") + csys.errorMessage();
+    std::string err = std::string("Error converting coordinate position because ") + csys.errorMessage();
     throw(AipsError(err));
   }
-  String s2;
+  std::string s2;
   for (unsigned int i = 0; i < world.nelements(); i++) {
-    String u;
-    String tmp = csys.format(u, Coordinate::DEFAULT, world(i), i, true, true, precision);
-    String s = (u.empty()) ? tmp : tmp + u;
+    std::string u;
+    std::string tmp = csys.format(u, Coordinate::DEFAULT, world(i), i, true, true, precision);
+    std::string s = (u.empty()) ? tmp : tmp + u;
 
     s2 += (i == 0) ? s : ", " + s;
   }
@@ -1084,7 +1086,7 @@ bool CoordinateUtil::findExtendAxes(IPosition& newAxes, IPosition& stretchAxes,
   return true;
 }
 
-bool CoordinateUtil::cylindricalFix(CoordinateSystem& csys, String& errorMessage,
+bool CoordinateUtil::cylindricalFix(CoordinateSystem& csys, std::string& errorMessage,
                                     const IPosition& shape) {
   Vector<int> pixelAxes, worldAxes;
   int coord;
@@ -1092,7 +1094,7 @@ bool CoordinateUtil::cylindricalFix(CoordinateSystem& csys, String& errorMessage
   if (coord < 0) return true;
   //
   if (pixelAxes.nelements() < 2 || worldAxes.nelements() < 2) {
-    errorMessage = String("not enough pixel or world axes in DirectionCoordinate");
+    errorMessage = std::string("not enough pixel or world axes in DirectionCoordinate");
     return false;
   }
 
@@ -1109,9 +1111,9 @@ bool CoordinateUtil::cylindricalFix(CoordinateSystem& csys, String& errorMessage
   return true;
 }
 
-bool CoordinateUtil::setVelocityState(String& errorMsg, CoordinateSystem& csys, const String& unit,
-                                      const String& spcquant) {
-  static Unit kms(String("km/s"));
+bool CoordinateUtil::setVelocityState(std::string& errorMsg, CoordinateSystem& csys, const std::string& unit,
+                                      const std::string& spcquant) {
+  static Unit kms(std::string("km/s"));
   //
   int after = -1;
   int iS = csys.findCoordinate(Coordinate::SPECTRAL, after);
@@ -1121,13 +1123,13 @@ bool CoordinateUtil::setVelocityState(String& errorMsg, CoordinateSystem& csys, 
     // Get current state
     // cout << "setVelocityState unit: " << unit << " spcquant: " << spcquant << endl;
     MDoppler::Types oldDoppler = sCoord.velocityDoppler();
-    String oldVelUnit = sCoord.velocityUnit();
+    std::string oldVelUnit = sCoord.velocityUnit();
     SpectralCoordinate::SpecType oldspcType = sCoord.nativeType();
 
     // Prepare new state
 
     MDoppler::Types newDoppler(oldDoppler);
-    String newVelUnit(oldVelUnit);
+    std::string newVelUnit(oldVelUnit);
     SpectralCoordinate::SpecType newspcType(oldspcType);
 
     // Find new Doppler or spectral state, if any
@@ -1135,7 +1137,7 @@ bool CoordinateUtil::setVelocityState(String& errorMsg, CoordinateSystem& csys, 
     if (!spcquant.empty()) {
       if (!MDoppler::getType(newDoppler, spcquant) &&
           !SpectralCoordinate::stringtoSpecType(newspcType, spcquant)) {
-        errorMsg = String("Illegal velocity Doppler/spectral type");
+        errorMsg = std::string("Illegal velocity Doppler/spectral type");
         return false;
       }
     }
@@ -1167,11 +1169,11 @@ bool CoordinateUtil::setVelocityState(String& errorMsg, CoordinateSystem& csys, 
   return true;
 }
 
-bool CoordinateUtil::setSpectralState(String& errorMsg, CoordinateSystem& csys, const String& unit,
-                                      const String& spcquant) {
-  static Unit KMS(String("km/s"));
-  static Unit HZ(String("GHz"));
-  static Unit M(String("m"));
+bool CoordinateUtil::setSpectralState(std::string& errorMsg, CoordinateSystem& csys, const std::string& unit,
+                                      const std::string& spcquant) {
+  static Unit KMS(std::string("km/s"));
+  static Unit HZ(std::string("GHz"));
+  static Unit M(std::string("m"));
   //
 
   // cout << "setSpectralState unit: " << unit << " spcype: " << spcquant << endl;
@@ -1184,17 +1186,17 @@ bool CoordinateUtil::setSpectralState(String& errorMsg, CoordinateSystem& csys, 
     // Prepare new state
 
     MDoppler::Types newDoppler(sCoord.velocityDoppler());
-    String newVelUnit(sCoord.velocityUnit());
-    String newWaveUnit(sCoord.wavelengthUnit());
+    std::string newVelUnit(sCoord.velocityUnit());
+    std::string newWaveUnit(sCoord.wavelengthUnit());
     SpectralCoordinate::SpecType newspcType = sCoord.nativeType();
-    Vector<String> newWorldAxisUnits(sCoord.worldAxisUnits().copy());
+    Vector<std::string> newWorldAxisUnits(sCoord.worldAxisUnits().copy());
 
     // Find new Doppler, if any
 
     if (!spcquant.empty()) {
       if (!MDoppler::getType(newDoppler, spcquant) &&
           !SpectralCoordinate::stringtoSpecType(newspcType, spcquant)) {
-        errorMsg = String("Illegal velocity Doppler/spectral type");
+        errorMsg = std::string("Illegal velocity Doppler/spectral type");
         return false;
       }
     }
@@ -1216,7 +1218,7 @@ bool CoordinateUtil::setSpectralState(String& errorMsg, CoordinateSystem& csys, 
         newWaveUnit = unit;
         // newWorldAxisUnits[0] = "Hz";
       } else {
-        errorMsg = String("Illegal spectral unit");
+        errorMsg = std::string("Illegal spectral unit");
         return false;
       }
     }
@@ -1252,8 +1254,8 @@ bool CoordinateUtil::setSpectralState(String& errorMsg, CoordinateSystem& csys, 
   return true;
 }
 
-bool CoordinateUtil::setSpectralFormatting(String& errorMsg, CoordinateSystem& csys,
-                                           const String& unit, const String& spcquant)
+bool CoordinateUtil::setSpectralFormatting(std::string& errorMsg, CoordinateSystem& csys,
+                                           const std::string& unit, const std::string& spcquant)
 //
 // This function sets the default formatting unit of the SpectralCoordinate in a
 // CoordinateSystem to that given.  It also updates the internal state
@@ -1277,11 +1279,11 @@ bool CoordinateUtil::setSpectralFormatting(String& errorMsg, CoordinateSystem& c
     // Velocity State
 
     MDoppler::Types oldDoppler = sCoord.velocityDoppler();
-    String oldVelUnit = sCoord.velocityUnit();
+    std::string oldVelUnit = sCoord.velocityUnit();
     SpectralCoordinate::SpecType oldspcType = sCoord.nativeType();
     //
     MDoppler::Types newDoppler(oldDoppler);
-    String newVelUnit(oldVelUnit);
+    std::string newVelUnit(oldVelUnit);
     SpectralCoordinate::SpecType newspcType(oldspcType);
 
     // Find new Doppler, if any
@@ -1289,7 +1291,7 @@ bool CoordinateUtil::setSpectralFormatting(String& errorMsg, CoordinateSystem& c
     if (!spcquant.empty()) {
       if (!MDoppler::getType(newDoppler, spcquant) &&
           !SpectralCoordinate::stringtoSpecType(newspcType, spcquant)) {
-        errorMsg = String("Illegal velocity Doppler/spectral state - no change");
+        errorMsg = std::string("Illegal velocity Doppler/spectral state - no change");
         newDoppler = oldDoppler;
         newspcType = oldspcType;
         return false;
@@ -1346,10 +1348,10 @@ bool CoordinateUtil::isSky(LogIO& os, const CoordinateSystem& cSys) {
   return xIsLong;
 }
 
-bool CoordinateUtil::setRestFrequency(String& errorMsg, CoordinateSystem& cSys, const String& unit,
+bool CoordinateUtil::setRestFrequency(std::string& errorMsg, CoordinateSystem& cSys, const std::string& unit,
                                       const double& value) {
-  static Unit HZ(String("GHz"));
-  static Unit M(String("m"));
+  static Unit HZ(std::string("GHz"));
+  static Unit M(std::string("m"));
   //
 
   int after = -1;
@@ -1360,13 +1362,13 @@ bool CoordinateUtil::setRestFrequency(String& errorMsg, CoordinateSystem& cSys, 
     // Check for weird value
 
     if (value < 0.0) {
-      errorMsg = String("The rest frequency/wavelength is below zero!");
+      errorMsg = std::string("The rest frequency/wavelength is below zero!");
       return false;
     } else if (isNaN(value)) {
-      errorMsg = String("The rest frequency/wavelength is NaN!");
+      errorMsg = std::string("The rest frequency/wavelength is NaN!");
       return false;
     } else if (isInf(value)) {
-      errorMsg = String("The rest frequency/wavelength is InF!");
+      errorMsg = std::string("The rest frequency/wavelength is InF!");
       return false;
     }
 
@@ -1381,7 +1383,7 @@ bool CoordinateUtil::setRestFrequency(String& errorMsg, CoordinateSystem& cSys, 
       // Make sure the unit conforms with m or Hz
       Unit t(unit);
       if (t != HZ && t != M) {
-        errorMsg = String("Illegal spectral unit");
+        errorMsg = std::string("Illegal spectral unit");
         return false;
       }
 
@@ -1394,10 +1396,10 @@ bool CoordinateUtil::setRestFrequency(String& errorMsg, CoordinateSystem& cSys, 
       // Exclude weird numbers
 
       if (isNaN(newValue)) {
-        errorMsg = String("The new rest frequency/wavelength is NaN!");
+        errorMsg = std::string("The new rest frequency/wavelength is NaN!");
         return false;
       } else if (isInf(newValue)) {
-        errorMsg = String("The new rest frequency/wavelength is InF!");
+        errorMsg = std::string("The new rest frequency/wavelength is InF!");
         return false;
       }
 
@@ -1416,8 +1418,8 @@ bool CoordinateUtil::setRestFrequency(String& errorMsg, CoordinateSystem& cSys, 
   return true;
 }
 
-bool CoordinateUtil::setSpectralConversion(String& errorMsg, CoordinateSystem& cSys,
-                                           const String frequencySystem) {
+bool CoordinateUtil::setSpectralConversion(std::string& errorMsg, CoordinateSystem& cSys,
+                                           const std::string frequencySystem) {
   // Set conversion type.  This lets the SC convert to other frequency systems
   // We need some extra info from the ObsInfo for the Spectral conversion layer
   // We avoid trying to fish it out unless we have to, because it might
@@ -1435,7 +1437,7 @@ bool CoordinateUtil::setSpectralConversion(String& errorMsg, CoordinateSystem& c
     //
     MFrequency::Types ctype;
     if (!MFrequency::getType(ctype, frequencySystem)) {
-      errorMsg = String("invalid frequency system");
+      errorMsg = std::string("invalid frequency system");
       return false;
     }
     //
@@ -1445,7 +1447,7 @@ bool CoordinateUtil::setSpectralConversion(String& errorMsg, CoordinateSystem& c
       after = -1;
       int cD = cSys.findCoordinate(Coordinate::DIRECTION, after);
       if (cD < 0) {
-        errorMsg = String("No DirectionCoordinate; cannot set Spectral conversion layer");
+        errorMsg = std::string("No DirectionCoordinate; cannot set Spectral conversion layer");
         return false;
       } else {
         const DirectionCoordinate& dCoord = cSys.directionCoordinate(cD);
@@ -1458,15 +1460,15 @@ bool CoordinateUtil::setSpectralConversion(String& errorMsg, CoordinateSystem& c
         // Now find the epoch and position
 
         const ObsInfo& oi = cSys.obsInfo();
-        String telescope = oi.telescope();
+        std::string telescope = oi.telescope();
         if (!MeasTable::Observatory(position, telescope)) {
-          errorMsg = String("Cannot find observatory; cannot set Spectral conversion layer");
+          errorMsg = std::string("Cannot find observatory; cannot set Spectral conversion layer");
           return false;
         } else {
           epoch = oi.obsDate();
           double t = epoch.getValue().get();
           if (t <= 0.0) {
-            errorMsg = String("Epoch not valid; cannot set Spectral conversion layer");
+            errorMsg = std::string("Epoch not valid; cannot set Spectral conversion layer");
             return false;
           } else {
             coord.setReferenceConversion(ctype, epoch, position, direction);
@@ -1480,7 +1482,7 @@ bool CoordinateUtil::setSpectralConversion(String& errorMsg, CoordinateSystem& c
   return true;
 }
 
-bool CoordinateUtil::setDirectionUnit(CoordinateSystem& csys, const String& unit, int which) {
+bool CoordinateUtil::setDirectionUnit(CoordinateSystem& csys, const std::string& unit, int which) {
   // FInd DC
 
   Vector<int> pixelAxes, worldAxes;
@@ -1498,7 +1500,7 @@ bool CoordinateUtil::setDirectionUnit(CoordinateSystem& csys, const String& unit
     for (unsigned int i = 0; i < worldAxes.nelements(); i++) {
       if (worldAxes[i] >= 0) nWorldAxes++;
     }
-    Vector<String> units(nWorldAxes);
+    Vector<std::string> units(nWorldAxes);
     units = unit;
 
     // Now set them
@@ -1508,18 +1510,18 @@ bool CoordinateUtil::setDirectionUnit(CoordinateSystem& csys, const String& unit
   return true;
 }
 
-bool CoordinateUtil::setDirectionConversion(String& errorMsg, CoordinateSystem& csys,
-                                            const String directionSystem) {
+bool CoordinateUtil::setDirectionConversion(std::string& errorMsg, CoordinateSystem& csys,
+                                            const std::string directionSystem) {
   int after = -1;
   int iS = csys.findCoordinate(Coordinate::DIRECTION, after);
   if (iS >= 0) {
     // Convert code from String
 
-    String code = directionSystem;
+    std::string code = directionSystem;
     ToUpperCaseInPlace(code);
     MDirection::Types type;
     if (!MDirection::getType(type, code)) {
-      errorMsg = String("Invalid direction reference system");
+      errorMsg = std::string("Invalid direction reference system");
       return false;
     }
 
@@ -1532,7 +1534,7 @@ bool CoordinateUtil::setDirectionConversion(String& errorMsg, CoordinateSystem& 
   return true;
 }
 
-bool CoordinateUtil::setCoordinateUnits(CoordinateSystem& csys, const Vector<String>& units,
+bool CoordinateUtil::setCoordinateUnits(CoordinateSystem& csys, const Vector<std::string>& units,
                                         unsigned int which) {
   AlwaysAssert(which < csys.nCoordinates(), AipsError);
 
@@ -1550,7 +1552,7 @@ bool CoordinateUtil::setCoordinateUnits(CoordinateSystem& csys, const Vector<Str
 
   // Find the world units vector for this CS
 
-  Vector<String> tUnits = csys.worldAxisUnits().copy();
+  Vector<std::string> tUnits = csys.worldAxisUnits().copy();
 
   // Now slot in the new units.  For the removed axes, their units
   // are unchanged.  They can never be brought back so it doesn't matter.
@@ -1717,14 +1719,14 @@ CoordinateSystem CoordinateUtil::makeBinnedCoordinateSystem(const IPosition& fac
   return csysOut;
 }
 
-String CoordinateUtil::axisLabel(const Coordinate& coord, unsigned int axis, bool doWorld,
+std::string CoordinateUtil::axisLabel(const Coordinate& coord, unsigned int axis, bool doWorld,
                                  bool doAbs, bool doVel) {
-  String axisName = coord.worldAxisNames()(axis);
+  std::string axisName = coord.worldAxisNames()(axis);
   //
-  String nativeUnit = coord.worldAxisUnits()(axis);
+  std::string nativeUnit = coord.worldAxisUnits()(axis);
   //
   Coordinate::Type ctype = coord.type();
-  String base;
+  std::string base;
   //
   if (ctype == Coordinate::DIRECTION) {
     const DirectionCoordinate& dcoord = dynamic_cast<const DirectionCoordinate&>(coord);
@@ -1770,16 +1772,16 @@ String CoordinateUtil::axisLabel(const Coordinate& coord, unsigned int axis, boo
       }
     }
     //
-    String stype = MDirection::showType(ctype);
+    std::string stype = MDirection::showType(ctype);
     if (doAbs) {
       if (doWorld) {
-        base = stype + String(" ") + axisName;
+        base = stype + std::string(" ") + axisName;
       } else {
-        base = stype + String(" ") + axisName + String(" (pixels)");
+        base = stype + std::string(" ") + axisName + std::string(" (pixels)");
       }
     } else {
-      base = String("Relative ") + stype + String(" ") + axisName + String(" (") + nativeUnit +
-             String(")");
+      base = std::string("Relative ") + stype + std::string(" ") + axisName + std::string(" (") + nativeUnit +
+             std::string(")");
     }
   } else if (ctype == Coordinate::SPECTRAL) {
     const SpectralCoordinate& dcoord = dynamic_cast<const SpectralCoordinate&>(coord);
@@ -1791,7 +1793,7 @@ String CoordinateUtil::axisLabel(const Coordinate& coord, unsigned int axis, boo
     MPosition position;
     MDirection direction;
     dcoord.getReferenceConversion(ctype, epoch, position, direction);
-    String freqType = MFrequency::showType(ctype);
+    std::string freqType = MFrequency::showType(ctype);
 
     // Get velocity state
 
@@ -1800,29 +1802,29 @@ String CoordinateUtil::axisLabel(const Coordinate& coord, unsigned int axis, boo
       // We must avoid making a unit from the String 'pixels'
 
       if (doVel) {
-        String velUnit = dcoord.velocityUnit();
-        String doppler = MDoppler::showType(dcoord.velocityDoppler());
-        base = freqType + String(" ") + doppler + String(" velocity (") + velUnit + String(")");
+        std::string velUnit = dcoord.velocityUnit();
+        std::string doppler = MDoppler::showType(dcoord.velocityDoppler());
+        base = freqType + std::string(" ") + doppler + std::string(" velocity (") + velUnit + std::string(")");
       } else {
-        base = freqType + String(" ") + axisName + String(" (") + nativeUnit + String(")");
+        base = freqType + std::string(" ") + axisName + std::string(" (") + nativeUnit + std::string(")");
       }
     } else {
-      base = freqType + String(" ") + axisName + String(" (pixels)");
+      base = freqType + std::string(" ") + axisName + std::string(" (pixels)");
     }
     //
     if (!doAbs) {
-      base = String("Relative ") + base;
+      base = std::string("Relative ") + base;
     }
   } else if (ctype == Coordinate::STOKES) {
     base = axisName;
     if (doWorld) {
-      if (!doAbs) base = String("Relative ") + base;
+      if (!doAbs) base = std::string("Relative ") + base;
     } else {
-      if (!doAbs) base = String("Relative ") + base + String(" (") + nativeUnit + String(")");
+      if (!doAbs) base = std::string("Relative ") + base + std::string(" (") + nativeUnit + std::string(")");
     }
   } else {
-    base = axisName + String(" (") + nativeUnit + String(")");
-    if (!doAbs) base = String("Relative ") + base;
+    base = axisName + std::string(" (") + nativeUnit + std::string(")");
+    if (!doAbs) base = std::string("Relative ") + base;
   }
   return base;
 }

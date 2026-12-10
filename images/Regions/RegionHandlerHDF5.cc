@@ -32,6 +32,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 RegionHandlerHDF5::RegionHandlerHDF5(GetCallback* callback, void* objectPtr)
@@ -60,20 +62,20 @@ void RegionHandlerHDF5::setObjectPtr(void* objectPtr) { itsObjectPtr = objectPtr
 
 bool RegionHandlerHDF5::canDefineRegion() const { return true; }
 
-void RegionHandlerHDF5::setDefaultMask(const String& regionName) {
+void RegionHandlerHDF5::setDefaultMask(const std::string& regionName) {
   itsRecord.define("Image_defaultmask", regionName);
   itsChanged = true;
 }
 
-String RegionHandlerHDF5::getDefaultMask() const {
+std::string RegionHandlerHDF5::getDefaultMask() const {
   int field = itsRecord.fieldNumber("Image_defaultmask");
   if (field < 0) {
-    return String();
+    return std::string();
   }
   return itsRecord.asString(field);
 }
 
-bool RegionHandlerHDF5::defineRegion(const String& name, const ImageRegion& region,
+bool RegionHandlerHDF5::defineRegion(const std::string& name, const ImageRegion& region,
                                      RegionHandler::GroupType type, bool overwrite) {
   // First check if the region is already defined in "regions" or "masks".
   // If so, remove it if possible. Otherwise throw an exception.
@@ -90,7 +92,7 @@ bool RegionHandlerHDF5::defineRegion(const String& name, const ImageRegion& regi
   }
   // Okay, we can define the region now.
   // Define the "regions" or "masks" group when needed.
-  String groupName = "regions";
+  std::string groupName = "regions";
   if (type == RegionHandler::Masks) {
     groupName = "masks";
   }
@@ -103,11 +105,11 @@ bool RegionHandlerHDF5::defineRegion(const String& name, const ImageRegion& regi
   return true;
 }
 
-bool RegionHandlerHDF5::hasRegion(const String& name, RegionHandler::GroupType type) const {
+bool RegionHandlerHDF5::hasRegion(const std::string& name, RegionHandler::GroupType type) const {
   return (findRegionGroup(name, type, false) >= 0);
 }
 
-bool RegionHandlerHDF5::renameRegion(const String& newName, const String& oldName,
+bool RegionHandlerHDF5::renameRegion(const std::string& newName, const std::string& oldName,
                                      RegionHandler::GroupType type, bool overwrite) {
   // Check that the region exists.
   int oldGroupField = findRegionGroup(oldName, type, true);
@@ -152,7 +154,7 @@ bool RegionHandlerHDF5::renameRegion(const String& newName, const String& oldNam
   return true;
 }
 
-bool RegionHandlerHDF5::removeRegion(const String& name, RegionHandler::GroupType type,
+bool RegionHandlerHDF5::removeRegion(const std::string& name, RegionHandler::GroupType type,
                                      bool throwIfUnknown) {
   int groupField = findRegionGroup(name, type, throwIfUnknown);
   if (groupField >= 0) {
@@ -162,7 +164,7 @@ bool RegionHandlerHDF5::removeRegion(const String& name, RegionHandler::GroupTyp
     // We need to clone it to make it non-const.
     if (regPtr->isLCRegion()) {
       LCRegion* lcPtr = regPtr->asLCRegion().cloneRegion();
-      String msg;
+      std::string msg;
       bool error = false;
       try {
         lcPtr->handleDelete();
@@ -181,13 +183,13 @@ bool RegionHandlerHDF5::removeRegion(const String& name, RegionHandler::GroupTyp
   }
   // Clear the default mask name if that is the removed region.
   if (getDefaultMask() == name) {
-    setDefaultMask(String());
+    setDefaultMask(std::string());
   }
   itsChanged = true;
   return true;
 }
 
-Vector<String> RegionHandlerHDF5::regionNames(RegionHandler::GroupType type) const {
+Vector<std::string> RegionHandlerHDF5::regionNames(RegionHandler::GroupType type) const {
   unsigned int nreg = 0;
   unsigned int nmask = 0;
   const RecordDesc* regs = nullptr;
@@ -206,7 +208,7 @@ Vector<String> RegionHandlerHDF5::regionNames(RegionHandler::GroupType type) con
       nmask = masks->nfields();
     }
   }
-  Vector<String> names(nreg + nmask);
+  Vector<std::string> names(nreg + nmask);
   unsigned int i;
   for (i = 0; i < nreg; i++) {
     names(i) = regs->name(i);
@@ -217,7 +219,7 @@ Vector<String> RegionHandlerHDF5::regionNames(RegionHandler::GroupType type) con
   return names;
 }
 
-ImageRegion* RegionHandlerHDF5::getRegion(const String& name, RegionHandler::GroupType type,
+ImageRegion* RegionHandlerHDF5::getRegion(const std::string& name, RegionHandler::GroupType type,
                                           bool throwIfUnknown) const {
   int groupField = findRegionGroup(name, type, throwIfUnknown);
   if (groupField >= 0) {
@@ -230,7 +232,7 @@ ImageRegion* RegionHandlerHDF5::getRegion(const String& name, RegionHandler::Gro
   return nullptr;
 }
 
-int RegionHandlerHDF5::findRegionGroup(const String& regionName, RegionHandler::GroupType type,
+int RegionHandlerHDF5::findRegionGroup(const std::string& regionName, RegionHandler::GroupType type,
                                        bool throwIfUnknown) const {
   // Check if the region is defined in "regions" or "masks".
   // If so, return its groupName.
@@ -253,7 +255,7 @@ int RegionHandlerHDF5::findRegionGroup(const String& regionName, RegionHandler::
     }
   }
   if (throwIfUnknown) {
-    String typeName = "region/mask ";
+    std::string typeName = "region/mask ";
     if (type == RegionHandler::Regions) {
       typeName = "region ";
     } else if (type == RegionHandler::Masks) {
@@ -265,7 +267,7 @@ int RegionHandlerHDF5::findRegionGroup(const String& regionName, RegionHandler::
   return -1;
 }
 
-ImageRegion RegionHandlerHDF5::makeMask(const LatticeBase& lattice, const String& name) {
+ImageRegion RegionHandlerHDF5::makeMask(const LatticeBase& lattice, const std::string& name) {
   if (!lattice.isPaged()) {
     throw(
         AipsError("RegionHandlerHDF5::makeMask - "

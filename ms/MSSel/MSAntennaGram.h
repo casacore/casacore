@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/ms/MSSel/MSAntennaParse.h>  // routines used by bison actions
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -70,22 +72,22 @@ class TableExprNode;
 
 // Declare the bison parser (is implemented by bison command).
 // It returns a TaQL expression tree.
-TableExprNode msAntennaGramParseCommand(MSSelectableTable& msLike, const String& command,
+TableExprNode msAntennaGramParseCommand(MSSelectableTable& msLike, const std::string& command,
                                         Vector<int>& selectedAnts1, Vector<int>& selectedAnts2,
                                         Matrix<int>& selectedBaselines);
 TableExprNode msAntennaGramParseCommand(MSAntennaParse* thisParser, const TableExprNode& col1TEN,
-                                        const TableExprNode& col2TEN, const String& command,
+                                        const TableExprNode& col2TEN, const std::string& command,
                                         Vector<int>& selectedAnts1, Vector<int>& selectedAnts2,
                                         Matrix<int>& selectedBaselines);
 TableExprNode msAntennaGramParseCommand(Table& subTable, TableExprNode& col1TEN,
-                                        TableExprNode& col2TEN, const String& command,
+                                        TableExprNode& col2TEN, const std::string& command,
                                         Vector<int>& selectedAnts1, Vector<int>& selectedAnts2,
                                         Matrix<int>& selectedBaselines);
-TableExprNode msAntennaGramParseCommand(const MeasurementSet* ms, const String& command,
+TableExprNode msAntennaGramParseCommand(const MeasurementSet* ms, const std::string& command,
                                         Vector<int>& selectedAnt1, Vector<int>& selectedAnt2,
                                         Matrix<int>& selectedBaselines);
 
-TableExprNode baseMSAntennaGramParseCommand(MSAntennaParse* parser, const String& command,
+TableExprNode baseMSAntennaGramParseCommand(MSAntennaParse* parser, const std::string& command,
                                             Vector<int>& selectedAnts1, Vector<int>& selectedAnts2,
                                             Matrix<int>& selectedBaselines);
 // The yyerror function for the parser.

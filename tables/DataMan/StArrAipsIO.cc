@@ -35,6 +35,8 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/string.h>  // for memcpy
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 StManColumnArrayAipsIO::StManColumnArrayAipsIO(StManAipsIO* smptr, int dataType)
@@ -79,7 +81,7 @@ void StManColumnArrayAipsIO::getArrayV(rownr_t rownr, ArrayBase& arr) {
   bool deleteIt;
   void* data = arr.getVStorage(deleteIt);
   if (dtype() == TpString) {
-    objcopy(static_cast<String*>(data), static_cast<const String*>(getArrayPtr(rownr)), nrelem_p);
+    objcopy(static_cast<std::string*>(data), static_cast<const std::string*>(getArrayPtr(rownr)), nrelem_p);
   } else {
     memcpy(static_cast<char*>(data), static_cast<const char*>(getArrayPtr(rownr)),
            elemSize() * nrelem_p);
@@ -91,7 +93,7 @@ void StManColumnArrayAipsIO::putArrayV(rownr_t rownr, const ArrayBase& arr) {
   bool deleteIt;
   const void* data = arr.getVStorage(deleteIt);
   if (dtype() == TpString) {
-    objcopy(static_cast<String*>(getArrayPtr(rownr)), static_cast<const String*>(data), nrelem_p);
+    objcopy(static_cast<std::string*>(getArrayPtr(rownr)), static_cast<const std::string*>(data), nrelem_p);
   } else {
     memcpy(static_cast<char*>(getArrayPtr(rownr)), static_cast<const char*>(data),
            elemSize() * nrelem_p);
@@ -179,7 +181,7 @@ void StManColumnArrayAipsIO::putData(void* dp, unsigned int nrval, AipsIO& ios) 
       STMANCOLUMNARRAYAIPSIO_PUTDATA(DComplex)
       break;
     case TpString:
-      STMANCOLUMNARRAYAIPSIO_PUTDATA(String)
+      STMANCOLUMNARRAYAIPSIO_PUTDATA(std::string)
       break;
     default:
       throw DataManInvDT("StArrAipsIO::putData");
@@ -242,7 +244,7 @@ void StManColumnArrayAipsIO::getData(void* dp, unsigned int inx, unsigned int nr
       STMANCOLUMNARRAYAIPSIO_GETDATA(DComplex)
       break;
     case TpString:
-      STMANCOLUMNARRAYAIPSIO_GETDATA(String)
+      STMANCOLUMNARRAYAIPSIO_GETDATA(std::string)
       break;
     default:
       throw DataManInvDT("StArrAipsIO::getData");

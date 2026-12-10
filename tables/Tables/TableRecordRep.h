@@ -29,6 +29,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Containers/RecordRep.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -110,10 +112,10 @@ class TableRecordRep : public RecordRep {
   ~TableRecordRep();
 
   // Get the comment for this field.
-  const String& comment(int whichField) const;
+  const std::string& comment(int whichField) const;
 
   // Set the comment for this field.
-  void setComment(int whichField, const String& comment);
+  void setComment(int whichField, const std::string& comment);
 
   // Describes the current structure of this Record.
   const RecordDesc& description() const;
@@ -136,7 +138,7 @@ class TableRecordRep : public RecordRep {
   bool conform(const TableRecordRep& other) const;
 
   // Rename the given field.
-  void renameField(const String& newName, int whichField);
+  void renameField(const std::string& newName, int whichField);
 
   // Copy all data of the TableRecord.
   void copyData(const TableRecordRep& other);
@@ -144,8 +146,8 @@ class TableRecordRep : public RecordRep {
   // Add a field with the given name and value to the record.
   // The data type of the field is determined by the data type of the value.
   // <group>
-  void addField(const String& name, const TableRecord& value, RecordInterface::RecordType type);
-  void addField(const String& name, const Table& value, RecordInterface::RecordType type);
+  void addField(const std::string& name, const TableRecord& value, RecordInterface::RecordType type);
+  void addField(const std::string& name, const Table& value, RecordInterface::RecordType type);
   // </group>
 
   // Define a value for the given field.
@@ -169,7 +171,7 @@ class TableRecordRep : public RecordRep {
   void flushTables(bool fsync) const;
 
   // Rename the subtables with a path containing the old parent table name.
-  void renameTables(const String& newParentName, const String& oldParentName);
+  void renameTables(const std::string& newParentName, const std::string& oldParentName);
 
   // Are subtables used in other processes.
   bool areTablesMultiUsed() const;
@@ -200,7 +202,7 @@ class TableRecordRep : public RecordRep {
   // correct field.
   // <group>
   void* get_pointer(int whichField, DataType type) const;
-  void* get_pointer(int whichField, DataType type, const String& recordType) const;
+  void* get_pointer(int whichField, DataType type, const std::string& recordType) const;
   // </group>
 
   // Merge a field from another record into this record.
@@ -214,7 +216,7 @@ class TableRecordRep : public RecordRep {
   // Print the contents of the record.
   // Only the first <src>maxNrValues</src> of an array will be printed.
   // A value < 0 means the entire array.
-  void print(std::ostream&, int maxNrValues = 25, const String& indent = "") const;
+  void print(std::ostream&, int maxNrValues = 25, const std::string& indent = "") const;
 
  protected:
   // Utility function to avoid code duplication in the public member
@@ -222,10 +224,10 @@ class TableRecordRep : public RecordRep {
   void copy_other(const TableRecordRep& other);
 
   // Get the field number for a given name.
-  virtual int fieldNumber(const String& name) const;
+  virtual int fieldNumber(const std::string& name) const;
 
   // Add a field to the description.
-  virtual void addFieldToDesc(const String& name, DataType type, const IPosition& shape,
+  virtual void addFieldToDesc(const std::string& name, DataType type, const IPosition& shape,
                               bool fixedShape);
 
   // Remove a data field.
@@ -247,17 +249,17 @@ class TableRecordRep : public RecordRep {
   RecordDesc desc_p;
 };
 
-inline const String& TableRecordRep::comment(int whichField) const {
+inline const std::string& TableRecordRep::comment(int whichField) const {
   return desc_p.comment(whichField);
 }
 
-inline void TableRecordRep::setComment(int whichField, const String& comment) {
+inline void TableRecordRep::setComment(int whichField, const std::string& comment) {
   desc_p.setComment(whichField, comment);
 }
 
 inline const RecordDesc& TableRecordRep::description() const { return desc_p; }
 
-inline void TableRecordRep::renameField(const String& newName, int whichField) {
+inline void TableRecordRep::renameField(const std::string& newName, int whichField) {
   desc_p.renameField(newName, whichField);
 }
 

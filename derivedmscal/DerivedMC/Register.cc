@@ -30,6 +30,7 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <ostream>
 #include <sstream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -282,7 +283,7 @@ void HelpMsCalUDF::showFuncsSubtable(ostream& os) {
      << "    for the id-column the value in given column in given subtable" << endl;
 }
 
-UDFBase* HelpMsCalUDF::makeHELP(const String&) { return new HelpMsCalUDF(); }
+UDFBase* HelpMsCalUDF::makeHELP(const std::string&) { return new HelpMsCalUDF(); }
 
 void HelpMsCalUDF::setup(const Table&, const TaQLStyle&) {
   AlwaysAssert(operands().size() <= 1, AipsError);
@@ -297,9 +298,9 @@ void HelpMsCalUDF::setup(const Table&, const TaQLStyle&) {
   setConstant(true);
 }
 
-String HelpMsCalUDF::getString(const TableExprId& id) {
+std::string HelpMsCalUDF::getString(const TableExprId& id) {
   ostringstream os;
-  String type;
+  std::string type;
   if (operands().size() == 1) {
     type = operands()[0]->getString(id);
     ToLowerCaseInPlace(type);

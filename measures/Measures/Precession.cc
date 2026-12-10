@@ -29,6 +29,8 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/System/AipsrcValue.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -107,7 +109,7 @@ void Precession::copy(const Precession &other) {
 void Precession::initialize() {
   // Get the interpolation interval
   if (!Precession::myInterval_reg) {
-    myInterval_reg = AipsrcValue<double>::registerRC(String("measures.precession.d_interval"),
+    myInterval_reg = AipsrcValue<double>::registerRC(std::string("measures.precession.d_interval"),
                                                      Unit("d"), Unit("d"), Precession::INTV);
   }
 }

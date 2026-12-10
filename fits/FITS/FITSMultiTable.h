@@ -32,6 +32,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -65,7 +67,7 @@ class FITSMultiTable : public FITSTabular {
   // description, the second argument is a function to generate the
   // FITSTabular  If not specified, a generic FITSTable is assumed.
   // The returned pointer IS controlled by this object.
-  FITSMultiTable(const Vector<String> &fileNames, FITSTabular *(*tabMaker)(const String &) = 0);
+  FITSMultiTable(const Vector<std::string> &fileNames, FITSTabular *(*tabMaker)(const std::string &) = 0);
   ~FITSMultiTable();
 
   virtual bool isValid() const;
@@ -75,7 +77,7 @@ class FITSMultiTable : public FITSTabular {
   virtual const Record &displayFormats() const;
   virtual const Record &nulls() const;
 
-  virtual const String &name() const { return table_p->name(); }
+  virtual const std::string &name() const { return table_p->name(); }
 
   // Only returns true when all files are exhausted.
   virtual bool pastEnd() const;
@@ -85,7 +87,7 @@ class FITSMultiTable : public FITSTabular {
   virtual const Record &currentRow() const;
 
   // get the list of file names
-  const Vector<String> &fileNames() const { return file_names_p; }
+  const Vector<std::string> &fileNames() const { return file_names_p; }
 
   // Has the descriptor changed from when the file was opened
   virtual bool hasChanged() const { return hasChanged_p; }
@@ -101,12 +103,12 @@ class FITSMultiTable : public FITSTabular {
   // If verboseStatus is true, some status messages appear on cout.
   // If verboseErrors is true improperly named files names (not matching the above
   // pattern) are named on cerrt.
-  static Vector<String> filesInTimeRange(const String &directoryName, const Time &startTime,
+  static Vector<std::string> filesInTimeRange(const std::string &directoryName, const Time &startTime,
                                          const Time &endTime, bool verboseErrors = false,
                                          bool verboseStatus = false);
   // return the time as found in the given string using the form given above
   // There are no sanity checks in this subroutine
-  static Time timeFromFile(const String &fileName);
+  static Time timeFromFile(const std::string &fileName);
 
  private:
   // Undefined and inaccessible
@@ -116,14 +118,14 @@ class FITSMultiTable : public FITSTabular {
 
   FITSTabular *table_p;
 
-  Vector<String> file_names_p;
+  Vector<std::string> file_names_p;
   unsigned int nfiles_p;
   unsigned int which_file_p;
   bool hasChanged_p;
 
   Record row_p;
 
-  FITSTabular *defaultMaker(const String &fileName);
+  FITSTabular *defaultMaker(const std::string &fileName);
 };
 
 }  // namespace casacore

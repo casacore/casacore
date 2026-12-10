@@ -47,17 +47,19 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/tables/LogTables/NewFile.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <typename T>
 void ImageUtilities::addDegenerateAxes(LogIO& os, std::unique_ptr<ImageInterface<T>>& outImage,
-                                       const ImageInterface<T>& inImage, const String& outFile,
-                                       bool direction, bool spectral, const String& stokes,
+                                       const ImageInterface<T>& inImage, const std::string& outFile,
+                                       bool direction, bool spectral, const std::string& stokes,
                                        bool linear, bool tabular, bool overwrite, bool silent) {
   // Verify output file
   if (!overwrite && !outFile.empty()) {
     NewFile validfile;
-    String errmsg;
+    std::string errmsg;
     if (!validfile.valueOK(outFile, errmsg)) {
       ThrowCc(errmsg);
     }
@@ -88,7 +90,7 @@ void ImageUtilities::addDegenerateAxes(LogIO& os, std::unique_ptr<ImageInterface
 
   // Generate output masks
 
-  Vector<String> maskNames = inImage.regionNames(RegionHandler::Masks);
+  Vector<std::string> maskNames = inImage.regionNames(RegionHandler::Masks);
   const unsigned int nMasks = maskNames.nelements();
   if (nMasks > 0) {
     for (unsigned int i = 0; i < nMasks; i++) {
@@ -202,7 +204,7 @@ void ImageUtilities::bin(MaskedArray<T>& out, Coordinate& coordOut, const Masked
 
 template <typename T, typename U>
 void ImageUtilities::copyMask(ImageInterface<T>& out, const ImageInterface<U>& in,
-                              const String& maskOut, const String& maskIn,
+                              const std::string& maskOut, const std::string& maskIn,
                               const AxesSpecifier outSpec) {
   //
   // Because you can't write to the mask of a SubImage, we pass
@@ -229,7 +231,7 @@ void ImageUtilities::copyMask(ImageInterface<T>& out, const ImageInterface<U>& i
 }
 
 template <typename T>
-void ImageUtilities::openImage(ImageInterface<T>*& pImage, const String& fileName) {
+void ImageUtilities::openImage(ImageInterface<T>*& pImage, const std::string& fileName) {
   ThrowIf(fileName.empty(), "The image filename is empty");
   File file(fileName);
   ThrowIf(!file.exists(), "File '" + fileName + "' does not exist");
@@ -252,14 +254,14 @@ void ImageUtilities::openImage(ImageInterface<T>*& pImage, const String& fileNam
 }
 
 template <typename T>
-void ImageUtilities::openImage(std::unique_ptr<ImageInterface<T>>& image, const String& fileName) {
+void ImageUtilities::openImage(std::unique_ptr<ImageInterface<T>>& image, const std::string& fileName) {
   ImageInterface<T>* p = nullptr;
   ImageUtilities::openImage(p, fileName);
   image.reset(p);
 }
 
 template <typename T>
-std::shared_ptr<ImageInterface<T>> ImageUtilities::openImage(const String& fileName) {
+std::shared_ptr<ImageInterface<T>> ImageUtilities::openImage(const std::string& fileName) {
   ImageInterface<T>* p = nullptr;
   ImageUtilities::openImage(p, fileName);
   return std::shared_ptr<ImageInterface<T>>(p);

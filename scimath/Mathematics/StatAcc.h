@@ -27,6 +27,7 @@
 #define SCIMATH_STATACC_H
 
 #include <optional>
+#include <string>
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/BasicMath/Math.h>
@@ -38,7 +39,6 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // forward declarations:
 template <class T>
 class Block;
-class String;
 
 // <reviewed reviewer="" date="" tests="tStatAcc" demos="">
 
@@ -175,9 +175,9 @@ class StatAcc {
   // LineHeader gives a one-line explanation of the numbers.
   // List uses a separate line for each result (mean, max etc).
   // <group>
-  void printSummaryList(std::ostream&, const String& caption) const;
-  void printSummaryLine(std::ostream&, const String& caption) const;
-  void printSummaryLineHeader(std::ostream&, const String& caption) const;
+  void printSummaryList(std::ostream&, const std::string& caption) const;
+  void printSummaryLine(std::ostream&, const std::string& caption) const;
+  void printSummaryLineHeader(std::ostream&, const std::string& caption) const;
   // </group>
 
  private:

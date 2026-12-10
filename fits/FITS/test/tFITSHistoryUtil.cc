@@ -34,6 +34,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     // LogSink to use in testing here - use a memory log sink
@@ -44,7 +46,7 @@ int main() {
     message.message("This is another LogMessage stored in the sink to be transfered to FITS");
     logger.sink().post(message);
 
-    std::vector<String> history;
+    std::vector<std::string> history;
     bool aipsppFormat = true;
     unsigned int nstrings, nread;
     nstrings = nread = 0;
@@ -61,14 +63,14 @@ int main() {
     }
 
     // add some other other history, to a different group
-    std::vector<String> otherHistory(3);
+    std::vector<std::string> otherHistory(3);
     otherHistory[0] = "I like cats.";
     otherHistory[1] = "This is a longer history message to see how it handles that sort of thing.";
     otherHistory[2] = "This is part of the OTHER group.";
     FITSHistoryUtil::addHistoryGroup(kwl, otherHistory, otherHistory.size(), "OTHER");
 
     // and add some things without a group
-    std::vector<String> moreHistory(4);
+    std::vector<std::string> moreHistory(4);
     moreHistory[0] = "More history.";
     moreHistory[1] = "Still more history.";
     moreHistory[2] = "And still more history.";
@@ -77,8 +79,8 @@ int main() {
     FITSHistoryUtil::addHistoryGroup(kwl, moreHistory, moreHistory.size(), "");
 
     // now retrieve stuff from kwl
-    Vector<String> stringsOut;
-    String groupType;
+    Vector<std::string> stringsOut;
+    std::string groupType;
     unsigned int n;
     ConstFitsKeywordList ckwl(kwl);
     ckwl.first();

@@ -36,13 +36,15 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
 ScalarColumn<T>::ScalarColumn() : TableColumn() {}
 
 template <class T>
-ScalarColumn<T>::ScalarColumn(const Table& tab, const String& columnName)
+ScalarColumn<T>::ScalarColumn(const Table& tab, const std::string& columnName)
     : TableColumn(tab, columnName) {
   checkDataType();
 }

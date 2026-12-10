@@ -33,6 +33,8 @@
 #include <casacore/casa/stdlib.h>
 #include <casacore/casa/string.h>  // need things like strlen() and such
 
+#include <string>
+
 // # Forward declarations
 #include <casacore/casa/iosfwd.h>
 
@@ -113,8 +115,8 @@ class Param {
   Param();
 
   // normal constructor with optional value and help strings
-  Param(const String& key, const String& value, const String& help, const String& type,
-        const String& range, const String& unit);
+  Param(const std::string& key, const std::string& value, const std::string& help, const std::string& type,
+        const std::string& range, const std::string& unit);
 
   // copy constructor
   Param(const Param&);
@@ -151,37 +153,37 @@ class Param {
   Block<int> getIntArray(bool do_prompt = false) const;
 
   // get a String parameter value; prompt if switch is TRUE
-  const String& getString(bool do_prompt = false) const;
+  const std::string& getString(bool do_prompt = false) const;
 
-  // get a Block<String> parameter value; prompt if switch is TRUE
-  Block<String> getStringArray(bool do_prompt = false) const;
+  // get a Block<std::string> parameter value; prompt if switch is TRUE
+  Block<std::string> getStringArray(bool do_prompt = false) const;
 
   // get a Boolean parameter value; prompt if switch is TRUE
   bool getBool(bool do_prompt = false) const;
 
   // get parameter value as a string
-  const String& get() const { return value; }
+  const std::string& get() const { return value; }
 
   // get parameter help string
-  const String& getHelp() const { return help; }
+  const std::string& getHelp() const { return help; }
 
   // get parameter name
-  const String& getKey() const { return key; }
+  const std::string& getKey() const { return key; }
 
   // get the string `key = value' for the parameter
-  String keyVal() const { return key + "=" + value; }
+  std::string keyVal() const { return key + "=" + value; }
 
   // get the type of a parameter
-  const String& getType() const { return type; }
+  const std::string& getType() const { return type; }
 
   // get the valid range of a parameter
-  const String& getRange() const { return range; }
+  const std::string& getRange() const { return range; }
 
   // get the units of a parameter
-  const String& getUnit() const { return unit; }
+  const std::string& getUnit() const { return unit; }
 
   // set new parameter value; return FALSE if invalid value
-  bool put(const String& a_value);
+  bool put(const std::string& a_value);
 
   // set a parameter as a system parameter
   void setSystem(bool val) { system = val; }
@@ -197,22 +199,22 @@ class Param {
 
  private:
   // parameter name
-  String key;
+  std::string key;
 
   // parameter value
-  String value;
+  std::string value;
 
   // help string
-  String help;
+  std::string help;
 
   // type of parameter
-  String type;
+  std::string type;
 
   // range/validity/pre-check
-  String range;
+  std::string range;
 
   // optional unit associated with value
-  String unit;
+  std::string unit;
 
   // boolean data member which indicates the Param's key has a value.
   bool hasvalue;

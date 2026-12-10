@@ -30,13 +30,15 @@
 #include <casacore/tables/DataMan/VSCEngine.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
 VSCEngine<T>::VSCEngine() : sourceName_p("") {}
 
 template <class T>
-VSCEngine<T>::VSCEngine(const String& sourceColumnName) : sourceName_p(sourceColumnName) {}
+VSCEngine<T>::VSCEngine(const std::string& sourceColumnName) : sourceName_p(sourceColumnName) {}
 
 template <class T>
 VSCEngine<T>::VSCEngine(const VSCEngine<T>& that)
@@ -46,7 +48,7 @@ template <class T>
 VSCEngine<T>::~VSCEngine() {}
 
 template <class T>
-String VSCEngine<T>::dataManagerType() const {
+std::string VSCEngine<T>::dataManagerType() const {
   return dataTypeId() + "VSCEngine";
 }
 
@@ -57,7 +59,7 @@ bool VSCEngine<T>::isWritable() const {
 }
 
 template <class T>
-DataManagerColumn* VSCEngine<T>::makeScalarColumn(const String& columnName, int, const String&) {
+DataManagerColumn* VSCEngine<T>::makeScalarColumn(const std::string& columnName, int, const std::string&) {
   if (sourceName_p.empty()) {
     sourceName_p = columnName;
   } else {

@@ -31,6 +31,7 @@
 #include <casacore/tables/TaQL/ExprNodeRep.h>
 #include <casacore/tables/TaQL/TaQLJoin.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -72,7 +73,7 @@ class TableParseJoin {
   explicit TableParseJoin(TableParseQuery*);
 
   // Add a join table nr, name, or object to the container.
-  void addTable(int tabnr, const String& name, const Table& table, const String& shorthand,
+  void addTable(int tabnr, const std::string& name, const Table& table, const std::string& shorthand,
                 const std::vector<const Table*>& tempTables,
                 const std::vector<TableParseQuery*>& stack);
 

@@ -1,20 +1,21 @@
 #include <casacore/tables/TaQL/TableParseUtil.h>
 
+#include <string>
+
 #define BOOST_TEST_MODULE tables
 #define BOOST_TEST_DYN_LINK
 
 #include <boost/test/unit_test.hpp>
 
-using casacore::String;
 using casacore::Vector;
 using casacore::TableParseUtil::splitName;
 
 BOOST_AUTO_TEST_SUITE(table_parse_util)
 
 BOOST_AUTO_TEST_CASE(split_name) {
-  String short_hand;
-  String column_name;
-  casacore::Vector<String> field_names;
+  std::string short_hand;
+  std::string column_name;
+  casacore::Vector<std::string> field_names;
   constexpr bool kCheckError = true;
   constexpr bool kAllowNoKey = false;
   bool result;

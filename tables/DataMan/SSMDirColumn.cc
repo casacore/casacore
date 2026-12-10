@@ -28,6 +28,8 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Utilities/ValType.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SSMDirColumn::SSMDirColumn(SSMBase* aParent, int aDataType, unsigned int aColNr)
@@ -79,7 +81,7 @@ void SSMDirColumn::getArrayV(rownr_t aRowNr, ArrayBase& aDataPtr) {
     // Strings are stored indirectly.
     int buf[3];
     getRowValue(buf, aRowNr);
-    Array<String>& arr = static_cast<Array<String>&>(aDataPtr);
+    Array<std::string>& arr = static_cast<Array<std::string>&>(aDataPtr);
     itsSSMPtr->getStringHandler()->get(arr, buf[0], buf[1], buf[2], false);
   } else {
     // Other types can be handled directly.
@@ -114,7 +116,7 @@ void SSMDirColumn::putArrayV(rownr_t aRowNr, const ArrayBase& aDataPtr) {
     // Strings are stored indirectly.
     int buf[3];
     getRowValue(buf, aRowNr);
-    const Array<String>& arr = static_cast<const Array<String>&>(aDataPtr);
+    const Array<std::string>& arr = static_cast<const Array<std::string>&>(aDataPtr);
     itsSSMPtr->getStringHandler()->put(buf[0], buf[1], buf[2], arr, false);
     putValue(aRowNr, buf);
   } else {

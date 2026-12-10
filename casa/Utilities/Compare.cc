@@ -25,13 +25,15 @@
 
 #include <casacore/casa/Utilities/Compare.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 CompareNoCase::~CompareNoCase() {}
 
 int CompareNoCase::comp(const void* obj1, const void* obj2) const {
-  const String& v1 = *static_cast<const String*>(obj1);
-  const String& v2 = *static_cast<const String*>(obj2);
+  const std::string& v1 = *static_cast<const std::string*>(obj1);
+  const std::string& v2 = *static_cast<const std::string*>(obj2);
   return fcompare(v1, v2);
 }
 

@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -127,7 +129,7 @@ class Path {
   // When the name is empty, it is set to . (working directory).
   // It is not checked if the path name is valid.
   // Function isValid() can be used for that purpose.
-  Path(const String& pathName);
+  Path(const std::string& pathName);
 
   // Copy constructor, copy semantics.
   Path(const Path& that);
@@ -141,10 +143,10 @@ class Path {
   // Append a string to the path name.
   // When the current path does not end with a / and the string to append
   // does not start with a /, an intermediate / is also added.
-  void append(const String& string);
+  void append(const std::string& string);
 
   // Returns the string as given at construction.
-  const String& originalName() const;
+  const std::string& originalName() const;
 
   // Return a string giving the expanded pathname.
   // This means that the environment variables are expanded and the tilde
@@ -153,19 +155,19 @@ class Path {
   // An exception is thrown when converting a recursive environment
   // variable results in an endless loop (that is, more than 25
   // substitutions).
-  const String& expandedName() const;
+  const std::string& expandedName() const;
 
   // Return the string which giving the absolute pathname.
   // It is generated from the expanded pathname by adding
   // the working directory when needed.
-  const String& absoluteName() const;
+  const std::string& absoluteName() const;
 
   // Return the realpath which is the absolute pathname with possible
   // symlinks resolved. It also resolves //, /./, /../ and trailing /.
   // <br>The path must be an existing file or directory.
   // It uses the system's realpath function. In case it fails,
   // an exception is thrown.
-  String resolvedName() const;
+  std::string resolvedName() const;
 
   // Check if pathname is valid. This function checks for: double slashes,
   // non-printable characters, pathname length and filename lengths, this
@@ -186,7 +188,7 @@ class Path {
 
   // Return the basename of the path; this is only the name of the file.
   // It takes it from the expanded path name.
-  String baseName() const;
+  std::string baseName() const;
 
   // Return the dirname of the path; this is the directory where the
   // filename is found. It takes it from the expanded path name.
@@ -200,7 +202,7 @@ class Path {
   //     Path tmpPath (myPath.absoluteName());
   //     String absDir (tmpPath.dirName());
   // </srcblock>
-  String dirName() const;
+  std::string dirName() const;
 
   // Strip otherName from this name. If stripped, the result gets a
   // leading ././
@@ -211,23 +213,23 @@ class Path {
   // This is used by RefTable and TableKeyword to ensure that the
   // name of a subtable or referenced table is always relative to
   // the main table.
-  static String stripDirectory(const String& name, const String& otherName);
+  static std::string stripDirectory(const std::string& name, const std::string& otherName);
 
   // If the name starts with ././ add otherName to it.
   // If the name ends with /. strip name from otherName and return the
   // remainder.
   // If the name starts with ./ add the directory of otherName to it.
   // It is the opposite of stripDirectory.
-  static String addDirectory(const String& name, const String& otherName);
+  static std::string addDirectory(const std::string& name, const std::string& otherName);
 
  private:
   // Strings to describe the pathname in three different ways.
-  String itsOriginalPathName;
+  std::string itsOriginalPathName;
   // These variables are pointer to strings because the functions which use
   // these variables are const functions. This means that they would not be
   // able to modify the string, now they can.
-  mutable String itsAbsolutePathName;
-  mutable String itsExpandedPathName;
+  mutable std::string itsAbsolutePathName;
+  mutable std::string itsExpandedPathName;
 
   // Define the maximum number of bytes in a pathname
   // This definition does not use Posix values.
@@ -238,22 +240,22 @@ class Path {
 
   // This function is used by expandedName to replace the tilde and to
   // expand the environment variables
-  String expandName(const String& inString) const;
+  std::string expandName(const std::string& inString) const;
 
   // This function is used by absoluteName to make a name absolute,
   // this means that the name is described from the root
-  String makeAbsoluteName(const String& inString) const;
+  std::string makeAbsoluteName(const std::string& inString) const;
 
   // Remove . and .. from the path name.
   // Also multiple slashes are replaced by a single.
-  String removeDots(const String& inString) const;
+  std::string removeDots(const std::string& inString) const;
 
   // This function is used by expandName and absoluteName. It sets the
   // integer "count" on the next slash or on the end of a string
-  void getNextName(const String& inString, unsigned int& count) const;
+  void getNextName(const std::string& inString, unsigned int& count) const;
 };
 
-inline const String& Path::originalName() const { return itsOriginalPathName; }
+inline const std::string& Path::originalName() const { return itsOriginalPathName; }
 
 }  // namespace casacore
 

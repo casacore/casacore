@@ -33,10 +33,12 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     int polint;
-    String polstr;
+    std::string polstr;
 
     polint = 5;
     cout << "polint = " << polint << ", Stokes::type(polint) = " << Stokes::type(polint)
@@ -95,7 +97,7 @@ int main() {
              << Stokes::fromFITSValue(Stokes::FITSValue(Stokes::type(i))) << endl;
       }
     }
-    Vector<String> allNames = Stokes::allNames();
+    Vector<std::string> allNames = Stokes::allNames();
     cout << "All names: ";
     for (unsigned int i = 0; i < allNames.size(); i++) {
       cout << allNames[i] << " ";

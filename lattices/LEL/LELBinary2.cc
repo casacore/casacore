@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LELBinaryBool::LELBinaryBool(const LELBinaryEnums::Operation op,
@@ -229,7 +231,7 @@ bool LELBinaryBool::prepareScalarExpr() {
   return (nrinv == 2);
 }
 
-String LELBinaryBool::className() const { return String("LELBinaryBool"); }
+std::string LELBinaryBool::className() const { return std::string("LELBinaryBool"); }
 
 bool LELBinaryBool::lock(FileLocker::LockType type, unsigned int nattempts) {
   if (!pLeftExpr_p->lock(type, nattempts)) {

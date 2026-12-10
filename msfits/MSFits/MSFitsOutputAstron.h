@@ -30,10 +30,11 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class FitsOutput;
 class MeasurementSet;
 class Table;
@@ -52,7 +53,7 @@ class MSFitsOutputAstron {
   // <br>If asMultiSource=True a multi-source UVFits file is written.
   // <br>If combineSpw=True, all spectral-windows of a frequency group
   // are combined.
-  static bool writeFitsFile(const String& fitsfile, const MeasurementSet& ms, const String& column,
+  static bool writeFitsFile(const std::string& fitsfile, const MeasurementSet& ms, const std::string& column,
                             int startchan = -1, int nchan = -1, int stepchan = -1,
                             bool writeSysCal = false, bool asMultiSource = false,
                             bool combineSpw = false, bool writeStation = false,
@@ -61,8 +62,8 @@ class MSFitsOutputAstron {
  private:
   // Write the main table.
   static FitsOutput* writeMain(int& refPixelFreq, double& refFreq, double& refFreq1, double& chanbw,
-                               const String& outFITSFile, const MeasurementSet& rawms,
-                               const String& column, const Block<int>& spwidMap, int nrspw,
+                               const std::string& outFITSFile, const MeasurementSet& rawms,
+                               const std::string& column, const Block<int>& spwidMap, int nrspw,
                                int startchan, int nchan, int stepchan, const Block<int>& fieldidMap,
                                bool asMultiSource, bool combineSpw);
 

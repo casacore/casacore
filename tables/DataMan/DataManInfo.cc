@@ -34,29 +34,30 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <map>
 #include <set>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 void DataManInfo::removeHypercolumns(TableDesc& tabDesc) {
-  tabDesc.adjustHypercolumns(std::map<String, String>());
+  tabDesc.adjustHypercolumns(std::map<std::string, std::string>());
 }
 
 void DataManInfo::adjustDesc(TableDesc& tdesc, const Record& dminfo) {
   // Find out the columns and data manager groups of the fields.
-  std::map<String, String> dmTypeMap;
-  std::map<String, String> dmGroupMap;
+  std::map<std::string, std::string> dmTypeMap;
+  std::map<std::string, std::string> dmGroupMap;
   for (unsigned int i = 0; i < dminfo.nfields(); i++) {
     const Record& sub = dminfo.asRecord(i);
     if (sub.isDefined("COLUMNS")) {
-      String dmType = "";
-      String dmGroup = "";
+      std::string dmType = "";
+      std::string dmGroup = "";
       if (sub.isDefined("TYPE")) {
         dmType = sub.asString("TYPE");
       }
       if (sub.isDefined("NAME")) {
         dmGroup = sub.asString("NAME");
       }
-      Vector<String> cols = sub.asArrayString("COLUMNS");
+      Vector<std::string> cols = sub.asArrayString("COLUMNS");
       for (unsigned int j = 0; j < cols.nelements(); j++) {
         dmTypeMap.insert(std::make_pair(cols[j], dmType));
         dmGroupMap.insert(std::make_pair(cols[j], dmGroup));
@@ -70,17 +71,17 @@ void DataManInfo::adjustDesc(TableDesc& tdesc, const Record& dminfo) {
   // Change data manager type and group as needed.
   for (unsigned int i = 0; i < tdesc.ncolumn(); i++) {
     ColumnDesc& cdesc = tdesc.rwColumnDesc(i);
-    const String& name = cdesc.name();
-    std::map<String, String>::iterator iter1 = dmTypeMap.find(name);
+    const std::string& name = cdesc.name();
+    std::map<std::string, std::string>::iterator iter1 = dmTypeMap.find(name);
     if (iter1 != dmTypeMap.end()) {
-      String v = iter1->second;
+      std::string v = iter1->second;
       if (!v.empty()) {
         cdesc.dataManagerType() = v;
       }
     }
-    std::map<String, String>::iterator iter2 = dmGroupMap.find(name);
+    std::map<std::string, std::string>::iterator iter2 = dmGroupMap.find(name);
     if (iter2 != dmTypeMap.end()) {
-      String v = iter2->second;
+      std::string v = iter2->second;
       if (!v.empty()) {
         cdesc.dataManagerGroup() = v;
       }
@@ -88,9 +89,9 @@ void DataManInfo::adjustDesc(TableDesc& tdesc, const Record& dminfo) {
   }
   // Remove hypercolumn definitions which are different from
   // data manager group in the column descriptions.
-  Vector<String> hcNames = tdesc.hypercolumnNames();
+  Vector<std::string> hcNames = tdesc.hypercolumnNames();
   for (unsigned int i = 0; i < hcNames.nelements(); i++) {
-    Vector<String> dataNames, coordNames, idNames;
+    Vector<std::string> dataNames, coordNames, idNames;
     tdesc.hypercolumnDesc(hcNames[i], dataNames, coordNames, idNames);
     bool same = true;
     for (unsigned int j = 0; j < dataNames.nelements(); j++) {
@@ -125,12 +126,12 @@ void DataManInfo::adjustDesc(TableDesc& tdesc, const Record& dminfo) {
 }
 
 void DataManInfo::adjustTSM(TableDesc& tabDesc, Record& dminfo) {
-  Vector<String> dataNames, coordNames, idNames;
+  Vector<std::string> dataNames, coordNames, idNames;
   // Keep track of hypercolumns to be changed.
-  Vector<String> hcChange;
+  Vector<std::string> hcChange;
   unsigned int nrhc = 0;
   // Loop through all hypercolumn descriptions.
-  Vector<String> hcNames = tabDesc.hypercolumnNames();
+  Vector<std::string> hcNames = tabDesc.hypercolumnNames();
   for (unsigned int i = 0; i < hcNames.nelements(); i++) {
     // Find the hypercolumn in the dminfo.
     // If found, adjust if needed.
@@ -150,8 +151,8 @@ void DataManInfo::adjustTSM(TableDesc& tabDesc, Record& dminfo) {
             hcChange.resize(nrhc + 1, true);
             hcChange(nrhc++) = hcNames(i);
             // Keep the dminfo columns which are not an ID column.
-            Vector<String> colNames = rec.asArrayString("COLUMNS");
-            Vector<String> colsout(colNames.nelements());
+            Vector<std::string> colNames = rec.asArrayString("COLUMNS");
+            Vector<std::string> colsout(colNames.nelements());
             unsigned int nrout = 0;
             for (unsigned int k = 0; k < colNames.nelements(); k++) {
               bool found = false;
@@ -178,13 +179,13 @@ void DataManInfo::adjustTSM(TableDesc& tabDesc, Record& dminfo) {
   }
 }
 
-Record DataManInfo::adjustStMan(const Record& dminfo, const String& dmType, bool replaceMSM) {
+Record DataManInfo::adjustStMan(const Record& dminfo, const std::string& dmType, bool replaceMSM) {
   Record newdm;
   for (unsigned int j = 0; j < dminfo.nfields(); j++) {
     Record rec = dminfo.subRecord(j);
     // Get the data manager name and create an object for it.
-    String exName = rec.asString("NAME");
-    String exType = rec.asString("TYPE");
+    std::string exName = rec.asString("NAME");
+    std::string exType = rec.asString("TYPE");
     DataManager* dmptr = DataManager::getCtor(exType)(exName, Record());
     if ((dmptr->isStorageManager() && !(dmptr->canAddRow() || dmptr->isRegular())) ||
         (replaceMSM && exType == "MemoryStMan")) {
@@ -202,15 +203,15 @@ void DataManInfo::mergeInfo(Record& dminfo1, const Record& dminfo2) {
   // See for each new data manager what to do.
   for (unsigned int i2 = 0; i2 < dminfo2.nfields(); ++i2) {
     Record dm2 = dminfo2.subRecord(i2);
-    String type2(dm2.isDefined("TYPE") ? dm2.asString("TYPE") : String());
-    String name2(dm2.isDefined("NAME") ? dm2.asString("NAME") : String());
+    std::string type2(dm2.isDefined("TYPE") ? dm2.asString("TYPE") : std::string());
+    std::string name2(dm2.isDefined("NAME") ? dm2.asString("NAME") : std::string());
     // Add the data manager to the first, but overwrite if already there.
     unsigned int dmindex1 = dminfo1.nfields();
     for (unsigned int i1 = 0; i1 < dminfo1.nfields(); ++i1) {
       const Record& dm1 = dminfo1.subRecord(i1);
       // An empty or undefined type/name means use the other.
-      String type1(dm1.isDefined("TYPE") ? dm1.asString("TYPE") : String());
-      String name1(dm1.isDefined("NAME") ? dm1.asString("NAME") : String());
+      std::string type1(dm1.isDefined("TYPE") ? dm1.asString("TYPE") : std::string());
+      std::string name1(dm1.isDefined("NAME") ? dm1.asString("NAME") : std::string());
       if (type1.empty()) {
         type1 = type2;
       } else if (type2.empty()) {
@@ -238,7 +239,7 @@ void DataManInfo::mergeInfo(Record& dminfo1, const Record& dminfo2) {
 
 void DataManInfo::mergeColumns(Record& dminfo, unsigned int dmindex, Record& dm) {
   // Get the columns given in the new dm.
-  Vector<String> cols;
+  Vector<std::string> cols;
   if (dm.isDefined("COLUMNS")) {
     cols.reference(dm.asArrayString("COLUMNS"));
   }
@@ -247,9 +248,9 @@ void DataManInfo::mergeColumns(Record& dminfo, unsigned int dmindex, Record& dm)
     for (unsigned int i = 0; i < dminfo.nfields(); ++i) {
       Record dm2 = dminfo.subRecord(i);
       if (dm2.isDefined("COLUMNS")) {
-        Vector<String> cols2(dm2.asArrayString("COLUMNS"));
+        Vector<std::string> cols2(dm2.asArrayString("COLUMNS"));
         if (!cols2.empty()) {
-          std::vector<String> colsnew;
+          std::vector<std::string> colsnew;
           // Keep columns not equal to a column in the new dm.
           for (auto col2 : cols2) {
             if (std::find(cols.begin(), cols.end(), col2) == cols.end()) {
@@ -259,13 +260,13 @@ void DataManInfo::mergeColumns(Record& dminfo, unsigned int dmindex, Record& dm)
           if (i != dmindex) {
             // dm is not the new one, so update the COLUMNS in it (if changed).
             if (colsnew.size() != cols2.size()) {
-              dm2.define("COLUMNS", Vector<String>(colsnew));
+              dm2.define("COLUMNS", Vector<std::string>(colsnew));
               dminfo.defineRecord(i, dm2);
             }
           } else {
             // dm is the new one. So add its columns and redefine them.
             colsnew.insert(colsnew.end(), cols.begin(), cols.end());
-            dm.define("COLUMNS", Vector<String>(colsnew));
+            dm.define("COLUMNS", Vector<std::string>(colsnew));
           }
         }
       }
@@ -277,22 +278,22 @@ Record DataManInfo::finalizeMerge(const TableDesc& desc, const Record& dminfo) {
   // Make a map of the data managers in the dminfo record, so possible
   // specifications can be used.
   // Also make a map of column to dminfo index.
-  std::map<std::pair<String, String>, unsigned int> dmMap;
-  std::map<String, unsigned int> colMap;
+  std::map<std::pair<std::string, std::string>, unsigned int> dmMap;
+  std::map<std::string, unsigned int> colMap;
   for (unsigned int i = 0; i < dminfo.nfields(); ++i) {
     const Record& dm = dminfo.subRecord(i);
-    String type;
+    std::string type;
     if (dm.isDefined("TYPE")) {
       type = dm.asString("TYPE");
     }
     if (!type.empty()) {
-      String name;
+      std::string name;
       if (dm.isDefined("NAME")) {
         name = dm.asString("NAME");
       }
       dmMap[std::make_pair(type, name)] = i;
       if (dm.isDefined("COLUMNS")) {
-        Vector<String> cols(dm.asArrayString("COLUMNS"));
+        Vector<std::string> cols(dm.asArrayString("COLUMNS"));
         for (auto col : cols) {
           colMap[col] = i;
         }
@@ -301,13 +302,13 @@ Record DataManInfo::finalizeMerge(const TableDesc& desc, const Record& dminfo) {
   }
   // Find out which columns share the same data manager by making a map
   // of data manager type/name to columns in the Table Description.
-  std::map<std::pair<String, String>, std::vector<String>> descMap;
+  std::map<std::pair<std::string, std::string>, std::vector<std::string>> descMap;
   for (unsigned int i = 0; i < desc.ncolumn(); ++i) {
     const ColumnDesc& cd = desc[i];
     // Take the data manager type and name from dminfo if defined there.
     // Use type StandardStMan if none is given.
-    String type = cd.dataManagerType();
-    String name = cd.dataManagerGroup();
+    std::string type = cd.dataManagerType();
+    std::string name = cd.dataManagerGroup();
     auto iter = colMap.find(cd.name());
     if (iter != colMap.end()) {
       // The column is defined in dminfo; get name and type.
@@ -329,8 +330,8 @@ Record DataManInfo::finalizeMerge(const TableDesc& desc, const Record& dminfo) {
   // Use dm parameters if found.
   Record newdm;
   for (auto desc : descMap) {
-    String type = desc.first.first;
-    String name = desc.first.second;
+    std::string type = desc.first.first;
+    std::string name = desc.first.second;
     Record dm;
     // Try to find this type/name in the dminfo map to copy its specs.
     // Define the columns.
@@ -338,7 +339,7 @@ Record DataManInfo::finalizeMerge(const TableDesc& desc, const Record& dminfo) {
     if (iter != dmMap.end()) {
       dm = dminfo.subRecord(iter->second);
     }
-    dm.define("COLUMNS", Vector<String>(desc.second));
+    dm.define("COLUMNS", Vector<std::string>(desc.second));
     // Use the first column name one for a dm entry without a name.
     if (name.empty()) {
       name = desc.second[0];
@@ -357,12 +358,12 @@ void DataManInfo::makeUniqueNames(Record& dminfo) {
   // First set empty names to the name of the first column.
   for (unsigned int i = 0; i < dminfo.nfields(); ++i) {
     Record& dm = dminfo.rwSubRecord(i);
-    String origName(dm.isDefined("NAME") ? dm.asString("NAME") : String());
-    String name(origName);
+    std::string origName(dm.isDefined("NAME") ? dm.asString("NAME") : std::string());
+    std::string name(origName);
     if (name.empty()) {
       name = "DM";  // use default DM in case no columns are defined
       if (dm.isDefined("COLUMNS")) {
-        Vector<String> cols(dm.asArrayString("COLUMNS"));
+        Vector<std::string> cols(dm.asArrayString("COLUMNS"));
         if (!cols.empty()) {
           name = cols[0];
         }
@@ -372,22 +373,22 @@ void DataManInfo::makeUniqueNames(Record& dminfo) {
   }
   // Now make the names unique if needed.
   // The first instance is kept as is, others get suffix _1, _2, etc.
-  std::set<String> firstNames;
+  std::set<std::string> firstNames;
   for (unsigned int i = 0; i < dminfo.nfields(); ++i) {
     Record& dm = dminfo.rwSubRecord(i);
-    String name = dm.asString("NAME");
+    std::string name = dm.asString("NAME");
     // The first instance of this name is kept as is.
     auto result = firstNames.insert(name);
     if (!result.second) {
       // Not first instance of name; make it unique by adding the suffix.
-      String newName = uniqueName(dminfo, name, i);
+      std::string newName = uniqueName(dminfo, name, i);
       dm.define("NAME", newName);
     }
   }
 }
 
-String DataManInfo::uniqueName(const Record& dminfo, const String& name, int excludeField) {
-  String newName = name;
+std::string DataManInfo::uniqueName(const Record& dminfo, const std::string& name, int excludeField) {
+  std::string newName = name;
   unsigned int suffix = 0;
   bool unique = false;
   while (!unique) {
@@ -412,9 +413,9 @@ void DataManInfo::adaptNames(Record& dminfo, const Table& tab) {
   for (unsigned int i = 0; i < dminfo.nfields(); ++i) {
     Record& subinfo = dminfo.rwSubRecord(i);
     if (subinfo.isDefined("NAME") && subinfo.isDefined("COLUMNS")) {
-      Vector<String> cols(subinfo.asArrayString("COLUMNS"));
+      Vector<std::string> cols(subinfo.asArrayString("COLUMNS"));
       if (!cols.empty()) {
-        String name = subinfo.asString(i);
+        std::string name = subinfo.asString(i);
         for (unsigned int j = 0; j < dmtab.nfields(); ++j) {
           const Record& subtab = dmtab.subRecord(j);
           if (subtab.isDefined("NAME") && subtab.asString("NAME") == name) {
@@ -427,23 +428,23 @@ void DataManInfo::adaptNames(Record& dminfo, const Table& tab) {
   }
 }
 
-Vector<String> DataManInfo::removeDminfoColumns(Record& dminfo, const Vector<String>& columns,
+Vector<std::string> DataManInfo::removeDminfoColumns(Record& dminfo, const Vector<std::string>& columns,
                                                 const std::string& keepType) {
   Record newdm;
   // Find the given columns and remove them.
   // Keep track which columns are removed.
-  Vector<String> remCols(columns.size());
+  Vector<std::string> remCols(columns.size());
   unsigned int ncols = 0;
   unsigned int newdm_index = 0;
   for (unsigned int dminfo_index = 0; dminfo_index < dminfo.nfields(); dminfo_index++) {
     Record rec = dminfo.subRecord(dminfo_index);
-    Vector<String> dmcols(rec.asArrayString("COLUMNS"));
+    Vector<std::string> dmcols(rec.asArrayString("COLUMNS"));
     unsigned int ndmcol = dmcols.size();
-    const String& dmtype = rec.asString("TYPE");
+    const std::string& dmtype = rec.asString("TYPE");
     if (keepType.empty() || dmtype.substr(0, keepType.size()) != keepType) {
       // This dmtype does not need to be kept, so columns can be removed.
       for (unsigned int columns_index = 0; columns_index < columns.size(); ++columns_index) {
-        const String& col = columns[columns_index];
+        const std::string& col = columns[columns_index];
         for (unsigned int dmcol_index = 0; dmcol_index < ndmcol; ++dmcol_index) {
           if (col == dmcols[dmcol_index]) {
             // Column name matches, so remove it.
@@ -472,10 +473,10 @@ Vector<String> DataManInfo::removeDminfoColumns(Record& dminfo, const Vector<Str
   return remCols;
 }
 
-void DataManInfo::setTiledStMan(Record& dminfo, const Vector<String>& columns, const String& dmType,
-                                const String& dmName, const IPosition& defaultTileShape) {
+void DataManInfo::setTiledStMan(Record& dminfo, const Vector<std::string>& columns, const std::string& dmType,
+                                const std::string& dmName, const IPosition& defaultTileShape) {
   // Remove the columns.
-  Vector<String> remCols(removeDminfoColumns(dminfo, columns, "Tiled"));
+  Vector<std::string> remCols(removeDminfoColumns(dminfo, columns, "Tiled"));
   // Add removed columns with a TiledStMan.
   if (remCols.size() > 0) {
     Record dm;
@@ -495,7 +496,7 @@ void DataManInfo::showDataManStats(const Table& tab, std::ostream& os) {
   // Not all of them might have a name, so use the first column in
   // each of them to construct the Accessor object.
   for (unsigned int i = 0; i < dmInfo.nfields(); ++i) {
-    String col = dmInfo.subRecord(i).asArrayString("COLUMNS").data()[0];
+    std::string col = dmInfo.subRecord(i).asArrayString("COLUMNS").data()[0];
     RODataManAccessor acc(tab, col, true);
     os << "  Statistics for column " << col << " e.a.: ";
     int64_t pos = os.tellp();

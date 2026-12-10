@@ -37,6 +37,8 @@
 #include <casacore/casa/fstream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary> Test program for the ReadAsciiTable functions </summary>
 
 // This program tests the functions in ReadAsciiTable.h.
@@ -45,21 +47,21 @@
 // The results are written to stdout. The script executing this program,
 // compares the results with the reference output file.
 
-void a(const String& dir);
-void aa(const String& dir);
-void ab(const String& dir);
-void a1(const String& dir, const String& commentMarker, int firstLine, int lastLine);
-void a2(const String& dir, const String& commentMarker, int firstLine, int lastLine);
-void b(const String& dir, const String& suffix, char separator, const String& commentMarker,
+void a(const std::string& dir);
+void aa(const std::string& dir);
+void ab(const std::string& dir);
+void a1(const std::string& dir, const std::string& commentMarker, int firstLine, int lastLine);
+void a2(const std::string& dir, const std::string& commentMarker, int firstLine, int lastLine);
+void b(const std::string& dir, const std::string& suffix, char separator, const std::string& commentMarker,
        int firstLine, int lastLine);
-void b1(const String& dir);
-void b2(const String& dir);
-void b3(const String& dir, const IPosition& autoShape);
+void b1(const std::string& dir);
+void b2(const std::string& dir);
+void b3(const std::string& dir, const IPosition& autoShape);
 void erroneous();
 
 int main(int argc, const char* argv[]) {
   try {
-    String dir;
+    std::string dir;
     if (argc > 1) {
       dir = argv[1];
     }
@@ -96,9 +98,9 @@ int main(int argc, const char* argv[]) {
   return 0;  // exit with success status
 }
 
-void a(const String& dir) {
+void a(const std::string& dir) {
   cout << ">>>" << endl;
-  String formStr =
+  std::string formStr =
       readAsciiTable(dir + "tReadAsciiTable.in_tab", "", "tReadAsciiTable_tmp.data_tab");
   cout << "<<<" << endl;
   cout << "Input format: [" << formStr << ']' << endl;
@@ -110,7 +112,7 @@ void a(const String& dir) {
   ScalarColumn<double> cold(tab, "COLD");
   ScalarColumn<Complex> colx(tab, "COLX");
   ScalarColumn<Complex> colz(tab, "COLZ");
-  ScalarColumn<String> cols(tab, "COLS");
+  ScalarColumn<std::string> cols(tab, "COLS");
   ScalarColumn<double> colra(tab, "COLRA");
   ScalarColumn<double> coldec(tab, "COLDEC");
   for (unsigned int i = 0; i < tab.nrow(); i++) {
@@ -119,9 +121,9 @@ void a(const String& dir) {
   }
 }
 
-void aa(const String& dir) {
+void aa(const std::string& dir) {
   cout << ">>>" << endl;
-  String formStr;
+  std::string formStr;
   Table tab = readAsciiTable(formStr, Table::Plain, dir + "tReadAsciiTable.in_tab", "",
                              "tReadAsciiTable_tmp.data_tab1");
   AlwaysAssertExit(tab.tableType() == Table::Plain);
@@ -134,7 +136,7 @@ void aa(const String& dir) {
   ScalarColumn<double> cold(tab, "COLD");
   ScalarColumn<Complex> colx(tab, "COLX");
   ScalarColumn<Complex> colz(tab, "COLZ");
-  ScalarColumn<String> cols(tab, "COLS");
+  ScalarColumn<std::string> cols(tab, "COLS");
   ScalarColumn<double> colra(tab, "COLRA");
   ScalarColumn<double> coldec(tab, "COLDEC");
   for (unsigned int i = 0; i < tab.nrow(); i++) {
@@ -143,9 +145,9 @@ void aa(const String& dir) {
   }
 }
 
-void ab(const String& dir) {
+void ab(const std::string& dir) {
   cout << ">>>" << endl;
-  String formStr;
+  std::string formStr;
   Table tab = readAsciiTable(formStr, Table::Memory, dir + "tReadAsciiTable.in_tab", "", "");
   AlwaysAssertExit(tab.tableType() == Table::Memory);
   cout << "<<<" << endl;
@@ -157,7 +159,7 @@ void ab(const String& dir) {
   ScalarColumn<double> cold(tab, "COLD");
   ScalarColumn<Complex> colx(tab, "COLX");
   ScalarColumn<Complex> colz(tab, "COLZ");
-  ScalarColumn<String> cols(tab, "COLS");
+  ScalarColumn<std::string> cols(tab, "COLS");
   ScalarColumn<double> colra(tab, "COLRA");
   ScalarColumn<double> coldec(tab, "COLDEC");
   for (unsigned int i = 0; i < tab.nrow(); i++) {
@@ -166,9 +168,9 @@ void ab(const String& dir) {
   }
 }
 
-void a1(const String& dir, const String& commentMarker, int firstLine, int lastLine) {
+void a1(const std::string& dir, const std::string& commentMarker, int firstLine, int lastLine) {
   cout << ">>>" << endl;
-  String formStr =
+  std::string formStr =
       readAsciiTable(dir + "tReadAsciiTable.in_tah", "", "tReadAsciiTable_tmp.data_tah", true, ' ',
                      commentMarker, firstLine, lastLine);
   cout << "<<<" << endl;
@@ -183,17 +185,17 @@ void a1(const String& dir, const String& commentMarker, int firstLine, int lastL
   ScalarColumn<double> col5(tab, "Column5");
   ScalarColumn<double> col6(tab, "Column6");
   ScalarColumn<double> col7(tab, "Column7");
-  ScalarColumn<String> col8(tab, "Column8");
+  ScalarColumn<std::string> col8(tab, "Column8");
   for (unsigned int i = 0; i < tab.nrow(); i++) {
     cout << col1(i) << " " << col2(i) << " " << col3(i) << " " << col4(i) << " " << col5(i) << " "
          << col6(i) << " " << col7(i) << " " << col8(i) << endl;
   }
 }
 
-void a2(const String& dir, const String& commentMarker, int firstLine, int lastLine) {
+void a2(const std::string& dir, const std::string& commentMarker, int firstLine, int lastLine) {
   cout << ">>>" << endl;
-  Vector<String> names(7);
-  Vector<String> types(7);
+  Vector<std::string> names(7);
+  Vector<std::string> types(7);
   names[0] = "COLI";
   names[1] = "COLF";
   names[2] = "COLD";
@@ -208,7 +210,7 @@ void a2(const String& dir, const String& commentMarker, int firstLine, int lastL
   types[4] = "R";
   types[5] = "D";
   types[6] = "A";
-  String formStr =
+  std::string formStr =
       readAsciiTable(dir + "tReadAsciiTable.in_tah", "", "tReadAsciiTable_tmp.data_tah", names,
                      types, ' ', commentMarker, firstLine, lastLine);
   cout << "<<<" << endl;
@@ -222,17 +224,17 @@ void a2(const String& dir, const String& commentMarker, int firstLine, int lastL
   ScalarColumn<Complex> colx(tab, "COLX");
   ScalarColumn<float> colz1(tab, "COLZ1");
   ScalarColumn<double> colz2(tab, "COLZ2");
-  ScalarColumn<String> cols(tab, "COLS");
+  ScalarColumn<std::string> cols(tab, "COLS");
   for (unsigned int i = 0; i < tab.nrow(); i++) {
     cout << coli(i) << " " << colf(i) << " " << cold(i) << " " << colx(i) << " " << colz1(i) << " "
          << colz2(i) << " " << cols(i) << endl;
   }
 }
 
-void b(const String& dir, const String& suffix, char separator, const String& commentMarker,
+void b(const std::string& dir, const std::string& suffix, char separator, const std::string& commentMarker,
        int firstLine, int lastLine) {
   cout << ">>>" << endl;
-  String formStr =
+  std::string formStr =
       readAsciiTable(dir + "tReadAsciiTable.in_tkh" + suffix,
                      dir + "tReadAsciiTable.in_tkd" + suffix, "tReadAsciiTable_tmp",
                      "tReadAsciiTable_tmp.data_tk", separator, commentMarker, firstLine, lastLine);
@@ -290,7 +292,7 @@ void b(const String& dir, const String& suffix, char separator, const String& co
   ScalarColumn<Complex> colz(tab, "COLZ");
   ScalarColumn<DComplex> coldx(tab, "COLDX");
   ScalarColumn<DComplex> coldz(tab, "COLDZ");
-  ScalarColumn<String> cola(tab, "COLA");
+  ScalarColumn<std::string> cola(tab, "COLA");
   ScalarColumn<bool> colb(tab, "COLB");
   for (unsigned int i = 0; i < tab.nrow(); i++) {
     cout << cols(i) << " " << coli(i) << " " << colf(i) << " " << cold(i) << " " << colx(i) << " "
@@ -299,9 +301,9 @@ void b(const String& dir, const String& suffix, char separator, const String& co
   }
 }
 
-void b1(const String& dir) {
+void b1(const std::string& dir) {
   cout << ">>>" << endl;
-  String formStr = readAsciiTable(dir + "tReadAsciiTable.in_tkh", "", "tReadAsciiTable_tmp.data_tk",
+  std::string formStr = readAsciiTable(dir + "tReadAsciiTable.in_tkh", "", "tReadAsciiTable_tmp.data_tk",
                                   false, ' ', " #");
   cout << "<<<" << endl;
   cout << "Input format: [" << formStr << ']' << endl;
@@ -352,7 +354,7 @@ void b1(const String& dir) {
   ScalarColumn<Complex> colz(tab, "COLZ");
   ScalarColumn<DComplex> coldx(tab, "COLDX");
   ScalarColumn<DComplex> coldz(tab, "COLDZ");
-  ScalarColumn<String> cola(tab, "COLA");
+  ScalarColumn<std::string> cola(tab, "COLA");
   ScalarColumn<bool> colb(tab, "COLB");
   for (unsigned int i = 0; i < tab.nrow(); i++) {
     cout << cols(i) << " " << coli(i) << " " << colf(i) << " " << cold(i) << " " << colx(i) << " "
@@ -361,9 +363,9 @@ void b1(const String& dir) {
   }
 }
 
-void b2(const String& dir) {
+void b2(const std::string& dir) {
   cout << ">>>" << endl;
-  String formStr = readAsciiTable(dir + "tReadAsciiTable.in_tkh", "", "tReadAsciiTable_tmp.data_tk",
+  std::string formStr = readAsciiTable(dir + "tReadAsciiTable.in_tkh", "", "tReadAsciiTable_tmp.data_tk",
                                   true, ' ', " #");
   cout << "<<<" << endl;
   cout << "Input format: [" << formStr << ']' << endl;
@@ -393,16 +395,16 @@ void b2(const String& dir) {
   cout << "KEYBV " << keys.asArrayBool("KEYBV") << endl;
   cout << endl;
   cout << tab.nrow() << " rows, " << tab.tableDesc().ncolumn() << " columns" << endl;
-  ScalarColumn<String> col1(tab, "Column1");
-  ScalarColumn<String> col2(tab, "Column2");
-  ScalarColumn<String> col3(tab, "Column3");
-  ScalarColumn<String> col4(tab, "Column4");
-  ScalarColumn<String> col5(tab, "Column5");
-  ScalarColumn<String> col6(tab, "Column6");
-  ScalarColumn<String> col7(tab, "Column7");
-  ScalarColumn<String> col8(tab, "Column8");
-  ScalarColumn<String> col9(tab, "Column9");
-  ScalarColumn<String> col10(tab, "Column10");
+  ScalarColumn<std::string> col1(tab, "Column1");
+  ScalarColumn<std::string> col2(tab, "Column2");
+  ScalarColumn<std::string> col3(tab, "Column3");
+  ScalarColumn<std::string> col4(tab, "Column4");
+  ScalarColumn<std::string> col5(tab, "Column5");
+  ScalarColumn<std::string> col6(tab, "Column6");
+  ScalarColumn<std::string> col7(tab, "Column7");
+  ScalarColumn<std::string> col8(tab, "Column8");
+  ScalarColumn<std::string> col9(tab, "Column9");
+  ScalarColumn<std::string> col10(tab, "Column10");
   for (unsigned int i = 0; i < tab.nrow(); i++) {
     cout << col1(i) << " " << col2(i) << " " << col3(i) << " " << col4(i) << " " << col5(i) << " "
          << col6(i) << " " << col7(i) << " " << col8(i) << " " << col9(i) << " " << col10(i)
@@ -410,9 +412,9 @@ void b2(const String& dir) {
   }
 }
 
-void b3(const String& dir, const IPosition& autoShape) {
+void b3(const std::string& dir, const IPosition& autoShape) {
   cout << ">>>" << endl;
-  String formStr = readAsciiTable(dir + "tReadAsciiTable.in_tkh", "", "tReadAsciiTable_tmp.data_tk",
+  std::string formStr = readAsciiTable(dir + "tReadAsciiTable.in_tkh", "", "tReadAsciiTable_tmp.data_tk",
                                   true, ' ', " #", 1, -1, autoShape);
   cout << "<<<" << endl;
   cout << "Input format: [" << formStr << ']' << endl;
@@ -420,7 +422,7 @@ void b3(const String& dir, const IPosition& autoShape) {
   ;
   Table tab("tReadAsciiTable_tmp.data_tk");
   cout << tab.nrow() << " rows, " << tab.tableDesc().ncolumn() << " columns" << endl;
-  ArrayColumn<String> col1(tab, "Column1");
+  ArrayColumn<std::string> col1(tab, "Column1");
   for (unsigned int i = 0; i < tab.nrow(); i++) {
     cout << col1(i) << endl;
   }

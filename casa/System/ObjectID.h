@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -80,7 +82,7 @@ class ObjectID {
   // a unique ObjectID.
   ObjectID(bool makeNull = false);
   // Create explicitly from the provided constituents.
-  ObjectID(int sequence, int pid, int time, const String &hostname);
+  ObjectID(int sequence, int pid, int time, const std::string &hostname);
 
   // Copy <src>other</src>. Note that if the ObjectID is embedded inside an
   // object, the enclosing object probably does not want to copy the ObjectID
@@ -111,9 +113,9 @@ class ObjectID {
   // <group>
   // If this fails, an error message is set and the ObjectID is the null
   // ObjectID.
-  bool fromString(String &error, const String &in);
+  bool fromString(std::string &error, const std::string &in);
   // Note that <src>out</src> is zero'd before it is set.
-  void toString(String &out) const;
+  void toString(std::string &out) const;
   // </group>
 
   // Ordinarily the user does not need to get at the exact state of the,
@@ -122,20 +124,20 @@ class ObjectID {
   int sequence() const;
   int pid() const;
   int creationTime() const;
-  const String &hostName() const;
+  const std::string &hostName() const;
   // </group>
 
   // Extract objectID strings (as set by glish script substitute.g) from
   // a command, convert them to ObjectID objects, store those in the
   // Block, and replace the strings by their Block indices as
   // <src>$OBJ#n#O</src> where n is the index.
-  static String extractIDs(Block<ObjectID> &objectIDs, const String &command);
+  static std::string extractIDs(Block<ObjectID> &objectIDs, const std::string &command);
 
  private:
   int sequence_number_p;
   int process_id_p;
   int creation_time_p;
-  String hostname_p;
+  std::string hostname_p;
 
   // Make a unique sequence number, returns 0 on first call, 1 on next, ...
   static int sequence_number();
@@ -153,7 +155,7 @@ inline int ObjectID::pid() const { return process_id_p; }
 
 inline int ObjectID::creationTime() const { return creation_time_p; }
 
-inline const String &ObjectID::hostName() const { return hostname_p; }
+inline const std::string &ObjectID::hostName() const { return hostname_p; }
 
 }  // namespace casacore
 

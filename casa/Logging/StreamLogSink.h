@@ -31,6 +31,8 @@
 
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -103,9 +105,9 @@ class StreamLogSink : public LogSinkInterface {
   virtual void flush(bool global = true);
 
   // Returns the id for this class...
-  static String localId();
+  static std::string localId();
   // Returns the id of the LogSink in use...
-  String id() const;
+  std::string id() const;
 
  private:
   ostream *stream_p;

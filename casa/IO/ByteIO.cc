@@ -26,6 +26,8 @@
 #include <casacore/casa/IO/ByteIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ByteIO::~ByteIO() {}
@@ -70,6 +72,6 @@ void ByteIO::resync() {}
 
 void ByteIO::truncate(int64_t) {}
 
-String ByteIO::fileName() const { return String(); }
+std::string ByteIO::fileName() const { return std::string(); }
 
 }  // namespace casacore

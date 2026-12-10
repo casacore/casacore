@@ -34,6 +34,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for performance of PagedArray and HDF5Lattice
 // </summary>
@@ -91,7 +93,7 @@ void getTiles(const Lattice<float>& lattice) {
   timer.show("getTiles");
 }
 
-void getCube(const Lattice<float>& lattice, const String& trav) {
+void getCube(const Lattice<float>& lattice, const std::string& trav) {
   if (trav == "x") {
     cout << "x  ";
     getLine(lattice, 0);

@@ -32,12 +32,14 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   cout << "---------------- test FunctionOrder ---------------" << endl;
   {
     FunctionOrder<double> x;
     FunctionOrder<double> z;
-    String errormsg;
+    std::string errormsg;
     Record y;
     cout << "x: " << x << endl;
     cout << "To: " << x.toRecord(errormsg, y) << endl;

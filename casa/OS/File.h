@@ -31,6 +31,7 @@
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/BasicSL/String.h>
 #include <atomic>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -115,7 +116,7 @@ class File {
   // Construct a File object whose Path is set to the given Path.
   // <group>
   File(const Path& path);
-  File(const String& path);
+  File(const std::string& path);
   // </group>
 
   // Copy constructor (copy semantics).
@@ -198,7 +199,7 @@ class File {
   // Return the time when the file was last accessed
   // as a 26-characters String of the form:
   // Thu Feb  3 13:40:11 1994
-  String accessTimeString() const;
+  std::string accessTimeString() const;
 
   // Return the time when the file was last modified in seconds since
   // 00:00:00 GMT Jan 1, 1970.
@@ -207,7 +208,7 @@ class File {
   // Return the time when the file was last modified
   // as a 26-characters String of the form:
   // Thu Feb  3 13:40:11 1994
-  String modifyTimeString() const;
+  std::string modifyTimeString() const;
 
   // Return the time when the file status was last changed in seconds since
   // 00:00:00 GMT Jan 1, 1970.
@@ -218,7 +219,7 @@ class File {
   // return the time when the file status was last changed
   // as a 26-characters String of the form:
   // Thu Feb  3 13:40:11 1994
-  String statusChangeTimeString() const;
+  std::string statusChangeTimeString() const;
 
   // Create a new unique path name in the specified directory, with
   // the specified prefix and random trailing characters:
@@ -226,7 +227,7 @@ class File {
   //    p.newUniqueName ("./", "temp")  -->  "./tempAAA00xx32"
   //    p.newUniqueName ("/home/me", "diary")  -->  "/home/me/diaryAAA00xxb0"
   // </srcblock>
-  static Path newUniqueName(const String& directory, const String& prefix);
+  static Path newUniqueName(const std::string& directory, const std::string& prefix);
 
   // Create a new unique filename without a prefix.
   // As above, but all the characters in the filename are random:
@@ -234,7 +235,7 @@ class File {
   //    p.newUniqueName ("./")  -->  "./AAA00xx32"
   //    p.newUniqueName ("/home/me")  -->  "/home/me/AAA00xxb0"
   // </srcblock>
-  static Path newUniqueName(const String& directory);
+  static Path newUniqueName(const std::string& directory);
 
   // get write status of the file.
   // OVERWRITABLE - file exists and can be overwritten
@@ -246,7 +247,7 @@ class File {
   // Return the filesystem type.
   // If the file doesn't exsist crawl up the directory tree to
   // find one that does.
-  String getFSType() const;
+  std::string getFSType() const;
 
  protected:
   // This function is used by <linkto class=RegularFile>RegularFile</linkto>

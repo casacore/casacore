@@ -35,11 +35,13 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for RefTable::addColumn
 // </summary>
 
-void readTab(const String& tabName, unsigned int nrow, unsigned int ncol) {
+void readTab(const std::string& tabName, unsigned int nrow, unsigned int ncol) {
   cout << "read " << tabName << endl;
   Table tab(tabName);
   AlwaysAssertExit(tab.tableDesc().ncolumn() == ncol);
@@ -82,7 +84,7 @@ void makeTable() {
 
 void makeRef() {
   Table tab("tRefTable_tmp.data", Table::Update);
-  Table reftab(tab.project(Block<String>(1, "ab")));
+  Table reftab(tab.project(Block<std::string>(1, "ab")));
   AlwaysAssertExit(tab.tableDesc().ncolumn() == 4);
   AlwaysAssertExit(reftab.tableDesc().ncolumn() == 1);
   reftab.addColumn(ScalarColumnDesc<int>("ac"), false);

@@ -31,6 +31,8 @@
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -65,10 +67,10 @@ MDoppler::~MDoppler() {}
 // # Operators
 
 // # Member functions
-const String &MDoppler::tellMe() const { return MDoppler::showMe(); }
+const std::string &MDoppler::tellMe() const { return MDoppler::showMe(); }
 
-const String &MDoppler::showMe() {
-  static const String name("Doppler");
+const std::string &MDoppler::showMe() {
+  static const std::string name("Doppler");
   return name;
 }
 
@@ -84,21 +86,21 @@ MDoppler::Types MDoppler::castType(unsigned int tp) {
   return static_cast<MDoppler::Types>(tp);
 }
 
-const String &MDoppler::showType(MDoppler::Types tp) {
-  static const String tname[MDoppler::N_Types] = {"RADIO", "OPTICAL", "RATIO", "TRUE", "GAMMA"};
+const std::string &MDoppler::showType(MDoppler::Types tp) {
+  static const std::string tname[MDoppler::N_Types] = {"RADIO", "OPTICAL", "RATIO", "TRUE", "GAMMA"};
 
   MDoppler::checkMyTypes();
   return tname[tp];
 }
 
-const String &MDoppler::showType(unsigned int tp) {
+const std::string &MDoppler::showType(unsigned int tp) {
   return MDoppler::showType(MDoppler::castType(tp));
 }
 
-const String *MDoppler::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
+const std::string *MDoppler::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 8;
   static const int N_extra = 0;
-  static const String tname[N_name] = {"RADIO", "Z",       "RATIO", "BETA",
+  static const std::string tname[N_name] = {"RADIO", "Z",       "RATIO", "BETA",
                                        "GAMMA", "OPTICAL", "TRUE",  "RELATIVISTIC"};
 
   static const unsigned int oname[N_name] = {MDoppler::RADIO, MDoppler::Z,     MDoppler::RATIO,
@@ -112,7 +114,7 @@ const String *MDoppler::allMyTypes(int &nall, int &nextra, const unsigned int *&
   return tname;
 }
 
-const String *MDoppler::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *MDoppler::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
   return MDoppler::allMyTypes(nall, nextra, typ);
 }
 
@@ -125,7 +127,7 @@ void MDoppler::checkMyTypes() {
     first = false;
     int nall, nex;
     const unsigned int *typ;
-    const String *const tps = MDoppler::allMyTypes(nall, nex, typ);
+    const std::string *const tps = MDoppler::allMyTypes(nall, nex, typ);
     MDoppler::Types tp;
     for (int i = 0; i < nall; i++) {
       AlwaysAssert(MDoppler::getType(tp, MDoppler::showType(typ[i])) && tp == int(typ[i]) &&
@@ -138,10 +140,10 @@ void MDoppler::checkMyTypes() {
   }
 }
 
-bool MDoppler::getType(MDoppler::Types &tp, const String &in) {
+bool MDoppler::getType(MDoppler::Types &tp, const std::string &in) {
   const unsigned int *oname;
   int nall, nex;
-  const String *tname = MDoppler::allMyTypes(nall, nex, oname);
+  const std::string *tname = MDoppler::allMyTypes(nall, nex, oname);
 
   int i = Measure::giveMe(in, nall, tname);
 
@@ -152,7 +154,7 @@ bool MDoppler::getType(MDoppler::Types &tp, const String &in) {
   return true;
 }
 
-bool MDoppler::giveMe(MDoppler::Ref &mr, const String &in) {
+bool MDoppler::giveMe(MDoppler::Ref &mr, const std::string &in) {
   MDoppler::Types tp;
   if (MDoppler::getType(tp, in))
     mr = MDoppler::Ref(tp);
@@ -169,7 +171,7 @@ bool MDoppler::setOffset(const Measure &in) {
   return true;
 }
 
-bool MDoppler::setRefString(const String &in) {
+bool MDoppler::setRefString(const std::string &in) {
   MDoppler::Types tp;
   if (MDoppler::getType(tp, in)) {
     ref.setType(tp);
@@ -179,9 +181,9 @@ bool MDoppler::setRefString(const String &in) {
   return false;
 }
 
-const String &MDoppler::getDefaultType() const { return MDoppler::showType(MDoppler::DEFAULT); }
+const std::string &MDoppler::getDefaultType() const { return MDoppler::showType(MDoppler::DEFAULT); }
 
-String MDoppler::getRefString() const { return MDoppler::showType(ref.getType()); }
+std::string MDoppler::getRefString() const { return MDoppler::showType(ref.getType()); }
 
 Quantity MDoppler::get(const Unit &un) const { return data.get(un); }
 

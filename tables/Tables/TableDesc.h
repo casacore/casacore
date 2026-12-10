@@ -34,6 +34,7 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -143,7 +144,7 @@ class TabPath;
 //     td["ac"].rwKeywordSet().define ("unit", "DEG");
 //
 //     // Add a scalar string column ad and define its comment string.
-//     td.addColumn (ScalarColumnDesc<String>("ad","comment for ad"));
+//     td.addColumn (ScalarColumnDesc<std::string>("ad","comment for ad"));
 //
 //     // Now define array columns.
 //     // This one is indirect and has no dimensionality mentioned yet.
@@ -197,18 +198,18 @@ class TableDesc {
   // class name is the data type of an object.
   // The name can only be blank when option=Scratch.
   // The default table description path is used for the description file.
-  TableDesc(const String& type, TDOption = Old);
+  TableDesc(const std::string& type, TDOption = Old);
 
   // Create a table description object with the given name (i.e. table type)
   // and version.
   // The name can only be blank when option=Scratch.
   // The default table description path is used for the description file.
-  TableDesc(const String& type, const String& version, TDOption = Old);
+  TableDesc(const std::string& type, const std::string& version, TDOption = Old);
 
   // Create a table description object.
   // The given table description path is used for the description file.
   // The name can only be blank with option=Scratch.
-  TableDesc(const String& type, const String& version, const TabPath&, TDOption = Old);
+  TableDesc(const std::string& type, const std::string& version, const TabPath&, TDOption = Old);
 
   // Create a table description object with the given name (i.e. table type)
   // and version by copying the input table description.
@@ -216,7 +217,7 @@ class TableDesc {
   // the input table description.
   // The default table description path is used for the description file.
   // The only options allowed are New, NewNoReplace and Scratch.
-  TableDesc(const TableDesc&, const String& type, const String& version, TDOption,
+  TableDesc(const TableDesc&, const std::string& type, const std::string& version, TDOption,
             bool copyColumns = true);
 
   // Create a table description object with the given name (i.e. table type)
@@ -225,7 +226,7 @@ class TableDesc {
   // the input table description.
   // The given table description path is used for the description file.
   // The only options allowed are New, NewNoReplace and Scratch.
-  TableDesc(const TableDesc&, const String& type, const String& version, const TabPath&, TDOption,
+  TableDesc(const TableDesc&, const std::string& type, const std::string& version, const TabPath&, TDOption,
             bool copyColumns = true);
 
   // This copy constructor makes a copy of the table description
@@ -243,7 +244,7 @@ class TableDesc {
   TableDesc& operator=(const TableDesc&) = delete;
 
   // Test if a description file exists (i.e. isReadable).
-  static bool isReadable(const String& tableDescName);
+  static bool isReadable(const std::string& tableDescName);
 
   // Get access to the set of column descriptions.
   // In this way const <linkto class=ColumnDescSet>ColumnDescSet</linkto>
@@ -288,11 +289,11 @@ class TableDesc {
 
   // Add a column to the table description and give it another name.
   // This may be useful to use a description of another column.
-  ColumnDesc& addColumn(const ColumnDesc&, const String& newname);
+  ColumnDesc& addColumn(const ColumnDesc&, const std::string& newname);
 
   // Remove a column.
   // An exception is thrown if the column does not exist.
-  void removeColumn(const String& name);
+  void removeColumn(const std::string& name);
 
   // Rename a column.
   // An exception is thrown if the old name does not exist or
@@ -302,34 +303,34 @@ class TableDesc {
   // columns may be referring this column. Also a hypercolumn definition
   // might be using the old name.
   // </note>
-  void renameColumn(const String& newname, const String& oldname);
+  void renameColumn(const std::string& newname, const std::string& oldname);
 
   // Get number of columns.
   unsigned int ncolumn() const;
 
   // Test if a column with this name exists.
-  bool isColumn(const String& name) const;
+  bool isColumn(const std::string& name) const;
 
   // Get a vector containing all column names.
-  Vector<String> columnNames() const;
+  Vector<std::string> columnNames() const;
 
   // Get the column description by name or by index.
   // An exception is thrown if the column does not exist.
   // Function isColumn should be used to test if a column exists.
   // <group>
-  const ColumnDesc& columnDesc(const String& name) const;
-  const ColumnDesc& operator[](const String& name) const;
+  const ColumnDesc& columnDesc(const std::string& name) const;
+  const ColumnDesc& operator[](const std::string& name) const;
   const ColumnDesc& columnDesc(unsigned int index) const;
   const ColumnDesc& operator[](unsigned int index) const;
-  ColumnDesc& rwColumnDesc(const String& name);
+  ColumnDesc& rwColumnDesc(const std::string& name);
   ColumnDesc& rwColumnDesc(unsigned int index);
   // </group>
 
   // Get comment string.
-  const String& comment() const;
+  const std::string& comment() const;
 
   // Get comment string (allowing it to be changed).
-  String& comment();
+  std::string& comment();
 
   // Show the table description on cout.
   void show() const;
@@ -338,10 +339,10 @@ class TableDesc {
   void show(ostream& os) const;
 
   // Get the table type (i.e. name of table description).
-  const String& getType() const;
+  const std::string& getType() const;
 
   // Get the table description version.
-  const String& version() const;
+  const std::string& version() const;
 
   // Define a hypercolumn.
   // A hypercolumn is a group of one or more data columns of which
@@ -425,29 +426,29 @@ class TableDesc {
   // stringToVector</linkto> is very convenient for creating a vector
   // of Strings.
   // <group name=defineHypercolumn>
-  void defineHypercolumn(const String& hypercolumnName, unsigned int ndim,
-                         const Vector<String>& dataColumnNames);
-  void defineHypercolumn(const String& hypercolumnName, unsigned int ndim,
-                         const Vector<String>& dataColumnNames,
-                         const Vector<String>& coordColumnNames);
-  void defineHypercolumn(const String& hypercolumnName, unsigned int ndim,
-                         const Vector<String>& dataColumnNames,
-                         const Vector<String>& coordColumnNames,
-                         const Vector<String>& idColumnNames);
+  void defineHypercolumn(const std::string& hypercolumnName, unsigned int ndim,
+                         const Vector<std::string>& dataColumnNames);
+  void defineHypercolumn(const std::string& hypercolumnName, unsigned int ndim,
+                         const Vector<std::string>& dataColumnNames,
+                         const Vector<std::string>& coordColumnNames);
+  void defineHypercolumn(const std::string& hypercolumnName, unsigned int ndim,
+                         const Vector<std::string>& dataColumnNames,
+                         const Vector<std::string>& coordColumnNames,
+                         const Vector<std::string>& idColumnNames);
   // </group>
 
   // Test if the given hypercolumn exists.
-  bool isHypercolumn(const String& hypercolumnName) const;
+  bool isHypercolumn(const std::string& hypercolumnName) const;
 
   // Get the names of all hypercolumns.
-  Vector<String> hypercolumnNames() const;
+  Vector<std::string> hypercolumnNames() const;
 
   // Get the columns involved in a hypercolumn.
   // It returns the dimensionality of the hypercolumn.
   // An exception is thrown if the hypercolumn does not exist.
-  unsigned int hypercolumnDesc(const String& hypercolumnName, Vector<String>& dataColumnNames,
-                               Vector<String>& coordColumnNames,
-                               Vector<String>& idColumnNames) const;
+  unsigned int hypercolumnDesc(const std::string& hypercolumnName, Vector<std::string>& dataColumnNames,
+                               Vector<std::string>& coordColumnNames,
+                               Vector<std::string>& idColumnNames) const;
 
   // Adjust the hypercolumn definitions (for a RefTable).
   // It removes and/or renames columns as necessary.
@@ -455,28 +456,28 @@ class TableDesc {
   // <src>keepUnknown==false</src>.
   // If all data columns of a hypercolumn are removed, the entire
   // hypercolumn is removed.
-  void adjustHypercolumns(const std::map<String, String>& old2new, bool keepUnknownData = false,
+  void adjustHypercolumns(const std::map<std::string, std::string>& old2new, bool keepUnknownData = false,
                           bool keepUnknownCoord = false, bool keppUnknownId = false);
 
   // Remove ID-columns from the given hypercolumn definitions
   // and set their default data manager type to IncrementalStMan
   // and group to ISM_TSM.
-  void removeIDhypercolumns(const Vector<String>& hcNames);
+  void removeIDhypercolumns(const Vector<std::string>& hcNames);
 
   // Remove given hypercolumn definition.
   // An exception is thrown if it is not a hypercolumn.
-  void removeHypercolumnDesc(const String& hypercolumnName);
+  void removeHypercolumnDesc(const std::string& hypercolumnName);
 
   // Check recursively if the descriptions of all subtables are known.
   void checkSubTableDesc() const;
 
-  void renameHypercolumn(const String& newHypercolumnName, const String& hypercolumnName);
+  void renameHypercolumn(const std::string& newHypercolumnName, const std::string& hypercolumnName);
 
  private:
-  String name_p;  // # name of table description
-  String vers_p;  // # version of table description
-  String dir_p;   // # directory
-  String comm_p;  // # comment
+  std::string name_p;  // # name of table description
+  std::string vers_p;  // # version of table description
+  std::string dir_p;   // # directory
+  std::string comm_p;  // # comment
   // # Note: the TableRecords are done as pointer, otherwise TableRecord.h
   // # needs to be included leading to a mutual include.
   TableRecord* key_p;      // # user set of keywords
@@ -493,7 +494,7 @@ class TableDesc {
   void copy(const TableDesc&, const TabPath&, bool copyColumns);
 
   // Throw an invalid hypercolumn exception.
-  void throwHypercolumn(const String& hyperColumnName, const String& message);
+  void throwHypercolumn(const std::string& hyperColumnName, const std::string& message);
 
  public:
   // Put the table description into the file.
@@ -509,21 +510,21 @@ class TableDesc {
 inline unsigned int TableDesc::ncolumn() const { return col_p.ncolumn(); }
 
 // # Test if column exists.
-inline bool TableDesc::isColumn(const String& name) const { return col_p.isDefined(name); }
+inline bool TableDesc::isColumn(const std::string& name) const { return col_p.isDefined(name); }
 
 // # Get a column description.
-inline const ColumnDesc& TableDesc::columnDesc(const String& name) const { return col_p[name]; }
-inline const ColumnDesc& TableDesc::operator[](const String& name) const { return col_p[name]; }
+inline const ColumnDesc& TableDesc::columnDesc(const std::string& name) const { return col_p[name]; }
+inline const ColumnDesc& TableDesc::operator[](const std::string& name) const { return col_p[name]; }
 inline const ColumnDesc& TableDesc::columnDesc(unsigned int index) const { return col_p[index]; }
 inline const ColumnDesc& TableDesc::operator[](unsigned int index) const { return col_p[index]; }
-inline ColumnDesc& TableDesc::rwColumnDesc(const String& name) { return col_p[name]; }
+inline ColumnDesc& TableDesc::rwColumnDesc(const std::string& name) { return col_p[name]; }
 inline ColumnDesc& TableDesc::rwColumnDesc(unsigned int index) { return col_p[index]; }
 
 // # Return the name (ie. type) of the table description.
-inline const String& TableDesc::getType() const { return name_p; }
+inline const std::string& TableDesc::getType() const { return name_p; }
 
 // # Return the version of the table description.
-inline const String& TableDesc::version() const { return vers_p; }
+inline const std::string& TableDesc::version() const { return vers_p; }
 
 // # Get access to the sets of keywords.
 inline TableRecord& TableDesc::rwKeywordSet() { return *key_p; }
@@ -538,17 +539,17 @@ inline ColumnDesc& TableDesc::addColumn(const ColumnDesc& column) {
   return col_p.addColumn(column);
 }
 
-inline ColumnDesc& TableDesc::addColumn(const ColumnDesc& column, const String& newname) {
+inline ColumnDesc& TableDesc::addColumn(const ColumnDesc& column, const std::string& newname) {
   return col_p.addColumn(column, newname);
 }
 
 // # Remove a column.
-inline void TableDesc::removeColumn(const String& name) { col_p.remove(name); }
+inline void TableDesc::removeColumn(const std::string& name) { col_p.remove(name); }
 
 // # Access the comment.
-inline const String& TableDesc::comment() const { return comm_p; }
+inline const std::string& TableDesc::comment() const { return comm_p; }
 
-inline String& TableDesc::comment() { return comm_p; }
+inline std::string& TableDesc::comment() { return comm_p; }
 
 inline void TableDesc::checkSubTableDesc() const { col_p.checkSubTableDesc(); }
 

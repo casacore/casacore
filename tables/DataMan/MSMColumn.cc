@@ -35,6 +35,8 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/string.h>  // for memcpy
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 #define EXTBLSZ 32
@@ -107,7 +109,7 @@ unsigned int MSMColumn::findExt(rownr_t index, bool setCache) {
     throw(indexError<rownr_t>(index,
                               "MSMColumn::findExt - "
                               "rownr " +
-                                  String(std::to_string(index)) + " in column " + columnName() +
+                                  std::string(std::to_string(index)) + " in column " + columnName() +
                                   " out of range"));
   }
   if (setCache) {
@@ -125,9 +127,9 @@ void MSMColumn::getScalarColumnV(ArrayBase& vec) {
   // About all data types can be simply copied.
   // Only String has to be handled specifically.
   if (dtype() == TpString) {
-    String* to = static_cast<String*>(ptr);
+    std::string* to = static_cast<std::string*>(ptr);
     for (unsigned int i = 1; i <= nrext_p; ++i) {
-      const String* from = static_cast<String*>(data_p[i]);
+      const std::string* from = static_cast<std::string*>(data_p[i]);
       rownr_t nr = min(nrow, ncum_p[i]) - ncum_p[i - 1];
       for (rownr_t j = 0; j < nr; ++j) {
         *to++ = from[j];
@@ -155,9 +157,9 @@ void MSMColumn::putScalarColumnV(const ArrayBase& vec) {
   // About all data types can be simply copied.
   // Only String has to be handled specifically.
   if (dtype() == TpString) {
-    const String* from = static_cast<const String*>(ptr);
+    const std::string* from = static_cast<const std::string*>(ptr);
     for (unsigned int i = 1; i <= nrext_p; ++i) {
-      String* to = static_cast<String*>(data_p[i]);
+      std::string* to = static_cast<std::string*>(data_p[i]);
       rownr_t nr = min(nrow, ncum_p[i]) - ncum_p[i - 1];
       for (rownr_t j = 0; j < nr; ++j) {
         to[j] = *from++;
@@ -396,23 +398,23 @@ void MSMColumn::putDComplex(rownr_t rownr, const DComplex* value) {
   stmanPtr_p->setHasPut();
 }
 
-void MSMColumn::getString(rownr_t rownr, String* value) {
+void MSMColumn::getString(rownr_t rownr, std::string* value) {
   // Note that the ColumnCache references the appropriate data array in data_p.
   const ColumnCache& cache = columnCache();
   if (rownr < cache.start() || rownr > cache.end()) {
     findExt(rownr, true);
   }
   rownr_t inx = rownr - cache.start();
-  *value = static_cast<const String*>(cache.dataPtr())[inx];
+  *value = static_cast<const std::string*>(cache.dataPtr())[inx];
 }
-void MSMColumn::putString(rownr_t rownr, const String* value) {
+void MSMColumn::putString(rownr_t rownr, const std::string* value) {
   // Note that the ColumnCache references the appropriate data array in data_p.
   ColumnCache& cache = columnCache();
   if (rownr < cache.start() || rownr > cache.end()) {
     findExt(rownr, true);
   }
   rownr_t inx = rownr - cache.start();
-  const_cast<String*>(static_cast<const String*>(cache.dataPtr()))[inx] = *value;
+  const_cast<std::string*>(static_cast<const std::string*>(cache.dataPtr()))[inx] = *value;
   stmanPtr_p->setHasPut();
 }
 
@@ -477,7 +479,7 @@ void MSMColumn::deleteData(void* datap, bool byPtr) {
   if (byPtr) {
     delete[] static_cast<void**>(datap);
   } else if (dtype() == TpString) {
-    delete[] static_cast<String*>(datap);
+    delete[] static_cast<std::string*>(datap);
   } else {
     delete[] static_cast<char*>(datap);
   }
@@ -490,7 +492,7 @@ void* MSMColumn::allocData(rownr_t nrval, bool byPtr) {
     datap = new void*[nrval];
     memset(datap, 0, nrval * sizeof(void*));
   } else if (dtype() == TpString) {
-    datap = new String[nrval];
+    datap = new std::string[nrval];
   } else {
     datap = new char[nrval * elemSize()];
   }
@@ -504,7 +506,7 @@ void MSMColumn::removeData(void* dp, rownr_t inx, rownr_t nrvalAfter) {
   if (byPtr_p) {
     objmove(static_cast<void**>(dp) + inx, static_cast<void**>(dp) + inx + 1, nrvalAfter - inx);
   } else if (dtype() == TpString) {
-    objmove(static_cast<String*>(dp) + inx, static_cast<String*>(dp) + inx + 1, nrvalAfter - inx);
+    objmove(static_cast<std::string*>(dp) + inx, static_cast<std::string*>(dp) + inx + 1, nrvalAfter - inx);
   } else {
     memmove(static_cast<char*>(dp) + inx * elemSize(),
             static_cast<char*>(dp) + (inx + 1) * elemSize(), (nrvalAfter - inx) * elemSize());

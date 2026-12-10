@@ -30,6 +30,8 @@
 
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LogIO::LogIO() : sink_p(), text_p(nullptr) {}
@@ -85,7 +87,7 @@ void LogIO::postLocally() {
 }
 
 void LogIO::preparePostThenThrow(const AipsError &x) {
-  if (!String(x.what()).empty()) {
+  if (!std::string(x.what()).empty()) {
     output() << "; " << x.what();
   }
   if (text_p == nullptr) {
@@ -165,7 +167,7 @@ LogIO &operator<<(LogIO &os, LogIO::Command item) {
 }
 
 void operator<<(LogIO &os, const AipsError &x) {
-  if (!String(x.what()).empty()) {
+  if (!std::string(x.what()).empty()) {
     os.output() << "; " << x.what();
   }
   os.postThenThrow(x);
@@ -187,7 +189,7 @@ LogIO &operator<<(LogIO &os, ostream &(*item)(ostream &)) {
   return os;
 }
 
-LogIO &operator<<(LogIO &os, const String &item) {
+LogIO &operator<<(LogIO &os, const std::string &item) {
   os.output() << item;
   return os;
 }

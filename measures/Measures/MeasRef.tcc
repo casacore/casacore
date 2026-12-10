@@ -32,6 +32,8 @@
 #include <casacore/measures/Measures/MeasRef.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -107,7 +109,7 @@ bool MeasRef<Ms>::empty() const {
 }
 
 template <class Ms>
-const String &MeasRef<Ms>::showMe() {
+const std::string &MeasRef<Ms>::showMe() {
   return Ms::showMe();
 }
 

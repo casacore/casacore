@@ -52,6 +52,7 @@
 #include <casacore/casa/Utilities/Assert.h>
 
 #include <atomic>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -75,14 +76,14 @@ MeasTableMulPosEarthZ MeasTable::theirMulPosEarthZ;
 std::once_flag MeasTable::theirPlanetaryInitOnceFlag;
 std::once_flag MeasTable::theirPlanetaryConstantsInitOnceFlag;
 std::once_flag MeasTable::theirObsInitOnceFlag;
-Vector<String> MeasTable::obsNams;
+Vector<std::string> MeasTable::obsNams;
 Vector<MPosition> MeasTable::obsPos;
-Vector<String> MeasTable::antResponsesPath;
+Vector<std::string> MeasTable::antResponsesPath;
 std::once_flag MeasTable::theirLinesInitOnceFlag;
-Vector<String> MeasTable::lineNams;
+Vector<std::string> MeasTable::lineNams;
 Vector<MFrequency> MeasTable::linePos;
 std::once_flag MeasTable::theirSrcInitOnceFlag;
-Vector<String> MeasTable::srcNams;
+Vector<std::string> MeasTable::srcNams;
 Vector<MDirection> MeasTable::srcPos;
 std::once_flag MeasTable::theirIGRFInitOnceFlag;
 double MeasTable::dtimeIGRF = 0;
@@ -2634,7 +2635,7 @@ Vector<double> MeasTable::Planetary(MeasTable::Types which, double T) {
 
   Vector<double> res(6);
   if (!MeasJPL::get(res, fil, (MeasJPL::Types)which, MVEpoch(T))) {
-    const String tnam[2] = {"DE200", "DE405"};
+    const std::string tnam[2] = {"DE200", "DE405"};
     LogIO os(LogOrigin("MeasTable", "Planetary(MeasTable::Types, Double)", WHERE));
     os << "Cannot find the planetary data for MeasJPL object number " << (int)which << " at UT day "
        << T << " in table " << tnam[fil] << LogIO::WARN;
@@ -2644,7 +2645,7 @@ Vector<double> MeasTable::Planetary(MeasTable::Types which, double T) {
 }
 
 void MeasTable::calcPlanetary(MeasJPL::Files *fil) {
-  const String tnam[2] = {"DE200", "DE405"};
+  const std::string tnam[2] = {"DE200", "DE405"};
   unsigned int t;
   Aipsrc::find(t, "measures.jpl.ephemeris", 2, tnam, "DE200");
   *fil = (MeasJPL::Files)t;
@@ -2658,7 +2659,7 @@ double MeasTable::Planetary(MeasTable::JPLconst what) {
 }
 
 void MeasTable::calcPlanetaryConstants(double cn[MeasTable::N_JPLconst]) {
-  const String tnam[2] = {"DE200", "DE405"};
+  const std::string tnam[2] = {"DE200", "DE405"};
   unsigned int t;
   Aipsrc::find(t, "measures.jpl.ephemeris", 2, tnam, "DE200");
   MeasJPL::Files fil = (MeasJPL::Files)t;
@@ -2678,10 +2679,10 @@ void MeasTable::doInitObservatories() {
   Table t;
   ROTableRow row;
   TableRecord kws;
-  String rfn[3] = {"Long", "Lat", "Height"};
+  std::string rfn[3] = {"Long", "Lat", "Height"};
   RORecordFieldPtr<double> rfp[3];
   double dt;
-  String vs;
+  std::string vs;
   if (!MeasIERS::getTable(t, kws, row, rfp, vs, dt, 3, rfn, "Observatories",
                           "measures.observatory.directory", "geodetic")) {
     LogIO os(LogOrigin("MeasTable", "doInitObservatories()", WHERE));
@@ -2704,11 +2705,11 @@ void MeasTable::doInitObservatories() {
   MPosition tmp;
   for (int i = 0; i < N; i++) {
     row.get(i);
-    obsNams(i) = *RORecordFieldPtr<String>(row.record(), "Name");
+    obsNams(i) = *RORecordFieldPtr<std::string>(row.record(), "Name");
     if (hasAntResp) {
-      antResponsesPath(i) = *RORecordFieldPtr<String>(row.record(), "AntennaResponses");
+      antResponsesPath(i) = *RORecordFieldPtr<std::string>(row.record(), "AntennaResponses");
     }
-    if (!tmp.giveMe(mr, *RORecordFieldPtr<String>(row.record(), "Type"))) {
+    if (!tmp.giveMe(mr, *RORecordFieldPtr<std::string>(row.record(), "Type"))) {
       LogIO os(LogOrigin("MeasTable", "doInitObservatories()", WHERE));
       os << "Illegal position type in Observatories" << LogIO::EXCEPTION;
     }
@@ -2718,12 +2719,12 @@ void MeasTable::doInitObservatories() {
   }
 }
 
-const Vector<String> &MeasTable::Observatories() {
+const Vector<std::string> &MeasTable::Observatories() {
   std::call_once(theirObsInitOnceFlag, doInitObservatories);
   return MeasTable::obsNams;
 }
 
-bool MeasTable::Observatory(MPosition &obs, const String &nam) {
+bool MeasTable::Observatory(MPosition &obs, const std::string &nam) {
   std::call_once(theirObsInitOnceFlag, doInitObservatories);
   unsigned int i = MUString::minimaxNC(nam, MeasTable::obsNams);
   if (i < MeasTable::obsNams.nelements()) {
@@ -2733,7 +2734,7 @@ bool MeasTable::Observatory(MPosition &obs, const String &nam) {
   return false;
 }
 
-bool MeasTable::AntennaResponsesPath(String &antRespPath, const String &nam) {
+bool MeasTable::AntennaResponsesPath(std::string &antRespPath, const std::string &nam) {
   std::call_once(theirObsInitOnceFlag, doInitObservatories);
   unsigned int i = MUString::minimaxNC(nam, MeasTable::obsNams);
   if (i < MeasTable::obsNams.nelements()) {
@@ -2747,10 +2748,10 @@ bool MeasTable::AntennaResponsesPath(String &antRespPath, const String &nam) {
       }
     } else {  // path is relative
       // find and prepend the path to the data repository
-      String absPathName;
+      std::string absPathName;
       bool isValid = false;
       {
-        String mdir;
+        std::string mdir;
         Aipsrc::find(mdir, "measures.directory");
         TrimInPlace(mdir);
         Path lPath(mdir);
@@ -2759,7 +2760,7 @@ bool MeasTable::AntennaResponsesPath(String &antRespPath, const String &nam) {
         isValid = Table::isReadable(absPathName);
       }
       if (!isValid) {
-        String casadata = String(CASADATA);
+        std::string casadata = std::string(CASADATA);
         ReplaceAllInPlace(casadata, "%CASAROOT%", Aipsrc::aipsRoot());
         ReplaceAllInPlace(casadata, "%CASAHOME%", Aipsrc::aipsHome());
         Path lPath(casadata + "/" + antRespPath);
@@ -2782,10 +2783,10 @@ void MeasTable::doInitLines() {
   Table t;
   ROTableRow row;
   TableRecord kws;
-  String rfn[1] = {"Freq"};
+  std::string rfn[1] = {"Freq"};
   RORecordFieldPtr<double> rfp[1];
   double dt;
-  String vs;
+  std::string vs;
   if (!MeasIERS::getTable(t, kws, row, rfp, vs, dt, 1, rfn, "Lines", "measures.line.directory",
                           "ephemerides")) {
     LogIO os(LogOrigin("MeasTable", "doInitLines()", WHERE));
@@ -2802,18 +2803,18 @@ void MeasTable::doInitLines() {
   MFrequency tmp;
   for (int i = 0; i < N; i++) {
     row.get(i);
-    lineNams(i) = *RORecordFieldPtr<String>(row.record(), "Name");
+    lineNams(i) = *RORecordFieldPtr<std::string>(row.record(), "Name");
     linePos(i) = MFrequency(MVFrequency(Quantity(*(rfp[0]), "GHz")), mr);
     if (lineNams(i) == "HI") linePos(i) = MFrequency(QC::HI(), mr);
   }
 }
 
-const Vector<String> &MeasTable::Lines() {
+const Vector<std::string> &MeasTable::Lines() {
   std::call_once(theirLinesInitOnceFlag, doInitLines);
   return MeasTable::lineNams;
 }
 
-bool MeasTable::Line(MFrequency &obs, const String &nam) {
+bool MeasTable::Line(MFrequency &obs, const std::string &nam) {
   std::call_once(theirLinesInitOnceFlag, doInitLines);
   unsigned int i = MUString::minimaxNC(nam, MeasTable::lineNams);
   if (i < MeasTable::lineNams.nelements()) {
@@ -2830,10 +2831,10 @@ void MeasTable::doInitSources() {
   Table t;
   ROTableRow row;
   TableRecord kws;
-  String rfn[2] = {"Long", "Lat"};
+  std::string rfn[2] = {"Long", "Lat"};
   RORecordFieldPtr<double> rfp[2];
   double dt;
-  String vs;
+  std::string vs;
   if (!MeasIERS::getTable(t, kws, row, rfp, vs, dt, 2, rfn, "Sources", "measures.sources.directory",
                           "ephemerides")) {
     LogIO os(LogOrigin("MeasTable", "doInitSources()", WHERE));
@@ -2850,8 +2851,8 @@ void MeasTable::doInitSources() {
   MDirection tmp;
   for (int i = 0; i < N; i++) {
     row.get(i);
-    srcNams(i) = *RORecordFieldPtr<String>(row.record(), "Name");
-    if (!tmp.giveMe(mr, *RORecordFieldPtr<String>(row.record(), "Type"))) {
+    srcNams(i) = *RORecordFieldPtr<std::string>(row.record(), "Name");
+    if (!tmp.giveMe(mr, *RORecordFieldPtr<std::string>(row.record(), "Type"))) {
       LogIO os(LogOrigin("MeasTable", "doInitSources()", WHERE));
       os << "Illegal direction type in Sources" << LogIO::EXCEPTION;
     }
@@ -2859,12 +2860,12 @@ void MeasTable::doInitSources() {
   }
 }
 
-const Vector<String> &MeasTable::Sources() {
+const Vector<std::string> &MeasTable::Sources() {
   std::call_once(theirSrcInitOnceFlag, doInitSources);
   return MeasTable::srcNams;
 }
 
-bool MeasTable::Source(MDirection &obs, const String &nam) {
+bool MeasTable::Source(MDirection &obs, const std::string &nam) {
   std::call_once(theirSrcInitOnceFlag, doInitSources);
   unsigned int i = MUString::minimaxNC(nam, MeasTable::srcNams);
   if (i < MeasTable::srcNams.nelements()) {
@@ -2896,10 +2897,10 @@ void MeasTable::doInitIGRF() {
   Table t;
   TableRecord kws;
   ROTableRow row;
-  const String rfn[1] = {"MJD"};
+  const std::string rfn[1] = {"MJD"};
   RORecordFieldPtr<double> rfp[1];
   double dt;
-  String vs;
+  std::string vs;
   if (!MeasIERS::getTable(t, kws, row, rfp, vs, dt, 1, rfn, "IGRF", "measures.igrf.directory",
                           "geodetic")) {
     LogIO os(LogOrigin("MeasTable", "doInitIGRF()", WHERE));
@@ -3766,10 +3767,10 @@ MeasTable::Statics_dUTC MeasTable::calc_dUTC() {
   Table t;
   ROTableRow row;
   TableRecord kws;
-  const String rfn[4] = {"MJD", "dUTC", "Offset", "Multiplier"};
+  const std::string rfn[4] = {"MJD", "dUTC", "Offset", "Multiplier"};
   RORecordFieldPtr<double> rfp[4];
   double dt;
-  String vs;
+  std::string vs;
   if (!MeasIERS::getTable(t, kws, row, rfp, vs, dt, 4, rfn, "TAI_UTC", "measures.tai_utc.directory",
                           "geodetic")) {
     LogIO os(LogOrigin("MeasTable", "dUTC(Double)", WHERE));

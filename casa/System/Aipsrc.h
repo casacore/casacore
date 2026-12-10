@@ -32,6 +32,7 @@
 #include <casacore/casa/Arrays/Vector.h>
 
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -50,7 +51,7 @@ typedef Aipsrc AipsrcString;
 typedef AipsrcVector<double> AipsrcVDouble;
 typedef AipsrcVector<int> AipsrcVInt;
 typedef AipsrcVector<bool> AipsrcVBool;
-typedef AipsrcVector<String> AipsrcVString;
+typedef AipsrcVector<std::string> AipsrcVString;
 
 // <summary> Class to read the casa general resource files </summary>
 
@@ -232,8 +233,8 @@ class Aipsrc {
   //  function will be false. The <src>findNoHome()</src> emulates the <src>-i</src>
   //  switch of getrc by bypassing the <src>~/.aipsrc</src> file.
   //  <group>
-  static bool find(String &value, const String &keyword);
-  static bool findNoHome(String &value, const String &keyword);
+  static bool find(std::string &value, const std::string &keyword);
+  static bool findNoHome(std::string &value, const std::string &keyword);
   // </group>
 
   // These finds check a (possible) value of the keyword against a list
@@ -241,20 +242,20 @@ class Aipsrc {
   // found). Matching is minimax, case insensitive. Always better to use
   // the one with default. return is false if no keyword or no match.
   // <group>
-  static bool find(unsigned int &value, const String &keyword, int Nname, const String tname[]);
-  static bool find(unsigned int &value, const String &keyword, const Vector<String> &tname);
+  static bool find(unsigned int &value, const std::string &keyword, int Nname, const std::string tname[]);
+  static bool find(unsigned int &value, const std::string &keyword, const Vector<std::string> &tname);
   // </group>
   // This find usually saves you some lines of code, since you can supply the
   // default you want to use when no such keyword is defined.
   // If the return value is false, the keyword was not found and the default
   // was used.
   // <group>
-  static bool find(String &value, const String &keyword, const String &default_value);
-  static bool findNoHome(String &value, const String &keyword, const String &default_value);
-  static bool find(unsigned int &value, const String &keyword, int Nname, const String tname[],
-                   const String &default_value);
-  static bool find(unsigned int &value, const String &keyword, const Vector<String> &tname,
-                   const String &default_value);
+  static bool find(std::string &value, const std::string &keyword, const std::string &default_value);
+  static bool findNoHome(std::string &value, const std::string &keyword, const std::string &default_value);
+  static bool find(unsigned int &value, const std::string &keyword, int Nname, const std::string tname[],
+                   const std::string &default_value);
+  static bool find(unsigned int &value, const std::string &keyword, const Vector<std::string> &tname,
+                   const std::string &default_value);
   // </group>
 
   // Sets foundDir to the first /firstPart/lastPart path that it finds
@@ -263,40 +264,40 @@ class Aipsrc {
   //   contents of prepends
   //   + useStd ? (., aipsHome(), aipsRoot()) : ()
   //   + contents of appends
-  static bool findDir(String &foundDir, const String &lastPart = "",
-                      const Vector<String> &prepends = Vector<String>(),
-                      const Vector<String> &appends = Vector<String>(), bool useStds = true);
+  static bool findDir(std::string &foundDir, const std::string &lastPart = "",
+                      const Vector<std::string> &prepends = Vector<std::string>(),
+                      const Vector<std::string> &appends = Vector<std::string>(), bool useStds = true);
 
   // Functions to register keywords for later use in get() and set(). The
   // returned value is the index for get() and set().
   // <group>
-  static unsigned int registerRC(const String &keyword, const String &default_value);
-  static unsigned int registerRC(const String &keyword, int Nname, const String tname[],
-                                 const String &default_value);
-  static unsigned int registerRC(const String &keyword, const Vector<String> &tname,
-                                 const String &default_value);
+  static unsigned int registerRC(const std::string &keyword, const std::string &default_value);
+  static unsigned int registerRC(const std::string &keyword, int Nname, const std::string tname[],
+                                 const std::string &default_value);
+  static unsigned int registerRC(const std::string &keyword, const Vector<std::string> &tname,
+                                 const std::string &default_value);
   // </group>
 
   // Gets are like find, but using registered integers rather than names.
   // <group>
-  static const String &get(unsigned int keyword);
+  static const std::string &get(unsigned int keyword);
   // get for code
   static const unsigned int &get(unsigned int &code, unsigned int keyword);
   // </group>
 
   // Sets allow registered values to be set
   // <group>
-  static void set(unsigned int keyword, const String &default_value);
-  static void set(unsigned int keyword, int Nname, const String tname[],
-                  const String &default_value);
-  static void set(unsigned int keyword, const Vector<String> &tname, const String &default_value);
+  static void set(unsigned int keyword, const std::string &default_value);
+  static void set(unsigned int keyword, int Nname, const std::string tname[],
+                  const std::string &default_value);
+  static void set(unsigned int keyword, const Vector<std::string> &tname, const std::string &default_value);
   // </group>
 
   // Save a registered keyword value to <src>$HOME/.aipsrc</src>
   // <group>
   static void save(unsigned int keyword);
-  static void save(unsigned int keyword, const String tname[]);
-  static void save(unsigned int keyword, const Vector<String> &tname);
+  static void save(unsigned int keyword, const std::string tname[]);
+  static void save(unsigned int keyword, const Vector<std::string> &tname);
   // </group>
 
   // Set an AIPSPATH that should be used in stead of a global AIPSPATH.
@@ -304,16 +305,16 @@ class Aipsrc {
   // will have up to 4 fields (which can all be empty) giving the root, host,
   // site and arch directory that will be searched for possible
   // <src>[.]aipsrc</src> files.
-  static void setAipsPath(const String &path = String());
+  static void setAipsPath(const std::string &path = std::string());
 
   // Returns the appropriate Casacore or system variable values
   // <group>
-  static const String &aipsRoot();
-  static const String &aipsArch();
-  static const String &aipsSite();
-  static const String &aipsHost();
+  static const std::string &aipsRoot();
+  static const std::string &aipsArch();
+  static const std::string &aipsSite();
+  static const std::string &aipsHost();
   // Returns: <src>~/aips++</src>
-  static const String &aipsHome();
+  static const std::string &aipsHome();
   // </group>
 
   // The <src>reRead()</src> function will reinitialise the static maps and read
@@ -333,8 +334,8 @@ class Aipsrc {
   // The following functions return the full lists of available data. They could
   // be useful for debugging purposes.
   // <group>
-  static const Block<String> &values();
-  static const Block<String> &patterns();
+  static const Block<std::string> &values();
+  static const Block<std::string> &patterns();
   // </group>
 
   // The following <src>show()</src> function, useful for debugging, outputs
@@ -346,29 +347,29 @@ class Aipsrc {
   // <group>
   // Read aipsrc type files (without wildcards), and return the unique names
   // and values in the Vector arguments. The return value is number of names.
-  static unsigned int genRestore(Vector<String> &namlst, Vector<String> &vallst,
-                                 const String &fileList);
+  static unsigned int genRestore(Vector<std::string> &namlst, Vector<std::string> &vallst,
+                                 const std::string &fileList);
   // Save the names/values in file
-  static void genSave(Vector<String> &namlst, Vector<String> &vallst, const String &fnam);
+  static void genSave(Vector<std::string> &namlst, Vector<std::string> &vallst, const std::string &fnam);
   // Set (new or overwrite) keyword/value pair
-  static void genSet(Vector<String> &namlst, Vector<String> &vallst, const String &nam,
-                     const String &val);
+  static void genSet(Vector<std::string> &namlst, Vector<std::string> &vallst, const std::string &nam,
+                     const std::string &val);
   // Remove a keyword from list (false if not in list)
-  static bool genUnSet(Vector<String> &namlst, Vector<String> &vallst, const String &nam);
+  static bool genUnSet(Vector<std::string> &namlst, Vector<std::string> &vallst, const std::string &nam);
   // Get the value of a keyword
-  static bool genGet(String &val, Vector<String> &namlst, Vector<String> &vallst,
-                     const String &nam);
+  static bool genGet(std::string &val, Vector<std::string> &namlst, Vector<std::string> &vallst,
+                     const std::string &nam);
   // </group>
 
  protected:
   // Actual find function
-  static bool find(String &value, const String &keyword, unsigned int start);
+  static bool find(std::string &value, const std::string &keyword, unsigned int start);
   // Actual find function to use during parse() without recursing into parse()
-  static bool findNoParse(String &value, const String &keyword, unsigned int start);
+  static bool findNoParse(std::string &value, const std::string &keyword, unsigned int start);
   // The registration function
-  static unsigned int registerRC(const String &keyword, std::vector<String> &nlst);
+  static unsigned int registerRC(const std::string &keyword, std::vector<std::string> &nlst);
   // Actual saving
-  static void save(const String keyword, const String val);
+  static void save(const std::string keyword, const std::string val);
 
  private:
   // # Data
@@ -377,33 +378,33 @@ class Aipsrc {
   // Last time data was (re)read
   static double lastParse;
   // List of values belonging to keywords found
-  static Block<String> keywordValue;
+  static Block<std::string> keywordValue;
   // List of patterns deducted from names
-  static Block<String> keywordPattern;
+  static Block<std::string> keywordPattern;
   // The start of the non-home values
   static unsigned int fileEnd;
   // The possibly set external AIPSPATH
-  static String extAipsPath;
+  static std::string extAipsPath;
   // AIPSROOT
-  static String root;
+  static std::string root;
   // AIPSARCH
-  static String arch;
+  static std::string arch;
   // AIPSSITE
-  static String site;
+  static std::string site;
   // AIPSHOST
-  static String host;
+  static std::string host;
   // AIPSHOME
-  static String home;
+  static std::string home;
   // HOME
-  static String uhome;
+  static std::string uhome;
   // Indicate above filled
   static bool filled;
   // String register list
   // <group>
-  static std::vector<String> string_values_;
-  static std::vector<String> string_names_;
+  static std::vector<std::string> string_values_;
+  static std::vector<std::string> string_names_;
   static std::vector<unsigned int> coded_values_;
-  static std::vector<String> coded_names_;
+  static std::vector<std::string> coded_names_;
   // </group>
 
   Aipsrc() = delete;
@@ -413,17 +414,17 @@ class Aipsrc {
   //  Read in the aipsrc files. Always called using theirCallOnce (except for reRead()).
   //  <group>
   static void parse();
-  static void doParse(String &fileList);
+  static void doParse(std::string &fileList);
   // </group>
 
   // The following parse function can be used for any list of files. It will
   // return the list of Patterns and values found, and the last keyword number
   // of first file in list.
-  static unsigned int genParse(Block<String> &keywordPattern, Block<String> &keywordValue,
-                               unsigned int &fileEnd, const String &fileList);
+  static unsigned int genParse(Block<std::string> &keywordPattern, Block<std::string> &keywordValue,
+                               unsigned int &fileEnd, const std::string &fileList);
 
   // Locate the right keyword in the static maps
-  static bool matchKeyword(unsigned int &where, const String &keyword, unsigned int start);
+  static bool matchKeyword(unsigned int &where, const std::string &keyword, unsigned int start);
   // Fill in root, arch, site, host and home
   static void fillAips();
 };

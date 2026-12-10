@@ -32,16 +32,18 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 BFEngineMask::BFEngineMask(unsigned int mask) : itsMask(mask) {}
 
-BFEngineMask::BFEngineMask(const Array<String>& keys, unsigned int defaultMask)
+BFEngineMask::BFEngineMask(const Array<std::string>& keys, unsigned int defaultMask)
     : itsMaskKeys(keys), itsMask(defaultMask) {}
 
 void BFEngineMask::fromRecord(const RecordInterface& spec, const TableColumn& column,
-                              const String& prefix) {
-  String keyName = prefix + "Mask";
+                              const std::string& prefix) {
+  std::string keyName = prefix + "Mask";
   if (spec.isDefined(keyName)) {
     itsMask = spec.asuInt(keyName);
   }
@@ -52,7 +54,7 @@ void BFEngineMask::fromRecord(const RecordInterface& spec, const TableColumn& co
   }
 }
 
-void BFEngineMask::toRecord(RecordInterface& spec, const String& prefix) const {
+void BFEngineMask::toRecord(RecordInterface& spec, const std::string& prefix) const {
   spec.define(prefix + "Mask", itsMask);
   spec.define(prefix + "MaskKeys", itsMaskKeys);
 }
@@ -62,8 +64,8 @@ void BFEngineMask::makeMask(const TableColumn& column) {
     if (column.keywordSet().isDefined("FLAGSETS")) {
       const RecordInterface& rec = column.keywordSet().asRecord("FLAGSETS");
       unsigned int mask = 0;
-      Array<String>::const_iterator iterEnd = itsMaskKeys.end();
-      for (Array<String>::const_iterator iter = itsMaskKeys.begin(); iter != iterEnd; ++iter) {
+      Array<std::string>::const_iterator iterEnd = itsMaskKeys.end();
+      for (Array<std::string>::const_iterator iter = itsMaskKeys.begin(); iter != iterEnd; ++iter) {
         if (rec.isDefined(*iter)) {
           mask = mask | rec.asuInt(*iter);
         }

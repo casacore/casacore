@@ -30,6 +30,8 @@
 #include <casacore/ms/MeasurementSets/MSTable.h>
 #include <casacore/ms/MeasurementSets/MSFieldEnums.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -85,8 +87,8 @@ class MSField : public MSFieldEnums, public MSTable<MSFieldEnums> {
   //   <li> AipsError
   // </thrown>
   // <group name=tableLikeConstructors>
-  MSField(const String &tableName, TableOption = Table::Old);
-  MSField(const String &tableName, const String &tableDescName, TableOption = Table::Old);
+  MSField(const std::string &tableName, TableOption = Table::Old);
+  MSField(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
   MSField(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSField(const Table &table);
   MSField(const MSField &other);
@@ -110,7 +112,7 @@ class MSField : public MSFieldEnums, public MSTable<MSFieldEnums> {
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSField referenceCopy(const String &newTableName, const Block<String> &writableColumns) const;
+  MSField referenceCopy(const std::string &newTableName, const Block<std::string> &writableColumns) const;
 
   // Add an ephemeris table (there can be many) to the Field table.
   // The table is copied from inputEphemTableName and named
@@ -118,8 +120,8 @@ class MSField : public MSFieldEnums, public MSTable<MSFieldEnums> {
   // If any tables of the same id exist already, they are removed beforehand.
   // The optional EPHEMERIS_ID column is added if it doesn't exist, yet.
   // Return false in case of errors.
-  bool addEphemeris(const unsigned int id, const String &inputEphemTableName,
-                    const String &comment);
+  bool addEphemeris(const unsigned int id, const std::string &inputEphemTableName,
+                    const std::string &comment);
 
   // Remove (delete) any ephemeris tables with given id (without changes to
   // the EPHEMERIS_ID column).

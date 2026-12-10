@@ -28,14 +28,16 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Utilities/Regex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TaQLNodeRep::TaQLNodeRep(int nodeType) : itsNodeType(nodeType), itsStyle(TaQLNode::theirStyle) {}
 
 TaQLNodeRep::~TaQLNodeRep() {}
 
-String TaQLNodeRep::checkDataType(const String& dtype) {
-  String dtstr(dtype);
+std::string TaQLNodeRep::checkDataType(const std::string& dtype) {
+  std::string dtstr(dtype);
   if (!dtstr.empty()) {
     ToUpperCaseInPlace(dtstr);
     if (dtstr == "B" || dtstr == "BOOL" || dtstr == "BOOLEAN") {
@@ -71,12 +73,12 @@ String TaQLNodeRep::checkDataType(const String& dtype) {
   return dtstr;
 }
 
-String TaQLNodeRep::addEscape(const String& str) const {
+std::string TaQLNodeRep::addEscape(const std::string& str) const {
   // This Regex contains the NAMETABC characters in TableGram.ll.
   static Regex re("[A-Za-z0-9_./+\\-~$@:]");
-  String out;
+  std::string out;
   for (size_t i = 0; i < str.size(); ++i) {
-    if (!RegexMatches(String(1, str[i]), re)) {
+    if (!RegexMatches(std::string(1, str[i]), re)) {
       out += '\\';
     }
     out += str[i];

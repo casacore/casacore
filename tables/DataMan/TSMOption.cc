@@ -26,6 +26,8 @@
 #include <casacore/tables/DataMan/TSMOption.h>
 #include <casacore/casa/System/AipsrcValue.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TSMOption::TSMOption(TSMOption::Option option, int bufferSize, int maxCacheSizeMB)
@@ -34,8 +36,8 @@ TSMOption::TSMOption(TSMOption::Option option, int bufferSize, int maxCacheSizeM
 void TSMOption::fillOption(bool newTable) {
   // Get variables from aipsrc if needed.
   if (itsOption == TSMOption::Aipsrc) {
-    String opt;
-    AipsrcValue<String>::find(opt, "table.tsm.option", "cache");
+    std::string opt;
+    AipsrcValue<std::string>::find(opt, "table.tsm.option", "cache");
     ToLowerCaseInPlace(opt);
     if (opt == "map" || opt == "mmap") {
       itsOption = TSMOption::MMap;

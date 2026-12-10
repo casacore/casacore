@@ -49,6 +49,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 DirectionCoordinate makeDirectionCoordinate(bool unitsAreDegrees = true,
                                             MDirection::Types type = MDirection::J2000);
 SpectralCoordinate makeSpectralCoordinate();
@@ -57,7 +59,7 @@ QualityCoordinate makeQualityCoordinate();
 LinearCoordinate makeLinearCoordinate(unsigned int nAxes = 2);
 TabularCoordinate makeTabularCoordinate();
 CoordinateSystem makeCoordinateSystem(unsigned int& nCoords, Vector<int>& types,
-                                      Vector<String>& sTypes, unsigned int& iDC, unsigned int& iSpC,
+                                      Vector<std::string>& sTypes, unsigned int& iDC, unsigned int& iSpC,
                                       unsigned int& iTC, unsigned int& iStC, unsigned int& iQuC,
                                       unsigned int& iLC, DirectionCoordinate& dC,
                                       SpectralCoordinate& spC, TabularCoordinate& tC,
@@ -65,7 +67,7 @@ CoordinateSystem makeCoordinateSystem(unsigned int& nCoords, Vector<int>& types,
                                       LinearCoordinate& lC);
 
 void doit(CoordinateSystem& lc, unsigned int nCoords, const Vector<int>& types,
-          const Vector<String>& sTypes, const unsigned int iDC, const unsigned int iSpC,
+          const Vector<std::string>& sTypes, const unsigned int iDC, const unsigned int iSpC,
           const unsigned int iTC, const unsigned int iStC, const unsigned int iQuC,
           const unsigned int iLC, const DirectionCoordinate&, const SpectralCoordinate&,
           const TabularCoordinate&, const StokesCoordinate&, const QualityCoordinate&,
@@ -84,7 +86,7 @@ int main() {
   try {
     unsigned int nCoords;
     Vector<int> types;
-    Vector<String> sTypes;
+    Vector<std::string> sTypes;
     DirectionCoordinate dC;
     SpectralCoordinate spC;
     TabularCoordinate tC;
@@ -110,29 +112,29 @@ int main() {
       // near tests
 
       if (!cSys1.near(cSys1)) {
-        String msg = String("Failed near test 0 because ") + cSys1.errorMessage();
+        std::string msg = std::string("Failed near test 0 because ") + cSys1.errorMessage();
         throw(AipsError(msg));
       }
       if (!cSys1.near(cSys2)) {
-        String msg = String("Failed near test 1 because ") + cSys1.errorMessage();
+        std::string msg = std::string("Failed near test 1 because ") + cSys1.errorMessage();
         throw(AipsError(msg));
       }
       Vector<int> excludeAxes(2);
       excludeAxes(0) = 0;
       excludeAxes(1) = 2;
       if (!cSys1.near(cSys2, excludeAxes)) {
-        String msg = String("Failed near test 2 because ") + cSys1.errorMessage();
+        std::string msg = std::string("Failed near test 2 because ") + cSys1.errorMessage();
         throw(AipsError(msg));
       }
 
       // nearPixel tests
 
       if (!cSys1.nearPixel(cSys1)) {
-        String msg = String("Failed nearPixel test 0 because ") + cSys1.errorMessage();
+        std::string msg = std::string("Failed nearPixel test 0 because ") + cSys1.errorMessage();
         throw(AipsError(msg));
       }
       if (!cSys1.nearPixel(cSys2)) {
-        String msg = String("Failed nearPixel test 1 because ") + cSys1.errorMessage();
+        std::string msg = std::string("Failed nearPixel test 1 because ") + cSys1.errorMessage();
         throw(AipsError(msg));
       }
       //
@@ -146,7 +148,7 @@ int main() {
       refVal1(0) += inc1(0);
       cSys1.setReferenceValue(refVal1);
       if (cSys1.nearPixel(cSys2)) {
-        String msg = String("Unexpectedly passed nearPixel test 2");
+        std::string msg = std::string("Unexpectedly passed nearPixel test 2");
         throw(AipsError(msg));
       }
       refVal1(0) -= inc1(0);
@@ -154,7 +156,7 @@ int main() {
       refVal2(0) += inc2(0);
       cSys2.setReferenceValue(refVal2);
       if (cSys1.nearPixel(cSys2)) {
-        String msg = String("Unexpectedly passed nearPixel test 3");
+        std::string msg = std::string("Unexpectedly passed nearPixel test 3");
         throw(AipsError(msg));
       }
       refVal2(0) -= inc2(0);
@@ -164,7 +166,7 @@ int main() {
       refPix1(0) += 1;
       cSys1.setReferencePixel(refPix1);
       if (cSys1.nearPixel(cSys2)) {
-        String msg = String("Unexpectedly passed nearPixel test 4");
+        std::string msg = std::string("Unexpectedly passed nearPixel test 4");
         throw(AipsError(msg));
       }
       refPix1(0) -= 1;
@@ -172,7 +174,7 @@ int main() {
       refPix2(0) += 1;
       cSys2.setReferencePixel(refPix2);
       if (cSys1.nearPixel(cSys2)) {
-        String msg = String("Unexpectedly passed nearPixel test 5");
+        std::string msg = std::string("Unexpectedly passed nearPixel test 5");
         throw(AipsError(msg));
       }
       refPix2(0) -= 1;
@@ -181,7 +183,7 @@ int main() {
       inc1(0) *= 2.0;
       cSys1.setIncrement(inc1);
       if (cSys1.nearPixel(cSys2)) {
-        String msg = String("Unexpectedly passed nearPixel test 6");
+        std::string msg = std::string("Unexpectedly passed nearPixel test 6");
         throw(AipsError(msg));
       }
       inc1(0) /= 2.0;
@@ -189,7 +191,7 @@ int main() {
       inc2(0) *= 2.0;
       cSys2.setIncrement(inc2);
       if (cSys1.nearPixel(cSys2)) {
-        String msg = String("Unexpectedly passed nearPixel test 7");
+        std::string msg = std::string("Unexpectedly passed nearPixel test 7");
         throw(AipsError(msg));
       }
 
@@ -201,7 +203,7 @@ int main() {
       pAxis = 1;
       cSys1.removePixelAxis(pAxis, 0.0);
       if (cSys1.nearPixel(cSys2)) {
-        String msg = String("Unexpectedly passed nearPixel test 8");
+        std::string msg = std::string("Unexpectedly passed nearPixel test 8");
         throw(AipsError(msg));
       }
 
@@ -211,7 +213,7 @@ int main() {
       pAxis = 1;
       cSys2.removePixelAxis(pAxis, 0.0);
       if (!cSys1.nearPixel(cSys2)) {
-        String msg = String("Failed nearPixel test 9 because ") + cSys1.errorMessage();
+        std::string msg = std::string("Failed nearPixel test 9 because ") + cSys1.errorMessage();
         throw(AipsError(msg));
       }
     }
@@ -219,11 +221,11 @@ int main() {
       CoordinateSystem cSys = makeCoordinateSystem(nCoords, types, sTypes, iDC, iSpC, iTC, iStC,
                                                    iQuC, iLC, dC, spC, tC, stC, quC, lC);
 
-      String oneStokes = cSys.stokesAtPixel((unsigned int)1);
+      std::string oneStokes = cSys.stokesAtPixel((unsigned int)1);
       if (oneStokes != "RL") {
         throw(AipsError("Stokes value at pixel 1 is wrong!"));
       }
-      String oneQual = cSys.qualityAtPixel((unsigned int)1);
+      std::string oneQual = cSys.qualityAtPixel((unsigned int)1);
       if (oneQual != "ERROR") {
         throw(AipsError("Quality value at pixel 1 is wrong!"));
       }
@@ -257,7 +259,7 @@ int main() {
       CoordinateSystem cSys = makeCoordinateSystem(nCoords, types, sTypes, iDC, iSpC, iTC, iStC,
                                                    iQuC, iLC, dC, spC, tC, stC, quC, lC);
       //
-      LogOrigin lO(String("tCoordinateSystem"), String("main()"), WHERE);
+      LogOrigin lO(std::string("tCoordinateSystem"), std::string("main()"), WHERE);
       LogIO os(lO);
       IPosition s1, s2;
       cSys.list(os, MDoppler::RADIO, s1, s2);
@@ -268,7 +270,7 @@ int main() {
     {
       cout << "*** Test getWorldAxisOrder" << endl;
       CoordinateSystem csys = CoordinateUtil::defaultCoords(4);
-      Vector<String> myNames(1, "spectral");
+      Vector<std::string> myNames(1, "spectral");
       bool ok = true;
       try {
         Vector<int> axes = csys.getWorldAxesOrder(myNames, false, false);
@@ -341,7 +343,7 @@ int main() {
     {
       cout << "*** test setRestFrequency()" << endl;
       bool ok = false;
-      String errorMsg;
+      std::string errorMsg;
 
       CoordinateSystem csys = CoordinateUtil::defaultCoords3D();
 
@@ -448,7 +450,7 @@ int main() {
 }
 
 void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types,
-          const Vector<String>& sTypes, const unsigned int iDC, const unsigned int iSpC,
+          const Vector<std::string>& sTypes, const unsigned int iDC, const unsigned int iSpC,
           const unsigned int iTC, const unsigned int iStC, const unsigned int iQuC,
           const unsigned int iLC, const DirectionCoordinate& dC, const SpectralCoordinate& spC,
           const TabularCoordinate& tC, const StokesCoordinate& stC, const QualityCoordinate& quC,
@@ -457,7 +459,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
   {
     CoordinateSystem cSys2(cSys);
     if (!cSys.near(cSys2)) {
-      String msg = String("Failed copy constructor test because ") + cSys.errorMessage();
+      std::string msg = std::string("Failed copy constructor test because ") + cSys.errorMessage();
       throw(AipsError(msg));
     }
   }
@@ -468,7 +470,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     CoordinateSystem cSys2;
     cSys2 = cSys;
     if (!cSys.near(cSys2)) {
-      String msg = String("Failed assignment test because ") + cSys.errorMessage();
+      std::string msg = std::string("Failed assignment test because ") + cSys.errorMessage();
       throw(AipsError(msg));
     }
   }
@@ -496,14 +498,14 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     }
   }
   //
-  String msg;
+  std::string msg;
   int iC;
   iC = cSys.findCoordinate(Coordinate::DIRECTION);
   if (iC != int(iDC)) {
     throw(AipsError("Failed findCoordinate test 1"));
   }
   if (!dC.near(cSys.directionCoordinate(static_cast<unsigned int>(iC)))) {
-    msg = String("Failed directionCoordinate test because ") + dC.errorMessage();
+    msg = std::string("Failed directionCoordinate test because ") + dC.errorMessage();
     throw(AipsError(msg));
   }
   //
@@ -512,7 +514,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     throw(AipsError("Failed findCoordinate test 2"));
   }
   if (!spC.near(cSys.spectralCoordinate(static_cast<unsigned int>(iC)))) {
-    msg = String("Failed spectralCoordinate test because ") + spC.errorMessage();
+    msg = std::string("Failed spectralCoordinate test because ") + spC.errorMessage();
     throw(AipsError(msg));
   }
   //
@@ -521,7 +523,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     throw(AipsError("Failed findCoordinate test 3"));
   }
   if (!tC.near(cSys.tabularCoordinate(static_cast<unsigned int>(iC)))) {
-    msg = String("Failed tabularCoordinate test because ") + tC.errorMessage();
+    msg = std::string("Failed tabularCoordinate test because ") + tC.errorMessage();
     throw(AipsError(msg));
   }
   //
@@ -530,7 +532,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     throw(AipsError("Failed findCoordinate test 4"));
   }
   if (!stC.near(cSys.stokesCoordinate(static_cast<unsigned int>(iC)))) {
-    msg = String("Failed stokesCoordinate test because ") + stC.errorMessage();
+    msg = std::string("Failed stokesCoordinate test because ") + stC.errorMessage();
     throw(AipsError(msg));
   }
   const int stokesPixelAxis = cSys.pixelAxes(iC)(0);
@@ -542,7 +544,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     throw(AipsError("Failed findCoordinate test 5"));
   }
   if (!quC.near(cSys.qualityCoordinate(static_cast<unsigned int>(iC)))) {
-    msg = String("Failed qualityCoordinate test because ") + quC.errorMessage();
+    msg = std::string("Failed qualityCoordinate test because ") + quC.errorMessage();
     throw(AipsError(msg));
   }
   const int qualityPixelAxis = cSys.pixelAxes(iC)(0);
@@ -554,7 +556,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     throw(AipsError("Failed findCoordinate test 6"));
   }
   if (!lC.near(cSys.linearCoordinate(static_cast<unsigned int>(iC)))) {
-    msg = String("Failed linearCoordinate test because ") + lC.errorMessage();
+    msg = std::string("Failed linearCoordinate test because ") + lC.errorMessage();
     throw(AipsError(msg));
   }
   //
@@ -682,17 +684,17 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
   // Vaguely convinced that worldAxes works, continue on
   // and check the world axis descriptors
   //
-  Vector<String> worldAxisNames = cSys.worldAxisNames();
-  Vector<String> worldAxisUnits = cSys.worldAxisUnits();
+  Vector<std::string> worldAxisNames = cSys.worldAxisNames();
+  Vector<std::string> worldAxisUnits = cSys.worldAxisUnits();
   Vector<double> refValues = cSys.referenceValue();
   Vector<double> inc = cSys.increment();
   //
   for (unsigned int i = 0; i < cSys.nCoordinates(); i++) {
     Vector<int> worldAxes = cSys.worldAxes(i);
-    Vector<String> worldAxisNames2 = cSys.coordinate(i).worldAxisNames();
-    Vector<String> worldAxisNames3(worldAxes.nelements());
-    Vector<String> worldAxisUnits2 = cSys.coordinate(i).worldAxisUnits();
-    Vector<String> worldAxisUnits3(worldAxes.nelements());
+    Vector<std::string> worldAxisNames2 = cSys.coordinate(i).worldAxisNames();
+    Vector<std::string> worldAxisNames3(worldAxes.nelements());
+    Vector<std::string> worldAxisUnits2 = cSys.coordinate(i).worldAxisUnits();
+    Vector<std::string> worldAxisUnits3(worldAxes.nelements());
     Vector<double> refValues2 = cSys.coordinate(i).referenceValue();
     Vector<double> refValues3(worldAxes.nelements());
     Vector<double> inc2 = cSys.coordinate(i).increment();
@@ -720,7 +722,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
   //
   worldAxisNames(0) = "Horsies";
   if (!cSys.setWorldAxisNames(worldAxisNames)) {
-    throw(AipsError(String("Failed to set world axis name because") + cSys.errorMessage()));
+    throw(AipsError(std::string("Failed to set world axis name because") + cSys.errorMessage()));
   }
   if (!allEQ(worldAxisNames, cSys.worldAxisNames())) {
     throw(AipsError("Failed axis name set/recovery test"));
@@ -732,7 +734,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
   refValues(stokesWorldAxis) = t;
   refValues(qualityWorldAxis) = u;
   if (!cSys.setReferenceValue(refValues)) {
-    throw(AipsError(String("Failed to set reference value because") + cSys.errorMessage()));
+    throw(AipsError(std::string("Failed to set reference value because") + cSys.errorMessage()));
   }
   if (!allNear(refValues, cSys.referenceValue(), 1e-6)) {
     throw(AipsError("Failed reference value set/recovery test"));
@@ -744,7 +746,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
   inc(stokesWorldAxis) = t;
   inc(qualityWorldAxis) = u;
   if (!cSys.setIncrement(inc)) {
-    throw(AipsError(String("Failed to set increment because") + cSys.errorMessage()));
+    throw(AipsError(std::string("Failed to set increment because") + cSys.errorMessage()));
   }
   if (!allNear(inc, cSys.increment(), 1e-6)) {
     throw(AipsError("Failed increment set/recovery test"));
@@ -754,7 +756,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
   inc(0) = inc(0) * 2;
   inc(qualityWorldAxis) = t;
   if (!cSys.setIncrement(inc)) {
-    throw(AipsError(String("Failed to set increment because") + cSys.errorMessage()));
+    throw(AipsError(std::string("Failed to set increment because") + cSys.errorMessage()));
   }
   if (!allNear(inc, cSys.increment(), 1e-6)) {
     throw(AipsError("Failed increment set/recovery test"));
@@ -766,13 +768,13 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     worldAxisUnits(worldAxes(0)) = "deg";
     worldAxisUnits(worldAxes(1)) = "arcmin";
     if (!cSys.setWorldAxisUnits(worldAxisUnits)) {
-      throw(AipsError(String("Failed to set axis units because") + cSys.errorMessage()));
+      throw(AipsError(std::string("Failed to set axis units because") + cSys.errorMessage()));
     }
     if (!allEQ(worldAxisUnits, cSys.worldAxisUnits())) {
       throw(AipsError("Failed axis units set/recovery test"));
     }
   }
-  Vector<String> bogus = worldAxisUnits.copy();
+  Vector<std::string> bogus = worldAxisUnits.copy();
   bogus.resize(worldAxisUnits.size() - 1);
   AlwaysAssert(!cSys.setWorldAxisUnits(bogus), AipsError);
   try {
@@ -805,7 +807,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
   refPixels(stokesPixelAxis) = t;
   refPixels(qualityPixelAxis) = u;
   if (!cSys.setReferencePixel(refPixels)) {
-    throw(AipsError(String("Failed to set reference pixel because") + cSys.errorMessage()));
+    throw(AipsError(std::string("Failed to set reference pixel because") + cSys.errorMessage()));
   }
   if (!allNear(refPixels, cSys.referencePixel(), 1e-6)) {
     throw(AipsError("Failed reference pixel set/recovery test"));
@@ -845,7 +847,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
   cdeltOut(0) *= 10.;
 
   if (!cSys.setLinearTransform(xform)) {
-    throw(AipsError(String("Failed to set linear transform because") + cSys.errorMessage()));
+    throw(AipsError(std::string("Failed to set linear transform because") + cSys.errorMessage()));
   }
 
   if (!allNear(xformOut, cSys.linearTransform(), 1e-6)) {
@@ -861,7 +863,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
   //
   {
     CoordinateSystem cSys3;
-    Vector<String> header;
+    Vector<std::string> header;
     Record rec;
     IPosition shape;
     int stokesFITSValue = -1;
@@ -889,7 +891,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     shape(stokesAxis) = shapeStokes;
     shape(qualAxis) = shapeQual;
     if (!cSys2.toFITSHeader(rec, shape, true, 'c', false, true, true)) {
-      throw(AipsError(String("Failed to convert to FITS header (1)")));
+      throw(AipsError(std::string("Failed to convert to FITS header (1)")));
     }
 
     // Assigning cSys3 rather than leaving it empty will force testing of
@@ -899,7 +901,7 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     // correctly
 
     //       CoordinateSystem cSys3 = CoordinateUtil::defaultCoords2D();
-    //       Vector<String> header;
+    //       Vector<std::string> header;
     //       Int stokesFITSValue = -1;
     //       if (!CoordinateSystem::fromFITSHeader(stokesFITSValue, cSys3, rec, header,
     // 					    shape, 0)) {
@@ -931,14 +933,14 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     IPosition shape(cSys2.nPixelAxes(), 64);
     shape(stokesAxis) = shapeStokes;
     if (!cSys2.toFITSHeader(rec, shape, true, 'c', false, true, true)) {
-      throw(AipsError(String("Failed to convert to FITS header (2)")));
+      throw(AipsError(std::string("Failed to convert to FITS header (2)")));
     }
 
     // This part still needs to be fixed. At the moment it doesn't use fromFITSHeader
     // correctly
 
     //       CoordinateSystem cSys3;
-    //       Vector<String> header;
+    //       Vector<std::string> header;
     //       Int stokesFITSValue = -1;
     //       if (!CoordinateSystem::fromFITSHeader(stokesFITSValue, cSys3, rec, header, shape, 0)) {
     // 	  throw(AipsError("Failed to convert from FITS header (2)"));
@@ -965,14 +967,14 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     IPosition shape(cSys2.nPixelAxes(), 64);
     shape(stokesAxis) = shapeStokes;
     if (!cSys2.toFITSHeader(rec, shape, true, 'c', false, true, true)) {
-      throw(AipsError(String("Failed to convert to FITS header (3)")));
+      throw(AipsError(std::string("Failed to convert to FITS header (3)")));
     }
 
     // This part still needs to be fixed. At the moment it doesn't use fromFITSHeader
     // correctly
 
     //       CoordinateSystem cSys3;
-    //       Vector<String> header;
+    //       Vector<std::string> header;
     //       Int stokesFITSValue = -1;
     //       if (!CoordinateSystem::fromFITSHeader(stokesFITSValue, cSys3, rec, header, shape, 0)) {
     //          throw(AipsError("Failed to convert from FITS header (3)"));
@@ -999,14 +1001,14 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     IPosition shape(cSys2.nPixelAxes(), 64);
     shape(stokesAxis) = shapeStokes;
     if (!cSys2.toFITSHeader(rec, shape, true, 'c', false, true, true)) {
-      throw(AipsError(String("Failed to convert to FITS header (4)")));
+      throw(AipsError(std::string("Failed to convert to FITS header (4)")));
     }
 
     // This part still needs to be fixed. At the moment it doesn't use fromFITSHeader
     // correctly
 
     //       CoordinateSystem cSys3;
-    //       Vector<String> header;
+    //       Vector<std::string> header;
     //       Int stokesFITSValue = -1;
     //       if (!CoordinateSystem::fromFITSHeader(stokesFITSValue, cSys3, rec, header, shape, 0)) {
     //          throw(AipsError("Failed to convert from FITS header (4)"));
@@ -1221,14 +1223,14 @@ void doit2(CoordinateSystem& cSys)
   //
   Vector<double> pixel(cSys.referencePixel()), world;
   if (!cSys.toWorld(world, pixel)) {
-    throw(AipsError(String("toWorld #1 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toWorld #1 conversion failed because ") + cSys.errorMessage()));
   }
   if (!allNear(world, cSys.referenceValue(), 1e-6)) {
     throw(AipsError("Coordinate conversion gave wrong results"));
   }
 
   if (!cSys.toPixel(pixel, world)) {
-    throw(AipsError(String("toPixel conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toPixel conversion failed because ") + cSys.errorMessage()));
   }
   if (!allNear(pixel, cSys.referencePixel(), 1e-6)) {
     throw(AipsError("Coordinate conversion gave wrong results"));
@@ -1237,10 +1239,10 @@ void doit2(CoordinateSystem& cSys)
   pixel(0) = 123.0;
   Vector<double> pixel2(pixel.copy());
   if (!cSys.toWorld(world, pixel)) {
-    throw(AipsError(String("toWorld #2 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toWorld #2 conversion failed because ") + cSys.errorMessage()));
   }
   if (!cSys.toPixel(pixel, world)) {
-    throw(AipsError(String("toPixel #3 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toPixel #3 conversion failed because ") + cSys.errorMessage()));
   }
   if (!allNear(pixel2, pixel, 1e-6)) {
     throw(AipsError("Coordinate reflection gave wrong results"));
@@ -1253,10 +1255,10 @@ void doit2(CoordinateSystem& cSys)
   for (unsigned int i = 0; i < iPixel.nelements(); i++) iPixel(i) = int(pixel(i));
   Vector<double> world2;
   if (!cSys.toWorld(world, pixel)) {
-    throw(AipsError(String("toWorld #4 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toWorld #4 conversion failed because ") + cSys.errorMessage()));
   }
   if (!cSys.toWorld(world2, iPixel)) {
-    throw(AipsError(String("toWorld #5 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toWorld #5 conversion failed because ") + cSys.errorMessage()));
   }
   if (!allNear(world, world2, 1e-6)) {
     throw(AipsError("toWorld consistency test failed"));
@@ -1270,7 +1272,7 @@ void doit2(CoordinateSystem& cSys)
     pixel3.column(i) = cSys.referencePixel();
   }
   if (!cSys.toWorldMany(world3, pixel3, failures)) {
-    throw(AipsError(String("toWorldMany conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toWorldMany conversion failed because ") + cSys.errorMessage()));
   }
   for (unsigned int i = 0; i < nBatch; i++) {
     if (!allNear(world3.column(i), cSys.referenceValue(), 1e-6)) {
@@ -1281,7 +1283,7 @@ void doit2(CoordinateSystem& cSys)
   failures.resize(0);
   pixel3 = 0.0;
   if (!cSys.toPixelMany(pixel3, world3, failures)) {
-    throw(AipsError(String("toPixelMany conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toPixelMany conversion failed because ") + cSys.errorMessage()));
   }
   for (unsigned int i = 0; i < nBatch; i++) {
     if (!allNear(pixel3.column(i), cSys.referencePixel(), 1e-6)) {
@@ -1360,17 +1362,17 @@ void doit2(CoordinateSystem& cSys)
   {
     int iDC = cSys.findCoordinate(Coordinate::DIRECTION);
     Vector<int> worldAxes = cSys.worldAxes(iDC);
-    Vector<String> worldAxisUnits = cSys.worldAxisUnits();
+    Vector<std::string> worldAxisUnits = cSys.worldAxisUnits();
     worldAxisUnits(worldAxes(0)) = "rad";
     worldAxisUnits(worldAxes(1)) = "rad";
     cSys.setWorldAxisUnits(worldAxisUnits);
     //
-    String unit("rad");
+    std::string unit("rad");
     double val = 0.12343;
     Quantum<double> valq(0.12343, Unit("rad"));
     valq.convert(Unit("deg"));
-    String str = cSys.format(unit, Coordinate::FIXED, val, worldAxes(0), true, true, 4);
-    String str2 = cSys.formatQuantity(unit, Coordinate::FIXED, valq, worldAxes(0), true, true, 4);
+    std::string str = cSys.format(unit, Coordinate::FIXED, val, worldAxes(0), true, true, 4);
+    std::string str2 = cSys.formatQuantity(unit, Coordinate::FIXED, valq, worldAxes(0), true, true, 4);
     if (str != "0.1234" || str2 != "0.1234") {
       throw(AipsError("Failed format test 1"));
     }
@@ -1395,12 +1397,12 @@ void doit2(CoordinateSystem& cSys)
     int iSpC = cSys.findCoordinate(Coordinate::SPECTRAL);
     Vector<int> worldAxes = cSys.worldAxes(iSpC);
     //
-    String unit;
+    std::string unit;
     double val = 0.12343;
     Quantum<double> valq(0.12343, Unit("rad"));
     valq.convert(Unit("deg"));
-    String str = cSys.format(unit, Coordinate::FIXED, val, worldAxes(0), true, true, 4);
-    String str2 = cSys.formatQuantity(unit, Coordinate::FIXED, valq, worldAxes(0), true, true, 4);
+    std::string str = cSys.format(unit, Coordinate::FIXED, val, worldAxes(0), true, true, 4);
+    std::string str2 = cSys.formatQuantity(unit, Coordinate::FIXED, valq, worldAxes(0), true, true, 4);
     if (str != "0.1234" || str2 != "0.1234") {
       throw(AipsError("Failed format test 5"));
     }
@@ -1543,7 +1545,7 @@ void doit4()
   Vector<double> worldOut, pixelOut;
   IPosition shape(cSys.nPixelAxes(), 512);
   if (!cSys.setWorldMixRanges(shape)) {
-    throw(AipsError(String("setMixRanges failed with ") + cSys.errorMessage()));
+    throw(AipsError(std::string("setMixRanges failed with ") + cSys.errorMessage()));
   }
   //
   Vector<double> dRefVal = dC.referenceValue();
@@ -1556,11 +1558,11 @@ void doit4()
   Vector<double> worldMin = cSys.worldMixMin();
   Vector<double> worldMax = cSys.worldMixMax();
   if (cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin, worldMax)) {
-    throw(AipsError(String("toMix forced failure 1 did not occur")));
+    throw(AipsError(std::string("toMix forced failure 1 did not occur")));
   }
   pixelAxes(0) = true;
   if (cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin, worldMax)) {
-    throw(AipsError(String("toMix forced failure 2 did not occur")));
+    throw(AipsError(std::string("toMix forced failure 2 did not occur")));
   }
   //
   // First test pure pixel->world and world->pixel via the
@@ -1568,7 +1570,7 @@ void doit4()
   //
   pixelIn = cSys.referencePixel().copy();
   if (!cSys.toWorld(worldOut, pixelIn)) {
-    throw(AipsError(String("toWorld conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toWorld conversion failed because ") + cSys.errorMessage()));
   }
   //
   pixelAxes.set(true);
@@ -1576,7 +1578,7 @@ void doit4()
   Vector<double> worldOut2;
   if (!cSys.toMix(worldOut2, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin,
                   worldMax)) {
-    throw(AipsError(String("toMix 1 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toMix 1 conversion failed because ") + cSys.errorMessage()));
   }
   if (!allNear(worldOut, worldOut2, 1e-6)) {
     throw(AipsError("toWorld/toMix consistency test failed"));
@@ -1589,7 +1591,7 @@ void doit4()
   //
   worldIn = cSys.referenceValue().copy();
   if (!cSys.toPixel(pixelOut, worldIn)) {
-    throw(AipsError(String("toPixel conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toPixel conversion failed because ") + cSys.errorMessage()));
   }
   //
   pixelAxes.set(false);
@@ -1597,7 +1599,7 @@ void doit4()
   Vector<double> pixelOut2;
   if (!cSys.toMix(worldOut, pixelOut2, worldIn, pixelIn, worldAxes, pixelAxes, worldMin,
                   worldMax)) {
-    throw(AipsError(String("toMix 2 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toMix 2 conversion failed because ") + cSys.errorMessage()));
   }
   if (!allNear(pixelOut, pixelOut2, 1e-6)) {
     throw(AipsError("toPixel/toMix consistency test failed"));
@@ -1622,7 +1624,7 @@ void doit4()
   worldAxes(3) = true;
   //
   if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin, worldMax)) {
-    throw(AipsError(String("toMix 3 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toMix 3 conversion failed because ") + cSys.errorMessage()));
   }
   //
   if (!allNear(worldOut, cSys.referenceValue(), 1e-8)) {
@@ -1647,7 +1649,7 @@ void doit4()
   worldAxes(2) = true;
   //
   if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin, worldMax)) {
-    throw(AipsError(String("toMix 4 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toMix 4 conversion failed because ") + cSys.errorMessage()));
   }
   if (!allNear(worldOut, cSys.referenceValue(), 1e-8)) {
     throw(AipsError("toMix consistency test 2 failed"));
@@ -1674,7 +1676,7 @@ void doit4()
   Vector<double> savePixelIn(pixelIn.copy());
   //
   if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin, worldMax)) {
-    throw(AipsError(String("toMix 5 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toMix 5 conversion failed because ") + cSys.errorMessage()));
   }
   //
   pixelIn(0) = pixelOut(0);
@@ -1690,7 +1692,7 @@ void doit4()
   worldAxes(3) = true;
   //
   if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin, worldMax)) {
-    throw(AipsError(String("toMix 6 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toMix 6 conversion failed because ") + cSys.errorMessage()));
   }
   //
   if (!near(worldOut(0), saveWorldIn(0), 1e-8)) {
@@ -1730,7 +1732,7 @@ void doit4()
   worldAxes(3) = true;
   //
   if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin, worldMax)) {
-    throw(AipsError(String("toMix 7 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toMix 7 conversion failed because ") + cSys.errorMessage()));
   }
   if (!allNear(worldOut, cSys.referenceValue(), 1e-8)) {
     throw(AipsError("toMix consistency test 2 failed"));
@@ -1761,7 +1763,7 @@ void doit4()
   worldAxes(0) = true;
   //
   if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin, worldMax)) {
-    throw(AipsError(String("toMix 8 conversion failed because ") + cSys.errorMessage()));
+    throw(AipsError(std::string("toMix 8 conversion failed because ") + cSys.errorMessage()));
   }
   if (!allNear(worldOut, cSys.referenceValue(), 1e-8)) {
     throw(AipsError("toMix consistency test 2 failed"));
@@ -1798,13 +1800,13 @@ void doit5()
     //
     if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin,
                     worldMax)) {
-      throw(AipsError(String("toMix conversion failed because ") + cSys.errorMessage()));
+      throw(AipsError(std::string("toMix conversion failed because ") + cSys.errorMessage()));
     }
     if (!allNear(worldOut, cSys.referenceValue(), 1e-8)) {
-      throw(AipsError(String("Failed removal test 1a")));
+      throw(AipsError(std::string("Failed removal test 1a")));
     }
     if (pixelOut.nelements() != 0) {
-      throw(AipsError(String("Failed removal test 1a")));
+      throw(AipsError(std::string("Failed removal test 1a")));
     }
   }
   {
@@ -1829,13 +1831,13 @@ void doit5()
     //
     if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin,
                     worldMax)) {
-      throw(AipsError(String("toMix conversion failed because ") + cSys.errorMessage()));
+      throw(AipsError(std::string("toMix conversion failed because ") + cSys.errorMessage()));
     }
     if (worldOut.nelements() != 0) {
-      throw(AipsError(String("Failed removal test 2a")));
+      throw(AipsError(std::string("Failed removal test 2a")));
     }
     if (pixelOut.nelements() != 0) {
-      throw(AipsError(String("Failed removal test 2b")));
+      throw(AipsError(std::string("Failed removal test 2b")));
     }
   }
   {
@@ -1873,13 +1875,13 @@ void doit5()
     //
     if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin,
                     worldMax)) {
-      throw(AipsError(String("toMix conversion failed because ") + cSys.errorMessage()));
+      throw(AipsError(std::string("toMix conversion failed because ") + cSys.errorMessage()));
     }
     if (!allNear(worldOut, cSys.referenceValue(), 1e-8)) {
-      throw(AipsError(String("Failed removal test 3a")));
+      throw(AipsError(std::string("Failed removal test 3a")));
     }
     if (pixelOut.nelements() != 0) {
-      throw(AipsError(String("Failed removal test 3b")));
+      throw(AipsError(std::string("Failed removal test 3b")));
     }
   }
   {
@@ -1917,16 +1919,16 @@ void doit5()
     //
     if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin,
                     worldMax)) {
-      throw(AipsError(String("toMix conversion failed because ") + cSys.errorMessage()));
+      throw(AipsError(std::string("toMix conversion failed because ") + cSys.errorMessage()));
     }
     if (!allNear(worldOut, cSys.referenceValue(), 1e-8)) {
-      throw(AipsError(String("Failed removal test 4a")));
+      throw(AipsError(std::string("Failed removal test 4a")));
     }
     if (pixelOut.nelements() != 1) {
-      throw(AipsError(String("Failed removal test 4b")));
+      throw(AipsError(std::string("Failed removal test 4b")));
     }
     if (!near(pixelOut(0), cSys.referencePixel()(0), 1e-8)) {
-      throw(AipsError(String("Failed removal test 4c")));
+      throw(AipsError(std::string("Failed removal test 4c")));
     }
   }
   {
@@ -1964,16 +1966,16 @@ void doit5()
     //
     if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin,
                     worldMax)) {
-      throw(AipsError(String("toMix conversion failed because ") + cSys.errorMessage()));
+      throw(AipsError(std::string("toMix conversion failed because ") + cSys.errorMessage()));
     }
     if (!allNear(worldOut, cSys.referenceValue(), 1e-8)) {
-      throw(AipsError(String("Failed removal test 5a")));
+      throw(AipsError(std::string("Failed removal test 5a")));
     }
     if (pixelOut.nelements() != 1) {
-      throw(AipsError(String("Failed removal test 5b")));
+      throw(AipsError(std::string("Failed removal test 5b")));
     }
     if (!near(pixelOut(0), cSys.referencePixel()(0), 1e-8)) {
-      throw(AipsError(String("Failed removal test 5c")));
+      throw(AipsError(std::string("Failed removal test 5c")));
     }
   }
   {
@@ -2012,16 +2014,16 @@ void doit5()
     //
     if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin,
                     worldMax)) {
-      throw(AipsError(String("toMix conversion failed because ") + cSys.errorMessage()));
+      throw(AipsError(std::string("toMix conversion failed because ") + cSys.errorMessage()));
     }
     if (!allNear(worldOut, cSys.referenceValue(), 1e-8)) {
-      throw(AipsError(String("Failed removal test 6a")));
+      throw(AipsError(std::string("Failed removal test 6a")));
     }
     if (pixelOut.nelements() != 1) {
-      throw(AipsError(String("Failed removal test 6b")));
+      throw(AipsError(std::string("Failed removal test 6b")));
     }
     if (!near(pixelOut(0), cSys.referencePixel()(0), 1e-8)) {
-      throw(AipsError(String("Failed removal test 6c")));
+      throw(AipsError(std::string("Failed removal test 6c")));
     }
   }
   {
@@ -2059,16 +2061,16 @@ void doit5()
     //
     if (!cSys.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, worldMin,
                     worldMax)) {
-      throw(AipsError(String("toMix conversion failed because ") + cSys.errorMessage()));
+      throw(AipsError(std::string("toMix conversion failed because ") + cSys.errorMessage()));
     }
     if (!allNear(worldOut, cSys.referenceValue(), 1e-8)) {
-      throw(AipsError(String("Failed removal test 7a")));
+      throw(AipsError(std::string("Failed removal test 7a")));
     }
     if (pixelOut.nelements() != 1) {
-      throw(AipsError(String("Failed removal test 7b")));
+      throw(AipsError(std::string("Failed removal test 7b")));
     }
     if (!near(pixelOut(0), cSys.referencePixel()(0), 1e-8)) {
-      throw(AipsError(String("Failed removal test 7c")));
+      throw(AipsError(std::string("Failed removal test 7c")));
     }
   }
 }
@@ -2092,7 +2094,7 @@ DirectionCoordinate makeDirectionCoordinate(bool unitsAreDegrees, MDirection::Ty
                          crpix(1), 999.0, 999.0);
   //
   if (unitsAreDegrees) {
-    Vector<String> units(2);
+    Vector<std::string> units(2);
     units(0) = "deg";
     units(1) = "deg";
     dC.setWorldAxisUnits(units);
@@ -2122,7 +2124,7 @@ StokesCoordinate makeStokesCoordinate(bool silly)
     whichStokes(3) = Stokes::I;
     whichStokes(4) = Stokes::LL;
     //
-    Vector<String> stokesStrings(5);
+    Vector<std::string> stokesStrings(5);
     stokesStrings(0) = "Q";
     stokesStrings(1) = "RL";
     stokesStrings(2) = "YY";
@@ -2136,7 +2138,7 @@ StokesCoordinate makeStokesCoordinate(bool silly)
           whichStokes(3) = Stokes::I;
           whichStokes(4) = Stokes::XY;
     //
-          Vector<String> stokesStrings(5);
+          Vector<std::string> stokesStrings(5);
           stokesStrings(0) = "Q";
           stokesStrings(1) = "LL";
           stokesStrings(2) = "XX";
@@ -2147,7 +2149,7 @@ StokesCoordinate makeStokesCoordinate(bool silly)
           whichStokes(0) = Stokes::I;
           whichStokes(1) = Stokes::V;
     //
-          Vector<String> stokesStrings(2);
+          Vector<std::string> stokesStrings(2);
           stokesStrings(0) = "I";
           stokesStrings(1) = "V";
     */
@@ -2160,7 +2162,7 @@ StokesCoordinate makeStokesCoordinate(bool silly)
     whichStokes(2) = Stokes::U;
     whichStokes(3) = Stokes::V;
     //
-    Vector<String> stokesStrings(4);
+    Vector<std::string> stokesStrings(4);
     stokesStrings(0) = "I";
     stokesStrings(1) = "Q";
     stokesStrings(2) = "U";
@@ -2180,8 +2182,8 @@ QualityCoordinate makeQualityCoordinate() {
 }
 
 LinearCoordinate makeLinearCoordinate(unsigned int nAxes) {
-  Vector<String> names(nAxes);
-  Vector<String> units(nAxes);
+  Vector<std::string> names(nAxes);
+  Vector<std::string> units(nAxes);
   Vector<double> crpix(nAxes);
   Vector<double> crval(nAxes);
   Vector<double> cdelt(nAxes);
@@ -2197,7 +2199,7 @@ LinearCoordinate makeLinearCoordinate(unsigned int nAxes) {
   }
   xform = 0.0;
   xform.diagonal() = 1.0;
-  units.set(String("s"));
+  units.set(std::string("s"));
   if (nAxes > 1) units(1) = "rad";
   if (nAxes > 2) units(2) = "kg";
   //
@@ -2205,8 +2207,8 @@ LinearCoordinate makeLinearCoordinate(unsigned int nAxes) {
 }
 
 TabularCoordinate makeTabularCoordinate() {
-  String axisName = "TabularDoggies";
-  String axisUnit = "km";
+  std::string axisName = "TabularDoggies";
+  std::string axisUnit = "km";
   double crval = 10.12;
   double crpix = -128.32;
   double cdelt = 3.145;
@@ -2215,7 +2217,7 @@ TabularCoordinate makeTabularCoordinate() {
 }
 
 CoordinateSystem makeCoordinateSystem(unsigned int& nCoords, Vector<int>& types,
-                                      Vector<String>& sTypes, unsigned int& iDC, unsigned int& iSpC,
+                                      Vector<std::string>& sTypes, unsigned int& iDC, unsigned int& iSpC,
                                       unsigned int& iTC, unsigned int& iStC, unsigned int& iQuC,
                                       unsigned int& iLC, DirectionCoordinate& dC,
                                       SpectralCoordinate& spC, TabularCoordinate& tC,
@@ -2329,14 +2331,14 @@ void doit6() {
     axes(0) = true;
     pC = cSys.makeFourierCoordinate(axes, shape);
     //
-    Vector<String> units2 = pC->worldAxisUnits();
-    Vector<String> names2 = pC->worldAxisNames();
+    Vector<std::string> units2 = pC->worldAxisUnits();
+    Vector<std::string> names2 = pC->worldAxisNames();
     for (unsigned int i = 0; i < cSys.nPixelAxes(); i++) {
       if (i == 0) {
-        if (units2(i) != String("s")) {
+        if (units2(i) != std::string("s")) {
           throw(AipsError("makeFourierCoordinate (1) failed units test"));
         }
-        if (names2(i) != String("Time")) {
+        if (names2(i) != std::string("Time")) {
           throw(AipsError("makeFourierCoordinate (1) failed names test"));
         }
       } else {
@@ -2355,13 +2357,13 @@ void doit6() {
     axes.set(true);
     pC = cSys.makeFourierCoordinate(axes, shape);
     //
-    Vector<String> units2 = pC->worldAxisUnits();
-    Vector<String> names2 = pC->worldAxisNames();
-    if (units2(0) != String("s") || units2(1) != String("lambda") ||
-        units2(2) != String("lambda")) {
+    Vector<std::string> units2 = pC->worldAxisUnits();
+    Vector<std::string> names2 = pC->worldAxisNames();
+    if (units2(0) != std::string("s") || units2(1) != std::string("lambda") ||
+        units2(2) != std::string("lambda")) {
       throw(AipsError("makeFourierCoordinate (2) failed units test"));
     }
-    if (names2(0) != String("Time") || names2(1) != String("UU") || names2(2) != String("VV")) {
+    if (names2(0) != std::string("Time") || names2(1) != std::string("UU") || names2(2) != std::string("VV")) {
       throw(AipsError("makeFourierCoordinate (2) failed names test"));
     }
     delete pC;

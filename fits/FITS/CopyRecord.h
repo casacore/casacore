@@ -31,6 +31,8 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Containers/RecordField.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -39,7 +41,6 @@ class Table;
 class TableDesc;
 class RecordInterface;
 class RecordDesc;
-class String;
 template <class T>
 class ScalarColumn;
 template <class T>
@@ -105,7 +106,7 @@ class CopyRecordToTable {
   Block<ScalarColumn<double> *> table_double;
   Block<ScalarColumn<Complex> *> table_complex;
   Block<ScalarColumn<DComplex> *> table_dcomplex;
-  Block<ScalarColumn<String> *> table_string;
+  Block<ScalarColumn<std::string> *> table_string;
   Block<ArrayColumn<bool> *> table_array_bool;
   Block<ArrayColumn<unsigned char> *> table_array_char;
   Block<ArrayColumn<short> *> table_array_short;
@@ -114,7 +115,7 @@ class CopyRecordToTable {
   Block<ArrayColumn<double> *> table_array_double;
   Block<ArrayColumn<Complex> *> table_array_complex;
   Block<ArrayColumn<DComplex> *> table_array_dcomplex;
-  Block<ArrayColumn<String> *> table_array_string;
+  Block<ArrayColumn<std::string> *> table_array_string;
 
   Block<RORecordFieldPtr<bool>> record_bool;
   Block<RORecordFieldPtr<unsigned char>> record_char;
@@ -124,7 +125,7 @@ class CopyRecordToTable {
   Block<RORecordFieldPtr<double>> record_double;
   Block<RORecordFieldPtr<Complex>> record_complex;
   Block<RORecordFieldPtr<DComplex>> record_dcomplex;
-  Block<RORecordFieldPtr<String>> record_string;
+  Block<RORecordFieldPtr<std::string>> record_string;
   Block<RORecordFieldPtr<Array<bool>>> record_array_bool;
   Block<RORecordFieldPtr<Array<unsigned char>>> record_array_char;
   Block<RORecordFieldPtr<Array<short>>> record_array_short;
@@ -133,7 +134,7 @@ class CopyRecordToTable {
   Block<RORecordFieldPtr<Array<double>>> record_array_double;
   Block<RORecordFieldPtr<Array<Complex>>> record_array_complex;
   Block<RORecordFieldPtr<Array<DComplex>>> record_array_dcomplex;
-  Block<RORecordFieldPtr<Array<String>>> record_array_string;
+  Block<RORecordFieldPtr<Array<std::string>>> record_array_string;
 
   void clearAll();
 
@@ -149,7 +150,7 @@ class CopyRecordToTable {
 // otherwise the string prefix + "_" is prepended to each RecordFieldPtr name in
 // constructing the TableDesc
 void addRecordDesc(TableDesc &tableDescription, const RecordDesc &recordDescription,
-                   const String &prefix);
+                   const std::string &prefix);
 
 // <summary>
 // Copies fields between Records, possibly to fields with another name.
@@ -203,7 +204,7 @@ class CopyRecordToRecord {
   Block<RORecordFieldPtr<double>> in_record_double;
   Block<RORecordFieldPtr<Complex>> in_record_complex;
   Block<RORecordFieldPtr<DComplex>> in_record_dcomplex;
-  Block<RORecordFieldPtr<String>> in_record_string;
+  Block<RORecordFieldPtr<std::string>> in_record_string;
   Block<RORecordFieldPtr<Array<bool>>> in_record_array_bool;
   Block<RORecordFieldPtr<Array<unsigned char>>> in_record_array_char;
   Block<RORecordFieldPtr<Array<short>>> in_record_array_short;
@@ -212,7 +213,7 @@ class CopyRecordToRecord {
   Block<RORecordFieldPtr<Array<double>>> in_record_array_double;
   Block<RORecordFieldPtr<Array<Complex>>> in_record_array_complex;
   Block<RORecordFieldPtr<Array<DComplex>>> in_record_array_dcomplex;
-  Block<RORecordFieldPtr<Array<String>>> in_record_array_string;
+  Block<RORecordFieldPtr<Array<std::string>>> in_record_array_string;
 
   Block<RecordFieldPtr<bool>> out_record_bool;
   Block<RecordFieldPtr<unsigned char>> out_record_char;
@@ -222,7 +223,7 @@ class CopyRecordToRecord {
   Block<RecordFieldPtr<double>> out_record_double;
   Block<RecordFieldPtr<Complex>> out_record_complex;
   Block<RecordFieldPtr<DComplex>> out_record_dcomplex;
-  Block<RecordFieldPtr<String>> out_record_string;
+  Block<RecordFieldPtr<std::string>> out_record_string;
   Block<RecordFieldPtr<Array<bool>>> out_record_array_bool;
   Block<RecordFieldPtr<Array<unsigned char>>> out_record_array_char;
   Block<RecordFieldPtr<Array<short>>> out_record_array_short;
@@ -231,7 +232,7 @@ class CopyRecordToRecord {
   Block<RecordFieldPtr<Array<double>>> out_record_array_double;
   Block<RecordFieldPtr<Array<Complex>>> out_record_array_complex;
   Block<RecordFieldPtr<Array<DComplex>>> out_record_array_dcomplex;
-  Block<RecordFieldPtr<Array<String>>> out_record_array_string;
+  Block<RecordFieldPtr<Array<std::string>>> out_record_array_string;
 };
 
 }  // namespace casacore

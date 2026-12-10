@@ -44,6 +44,8 @@
 
 #include <casacore/scimath/Fitting/FittingProxy.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // FitType
@@ -144,10 +146,10 @@ int FittingProxy::getid() {
 Record FittingProxy::getstate(int id) {
   Record res;
   if (list_p[id]->getFitter()) {
-    res.define(String("n"), list_p[id]->getN());
-    res.define(String("typ"), list_p[id]->getType());
-    res.define(String("colfac"), list_p[id]->getColfac());
-    res.define(String("lmfac"), list_p[id]->getLMfac());
+    res.define(std::string("n"), list_p[id]->getN());
+    res.define(std::string("typ"), list_p[id]->getType());
+    res.define(std::string("colfac"), list_p[id]->getColfac());
+    res.define(std::string("lmfac"), list_p[id]->getLMfac());
   }
   return res;
 }
@@ -223,7 +225,7 @@ Record FittingProxy::functional(int id, const Record& fnc, const Vector<double>&
   double sd, mu, chi2;
   Vector<double> constr, err, returnval;
   Array<double> covar;
-  String errmsg;
+  std::string errmsg;
   NonLinearFitLM<double> fitter;
   fitter.setMaxIter(mxit);
   fitter.asWeight(true);
@@ -241,7 +243,7 @@ Record FittingProxy::functional(int id, const Record& fnc, const Vector<double>&
       throw(AipsError("Illegal definition of constraint in addconstraint"));
     }
     const RecordInterface& con = constraint.asRecord(fid);
-    if (con.isDefined(String("fnct")) && con.isDefined(String("x")) && con.isDefined(String("y")) &&
+    if (con.isDefined(std::string("fnct")) && con.isDefined(std::string("x")) && con.isDefined(std::string("y")) &&
         con.type(con.idToNumber(RecordFieldId("fnct"))) == TpRecord &&
         con.type(con.idToNumber(RecordFieldId("x"))) == TpArrayDouble &&
         con.type(con.idToNumber(RecordFieldId("y"))) == TpDouble) {
@@ -304,7 +306,7 @@ Record FittingProxy::linear(int id, const Record& fnc, const Vector<double>& xva
   double sd, mu, chi2;
   Vector<double> constr, err, returnval;
   Array<double> covar;
-  String errmsg;
+  std::string errmsg;
   LinearFitSVD<double> fitter;
   fitter.asWeight(true);
   FunctionHolder<double> fnh;
@@ -320,7 +322,7 @@ Record FittingProxy::linear(int id, const Record& fnc, const Vector<double>& xva
       throw(AipsError("Illegal definition of constraint in addconstraint"));
     }
     const RecordInterface& con = constraint.asRecord(fid);
-    if (con.isDefined(String("fnct")) && con.isDefined(String("x")) && con.isDefined(String("y")) &&
+    if (con.isDefined(std::string("fnct")) && con.isDefined(std::string("x")) && con.isDefined(std::string("y")) &&
         con.type(con.idToNumber(RecordFieldId("fnct"))) == TpRecord &&
         con.type(con.idToNumber(RecordFieldId("x"))) == TpArrayDouble &&
         con.type(con.idToNumber(RecordFieldId("y"))) == TpDouble) {
@@ -384,7 +386,7 @@ Record FittingProxy::cxfunctional(int id, const Record& fnc, const Vector<DCompl
   Vector<DComplex> err, returnval;
   Vector<double> constr;
   Array<DComplex> covar;
-  String errmsg;
+  std::string errmsg;
   NonLinearFitLM<DComplex> fitter;
   fitter.setMaxIter(mxit);
   fitter.asWeight(true);
@@ -402,7 +404,7 @@ Record FittingProxy::cxfunctional(int id, const Record& fnc, const Vector<DCompl
       throw(AipsError("Illegal definition of constraint in addconstraint"));
     }
     const RecordInterface& con = constraint.asRecord(fid);
-    if (con.isDefined(String("fnct")) && con.isDefined(String("x")) && con.isDefined(String("y")) &&
+    if (con.isDefined(std::string("fnct")) && con.isDefined(std::string("x")) && con.isDefined(std::string("y")) &&
         con.type(con.idToNumber(RecordFieldId("fnct"))) == TpRecord &&
         con.type(con.idToNumber(RecordFieldId("x"))) == TpArrayDComplex &&
         con.type(con.idToNumber(RecordFieldId("y"))) == TpDComplex) {
@@ -466,7 +468,7 @@ Record FittingProxy::cxlinear(int id, const Record& fnc, const Vector<DComplex>&
   Vector<DComplex> err, returnval;
   Vector<double> constr;
   Array<DComplex> covar;
-  String errmsg;
+  std::string errmsg;
   LinearFitSVD<DComplex> fitter;
   fitter.asWeight(true);
   FunctionHolder<DComplex> fnh;
@@ -483,7 +485,7 @@ Record FittingProxy::cxlinear(int id, const Record& fnc, const Vector<DComplex>&
       throw(AipsError("Illegal definition of constraint in addconstraint"));
     }
     const RecordInterface& con = constraint.asRecord(fid);
-    if (con.isDefined(String("fnct")) && con.isDefined(String("x")) && con.isDefined(String("y")) &&
+    if (con.isDefined(std::string("fnct")) && con.isDefined(std::string("x")) && con.isDefined(std::string("y")) &&
         con.type(con.idToNumber(RecordFieldId("fnct"))) == TpRecord &&
         con.type(con.idToNumber(RecordFieldId("x"))) == TpArrayDComplex &&
         con.type(con.idToNumber(RecordFieldId("y"))) == TpDComplex) {

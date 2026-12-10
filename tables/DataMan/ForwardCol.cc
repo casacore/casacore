@@ -35,9 +35,11 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/OS/Path.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-ForwardColumnEngine::ForwardColumnEngine(const String& dataManagerName, const Record& spec)
+ForwardColumnEngine::ForwardColumnEngine(const std::string& dataManagerName, const Record& spec)
     : refColumns_p(0), dataManName_p(dataManagerName) {
   if (spec.isDefined("FORWARDTABLE")) {
     refTable_p = Table(spec.asString("FORWARDTABLE"));
@@ -45,7 +47,7 @@ ForwardColumnEngine::ForwardColumnEngine(const String& dataManagerName, const Re
 }
 
 ForwardColumnEngine::ForwardColumnEngine(const Table& referencedTable,
-                                         const String& dataManagerName)
+                                         const std::string& dataManagerName)
     : refColumns_p(0), refTable_p(referencedTable), dataManName_p(dataManagerName) {}
 
 ForwardColumnEngine::ForwardColumnEngine(const Table& referencedTable)
@@ -58,7 +60,7 @@ ForwardColumnEngine::~ForwardColumnEngine() {
 }
 
 // Make new table using a ForwardColumn engine.
-SetupNewTable ForwardColumn::setupNewTable(const Table& table, const String& tableName,
+SetupNewTable ForwardColumn::setupNewTable(const Table& table, const std::string& tableName,
                                            Table::TableOption option) {
   SetupNewTable newtab(tableName, table.tableDesc(), option);
   ForwardColumnEngine engine(table);
@@ -121,15 +123,15 @@ void ForwardColumnEngine::addForwardColumn(ForwardColumn* colp) {
   refColumns_p[nr] = colp;
 }
 
-DataManagerColumn* ForwardColumnEngine::makeScalarColumn(const String& name, int dataType,
-                                                         const String& dataTypeId) {
+DataManagerColumn* ForwardColumnEngine::makeScalarColumn(const std::string& name, int dataType,
+                                                         const std::string& dataTypeId) {
   ForwardColumn* colp = new ForwardColumn(this, name, dataType, dataTypeId, refTable_p);
   addForwardColumn(colp);
   return colp;
 }
 
-DataManagerColumn* ForwardColumnEngine::makeIndArrColumn(const String& name, int dataType,
-                                                         const String& dataTypeId) {
+DataManagerColumn* ForwardColumnEngine::makeIndArrColumn(const std::string& name, int dataType,
+                                                         const std::string& dataTypeId) {
   return makeScalarColumn(name, dataType, dataTypeId);
 }
 
@@ -150,7 +152,7 @@ void ForwardColumnEngine::prepare() { basePrepare(); }
 void ForwardColumnEngine::basePrepare() {
   // Get the data manager name (if defined).
   const TableRecord& keySet = table().keywordSet();
-  String keyword = keywordName("_ForwardColumn_Name");
+  std::string keyword = keywordName("_ForwardColumn_Name");
   if (keySet.isDefined(keyword)) {
     dataManName_p = keySet.asString(keyword);
   }
@@ -166,14 +168,14 @@ void ForwardColumnEngine::reopenRW() {
   }
 }
 
-DataManager* ForwardColumnEngine::makeObject(const String& dataManagerName, const Record& spec) {
+DataManager* ForwardColumnEngine::makeObject(const std::string& dataManagerName, const Record& spec) {
   DataManager* dmPtr = new ForwardColumnEngine(dataManagerName, spec);
   return dmPtr;
 }
 void ForwardColumnEngine::registerClass() { DataManager::registerCtor(className(), makeObject); }
-String ForwardColumnEngine::dataManagerName() const { return dataManName_p; }
-String ForwardColumnEngine::dataManagerType() const { return className(); }
-String ForwardColumnEngine::className() { return "ForwardColumnEngine"; }
+std::string ForwardColumnEngine::dataManagerName() const { return dataManName_p; }
+std::string ForwardColumnEngine::dataManagerType() const { return className(); }
+std::string ForwardColumnEngine::className() { return "ForwardColumnEngine"; }
 
 Record ForwardColumnEngine::dataManagerSpec() const {
   Record spec;
@@ -181,8 +183,8 @@ Record ForwardColumnEngine::dataManagerSpec() const {
   return spec;
 }
 
-ForwardColumn::ForwardColumn(ForwardColumnEngine* enginePtr, const String& name, int dataType,
-                             const String& dataTypeId, const Table& refTable)
+ForwardColumn::ForwardColumn(ForwardColumnEngine* enginePtr, const std::string& name, int dataType,
+                             const std::string& dataTypeId, const Table& refTable)
     : enginePtr_p(enginePtr),
       colName_p(name),
       dataType_p(dataType),
@@ -196,7 +198,7 @@ ForwardColumn::ForwardColumn(ForwardColumnEngine* enginePtr, const String& name,
 ForwardColumn::~ForwardColumn() {}
 
 int ForwardColumn::dataType() const { return dataType_p; }
-String ForwardColumn::dataTypeId() const { return dataTypeId_p; }
+std::string ForwardColumn::dataTypeId() const { return dataTypeId_p; }
 
 void ForwardColumn::fillTableName(const Table& thisTable, const Table& refTable) {
   // Set the column (temporarily) to writable, so a TableColumn
@@ -214,7 +216,7 @@ void ForwardColumn::fillTableName(const Table& thisTable, const Table& refTable)
   // will contain the special keyword containing the name of the
   // original table. Otherwise the referenced table is the original
   // table itself.
-  String name;
+  std::string name;
   if (refCol_p.keywordSet().isDefined("_ForwardColumn_TableName")) {
     name = refCol_p.keywordSet().asString("_ForwardColumn_TableName");
   } else {
@@ -233,7 +235,7 @@ void ForwardColumn::basePrepare(const Table& thisTable, bool writable) {
   // Open the original table as stored in the special keyword.
   // Open it for read/write if this table is writable and if the
   // original table file is writable.
-  String name = thisCol.keywordSet().asString("_ForwardColumn_TableName" + enginePtr_p->suffix());
+  std::string name = thisCol.keywordSet().asString("_ForwardColumn_TableName" + enginePtr_p->suffix());
   name = Path::addDirectory(name, thisTable.tableName());
   writable_p = writable;
   if (writable_p) {
@@ -411,8 +413,8 @@ void ForwardColumn::putDComplex(rownr_t rownr, const DComplex* dataPtr) {
   colPtr_p->put(rownr, dataPtr);
 }
 
-void ForwardColumn::getString(rownr_t rownr, String* dataPtr) { colPtr_p->get(rownr, dataPtr); }
-void ForwardColumn::putString(rownr_t rownr, const String* dataPtr) {
+void ForwardColumn::getString(rownr_t rownr, std::string* dataPtr) { colPtr_p->get(rownr, dataPtr); }
+void ForwardColumn::putString(rownr_t rownr, const std::string* dataPtr) {
   colPtr_p->put(rownr, dataPtr);
 }
 

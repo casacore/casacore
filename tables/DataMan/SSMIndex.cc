@@ -35,6 +35,8 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SSMIndex::SSMIndex(SSMBase* aSSMPtr, unsigned int rowsPerBucket)
@@ -172,7 +174,7 @@ void SSMIndex::addRow(rownr_t aNrRows) {
 
 int SSMIndex::deleteRow(rownr_t aRowNr) {
   // Decrement the rowNrs of all the intervals after the row to be removed
-  unsigned int anIndex = getIndex(aRowNr, String());
+  unsigned int anIndex = getIndex(aRowNr, std::string());
   bool isEmpty = false;
 
   for (unsigned int i = anIndex; i < itsNUsed; i++) {
@@ -207,12 +209,12 @@ int SSMIndex::deleteRow(rownr_t aRowNr) {
 
 void SSMIndex::recreate() { itsNUsed = 0; }
 
-unsigned int SSMIndex::getIndex(rownr_t aRowNumber, const String& colName) const {
+unsigned int SSMIndex::getIndex(rownr_t aRowNumber, const std::string& colName) const {
   bool isFound;
   unsigned int anIndex = binarySearchBrackets(isFound, itsLastRow, aRowNumber, itsNUsed);
   if (anIndex >= itsNUsed) {
     throw TableError("SSMIndex::getIndex - access to non-existing row " +
-                     String(std::to_string(aRowNumber)) + " in column " + colName + " of table " +
+                     std::string(std::to_string(aRowNumber)) + " in column " + colName + " of table " +
                      itsSSMPtr->table().tableName());
   }
   return anIndex;
@@ -301,7 +303,7 @@ void SSMIndex::addColumn(int anOffset, unsigned int nbits) {
 }
 
 void SSMIndex::find(rownr_t aRowNumber, unsigned int& aBucketNr, rownr_t& aStartRow,
-                    rownr_t& anEndRow, const String& colName) const {
+                    rownr_t& anEndRow, const std::string& colName) const {
   unsigned int anIndex = getIndex(aRowNumber, colName);
   aBucketNr = itsBucketNumber[anIndex];
   anEndRow = itsLastRow[anIndex];

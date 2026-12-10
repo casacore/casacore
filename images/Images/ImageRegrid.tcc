@@ -45,6 +45,8 @@
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/fstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -130,7 +132,7 @@ void ImageRegrid<T>::regrid(ImageInterface<T>& outImage, typename Interpolate2D:
     if (regridDirAxis && info.hasBeam()) {
       const DirectionCoordinate dc = inImage.coordinates().directionCoordinate();
       Vector<double> inc = dc.increment();
-      Vector<String> units = dc.worldAxisUnits();
+      Vector<std::string> units = dc.worldAxisUnits();
       Quantity inpix = min(Quantity(inc[0], units[0]), Quantity(inc[1], units[1]));
       Quantity inbeam = info.hasSingleBeam()
                             ? info.restoringBeam().getMinor()
@@ -264,7 +266,7 @@ void ImageRegrid<T>::_regridOneCoordinate(
     ostringstream oss2;
     oss1 << outCoords.showType(outCoordinate);
     oss2 << outPixelAxis + 1;
-    String msg = "Output axis (" + oss2.str() + ") of coordinate type " + oss1.str() +
+    std::string msg = "Output axis (" + oss2.str() + ") of coordinate type " + oss1.str() +
                  "does not have a coordinate in the input "
                  "CoordinateSystem";
     ThrowCc(msg);
@@ -332,7 +334,7 @@ void ImageRegrid<T>::_regridOneCoordinate(
     } else {
       outPtr = new TempImage<T>(TiledShape(outShape2), outCoords, maxMemoryInMB);
       if (outIsMasked) {
-        String maskName("mask0");
+        std::string maskName("mask0");
         TempImage<T>* tmpPtr = dynamic_cast<TempImage<T>*>(outPtr);
         tmpPtr->makeMask(maskName, true, true, false);
       }
@@ -359,8 +361,8 @@ void ImageRegrid<T>::_regridOneCoordinate(
     // or by breaking polymorphism like we did for DirectionCoordinate.
     // Ho hum.
 
-    Vector<String> inUnits = inCoords.worldAxisUnits();
-    Vector<String> outUnits = outCoords.worldAxisUnits();
+    Vector<std::string> inUnits = inCoords.worldAxisUnits();
+    Vector<std::string> outUnits = outCoords.worldAxisUnits();
     outUnits(outWorldAxis) = inUnits(inWorldAxis);
     ThrowIf(!outCoords.setWorldAxisUnits(outUnits), "Failed to set output CoordinateSystem units");
     const Coordinate& inCoord = inCoords.coordinate(inCoordinate);
@@ -400,7 +402,7 @@ void ImageRegrid<T>::_regridOneCoordinate(
     } else {
       outPtr = new TempImage<T>(TiledShape(outShape2), outCoords, maxMemoryInMB);
       if (outIsMasked) {
-        String maskName("mask0");
+        std::string maskName("mask0");
         TempImage<T>* tmpPtr = dynamic_cast<TempImage<T>*>(outPtr);
         tmpPtr->makeMask(maskName, true, true, true, true);
       }
@@ -842,8 +844,8 @@ void ImageRegrid<T>::regridTwoAxisCoordinate(
     double nMax = double(outLattice.shape().product());
     ostringstream oss;
     oss << "Axes " << outPixelAxes + 1 << " : Pixels Regridded";
-    pProgressMeter = new ProgressMeter(nMin, nMax, oss.str(), String("Regridding"), String(""),
-                                       String(""), true, max(1, int(nMax / 20)));
+    pProgressMeter = new ProgressMeter(nMin, nMax, oss.str(), std::string("Regridding"), std::string(""),
+                                       std::string(""), true, max(1, int(nMax / 20)));
   }
   // Find scale factor for Jy/pixel images
 
@@ -1080,7 +1082,7 @@ void ImageRegrid<T>::make2DCoordinateGrid(
 
     // Set units to degrees
 
-    Vector<String> units(2);
+    Vector<std::string> units(2);
     units.set("deg");
     ThrowIf(!inDir.setWorldAxisUnits(units),
             "Failed to set input DirectionCoordinate units to degrees");
@@ -1101,7 +1103,7 @@ void ImageRegrid<T>::make2DCoordinateGrid(
 
     // Set units to same thing
 
-    const Vector<String>& units = inLin.worldAxisUnits().copy();
+    const Vector<std::string>& units = inLin.worldAxisUnits().copy();
     ThrowIf(!outLin.setWorldAxisUnits(units),
             "Failed to set output and input LinearCoordinate axis units the same");
   }
@@ -1680,8 +1682,8 @@ void ImageRegrid<T>::regrid1D(MaskedLattice<T>& outLattice, const MaskedLattice<
     double nMax = double(outLattice.shape().product()) / double(outIter.cursorShape().product());
     ostringstream oss;
     oss << "Axis " << outPixelAxis + 1 << " : Lines Regridded";
-    pProgressMeter = new ProgressMeter(nMin, nMax, oss.str(), String("Regridding"), String(""),
-                                       String(""), true, max(1, int(nMax / 20)));
+    pProgressMeter = new ProgressMeter(nMin, nMax, oss.str(), std::string("Regridding"), std::string(""),
+                                       std::string(""), true, max(1, int(nMax / 20)));
   }
 
   // Iterate through output image by line
@@ -1988,16 +1990,16 @@ double ImageRegrid<T>::findScaleFactor(const Unit& units, const CoordinateSystem
                                        const CoordinateSystem& outCoords, int inCoordinate,
                                        int outCoordinate, LogIO& os) const {
   double fac = 1.0;
-  String t = units.getName();
+  std::string t = units.getName();
   ToUpperCaseInPlace(t);
-  if (t == String("JY/PIXEL")) {
+  if (t == std::string("JY/PIXEL")) {
     // Set units to the same thing
 
     if (inCoords.type(inCoordinate) == Coordinate::DIRECTION) {
       DirectionCoordinate inDir = inCoords.directionCoordinate(inCoordinate);
       DirectionCoordinate outDir = outCoords.directionCoordinate(outCoordinate);
       //
-      Vector<String> units(2);
+      Vector<std::string> units(2);
       units.set("deg");
       //
       inDir.setWorldAxisUnits(units);
@@ -2012,7 +2014,7 @@ double ImageRegrid<T>::findScaleFactor(const Unit& units, const CoordinateSystem
       LinearCoordinate inLin = inCoords.linearCoordinate(inCoordinate);
       LinearCoordinate outLin = outCoords.linearCoordinate(outCoordinate);
       //
-      const Vector<String>& units = inLin.worldAxisUnits().copy();
+      const Vector<std::string>& units = inLin.worldAxisUnits().copy();
       ThrowIf(!outLin.setWorldAxisUnits(units),
               "Failed to set output and input LinearCoordinate axis units the same");
       //

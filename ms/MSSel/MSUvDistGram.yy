@@ -26,6 +26,7 @@
 */
 
 %{
+#include <string>
 using namespace casacore;
 %}
 
@@ -55,7 +56,7 @@ using namespace casacore;
 %{
   #include <limits.h>
   int MSUvDistGramlex (YYSTYPE*);
-  String MSUvDistGramlexGlobalUnits="m"; // Its a global - make the name crazy to minimize
+  std::string MSUvDistGramlexGlobalUnits="m"; // Its a global - make the name crazy to minimize
                                          // namespace conflicts.
 #define EPS 1E-10
 %}
@@ -86,7 +87,7 @@ fnumwithunits:   FNUMBER
 		 }
                | FNUMBER UNIT
                  {
-		   MSUvDistGramlexGlobalUnits = String($2);
+		   MSUvDistGramlexGlobalUnits = std::string($2);
 		   $$ = $1;
 		 }
                ;

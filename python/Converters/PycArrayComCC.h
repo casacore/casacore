@@ -26,6 +26,8 @@
 #include <boost/python.hpp>
 #include <numpy/arrayobject.h>
 
+#include <string>
+
 #if PY_MAJOR_VERSION >= 3
 #define IS_PY3K
 #endif
@@ -134,8 +136,8 @@ struct TypeConvTraits<casacore::DComplex> {
   static NPY_TYPES pyType() { return NPY_COMPLEX128; }
 };
 template <>
-struct TypeConvTraits<casacore::String> {
-  typedef casacore::String casa_type;
+struct TypeConvTraits<std::string> {
+  typedef std::string casa_type;
   typedef ::PyObject* python_type;
   static NPY_TYPES pyType() { return NPY_OBJECT; }
 };
@@ -235,7 +237,7 @@ Array<DComplex> ArrayCopy<DComplex>::toArray(const IPosition& shape, void* data,
   return arr;
 }
 
-void ArrayCopy<String>::toPy(void* to, const String* from, size_t nr) {
+void ArrayCopy<std::string>::toPy(void* to, const std::string* from, size_t nr) {
   PyObject** dst = static_cast<PyObject**>(to);
   for (size_t i = 0; i < nr; i++) {
 #ifdef IS_PY3K
@@ -245,18 +247,18 @@ void ArrayCopy<String>::toPy(void* to, const String* from, size_t nr) {
 #endif
   }
 }
-void ArrayCopy<String>::fromPy(String* to, const void* from, size_t nr) {
+void ArrayCopy<std::string>::fromPy(std::string* to, const void* from, size_t nr) {
   using namespace boost::python;
   PyObject** src = (PyObject**)from;
   for (size_t i = 0; i < nr; i++) {
     handle<> py_elem_hdl(src[i]);
     object py_elem_obj(py_elem_hdl);
-    extract<String> elem_proxy(py_elem_obj);
+    extract<std::string> elem_proxy(py_elem_obj);
     to[i] = elem_proxy();
   }
 }
-Array<String> ArrayCopy<String>::toArray(const IPosition& shape, void* data, bool) {
-  Array<String> arr(shape);
+Array<std::string> ArrayCopy<std::string>::toArray(const IPosition& shape, void* data, bool) {
+  Array<std::string> arr(shape);
   fromPy(arr.data(), data, arr.size());
   return arr;
 }
@@ -318,7 +320,7 @@ ValueHolder makeArray(PyObject* obj_ptr, bool copyData) {
     case NPY_COMPLEX128:
       return ValueHolder(ArrayCopy<DComplex>::toArray(shp, PyArray_DATA(po), docopy));
     case NPY_OBJECT:
-      return ValueHolder(ArrayCopy<String>::toArray(shp, PyArray_DATA(po), docopy));
+      return ValueHolder(ArrayCopy<std::string>::toArray(shp, PyArray_DATA(po), docopy));
     default:
       // Some types can be the same as other types, so they cannot
       // be used in the switch (compiler complains).

@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/scimath/Functionals/Function.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -117,8 +119,8 @@ class SincParam : public Function<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("sinc");
+  virtual const std::string &name() const {
+    static std::string x("sinc");
     return x;
   }
 

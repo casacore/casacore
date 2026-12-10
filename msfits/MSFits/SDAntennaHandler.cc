@@ -45,6 +45,8 @@
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/Arrays/ArrayUtil.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SDAntennaHandler::SDAntennaHandler()
@@ -309,7 +311,7 @@ void SDAntennaHandler::initAll(MeasurementSet &ms, Vector<bool> &handledCols, co
   // might be a number of rows and so it will be necessary to check
   // the position at each row before a true match is found
   // Optionally index on other columns as necessary
-  String indxStr = MSAntenna::columnName(MSAntenna::NAME);
+  std::string indxStr = MSAntenna::columnName(MSAntenna::NAME);
 
   if (mountField_p.isAttached()) {
     indxStr += ",";
@@ -414,7 +416,7 @@ void SDAntennaHandler::initRow(Vector<bool> &handledCols, const Record &row) {
 void SDAntennaHandler::addPhasedArrayIdColumn() {
   // if the index field is already attached, do nothing
   if (!phasedIdKey_p.isAttached() && index_p) {
-    Vector<String> indexNames = index_p->columnNames();
+    Vector<std::string> indexNames = index_p->columnNames();
     delete index_p;
     index_p = nullptr;
     delete msAntCols_p;
@@ -453,7 +455,7 @@ void SDAntennaHandler::addPhasedArrayIdColumn() {
 void SDAntennaHandler::addOrbitIdColumn() {
   // if the index field is already attached, do nothing
   if (!orbitIdKey_p.isAttached() && index_p) {
-    Vector<String> indexNames = index_p->columnNames();
+    Vector<std::string> indexNames = index_p->columnNames();
     delete index_p;
     index_p = nullptr;
     delete msAntCols_p;

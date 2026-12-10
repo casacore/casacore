@@ -32,6 +32,8 @@
 
 #include <casacore/casa/Containers/RecordField.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # forward declarations
@@ -93,11 +95,11 @@ class MSSourceIndex : public MSTableIndex {
   int& spectralWindowId() { return *spwId_p; }
 
   // Match a source name or list of source names to a set of SOURCE_ID's
-  Vector<int> matchSourceName(const String& name);
-  Vector<int> matchSourceName(const Vector<String>& names);
+  Vector<int> matchSourceName(const std::string& name);
+  Vector<int> matchSourceName(const Vector<std::string>& names);
 
   // add for source code selection
-  Vector<int> matchSourceCode(const String& code);
+  Vector<int> matchSourceCode(const std::string& code);
 
   // Return rows matching a SourceID
   RowNumbers getRowNumbersOfSourceID(const int sid);

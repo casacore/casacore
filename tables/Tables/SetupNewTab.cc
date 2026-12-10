@@ -35,14 +35,16 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/OS/File.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-SetupNewTable::SetupNewTable(const String& tableName, const String& tableDescName,
+SetupNewTable::SetupNewTable(const std::string& tableName, const std::string& tableDescName,
                              Table::TableOption opt, const StorageOption& storageOpt) {
   newTable_p = std::make_shared<SetupNewTableRep>(tableName, tableDescName, opt, storageOpt);
 }
 
-SetupNewTable::SetupNewTable(const String& tableName, const TableDesc& tableDesc,
+SetupNewTable::SetupNewTable(const std::string& tableName, const TableDesc& tableDesc,
                              Table::TableOption opt, const StorageOption& storageOpt) {
   newTable_p = std::make_shared<SetupNewTableRep>(tableName, tableDesc, opt, storageOpt);
 }
@@ -56,7 +58,7 @@ SetupNewTable& SetupNewTable::operator=(const SetupNewTable& that) {
   return *this;
 }
 
-SetupNewTableRep::SetupNewTableRep(const String& tableName, const String& tableDescName,
+SetupNewTableRep::SetupNewTableRep(const std::string& tableName, const std::string& tableDescName,
                                    Table::TableOption opt, const StorageOption& storageOpt)
     : tabName_p(tableName),
       option_p(opt),
@@ -70,7 +72,7 @@ SetupNewTableRep::SetupNewTableRep(const String& tableName, const String& tableD
   setup();
 }
 
-SetupNewTableRep::SetupNewTableRep(const String& tableName, const TableDesc& tableDesc,
+SetupNewTableRep::SetupNewTableRep(const std::string& tableName, const TableDesc& tableDesc,
                                    Table::TableOption opt, const StorageOption& storageOpt)
     : tabName_p(tableName),
       option_p(opt),
@@ -148,13 +150,13 @@ void SetupNewTableRep::bindCreate(const Record& spec) {
   for (unsigned int i = 0; i < spec.nfields(); i++) {
     const Record& rec = spec.subRecord(i);
     if (rec.isDefined("TYPE") && rec.isDefined("NAME") && rec.isDefined("COLUMNS")) {
-      String dmType = rec.asString("TYPE");
-      String dmGroup = rec.asString("NAME");
+      std::string dmType = rec.asString("TYPE");
+      std::string dmGroup = rec.asString("NAME");
       Record sp;
       if (rec.isDefined("SPEC")) {
         sp = rec.subRecord("SPEC");
       }
-      Vector<String> cols(rec.asArrayString("COLUMNS"));
+      Vector<std::string> cols(rec.asArrayString("COLUMNS"));
       std::shared_ptr<DataManager> dataMan(DataManager::getCtor(dmType)(dmGroup, sp));
       // Bind the columns to this data manager.
       for (unsigned int j = 0; j < cols.nelements(); j++) {
@@ -181,7 +183,7 @@ void SetupNewTableRep::bindAll(const DataManager& dataMan, bool rebind) {
   }
 }
 
-void SetupNewTableRep::bindGroup(const String& groupName, const DataManager& dataMan, bool rebind) {
+void SetupNewTableRep::bindGroup(const std::string& groupName, const DataManager& dataMan, bool rebind) {
   // # Test if object is already in use for a table.
   if (isUsed()) {
     throw(TableInvOper("SetupNewTable::bindGroup, object already used by Table"));
@@ -201,7 +203,7 @@ void SetupNewTableRep::bindGroup(const String& groupName, const DataManager& dat
   }
 }
 
-void SetupNewTableRep::bindColumn(const String& columnName, const DataManager& dataMan) {
+void SetupNewTableRep::bindColumn(const std::string& columnName, const DataManager& dataMan) {
   // # Test if object is already in use for a table.
   if (isUsed()) {
     throw(TableInvOper("SetupNewTable::bindColumn, object already used by Table"));
@@ -214,7 +216,7 @@ void SetupNewTableRep::bindColumn(const String& columnName, const DataManager& d
   col->bind(dataManPtr);
 }
 
-void SetupNewTableRep::bindColumn(const String& columnName, const String& otherColumn) {
+void SetupNewTableRep::bindColumn(const std::string& columnName, const std::string& otherColumn) {
   // # Test if object is already in use for a table.
   if (isUsed()) {
     throw(TableInvOper("SetupNewTable::bindColumn, object already used by Table"));
@@ -238,8 +240,8 @@ void SetupNewTableRep::handleUnbound() {
       // # Do this by executing the appropriate "constructor"
       // # in the static DataManager map.
       // # Clone and add DataManager object.
-      String dmType = coldes.dataManagerType();
-      String dmGroup = coldes.dataManagerGroup();
+      std::string dmType = coldes.dataManagerType();
+      std::string dmGroup = coldes.dataManagerGroup();
       DataManager* dataMan = DataManager::getCtor(dmType)(dmGroup, Record());
       DataManager* dataManPtr = getDataManager(*dataMan);
       delete dataMan;
@@ -260,7 +262,7 @@ void SetupNewTableRep::handleUnbound() {
   }
 }
 
-void SetupNewTableRep::setShapeColumn(const String& columnName, const IPosition& shape) {
+void SetupNewTableRep::setShapeColumn(const std::string& columnName, const IPosition& shape) {
   // # Test if object is already in use for a table.
   if (isUsed()) {
     throw(TableInvOper("SetupNewTable::setShapeColumn, object already used by Table"));

@@ -48,6 +48,8 @@
 #include <casacore/measures/TableMeasures/TableMeasDesc.h>
 #include <casacore/measures/TableMeasures/TableQuantumDesc.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SDFITSHandler::SDFITSHandler() : tab_p(nullptr), copier_p(nullptr) { ; }
@@ -106,7 +108,7 @@ void SDFITSHandler::initAll(MeasurementSet &ms, Vector<bool> &handledCols, const
   // static_cast is a workaround for an SGI compiler bug! wky 2000/11/02
   // don't bother unless there are some unhandled columns
   if (anyEQ(static_cast<Vector<bool>>(handledCols), false)) {
-    Vector<String> colNames;
+    Vector<std::string> colNames;
     TableDesc td = requiredTableDesc(handledCols, colNames, row);
     // is there already an SDFITS table, or is one needed
     if (ms.keywordSet().fieldNumber("NS_SDFITS") >= 0 &&
@@ -114,7 +116,7 @@ void SDFITSHandler::initAll(MeasurementSet &ms, Vector<bool> &handledCols, const
       tab_p = new Table(ms.keywordSet().asTable("NS_SDFITS"));
       AlwaysAssert(tab_p, AipsError);
       // only add columns not already in tab_p
-      Vector<String> colNames(td.columnNames());
+      Vector<std::string> colNames(td.columnNames());
       for (unsigned int i = 0; i < colNames.nelements(); i++) {
         if (!tab_p->tableDesc().isColumn(colNames(i))) {
           td.addColumn(td[i]);
@@ -137,7 +139,7 @@ void SDFITSHandler::initAll(MeasurementSet &ms, Vector<bool> &handledCols, const
   }
 }
 
-void SDFITSHandler::initRow(Vector<bool> &handledCols, const Vector<String> &colNames,
+void SDFITSHandler::initRow(Vector<bool> &handledCols, const Vector<std::string> &colNames,
                             const Record &row) {
   // need to get the mapping between row fields and tab columns
   // there are always the same number of elements in handledCols
@@ -154,7 +156,7 @@ void SDFITSHandler::initRow(Vector<bool> &handledCols, const Vector<String> &col
   AlwaysAssert(copier_p, AipsError);
 }
 
-TableDesc SDFITSHandler::requiredTableDesc(Vector<bool> &handledCols, Vector<String> &colNames,
+TableDesc SDFITSHandler::requiredTableDesc(Vector<bool> &handledCols, Vector<std::string> &colNames,
                                            const Record &row) {
   // build a TableDesc using row and any un-handled columns
   TableDesc td;
@@ -166,7 +168,7 @@ TableDesc SDFITSHandler::requiredTableDesc(Vector<bool> &handledCols, Vector<Str
       // construct the output name
       // its the input name unless it starts with NS_SDFITS_ in which case its
       // everything after the NS_SDFITS_
-      String colName = row.name(i);
+      std::string colName = row.name(i);
       constexpr std::string_view kSdfPrefix("NS_SDFITS_");
       if (colName.starts_with(kSdfPrefix)) {
         colName = colName.substr(kSdfPrefix.size());
@@ -202,7 +204,7 @@ TableDesc SDFITSHandler::requiredTableDesc(Vector<bool> &handledCols, Vector<Str
             td.addColumn(ScalarColumnDesc<DComplex>(colName));
             break;
           case TpString:
-            td.addColumn(ScalarColumnDesc<String>(colName));
+            td.addColumn(ScalarColumnDesc<std::string>(colName));
             break;
           case TpArrayBool:
             td.addColumn(ArrayColumnDesc<bool>(colName));
@@ -229,7 +231,7 @@ TableDesc SDFITSHandler::requiredTableDesc(Vector<bool> &handledCols, Vector<Str
             td.addColumn(ArrayColumnDesc<DComplex>(colName));
             break;
           case TpArrayString:
-            td.addColumn(ArrayColumnDesc<String>(colName));
+            td.addColumn(ArrayColumnDesc<std::string>(colName));
             break;
           default:
             LogIO os;

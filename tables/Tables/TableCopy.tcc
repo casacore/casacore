@@ -35,11 +35,13 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <typename T>
-void TableCopy::cloneColumnTyped(const Table& fromTable, const String& fromColumn, Table& toTable,
-                                 const String& newColumn, const String& dataManagerName,
+void TableCopy::cloneColumnTyped(const Table& fromTable, const std::string& fromColumn, Table& toTable,
+                                 const std::string& newColumn, const std::string& dataManagerName,
                                  const Record& newdmInfo) {
   // Get existing column description.
   ColumnDesc cd(fromTable.tableDesc()[fromColumn]);
@@ -56,13 +58,13 @@ void TableCopy::cloneColumnTyped(const Table& fromTable, const String& fromColum
 }
 
 template <typename T>
-void TableCopy::fillArrayColumn(Table& table, const String& column, const Array<T>& value) {
+void TableCopy::fillArrayColumn(Table& table, const std::string& column, const Array<T>& value) {
   ArrayColumn<T> acol(table, column);
   acol.fillColumn(value);
 }
 
 template <typename T>
-void TableCopy::fillColumnData(Table& table, const String& column, const T& value) {
+void TableCopy::fillColumnData(Table& table, const std::string& column, const T& value) {
   TableColumn col(table, column);
   if (col.columnDesc().isScalar()) {
     ScalarColumn<T> scol(col);
@@ -74,8 +76,8 @@ void TableCopy::fillColumnData(Table& table, const String& column, const T& valu
 }
 
 template <typename T>
-void TableCopy::fillColumnData(Table& table, const String& column, const T& value,
-                               const Table& fromTable, const String& fromColumn,
+void TableCopy::fillColumnData(Table& table, const std::string& column, const T& value,
+                               const Table& fromTable, const std::string& fromColumn,
                                bool preserveTileShape) {
   TableColumn fromCol(fromTable, fromColumn);
   AlwaysAssert(fromCol.columnDesc().isArray(), AipsError);

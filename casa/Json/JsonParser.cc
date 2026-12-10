@@ -31,6 +31,7 @@
 #include <sstream>
 #include <fstream>
 #include <stdio.h>
+#include <string>
 
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
@@ -68,8 +69,8 @@ int JsonParser::theirPosition = 0;
 const char* JsonParser::theirCommand = nullptr;
 JsonKVMap* JsonParser::theirJsonMap = nullptr;
 
-JsonKVMap JsonParser::parseFile(const String& fileName) {
-  String command;
+JsonKVMap JsonParser::parseFile(const std::string& fileName) {
+  std::string command;
   char buf[4096];
   std::ifstream ifs(fileName.c_str());
   if (!ifs) {
@@ -82,7 +83,7 @@ JsonKVMap JsonParser::parseFile(const String& fileName) {
   return parse(command);
 }
 
-JsonKVMap JsonParser::parse(const String& command) {
+JsonKVMap JsonParser::parse(const std::string& command) {
   // Return an empty map if the command is empty.
   bool empty = true;
   for (size_t i = 0; i < command.size(); i++) {
@@ -120,10 +121,10 @@ int JsonParser::input(char* buf, int max_size) {
   return nr;
 }
 
-String JsonParser::removeEscapes(const String& in) {
-  String out;
-  String::size_type leng = in.length();
-  for (String::size_type i = 0; i < leng; ++i) {
+std::string JsonParser::removeEscapes(const std::string& in) {
+  std::string out;
+  std::string::size_type leng = in.length();
+  for (std::string::size_type i = 0; i < leng; ++i) {
     if (in[i] == '\\') {
       i++;
       if (i < leng) {
@@ -147,7 +148,7 @@ String JsonParser::removeEscapes(const String& in) {
             // unicode repr of control character
             bool ok = false;
             if (i < leng + 4) {
-              String hex("0X" + in.substr(i + 1, 4));
+              std::string hex("0X" + in.substr(i + 1, 4));
               char* endPtr;
               int64_t val = strtoll(hex.c_str(), &endPtr, 0);
               if (endPtr == hex.c_str() + hex.size() && val < 128) {
@@ -174,8 +175,8 @@ String JsonParser::removeEscapes(const String& in) {
 void JsonGramerror(const char*) {
   std::ostringstream os2;
   os2 << JsonParser::position();
-  String s2(os2.str());
-  throw JsonError("Json parse error at position " + s2 + " (at or near '" + String(JsonGramtext) +
+  std::string s2(os2.str());
+  throw JsonError("Json parse error at position " + s2 + " (at or near '" + std::string(JsonGramtext) +
                   "')");
 }
 

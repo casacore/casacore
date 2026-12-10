@@ -115,6 +115,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 enum defaults { AXES, REGION, STATS, RANGE, PLOTTING, NDEFAULTS = 5 };
 
 int main(int argc, const char* argv[]) {
@@ -124,7 +126,7 @@ int main(int argc, const char* argv[]) {
 
     // Get inputs
 
-    String name = "test_image.im";
+    std::string name = "test_image.im";
     inputs.create("in", name, "Input file name");
     inputs.create("axes", "-10", "Cursor axes");
     inputs.create("blc", "-10", "blc");
@@ -139,17 +141,17 @@ int main(int argc, const char* argv[]) {
     inputs.create("disk", "F", "Force storage image to be disk based");
     inputs.readArguments(argc, argv);
 
-    const String in = inputs.getString("in");
+    const std::string in = inputs.getString("in");
     const Block<int> cursorAxesB(inputs.getIntArray("axes"));
     const Block<int> blcB(inputs.getIntArray("blc"));
     const Block<int> trcB(inputs.getIntArray("trc"));
     const Block<int> incB(inputs.getIntArray("inc"));
-    const String statsToPlot = inputs.getString("stats");
+    const std::string statsToPlot = inputs.getString("stats");
     const Block<double> includeB = inputs.getDoubleArray("include");
     const Block<double> excludeB = inputs.getDoubleArray("exclude");
     const bool doList = inputs.getBool("list");
     const Block<int> nxyB(inputs.getIntArray("nxy"));
-    String device = inputs.getString("plotter");
+    std::string device = inputs.getString("plotter");
     const bool forceDisk = inputs.getBool("disk");
 
     // Create defaults array

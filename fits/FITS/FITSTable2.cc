@@ -39,13 +39,15 @@
 
 #include <casacore/casa/stdio.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 unsigned int sizeofStringField(const RecordDesc &description, const Record &sizes,
                                unsigned int whichField) {
   int size = FITSTableWriter::DefaultMaxStringSize;
   AlwaysAssert(description.type(whichField) == TpString, AipsError);
-  String name = description.name(whichField);
+  std::string name = description.name(whichField);
   int which = sizes.fieldNumber(name);
   if (which >= 0) {
     sizes.get(which, size);
@@ -79,8 +81,8 @@ FITSTableWriter::FITSTableWriter(FitsOutput *file, const RecordDesc &description
     bool hasVariableShape = (variableShapes.fieldNumber(description.name(i)) >= 0) &&
                             (maxLengths.fieldNumber(description.name(i)) >= 0);
     int size = 1;
-    String repeat = "1";  // Always write, even for scalars
-    String code = "X";
+    std::string repeat = "1";  // Always write, even for scalars
+    std::string code = "X";
     switch (description.type(i)) {
       case TpArrayBool:
         if (hasVariableShape) {
@@ -247,19 +249,19 @@ FITSTableWriter::FITSTableWriter(FitsOutput *file, const RecordDesc &description
         }
       }
       buffer << ")";
-      String s(buffer.str());
+      std::string s(buffer.str());
       columns.mk(thisColumn, FITS::TDIM, s.c_str());
     }
     // see if there are units for this column
     if (units.isDefined(description.name(i)) && units.dataType(description.name(i)) == TpString) {
-      String unitString(units.asString(description.name(i)));
-      if (unitString != String("")) columns.mk(thisColumn, FITS::TUNIT, unitString.c_str());
+      std::string unitString(units.asString(description.name(i)));
+      if (unitString != std::string("")) columns.mk(thisColumn, FITS::TUNIT, unitString.c_str());
     }
     fieldMap[i] = thisColumn - 1;
     fieldSizes[i] = size;
     if (hasVariableShape) {
       // add the TDIM column for the previous column
-      String sampleTdim = variableShapes.asString(description.name(i));
+      std::string sampleTdim = variableShapes.asString(description.name(i));
       {
         ostringstream buffer;
         buffer << sampleTdim.length();
@@ -270,7 +272,7 @@ FITSTableWriter::FITSTableWriter(FitsOutput *file, const RecordDesc &description
       char tdimColName[8];
       snprintf(tdimColName, sizeof(tdimColName), "TDIM%03i", thisColumn);
       thisColumn++;
-      String tdimComment = "Shape of " + description.name(i) + " column.";
+      std::string tdimComment = "Shape of " + description.name(i) + " column.";
       columns.mk(thisColumn, FITS::TTYPE, tdimColName, tdimComment.c_str());
       columns.mk(thisColumn, FITS::TFORM, (repeat + code).c_str());
       tdimMap[i] = thisColumn - 1;
@@ -299,7 +301,7 @@ FITSTableWriter::FITSTableWriter(FitsOutput *file, const RecordDesc &description
   // Write the users keywords next
   unsigned int nkeys = extraKeywords.nfields();
   for (i = 0; i < nkeys; i++) {
-    String name = extraKeywords.name(i);
+    std::string name = extraKeywords.name(i);
     const char *comment = nullptr;
     if (extraKeywords.comment(i) != "") {
       comment = extraKeywords.comment(i).c_str();
@@ -336,7 +338,7 @@ FITSTableWriter::FITSTableWriter(FitsOutput *file, const RecordDesc &description
         kw.mk(name.c_str(), val.real(), val.imag(), comment);
       } break;
       case TpString: {
-        String val;
+        std::string val;
         extraKeywords.get(i, val);
         kw.mk(name.c_str(), val.c_str(), comment);
       } break;
@@ -418,7 +420,7 @@ FITSTableWriter::FITSTableWriter(FitsOutput *file, const RecordDesc &description
         copiers_p[i] = new ScalarFITSFieldCopier<DComplex, DComplex>(rptr, fptr);
       } break;
       case TpString: {
-        RORecordFieldPtr<String> *rptr = new RORecordFieldPtr<String>(row_p, i);
+        RORecordFieldPtr<std::string> *rptr = new RORecordFieldPtr<std::string>(row_p, i);
         FitsField<char> *fptr = new FitsField<char>(sizeofStringField(description, maxLengths, i));
         bintable_p->bind(whichField, *fptr);
         copiers_p[i] = new StringFITSFieldCopier(rptr, fptr);
@@ -557,7 +559,7 @@ void FITSTableWriter::write() {
   bintable_p->write(*writer_p);
 }
 
-FitsOutput *FITSTableWriter::makeWriter(const String &fileName) {
+FitsOutput *FITSTableWriter::makeWriter(const std::string &fileName) {
   const char *name = Path(fileName).expandedName().c_str();
   FitsOutput *file = new FitsOutput(name, FITS::Disk);
   FitsKeywordList st;

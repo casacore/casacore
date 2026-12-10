@@ -32,40 +32,42 @@
 #include <casacore/casa/Utilities/ValTypeId.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
-ArrayColumnDesc<T>::ArrayColumnDesc(const String& name, int ndim, int opt)
+ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, int ndim, int opt)
     : ArrayColumnDescBase(name, "", "", "", ValType::getType(static_cast<T*>(nullptr)),
                           valDataTypeId(static_cast<T*>(nullptr)), opt, ndim, IPosition()) {}
 
 template <class T>
-ArrayColumnDesc<T>::ArrayColumnDesc(const String& name, const String& comment, int ndim, int opt)
+ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, const std::string& comment, int ndim, int opt)
     : ArrayColumnDescBase(name, comment, "", "", ValType::getType(static_cast<T*>(nullptr)),
                           valDataTypeId(static_cast<T*>(nullptr)), opt, ndim, IPosition()) {}
 
 template <class T>
-ArrayColumnDesc<T>::ArrayColumnDesc(const String& name, const String& comment,
-                                    const String& dataManName, const String& dataManGroup, int ndim,
+ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, const std::string& comment,
+                                    const std::string& dataManName, const std::string& dataManGroup, int ndim,
                                     int opt)
     : ArrayColumnDescBase(name, comment, dataManName, dataManGroup,
                           ValType::getType(static_cast<T*>(nullptr)),
                           valDataTypeId(static_cast<T*>(nullptr)), opt, ndim, IPosition()) {}
 
 template <class T>
-ArrayColumnDesc<T>::ArrayColumnDesc(const String& name, const IPosition& shp, int opt)
+ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, const IPosition& shp, int opt)
     : ArrayColumnDescBase(name, "", "", "", ValType::getType(static_cast<T*>(nullptr)),
                           valDataTypeId(static_cast<T*>(nullptr)), opt, shp.nelements(), shp) {}
 
 template <class T>
-ArrayColumnDesc<T>::ArrayColumnDesc(const String& name, const String& comment, const IPosition& shp,
+ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, const std::string& comment, const IPosition& shp,
                                     int opt)
     : ArrayColumnDescBase(name, comment, "", "", ValType::getType(static_cast<T*>(nullptr)),
                           valDataTypeId(static_cast<T*>(nullptr)), opt, shp.nelements(), shp) {}
 
 template <class T>
-ArrayColumnDesc<T>::ArrayColumnDesc(const String& name, const String& comment,
-                                    const String& dataManName, const String& dataManGroup,
+ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, const std::string& comment,
+                                    const std::string& dataManName, const std::string& dataManGroup,
                                     const IPosition& shp, int opt, int ndim)
     : ArrayColumnDescBase(name, comment, dataManName, dataManGroup,
                           ValType::getType(static_cast<T*>(nullptr)),
@@ -84,8 +86,8 @@ ArrayColumnDesc<T>::ArrayColumnDesc(const ArrayColumnDesc<T>& that) : ArrayColum
 
 // # Make a new object.
 template <class T>
-BaseColumnDesc* ArrayColumnDesc<T>::makeDesc(const String&) {
-  BaseColumnDesc* ptr = new ArrayColumnDesc<T>(String());
+BaseColumnDesc* ArrayColumnDesc<T>::makeDesc(const std::string&) {
+  BaseColumnDesc* ptr = new ArrayColumnDesc<T>(std::string());
   return ptr;
 }
 

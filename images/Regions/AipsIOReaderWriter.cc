@@ -27,11 +27,13 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/images/Regions/AipsIOReaderWriter.h>
 
+#include <string>
+
 namespace casacore {
 // AIPSIOREADERWRITER DEFINITIONS //
 
 //  Static Definitions //
-// static const pair<String, String> AipsIOReaderWriter::VERSION("version", "1.0");
+// static const pair<std::string, std::string> AipsIOReaderWriter::VERSION("version", "1.0");
 
 // Non-Static Definitions //
 
@@ -49,12 +51,12 @@ bool AipsIOReaderWriter::read(Record& region) {
   try {
     // Convert the ImageRegion to a Record
     // Record * leRecord = new Record();
-    region.assign(leImgReg->toRecord(String("")));
-    String comment = "Created from file: ";  // pFilename_p->c_str() );
+    region.assign(leImgReg->toRecord(std::string("")));
+    std::string comment = "Created from file: ";  // pFilename_p->c_str() );
     region.define("comment", comment);
     delete leImgReg;
   } catch (...) {
-    setError(String("An error has occurred while reading file ") + *pFilename_p, true);
+    setError(std::string("An error has occurred while reading file ") + *pFilename_p, true);
     return false;
   }
 
@@ -88,7 +90,7 @@ bool AipsIOReaderWriter::read(ImageRegion*& region) {
     region = ImageRegion::fromRecord(leTblRec, pFilename_p->c_str());
     // delete leTblRec;
   } catch (...) {
-    setError(String("An error has occurred while reading file ") + *pFilename_p, true);
+    setError(std::string("An error has occurred while reading file ") + *pFilename_p, true);
     return false;
   }
 
@@ -101,7 +103,7 @@ bool AipsIOReaderWriter::write(const Record& region) const {
     AipsIO os(pFilename_p->c_str(), ByteIO::NewNoReplace);
     os << region;
   } catch (...) {
-    setError(String("An error has occurred while writing file ") + *pFilename_p, true);
+    setError(std::string("An error has occurred while writing file ") + *pFilename_p, true);
     return false;
   }
 
@@ -116,7 +118,7 @@ bool AipsIOReaderWriter::write(const ImageRegion& region) const {
     leRecord->assign(region.toRecord(*pRegionName_p));
     write(*leRecord);
   } catch (...) {
-    setError(String("An error has occurred while writing file ") + *pFilename_p, true);
+    setError(std::string("An error has occurred while writing file ") + *pFilename_p, true);
     return false;
   }
 
@@ -124,7 +126,7 @@ bool AipsIOReaderWriter::write(const ImageRegion& region) const {
 }
 
 void AipsIOReaderWriter::setOptions(const Record*) {
-  setError(String("AipsIO region files do not contain any display options, no options to set."),
+  setError(std::string("AipsIO region files do not contain any display options, no options to set."),
            false);
 
   return;

@@ -24,6 +24,8 @@
 // #                        Charlottesville, VA 22903-2475 USA
 #include <casacore/images/Regions/RFReaderWriter.h>
 #include <casacore/images/Regions/AipsIOReaderWriter.h>
+
+#include <string>
 // #include <casacore/images/Regions/DS9ReaderWriter.h>
 
 namespace casacore {
@@ -32,15 +34,15 @@ namespace casacore {
 
 RFError::RFError() : fatal_p(false) {}
 
-RFError::RFError(const String& error, bool isFatal) : error_p(error), fatal_p(isFatal) {}
+RFError::RFError(const std::string& error, bool isFatal) : error_p(error), fatal_p(isFatal) {}
 
 RFError::~RFError() {}
 
 bool RFError::isFatal() const { return fatal_p; }
 
-const String& RFError::error() const { return error_p; }
+const std::string& RFError::error() const { return error_p; }
 
-void RFError::set(const String& error, bool isFatal) {
+void RFError::set(const std::string& error, bool isFatal) {
   error_p = error;
   fatal_p = isFatal;
 }
@@ -49,19 +51,19 @@ void RFError::set(const String& error, bool isFatal) {
 
 // Non-Static Methods //
 
-void RFReaderWriter::setFile(const String& filename) { pFilename_p = new String(filename.c_str()); }
+void RFReaderWriter::setFile(const std::string& filename) { pFilename_p = new std::string(filename.c_str()); }
 
-void RFReaderWriter::setName(const String& regionName) { pRegionName_p = new String(regionName); }
+void RFReaderWriter::setName(const std::string& regionName) { pRegionName_p = new std::string(regionName); }
 
 const RFError& RFReaderWriter::lastError() const { return lastError_p; }
 
-void RFReaderWriter::setError(const String& error, bool isFatal) const {
+void RFReaderWriter::setError(const std::string& error, bool isFatal) const {
   const_cast<RFError&>(lastError_p).set(error, isFatal);
 }
 
 // Static Methods //
 
-RFReaderWriter::SupportedType RFReaderWriter::supportedTypes(String t) {
+RFReaderWriter::SupportedType RFReaderWriter::supportedTypes(std::string t) {
   ToLowerCaseInPlace(t);
   if (t == "aips-box")
     return AIPS_BOX;
@@ -76,7 +78,7 @@ RFReaderWriter::SupportedType RFReaderWriter::supportedTypes(String t) {
     return DS9;  // default
 }
 
-String RFReaderWriter::supportedTypes(SupportedType type) {
+std::string RFReaderWriter::supportedTypes(SupportedType type) {
   switch (type) {
     case AIPS_BOX:
       return "AIPS-BOX";
@@ -92,7 +94,7 @@ String RFReaderWriter::supportedTypes(SupportedType type) {
   }
 }
 
-String RFReaderWriter::extensionForType(SupportedType type) {
+std::string RFReaderWriter::extensionForType(SupportedType type) {
   switch (type) {
     case AIPS_BOX:
       return "";
@@ -118,9 +120,9 @@ Vector<RFReaderWriter::SupportedType> RFReaderWriter::supportedTypes() {
   return v;
 }
 
-Vector<String> RFReaderWriter::supportedTypeStrings() {
+Vector<std::string> RFReaderWriter::supportedTypeStrings() {
   Vector<SupportedType> types = supportedTypes();
-  Vector<String> v(types.size());
+  Vector<std::string> v(types.size());
   for (unsigned int i = 0; i < v.size(); i++) v[i] = supportedTypes(types[i]);
   return v;
 }

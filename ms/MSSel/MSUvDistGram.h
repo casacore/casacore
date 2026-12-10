@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Matrix.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -69,8 +71,8 @@ class TableExprNode;
 // <group name=MSUvDistGramFunctions>
 
 // Declare the bison parser (is implemented by bison command).
-int msUvDistGramParseCommand(const MeasurementSet* ms, const String& command);
-int msUvDistGramParseCommand(const MeasurementSet* ms, const String& command,
+int msUvDistGramParseCommand(const MeasurementSet* ms, const std::string& command);
+int msUvDistGramParseCommand(const MeasurementSet* ms, const std::string& command,
                              Matrix<double>& selectedUV, Vector<bool>& units);
 
 // The yyerror function for the parser.

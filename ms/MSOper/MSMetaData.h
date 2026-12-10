@@ -35,6 +35,7 @@
 #include <casacore/tables/Tables/TableProxy.h>
 #include <map>
 #include <memory>
+#include <string>
 
 namespace casacore {
 
@@ -120,36 +121,36 @@ class MSMetaData {
 
   // if the antenna name appears multiple times in the antenna table, the *last* ID
   // that it is associated with is returned.
-  unsigned int getAntennaID(const String& antennaName) const;
+  unsigned int getAntennaID(const std::string& antennaName) const;
 
   // get all the antenna IDs for the antenna with the specified name.
-  std::set<unsigned int> getAntennaIDs(const String& antennaName) const;
+  std::set<unsigned int> getAntennaIDs(const std::string& antennaName) const;
 
   // The returned IDs are ordered in the way they appear in the atenna table
-  vector<std::set<unsigned int>> getAntennaIDs(const vector<String>& antennaNames) const;
+  vector<std::set<unsigned int>> getAntennaIDs(const vector<std::string>& antennaNames) const;
 
   // In the first instance of getAntennaNames, namesToID map will have the *last* ID
   // of the antenna name, if it appears multiple times in the antenna table. In the second
   // occurrence, namesToIDsMap will have the full set of IDs for antenna names that appear
   // multiple times.
 
-  vector<String> getAntennaNames(
-      std::map<String, unsigned int>& namesToIDsMap,
+  vector<std::string> getAntennaNames(
+      std::map<std::string, unsigned int>& namesToIDsMap,
       const vector<unsigned int>& antennaIDs = vector<unsigned int>(0)) const;
 
-  vector<String> getAntennaNames(
-      std::map<String, std::set<unsigned int>>& namesToIDsMap,
+  vector<std::string> getAntennaNames(
+      std::map<std::string, std::set<unsigned int>>& namesToIDsMap,
       const vector<unsigned int>& antennaIDs = vector<unsigned int>(0)) const;
 
   // get the antenna stations for the specified antenna IDs
-  vector<String> getAntennaStations(
+  vector<std::string> getAntennaStations(
       const vector<unsigned int>& antennaIDs = vector<unsigned int>());
 
   // get the antenna stations for the specified antenna names. The outer vector is ordered
   // respective to antennaNames. Because an antenna name can appear more than once in
   // the antenna table, the inner vector is ordered by row number in which that antenna name
   // appears.
-  vector<std::vector<String>> getAntennaStations(const vector<String>& antennaNames);
+  vector<std::vector<std::string>> getAntennaStations(const vector<std::string>& antennaNames);
 
   // get the set of antenna IDs for the specified scan.
   std::set<int> getAntennasForScan(const ScanKey& scan) const;
@@ -170,29 +171,29 @@ class MSMetaData {
   // get the mapping of field ID to scans
   vector<std::set<ScanKey>> getFieldToScansMap() const;
 
-  std::map<String, std::set<int>> getIntentToFieldsMap();
+  std::map<std::string, std::set<int>> getIntentToFieldsMap();
 
-  std::map<String, std::set<ScanKey>> getIntentToScansMap();
+  std::map<std::string, std::set<ScanKey>> getIntentToScansMap();
 
-  std::map<String, std::set<unsigned int>> getIntentToSpwsMap();
+  std::map<std::string, std::set<unsigned int>> getIntentToSpwsMap();
 
-  std::set<String> getIntentsForScan(const ScanKey& scan) const;
+  std::set<std::string> getIntentsForScan(const ScanKey& scan) const;
 
-  std::set<String> getIntentsForSubScan(const SubScanKey& subScan) const;
+  std::set<std::string> getIntentsForSubScan(const SubScanKey& subScan) const;
 
-  std::shared_ptr<const std::map<SubScanKey, std::set<String>>> getSubScanToIntentsMap() const;
+  std::shared_ptr<const std::map<SubScanKey, std::set<std::string>>> getSubScanToIntentsMap() const;
 
   // get all intents, in no particular (nor guaranteed) order.
-  std::set<String> getIntents() const;
+  std::set<std::string> getIntents() const;
 
   // get a set of intents corresponding to a specified field
-  std::set<String> getIntentsForField(int fieldID);
+  std::set<std::string> getIntentsForField(int fieldID);
 
   // get a set of intents corresponding to a specified field name
-  std::set<String> getIntentsForField(String field);
+  std::set<std::string> getIntentsForField(std::string field);
 
   // get a set of intents corresponding to the specified spectral window
-  std::set<String> getIntentsForSpw(const unsigned int spw);
+  std::set<std::string> getIntentsForSpw(const unsigned int spw);
 
   // number of correlations from the polarization table.
   vector<int> getNumCorrs() const;
@@ -216,7 +217,7 @@ class MSMetaData {
   vector<MDirection> getSourceDirections() const;
 
   // SOURCE.NAME
-  vector<String> getSourceNames() const;
+  vector<std::string> getSourceNames() const;
 
   // Get the SOURCE.SOURCE_ID column. This is a very unfortunate column name,
   // because generally an "ID" column of the table with the same name refers to
@@ -228,7 +229,7 @@ class MSMetaData {
 
   // get a set of spectral windows for which the specified <src>intent</src>
   // applies.
-  virtual std::set<unsigned int> getSpwsForIntent(const String& intent);
+  virtual std::set<unsigned int> getSpwsForIntent(const std::string& intent);
 
   // get the number of visibilities
   rownr_t nRows() const;
@@ -258,16 +259,16 @@ class MSMetaData {
   std::set<unsigned int> getSpwsForField(const int fieldID) const;
 
   // get a set of spectral windows corresponding to the specified field name
-  std::set<unsigned int> getSpwsForField(const String& fieldName);
+  std::set<unsigned int> getSpwsForField(const std::string& fieldName);
 
   // get the values of the CODE column from the field table
-  vector<String> getFieldCodes() const;
+  vector<std::string> getFieldCodes() const;
 
   // get the set of field IDs corresponding to the specified spectral window.
   std::set<int> getFieldIDsForSpw(const unsigned int spw);
 
   // get the set of field names corresponding to the specified spectral window.
-  std::set<String> getFieldNamesForSpw(const unsigned int spw);
+  std::set<std::string> getFieldNamesForSpw(const unsigned int spw);
 
   // get the mapping of fields to spws
   std::map<int, std::set<unsigned int>> getFieldsToSpwsMap() const;
@@ -292,7 +293,7 @@ class MSMetaData {
 
   // get the transitions from the SOURCE table. If there are no transitions
   // for a particular key, the shared ptr contains the null ptr.
-  std::map<SourceKey, std::shared_ptr<vector<String>>> getTransitions() const;
+  std::map<SourceKey, std::shared_ptr<vector<std::string>>> getTransitions() const;
 
   // get the number of antennas in the ANTENNA table
   unsigned int nAntennas() const;
@@ -353,11 +354,11 @@ class MSMetaData {
 
   // If the antenna name appears mulitple times, this will return the offset for the first
   // occurrence of it in the antenna table
-  QVD getAntennaOffset(const String& name) const;
+  QVD getAntennaOffset(const std::string& name) const;
 
   // If the antenna name appears mulitple times, this will return all the offsets for it,
   // in the order they appear in the antenna table
-  std::vector<QVD> getAntennaOffsets(const String& name) const;
+  std::vector<QVD> getAntennaOffsets(const std::string& name) const;
 
   vector<QVD> getAntennaOffsets() const;
 
@@ -367,7 +368,7 @@ class MSMetaData {
       const vector<unsigned int>& which = std::vector<unsigned int>(0)) const;
 
   // <src>names</src> cannot be empty.
-  vector<vector<MPosition>> getAntennaPositions(const vector<String>& names);
+  vector<vector<MPosition>> getAntennaPositions(const vector<std::string>& names);
 
   // the first key in the returned map is the spectral window ID, the second is
   // the average interval for the specified scan for that spw.
@@ -379,7 +380,7 @@ class MSMetaData {
 
   vector<unsigned int> getBBCNos() const;
 
-  vector<String> getCorrBits() const;
+  vector<std::string> getCorrBits() const;
 
   std::map<unsigned int, std::set<unsigned int>> getBBCNosToSpwMap(SQLDSwitch sqldSwitch);
 
@@ -397,11 +398,11 @@ class MSMetaData {
                                    const MEpoch& ep = MEpoch(Quantity(0.0, Unit("s")))) const;
 
   // get the field IDs for the specified field name. Case insensitive.
-  std::set<int> getFieldIDsForField(const String& field) const;
+  std::set<int> getFieldIDsForField(const std::string& field) const;
 
   // get a list of the field names in the order in which they appear in the
   // FIELD table.
-  vector<String> getFieldNames() const;
+  vector<std::string> getFieldNames() const;
 
   // get field IDs associated with the specified scan number.
   std::set<int> getFieldsForScan(const ScanKey& scan) const;
@@ -413,18 +414,18 @@ class MSMetaData {
   std::set<int> getFieldsForScans(const std::set<ScanKey>& scans) const;
 
   // get the field IDs associated with the specified intent.
-  std::set<int> getFieldsForIntent(const String& intent);
+  std::set<int> getFieldsForIntent(const std::string& intent);
 
   // get the field IDs associated with the specified source.
   std::set<int> getFieldsForIntent(unsigned int sourceID) const;
 
   std::map<int, std::set<int>> getFieldsForSourceMap() const;
 
-  std::map<int, std::set<String>> getFieldNamesForSourceMap() const;
+  std::map<int, std::set<std::string>> getFieldNamesForSourceMap() const;
 
   // get the field names associated with the specified field IDs. If <src>fieldIDs</src>
   // is empty, a vector of all the field names is returned.
-  vector<String> getFieldNamesForFieldIDs(const vector<unsigned int>& fieldIDs);
+  vector<std::string> getFieldNamesForFieldIDs(const vector<unsigned int>& fieldIDs);
 
   // Get the fields which fail into the specified time range (center-tol to center+tol)
   std::set<int> getFieldsForTimes(double center, double tol);
@@ -434,7 +435,7 @@ class MSMetaData {
 
   // get telescope names in the order they are listed in the OBSERVATION table. These are
   // the telescopes (observatories), not the antenna names.
-  vector<String> getObservatoryNames();
+  vector<std::string> getObservatoryNames();
 
   // get the position of the specified telescope (observatory).
   MPosition getObservatoryPosition(unsigned int which) const;
@@ -453,21 +454,21 @@ class MSMetaData {
   std::set<ScanKey> getScanKeys(const ArrayKey& arrayKey) const;
 
   // get the scans associated with the specified intent
-  std::set<int> getScansForIntent(const String& intent, int obsID, int arrayID) const;
+  std::set<int> getScansForIntent(const std::string& intent, int obsID, int arrayID) const;
 
   // get the scan numbers associated with the specified field ID.
   std::set<int> getScansForFieldID(int fieldID, int obsID, int arrayID) const;
 
   // get the scan numbers associated with the specified field. Subclasses should not implement or
   // override.
-  std::set<int> getScansForField(const String& field, int obsID, int arrayID) const;
+  std::set<int> getScansForField(const std::string& field, int obsID, int arrayID) const;
 
   // The first value of the pair is spw, the second is polarization ID.
   std::map<std::pair<unsigned int, unsigned int>, unsigned int> getSpwIDPolIDToDataDescIDMap()
       const;
 
   // get a map of the spwIDs to spw names from the spw table
-  vector<String> getSpwNames() const;
+  vector<std::string> getSpwNames() const;
 
   // get all the spws associated with the data description IDs listed in the main table.
   // This will not correspond to a list of the row numbers in the SPECTRAL_WINDOW table
@@ -500,7 +501,7 @@ class MSMetaData {
   std::set<double> getTimesForField(int fieldID);
 
   // get the time stamps associated with the specified intent
-  std::set<double> getTimesForIntent(const String& intent) const;
+  std::set<double> getTimesForIntent(const std::string& intent) const;
   bool hasBBCNo() const;
 
   // std::map<Double, Double> getExposuresForTimes() const;
@@ -528,14 +529,14 @@ class MSMetaData {
   unsigned int nObservations() const;
 
   // get the contents of the OBSERVER column from the OBSERVATIONS table
-  vector<String> getObservers() const;
+  vector<std::string> getObservers() const;
 
   // get the contents of the PROJECT column from the OBSERVATIONS table
-  vector<String> getProjects() const;
+  vector<std::string> getProjects() const;
 
   // get the contents of the SCHEDULE column from the OBSERVATIONS table
   // Note that the embedded vectors may have different lengths
-  vector<vector<String>> getSchedules() const;
+  vector<vector<std::string>> getSchedules() const;
 
   // get the time ranges from the OBSERVATION table
   vector<std::pair<MEpoch, MEpoch>> getTimeRangesOfObservations() const;
@@ -707,13 +708,13 @@ class MSMetaData {
     unsigned int bbcno;
     // from the REF_FREQUENCY column
     MFrequency reffreq;
-    String name;
+    std::string name;
     // EFFECTIVE_BANDWIDTH
     QVD effbw;
     // RESOLUTION
     QVD resolution;
     // CAS-13749 value for adhoc ALMA-specific SPECTRAL_WINDOW column
-    String corrbit;
+    std::string corrbit;
     // CAS-13973 ALMA specific quantities sw = subwindow, rb = receiver band
     int rb;
     int sw;
@@ -721,9 +722,9 @@ class MSMetaData {
 
   // represents non-primary key data for a SOURCE table row
   struct SourceProperties {
-    String name;
+    std::string name;
     std::shared_ptr<vector<MFrequency>> restfreq;
-    std::shared_ptr<vector<String>> transition;
+    std::shared_ptr<vector<std::string>> transition;
   };
 
   // The general pattern is that a mutable gets set only once, on demand, when its
@@ -744,35 +745,35 @@ class MSMetaData {
   mutable std::map<int, std::set<int>> _fieldToStatesMap, _stateToFieldsMap, _sourceToFieldsMap;
   mutable std::map<std::pair<unsigned int, unsigned int>, unsigned int> _spwPolIDToDataDescIDMap;
   mutable std::vector<std::vector<unsigned int>> _spwIDToPolIDMap;
-  mutable std::map<String, std::set<unsigned int>> _antennaNameToIDMap;
+  mutable std::map<std::string, std::set<unsigned int>> _antennaNameToIDMap;
   mutable std::shared_ptr<const std::map<ScanKey, ScanProperties>> _scanProperties;
   mutable std::shared_ptr<const std::map<SubScanKey, SubScanProperties>> _subScanProperties;
 
-  mutable std::map<String, std::set<int>> _intentToFieldIDMap;
-  mutable std::map<String, std::set<ScanKey>> _intentToScansMap;
-  mutable std::map<String, std::set<SubScanKey>> _intentToSubScansMap;
+  mutable std::map<std::string, std::set<int>> _intentToFieldIDMap;
+  mutable std::map<std::string, std::set<ScanKey>> _intentToScansMap;
+  mutable std::map<std::string, std::set<SubScanKey>> _intentToSubScansMap;
   mutable std::map<std::pair<ScanKey, unsigned int>, std::set<unsigned int>> _scanSpwToPolIDMap;
-  mutable std::set<String> _uniqueIntents;
+  mutable std::set<std::string> _uniqueIntents;
   mutable std::set<int> _uniqueFieldIDs, _uniqueStateIDs, _uniqueAntennaIDs;
   mutable std::set<unsigned int> _avgSpw, _tdmSpw, _fdmSpw, _wvrSpw, _sqldSpw, _uniqueDataDescIDs;
   mutable std::shared_ptr<std::map<SubScanKey, rownr_t>> _subScanToNACRowsMap, _subScanToNXCRowsMap;
   mutable std::shared_ptr<std::map<int, rownr_t>> _fieldToNACRowsMap, _fieldToNXCRowsMap;
-  mutable std::map<ScanKey, std::set<String>> _scanToIntentsMap;
-  mutable std::shared_ptr<const std::map<SubScanKey, std::set<String>>> _subScanToIntentsMap;
-  mutable vector<std::set<String>> _stateToIntentsMap, _spwToIntentsMap, _fieldToIntentsMap;
+  mutable std::map<ScanKey, std::set<std::string>> _scanToIntentsMap;
+  mutable std::shared_ptr<const std::map<SubScanKey, std::set<std::string>>> _subScanToIntentsMap;
+  mutable vector<std::set<std::string>> _stateToIntentsMap, _spwToIntentsMap, _fieldToIntentsMap;
   mutable vector<SpwProperties> _spwInfo;
   mutable vector<std::set<int>> _spwToFieldIDsMap, _obsToArraysMap;
   mutable vector<std::set<ScanKey>> _spwToScansMap, _ddidToScansMap, _fieldToScansMap;
 
-  mutable vector<String> _fieldNames, _antennaNames, _observatoryNames, _stationNames, _observers,
+  mutable vector<std::string> _fieldNames, _antennaNames, _observatoryNames, _stationNames, _observers,
       _projects, _sourceNames, _fieldCodes;
-  mutable vector<vector<String>> _schedules;
+  mutable vector<vector<std::string>> _schedules;
   mutable vector<vector<int>> _corrTypes;
   mutable vector<Array<int>> _corrProds;
 
   mutable std::shared_ptr<std::map<ScanKey, std::set<double>>> _scanToTimesMap;
-  std::map<String, std::set<unsigned int>> _intentToSpwsMap;
-  mutable std::map<String, std::set<double>> _intentToTimesMap;
+  std::map<std::string, std::set<unsigned int>> _intentToSpwsMap;
+  mutable std::map<std::string, std::set<double>> _intentToTimesMap;
 
   std::shared_ptr<std::map<int, std::set<double>>> _fieldToTimesMap;
   std::shared_ptr<std::map<double, std::set<int>>> _timeToFieldsMap;
@@ -786,7 +787,7 @@ class MSMetaData {
   mutable std::shared_ptr<vector<double>> _unflaggedFieldNACRows, _unflaggedFieldNXCRows;
   mutable std::shared_ptr<std::map<SubScanKey, double>> _unflaggedSubScanNACRows,
       _unflaggedSubScanNXCRows;
-  const String _taqlTableName;
+  const std::string _taqlTableName;
   const vector<const Table*> _taqlTempTable;
 
   mutable bool _spwInfoStored, _forceSubScanPropsToCache;
@@ -844,14 +845,14 @@ class MSMetaData {
       std::shared_ptr<std::map<SubScanKey, MSMetaData::SubScanProperties>>& subScanProps,
       bool showProgress) const;
 
-  static void _getScalarIntColumn(Vector<int>& v, TableProxy& table, const String& colname,
+  static void _getScalarIntColumn(Vector<int>& v, TableProxy& table, const std::string& colname,
                                   rownr_t beginRow, rownr_t nrows);
 
-  static void _getScalarDoubleColumn(Vector<double>& v, TableProxy& table, const String& colname,
+  static void _getScalarDoubleColumn(Vector<double>& v, TableProxy& table, const std::string& colname,
                                      rownr_t beginRow, rownr_t nrows);
 
   static void _getScalarQuantDoubleColumn(Quantum<Vector<double>>& v, TableProxy& table,
-                                          const String& colname, rownr_t beginRow, rownr_t nrows);
+                                          const std::string& colname, rownr_t beginRow, rownr_t nrows);
 
   void _mergeScanProps(
       std::shared_ptr<std::map<ScanKey, MSMetaData::ScanProperties>>& scanProps,
@@ -885,7 +886,7 @@ class MSMetaData {
   std::shared_ptr<const std::map<SubScanKey, SubScanProperties>> _generateSubScanPropsIfWanted()
       const;
 
-  vector<String> _getAntennaNames(std::map<String, std::set<unsigned int>>& namesToIDsMap) const;
+  vector<std::string> _getAntennaNames(std::map<std::string, std::set<unsigned int>>& namesToIDsMap) const;
 
   vector<MPosition> _getAntennaPositions() const;
 
@@ -918,8 +919,8 @@ class MSMetaData {
   // If there are no intents, then fieldToIntentsMap will be of length
   // nFields() and all of its entries will be the empty set, and
   // intentToFieldsMap will be empty
-  void _getFieldsAndIntentsMaps(vector<std::set<String>>& fieldToIntentsMap,
-                                std::map<String, std::set<int>>& intentToFieldsMap);
+  void _getFieldsAndIntentsMaps(vector<std::set<std::string>>& fieldToIntentsMap,
+                                std::map<std::string, std::set<int>>& intentToFieldsMap);
 
   void _getFieldsAndScansMaps(vector<std::set<ScanKey>>& fieldToScansMap,
                               std::map<ScanKey, std::set<int>>& scanToFieldsMap) const;
@@ -935,7 +936,7 @@ class MSMetaData {
 
   std::shared_ptr<ArrayColumn<bool>> _getFlags() const;
 
-  std::map<String, std::set<double>> _getIntentsToTimesMap() const;
+  std::map<std::string, std::set<double>> _getIntentsToTimesMap() const;
 
   std::shared_ptr<Quantum<Vector<double>>> _getIntervals() const;
 
@@ -943,7 +944,7 @@ class MSMetaData {
 
   std::shared_ptr<Vector<int>> _getScans() const;
 
-  vector<std::set<String>> _getSpwToIntentsMap();
+  vector<std::set<std::string>> _getSpwToIntentsMap();
 
   // polarization ids will be sorted in ascending order in all
   // member vectors
@@ -955,7 +956,7 @@ class MSMetaData {
 
   // std::shared_ptr<std::map<Double, TimeStampProperties> > _getTimeStampProperties() const;
 
-  bool _hasIntent(const String& intent) const;
+  bool _hasIntent(const std::string& intent) const;
 
   bool _hasFieldID(int fieldID) const;
 
@@ -1000,8 +1001,8 @@ class MSMetaData {
   void _getScansAndDDIDMaps(std::map<ScanKey, std::set<unsigned int>>& scanToDDIDMap,
                             vector<std::set<ScanKey>>& ddIDToScanMap) const;
 
-  void _getScansAndIntentsMaps(std::map<ScanKey, std::set<String>>& scanToIntentsMap,
-                               std::map<String, std::set<ScanKey>>& intentToScansMap) const;
+  void _getScansAndIntentsMaps(std::map<ScanKey, std::set<std::string>>& scanToIntentsMap,
+                               std::map<std::string, std::set<ScanKey>>& intentToScansMap) const;
 
   void _getScansAndSpwMaps(std::map<ScanKey, std::set<unsigned int>>& scanToSpwMap,
                            vector<std::set<ScanKey>>& spwToScanMap) const;
@@ -1018,21 +1019,21 @@ class MSMetaData {
                                     std::set<unsigned int>& fdmSpw, std::set<unsigned int>& wvrSpw,
                                     std::set<unsigned int>& sqldSpw) const;
 
-  void _getSpwsAndIntentsMaps(vector<std::set<String>>& spwToIntentsMap,
-                              std::map<String, std::set<unsigned int>>& intentToSpwsMap);
+  void _getSpwsAndIntentsMaps(vector<std::set<std::string>>& spwToIntentsMap,
+                              std::map<std::string, std::set<unsigned int>>& intentToSpwsMap);
 
   vector<SpwProperties> _getSpwInfo2(std::set<unsigned int>& avgSpw, std::set<unsigned int>& tdmSpw,
                                      std::set<unsigned int>& fdmSpw, std::set<unsigned int>& wvrSpw,
                                      std::set<unsigned int>& sqldSpw) const;
 
-  void _getStateToIntentsMap(vector<std::set<String>>& statesToIntentsMap,
-                             std::set<String>& uniqueIntents) const;
+  void _getStateToIntentsMap(vector<std::set<std::string>>& statesToIntentsMap,
+                             std::set<std::string>& uniqueIntents) const;
 
-  vector<String> _getStationNames();
+  vector<std::string> _getStationNames();
 
   void _getSubScansAndIntentsMaps(
-      std::shared_ptr<const std::map<SubScanKey, std::set<String>>>& subScanToIntentsMap,
-      std::map<String, std::set<SubScanKey>>& intentToSubScansMap) const;
+      std::shared_ptr<const std::map<SubScanKey, std::set<std::string>>>& subScanToIntentsMap,
+      std::map<std::string, std::set<SubScanKey>>& intentToSubScansMap) const;
 
   void _getScanAndSubScanProperties(
       std::shared_ptr<const std::map<ScanKey, ScanProperties>>& scanProps,
@@ -1064,7 +1065,7 @@ class MSMetaData {
   static unsigned int _sizeof(const std::map<double, MSMetaData::TimeStampProperties>& m);
 
   template <class T>
-  static unsigned int _sizeof(const std::map<T, std::set<String>>& m);
+  static unsigned int _sizeof(const std::map<T, std::set<std::string>>& m);
 
   template <class T, class U>
   static unsigned int _sizeof(const std::map<T, std::set<U>>& m);
@@ -1072,11 +1073,11 @@ class MSMetaData {
   template <class T, class U>
   static unsigned int _sizeof(const std::map<T, U>& m);
 
-  static unsigned int _sizeof(const vector<std::set<String>>& m);
+  static unsigned int _sizeof(const vector<std::set<std::string>>& m);
 
-  static unsigned int _sizeof(const vector<String>& m);
+  static unsigned int _sizeof(const vector<std::string>& m);
 
-  static unsigned int _sizeof(const vector<vector<String>>& m);
+  static unsigned int _sizeof(const vector<vector<std::string>>& m);
 
   template <class T>
   static unsigned int _sizeof(const vector<T>& v);
@@ -1087,7 +1088,7 @@ class MSMetaData {
   static unsigned int _sizeof(const vector<std::set<T>>& v);
 
   template <class T>
-  static unsigned int _sizeof(const std::map<String, std::set<T>>& map);
+  static unsigned int _sizeof(const std::map<std::string, std::set<T>>& map);
 
   static unsigned int _sizeof(const vector<std::map<int, Quantity>>& map);
 

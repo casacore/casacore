@@ -32,6 +32,8 @@
 #include <casacore/casa/IO/ArrayIO.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     Quantity longitude;
@@ -72,7 +74,7 @@ int main() {
 
     cout << " Az & El    : " << msd.azel().getAngle("deg") << std::endl;
 
-    Vector<String> mount(1);
+    Vector<std::string> mount(1);
     mount(0) = "alt-az";
 
     msd.setAntennaMount(mount);

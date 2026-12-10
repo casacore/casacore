@@ -32,6 +32,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 DataManagerColumn::~DataManagerColumn() {}
@@ -70,7 +72,7 @@ IPosition DataManagerColumn::tileShape(rownr_t) { return IPosition(0); }
 
 bool DataManagerColumn::canChangeShape() const { return false; }
 
-String DataManagerColumn::dataTypeId() const { return String(); }
+std::string DataManagerColumn::dataTypeId() const { return std::string(); }
 
 bool DataManagerColumn::isWritable() const { return true; }
 
@@ -92,7 +94,7 @@ void DataManagerColumn::getfloat(rownr_t, float*) { throwGet(); }
 void DataManagerColumn::getdouble(rownr_t, double*) { throwGet(); }
 void DataManagerColumn::getComplex(rownr_t, Complex*) { throwGet(); }
 void DataManagerColumn::getDComplex(rownr_t, DComplex*) { throwGet(); }
-void DataManagerColumn::getString(rownr_t, String*) { throwGet(); }
+void DataManagerColumn::getString(rownr_t, std::string*) { throwGet(); }
 
 void DataManagerColumn::putBool(rownr_t, const bool*) { throwPut(); }
 void DataManagerColumn::putuChar(rownr_t, const unsigned char*) { throwPut(); }
@@ -105,7 +107,7 @@ void DataManagerColumn::putfloat(rownr_t, const float*) { throwPut(); }
 void DataManagerColumn::putdouble(rownr_t, const double*) { throwPut(); }
 void DataManagerColumn::putComplex(rownr_t, const Complex*) { throwPut(); }
 void DataManagerColumn::putDComplex(rownr_t, const DComplex*) { throwPut(); }
-void DataManagerColumn::putString(rownr_t, const String*) { throwPut(); }
+void DataManagerColumn::putString(rownr_t, const std::string*) { throwPut(); }
 
 void DataManagerColumn::getOther(rownr_t, void*) {
   throw(
@@ -308,7 +310,7 @@ void DataManagerColumn::getScalarColumnBase(ArrayBase& arr) {
       GetCol<DComplex>(arr);
       break;
     case TpString:
-      GetCol<String>(arr);
+      GetCol<std::string>(arr);
       break;
     default:
       throw(
@@ -354,7 +356,7 @@ void DataManagerColumn::putScalarColumnBase(const ArrayBase& arr) {
       PutCol<DComplex>(arr);
       break;
     case TpString:
-      PutCol<String>(arr);
+      PutCol<std::string>(arr);
       break;
     default:
       throw(
@@ -400,7 +402,7 @@ void DataManagerColumn::getScalarColumnCellsBase(const RefRows& rownrs, ArrayBas
       GetCells<DComplex>(rownrs, arr);
       break;
     case TpString:
-      GetCells<String>(rownrs, arr);
+      GetCells<std::string>(rownrs, arr);
       break;
     default:
       throw(
@@ -446,7 +448,7 @@ void DataManagerColumn::putScalarColumnCellsBase(const RefRows& rownrs, const Ar
       PutCells<DComplex>(rownrs, arr);
       break;
     case TpString:
-      PutCells<String>(rownrs, arr);
+      PutCells<std::string>(rownrs, arr);
       break;
     default:
       throw(

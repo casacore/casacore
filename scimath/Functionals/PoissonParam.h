@@ -30,6 +30,8 @@
 #include <casacore/scimath/Functionals/Function.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -113,8 +115,8 @@ class PoissonParam : public Function<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("poisson");
+  virtual const std::string &name() const {
+    static std::string x("poisson");
     return x;
   }
 

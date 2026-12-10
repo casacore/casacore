@@ -28,6 +28,7 @@
 
 // # Includes
 #include <memory>
+#include <string>
 #include <casacore/casa/aips.h>
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
@@ -87,7 +88,7 @@ class MeasurementSet;
 class NewMSSimulator {
  public:
   // Constructor from name only
-  NewMSSimulator(const String&);
+  NewMSSimulator(const std::string&);
 
   // Constructor from existing MS
   NewMSSimulator(MeasurementSet&);
@@ -108,40 +109,40 @@ class NewMSSimulator {
 
   // set the antenna and array data. These are written immediately to the
   // existing MS. The same model is used for the other init infor.
-  void initAnt(const String& telname, const Vector<double>& x, const Vector<double>& y,
+  void initAnt(const std::string& telname, const Vector<double>& x, const Vector<double>& y,
                const Vector<double>& z, const Vector<double>& dishDiameter,
-               const Vector<double>& offset, const Vector<String>& mount,
-               const Vector<String>& name, const Vector<String>& padname, const String& coordsystem,
+               const Vector<double>& offset, const Vector<std::string>& mount,
+               const Vector<std::string>& name, const Vector<std::string>& padname, const std::string& coordsystem,
                const MPosition& mRefLocation);
   // get the info back
-  bool getAnt(String& telescope, int& nAnt, Matrix<double>* antXYZ, Vector<double>& antDiam,
-              Vector<double>& offset, Vector<String>& mount, Vector<String>& name,
-              Vector<String>& padname, String& coordsystem, MPosition& mRefLocation);
+  bool getAnt(std::string& telescope, int& nAnt, Matrix<double>* antXYZ, Vector<double>& antDiam,
+              Vector<double>& offset, Vector<std::string>& mount, Vector<std::string>& name,
+              Vector<std::string>& padname, std::string& coordsystem, MPosition& mRefLocation);
 
   // set the observed fields
-  void initFields(const String& sourceName, const MDirection& sourceDirection,
-                  const String& calCode);
+  void initFields(const std::string& sourceName, const MDirection& sourceDirection,
+                  const std::string& calCode);
 
-  bool getFields(int& nField, Vector<String>& sourceName, Vector<MDirection>& sourceDirection,
-                 Vector<String>& calCode);
+  bool getFields(int& nField, Vector<std::string>& sourceName, Vector<MDirection>& sourceDirection,
+                 Vector<std::string>& calCode);
 
   // set the Feeds;  brain dead version
-  void initFeeds(const String& mode);
+  void initFeeds(const std::string& mode);
 
-  bool getFeedMode(String& mode);
+  bool getFeedMode(std::string& mode);
 
   // set the Feeds;  Smart version
-  void initFeeds(const String& mode, const Vector<double>& x, const Vector<double>& y,
-                 const Vector<String>& pol);
+  void initFeeds(const std::string& mode, const Vector<double>& x, const Vector<double>& y,
+                 const Vector<std::string>& pol);
 
   // set the spectral windows information
-  void initSpWindows(const String& spWindowName, const int& nChan, const Quantity& startFreq,
+  void initSpWindows(const std::string& spWindowName, const int& nChan, const Quantity& startFreq,
                      const Quantity& freqInc, const Quantity& freqRes,
-                     const MFrequency::Types& freqType, const String& stokesString);
+                     const MFrequency::Types& freqType, const std::string& stokesString);
 
-  bool getSpWindows(int& nSpw, Vector<String>& spWindowName, Vector<int>& nChan,
+  bool getSpWindows(int& nSpw, Vector<std::string>& spWindowName, Vector<int>& nChan,
                     Vector<Quantity>& startFreq, Vector<Quantity>& freqInc,
-                    Vector<String>& stokesString);
+                    Vector<std::string>& stokesString);
 
   void setFractionBlockageLimit(const double fraclimit) { fractionBlockageLimit_p = fraclimit; }
 
@@ -151,18 +152,18 @@ class NewMSSimulator {
 
   void settimes(const Quantity& qIntegrationTime, const bool useHourAngles, const MEpoch& mRefTime);
 
-  void observe(const String& sourceName, const String& spWindowName, const Quantity& qStartTime,
+  void observe(const std::string& sourceName, const std::string& spWindowName, const Quantity& qStartTime,
                const Quantity& qStopTime, const bool add_observation = true,
                // # from int ASDM2MSFiller::addUniqueState(
                // # defaults for ALMA as known on 20100831
                const bool state_sig = true, const bool state_ref = true,
                const double& state_cal = 0., const double& state_load = 0.,
                const unsigned int state_sub_scan = 1,
-               const String& state_obs_mode = "OBSERVE_TARGET.ON_SOURCE",
-               const String& observername = "CASA simulator",
-               const String& projectname = "CASA simulation");
+               const std::string& state_obs_mode = "OBSERVE_TARGET.ON_SOURCE",
+               const std::string& observername = "CASA simulator",
+               const std::string& projectname = "CASA simulation");
 
-  void observe(const Vector<String>& sourceNames, const String& spWindowName,
+  void observe(const Vector<std::string>& sourceNames, const std::string& spWindowName,
                const Vector<Quantity>& qStartTimes, const Vector<Quantity>& qStopTimes,
                const Vector<MDirection>& directions, const bool add_observation = true,
                // # from int ASDM2MSFiller::addUniqueState(
@@ -170,9 +171,9 @@ class NewMSSimulator {
                const bool state_sig = true, const bool state_ref = true,
                const double& state_cal = 0., const double& state_load = 0.,
                const unsigned int state_sub_scan = 1,
-               const String& state_obs_mode = "OBSERVE_TARGET.ON_SOURCE",
-               const String& observername = "CASA simulator",
-               const String& projectname = "CASA simulation");
+               const std::string& state_obs_mode = "OBSERVE_TARGET.ON_SOURCE",
+               const std::string& observername = "CASA simulator",
+               const std::string& projectname = "CASA simulation");
 
   std::shared_ptr<MeasurementSet> getMs() const;
 
@@ -184,7 +185,7 @@ class NewMSSimulator {
   double fractionBlockageLimit_p;
   Quantity elevationLimit_p;
   float autoCorrelationWt_p;
-  String telescope_p;
+  std::string telescope_p;
   Quantity qIntegrationTime_p;
   bool useHourAngle_p;
   bool hourAngleDefined_p;
@@ -221,8 +222,8 @@ class NewMSSimulator {
                 const Vector<double>& uvw,  // uvw in same units as diam!
                 const double diam1, const double diam2);
 
-  String formatDirection(const MDirection&);
-  String formatTime(const double);
+  std::string formatDirection(const MDirection&);
+  std::string formatTime(const double);
 
   void addHyperCubes(const int id, const int nBase, const int nChan, const int nCorr);
 

@@ -36,6 +36,7 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Containers/ValueHolder.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -247,49 +248,49 @@ class TaQLNodeHRValue : public TaQLNodeResultRep {
   // Get the values.
   // <group>
   int getInt() const { return itsInt; }
-  const String& getString() const { return itsString; }
-  const String& getAlias() const { return itsAlias; }
-  const String& getNameMask() const { return itsNameMask; }
-  const String& getDtype() const { return itsDtype; }
+  const std::string& getString() const { return itsString; }
+  const std::string& getAlias() const { return itsAlias; }
+  const std::string& getNameMask() const { return itsNameMask; }
+  const std::string& getDtype() const { return itsDtype; }
   const Record& getRecord() const { return itsRecord; }
   const ValueHolder& getValueHolder() const { return itsVH; }
   const Table& getTable() const { return itsTable; }
   const TableExprNode& getExpr() const { return itsExpr; }
   const TableExprNodeSetElem* getElem() const { return itsElem; }
   const TableExprNodeSet& getExprSet() const { return *itsSet; }
-  const Vector<String>& getNames() const { return itsNames; }
+  const Vector<std::string>& getNames() const { return itsNames; }
   // </group>
 
   // Set the values.
   // If a pointer is given, it takes over the pointer.
   // <group>
   void setInt(int ival) { itsInt = ival; }
-  void setString(const String& str) { itsString = str; }
-  void setAlias(const String& alias) { itsAlias = alias; }
-  void setNameMask(const String& nameMask) { itsNameMask = nameMask; }
-  void setDtype(const String& dtype) { itsDtype = dtype; }
+  void setString(const std::string& str) { itsString = str; }
+  void setAlias(const std::string& alias) { itsAlias = alias; }
+  void setNameMask(const std::string& nameMask) { itsNameMask = nameMask; }
+  void setDtype(const std::string& dtype) { itsDtype = dtype; }
   void setRecord(const Record& record) { itsRecord = record; }
   void setValueHolder(const ValueHolder& vh) { itsVH = vh; }
   void setTable(const Table& table) { itsTable = table; }
   void setExpr(const TableExprNode& expr) { itsExpr = expr; }
   void setElem(TableExprNodeSetElem* elem) { itsElem = elem; }
   void setExprSet(TableExprNodeSet* set) { itsSet = set; }
-  void setNames(const Vector<String>& names) { itsNames = names; }
+  void setNames(const Vector<std::string>& names) { itsNames = names; }
   // </group>
 
  private:
   int itsInt;
-  String itsString;
-  String itsAlias;
-  String itsNameMask;
-  String itsDtype;
+  std::string itsString;
+  std::string itsAlias;
+  std::string itsNameMask;
+  std::string itsDtype;
   Record itsRecord;
   ValueHolder itsVH;
   Table itsTable;
   TableExprNode itsExpr;
   TableExprNodeSetElem* itsElem;  // # is counted in itsExpr
   TableExprNodeSet* itsSet;       // # is counted in itsExpr
-  Vector<String> itsNames;
+  Vector<std::string> itsNames;
 };
 
 // # This function can only be implemented after TaQLNodeHRValue is declared.

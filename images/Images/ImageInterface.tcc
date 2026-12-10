@@ -50,6 +50,8 @@
 #include <casacore/lattices/Lattices/SubLattice.h>
 #include <casacore/lattices/Lattices/TiledShape.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -154,7 +156,7 @@ LELCoordinates ImageInterface<T>::lelCoordinates() const {
 }
 
 template <class T>
-ImageRegion ImageInterface<T>::makeMask(const String& name, bool defineAsRegion,
+ImageRegion ImageInterface<T>::makeMask(const std::string& name, bool defineAsRegion,
                                         bool setAsDefaultMask, bool initialize, bool value) {
   ImageRegion region = regHandPtr_p->makeMask(*this, name);
   if (initialize) {
@@ -170,40 +172,40 @@ ImageRegion ImageInterface<T>::makeMask(const String& name, bool defineAsRegion,
 }
 
 template <class T>
-void ImageInterface<T>::defineRegion(const String& name, const ImageRegion& region,
+void ImageInterface<T>::defineRegion(const std::string& name, const ImageRegion& region,
                                      RegionHandler::GroupType type, bool overwrite) {
   regHandPtr_p->defineRegion(name, region, type, overwrite);
 }
 template <class T>
-bool ImageInterface<T>::hasRegion(const String& name, RegionHandler::GroupType type) const {
+bool ImageInterface<T>::hasRegion(const std::string& name, RegionHandler::GroupType type) const {
   return regHandPtr_p->hasRegion(name, type);
 }
 template <class T>
-ImageRegion* ImageInterface<T>::getImageRegionPtr(const String& name, RegionHandler::GroupType type,
+ImageRegion* ImageInterface<T>::getImageRegionPtr(const std::string& name, RegionHandler::GroupType type,
                                                   bool throwIfUnknown) const {
   return regHandPtr_p->getRegion(name, type, throwIfUnknown);
 }
 template <class T>
-void ImageInterface<T>::renameRegion(const String& newName, const String& oldName,
+void ImageInterface<T>::renameRegion(const std::string& newName, const std::string& oldName,
                                      RegionHandler::GroupType type, bool throwIfUnknown) {
   regHandPtr_p->renameRegion(newName, oldName, type, throwIfUnknown);
 }
 template <class T>
-void ImageInterface<T>::removeRegion(const String& name, RegionHandler::GroupType type,
+void ImageInterface<T>::removeRegion(const std::string& name, RegionHandler::GroupType type,
                                      bool throwIfUnknown) {
   regHandPtr_p->removeRegion(name, type, throwIfUnknown);
 }
 template <class T>
-Vector<String> ImageInterface<T>::regionNames(RegionHandler::GroupType type) const {
+Vector<std::string> ImageInterface<T>::regionNames(RegionHandler::GroupType type) const {
   return regHandPtr_p->regionNames(type);
 }
 
 template <class T>
-void ImageInterface<T>::setDefaultMask(const String& name) {
+void ImageInterface<T>::setDefaultMask(const std::string& name) {
   regHandPtr_p->setDefaultMask(name);
 }
 template <class T>
-String ImageInterface<T>::getDefaultMask() const {
+std::string ImageInterface<T>::getDefaultMask() const {
   return regHandPtr_p->getDefaultMask();
 }
 
@@ -213,7 +215,7 @@ void ImageInterface<T>::useMask(MaskSpecifier) {
 }
 
 template <class T>
-ImageRegion ImageInterface<T>::getRegion(const String& regionName,
+ImageRegion ImageInterface<T>::getRegion(const std::string& regionName,
                                          RegionHandler::GroupType type) const {
   ImageRegion* regptr = getImageRegionPtr(regionName, type, true);
   ImageRegion reg(*regptr);
@@ -222,7 +224,7 @@ ImageRegion ImageInterface<T>::getRegion(const String& regionName,
 }
 
 template <class T>
-String ImageInterface<T>::makeUniqueRegionName(const String& rootName,
+std::string ImageInterface<T>::makeUniqueRegionName(const std::string& rootName,
                                                unsigned int startNumber) const {
   return regHandPtr_p->makeUniqueRegionName(rootName, startNumber);
 }
@@ -267,7 +269,7 @@ bool ImageInterface<T>::setUnits(const Unit& unit)
 }
 
 template <class T>
-bool ImageInterface<T>::toRecord(String& error, RecordInterface& outRec) {
+bool ImageInterface<T>::toRecord(std::string& error, RecordInterface& outRec) {
   //
   // Save the current ImageInterface object to an output state record
   //
@@ -282,15 +284,15 @@ bool ImageInterface<T>::toRecord(String& error, RecordInterface& outRec) {
   outRec.define("imagearray", this->get(), false);
   //
   Record imageInfoRecord;
-  String errorString;
+  std::string errorString;
   imageInfo_p.toRecord(errorString, imageInfoRecord);
   outRec.defineRecord("imageinfo", imageInfoRecord, RecordInterface::Variable);
-  error = String();
+  error = std::string();
   return true;
 }
 
 template <class T>
-bool ImageInterface<T>::fromRecord(String& error, const RecordInterface& inRec) {
+bool ImageInterface<T>::fromRecord(std::string& error, const RecordInterface& inRec) {
   // Restore the current ImageInterface object from an input state record
   Vector<int> shape;
   inRec.get("shape", shape);
@@ -308,10 +310,10 @@ bool ImageInterface<T>::fromRecord(String& error, const RecordInterface& inRec) 
   this->put(imageArray);
   //
   Record imageInfoRecord(inRec.asRecord("imageinfo"));
-  String errorString;
+  std::string errorString;
   imageInfo_p.fromRecord(errorString, imageInfoRecord);
 
-  error = String();
+  error = std::string();
   return true;
 }
 

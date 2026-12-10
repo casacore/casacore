@@ -40,6 +40,8 @@
 #include <casacore/ms/MeasurementSets/MSDopplerColumns.h>
 #include <casacore/ms/MeasurementSets/MSSourceColumns.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class MSSpectralWindow;
@@ -96,10 +98,10 @@ class MSSpWindowColumns {
   ArrayQuantColumn<double>& effectiveBWQuant() { return effectiveBWQuant_p; }
   ScalarColumn<bool>& flagRow() { return flagRow_p; }
   ScalarColumn<int>& freqGroup() { return freqGroup_p; }
-  ScalarColumn<String>& freqGroupName() { return freqGroupName_p; }
+  ScalarColumn<std::string>& freqGroupName() { return freqGroupName_p; }
   ScalarColumn<int>& ifConvChain() { return ifConvChain_p; }
   ScalarColumn<int>& measFreqRef() { return measFreqRef_p; }
-  ScalarColumn<String>& name() { return name_p; }
+  ScalarColumn<std::string>& name() { return name_p; }
   ScalarColumn<int>& netSideband() { return netSideband_p; }
   ScalarColumn<int>& numChan() { return numChan_p; }
   ScalarColumn<double>& refFrequency() { return refFrequency_p; }
@@ -113,7 +115,7 @@ class MSSpWindowColumns {
 
   // Access to optional columns
   // <group>
-  ArrayColumn<String>& assocNature() { return assocNature_p; }
+  ArrayColumn<std::string>& assocNature() { return assocNature_p; }
   ArrayColumn<int>& assocSpwId() { return assocSpwId_p; }
   ScalarColumn<int>& bbcNo() { return bbcNo_p; }
   ScalarColumn<int>& bbcSideband() { return bbcSideband_p; }
@@ -131,11 +133,11 @@ class MSSpWindowColumns {
   const ArrayColumn<double>& effectiveBW() const { return effectiveBW_p; }
   const ArrayQuantColumn<double>& effectiveBWQuant() const { return effectiveBWQuant_p; }
   const ScalarColumn<int>& freqGroup() const { return freqGroup_p; }
-  const ScalarColumn<String>& freqGroupName() const { return freqGroupName_p; }
+  const ScalarColumn<std::string>& freqGroupName() const { return freqGroupName_p; }
   const ScalarColumn<int>& ifConvChain() const { return ifConvChain_p; }
   const ScalarColumn<bool>& flagRow() const { return flagRow_p; }
   const ScalarColumn<int>& measFreqRef() const { return measFreqRef_p; }
-  const ScalarColumn<String>& name() const { return name_p; }
+  const ScalarColumn<std::string>& name() const { return name_p; }
   const ScalarColumn<int>& netSideband() const { return netSideband_p; }
   const ScalarColumn<int>& numChan() const { return numChan_p; }
   const ScalarColumn<double>& refFrequency() const { return refFrequency_p; }
@@ -149,7 +151,7 @@ class MSSpWindowColumns {
 
   // Const access to optional columns
   // <group>
-  const ArrayColumn<String>& assocNature() const { return assocNature_p; }
+  const ArrayColumn<std::string>& assocNature() const { return assocNature_p; }
   const ArrayColumn<int>& assocSpwId() const { return assocSpwId_p; }
   const ScalarColumn<int>& bbcNo() const { return bbcNo_p; }
   const ScalarColumn<int>& bbcSideband() const { return bbcSideband_p; }
@@ -232,17 +234,17 @@ class MSSpWindowColumns {
   ArrayColumn<double> effectiveBW_p;
   ScalarColumn<bool> flagRow_p;
   ScalarColumn<int> freqGroup_p;
-  ScalarColumn<String> freqGroupName_p;
+  ScalarColumn<std::string> freqGroupName_p;
   ScalarColumn<int> ifConvChain_p;
   ScalarColumn<int> measFreqRef_p;
-  ScalarColumn<String> name_p;
+  ScalarColumn<std::string> name_p;
   ScalarColumn<int> netSideband_p;
   ScalarColumn<int> numChan_p;
   ScalarColumn<double> refFrequency_p;
   ArrayColumn<double> resolution_p;
   ScalarColumn<double> totalBandwidth_p;
   // # optional columns
-  ArrayColumn<String> assocNature_p;
+  ArrayColumn<std::string> assocNature_p;
   ArrayColumn<int> assocSpwId_p;
   ScalarColumn<int> bbcNo_p;
   ScalarColumn<int> bbcSideband_p;

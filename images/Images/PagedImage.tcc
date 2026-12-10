@@ -64,6 +64,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -79,7 +81,7 @@ PagedImage<T>::PagedImage(const TiledShape& shape, const CoordinateSystem& coord
 
 template <class T>
 PagedImage<T>::PagedImage(const TiledShape& shape, const CoordinateSystem& coordinateInfo,
-                          const String& filename, TableLock::LockOption lockMode,
+                          const std::string& filename, TableLock::LockOption lockMode,
                           unsigned int rowNumber)
     : ImageInterface<T>(RegionHandlerTable(getTable, this)), regionPtr_p(nullptr) {
   makePagedImage(shape, coordinateInfo, filename, TableLock(lockMode), rowNumber);
@@ -87,7 +89,7 @@ PagedImage<T>::PagedImage(const TiledShape& shape, const CoordinateSystem& coord
 
 template <class T>
 PagedImage<T>::PagedImage(const TiledShape& shape, const CoordinateSystem& coordinateInfo,
-                          const String& filename, const TableLock& lockOptions,
+                          const std::string& filename, const TableLock& lockOptions,
                           unsigned int rowNumber)
     : ImageInterface<T>(RegionHandlerTable(getTable, this)), regionPtr_p(nullptr) {
   makePagedImage(shape, coordinateInfo, filename, lockOptions, rowNumber);
@@ -95,7 +97,7 @@ PagedImage<T>::PagedImage(const TiledShape& shape, const CoordinateSystem& coord
 
 template <class T>
 void PagedImage<T>::makePagedImage(const TiledShape& shape, const CoordinateSystem& coordinateInfo,
-                                   const String& filename, const TableLock& lockOptions,
+                                   const std::string& filename, const TableLock& lockOptions,
                                    unsigned int rowNumber) {
   SetupNewTable newtab(filename, TableDesc(), Table::New);
   Table tab(newtab, lockOptions);
@@ -107,7 +109,7 @@ void PagedImage<T>::makePagedImage(const TiledShape& shape, const CoordinateSyst
 
 template <class T>
 PagedImage<T>::PagedImage(const TiledShape& shape, const CoordinateSystem& coordinateInfo,
-                          const String& filename, unsigned int rowNumber)
+                          const std::string& filename, unsigned int rowNumber)
     : ImageInterface<T>(RegionHandlerTable(getTable, this)), regionPtr_p(nullptr) {
   SetupNewTable newtab(filename, TableDesc(), Table::New);
   Table tab(newtab);
@@ -128,7 +130,7 @@ PagedImage<T>::PagedImage(Table& table, MaskSpecifier spec, unsigned int rowNumb
 }
 
 template <class T>
-PagedImage<T>::PagedImage(const String& filename, MaskSpecifier spec, unsigned int rowNumber)
+PagedImage<T>::PagedImage(const std::string& filename, MaskSpecifier spec, unsigned int rowNumber)
     : ImageInterface<T>(RegionHandlerTable(getTable, this)), regionPtr_p(nullptr) {
   Table tab(filename);
   map_p = PagedArray<T>(tab, "map", rowNumber);
@@ -138,21 +140,21 @@ PagedImage<T>::PagedImage(const String& filename, MaskSpecifier spec, unsigned i
 }
 
 template <class T>
-PagedImage<T>::PagedImage(const String& filename, const TableLock& lockOptions, MaskSpecifier spec,
+PagedImage<T>::PagedImage(const std::string& filename, const TableLock& lockOptions, MaskSpecifier spec,
                           unsigned int rowNumber)
     : ImageInterface<T>(RegionHandlerTable(getTable, this)), regionPtr_p(nullptr) {
   makePagedImage(filename, lockOptions, spec, rowNumber);
 }
 
 template <class T>
-PagedImage<T>::PagedImage(const String& filename, TableLock::LockOption lockMode,
+PagedImage<T>::PagedImage(const std::string& filename, TableLock::LockOption lockMode,
                           MaskSpecifier spec, unsigned int rowNumber)
     : ImageInterface<T>(RegionHandlerTable(getTable, this)), regionPtr_p(nullptr) {
   makePagedImage(filename, TableLock(lockMode), spec, rowNumber);
 }
 
 template <class T>
-void PagedImage<T>::makePagedImage(const String& filename, const TableLock& lockOptions,
+void PagedImage<T>::makePagedImage(const std::string& filename, const TableLock& lockOptions,
                                    const MaskSpecifier& spec, unsigned int rowNumber) {
   Table tab(filename, lockOptions);
   map_p = PagedArray<T>(tab, "map", rowNumber);
@@ -211,7 +213,7 @@ void PagedImage<T>::restoreAll(const TableRecord& rec) {
 }
 
 template <class T>
-String PagedImage<T>::imageType() const {
+std::string PagedImage<T>::imageType() const {
   return className();
 }
 
@@ -266,7 +268,7 @@ const LatticeRegion* PagedImage<T>::getRegionPtr() const {
 }
 
 template <class T>
-void PagedImage<T>::setDefaultMask(const String& regionName) {
+void PagedImage<T>::setDefaultMask(const std::string& regionName) {
   // Reopen for write when needed and possible.
   reopenRW();
   // Use the new region as the image's mask.
@@ -284,18 +286,18 @@ template <class T>
 void PagedImage<T>::applyMaskSpecifier(const MaskSpecifier& spec) {
   // Use default mask if told to do so.
   // If it does not exist, use no mask.
-  String name = spec.name();
+  std::string name = spec.name();
   if (spec.useDefault()) {
     name = getDefaultMask();
     if (!hasRegion(name, RegionHandler::Masks)) {
-      name = String();
+      name = std::string();
     }
   }
   applyMask(name);
 }
 
 template <class T>
-void PagedImage<T>::applyMask(const String& maskName) {
+void PagedImage<T>::applyMask(const std::string& maskName) {
   // No region if no mask name is given.
   if (maskName.empty()) {
     delete regionPtr_p;
@@ -319,12 +321,12 @@ void PagedImage<T>::applyMask(const String& maskName) {
 }
 
 template <class T>
-void PagedImage<T>::rename(const String& newName) {
+void PagedImage<T>::rename(const std::string& newName) {
   table().rename(newName, Table::New);
 }
 
 template <class T>
-String PagedImage<T>::name(bool stripPath) const {
+std::string PagedImage<T>::name(bool stripPath) const {
   return map_p.name(stripPath);
 }
 
@@ -502,7 +504,7 @@ bool PagedImage<T>::setUnits(const Unit& newUnits) {
 template <class T>
 void PagedImage<T>::restoreUnits(const TableRecord& rec) {
   Unit retval;
-  String unitName;
+  std::string unitName;
   if (rec.isDefined("units")) {
     if (rec.dataType("units") != TpString) {
       LogIO os;
@@ -541,12 +543,12 @@ void PagedImage<T>::restoreUnits(const TableRecord& rec) {
 }
 
 template <class T>
-void PagedImage<T>::removeRegion(const String& name, RegionHandler::GroupType type,
+void PagedImage<T>::removeRegion(const std::string& name, RegionHandler::GroupType type,
                                  bool throwIfUnknown) {
   reopenRW();
   // Remove the default mask if it is the region to be removed.
   if (name == getDefaultMask()) {
-    setDefaultMask(String());
+    setDefaultMask(std::string());
   }
   ImageInterface<T>::removeRegion(name, type, throwIfUnknown);
 }
@@ -619,11 +621,11 @@ IPosition PagedImage<T>::doNiceCursorShape(unsigned int maxPixels) const {
 template <class T>
 void PagedImage<T>::setTableType() {
   TableInfo& info(table().tableInfo());
-  const String reqdType = info.type(TableInfo::PAGEDIMAGE);
+  const std::string reqdType = info.type(TableInfo::PAGEDIMAGE);
   if (info.type() != reqdType) {
     info.setType(reqdType);
   }
-  const String reqdSubType = info.subType(TableInfo::PAGEDIMAGE);
+  const std::string reqdSubType = info.subType(TableInfo::PAGEDIMAGE);
   if (info.subType() != reqdSubType) {
     info.setSubType(reqdSubType);
   }
@@ -706,7 +708,7 @@ bool PagedImage<T>::setImageInfo(const ImageInfo& info) {
       }
       // Convert info to a record and save as keyword.
       TableRecord rec;
-      String error;
+      std::string error;
       if (imageInfo().toRecord(error, rec)) {
         tab.rwKeywordSet().defineRecord("imageinfo", rec);
       } else {
@@ -729,7 +731,7 @@ bool PagedImage<T>::setImageInfo(const ImageInfo& info) {
 template <class T>
 void PagedImage<T>::restoreImageInfo(const TableRecord& rec) {
   if (rec.isDefined("imageinfo")) {
-    String error;
+    std::string error;
     ImageInfo info;
     bool ok = info.fromRecord(error, rec.asRecord("imageinfo"));
     if (ok) {

@@ -43,6 +43,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 bool allNear(const Array<float>& data, const Array<bool>& dataMask, const Array<float>& fits,
              const Array<bool>& fitsMask, float tol = 1.0e-5, float abstol = -1.);
 
@@ -59,7 +61,7 @@ int main(int argc, const char* argv[]) {
     inputs.create("size", "5", "Size to print");
     //
     inputs.readArguments(argc, argv);
-    String in = inputs.getString("in");
+    std::string in = inputs.getString("in");
     const unsigned int hdunum = (unsigned int)inputs.getInt("hdunum");
     const bool print = inputs.getBool("print");
     const int size = inputs.getInt("size");
@@ -110,9 +112,9 @@ int main(int argc, const char* argv[]) {
 
     // Convert from FITS as a comparison
 
-    String error;
+    std::string error;
     ImageInterface<float>* pTempImage = nullptr;
-    String imageName;
+    std::string imageName;
     if (!ImageFITSConverter::FITSToImage(pTempImage, error, imageName, in, 0)) {
       os << error << LogIO::EXCEPTION;
     }
@@ -145,7 +147,7 @@ int main(int argc, const char* argv[]) {
     cout << fhi.kw.toString() << endl;
     cerr << "ok " << endl;
 
-    String file = "imagetestimage2.fits";
+    std::string file = "imagetestimage2.fits";
     ImageFITSConverter::ImageToFITS(error, fitsImage, file, 64, true, true, 16, 1.0, -1.0, true);
     ImageInterface<float>* pLoadImage;
     ImageFITSConverter::FITSToImage(pLoadImage, error, imageName, file);

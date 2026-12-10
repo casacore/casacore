@@ -32,9 +32,11 @@
 #include <casacore/tables/Tables/ScaColDesc.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {
 
-ImageAttrGroupCasa::ImageAttrGroupCasa(const Table& image, const String& attrName)
+ImageAttrGroupCasa::ImageAttrGroupCasa(const Table& image, const std::string& attrName)
     : itsTable(image.keywordSet().subRecord("ATTRGROUPS").asTable(attrName)) {}
 
 ImageAttrGroupCasa::~ImageAttrGroupCasa() { flush(); }
@@ -47,15 +49,15 @@ void ImageAttrGroupCasa::flush() {
 
 unsigned int ImageAttrGroupCasa::nrows() const { return itsTable.table().nrow(); }
 
-bool ImageAttrGroupCasa::hasAttr(const String& attrName) const {
+bool ImageAttrGroupCasa::hasAttr(const std::string& attrName) const {
   return itsTable.table().tableDesc().isColumn(attrName);
 }
 
-Vector<String> ImageAttrGroupCasa::attrNames() const {
+Vector<std::string> ImageAttrGroupCasa::attrNames() const {
   return itsTable.table().tableDesc().columnNames();
 }
 
-DataType ImageAttrGroupCasa::dataType(const String& attrName) const {
+DataType ImageAttrGroupCasa::dataType(const std::string& attrName) const {
   const TableDesc& tdesc = itsTable.table().tableDesc();
   if (tdesc.isColumn(attrName)) {
     return tdesc[attrName].dataType();
@@ -63,7 +65,7 @@ DataType ImageAttrGroupCasa::dataType(const String& attrName) const {
   return TpOther;
 }
 
-ValueHolder ImageAttrGroupCasa::getData(const String& attrName, unsigned int rownr) {
+ValueHolder ImageAttrGroupCasa::getData(const std::string& attrName, unsigned int rownr) {
   ValueHolder value(itsTable.getCell(attrName, rownr));
   if (value.isNull()) {
     value = ValueHolder(Array<int>());
@@ -77,29 +79,29 @@ Record ImageAttrGroupCasa::getDataRow(unsigned int rownr) {
   return ValueHolder(tabrow.get(rownr)).asRecord();
 }
 
-Vector<String> ImageAttrGroupCasa::getUnit(const String& attrName) {
+Vector<std::string> ImageAttrGroupCasa::getUnit(const std::string& attrName) {
   TableColumn col(itsTable.table(), attrName);
   if (col.keywordSet().isDefined("QuantumUnits")) {
     return col.keywordSet().asArrayString("QuantumUnits");
   }
-  return Vector<String>();
+  return Vector<std::string>();
 }
 
-Vector<String> ImageAttrGroupCasa::getMeasInfo(const String& attrName) {
+Vector<std::string> ImageAttrGroupCasa::getMeasInfo(const std::string& attrName) {
   TableColumn col(itsTable.table(), attrName);
   if (col.keywordSet().isDefined("MEASINFO")) {
-    Vector<String> info(2);
+    Vector<std::string> info(2);
     const TableRecord& rec = col.keywordSet().subRecord("MEASINFO");
     info[0] = rec.asString("type");
     info[1] = rec.asString("Ref");
     return info;
   }
-  return Vector<String>();
+  return Vector<std::string>();
 }
 
-void ImageAttrGroupCasa::putData(const String& attrName, unsigned int rownr,
-                                 const ValueHolder& data, const Vector<String>& units,
-                                 const Vector<String>& measInfo) {
+void ImageAttrGroupCasa::putData(const std::string& attrName, unsigned int rownr,
+                                 const ValueHolder& data, const Vector<std::string>& units,
+                                 const Vector<std::string>& measInfo) {
   itsTable.reopenRW();
   // If needed, add the column for the attribute.
   if (addNewColumn(attrName, data)) {
@@ -136,7 +138,7 @@ void ImageAttrGroupCasa::checkRows(const std::string& attrName, unsigned int row
   }
 }
 
-bool ImageAttrGroupCasa::addNewColumn(const String& attrName, const ValueHolder& data) {
+bool ImageAttrGroupCasa::addNewColumn(const std::string& attrName, const ValueHolder& data) {
   Table& tab = itsTable.table();
   if (tab.tableDesc().isColumn(attrName)) {
     // Column already exists.
@@ -188,10 +190,10 @@ bool ImageAttrGroupCasa::addNewColumn(const String& attrName, const ValueHolder&
       tab.addColumn(ArrayColumnDesc<DComplex>(attrName));
       break;
     case TpString:
-      tab.addColumn(ScalarColumnDesc<String>(attrName));
+      tab.addColumn(ScalarColumnDesc<std::string>(attrName));
       break;
     case TpArrayString:
-      tab.addColumn(ArrayColumnDesc<String>(attrName));
+      tab.addColumn(ArrayColumnDesc<std::string>(attrName));
       break;
     default:
       throw AipsError("ImageAttrGroupCasa::addNewColumn: Unknown datatype " +

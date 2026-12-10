@@ -32,6 +32,7 @@
 #include <casacore/casa/iostream.h>
 
 #include <unistd.h>
+#include <string>
 #include <sys/types.h>
 
 #include <casacore/casa/namespace.h>
@@ -97,7 +98,7 @@ void doIt(bool doExcp) {
 
   // Get the value of $HOME. If it is a symlink, follow it.
   File homeFile("$HOME");
-  String homeName;
+  std::string homeName;
   if (homeFile.isSymLink()) {
     homeName = SymLink(homeFile).followSymLink().originalName();
   } else {

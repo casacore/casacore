@@ -31,6 +31,8 @@
 #include <casacore/tables/DataMan/DataManager.h>
 #include <casacore/casa/Containers/Block.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -157,11 +159,11 @@ class SSMBase : public DataManager {
   explicit SSMBase(int aBucketSize = 0, unsigned int aCacheSize = 1);
 
   // Create a Standard storage manager with the given name.
-  explicit SSMBase(const String& aDataManName, int aBucketSize = 0, unsigned int aCacheSize = 1);
+  explicit SSMBase(const std::string& aDataManName, int aBucketSize = 0, unsigned int aCacheSize = 1);
 
   // Create a Standard storage manager with the given name.
   // The specifications are part of the record (as created by dataManagerSpec).
-  SSMBase(const String& aDataManName, const Record& spec);
+  SSMBase(const std::string& aDataManName, const Record& spec);
 
   ~SSMBase();
 
@@ -171,10 +173,10 @@ class SSMBase : public DataManager {
   virtual DataManager* clone() const;
 
   // Get the type name of the data manager (i.e. StandardStMan).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Get the name given to the storage manager (in the constructor).
-  virtual String dataManagerName() const;
+  virtual std::string dataManagerName() const;
 
   // Record a record containing data manager specifications.
   virtual Record dataManagerSpec() const;
@@ -237,7 +239,7 @@ class SSMBase : public DataManager {
   // Make the object from the type name string.
   // This function gets registered in the DataManager "constructor" map.
   // The caller has to delete the object.
-  static DataManager* makeObject(const String& aDataManType, const Record& spec);
+  static DataManager* makeObject(const std::string& aDataManType, const Record& spec);
 
   // Get access to the given column.
   SSMColumn& getColumn(unsigned int aColNr);
@@ -258,7 +260,7 @@ class SSMBase : public DataManager {
   // to the beginning of the column data in that bucket.
   // It also fills in the start and end row for the column data.
   char* find(rownr_t aRowNr, unsigned int aColNr, rownr_t& aStartRow, rownr_t& anEndRow,
-             const String& colName);
+             const std::string& colName);
 
   // Add a new bucket and get its bucket number.
   unsigned int getNewBucket();
@@ -349,14 +351,14 @@ class SSMBase : public DataManager {
   // The caller has to delete the newly created object.
   // <group>
   // Create a scalar column.
-  virtual DataManagerColumn* makeScalarColumn(const String& aName, int aDataType,
-                                              const String& aDataTypeID);
+  virtual DataManagerColumn* makeScalarColumn(const std::string& aName, int aDataType,
+                                              const std::string& aDataTypeID);
   // Create a direct array column.
-  virtual DataManagerColumn* makeDirArrColumn(const String& aName, int aDataType,
-                                              const String& aDataTypeID);
+  virtual DataManagerColumn* makeDirArrColumn(const std::string& aName, int aDataType,
+                                              const std::string& aDataTypeID);
   // Create an indirect array column.
-  virtual DataManagerColumn* makeIndArrColumn(const String& aName, int aDataType,
-                                              const String& aDataTypeID);
+  virtual DataManagerColumn* makeIndArrColumn(const std::string& aName, int aDataType,
+                                              const std::string& aDataTypeID);
   // </group>
 
   // Get the cache object.
@@ -378,7 +380,7 @@ class SSMBase : public DataManager {
 
   // # Declare member variables.
   //  Name of data manager.
-  String itsDataManName;
+  std::string itsDataManName;
 
   // The file containing the indirect arrays.
   StManArrayFile* itsIosFile;

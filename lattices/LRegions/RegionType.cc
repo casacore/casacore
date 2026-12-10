@@ -27,10 +27,12 @@
 
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {
 
-RegionType::AbsRelType RegionType::absRelTypeFromString(const String& absrel) {
-  String str(absrel);
+RegionType::AbsRelType RegionType::absRelTypeFromString(const std::string& absrel) {
+  std::string str(absrel);
   ToUpperCaseInPlace(str);
   if (StringContains(str, "ABS"))
     return RegionType::Abs;
@@ -39,7 +41,7 @@ RegionType::AbsRelType RegionType::absRelTypeFromString(const String& absrel) {
   else if (StringContains(str, "RELCEN"))
     return RegionType::RelCen;
   else
-    throw(AipsError(String("Undefined region type") + absrel));
+    throw(AipsError(std::string("Undefined region type") + absrel));
 }
 
 }  // namespace casacore

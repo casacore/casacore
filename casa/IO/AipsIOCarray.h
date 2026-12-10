@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/AipsIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -142,7 +144,7 @@ AIPSIO_FUNC_SPEC(float)
 AIPSIO_FUNC_SPEC(double)
 AIPSIO_FUNC_SPEC(Complex)
 AIPSIO_FUNC_SPEC(DComplex)
-AIPSIO_FUNC_SPEC(String)
+AIPSIO_FUNC_SPEC(std::string)
 
 }  // namespace casacore
 

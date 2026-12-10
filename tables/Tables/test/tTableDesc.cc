@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <tTableDesc.h>
+#include <string>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ScaColDesc.h>
 #include <casacore/tables/Tables/ScaRecordColDesc.h>
@@ -269,7 +270,7 @@ void b(bool doExcp) {
   // Define another descr. and add it to the first descr.
   TableDesc tdscr("TabSub", TableDesc::Scratch);
   tdscr.rwKeywordSet().define("key1", int(0));
-  ScalarColumnDesc<String> colaDesc("cola");
+  ScalarColumnDesc<std::string> colaDesc("cola");
   colaDesc.setMaxLength(32);
   tdscr.addColumn(colaDesc);
   td.addColumn(SubTableDesc("colsub", "colsub comment", tdscr));

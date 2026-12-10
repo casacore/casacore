@@ -96,6 +96,7 @@
 #include <casacore/casa/iomanip.h>
 #include <casacore/casa/OS/Directory.h>
 #include <map>
+#include <string>
 
 using std::make_pair;
 
@@ -106,7 +107,7 @@ extern void showBinaryTable(BinaryTableExtension& x);
 // Returns the 0-based position of the key string in the map,
 // which is a list of strings.  Looks for the "Which" occurrance
 // of the key.
-static int getIndex(Vector<String>& map, const String& key, unsigned int which = 0) {
+static int getIndex(Vector<std::string>& map, const std::string& key, unsigned int which = 0) {
   unsigned int count = 0;
   const unsigned int nMap = map.nelements();
   for (unsigned int i = 0; i < nMap; i++) {
@@ -122,7 +123,7 @@ static int getIndex(Vector<String>& map, const String& key, unsigned int which =
 }
 
 // Like getIndex, but only checks for containment, not exact identity
-static int getIndexContains(Vector<String>& map, const String& key, unsigned int which = 0) {
+static int getIndexContains(Vector<std::string>& map, const std::string& key, unsigned int which = 0) {
   unsigned int count = 0;
   const unsigned int nMap = map.nelements();
   for (unsigned int i = 0; i < nMap; i++) {
@@ -222,7 +223,7 @@ void MSPrimaryTableHolder::detach() {
 }
 
 //------------------------------------------------------------
-MSFitsInput::MSFitsInput(const String& msFile, const String& fitsFile, const bool useNewStyle)
+MSFitsInput::MSFitsInput(const std::string& msFile, const std::string& fitsFile, const bool useNewStyle)
     : _infile(nullptr),
       _msc(nullptr),
       _uniqueAnts(),
@@ -246,7 +247,7 @@ MSFitsInput::MSFitsInput(const String& msFile, const String& fitsFile, const boo
   }
   // We should probably look for SIMPLE = here
 
-  String errmsg;
+  std::string errmsg;
   NewFile fileOK(true);
   if (!fileOK.valueOK(msFile, errmsg)) {
     _log << LogOrigin("MSFitsInput", "MSFitsInput") << "Error in output file: " << errmsg
@@ -352,7 +353,7 @@ void MSFitsInput::readRandomGroupUVFits(int obsType) {
     } else {
       BinaryTable binTab(*_infile);
       // see if we can recognize the type
-      String type = binTab.extname();
+      std::string type = binTab.extname();
       _log << LogOrigin("MSFitsInput", __func__) << LogIO::DEBUG1 << "Found binary table of type "
            << type << " following data" << LogIO::POST;
       _log << LogOrigin("MSFitsInput", __func__) << LogIO::NORMAL << "extname=" << type
@@ -421,7 +422,7 @@ void MSFitsInput::readPrimaryTableUVFits(int obsType) {
   kwlist.first();
 
   // this date is not source observation time!
-  String date = "2000-01-01";
+  std::string date = "2000-01-01";
   date = (kw = kwlist(FITS::DATE)) ? kw->asString() : date;
 
   MVTime timeVal;
@@ -447,7 +448,7 @@ void MSFitsInput::readPrimaryTableUVFits(int obsType) {
              << _infile->rectype() << " following data" << LogIO::POST;
 
         BinaryTable* bt = new BinaryTable(*_infile);
-        String type = bt->extname();
+        std::string type = bt->extname();
 
         _log << LogOrigin("MSFitsInput", __func__) << LogIO::NORMAL << "extname=" << bt->extname()
              << " nrows=" << bt->nrows() << " ncols=" << bt->ncols() << " rowsize=" << bt->rowsize()
@@ -519,7 +520,7 @@ void MSFitsInput::readFitsFile(int obsType) {
     }
   } catch (const AipsError& ex) {
     if (_msCreated) {
-      String name = _ms.tableName();
+      std::string name = _ms.tableName();
       _log << LogIO::NORMAL << "Exception while processing UVFITS file. Deleting incomplete MS '"
            << name << "'" << LogIO::POST;
       _ms.closeSubTables();
@@ -730,7 +731,7 @@ void MSFitsInput::getPrimaryGroupAxisInfo() {
   _freqsys = MFrequency::TOPO;
   _restfreq = 0.0;
   Record header;
-  Vector<String> ignore;
+  Vector<std::string> ignore;
   bool ok = FITSKeywordUtil::getKeywords(header, _priGroup.kwlist(), ignore);
   if (ok) {
     int spectralAxis;
@@ -743,8 +744,8 @@ void MSFitsInput::getPrimaryGroupAxisInfo() {
                                           deltaFrequency, frequencies, _freqsys, velPref, _restfreq,
                                           _log, header);
     // Override freqsys_p from FITSSpectralUtil, if SPECSYS keyword present
-    if (header.isDefined(String("specsys"))) {
-      String fframe;
+    if (header.isDefined(std::string("specsys"))) {
+      std::string fframe;
       header.get("specsys", fframe);
       MFrequency::getType(_freqsys, fframe);
     }
@@ -755,14 +756,14 @@ void MSFitsInput::getPrimaryGroupAxisInfo() {
     //  and if that back calculation takes us out of the TOPO
     //  Otherwise, we assume that the header and FQ frequencies are
     //  SPECSYS (or TOPO) and are correct.
-    _useAltrval = (!header.isDefined(String("specsys")) && header.isDefined(String("altrval")) &&
-                   header.isDefined(String("restfreq")) && _freqsys != MFrequency::TOPO);
+    _useAltrval = (!header.isDefined(std::string("specsys")) && header.isDefined(std::string("altrval")) &&
+                   header.isDefined(std::string("restfreq")) && _freqsys != MFrequency::TOPO);
     _refFreq = referenceFrequency;
     _chanFreq = frequencies;
   }
 }
 
-void MSFitsInput::setupMeasurementSet(const String& MSFileName, bool useTSM, int obsType) {
+void MSFitsInput::setupMeasurementSet(const std::string& MSFileName, bool useTSM, int obsType) {
   // Make the MS table
   TableDesc td = MS::requiredTableDesc();
 
@@ -863,7 +864,7 @@ void MSFitsInput::setupMeasurementSet(const String& MSFileName, bool useTSM, int
   {  // Set the TableInfo
     TableInfo& info(ms.tableInfo());
     info.setType(TableInfo::type(TableInfo::MEASUREMENTSET));
-    info.setSubType(String("UVFITS"));
+    info.setSubType(std::string("UVFITS"));
     info.readmeAddLine("This is a measurement set Table holding astronomical observations");
   }
 
@@ -878,19 +879,19 @@ void MSFitsInput::setupMeasurementSet(const String& MSFileName, bool useTSM, int
 void MSFitsInput::fillObsTables() {
   const FitsKeyword* kwp;
   _ms.observation().addRow();
-  String observer;
+  std::string observer;
   observer = (kwp = _priGroup.kw(FITS::OBSERVER)) ? kwp->asString() : "";
   RTrimInPlace(observer, ' ');
   MSObservationColumns msObsCol(_ms.observation());
   msObsCol.observer().put(0, observer);
-  String telescope = (kwp = _priGroup.kw(FITS::TELESCOP)) ? kwp->asString() : "unknown";
+  std::string telescope = (kwp = _priGroup.kw(FITS::TELESCOP)) ? kwp->asString() : "unknown";
   RTrimInPlace(telescope, ' ');
   if (telescope == "HATCREEK") telescope = "BIMA";
   msObsCol.telescopeName().put(0, telescope);
   msObsCol.scheduleType().put(0, "");
   msObsCol.project().put(0, "");
 
-  String date;
+  std::string date;
   date = (kwp = _priGroup.kw(FITS::DATE_OBS)) ? kwp->asString() : "";
   if (date == "") {
     // try FITS::DATE instead
@@ -913,7 +914,7 @@ void MSFitsInput::fillObsTables() {
   msObsCol.flagRow().put(0, false);
 
   // Store all keywords from the first HISTORY keyword onwards in History table
-  String history = (kwp = _priGroup.kw(FITS::HISTORY)) ? kwp->comm() : "";
+  std::string history = (kwp = _priGroup.kw(FITS::HISTORY)) ? kwp->comm() : "";
   RTrimInPlace(history, ' ');
   MSHistoryColumns msHisCol(_ms.history());
   int row = -1;
@@ -925,7 +926,7 @@ void MSFitsInput::fillObsTables() {
     msHisCol.priority().put(row, "NORMAL");
     msHisCol.origin().put(row, "MSFitsInput::fillObsTables");
     msHisCol.application().put(row, "ms");
-    Vector<String> cliComm(1);
+    Vector<std::string> cliComm(1);
     cliComm[0] = "";
     msHisCol.cliCommand().put(row, cliComm);
     msHisCol.appParams().put(row, cliComm);
@@ -940,7 +941,7 @@ void MSFitsInput::fillHistoryTable(ConstFitsKeywordList& kwl) {
   kwl.first();
   const FitsKeyword* kw;
 
-  String date;
+  std::string date;
   date = (kw = kwl(FITS::DATE_OBS)) ? kw->asString() : "";
   if (date == "") {
     date = (kw = kwl(FITS::DATE)) ? kw->asString() : "";
@@ -951,12 +952,12 @@ void MSFitsInput::fillHistoryTable(ConstFitsKeywordList& kwl) {
   FITSDateUtil::fromFITS(timeVal, epochRef, date, "UTC");
   double time = timeVal.second();
 
-  String history;
+  std::string history;
   MSHistoryColumns msHisCol(_ms.history());
   int row = _ms.history().nrow() - 1;
   kwl.first();
   while ((kw = kwl.next())) {
-    String nm = kw->name();
+    std::string nm = kw->name();
     if (nm == "HISTORY" || nm == "COMMENT" || nm == "") {
       history = kw->comm();
       RTrimInPlace(history, ' ');
@@ -967,7 +968,7 @@ void MSFitsInput::fillHistoryTable(ConstFitsKeywordList& kwl) {
       msHisCol.priority().put(row, "NORMAL");
       msHisCol.origin().put(row, "MSFitsInput::fillHistoryTables");
       msHisCol.application().put(row, std::string(GetStringUpToExcluding(history, " ")));
-      Vector<String> cliComm(1);
+      Vector<std::string> cliComm(1);
       cliComm[0] = "";
       msHisCol.cliCommand().put(row, cliComm);
       msHisCol.appParams().put(row, cliComm);
@@ -989,7 +990,7 @@ void MSFitsInput::fillMSMainTableColWise(int& nField, int& nSpW) {
   int nGroups;
   nParams = _priGroup.pcount();
   nGroups = _priGroup.gcount();
-  Vector<String> pType(nParams);
+  Vector<std::string> pType(nParams);
   for (int i = 0; i < nParams; i++) {
     pType(i) = _priGroup.ptype(i);
     RTrimInPlace(pType(i), ' ');
@@ -1005,7 +1006,7 @@ void MSFitsInput::fillMSMainTableColWise(int& nField, int& nSpW) {
   Matrix<float> weight(nCorr, totRows);
   const int nCat = 3;  // three initial categories
   // define the categories
-  Vector<String> cat(nCat);
+  Vector<std::string> cat(nCat);
   cat(0) = "FLAG_CMD";
   cat(1) = "ORIGINAL";
   cat(2) = "USER";
@@ -1314,7 +1315,7 @@ void MSFitsInput::fillMSMainTable(int& nField, int& nSpW) {
   int nGroups;
   nParams = _priGroup.pcount();
   nGroups = _priGroup.gcount();
-  Vector<String> pType(nParams);
+  Vector<std::string> pType(nParams);
   for (int i = 0; i < nParams; i++) {
     pType(i) = _priGroup.ptype(i);
     RTrimInPlace(pType(i), ' ');
@@ -1329,7 +1330,7 @@ void MSFitsInput::fillMSMainTable(int& nField, int& nSpW) {
   Vector<float> weight(nCorr);
   const int nCat = 3;  // three initial categories
   // define the categories
-  Vector<String> cat(nCat);
+  Vector<std::string> cat(nCat);
   cat(0) = "FLAG_CMD";
   cat(1) = "ORIGINAL";
   cat(2) = "USER";
@@ -1627,8 +1628,8 @@ void MSFitsInput::_fillSysPowerTable(BinaryTable& bt) {
   const auto nPol = btKeywords.asInt("NO_POL");
   Table syTab = bt.fullTable();
   // syTab.tableDesc().show();
-  const static String name = "SYSPOWER";
-  const String casaTableName = _ms.tableName() + "/" + name;
+  const static std::string name = "SYSPOWER";
+  const std::string casaTableName = _ms.tableName() + "/" + name;
   {
     // table creation code copied from casa ASDM2MSFiller.cc
     TableDesc tableDesc;
@@ -1677,7 +1678,7 @@ void MSFitsInput::_fillSysPowerTable(BinaryTable& bt) {
 }
 
 void MSFitsInput::_doFillSysPowerSingleIF(
-    const String& casaTableName, const ScalarColumn<double>& timeCol,
+    const std::string& casaTableName, const ScalarColumn<double>& timeCol,
     const ScalarColumn<float>& intervalCol, const ScalarColumn<int>& antNoCol,
     const ScalarColumn<int>& freqIDCol, const ScalarColumn<float>& powerDif1Col,
     const ScalarColumn<float>& powerSum1Col, const ScalarColumn<float>& postGain1Col,
@@ -1810,8 +1811,8 @@ void MSFitsInput::fillAntennaTable(BinaryTable& bt) {
   arrayXYZ(1) = bt.getKeywords().asdouble("ARRAYY");
   arrayXYZ(2) = bt.getKeywords().asdouble("ARRAYZ");
 
-  static const String xyzHand = "XYZHAND";
-  String handed;
+  static const std::string xyzHand = "XYZHAND";
+  std::string handed;
   if (bt.getKeywords().isDefined(xyzHand)) {
     handed = bt.getKeywords().asString(xyzHand);
   } else {
@@ -1830,7 +1831,7 @@ void MSFitsInput::fillAntennaTable(BinaryTable& bt) {
   // Since we cannot write these quantities, we cannot rely upon
   // their presence in any UVFITS file that we read:
   double rdate = 0.0;
-  String srdate;
+  std::string srdate;
   if (btKeywords.isDefined("RDATE")) {
     srdate = btKeywords.asString("RDATE");
   }
@@ -1842,7 +1843,7 @@ void MSFitsInput::fillAntennaTable(BinaryTable& bt) {
   if (btKeywords.isDefined("DEGPDY")) {
     degpdy = btKeywords.asdouble("DEGPDY");
   }
-  String timsys = "TAI";
+  std::string timsys = "TAI";
   if (btKeywords.isDefined("TIMSYS")) {
     timsys = btKeywords.asString("TIMSYS");
     RTrimInPlace(timsys, ' ');
@@ -1854,10 +1855,10 @@ void MSFitsInput::fillAntennaTable(BinaryTable& bt) {
   timsys = MEpoch::showType(epochRef);
   rdate = timeVal.second();  // MJD seconds
   // store the time keywords
-  _ms.antenna().rwKeywordSet().define(String("RDATE"), rdate);
-  _ms.antenna().rwKeywordSet().define(String("GSTIA0"), gst);
-  _ms.antenna().rwKeywordSet().define(String("DEGPDY"), degpdy);
-  _ms.antenna().rwKeywordSet().define(String("TIMSYS"), timsys);
+  _ms.antenna().rwKeywordSet().define(std::string("RDATE"), rdate);
+  _ms.antenna().rwKeywordSet().define(std::string("GSTIA0"), gst);
+  _ms.antenna().rwKeywordSet().define(std::string("DEGPDY"), degpdy);
+  _ms.antenna().rwKeywordSet().define(std::string("TIMSYS"), timsys);
   // save value to set time reference frame elsewhere
   _timsys = timsys;
   // Fill in some likely values
@@ -1877,7 +1878,7 @@ void MSFitsInput::fillAntennaTable(BinaryTable& bt) {
     diameter = 15.0;
   }
   MSAntennaColumns& ant(_msc->antenna());
-  ScalarColumn<String> name(anTab, "ANNAME");
+  ScalarColumn<std::string> name(anTab, "ANNAME");
   ScalarColumn<int> mountType(anTab, "MNTSTA");
   ScalarColumn<float> offset(anTab, "STAXOF");
   ScalarColumn<float> polangleA(anTab, "POLAA");
@@ -1905,7 +1906,7 @@ void MSFitsInput::fillAntennaTable(BinaryTable& bt) {
     } else if (_array == "ALMA") {
       // CAS-8875, algorithm from Jen Meyer
       for (int i = 0; i < nAnt; ++i) {
-        const String& myName = name(i);
+        const std::string& myName = name(i);
         if (myName.starts_with("CM")) {
           antDiams[i] = 7.0;
         } else if (myName.starts_with("DA") || myName.starts_with("DV") ||
@@ -1921,7 +1922,7 @@ void MSFitsInput::fillAntennaTable(BinaryTable& bt) {
   // VLA requires rotation of local coords in some cases
   bool rotate = false;
   Matrix<double> posRot = Rot3D(0, 0.0);
-  String arrnam = "Unknown";
+  std::string arrnam = "Unknown";
   if (btKeywords.isDefined("ARRNAM")) {
     arrnam = btKeywords.asString("ARRNAM");
     TrimInPlace(arrnam);
@@ -1979,7 +1980,7 @@ void MSFitsInput::fillAntennaTable(BinaryTable& bt) {
   for (int i = 0; i < nAnt; ++i) {
     int row = id(i) - 1;
     ant.dishDiameter().put(row, antDiams(i));
-    String mount;
+    std::string mount;
     switch (mountType(i)) {
       case 0:
         mount = "ALT-AZ";
@@ -2251,13 +2252,13 @@ void MSFitsInput::fillFieldTable(BinaryTable& bt, int nField) {
   // Table suTab=bt.fullTable("",Table::Scratch);
   Table suTab = bt.fullTable();
   ScalarColumn<int> id(suTab, "ID. NO.");
-  ScalarColumn<String> name(suTab, "SOURCE");
+  ScalarColumn<std::string> name(suTab, "SOURCE");
   ScalarColumn<int> qual(suTab, "QUAL");
   bool multiqual = false;
   int minqual, maxqual;
   minMax(minqual, maxqual, qual.getColumn());
   if (minqual != maxqual) multiqual = true;
-  ScalarColumn<String> code(suTab, "CALCODE");
+  ScalarColumn<std::string> code(suTab, "CALCODE");
   // ScalarColumn<Float> iflux(suTab,"IFLUX"); // etc Q, U, V (Jy)
   ScalarColumn<double> ra(suTab, "RAEPO");       // degrees
   ScalarColumn<double> dec(suTab, "DECEPO");     // degrees
@@ -2336,7 +2337,7 @@ void MSFitsInput::fillFieldTable(BinaryTable& bt, int nField) {
     }
     msField.sourceId().put(fld, -1);  // source table not filled in
     msField.code().put(fld, code(inRow));
-    String theFldName;
+    std::string theFldName;
     if (multiqual)
       theFldName = std::string(name(inRow)) + "_" + std::to_string(qual(inRow));
     else
@@ -2436,7 +2437,7 @@ void MSFitsInput::fillFeedTable() {
   // of polarization so the following should work.
   MSPolarizationColumns& msPolC(_msc->polarization());
   int numCorr = msPolC.numCorr()(0);
-  Vector<String> rec_type(2);
+  Vector<std::string> rec_type(2);
   rec_type = "?";
   if (_corrType(0) >= Stokes::RR && _corrType(numCorr - 1) <= Stokes::LL) {
     rec_type(0) = "R";
@@ -2512,7 +2513,7 @@ void MSFitsInput::fillExtraTables() {
       lastFieldId = fieldId(i);
       if (i > 0) lastTime = _msc->time()(i - 1);
       Array<double> pointingDir = _msc->field().phaseDir()(lastFieldId);
-      String name = _msc->field().name()(lastFieldId);
+      std::string name = _msc->field().name()(lastFieldId);
       // Int numPoly = _msc->field().numPoly()(lastFieldId);
       double time = _msc->time()(i);
       int np = _ms.pointing().nrow();
@@ -2584,7 +2585,7 @@ void MSFitsInput::fillExtraTables() {
 
           mss.sysvel().put(j, sysVel);
           mss.numLines().put(j, 1);
-          Vector<String> transition(1);
+          Vector<std::string> transition(1);
           transition(0) = "";
           mss.transition().put(j, transition);
           Vector<double> restFreqs(1);
@@ -2638,10 +2639,10 @@ void MSFitsInput::setFreqFrameVar(BinaryTable& binTab) {
   const FitsKeyword* kw;
 
   kwlist.first();
-  String frame;
+  std::string frame;
 
   while ((kw = kwlist.next())) {
-    String kwname = kw->name();
+    std::string kwname = kw->name();
     if (kwname == "VELTYP") {
       frame = kw->asString();
     }
@@ -2699,7 +2700,7 @@ void MSFitsInput::getAxisInfo(ConstFitsKeywordList& kwl) {
   kwl.first();
 
   const FitsKeyword* kw;
-  String table = (kw = kwl(FITS::EXTNAME)) ? kw->asString() : "";
+  std::string table = (kw = kwl(FITS::EXTNAME)) ? kw->asString() : "";
   if (!StringContains(table, "UV")) {
     _log << "This is not a uv table!" << LogIO::EXCEPTION;
   }
@@ -2708,7 +2709,7 @@ void MSFitsInput::getAxisInfo(ConstFitsKeywordList& kwl) {
     _log << "Data has no axes!" << LogIO::EXCEPTION;
   }
 
-  String tdim = kwl("TDIM")->asString();
+  std::string tdim = kwl("TDIM")->asString();
   IPosition ipos;
   FITSKeywordUtil::fromTDIM(ipos, tdim);
 
@@ -2725,7 +2726,7 @@ void MSFitsInput::getAxisInfo(ConstFitsKeywordList& kwl) {
       _log << "Axes " << i << " cannot have a negative value" << LogIO::EXCEPTION;
     }
 
-    String tmp_string = std::to_string(i + 1).append("CTYP").append(std::to_string(nAxis));
+    std::string tmp_string = std::to_string(i + 1).append("CTYP").append(std::to_string(nAxis));
     tmp_string = kwl(tmp_string.c_str())->asString();
     RTrimInPlace(tmp_string, ' ');
     _coordType(i) = tmp_string;
@@ -2953,15 +2954,15 @@ void MSFitsInput::fillMSMainTable(BinaryTable& bt) {
          << "Could not find the number of fields of the uv table" << LogIO::EXCEPTION;
   }
 
-  String object = (kw = kwl(FITS::OBJECT)) ? kw->asString() : "unknown";
+  std::string object = (kw = kwl(FITS::OBJECT)) ? kw->asString() : "unknown";
 
-  Vector<String> TType(nFields);
+  Vector<std::string> TType(nFields);
   Vector<double> TScal(nFields);
   Vector<double> TZero(nFields);
 
   kwl.first();
   for (int i = 0; i < nFields; i++) {
-    TType(i) = (kw = kwl(FITS::TTYPE, i + 1)) ? String(kw->asString()) : "";
+    TType(i) = (kw = kwl(FITS::TTYPE, i + 1)) ? std::string(kw->asString()) : "";
     RTrimInPlace(TType(i), ' ');
     TScal(i) = (kw = kwl(FITS::TSCAL, i + 1)) ? kw->asDouble() : 1;
     TZero(i) = (kw = kwl(FITS::TZERO, i + 1)) ? kw->asDouble() : 0;
@@ -2990,7 +2991,7 @@ void MSFitsInput::fillMSMainTable(BinaryTable& bt) {
   Vector<float> weight(nCorr);
   const int nCat = 3;
 
-  Vector<String> cat(nCat);
+  Vector<std::string> cat(nCat);
   cat(0) = "FLAG_CMD";
   cat(1) = "ORIGINAL";
   cat(2) = "USER";
@@ -3304,15 +3305,15 @@ void MSFitsInput::fillObservationTable(ConstFitsKeywordList& kwl) {
   const FitsKeyword* kw;
   kwl.first();
   _ms.observation().addRow();
-  String observer;
+  std::string observer;
   observer = (kw = kwl(FITS::OBSERVER)) ? kw->asString() : "";
   RTrimInPlace(observer, ' ');
   MSObservationColumns msObsCol(_ms.observation());
   msObsCol.observer().put(0, observer);
-  String telescope = (kw = kwl(FITS::TELESCOP)) ? kw->asString() : "unknown";
+  std::string telescope = (kw = kwl(FITS::TELESCOP)) ? kw->asString() : "unknown";
   RTrimInPlace(telescope, ' ');
   if (telescope == "HATCREEK") telescope = "BIMA";
-  String instrume = (kw = kwl(FITS::INSTRUME)) ? kw->asString() : "unknown";
+  std::string instrume = (kw = kwl(FITS::INSTRUME)) ? kw->asString() : "unknown";
   RTrimInPlace(instrume, ' ');
   msObsCol.telescopeName().put(0, telescope);
   msObsCol.scheduleType().put(0, "");
@@ -3320,10 +3321,10 @@ void MSFitsInput::fillObservationTable(ConstFitsKeywordList& kwl) {
 
   // Double epoch = (kw = kwl(FITS::EPOCH)) ? kw->asDouble() : 2000;
 
-  String date;
+  std::string date;
   date = (kw = kwl(FITS::DATE_OBS)) ? kw->asString() : "";
   if (date == "") date = "2000-01-01";
-  String date_map;
+  std::string date_map;
   date_map = (kw = kwl(FITS::DATE_MAP)) ? kw->asString() : "";
   MVTime timeVal, timeRel;
   MEpoch::Types epochRef;
@@ -3364,7 +3365,7 @@ void MSFitsInput::fillPointingTable() {
       lastFieldId = fieldId(i);
       if (i > 0) lastTime = _msc->time()(i - 1);
       Array<double> pointingDir = _msc->field().phaseDir()(lastFieldId);
-      String name = _msc->field().name()(lastFieldId);
+      std::string name = _msc->field().name()(lastFieldId);
       int numPoly = _msc->field().numPoly()(lastFieldId);
       double time = _msc->time()(i);
       int np = _ms.pointing().nrow();
@@ -3417,7 +3418,7 @@ void MSFitsInput::fillSourceTable() {
        << LogIO::POST;
   int numRow = 1;
   if (numRow > 0) {
-    String tName = _ms.tableName();
+    std::string tName = _ms.tableName();
     MSSummary mss(&_ms, tName);
 
     Record mainRec;
@@ -3429,12 +3430,12 @@ void MSFitsInput::fillSourceTable() {
                         mainRec.nfields() * 300 / 100);
 
     for (unsigned int i = 0; i < mainRec.nfields() - 5; i++) {
-      int fnum = mainRec.fieldNumber(String("scan_").append(std::to_string(i + 1)));
-      Record rec = mainRec.subRecord(fnum).subRecord(String(1, '0'));
+      int fnum = mainRec.fieldNumber(std::string("scan_").append(std::to_string(i + 1)));
+      Record rec = mainRec.subRecord(fnum).subRecord(std::string(1, '0'));
       double time1 = rec.asDouble("BeginTime");
       double time2 = rec.asDouble("IntegrationTime");
       int fid = rec.asInt("FieldId");
-      String name = rec.asString("FieldName");
+      std::string name = rec.asString("FieldName");
 
       // Int numPoly = ;
       Vector<int> spwIds = rec.asArrayInt("SpwIds");
@@ -3466,7 +3467,7 @@ void MSFitsInput::fillSourceTable() {
           sysVel(0) = 0.;
           msc.sysvel().put(j, sysVel);
           msc.numLines().put(j, 1);
-          Vector<String> transition(1);
+          Vector<std::string> transition(1);
           transition(0) = "";
           msc.transition().put(j, transition);
           Vector<double> restFreqs(1);
@@ -3498,7 +3499,7 @@ void MSFitsInput::fillSourceTable() {
       if (fieldId(i) != lastFieldId || (ddId(i) != lastDDId)) {
         lastFieldId = fieldId(i);
         Array<double> pointingDir = _msc->field().phaseDir()(lastFieldId);
-        String name = _msc->field().name()(lastFieldId);
+        std::string name = _msc->field().name()(lastFieldId);
         // Int numPoly = _msc->field().numPoly()(lastFieldId);
         double time = _msc->time()(i);
 
@@ -3532,7 +3533,7 @@ void MSFitsInput::fillSourceTable() {
           sysVel(0) = 0.;
           mss.sysvel().put(j, sysVel);
           mss.numLines().put(j, 1);
-          Vector<String> transition(1);
+          Vector<std::string> transition(1);
           transition(0) = "";
           mss.transition().put(j, transition);
           Vector<double> restFreqs(1);
@@ -3564,13 +3565,13 @@ void MSFitsInput::fillFieldTable(BinaryTable& bt) {
   // Table suTab=bt.fullTable("",Table::Scratch);
   Table suTab = bt.fullTable();
   ScalarColumn<int> id(suTab, "ID. NO.");
-  ScalarColumn<String> name(suTab, "SOURCE");
+  ScalarColumn<std::string> name(suTab, "SOURCE");
   ScalarColumn<int> qual(suTab, "QUAL");
   bool multiqual = false;
   int minqual, maxqual;
   minMax(minqual, maxqual, qual.getColumn());
   if (minqual != maxqual) multiqual = true;
-  ScalarColumn<String> code(suTab, "CALCODE");
+  ScalarColumn<std::string> code(suTab, "CALCODE");
   // ScalarColumn<Float> iflux(suTab,"IFLUX"); // etc Q, U, V (Jy)
   ScalarColumn<double> ra(suTab, "RAEPO");       // degrees
   ScalarColumn<double> dec(suTab, "DECEPO");     // degrees
@@ -3636,7 +3637,7 @@ void MSFitsInput::fillFieldTable(BinaryTable& bt) {
     }
     msField.sourceId().put(fld, fld);
     msField.code().put(fld, code(inRow));
-    String theFldName;
+    std::string theFldName;
     if (multiqual)
       theFldName = std::string(name(inRow)) + "_" + std::to_string(qual(inRow));
     else
@@ -3695,7 +3696,7 @@ void MSFitsInput::fillFieldTable(BinaryTable& bt) {
   }
 }
 
-void MSFitsInput::fillFieldTable(double ra, double dec, String source) {
+void MSFitsInput::fillFieldTable(double ra, double dec, std::string source) {
   MSFieldColumns& msField(_msc->field());
 
   _ms.field().addRow();

@@ -38,11 +38,12 @@
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/BasicSL/Complex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class Table;
-class String;
 class Regex;
 class StringDistance;
 class Unit;
@@ -203,7 +204,6 @@ class TableExprNode {
   TableExprNode(const double& value);
   TableExprNode(const Complex& value);
   TableExprNode(const DComplex& value);
-  TableExprNode(const String& value);
   TableExprNode(const std::string& value);
   TableExprNode(const char*);
   TableExprNode(const Regex& value);
@@ -226,7 +226,7 @@ class TableExprNode {
   TableExprNode(const Array<double>& value);
   TableExprNode(const Array<Complex>& value);
   TableExprNode(const Array<DComplex>& value);
-  TableExprNode(const Array<String>& value);
+  TableExprNode(const Array<std::string>& value);
   TableExprNode(const Array<MVTime>& value);
   TableExprNode(const MArray<bool>& value);
   TableExprNode(const MArray<unsigned char>& value);
@@ -240,7 +240,7 @@ class TableExprNode {
   TableExprNode(const MArray<double>& value);
   TableExprNode(const MArray<Complex>& value);
   TableExprNode(const MArray<DComplex>& value);
-  TableExprNode(const MArray<String>& value);
+  TableExprNode(const MArray<std::string>& value);
   TableExprNode(const MArray<MVTime>& value);
   // </group>
 
@@ -309,32 +309,32 @@ class TableExprNode {
   void get(const TableExprId& id, int64_t& value) const;
   void get(const TableExprId& id, double& value) const;
   void get(const TableExprId& id, DComplex& value) const;
-  void get(const TableExprId& id, String& value) const;
+  void get(const TableExprId& id, std::string& value) const;
   void get(const TableExprId& id, TaqlRegex& value) const;
   void get(const TableExprId& id, MVTime& value) const;
   void get(const TableExprId& id, MArray<bool>& value) const;
   void get(const TableExprId& id, MArray<int64_t>& value) const;
   void get(const TableExprId& id, MArray<double>& value) const;
   void get(const TableExprId& id, MArray<DComplex>& value) const;
-  void get(const TableExprId& id, MArray<String>& value) const;
+  void get(const TableExprId& id, MArray<std::string>& value) const;
   void get(const TableExprId& id, MArray<MVTime>& value) const;
   void get(const TableExprId& id, Array<bool>& value) const;
   void get(const TableExprId& id, Array<int64_t>& value) const;
   void get(const TableExprId& id, Array<double>& value) const;
   void get(const TableExprId& id, Array<DComplex>& value) const;
-  void get(const TableExprId& id, Array<String>& value) const;
+  void get(const TableExprId& id, Array<std::string>& value) const;
   void get(const TableExprId& id, Array<MVTime>& value) const;
   bool getBool(const TableExprId& id) const;
   int64_t getInt(const TableExprId& id) const;
   double getDouble(const TableExprId& id) const;
   DComplex getDComplex(const TableExprId& id) const;
   MVTime getDate(const TableExprId& id) const;
-  String getString(const TableExprId& id) const;
+  std::string getString(const TableExprId& id) const;
   Array<bool> getArrayBool(const TableExprId& id) const;
   Array<int64_t> getArrayInt(const TableExprId& id) const;
   Array<double> getArrayDouble(const TableExprId& id) const;
   Array<DComplex> getArrayDComplex(const TableExprId& id) const;
-  Array<String> getArrayString(const TableExprId& id) const;
+  Array<std::string> getArrayString(const TableExprId& id) const;
   Array<MVTime> getArrayDate(const TableExprId& id) const;
   // Get a value as an array, even it it is a scalar.
   // This is useful in case one can give an argument as scalar or array.
@@ -343,7 +343,7 @@ class TableExprNode {
   MArray<int64_t> getIntAS(const TableExprId& id) const;
   MArray<double> getDoubleAS(const TableExprId& id) const;
   MArray<DComplex> getDComplexAS(const TableExprId& id) const;
-  MArray<String> getStringAS(const TableExprId& id) const;
+  MArray<std::string> getStringAS(const TableExprId& id) const;
   MArray<MVTime> getDateAS(const TableExprId& id) const;
   // </group>
 
@@ -371,7 +371,7 @@ class TableExprNode {
   Array<double> getColumnDouble(const RowNumbers& rownrs) const;
   Array<Complex> getColumnComplex(const RowNumbers& rownrs) const;
   Array<DComplex> getColumnDComplex(const RowNumbers& rownrs) const;
-  Array<String> getColumnString(const RowNumbers& rownrs) const;
+  Array<std::string> getColumnString(const RowNumbers& rownrs) const;
   // </group>
 
   // The same functions as above for the old Vector<uInt>.
@@ -415,7 +415,7 @@ class TableExprNode {
   Array<DComplex> getColumnDComplex(const Vector<unsigned int>& rownrs) const {
     return getColumnDComplex(RowNumbers(rownrs));
   }
-  Array<String> getColumnString(const Vector<unsigned int>& rownrs) const {
+  Array<std::string> getColumnString(const Vector<unsigned int>& rownrs) const {
     return getColumnString(RowNumbers(rownrs));
   }
   // </group>
@@ -439,29 +439,29 @@ class TableExprNode {
   bool checkTableSize(const Table& table, bool canBeConst) const;
 
   // Create a column node or constant keyword node.
-  static TableExprNode keyCol(const TableExprInfo& tabInfo, const String& name,
-                              const Vector<String>& fieldNames);
+  static TableExprNode keyCol(const TableExprInfo& tabInfo, const std::string& name,
+                              const Vector<std::string>& fieldNames);
 
   // Create a column node on behalf of the Table class.
   // <src>fieldNames</src> indicate a possible field in a column of Records.
   // For builtin data types another type of node is created than
   // for other data types.
-  static TableExprNode newColumnNode(const TableExprInfo&, const String& colName,
-                                     const Vector<String>& fieldNames);
+  static TableExprNode newColumnNode(const TableExprInfo&, const std::string& colName,
+                                     const Vector<std::string>& fieldNames);
 
   // Create a TableExprNodeConst for a table keyword
   // (which is handled as a constant).
   // <src>fieldNames</src> tells the name of the keyword and possible subrecords.
-  static TableExprNode newKeyConst(const TableRecord&, const Vector<String>& fieldNames);
+  static TableExprNode newKeyConst(const TableRecord&, const Vector<std::string>& fieldNames);
 
   // Handle all field names except the last one. ALl of them must
   // be records. The last record is returned.
   // fullName is filled with the full keyword name separated by dots.
-  static TableRecord* findLastKeyRec(const TableRecord& keyset, const Vector<String>& fieldNames,
-                                     String& fullName);
+  static TableRecord* findLastKeyRec(const TableRecord& keyset, const Vector<std::string>& fieldNames,
+                                     std::string& fullName);
 
   // Throw invalid data type exception.
-  static void throwInvDT(const String& message);
+  static void throwInvDT(const std::string& message);
 
   // Create function node of the given type with the given arguments.
   // <group>
@@ -480,7 +480,7 @@ class TableExprNode {
   // </group>
 
   // Create a user defined function node.
-  static TableExprNode newUDFNode(const String& name, const TableExprNodeSet& set,
+  static TableExprNode newUDFNode(const std::string& name, const TableExprNodeSet& set,
                                   const TableExprInfo& tableInfo, const TaQLStyle& = TaQLStyle(0));
 
   // Create cone function node of the given type with the given arguments.
@@ -565,7 +565,7 @@ inline void TableExprNode::get(const TableExprId& id, double& value) const {
 inline void TableExprNode::get(const TableExprId& id, DComplex& value) const {
   value = node_p->getDComplex(id);
 }
-inline void TableExprNode::get(const TableExprId& id, String& value) const {
+inline void TableExprNode::get(const TableExprId& id, std::string& value) const {
   value = node_p->getString(id);
 }
 inline void TableExprNode::get(const TableExprId& id, TaqlRegex& value) const {
@@ -586,7 +586,7 @@ inline void TableExprNode::get(const TableExprId& id, MArray<double>& value) con
 inline void TableExprNode::get(const TableExprId& id, MArray<DComplex>& value) const {
   value = node_p->getArrayDComplex(id);
 }
-inline void TableExprNode::get(const TableExprId& id, MArray<String>& value) const {
+inline void TableExprNode::get(const TableExprId& id, MArray<std::string>& value) const {
   value = node_p->getArrayString(id);
 }
 inline void TableExprNode::get(const TableExprId& id, MArray<MVTime>& value) const {
@@ -604,7 +604,7 @@ inline void TableExprNode::get(const TableExprId& id, Array<double>& value) cons
 inline void TableExprNode::get(const TableExprId& id, Array<DComplex>& value) const {
   value = node_p->getArrayDComplex(id).array();
 }
-inline void TableExprNode::get(const TableExprId& id, Array<String>& value) const {
+inline void TableExprNode::get(const TableExprId& id, Array<std::string>& value) const {
   value = node_p->getArrayString(id).array();
 }
 inline void TableExprNode::get(const TableExprId& id, Array<MVTime>& value) const {
@@ -619,7 +619,7 @@ inline DComplex TableExprNode::getDComplex(const TableExprId& id) const {
   return node_p->getDComplex(id);
 }
 inline MVTime TableExprNode::getDate(const TableExprId& id) const { return node_p->getDate(id); }
-inline String TableExprNode::getString(const TableExprId& id) const {
+inline std::string TableExprNode::getString(const TableExprId& id) const {
   return node_p->getString(id);
 }
 inline Array<bool> TableExprNode::getArrayBool(const TableExprId& id) const {
@@ -634,7 +634,7 @@ inline Array<double> TableExprNode::getArrayDouble(const TableExprId& id) const 
 inline Array<DComplex> TableExprNode::getArrayDComplex(const TableExprId& id) const {
   return node_p->getArrayDComplex(id).array();
 }
-inline Array<String> TableExprNode::getArrayString(const TableExprId& id) const {
+inline Array<std::string> TableExprNode::getArrayString(const TableExprId& id) const {
   return node_p->getArrayString(id).array();
 }
 inline Array<MVTime> TableExprNode::getArrayDate(const TableExprId& id) const {
@@ -652,7 +652,7 @@ inline MArray<double> TableExprNode::getDoubleAS(const TableExprId& id) const {
 inline MArray<DComplex> TableExprNode::getDComplexAS(const TableExprId& id) const {
   return node_p->getDComplexAS(id);
 }
-inline MArray<String> TableExprNode::getStringAS(const TableExprId& id) const {
+inline MArray<std::string> TableExprNode::getStringAS(const TableExprId& id) const {
   return node_p->getStringAS(id);
 }
 inline MArray<MVTime> TableExprNode::getDateAS(const TableExprId& id) const {
@@ -692,7 +692,7 @@ inline Array<Complex> TableExprNode::getColumnComplex(const RowNumbers& rownrs) 
 inline Array<DComplex> TableExprNode::getColumnDComplex(const RowNumbers& rownrs) const {
   return node_p->getColumnDComplex(rownrs);
 }
-inline Array<String> TableExprNode::getColumnString(const RowNumbers& rownrs) const {
+inline Array<std::string> TableExprNode::getColumnString(const RowNumbers& rownrs) const {
   return node_p->getColumnString(rownrs);
 }
 

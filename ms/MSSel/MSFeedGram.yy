@@ -26,6 +26,7 @@
 */
 
 %{
+#include <string>
   using namespace casacore;
 %}
 
@@ -35,7 +36,7 @@
   const TableExprNode* node;
   char* str;
   Vector<int>* iv;
-  std::vector<String>* sv;
+  std::vector<std::string>* sv;
 }
 
 

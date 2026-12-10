@@ -34,6 +34,8 @@
 #include <casacore/tables/TaQL/UDFBase.h>
 #include <casacore/tables/TaQL/ExprNode.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -140,62 +142,62 @@ class UDFMSCal : public UDFBase {
 
   // Create the object for getting a value from a column in a subtable.
   // <group>
-  explicit UDFMSCal(const String& funcName);
-  UDFMSCal(const String& funcName, const String& subtabName, const String& idColName, int arg = 0);
-  UDFMSCal(const String& funcName, const String& subtabName, const String& idColName,
-           const String& colName);
+  explicit UDFMSCal(const std::string& funcName);
+  UDFMSCal(const std::string& funcName, const std::string& subtabName, const std::string& idColName, int arg = 0);
+  UDFMSCal(const std::string& funcName, const std::string& subtabName, const std::string& idColName,
+           const std::string& colName);
   // </group>
 
   // Function to create an object.
-  static UDFBase* makeHA(const String&);
-  static UDFBase* makeHA1(const String&);
-  static UDFBase* makeHA2(const String&);
-  static UDFBase* makeHADEC(const String&);
-  static UDFBase* makeHADEC1(const String&);
-  static UDFBase* makeHADEC2(const String&);
-  static UDFBase* makePA1(const String&);
-  static UDFBase* makePA2(const String&);
-  static UDFBase* makeLAST(const String&);
-  static UDFBase* makeLAST1(const String&);
-  static UDFBase* makeLAST2(const String&);
-  static UDFBase* makeAZEL(const String&);
-  static UDFBase* makeAZEL1(const String&);
-  static UDFBase* makeAZEL2(const String&);
-  static UDFBase* makeITRF(const String&);
-  static UDFBase* makeUvwWvl(const String&);
-  static UDFBase* makeUvwWvls(const String&);
-  static UDFBase* makeUvwJ2000(const String&);
-  static UDFBase* makeWvlJ2000(const String&);
-  static UDFBase* makeWvlsJ2000(const String&);
-  static UDFBase* makeUvwAPP(const String&);
-  static UDFBase* makeWvlAPP(const String&);
-  static UDFBase* makeWvlsAPP(const String&);
-  static UDFBase* makeDelay(const String&);
-  static UDFBase* makeDelay1(const String&);
-  static UDFBase* makeDelay2(const String&);
-  static UDFBase* makeStokes(const String&);
-  static UDFBase* makeBaseline(const String&);
-  static UDFBase* makeCorr(const String&);
-  static UDFBase* makeTime(const String&);
-  static UDFBase* makeUVDist(const String&);
-  static UDFBase* makeSpw(const String&);
-  static UDFBase* makeField(const String&);
-  static UDFBase* makeFeed(const String&);
-  static UDFBase* makeArray(const String&);
-  static UDFBase* makeScan(const String&);
-  static UDFBase* makeState(const String&);
-  static UDFBase* makeObs(const String&);
-  static UDFBase* makeAnt1Name(const String&);
-  static UDFBase* makeAnt2Name(const String&);
-  static UDFBase* makeAnt1Col(const String&);
-  static UDFBase* makeAnt2Col(const String&);
-  static UDFBase* makeStateCol(const String&);
-  static UDFBase* makeObsCol(const String&);
-  static UDFBase* makeSpwCol(const String&);
-  static UDFBase* makePolCol(const String&);
-  static UDFBase* makeFieldCol(const String&);
-  static UDFBase* makeProcCol(const String&);
-  static UDFBase* makeSubCol(const String&);
+  static UDFBase* makeHA(const std::string&);
+  static UDFBase* makeHA1(const std::string&);
+  static UDFBase* makeHA2(const std::string&);
+  static UDFBase* makeHADEC(const std::string&);
+  static UDFBase* makeHADEC1(const std::string&);
+  static UDFBase* makeHADEC2(const std::string&);
+  static UDFBase* makePA1(const std::string&);
+  static UDFBase* makePA2(const std::string&);
+  static UDFBase* makeLAST(const std::string&);
+  static UDFBase* makeLAST1(const std::string&);
+  static UDFBase* makeLAST2(const std::string&);
+  static UDFBase* makeAZEL(const std::string&);
+  static UDFBase* makeAZEL1(const std::string&);
+  static UDFBase* makeAZEL2(const std::string&);
+  static UDFBase* makeITRF(const std::string&);
+  static UDFBase* makeUvwWvl(const std::string&);
+  static UDFBase* makeUvwWvls(const std::string&);
+  static UDFBase* makeUvwJ2000(const std::string&);
+  static UDFBase* makeWvlJ2000(const std::string&);
+  static UDFBase* makeWvlsJ2000(const std::string&);
+  static UDFBase* makeUvwAPP(const std::string&);
+  static UDFBase* makeWvlAPP(const std::string&);
+  static UDFBase* makeWvlsAPP(const std::string&);
+  static UDFBase* makeDelay(const std::string&);
+  static UDFBase* makeDelay1(const std::string&);
+  static UDFBase* makeDelay2(const std::string&);
+  static UDFBase* makeStokes(const std::string&);
+  static UDFBase* makeBaseline(const std::string&);
+  static UDFBase* makeCorr(const std::string&);
+  static UDFBase* makeTime(const std::string&);
+  static UDFBase* makeUVDist(const std::string&);
+  static UDFBase* makeSpw(const std::string&);
+  static UDFBase* makeField(const std::string&);
+  static UDFBase* makeFeed(const std::string&);
+  static UDFBase* makeArray(const std::string&);
+  static UDFBase* makeScan(const std::string&);
+  static UDFBase* makeState(const std::string&);
+  static UDFBase* makeObs(const std::string&);
+  static UDFBase* makeAnt1Name(const std::string&);
+  static UDFBase* makeAnt2Name(const std::string&);
+  static UDFBase* makeAnt1Col(const std::string&);
+  static UDFBase* makeAnt2Col(const std::string&);
+  static UDFBase* makeStateCol(const std::string&);
+  static UDFBase* makeObsCol(const std::string&);
+  static UDFBase* makeSpwCol(const std::string&);
+  static UDFBase* makePolCol(const std::string&);
+  static UDFBase* makeFieldCol(const std::string&);
+  static UDFBase* makeProcCol(const std::string&);
+  static UDFBase* makeSubCol(const std::string&);
 
   // Setup the object.
   virtual void setup(const Table&, const TaQLStyle&);
@@ -205,12 +207,12 @@ class UDFMSCal : public UDFBase {
   virtual int64_t getInt(const TableExprId& id);
   virtual double getDouble(const TableExprId& id);
   virtual DComplex getDComplex(const TableExprId& id);
-  virtual String getString(const TableExprId& id);
+  virtual std::string getString(const TableExprId& id);
   virtual MArray<bool> getArrayBool(const TableExprId& id);
   virtual MArray<int64_t> getArrayInt(const TableExprId& id);
   virtual MArray<double> getArrayDouble(const TableExprId& id);
   virtual MArray<DComplex> getArrayDComplex(const TableExprId& id);
-  virtual MArray<String> getArrayString(const TableExprId& id);
+  virtual MArray<std::string> getArrayString(const TableExprId& id);
 
   // Let a derived class recreate its column objects in case a selection
   // has to be applied.
@@ -251,9 +253,9 @@ class UDFMSCal : public UDFBase {
                // #  0 normal subtable
                // #  1 indirect subtable via DATA_DESC_ID
   std::string itsFuncName;
-  String itsSubTabName;
-  String itsIdColName;
-  String itsSubColName;
+  std::string itsSubTabName;
+  std::string itsIdColName;
+  std::string itsSubColName;
   // # Preallocate arrays to avoid having to construct them too often.
   // # Makes it thread-unsafe though.
   Vector<double> itsTmpVector;
@@ -273,7 +275,7 @@ class UDFMSCalErrorHandler : public MSSelectionErrorHandler {
  public:
   ~UDFMSCalErrorHandler() override = default;
   void handleError(MSSelectionError&) override {}
-  void reportError(const char*, const String) override {}
+  void reportError(const char*, const std::string) override {}
 };
 
 }  // namespace casacore

@@ -31,41 +31,43 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/OS/Timer.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Simplified forms of general tableCommand function.
-TaQLResult tableCommand(const String& str) {
-  Vector<String> cols;
+TaQLResult tableCommand(const std::string& str) {
+  Vector<std::string> cols;
   return tableCommand(str, cols);
 }
-TaQLResult tableCommand(const String& str, const Table& tempTable) {
+TaQLResult tableCommand(const std::string& str, const Table& tempTable) {
   std::vector<const Table*> tmp(1);
   tmp[0] = &tempTable;
   return tableCommand(str, tmp);
 }
-TaQLResult tableCommand(const String& str, const std::vector<const Table*>& tempTables) {
-  Vector<String> cols;
+TaQLResult tableCommand(const std::string& str, const std::vector<const Table*>& tempTables) {
+  Vector<std::string> cols;
   return tableCommand(str, tempTables, cols);
 }
-TaQLResult tableCommand(const String& str, Vector<String>& cols) {
+TaQLResult tableCommand(const std::string& str, Vector<std::string>& cols) {
   std::vector<const Table*> tmp;
   return tableCommand(str, tmp, cols);
 }
 
-TaQLResult tableCommand(const String& str, Vector<String>& cols, String& commandType) {
+TaQLResult tableCommand(const std::string& str, Vector<std::string>& cols, std::string& commandType) {
   std::vector<const Table*> tmp;
   return tableCommand(str, tmp, cols, commandType);
 }
 
-TaQLResult tableCommand(const String& str, const std::vector<const Table*>& tempTables,
-                        Vector<String>& cols) {
-  String commandType;
+TaQLResult tableCommand(const std::string& str, const std::vector<const Table*>& tempTables,
+                        Vector<std::string>& cols) {
+  std::string commandType;
   return tableCommand(str, tempTables, cols, commandType);
 }
 
 // # Do the actual parsing of a command and execute it.
-TaQLResult tableCommand(const String& str, const std::vector<const Table*>& tempTables,
-                        Vector<String>& cols, String& commandType) {
+TaQLResult tableCommand(const std::string& str, const std::vector<const Table*>& tempTables,
+                        Vector<std::string>& cols, std::string& commandType) {
   commandType = "error";
   // Do the first parse step. It returns a raw parse tree
   // (or throws an exception).

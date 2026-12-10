@@ -44,6 +44,8 @@
 #include <casacore/casa/iomanip.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 Coordinate::Coordinate() : worldMin_p(0), worldMax_p(0) {}
@@ -81,7 +83,7 @@ bool Coordinate::toWorldMany(Matrix<double>& world, const Matrix<double>& pixel,
   ArrayAccessor<double, Axis<1>> jPixel(pixel);
   ArrayAccessor<double, Axis<1>> jWorld(world);
   //
-  String errorMsg;
+  std::string errorMsg;
   unsigned int nError = 0;
   unsigned int k, l;
   ArrayAccessor<double, Axis<0>> iPixel, iWorld;
@@ -121,7 +123,7 @@ bool Coordinate::toPixelMany(Matrix<double>& pixel, const Matrix<double>& world,
   ArrayAccessor<double, Axis<1>> jPixel(pixel);
   ArrayAccessor<double, Axis<1>> jWorld(world);
   //
-  String errorMsg;
+  std::string errorMsg;
   unsigned int nError = 0;
   unsigned int k, l;
   ArrayAccessor<double, Axis<0>> iPixel, iWorld;
@@ -220,13 +222,13 @@ bool Coordinate::toMix(Vector<double>& worldOut, Vector<double>& pixelOut,
 }
 
 // Does everything except set the units vector, which must be done in the derived class.
-bool Coordinate::setWorldAxisUnits(const Vector<String>& units) {
+bool Coordinate::setWorldAxisUnits(const Vector<std::string>& units) {
   if (units.nelements() != nWorldAxes()) {
     set_error("Wrong number of elements in units vector");
     return false;
   } else {
     // If the units are unchanged just return true.
-    Vector<String> old = worldAxisUnits();
+    Vector<std::string> old = worldAxisUnits();
     if (allEQ(old, units)) {
       return true;
     }
@@ -234,7 +236,7 @@ bool Coordinate::setWorldAxisUnits(const Vector<String>& units) {
 
   bool ok = true;
 
-  String error;
+  std::string error;
   Vector<double> factor;
   ok = find_scale_factor(error, factor, units, worldAxisUnits());
   if (ok) {
@@ -287,7 +289,7 @@ void Coordinate::getPrecision(int& precision, Coordinate::formatType& format, bo
   }
 }
 
-String Coordinate::format(String& units, Coordinate::formatType format, double worldValue,
+std::string Coordinate::format(std::string& units, Coordinate::formatType format, double worldValue,
                           unsigned int worldAxis, bool isAbsolute, bool showAsAbsolute,
                           int precision, bool usePrecForMixed) const
 //
@@ -336,7 +338,7 @@ String Coordinate::format(String& units, Coordinate::formatType format, double w
   // If units are empty, use native unit.
   // Convert to specified unit if possible
 
-  String nativeUnit = worldAxisUnits()(worldAxis);
+  std::string nativeUnit = worldAxisUnits()(worldAxis);
   if (units.empty()) units = nativeUnit;
 
   // Now check validity of unit
@@ -404,7 +406,7 @@ String Coordinate::format(String& units, Coordinate::formatType format, double w
   return oss.str();
 }
 
-String Coordinate::formatQuantity(String& units, Coordinate::formatType format2,
+std::string Coordinate::formatQuantity(std::string& units, Coordinate::formatType format2,
                                   const Quantum<double>& worldValue, unsigned int worldAxis,
                                   bool isAbsolute, bool showAsAbsolute, int precision) {
   DebugAssert(worldAxis < nWorldAxes(), AipsError);
@@ -416,8 +418,8 @@ String Coordinate::formatQuantity(String& units, Coordinate::formatType format2,
 }
 
 // after = factor * before
-bool Coordinate::find_scale_factor(String& error, Vector<double>& factor,
-                                   const Vector<String>& units, const Vector<String>& oldUnits) {
+bool Coordinate::find_scale_factor(std::string& error, Vector<double>& factor,
+                                   const Vector<std::string>& units, const Vector<std::string>& oldUnits) {
   factor.resize(units.nelements());
   bool ok = (units.nelements() == oldUnits.nelements());
   if (!ok) {
@@ -445,42 +447,42 @@ bool Coordinate::find_scale_factor(String& error, Vector<double>& factor,
   return ok;
 }
 
-String Coordinate::typeToString(Coordinate::Type type) {
+std::string Coordinate::typeToString(Coordinate::Type type) {
   //
   // I would prefer to call the virtual function
   // Coordinate::showType() but then I need an object
   //
   if (type == Coordinate::LINEAR) {
-    return String("Linear");
+    return std::string("Linear");
   } else if (type == Coordinate::DIRECTION) {
-    return String("Direction");
+    return std::string("Direction");
   } else if (type == Coordinate::SPECTRAL) {
-    return String("Spectral");
+    return std::string("Spectral");
   } else if (type == Coordinate::STOKES) {
-    return String("Stokes");
+    return std::string("Stokes");
   } else if (type == Coordinate::QUALITY) {
-    return String("Quality");
+    return std::string("Quality");
   } else if (type == Coordinate::TABULAR) {
-    return String("Tabular");
+    return std::string("Tabular");
   } else if (type == Coordinate::COORDSYS) {
-    return String("System");
+    return std::string("System");
   } else {
-    return String("Unknown - function Coordinate::typeToString needs development");
+    return std::string("Unknown - function Coordinate::typeToString needs development");
   }
-  return String("");
+  return std::string("");
 }
 
-void Coordinate::set_error(const String& errorMsg) const { error_p = errorMsg; }
+void Coordinate::set_error(const std::string& errorMsg) const { error_p = errorMsg; }
 
 Coordinate* Coordinate::makeFourierCoordinate(const Vector<bool>&, const Vector<int>&) const {
-  String tmp =
-      String("Coordinates of type ") + showType() + String(" cannot be Fourier Transformed");
+  std::string tmp =
+      std::string("Coordinates of type ") + showType() + std::string(" cannot be Fourier Transformed");
   throw AipsError(tmp);
 }
 
-void Coordinate::fourierUnits(String& nameOut, String& unitOut, String& unitInCanon,
-                              Coordinate::Type type, int axis, const String& unitIn,
-                              const String& nameIn) const
+void Coordinate::fourierUnits(std::string& nameOut, std::string& unitOut, std::string& unitInCanon,
+                              Coordinate::Type type, int axis, const std::string& unitIn,
+                              const std::string& nameIn) const
 
 //
 // A disgusting fudgy routine to work out some nice names and units
@@ -494,33 +496,33 @@ void Coordinate::fourierUnits(String& nameOut, String& unitOut, String& unitInCa
   //
   if (type == Coordinate::DIRECTION) {
     if (unitIn2 == rad) {
-      unitInCanon = String("rad");
+      unitInCanon = std::string("rad");
       if (axis == 0) {
-        nameOut = String("UU");
+        nameOut = std::string("UU");
       } else if (axis == 1) {
-        nameOut = String("VV");
+        nameOut = std::string("VV");
       } else {
         throw(AipsError("Illegal DirectionCoordinate axis"));
       }
-      unitOut = String("lambda");
+      unitOut = std::string("lambda");
     } else {
-      nameOut = String("Inverse(") + nameIn + String(")");
-      unitOut = String("1/") + unitIn;
+      nameOut = std::string("Inverse(") + nameIn + std::string(")");
+      unitOut = std::string("1/") + unitIn;
       unitInCanon = unitIn;
     }
   } else if (type == Coordinate::LINEAR || type == Coordinate::SPECTRAL ||
              type == Coordinate::TABULAR) {
     if (unitIn2 == freq) {
-      nameOut = String("Time");
-      unitOut = String("s");
+      nameOut = std::string("Time");
+      unitOut = std::string("s");
       unitInCanon = "Hz";
     } else if (unitIn2 == time) {
-      nameOut = String("Frequency");
-      unitOut = String("Hz");
+      nameOut = std::string("Frequency");
+      unitOut = std::string("Hz");
       unitInCanon = "s";
     } else {
-      nameOut = String("Inverse(") + nameIn + String(")");
-      unitOut = String("1/") + unitIn;
+      nameOut = std::string("Inverse(") + nameIn + std::string(")");
+      unitOut = std::string("1/") + unitIn;
       unitInCanon = unitIn;
     }
   } else if (type == Coordinate::STOKES) {
@@ -530,8 +532,8 @@ void Coordinate::fourierUnits(String& nameOut, String& unitOut, String& unitInCa
   } else if (type == Coordinate::COORDSYS) {
     throw(AipsError("Cannot provide Fourier coordinate name for CoordinateSystem coordinate"));
   } else {
-    nameOut = String("Inverse(") + nameIn + String(")");
-    unitOut = String("1/") + unitIn;
+    nameOut = std::string("Inverse(") + nameIn + std::string(")");
+    unitOut = std::string("1/") + unitIn;
     unitInCanon = unitIn;
   }
 }
@@ -735,11 +737,11 @@ bool Coordinate::doNearPixel(const Coordinate& other, const Vector<bool>& thisAx
   const Vector<double>& thisRefPix(referencePixel());
   const Vector<double>& otherRefPix(other.referencePixel());
   /*
-     const Vector<String>&  thisNames(worldAxisNames());
-     const Vector<String>& otherNames(other.worldAxisNames());
+     const Vector<std::string>&  thisNames(worldAxisNames());
+     const Vector<std::string>& otherNames(other.worldAxisNames());
   */
-  const Vector<String>& thisUnits(worldAxisUnits());
-  const Vector<String>& otherUnits(other.worldAxisUnits());
+  const Vector<std::string>& thisUnits(worldAxisUnits());
+  const Vector<std::string>& otherUnits(other.worldAxisUnits());
   //
   const Matrix<double>& thisPC(linearTransform());
   const Matrix<double>& otherPC(other.linearTransform());
@@ -756,9 +758,9 @@ bool Coordinate::doNearPixel(const Coordinate& other, const Vector<bool>& thisAx
     if (thisAxes(i) && otherAxes(i)) {
       // Units
 
-      String x1 = thisUnits(i);
+      std::string x1 = thisUnits(i);
       ToUpperCaseInPlace(x1);
-      String x2 = otherUnits(i);
+      std::string x2 = otherUnits(i);
       ToUpperCaseInPlace(x2);
       //
       size_t i1 = x1.find_first_of(kExtendedWhiteSpaceCharacters);
@@ -766,8 +768,8 @@ bool Coordinate::doNearPixel(const Coordinate& other, const Vector<bool>& thisAx
       size_t i2 = x2.find_first_of(kExtendedWhiteSpaceCharacters);
       if (i2 == std::string::npos) i2 = x2.length();
       //
-      String y1 = String(x1.substr(0, i1));
-      String y2 = String(x2.substr(0, i2));
+      std::string y1 = std::string(x1.substr(0, i1));
+      std::string y2 = std::string(x2.substr(0, i2));
       ostringstream oss;
       if (y1 != y2) {
         oss << "The Coordinates have differing axis units for axis " << i;
@@ -890,7 +892,7 @@ bool Coordinate::toWorldWCS(Vector<double>& world, const Vector<double>& pixel,
   world.putStorage(worldStore, delWorld);
   //
   if (iret != 0) {
-    String errorMsg = String("wcslib wcsp2s error: ") + wcsp2s_errmsg[iret];
+    std::string errorMsg = std::string("wcslib wcsp2s error: ") + wcsp2s_errmsg[iret];
     set_error(errorMsg);
     return false;
   }
@@ -931,7 +933,7 @@ bool Coordinate::toPixelWCS(Vector<double>& pixel, const Vector<double>& world,
   world.freeStorage(worldStore, delWorld);
   //
   if (iret != 0) {
-    String errorMsg = String("wcslib wcss2p error: ") + wcss2p_errmsg[iret];
+    std::string errorMsg = std::string("wcslib wcss2p error: ") + wcss2p_errmsg[iret];
     set_error(errorMsg);
     return false;
   }
@@ -979,7 +981,7 @@ bool Coordinate::toWorldManyWCS(Matrix<double>& world, const Matrix<double>& pix
   stat.putStorage(pStat, deleteStat);
   //
   if (iret != 0) {
-    String errorMsg = "wcs wcsp2s_error: ";
+    std::string errorMsg = "wcs wcsp2s_error: ";
     errorMsg += wcsp2s_errmsg[iret];
     set_error(errorMsg);
     return false;
@@ -1029,7 +1031,7 @@ bool Coordinate::toPixelManyWCS(Matrix<double>& pixel, const Matrix<double>& wor
   stat.putStorage(pStat, deleteStat);
   //
   if (iret != 0) {
-    String errorMsg = "wcs wcss2p_error: ";
+    std::string errorMsg = "wcs wcss2p_error: ";
     errorMsg += wcss2p_errmsg[iret];
     set_error(errorMsg);
     return false;
@@ -1145,7 +1147,7 @@ void Coordinate::set_wcs(::wcsprm& wcs) {
   static std::mutex wcsset_mutex;
   std::lock_guard<std::mutex> lock(wcsset_mutex);
   if (int iret = wcsset(&wcs)) {
-    String errmsg = "wcs wcsset_error: ";
+    std::string errmsg = "wcs wcsset_error: ";
     errmsg += wcsset_errmsg[iret];
     throw(AipsError(errmsg));
   }
@@ -1166,7 +1168,7 @@ void Coordinate::init_wcs(::wcsprm& wcs, int naxis) {
   std::lock_guard<std::mutex> lock(wcs_initsubcopy_mutex);
   // #endif // WCSLIB_VERSION >= 5.7
   if (int iret = wcsini(1, naxis, &wcs)) {
-    String errmsg = "wcs wcsini_error: ";
+    std::string errmsg = "wcs wcsini_error: ";
     errmsg += wcsini_errmsg[iret];
     throw(AipsError(errmsg));
   }
@@ -1178,7 +1180,7 @@ void Coordinate::sub_wcs(const ::wcsprm& src, int& nsub, int axes[], ::wcsprm& d
   std::lock_guard<std::mutex> lock(wcs_initsubcopy_mutex);
   // #endif // WCSLIB_VERSION >= 5.7
   if (int iret = wcssub(1, &src, &nsub, axes, &dst)) {
-    String errmsg = "wcslib wcssub error: ";
+    std::string errmsg = "wcslib wcssub error: ";
     errmsg += wcsini_errmsg[iret];
     throw(AipsError(errmsg));
   }
@@ -1190,7 +1192,7 @@ void Coordinate::copy_wcs(const ::wcsprm& src, ::wcsprm& dst) {
   std::lock_guard<std::mutex> lock(wcs_initsubcopy_mutex);
   // #endif // WCSLIB_VERSION >= 5.7
   if (int iret = wcssub(1, &src, nullptr, nullptr, &dst)) {
-    String errmsg = "wcslib wcscopy error: ";
+    std::string errmsg = "wcslib wcscopy error: ";
     errmsg += wcsini_errmsg[iret];
     throw(AipsError(errmsg));
   }

@@ -30,6 +30,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/HDF5/HDF5Object.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -57,13 +58,13 @@ class HDF5Group : public HDF5Object {
   // Open or create a group at the given hid.
   // Default is that the group may exist; it is created if not existing.
   // <group>
-  HDF5Group(const HDF5Object& parentHid, const String& name, bool mustExist = false,
+  HDF5Group(const HDF5Object& parentHid, const std::string& name, bool mustExist = false,
             bool mustNotExist = false) {
     init(parentHid, parentHid.getName(), name, mustExist, mustNotExist);
   }
-  HDF5Group(hid_t parentHid, const String& name, bool mustExist = false,
+  HDF5Group(hid_t parentHid, const std::string& name, bool mustExist = false,
             bool mustNotExist = false) {
-    init(parentHid, String(), name, mustExist, mustNotExist);
+    init(parentHid, std::string(), name, mustExist, mustNotExist);
   }
   // </group>
 
@@ -74,13 +75,13 @@ class HDF5Group : public HDF5Object {
   virtual void close();
 
   // Get the names of all links at the given hid.
-  static std::vector<String> linkNames(const HDF5Object& parentHid);
+  static std::vector<std::string> linkNames(const HDF5Object& parentHid);
 
   // Test if the group at the given hid exists.
-  static bool exists(const HDF5Object& parentHid, const String& name);
+  static bool exists(const HDF5Object& parentHid, const std::string& name);
 
   // Delete group at the given hid if it exists.
-  static void remove(const HDF5Object& parentHid, const String& name);
+  static void remove(const HDF5Object& parentHid, const std::string& name);
 
  private:
   // Copy constructor cannot be used.
@@ -89,7 +90,7 @@ class HDF5Group : public HDF5Object {
   HDF5Group& operator=(const HDF5Group& that);
 
   // Initialize (execute the constructor).
-  void init(hid_t parentHid, const String& parentName, const String& name, bool mustExist = false,
+  void init(hid_t parentHid, const std::string& parentName, const std::string& name, bool mustExist = false,
             bool mustNotExist = false);
 };
 

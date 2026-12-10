@@ -32,23 +32,24 @@
 #include <vector>
 #include <stdexcept>
 #include <iostream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
 
 int main(int argc, char* argv[]) {
   try {
-    vector<String> fname;
-    String outName;
+    vector<std::string> fname;
+    std::string outName;
     int64_t blockSize = 1048576;
     bool useHDF5 = false;
     for (int argnr = 1; argnr < argc; ++argnr) {
-      if (String(argv[argnr]) == "-b") {
+      if (std::string(argv[argnr]) == "-b") {
         argnr++;
         if (argnr < argc) {
           blockSize = atoi(argv[argnr]);
         }
-      } else if (String(argv[argnr]) == "-h") {
+      } else if (std::string(argv[argnr]) == "-h") {
         useHDF5 = true;
       } else if (argnr == argc - 1) {
         outName = argv[argnr];
@@ -70,7 +71,7 @@ int main(int argc, char* argv[]) {
       mfile.reset(new MultiFile(outName, ByteIO::New, blockSize));
     }
     Block<char> buffer(blockSize);
-    for (vector<String>::const_iterator iter = fname.begin(); iter != fname.end(); ++iter) {
+    for (vector<std::string>::const_iterator iter = fname.begin(); iter != fname.end(); ++iter) {
       if (iter->empty()) {
         cerr << "*** Empty file name given" << endl;
       } else {

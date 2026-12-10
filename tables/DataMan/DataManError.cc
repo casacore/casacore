@@ -25,42 +25,44 @@
 
 #include <casacore/tables/DataMan/DataManError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Implementation of DataManager error classes.
 
 DataManError::DataManError() : AipsError("Table DataManager error") { ; }
-DataManError::DataManError(const String& str) : AipsError("Table DataManager error: " + str) { ; }
+DataManError::DataManError(const std::string& str) : AipsError("Table DataManager error: " + str) { ; }
 DataManError::~DataManError() noexcept { ; }
 
-DataManInternalError::DataManInternalError(const String& str)
+DataManInternalError::DataManInternalError(const std::string& str)
     : DataManError("Internal error: " + str) {
   ;
 }
 DataManInternalError::~DataManInternalError() noexcept { ; }
 
-DataManUnknownCtor::DataManUnknownCtor(const String& msg) : DataManError(msg) {}
+DataManUnknownCtor::DataManUnknownCtor(const std::string& msg) : DataManError(msg) {}
 DataManUnknownCtor::~DataManUnknownCtor() noexcept {}
 
 DataManInvDT::DataManInvDT() : DataManError("Invalid data type") { ; }
-DataManInvDT::DataManInvDT(const String& name)
+DataManInvDT::DataManInvDT(const std::string& name)
     : DataManError("Invalid data type when accessing column " + name) {
   ;
 }
 DataManInvDT::~DataManInvDT() noexcept { ; }
 
 DataManInvOper::DataManInvOper() : DataManError("Invalid operation") { ; }
-DataManInvOper::DataManInvOper(const String& s) : DataManError("Invalid operation: " + s) { ; }
+DataManInvOper::DataManInvOper(const std::string& s) : DataManError("Invalid operation: " + s) { ; }
 DataManInvOper::~DataManInvOper() noexcept { ; }
 
-DataManUnknownVirtualColumn::DataManUnknownVirtualColumn(const String& columnName,
-                                                         const String& engineName)
+DataManUnknownVirtualColumn::DataManUnknownVirtualColumn(const std::string& columnName,
+                                                         const std::string& engineName)
     : DataManError("column " + columnName + " is unknown to virtual column engine " + engineName) {
   ;
 }
 DataManUnknownVirtualColumn::~DataManUnknownVirtualColumn() noexcept { ; }
 
-TSMError::TSMError(const String& s) : DataManError("TiledStMan: " + s) { ; }
+TSMError::TSMError(const std::string& s) : DataManError("TiledStMan: " + s) { ; }
 TSMError::~TSMError() noexcept { ; }
 
 }  // namespace casacore

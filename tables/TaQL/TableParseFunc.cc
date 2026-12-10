@@ -34,17 +34,19 @@
 #include <casacore/casa/Utilities/LinearSearch.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TableExprNode TableParseFunc::makeFuncNode(TableParseQuery* tpq, const String& fname,
+TableExprNode TableParseFunc::makeFuncNode(TableParseQuery* tpq, const std::string& fname,
                                            const TableExprNodeSet& arguments,
                                            const Vector<int>& ignoreFuncs,
                                            const TableExprInfo& tabin, const TaQLStyle& style) {
   TableExprInfo tabInfo(tabin);
-  String name = fname;
+  std::string name = fname;
   // See if something like xx.func is given.
   // xx can be a shorthand or a user defined function library.
-  Vector<String> parts = stringToVector(name, '.');
+  Vector<std::string> parts = stringToVector(name, '.');
   TableParsePair tabPair;
   if (tpq && parts.size() == 2) {
     // See if xx is a shorthand. If so, use that table.
@@ -193,7 +195,7 @@ TableExprNode TableParseFunc::makeFuncNode(TableParseQuery* tpq, const String& f
     }
     return TableExprNode::newFunctionNode(ftype, arguments, tabInfo, style);
   } catch (const std::exception& x) {
-    String err(x.what());
+    std::string err(x.what());
     if (err.size() > 28 && err.substr(0, 28) == "Error in select expression: ") {
       err = err.substr(28);
     }
@@ -201,10 +203,10 @@ TableExprNode TableParseFunc::makeFuncNode(TableParseQuery* tpq, const String& f
   }
 }
 
-TableExprNode TableParseFunc::makeUDFNode(TableParseQuery* sel, const String& name,
+TableExprNode TableParseFunc::makeUDFNode(TableParseQuery* sel, const std::string& name,
                                           const TableExprNodeSet& arguments,
                                           const TableExprInfo& tabInfo, const TaQLStyle& style) {
-  Vector<String> parts = stringToVector(name, '.');
+  Vector<std::string> parts = stringToVector(name, '.');
   if (parts.size() == 1) {
     // No ., thus no UDF but a builtin function.
     throw TableInvExpr("TaQL function " + name +
@@ -233,7 +235,7 @@ TableExprNode TableParseFunc::makeUDFNode(TableParseQuery* sel, const String& na
   return udf;
 }
 
-TableExprFuncNode::FunctionType TableParseFunc::findFunc(const String& name,
+TableExprFuncNode::FunctionType TableParseFunc::findFunc(const std::string& name,
                                                          unsigned int narguments,
                                                          const Vector<int>& ignoreFuncs) {
   // # Determine the function type.
@@ -241,7 +243,7 @@ TableExprFuncNode::FunctionType TableParseFunc::findFunc(const String& name,
   // # Error if functype in ignoreFuncs or if ignoreFuncs is not empty and
   // # the function is an aggregate one.
   TableExprFuncNode::FunctionType ftype = TableExprFuncNode::piFUNC;
-  String funcName(name);
+  std::string funcName(name);
   ToLowerCaseInPlace(funcName);
   if (funcName == "pi") {
     ftype = TableExprFuncNode::piFUNC;

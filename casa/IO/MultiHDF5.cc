@@ -31,16 +31,18 @@
 #include <casacore/casa/HDF5/HDF5Record.h>
 #include <casacore/casa/Containers/Record.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-MultiHDF5::MultiHDF5(const String& name, ByteIO::OpenOption option, int blockSize)
+MultiHDF5::MultiHDF5(const std::string& name, ByteIO::OpenOption option, int blockSize)
     : MultiFileBase(name, blockSize, false),  // # no O_DIRECT in HDF5
       itsFile(new HDF5File(itsName, option)),
       itsHDF5(itsFile.get()) {
   init(option);
 }
 
-MultiHDF5::MultiHDF5(const String& name, const std::shared_ptr<MultiFileBase>& parent,
+MultiHDF5::MultiHDF5(const std::string& name, const std::shared_ptr<MultiFileBase>& parent,
                      ByteIO::OpenOption option, int blockSize)
     // Use parent's block size if not specified.
     : MultiFileBase(name, blockSize > 0 ? blockSize : parent->blockSize(), false) {
@@ -60,7 +62,7 @@ MultiHDF5::MultiHDF5(const String& name, const std::shared_ptr<MultiFileBase>& p
 }
 
 std::shared_ptr<MultiFileBase> MultiHDF5::makeNested(const std::shared_ptr<MultiFileBase>& parent,
-                                                     const String& name, ByteIO::OpenOption option,
+                                                     const std::string& name, ByteIO::OpenOption option,
                                                      int blockSize) const {
   return std::make_shared<MultiHDF5>(name, parent, option, blockSize);
 }
@@ -112,7 +114,7 @@ void MultiHDF5::writeHeader() {
   itsHdrCounter++;
   rec.define("blockSize", itsBlockSize);
   rec.define("hdrCounter", itsHdrCounter);
-  Vector<String> names(itsInfo.size());
+  Vector<std::string> names(itsInfo.size());
   Vector<int64_t> sizes(itsInfo.size());
   for (unsigned int i = 0; i < itsInfo.size(); ++i) {
     names[i] = itsInfo[i].name;
@@ -132,7 +134,7 @@ void MultiHDF5::readHeader(bool always) {
     return;
   }
   itsHdrCounter = hdrCounter;
-  Vector<String> names(rec.asArrayString("names"));
+  Vector<std::string> names(rec.asArrayString("names"));
   Vector<int64_t> sizes(rec.asArrayInt64("sizes"));
   // Set info fields.
   itsInfo.reserve(names.size());

@@ -41,6 +41,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary> Test program for class VSCEngine </summary>
 
 // This program tests the virtual column engine VSCEngine.
@@ -74,7 +76,7 @@ void a() {
   td.comment() = "A test of class TableDesc";
   td.addColumn(ScalarColumnDesc<int>("x"));
   td.addColumn(ScalarColumnDesc<float>("y"));
-  td.addColumn(ScalarColumnDesc<String>("z"));
+  td.addColumn(ScalarColumnDesc<std::string>("z"));
   td.addColumn(ScalarColumnDesc<VSCExample>("colA"));
 
   // Now create a new table from the description.
@@ -106,11 +108,11 @@ void b() {
   Table tab("tVSCEngine_tmp.data");
   ScalarColumn<int> colx(tab, "x");
   ScalarColumn<float> coly(tab, "y");
-  ScalarColumn<String> colz(tab, "z");
+  ScalarColumn<std::string> colz(tab, "z");
   ScalarColumn<VSCExample> colA(tab, "colA");
   int valx;
   float valy;
-  String valz;
+  std::string valz;
   VSCExample valA;
   int i;
   for (i = 0; i < 10; i++) {
@@ -119,7 +121,7 @@ void b() {
     coly.get(i, valy);
     colz.get(i, valz);
     colA.get(i, valA);
-    String expz = std::to_string(i + 2);
+    std::string expz = std::to_string(i + 2);
     if (valx != i || valy != i + 1 || valz != expz || !(valA == VSCExample(i, i + 1, expz))) {
       cout << "error: " << valx << " " << valy << " " << valz << " " << valA.x() << " " << valA.y()
            << " " << valA.z() << endl;

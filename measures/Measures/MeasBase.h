@@ -32,6 +32,8 @@
 #include <casacore/measures/Measures/Measure.h>
 #include <casacore/casa/Quanta/Quantum.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Typedefs
@@ -107,12 +109,12 @@ class MeasBase : public Measure {
 
   // # General Member Functions
   //  Check the type of derived entity
-  virtual bool areYou(const String &tp) const;
+  virtual bool areYou(const std::string &tp) const;
   // Assert that we are the correct type
   // <thrown>
   //   <li> AipsError if wrong Measure
   // </thrown>
-  virtual void assured(const String &tp) const;
+  virtual void assured(const std::string &tp) const;
 
   // Refill the specified entities
   // <group>

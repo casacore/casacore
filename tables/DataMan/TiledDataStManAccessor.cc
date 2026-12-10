@@ -30,9 +30,11 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TiledDataStManAccessor::TiledDataStManAccessor(const Table& table, const String& dataManagerName)
+TiledDataStManAccessor::TiledDataStManAccessor(const Table& table, const std::string& dataManagerName)
     : ROTiledStManAccessor(table, dataManagerName), tiledDataManPtr_p(nullptr) {
   DataManager* dmptr = getDataManager();
   TiledDataStMan dataMan;

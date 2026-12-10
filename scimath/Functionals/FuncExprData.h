@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/stdmap.h>
 
+#include <string>
+
 // # Forward Declarations
 #include <casacore/casa/iosfwd.h>
 
@@ -191,7 +193,7 @@ class FuncExprData {
     // The operator code
     opTypes code;
     // The name (or characters)
-    String name;
+    std::string name;
     // The category
     opCategories category;
     // Execution priority
@@ -220,38 +222,38 @@ class FuncExprData {
   // # Member functions
   //  Accessors of the various maps
   //  <group>
-  map<String, ExprOperator> &unary2() { return una2_p; }
-  const map<String, ExprOperator> &unary2() const { return una2_p; }
-  map<String, ExprOperator> &unary1() { return una1_p; }
-  const map<String, ExprOperator> &unary1() const { return una1_p; }
-  map<String, ExprOperator> &binary2() { return bin2_p; }
-  const map<String, ExprOperator> &binary2() const { return bin2_p; }
-  map<String, ExprOperator> &binary1() { return bin1_p; }
-  const map<String, ExprOperator> &binary1() const { return bin1_p; }
-  map<String, ExprOperator> &special() { return spop_p; }
-  const map<String, ExprOperator> &special() const { return spop_p; }
-  map<String, ExprOperator> &function() { return func_p; }
-  const map<String, ExprOperator> &function() const { return func_p; }
+  map<std::string, ExprOperator> &unary2() { return una2_p; }
+  const map<std::string, ExprOperator> &unary2() const { return una2_p; }
+  map<std::string, ExprOperator> &unary1() { return una1_p; }
+  const map<std::string, ExprOperator> &unary1() const { return una1_p; }
+  map<std::string, ExprOperator> &binary2() { return bin2_p; }
+  const map<std::string, ExprOperator> &binary2() const { return bin2_p; }
+  map<std::string, ExprOperator> &binary1() { return bin1_p; }
+  const map<std::string, ExprOperator> &binary1() const { return bin1_p; }
+  map<std::string, ExprOperator> &special() { return spop_p; }
+  const map<std::string, ExprOperator> &special() const { return spop_p; }
+  map<std::string, ExprOperator> &function() { return func_p; }
+  const map<std::string, ExprOperator> &function() const { return func_p; }
   // </group>
   // Print an operator map
-  void print(ostream &os, const map<String, FuncExprData::ExprOperator> &m) const;
+  void print(ostream &os, const map<std::string, FuncExprData::ExprOperator> &m) const;
   // Print an operation
   void print(ostream &os, const FuncExprData::ExprOperator &pos) const;
 
  private:
   // # Data
   //  Unary operators of 2 characters
-  map<String, ExprOperator> una2_p;
+  map<std::string, ExprOperator> una2_p;
   // Unary operators of 1 character
-  map<String, ExprOperator> una1_p;
+  map<std::string, ExprOperator> una1_p;
   // Binary operators of 2 characters
-  map<String, ExprOperator> bin2_p;
+  map<std::string, ExprOperator> bin2_p;
   // Binary operators of 1 character
-  map<String, ExprOperator> bin1_p;
+  map<std::string, ExprOperator> bin1_p;
   // Special operators
-  map<String, ExprOperator> spop_p;
+  map<std::string, ExprOperator> spop_p;
   // Function names
-  map<String, ExprOperator> func_p;
+  map<std::string, ExprOperator> func_p;
   // All operators
   map<opTypes, ExprOperator> allop_p;
 };

@@ -36,6 +36,8 @@
 #include <casacore/images/Images/ImageUtilities.h>
 #include <casacore/images/Images/HDF5Image.h>
 
+#include <string>
+
 using namespace casacore;
 
 int main(int argc, const char* argv[]) {
@@ -49,13 +51,13 @@ int main(int argc, const char* argv[]) {
                   "Block<Int>");
     inputs.readArguments(argc, argv);
 
-    const String in = inputs.getString("in");
+    const std::string in = inputs.getString("in");
     if (in.empty()) {
       cout << "Please specify input image name" << endl;
       exit(1);
     }
 
-    String out = inputs.getString("out");
+    std::string out = inputs.getString("out");
     if (out.empty()) {
       out = "sliced_" + in;
     }
@@ -97,7 +99,7 @@ int main(int argc, const char* argv[]) {
     SubImage<float> subim(*pImage, slice);
 
     if (outisfits) {
-      String errMsg;
+      std::string errMsg;
       ImageFITSConverter::ImageToFITS(errMsg, subim, out, 128, false, false);
     } else {
       ImageInterface<float>* pim = nullptr;

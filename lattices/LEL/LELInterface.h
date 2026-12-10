@@ -33,6 +33,7 @@
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/IO/FileLocker.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -180,7 +181,7 @@ class LELInterface {
   const LELAttribute& getAttribute() const { return attr_p; }
 
   // Get class name
-  virtual String className() const = 0;
+  virtual std::string className() const = 0;
 
   // If the given expression is a valid scalar, replace it by its result.
   // It returns false if the expression is no scalar or if the expression

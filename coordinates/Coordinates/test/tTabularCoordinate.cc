@@ -38,13 +38,15 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/namespace.h>
 
-TabularCoordinate makeLinearCoordinate(String& axisName, String& axisUnit, double& crval,
+#include <string>
+
+TabularCoordinate makeLinearCoordinate(std::string& axisName, std::string& axisUnit, double& crval,
                                        double& crpix, double& cdelt);
 
-TabularCoordinate makeNonLinearCoordinate(String& axisName, String& axisUnit,
+TabularCoordinate makeNonLinearCoordinate(std::string& axisName, std::string& axisUnit,
                                           Vector<double>& pixelValues, Vector<double>& worldValues);
 
-void doit(TabularCoordinate& lc, const String& axisName, const String& axisUnit);
+void doit(TabularCoordinate& lc, const std::string& axisName, const std::string& axisUnit);
 
 void doitLinear(const double refVal, const double refPix, const double incr, const double linTrans,
                 TabularCoordinate& lc);
@@ -54,7 +56,7 @@ void doitNonLinear(const Vector<double>& pixelValues, const Vector<double>& worl
 
 int main() {
   try {
-    String axisName, axisUnit;
+    std::string axisName, axisUnit;
     double crpix, crval, cdelt;
     Matrix<double> xform;
     Vector<double> pixelValues;
@@ -92,8 +94,8 @@ int main() {
       double crval = 100.0;
       double crpix = 1.0;
       double cdelt = 1.2;
-      String name("length");
-      String unit("m");
+      std::string name("length");
+      std::string unit("m");
       //
       TabularCoordinate tc1(crval, cdelt, crpix, unit, name);
       //
@@ -102,7 +104,7 @@ int main() {
       TabularCoordinate tc2(crval2, cdelt2, crpix, name);
       //
       if (!tc1.near(tc2)) {
-        throw(AipsError(String("Quantum interface (1) constructor failed consistency test")));
+        throw(AipsError(std::string("Quantum interface (1) constructor failed consistency test")));
       }
     }
 
@@ -115,8 +117,8 @@ int main() {
       world(0) = 10.0;
       world(1) = 30.0;
       world(2) = 60.0;
-      String name("length");
-      String unit("m");
+      std::string name("length");
+      std::string unit("m");
       //
       TabularCoordinate tc1(pixel, world, unit, name);
       //
@@ -124,7 +126,7 @@ int main() {
       TabularCoordinate tc2(pixel, world2, name);
       //
       if (!tc1.near(tc2)) {
-        throw(AipsError(String("Quantum interface (2) constructor failed consistency test")));
+        throw(AipsError(std::string("Quantum interface (2) constructor failed consistency test")));
       }
     }
 
@@ -156,7 +158,7 @@ int main() {
   return (0);
 }
 
-TabularCoordinate makeLinearCoordinate(String& axisName, String& axisUnit, double& crval,
+TabularCoordinate makeLinearCoordinate(std::string& axisName, std::string& axisUnit, double& crval,
                                        double& crpix, double& cdelt) {
   crval = 10.12;
   crpix = -128.32;
@@ -166,7 +168,7 @@ TabularCoordinate makeLinearCoordinate(String& axisName, String& axisUnit, doubl
   return TabularCoordinate(crval, cdelt, crpix, axisUnit, axisName);
 }
 
-TabularCoordinate makeNonLinearCoordinate(String& axisName, String& axisUnit,
+TabularCoordinate makeNonLinearCoordinate(std::string& axisName, std::string& axisUnit,
                                           Vector<double>& pixelValues,
                                           Vector<double>& worldValues) {
   pixelValues.resize(5);
@@ -185,7 +187,7 @@ TabularCoordinate makeNonLinearCoordinate(String& axisName, String& axisUnit,
   return TabularCoordinate(pixelValues, worldValues, axisUnit, axisName);
 }
 
-void doit(TabularCoordinate& lc, const String& axisName, const String& axisUnit) {
+void doit(TabularCoordinate& lc, const std::string& axisName, const std::string& axisUnit) {
   // Test copy constructor
 
   {
@@ -222,27 +224,27 @@ void doit(TabularCoordinate& lc, const String& axisName, const String& axisUnit)
     throw(AipsError("Failed nWorldAxes test"));
   }
   //
-  Vector<String> names(1);
+  Vector<std::string> names(1);
   names(0) = axisName;
   if (!allEQ(names, lc.worldAxisNames())) {
     throw(AipsError("Failed world axis name recovery test"));
   }
   names(0) = "Horsies";
   if (!lc.setWorldAxisNames(names)) {
-    throw(AipsError(String("Failed to set world axis name because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set world axis name because") + lc.errorMessage()));
   }
   if (!allEQ(names, lc.worldAxisNames())) {
     throw(AipsError("Failed axis name set/recovery test"));
   }
   //
-  Vector<String> units(1);
+  Vector<std::string> units(1);
   units(0) = axisUnit;
   if (!allEQ(units, lc.worldAxisUnits())) {
     throw(AipsError("Failed world axis units recovery test"));
   }
   units(0) = "m";
   if (!lc.setWorldAxisUnits(units)) {
-    throw(AipsError(String("Failed to set world axis units because ") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set world axis units because ") + lc.errorMessage()));
   }
   if (!allEQ(units, lc.worldAxisUnits())) {
     throw(AipsError("Failed world axis units set/recovery test"));
@@ -260,11 +262,11 @@ void doit(TabularCoordinate& lc, const String& axisName, const String& axisUnit)
     throw(AipsError("Failed getPrecision test 2"));
   }
   //
-  String unit;
+  std::string unit;
   double val = 20.12345;
   Quantum<double> valq(val, Unit(units(0)));
-  String str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
-  String str2 = lc.formatQuantity(unit, Coordinate::FIXED, valq, 0, true, true, 4);
+  std::string str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
+  std::string str2 = lc.formatQuantity(unit, Coordinate::FIXED, valq, 0, true, true, 4);
   if (str != "20.1234" || str2 != "20.1234") {
     throw(AipsError("Failed format test 1"));
   }
@@ -325,7 +327,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   //
   crval(0) = 111.1;
   if (!lc.setReferenceValue(crval)) {
-    throw(AipsError(String("Failed to set reference value because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set reference value because") + lc.errorMessage()));
   }
   if (!allEQ(crval, lc.referenceValue())) {
     throw(AipsError("Failed reference value set/recovery test"));
@@ -333,7 +335,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   //
   cdelt(0) = -10.3;
   if (!lc.setIncrement(cdelt)) {
-    throw(AipsError(String("Failed to set increment because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set increment because") + lc.errorMessage()));
   }
   if (!allEQ(cdelt, lc.increment())) {
     throw(AipsError("Failed increment set/recovery test"));
@@ -341,7 +343,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   //
   crpix(0) = 23.0;
   if (!lc.setReferencePixel(crpix)) {
-    throw(AipsError(String("Failed to set reference pixel because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set reference pixel because") + lc.errorMessage()));
   }
   if (!allEQ(crpix, lc.referencePixel())) {
     throw(AipsError("Failed reference pixel set/recovery test"));
@@ -349,7 +351,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   //
   xform.diagonal() = -2.0;
   if (!lc.setLinearTransform(xform)) {
-    throw(AipsError(String("Failed to set linear transform because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set linear transform because") + lc.errorMessage()));
   }
   if (!allEQ(xform, lc.linearTransform())) {
     throw(AipsError("Failed linear transform set/recovery test"));
@@ -360,7 +362,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   Vector<double> pixel(1), world2(1), world;
   pixel(0) = 12.2;
   if (!lc.toWorld(world, pixel)) {
-    throw(AipsError(String("toWorld conversion failed because ") + lc.errorMessage()));
+    throw(AipsError(std::string("toWorld conversion failed because ") + lc.errorMessage()));
   }
   //
   // Compute expected values.
@@ -373,7 +375,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   //
   Vector<double> pixel2;
   if (!lc.toPixel(pixel2, world)) {
-    throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+    throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
   }
   if (!allNear(pixel2, pixel, 1e-6)) {
     throw(AipsError("Coordinate conversion reflection failed"));
@@ -392,15 +394,15 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
     {
       Coordinate* pC = lc.makeFourierCoordinate(axes, shape);
       //
-      Vector<String> units2 = pC->worldAxisUnits();
-      Vector<String> names2 = pC->worldAxisNames();
+      Vector<std::string> units2 = pC->worldAxisUnits();
+      Vector<std::string> names2 = pC->worldAxisNames();
       Vector<double> crval2 = pC->referenceValue();
       Vector<double> crpix2 = pC->referencePixel();
-      String tt = String("1/") + lc.worldAxisUnits()(0);
+      std::string tt = std::string("1/") + lc.worldAxisUnits()(0);
       if (units2(0) != tt) {
         throw(AipsError("makeFourierCoordinate (1) failed units test"));
       }
-      tt = String("Inverse(") + lc.worldAxisNames()(0) + String(")");
+      tt = std::string("Inverse(") + lc.worldAxisNames()(0) + std::string(")");
       if (names2(0) != tt) {
         throw(AipsError("makeFourierCoordinate (1) failed names test"));
       }
@@ -447,7 +449,7 @@ void doitNonLinear(const Vector<double>& pixelValues, const Vector<double>& worl
   //
   crval(0) = 111.1;
   if (!lc.setReferenceValue(crval)) {
-    throw(AipsError(String("Failed to set reference value because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set reference value because") + lc.errorMessage()));
   }
   if (!allEQ(crval, lc.referenceValue())) {
     throw(AipsError("Failed reference value set/recovery test"));
@@ -455,7 +457,7 @@ void doitNonLinear(const Vector<double>& pixelValues, const Vector<double>& worl
   //
   cdelt(0) = -10.3;
   if (!lc.setIncrement(cdelt)) {
-    throw(AipsError(String("Failed to set increment because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set increment because") + lc.errorMessage()));
   }
   if (!allEQ(cdelt, lc.increment())) {
     throw(AipsError("Failed increment set/recovery test"));
@@ -463,7 +465,7 @@ void doitNonLinear(const Vector<double>& pixelValues, const Vector<double>& worl
   //
   crpix(0) = 23.0;
   if (!lc.setReferencePixel(crpix)) {
-    throw(AipsError(String("Failed to set reference pixel because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set reference pixel because") + lc.errorMessage()));
   }
   if (!allEQ(crpix, lc.referencePixel())) {
     throw(AipsError("Failed reference pixel set/recovery test"));
@@ -471,7 +473,7 @@ void doitNonLinear(const Vector<double>& pixelValues, const Vector<double>& worl
   //
   xform.diagonal() = -2.0;
   if (!lc.setLinearTransform(xform)) {
-    throw(AipsError(String("Failed to set Tabular transform because") + lc.errorMessage()));
+    throw(AipsError(std::string("Failed to set Tabular transform because") + lc.errorMessage()));
   }
   if (!allEQ(xform, lc.linearTransform())) {
     throw(AipsError("Failed Tabular transform set/recovery test"));
@@ -482,10 +484,10 @@ void doitNonLinear(const Vector<double>& pixelValues, const Vector<double>& worl
   Vector<double> pixel(1), world, pixel2;
   pixel(0) = 123.123;
   if (!lc.toWorld(world, pixel)) {
-    throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+    throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
   }
   if (!lc.toPixel(pixel2, world)) {
-    throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+    throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
   }
   if (!allNear(pixel2, pixel, 1e-6)) {
     throw(AipsError("Coordinate conversion reflection failed"));

@@ -108,8 +108,6 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //    <linkto class=Sequence>Sequence</linkto>.
 //    One example is <linkto class=uIntSequence>uIntSequence</linkto>,
 //    provided for general use.
-//   <li> <linkto class=String>Strings</linkto>.
-//    for the C++ preprocessor
 //  </ul>
 // </ul>
 //

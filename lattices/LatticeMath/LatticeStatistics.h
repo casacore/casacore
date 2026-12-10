@@ -48,6 +48,7 @@
 
 #include <vector>
 #include <list>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -92,7 +93,7 @@ class IPosition;
 //
 // This class inherits from  <linkto class="LatticeStatsBase">LatticeStatsBase</linkto>
 // This base class provides an <src>enum</src> defining allowed statistics types and a
-// helper function to convert between a <src>String</src> and a
+// helper function to convert between a <src>std::string</src> and a
 // <src>Vector<Int></src> describing  the desired statistics to plot.
 // An example is shown below.
 //
@@ -272,10 +273,10 @@ class LatticeStatistics : public LatticeStatsBase {
 
   bool display();
 
-  bool getLayerStats(String& stats, double area, int zAxis = -1, int zLayer = -1, int hAxis = -1,
+  bool getLayerStats(std::string& stats, double area, int zAxis = -1, int zLayer = -1, int hAxis = -1,
                      int hLayer = -1);
 
-  typedef std::pair<String, String> stat_element;
+  typedef std::pair<std::string, std::string> stat_element;
   typedef std::list<stat_element> stat_list;
   bool getLayerStats(stat_list& stats, double area, int zAxis = -1, int zLayer = -1, int hAxis = -1,
                      int hLayer = -1);
@@ -331,7 +332,7 @@ class LatticeStatistics : public LatticeStatsBase {
   bool getFullMinMax(T& dataMin, T& dataMax);
 
   // Recover last error message
-  String errorMessage() const { return error_p; };
+  std::string errorMessage() const { return error_p; };
 
   // Set a new MaskedLattice object.  A return value of <src>false</src> indicates the
   // lattice had an invalid type or that the internal state of the class is bad.
@@ -404,7 +405,7 @@ class LatticeStatistics : public LatticeStatsBase {
   void forceAllowCodeDecideWhichAlgortihmToUse();
 
   // get number of iterations associated with Chauvenet criterion algorithm
-  std::map<String, unsigned int> getChauvenetNiter() const { return _chauvIters; }
+  std::map<std::string, unsigned int> getChauvenetNiter() const { return _chauvIters; }
 
   // should quantile-like stats (median, quartiles, medabsdevmed) be computed?
   // When the stats framework is used, It is better to set this before computing
@@ -426,7 +427,7 @@ class LatticeStatistics : public LatticeStatsBase {
   bool doRobust_p;
   bool doList_p;
   IPosition minPos_p, maxPos_p, blcParent_p;
-  String error_p;
+  std::string error_p;
   //
   // Virtual Functions.  See implementation to figure it all out !
 
@@ -511,7 +512,7 @@ class LatticeStatistics : public LatticeStatsBase {
   bool doneFullMinMax_p;
 
   StatisticsAlgorithmFactory<AccumType, const T*, const bool*> _saf;
-  std::map<String, unsigned int> _chauvIters;
+  std::map<std::string, unsigned int> _chauvIters;
 
   double _aOld, _bOld, _aNew, _bNew;
 

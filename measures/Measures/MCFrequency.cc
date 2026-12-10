@@ -31,6 +31,8 @@
 #include <casacore/measures/Measures/Aberration.h>
 #include <casacore/measures/Measures/MeasTable.h>
 
+#include <string>
+
 namespace {
 inline void updatePosition(double const angle0, double const angle1, casacore::MVPosition &pos) {
   if (angle1 == 0) {
@@ -362,7 +364,7 @@ void MCFrequency::doConvert(MVFrequency &in, MRBase &inref, MRBase &outref,
   }  // for
 }
 
-String MCFrequency::showState() {
+std::string MCFrequency::showState() {
   std::call_once(theirInitOnceFlag, doFillState);
   return MCBase::showState(MCFrequency::FromTo_p[0], MFrequency::N_Types, MCFrequency::N_Routes,
                            MCFrequency::ToRef_p);

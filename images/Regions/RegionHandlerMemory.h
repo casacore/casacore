@@ -31,6 +31,7 @@
 #include <casacore/images/Regions/RegionHandler.h>
 #include <casacore/casa/BasicSL/String.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -101,11 +102,11 @@ class RegionHandlerMemory : public RegionHandler {
 
   // Set the default mask to the mask with the given name.
   // If the given maskName is the empty string, the default mask is unset.
-  virtual void setDefaultMask(const String& maskName);
+  virtual void setDefaultMask(const std::string& maskName);
 
   // Get the name of the default mask.
   // An empty string is returned if no default mask.
-  virtual String getDefaultMask() const;
+  virtual std::string getDefaultMask() const;
 
   // Define a region.
   // The group type determines if it is kept as a region or a mask.
@@ -113,17 +114,17 @@ class RegionHandlerMemory : public RegionHandler {
   // already exists in the "regions" or "masks" group.
   // Otherwise the region will be removed first.
   // <br>It always returns a true status.
-  virtual bool defineRegion(const String& name, const ImageRegion& region, RegionHandler::GroupType,
+  virtual bool defineRegion(const std::string& name, const ImageRegion& region, RegionHandler::GroupType,
                             bool overwrite = false);
 
   // Is there a region with the given name?
-  virtual bool hasRegion(const String& name, RegionHandler::GroupType = RegionHandler::Any) const;
+  virtual bool hasRegion(const std::string& name, RegionHandler::GroupType = RegionHandler::Any) const;
 
   // Get a region with the given name from the given group.
   // A zero pointer is returned if the region does not exist.
   // The caller has to delete the <src>ImageRegion</src> object created.
   // <br>No exception is thrown if the region does not exist.
-  virtual ImageRegion* getRegion(const String& name, RegionHandler::GroupType = Any,
+  virtual ImageRegion* getRegion(const std::string& name, RegionHandler::GroupType = Any,
                                  bool throwIfUnknown = true) const;
 
   // Rename a region.
@@ -132,41 +133,41 @@ class RegionHandlerMemory : public RegionHandler {
   // The region name is looked up in the given group(s).
   // <br>An exception is thrown if the old region name does not exist.
   // <br>It always returns a true status.
-  virtual bool renameRegion(const String& newName, const String& oldName,
+  virtual bool renameRegion(const std::string& newName, const std::string& oldName,
                             RegionHandler::GroupType = Any, bool overwrite = false);
 
   // Remove a region from the given group.
   // <br>Optionally an exception is thrown if the region does not exist.
   // <br>It always returns a true status.
-  virtual bool removeRegion(const String& name, RegionHandler::GroupType = Any,
+  virtual bool removeRegion(const std::string& name, RegionHandler::GroupType = Any,
                             bool throwIfUnknown = true);
 
   // Get the names of all regions/masks.
-  virtual Vector<String> regionNames(RegionHandler::GroupType = Any) const;
+  virtual Vector<std::string> regionNames(RegionHandler::GroupType = Any) const;
 
   // Make a mask (an LCMask) for a temporary lattice (a TempImage).
   // It creates it with the shape and tile shape of the lattice.
-  virtual ImageRegion makeMask(const LatticeBase& lattice, const String& name);
+  virtual ImageRegion makeMask(const LatticeBase& lattice, const std::string& name);
 
  private:
   // Find group number of the region group to which a region belongs
   // (i.e. the field number of the "regions" or "masks" field).
   // -1 is returned if the region does not exist.
   // <br>Optionally an exception is thrown if the region does not exist.
-  int findRegionGroup(const String& regionName, RegionHandler::GroupType = Any,
+  int findRegionGroup(const std::string& regionName, RegionHandler::GroupType = Any,
                       bool throwIfUnknown = true) const;
 
   // Find a region..
   // It is used by getRegion (which makes a clone of the object).
   // A zero pointer is returned if the region does not exist.
-  virtual ImageRegion* findRegion(const String& name, RegionHandler::GroupType = Any,
+  virtual ImageRegion* findRegion(const std::string& name, RegionHandler::GroupType = Any,
                                   bool throwIfUnknown = true) const;
 
   // Remove all regions from the maps.
   void clear();
 
-  String itsDefaultName;
-  std::map<String, void*> itsMaps[2];
+  std::string itsDefaultName;
+  std::map<std::string, void*> itsMaps[2];
 };
 
 }  // namespace casacore

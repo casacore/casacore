@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/UnitVal.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -218,15 +220,15 @@ class Unit {
   // Get the unit value
   const UnitVal &getValue() const;
   // Get the unit name
-  const String &getName() const;
+  const std::string &getName() const;
   // Set the unit value
   void setValue(const UnitVal &in);
   // Set the unit name
-  void setName(const String &in);
+  void setName(const std::string &in);
 
  private:
   // # Data
-  String uName;
+  std::string uName;
   UnitVal uVal;
 
   // # Member functions

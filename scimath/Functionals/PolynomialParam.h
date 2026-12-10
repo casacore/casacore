@@ -33,6 +33,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/scimath/Functionals/Function1D.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>  Parameter handling for one-dimensional polynomials
@@ -125,8 +127,8 @@ class PolynomialParam : public Function1D<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("polynomial");
+  virtual const std::string &name() const {
+    static std::string x("polynomial");
     return x;
   }
 

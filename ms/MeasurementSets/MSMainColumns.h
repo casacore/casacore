@@ -38,10 +38,11 @@
 #include <casacore/measures/TableMeasures/ScalarQuantColumn.h>
 #include <casacore/measures/TableMeasures/ArrayQuantColumn.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class MeasurementSet;
-class String;
 
 // <summary>
 // A class for easy access to MeasurementSet main table columns
@@ -228,7 +229,7 @@ class MSMainColumns {
   rownr_t nrow() const { return antenna1_p.nrow(); }
 
   // Returns the category labels for the FLAG_CATEGORY column.
-  Vector<String> flagCategories() const;
+  Vector<std::string> flagCategories() const;
 
   // set the epoch type for the TIME and TIME_CENTROID columns.
   // <note role=tip>
@@ -250,7 +251,7 @@ class MSMainColumns {
   // keyword of the FLAG_CATEGORY column). Throws an exception, when compiled
   // in Debug mode, if the length of the supplied Vector is not the same as the
   // length of the third dimension of the FLAG_CATEGORY column.
-  void setFlagCategories(const Vector<String>& categories);
+  void setFlagCategories(const Vector<std::string>& categories);
 
  protected:
   // # default constructor creates a object that is not usable. Use the attach

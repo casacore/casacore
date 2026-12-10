@@ -32,6 +32,8 @@
 #include <casacore/casa/HDF5/HDF5DataType.h>
 #include <casacore/casa/Containers/Record.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -77,17 +79,17 @@ class HDF5Record {
   // Read a record from the attributes of the given group.
   // Nested records are read back correctly.
   // An empty record is returned if the group does not exist.
-  static Record readRecord(const HDF5Object& parentHid, const String& groupName);
+  static Record readRecord(const HDF5Object& parentHid, const std::string& groupName);
 
   // Write the record as attributes of a group of the given parent.
   // Nested records are written as nested groups.
   // The group is deleted first if it already exists.
-  static void writeRecord(const HDF5Object& parentHid, const String& recordName,
+  static void writeRecord(const HDF5Object& parentHid, const std::string& recordName,
                           const RecordInterface& rec);
 
   // Remove the record (i.e. group) from the given parent.
   // Nothing is done if the record does not exist.
-  static void remove(const HDF5Object& parentHid, const String& recordName);
+  static void remove(const HDF5Object& parentHid, const std::string& recordName);
 
   // Read the (possibly nested) record values from the given group hid.
   static Record doReadRecord(hid_t parentHid);
@@ -97,25 +99,25 @@ class HDF5Record {
 
  private:
   // Read a scalar value and add it to the record.
-  static void readScalar(hid_t attrId, hid_t dtid, const String& name, RecordInterface& rec);
+  static void readScalar(hid_t attrId, hid_t dtid, const std::string& name, RecordInterface& rec);
 
   // Read an array value and add it to the record.
-  static void readArray(hid_t attrId, hid_t dtid, const IPosition&, const String& name,
+  static void readArray(hid_t attrId, hid_t dtid, const IPosition&, const std::string& name,
                         RecordInterface& rec);
 
   // Read a scalar string from an attribute and add it to the record.
-  static void readScaString(hid_t attrId, int sz, const String& name, RecordInterface& rec);
+  static void readScaString(hid_t attrId, int sz, const std::string& name, RecordInterface& rec);
 
   // Read a array of strings from an atrribute and add it to the record.
-  static void readArrString(hid_t attrId, const IPosition&, const String& name,
+  static void readArrString(hid_t attrId, const IPosition&, const std::string& name,
                             RecordInterface& rec);
 
   // Read a field containing an empty array.
-  static void readEmptyArray(hid_t attrId, const String& name, RecordInterface& rec);
+  static void readEmptyArray(hid_t attrId, const std::string& name, RecordInterface& rec);
 
   // Read a field containing a scalar of fixed length.
   template <typename T>
-  static void readSca(hid_t attrId, const String& name, RecordInterface& rec) {
+  static void readSca(hid_t attrId, const std::string& name, RecordInterface& rec) {
     T value;
     HDF5DataType dtype((T*)nullptr);
     read(attrId, &value, dtype);
@@ -124,7 +126,7 @@ class HDF5Record {
 
   // Read a field containing an array of fixed length elements.
   template <typename T>
-  static void readArr(hid_t attrId, const IPosition& shape, const String& name,
+  static void readArr(hid_t attrId, const IPosition& shape, const std::string& name,
                       RecordInterface& rec) {
     Array<T> value(shape);
     HDF5DataType dtype((T*)nullptr);
@@ -136,29 +138,29 @@ class HDF5Record {
   static void read(hid_t attrId, void* value, const HDF5DataType& dtype);
 
   // Write a fixed length scalar value as attribute.
-  static void writeScalar(hid_t parentHid, const String& name, const void* value,
+  static void writeScalar(hid_t parentHid, const std::string& name, const void* value,
                           const HDF5DataType& dtype);
 
   // Write an array of fixed length values as attribute.
-  static void writeArray(hid_t parentHid, const String& name, const void* value,
+  static void writeArray(hid_t parentHid, const std::string& name, const void* value,
                          const IPosition& shape, const HDF5DataType& dtype);
 
   // Write a scalar string as attribute.
   // HDF5 cannot handle empty strings, so for empty strings a special
   // value is written.
-  static void writeScaString(hid_t parentHid, const String& name, const String& value);
+  static void writeScaString(hid_t parentHid, const std::string& name, const std::string& value);
 
   // Write an array of strings as attribute.
   // HDF5 cannot handle empty strings, so for empty strings a special
   // value is written.
-  static void writeArrString(hid_t parentHid, const String& name, const Array<String>& value);
+  static void writeArrString(hid_t parentHid, const std::string& name, const Array<std::string>& value);
 
   // Write a field containing an empty array.
-  static void writeEmptyArray(hid_t groupHid, const String& name, int rank, DataType dtype);
+  static void writeEmptyArray(hid_t groupHid, const std::string& name, int rank, DataType dtype);
 
   // Write a field containing a fixed length scalar value.
   template <typename T>
-  static void writeSca(hid_t parentHid, const String& name, const RecordInterface& rec, int i) {
+  static void writeSca(hid_t parentHid, const std::string& name, const RecordInterface& rec, int i) {
     T value;
     rec.get(i, value);
     HDF5DataType dtype((T*)nullptr);
@@ -167,7 +169,7 @@ class HDF5Record {
 
   // Write a field containing an array of fixed length elements.
   template <typename T>
-  static void writeArr(hid_t parentHid, const String& name, const RecordInterface& rec, int i) {
+  static void writeArr(hid_t parentHid, const std::string& name, const RecordInterface& rec, int i) {
     Array<T> value;
     rec.get(i, value);
     HDF5DataType dtype((T*)nullptr);

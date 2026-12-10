@@ -34,6 +34,8 @@
 #include <casacore/ms/MSSel/MSPolIndex.h>
 #include <casacore/ms/MSSel/MSDataDescIndex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -101,7 +103,7 @@ class MSPolnParse : public MSParse {
     ddIDList_p.resize(0);
   }
   void cleanup() { /*if (node_p) delete node_p;node_p=0x0;*/ }
-  int theParser(const String& command);
+  int theParser(const std::string& command);
   // Vector<Int>& selectedDDIDs,
   // Matrix<Int>& selectedSpwPolnMap);
   std::map<int, Vector<int>> selectedPolnMap() { return polMap_p; }
@@ -115,12 +117,12 @@ class MSPolnParse : public MSParse {
   Vector<int> matchPolIDsToPolTableRow(const Vector<int>& polIds,
                                        std::map<int, Vector<int>>& polIndexMap,
                                        Vector<int>& polIndices, bool addToMap = false);
-  Vector<int> getPolnIDs(const String& polSpec, Vector<int>& polIndices);
+  Vector<int> getPolnIDs(const std::string& polSpec, Vector<int>& polIndices);
   Vector<int> getPolnIndices(const int& polnID, const Vector<int>& polnIDList);
   //
   // These are the versions used in the code.
-  Vector<int> getPolnIDsV2(const String& polSpec, Vector<int>& polTypes);
-  Vector<int> getMapToDDIDsV2(const String& polExpr, const Vector<int>& spwIDs,
+  Vector<int> getPolnIDsV2(const std::string& polSpec, Vector<int>& polTypes);
+  Vector<int> getMapToDDIDsV2(const std::string& polExpr, const Vector<int>& spwIDs,
                               Vector<int>& polnIDs, Vector<int>& polnIndices);
   TableExprNode node_p;
   Vector<int> ddIDList_p;

@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Matrix.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -72,7 +74,7 @@ class StringDistance {
   // Construct from the source string and maximum distance.
   // If the maximum distance is negative, it defaults to 1+strlength/3.
   // Note that maximum distance 0 means that the strings must match exactly.
-  explicit StringDistance(const String& source, int maxDistance = -1, bool countSwaps = true,
+  explicit StringDistance(const std::string& source, int maxDistance = -1, bool countSwaps = true,
                           bool ignoreBlanks = true, bool caseInsensitive = false);
 
   // Get data members.
@@ -83,28 +85,28 @@ class StringDistance {
   // </group>
 
   // Test if the given target string is within the maximum distance.
-  bool match(const String& target) const;
+  bool match(const std::string& target) const;
 
   // Calculate the distance from the string to the string given in the constructor.
   // If the length of target exceeds source length + maxDistance,
   // the difference in lengths is returned.
-  int distance(const String& target) const;
+  int distance(const std::string& target) const;
 
   // Calculate the distance between the two strings.
   // This is slower than the <src>distance</src> member function, because
   // it has to allocate the underlying Matrix for each invocation.
-  static int distance(const String& source, const String& target, bool countSwaps = true);
+  static int distance(const std::string& source, const std::string& target, bool countSwaps = true);
 
   // Remove blanks from the given string.
-  static String removeBlanks(const String& source);
+  static std::string removeBlanks(const std::string& source);
 
  private:
   // Calculate the distance.
-  static int doDistance(const String& source, const String& target, bool countSwaps,
+  static int doDistance(const std::string& source, const std::string& target, bool countSwaps,
                         Matrix<int>& matrix);
 
  private:
-  String itsSource;
+  std::string itsSource;
   mutable Matrix<int> itsMatrix;
   int itsMaxDistance;
   bool itsCountSwaps;

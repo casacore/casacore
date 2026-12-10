@@ -37,11 +37,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSState::MSState() : hasBeenDestroyed_p(true) {}
 
-MSState::MSState(const String &tableName, TableOption option)
+MSState::MSState(const std::string &tableName, TableOption option)
     : MSTable<MSStateEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -50,7 +52,7 @@ MSState::MSState(const String &tableName, TableOption option)
                   "table is not a valid MSState"));
 }
 
-MSState::MSState(const String &tableName, const String &tableDescName, TableOption option)
+MSState::MSState(const std::string &tableName, const std::string &tableDescName, TableOption option)
     : MSTable<MSStateEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -138,8 +140,8 @@ MSTableMaps MSState::initMaps() {
   return maps;
 }
 
-MSState MSState::referenceCopy(const String &newTableName,
-                               const Block<String> &writableColumns) const {
+MSState MSState::referenceCopy(const std::string &newTableName,
+                               const Block<std::string> &writableColumns) const {
   return MSState(MSTable<MSStateEnums>::referenceCopy(newTableName, writableColumns));
 }
 

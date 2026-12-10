@@ -31,6 +31,8 @@
 #include <casacore/casa/IO/ByteIO.h>
 #include <casacore/casa/IO/MultiFileBase.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -76,7 +78,7 @@ class MFFileIO : public ByteIO {
   // Open or create a virtual file with the given name. Note that only the
   // basename of the file name is actually used.
   // It is created in the given MultiFileBase.
-  MFFileIO(const std::shared_ptr<MultiFileBase>&, const String& name,
+  MFFileIO(const std::shared_ptr<MultiFileBase>&, const std::string& name,
            ByteIO::OpenOption = ByteIO::Old);
 
   // The destructor flushes and closes the file.
@@ -117,7 +119,7 @@ class MFFileIO : public ByteIO {
   bool isSeekable() const override;
 
   // Get the file name of the file attached.
-  String fileName() const override;
+  std::string fileName() const override;
 
   // Fsync the file (i.e. force the data to be physically written).
   void fsync() override;
@@ -136,7 +138,7 @@ class MFFileIO : public ByteIO {
   // # Data members
   std::shared_ptr<MultiFileBase> itsFile;
   int64_t itsPosition;
-  String itsName;
+  std::string itsName;
   int itsId;
   bool itsIsWritable;
 };

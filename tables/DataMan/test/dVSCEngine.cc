@@ -36,12 +36,14 @@ int main() { return 0; }
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 VSCExampleVSCEngine::VSCExampleVSCEngine() {}
 
-VSCExampleVSCEngine::VSCExampleVSCEngine(const String& sourceColumnName,
-                                         const String& xTargetColumnName,
-                                         const String& yTargetColumnName,
-                                         const String& zTargetColumnName)
+VSCExampleVSCEngine::VSCExampleVSCEngine(const std::string& sourceColumnName,
+                                         const std::string& xTargetColumnName,
+                                         const std::string& yTargetColumnName,
+                                         const std::string& zTargetColumnName)
     : VSCEngine<VSCExample>(sourceColumnName),
       xTargetName_p(xTargetColumnName),
       yTargetName_p(yTargetColumnName),
@@ -96,7 +98,7 @@ void VSCExampleVSCEngine::put(rownr_t rownr, const VSCExample& value) {
   colz.put(rownr, value.z());
 }
 
-DataManager* VSCExampleVSCEngine::makeObject(const String&, const Record&) {
+DataManager* VSCExampleVSCEngine::makeObject(const std::string&, const Record&) {
   DataManager* dmPtr = new VSCExampleVSCEngine();
   if (dmPtr == nullptr) {
     throw(AllocError("VSCExampleVSCEngine::makeObject()", 1));
@@ -147,7 +149,7 @@ template void objset<VSCExample>(VSCExample*, VSCExample, unsigned int, unsigned
 template void objmove<VSCExample>(VSCExample*, VSCExample const*, unsigned int);
 template class std::shared_ptr<Block<VSCExample>>;
 template class PtrRep<Block<VSCExample>>;
-template String valDataTypeId(VSCExample const*);
+template std::string valDataTypeId(VSCExample const*);
 
 }  // namespace casacore
 #endif

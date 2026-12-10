@@ -34,6 +34,8 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // # Forward Declarations
 namespace casacore {
 class TableRecord;
@@ -65,7 +67,7 @@ class RetypedArrayEx1 {
  public:
   RetypedArrayEx1() : x_p(0), y_p(0) {}
   RetypedArrayEx1(float x, float y) : x_p(x), y_p(y) {}
-  static String dataTypeId() { return "RetypedArrayEx1"; }
+  static std::string dataTypeId() { return "RetypedArrayEx1"; }
   static IPosition shape() { return IPosition(1, 2); }
 
   static void* newCopyInfo(const TableRecord&, const IPosition&);
@@ -106,7 +108,7 @@ class RetypedArrayEx2 {
     V_p = that.V_p;
     return *this;
   }
-  static String dataTypeId() { return "RetypedArrayEx2"; }
+  static std::string dataTypeId() { return "RetypedArrayEx2"; }
   static IPosition shape() { return IPosition(1, 4); }
   int operator==(const RetypedArrayEx2& that) const {
     return I_p == that.I_p && Q_p == that.Q_p && U_p == that.U_p && V_p == that.V_p;

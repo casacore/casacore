@@ -34,6 +34,8 @@
 #include <casacore/measures/Measures/Measure.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -338,7 +340,7 @@ class MeasFrame {
   // Make full Comet
   void makeComet();
   // Throw reset error
-  void errorReset(const String &txt);
+  void errorReset(const std::string &txt);
 };
 
 // # Global functions

@@ -32,6 +32,8 @@
 #include <casacore/scimath/Functionals/Function.h>
 #include <casacore/scimath/Mathematics/AutoDiff.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary> Parameter handling for 3 dimensional Gaussian class
@@ -188,8 +190,8 @@ class Gaussian3DParam : public Function<Type> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("gaussian3d");
+  virtual const std::string &name() const {
+    static std::string x("gaussian3d");
     return x;
   }
 

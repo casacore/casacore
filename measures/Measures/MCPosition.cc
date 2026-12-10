@@ -32,6 +32,8 @@
 #include <casacore/measures/Measures/MCPosition.h>
 #include <casacore/measures/Measures/MeasTable.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Statics
@@ -156,7 +158,7 @@ void MCPosition::doConvert(MVPosition &in, MRBase &inref, MRBase &outref, const 
   }  // for
 }
 
-String MCPosition::showState() {
+std::string MCPosition::showState() {
   std::call_once(theirInitOnceFlag, doFillState);
   return MCBase::showState(MCPosition::FromTo_p[0], MPosition::N_Types, MCPosition::N_Routes,
                            MCPosition::ToRef_p);

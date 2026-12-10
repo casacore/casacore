@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # This header file defines the error classes thrown by the
@@ -56,10 +58,10 @@ class MSSelectionError : public AipsError {
   // The default constructor generates the message "Table error".
   MSSelectionError(Category c = GENERAL);
   // Construct with given message.
-  void changeMessage(String& message);
-  void addMessage(String& message);
+  void changeMessage(std::string& message);
+  void addMessage(std::string& message);
   void reset() { message = ""; }
-  MSSelectionError(const String& message, Category c = GENERAL);
+  MSSelectionError(const std::string& message, Category c = GENERAL);
   ~MSSelectionError() noexcept;
   bool hasMessage;
 };
@@ -68,7 +70,7 @@ class MSSelectionError : public AipsError {
 //
 class MSSelectionNullSelection : public MSSelectionError {
  public:
-  MSSelectionNullSelection(const String& message, Category c = GENERAL);
+  MSSelectionNullSelection(const std::string& message, Category c = GENERAL);
   ~MSSelectionNullSelection() noexcept;
 };
 //
@@ -76,7 +78,7 @@ class MSSelectionNullSelection : public MSSelectionError {
 //
 class MSSelectionNullExpr : public MSSelectionError {
  public:
-  MSSelectionNullExpr(const String& message, Category c = GENERAL);
+  MSSelectionNullExpr(const std::string& message, Category c = GENERAL);
   ~MSSelectionNullExpr() noexcept;
 };
 //
@@ -84,7 +86,7 @@ class MSSelectionNullExpr : public MSSelectionError {
 //
 class MSSelectionNullTEN : public MSSelectionError {
  public:
-  MSSelectionNullTEN(const String& message, Category c = GENERAL);
+  MSSelectionNullTEN(const std::string& message, Category c = GENERAL);
   ~MSSelectionNullTEN() noexcept;
 };
 //
@@ -93,13 +95,13 @@ class MSSelectionNullTEN : public MSSelectionError {
 class MSSelectionTimeError : public MSSelectionError {
  public:
   // Add given message to string "MSSelection time error: ".
-  MSSelectionTimeError(const String& message, Category c = GENERAL);
+  MSSelectionTimeError(const std::string& message, Category c = GENERAL);
   ~MSSelectionTimeError() noexcept;
 };
 
 class MSSelectionTimeParseError : public MSSelectionTimeError {
  public:
-  MSSelectionTimeParseError(const String& message, Category c = GENERAL);
+  MSSelectionTimeParseError(const std::string& message, Category c = GENERAL);
   ~MSSelectionTimeParseError() noexcept;
 };
 //
@@ -108,7 +110,7 @@ class MSSelectionTimeParseError : public MSSelectionTimeError {
 class MSSelectionAntennaError : public MSSelectionError {
  public:
   // Add given message to string "MSSelection time error: ".
-  MSSelectionAntennaError(const String& message, Category c = GENERAL);
+  MSSelectionAntennaError(const std::string& message, Category c = GENERAL);
   ~MSSelectionAntennaError() noexcept;
 };
 //
@@ -117,7 +119,7 @@ class MSSelectionAntennaError : public MSSelectionError {
 
 class MSSelectionAntennaParseError : public MSSelectionAntennaError {
  public:
-  MSSelectionAntennaParseError(const String& message, Category c = GENERAL);
+  MSSelectionAntennaParseError(const std::string& message, Category c = GENERAL);
   ~MSSelectionAntennaParseError() noexcept;
 };
 //
@@ -126,7 +128,7 @@ class MSSelectionAntennaParseError : public MSSelectionAntennaError {
 class MSSelectionFieldError : public MSSelectionError {
  public:
   // Add given message to string "MSSelection time error: ".
-  MSSelectionFieldError(const String& message, Category c = GENERAL);
+  MSSelectionFieldError(const std::string& message, Category c = GENERAL);
   ~MSSelectionFieldError() noexcept;
 };
 
@@ -135,7 +137,7 @@ class MSSelectionFieldError : public MSSelectionError {
 //
 class MSSelectionFieldParseError : public MSSelectionFieldError {
  public:
-  MSSelectionFieldParseError(const String& message, Category c = GENERAL);
+  MSSelectionFieldParseError(const std::string& message, Category c = GENERAL);
   ~MSSelectionFieldParseError() noexcept;
 };
 //
@@ -143,7 +145,7 @@ class MSSelectionFieldParseError : public MSSelectionFieldError {
 //
 class MSSelectionFieldWarning : public MSSelectionFieldError {
  public:
-  MSSelectionFieldWarning(const String& message, Category c = GENERAL);
+  MSSelectionFieldWarning(const std::string& message, Category c = GENERAL);
   ~MSSelectionFieldWarning() noexcept;
 };
 //
@@ -152,13 +154,13 @@ class MSSelectionFieldWarning : public MSSelectionFieldError {
 class MSSelectionUvDistError : public MSSelectionError {
  public:
   // Add given message to string "MSSelection time error: ".
-  MSSelectionUvDistError(const String& message, Category c = GENERAL);
+  MSSelectionUvDistError(const std::string& message, Category c = GENERAL);
   ~MSSelectionUvDistError() noexcept;
 };
 
 class MSSelectionUvDistParseError : public MSSelectionUvDistError {
  public:
-  MSSelectionUvDistParseError(const String& message, Category c = GENERAL);
+  MSSelectionUvDistParseError(const std::string& message, Category c = GENERAL);
   ~MSSelectionUvDistParseError() noexcept;
 };
 //
@@ -167,19 +169,19 @@ class MSSelectionUvDistParseError : public MSSelectionUvDistError {
 class MSSelectionSpwError : public MSSelectionError {
  public:
   // Add given message to string "MSSelection time error: ".
-  MSSelectionSpwError(const String& message, Category c = GENERAL);
+  MSSelectionSpwError(const std::string& message, Category c = GENERAL);
   ~MSSelectionSpwError() noexcept;
 };
 
 class MSSelectionSpwParseError : public MSSelectionSpwError {
  public:
-  MSSelectionSpwParseError(const String& message, Category c = GENERAL);
+  MSSelectionSpwParseError(const std::string& message, Category c = GENERAL);
   ~MSSelectionSpwParseError() noexcept;
 };
 
 class MSSelectionSpwWarning : public MSSelectionSpwError {
  public:
-  MSSelectionSpwWarning(const String& message, Category c = GENERAL);
+  MSSelectionSpwWarning(const std::string& message, Category c = GENERAL);
   ~MSSelectionSpwWarning() noexcept;
 };
 //
@@ -188,19 +190,19 @@ class MSSelectionSpwWarning : public MSSelectionSpwError {
 class MSSelectionScanError : public MSSelectionError {
  public:
   // Add given message to string "MSSelection time error: ".
-  MSSelectionScanError(const String& message, Category c = GENERAL);
+  MSSelectionScanError(const std::string& message, Category c = GENERAL);
   ~MSSelectionScanError() noexcept;
 };
 
 class MSSelectionScanParseError : public MSSelectionScanError {
  public:
-  MSSelectionScanParseError(const String& message, Category c = GENERAL);
+  MSSelectionScanParseError(const std::string& message, Category c = GENERAL);
   ~MSSelectionScanParseError() noexcept;
 };
 
 class MSSelectionScanWarning : public MSSelectionScanError {
  public:
-  MSSelectionScanWarning(const String& message, Category c = GENERAL);
+  MSSelectionScanWarning(const std::string& message, Category c = GENERAL);
   ~MSSelectionScanWarning() noexcept;
 };
 //
@@ -209,19 +211,19 @@ class MSSelectionScanWarning : public MSSelectionScanError {
 class MSSelectionArrayError : public MSSelectionError {
  public:
   // Add given message to string "MSSelection time error: ".
-  MSSelectionArrayError(const String& message, Category c = GENERAL);
+  MSSelectionArrayError(const std::string& message, Category c = GENERAL);
   ~MSSelectionArrayError() noexcept;
 };
 
 class MSSelectionArrayParseError : public MSSelectionArrayError {
  public:
-  MSSelectionArrayParseError(const String& message, Category c = GENERAL);
+  MSSelectionArrayParseError(const std::string& message, Category c = GENERAL);
   ~MSSelectionArrayParseError() noexcept;
 };
 
 class MSSelectionArrayWarning : public MSSelectionArrayError {
  public:
-  MSSelectionArrayWarning(const String& message, Category c = GENERAL);
+  MSSelectionArrayWarning(const std::string& message, Category c = GENERAL);
   ~MSSelectionArrayWarning() noexcept;
 };
 //
@@ -230,19 +232,19 @@ class MSSelectionArrayWarning : public MSSelectionArrayError {
 class MSSelectionPolnError : public MSSelectionError {
  public:
   // Add given message to string "MSSelection time error: ".
-  MSSelectionPolnError(const String& message, Category c = GENERAL);
+  MSSelectionPolnError(const std::string& message, Category c = GENERAL);
   ~MSSelectionPolnError() noexcept;
 };
 
 class MSSelectionPolnParseError : public MSSelectionPolnError {
  public:
-  MSSelectionPolnParseError(const String& message, Category c = GENERAL);
+  MSSelectionPolnParseError(const std::string& message, Category c = GENERAL);
   ~MSSelectionPolnParseError() noexcept;
 };
 
 class MSSelectionPolnWarning : public MSSelectionPolnError {
  public:
-  MSSelectionPolnWarning(const String& message, Category c = GENERAL);
+  MSSelectionPolnWarning(const std::string& message, Category c = GENERAL);
   ~MSSelectionPolnWarning() noexcept;
 };
 
@@ -252,19 +254,19 @@ class MSSelectionPolnWarning : public MSSelectionPolnError {
 class MSSelectionStateError : public MSSelectionError {
  public:
   // Add given message to string "MSSelection time error: ".
-  MSSelectionStateError(const String& message, Category c = GENERAL);
+  MSSelectionStateError(const std::string& message, Category c = GENERAL);
   ~MSSelectionStateError() noexcept;
 };
 
 class MSSelectionStateParseError : public MSSelectionStateError {
  public:
-  MSSelectionStateParseError(const String& message, Category c = GENERAL);
+  MSSelectionStateParseError(const std::string& message, Category c = GENERAL);
   ~MSSelectionStateParseError() noexcept;
 };
 
 class MSSelectionStateWarning : public MSSelectionStateError {
  public:
-  MSSelectionStateWarning(const String& message, Category c = GENERAL);
+  MSSelectionStateWarning(const std::string& message, Category c = GENERAL);
   ~MSSelectionStateWarning() noexcept;
 };
 //
@@ -273,19 +275,19 @@ class MSSelectionStateWarning : public MSSelectionStateError {
 class MSSelectionObservationError : public MSSelectionError {
  public:
   // Add given message to string "MSSelection time error: ".
-  MSSelectionObservationError(const String& message, Category c = GENERAL);
+  MSSelectionObservationError(const std::string& message, Category c = GENERAL);
   ~MSSelectionObservationError() noexcept;
 };
 
 class MSSelectionObservationParseError : public MSSelectionObservationError {
  public:
-  MSSelectionObservationParseError(const String& message, Category c = GENERAL);
+  MSSelectionObservationParseError(const std::string& message, Category c = GENERAL);
   ~MSSelectionObservationParseError() noexcept;
 };
 
 class MSSelectionObservationWarning : public MSSelectionObservationError {
  public:
-  MSSelectionObservationWarning(const String& message, Category c = GENERAL);
+  MSSelectionObservationWarning(const std::string& message, Category c = GENERAL);
   ~MSSelectionObservationWarning() noexcept;
 };
 //
@@ -294,20 +296,20 @@ class MSSelectionObservationWarning : public MSSelectionObservationError {
 class MSSelectionFeedError : public MSSelectionError {
  public:
   // Add given message to string "MSSelection time error: ".
-  MSSelectionFeedError(const String& message, Category c = GENERAL);
+  MSSelectionFeedError(const std::string& message, Category c = GENERAL);
   ~MSSelectionFeedError() noexcept;
 };
 
 class MSSelectionFeedParseError : public MSSelectionFeedError {
  public:
-  MSSelectionFeedParseError(const String& message, Category c = GENERAL);
+  MSSelectionFeedParseError(const std::string& message, Category c = GENERAL);
   ~MSSelectionFeedParseError() noexcept;
 };
 
 //
 //-------------------------------------------------------------------
 //
-String constructMessage(const int pos, const String& command);
+std::string constructMessage(const int pos, const std::string& command);
 }  // namespace casacore
 
 #endif

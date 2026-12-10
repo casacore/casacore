@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -166,9 +168,9 @@ class TiledCellStMan : public TiledStMan {
   // the name of the arguments in uppercase. If not defined, their
   // default value is used.
   // <group>
-  TiledCellStMan(const String& hypercolumnName, const IPosition& defaultTileShape,
+  TiledCellStMan(const std::string& hypercolumnName, const IPosition& defaultTileShape,
                  uint64_t maximumCacheSize = 0);
-  TiledCellStMan(const String& hypercolumnName, const Record& spec);
+  TiledCellStMan(const std::string& hypercolumnName, const Record& spec);
   // </group>
 
   ~TiledCellStMan();
@@ -184,7 +186,7 @@ class TiledCellStMan : public TiledStMan {
   DataManager* clone() const;
 
   // Get the type name of the data manager (i.e. TiledCellStMan).
-  String dataManagerType() const;
+  std::string dataManagerType() const;
 
   // This tiled storage manager can handle changing array shapes.
   bool canChangeShape() const;
@@ -195,7 +197,7 @@ class TiledCellStMan : public TiledStMan {
 
   // Make the object from the type name string.
   // This function gets registered in the DataManager "constructor" map.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 
  private:
   // Create a TiledCellStMan.
@@ -217,7 +219,7 @@ class TiledCellStMan : public TiledStMan {
   virtual TSMCube* getHypercube(rownr_t rownr, IPosition& position);
 
   // Check if the hypercolumn definition fits this storage manager.
-  virtual void setupCheck(const TableDesc& tableDesc, const Vector<String>& dataNames) const;
+  virtual void setupCheck(const TableDesc& tableDesc, const Vector<std::string>& dataNames) const;
 
   // Flush and optionally fsync the data.
   // It returns a true status if it had to flush (i.e. if data have changed).

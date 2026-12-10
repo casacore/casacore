@@ -29,6 +29,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Logging/LogSinkInterface.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -85,9 +87,9 @@ class NullLogSink : public LogSinkInterface {
   virtual bool postLocally(const LogMessage &message);
 
   // Returns the id for this class...
-  static String localId();
+  static std::string localId();
   // Returns the id of the LogSink in use...
-  String id() const;
+  std::string id() const;
 };
 
 }  // namespace casacore

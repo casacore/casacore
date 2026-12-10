@@ -33,6 +33,7 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <memory>
+#include <string>
 
 #ifndef WCSLIB_GETWCSTAB
 #define WCSLIB_GETWCSTAB
@@ -165,7 +166,7 @@ struct ImageFITSHeaderInfo {
 
 class ImageFITSConverter {
  public:
-  const static String CASAMBM;
+  const static std::string CASAMBM;
 
   // Convert a FITS file to a Casacore image.
   // <ul>
@@ -191,8 +192,8 @@ class ImageFITSConverter {
   //   <li> <src>zeroBlanks</src> If true, allow any blanked pixels are set
   //         to zero rather than NaN
   // </ul>
-  static bool FITSToImage(ImageInterface<float> *&newImage, String &error, const String &imageName,
-                          const String &fitsName, unsigned int whichRep = 0, int whichHDU = 0,
+  static bool FITSToImage(ImageInterface<float> *&newImage, std::string &error, const std::string &imageName,
+                          const std::string &fitsName, unsigned int whichRep = 0, int whichHDU = 0,
                           unsigned int memoryInMB = 64, bool allowOverwrite = false,
                           bool zeroBlanks = false);
 
@@ -230,27 +231,27 @@ class ImageFITSConverter {
   //        If empty, it defaults to "casacore-"getVersion().
   //   </ul>
   // <group>
-  static bool ImageToFITS(String &error, ImageInterface<float> &image, const String &fitsName,
+  static bool ImageToFITS(std::string &error, ImageInterface<float> &image, const std::string &fitsName,
                           unsigned int memoryInMB = 64, bool preferVelocity = true,
                           bool opticalVelocity = true, int BITPIX = -32, float minPix = 1.0,
                           float maxPix = -1.0, bool allowOverwrite = false,
                           bool degenerateLast = false, bool verbose = true, bool stokesLast = false,
                           bool preferWavelength = false, bool airWavelength = false,
-                          const String &origin = String(), bool history = true);
-  static bool ImageHeaderToFITS(String &error, ImageFITSHeaderInfo &fhi,
+                          const std::string &origin = std::string(), bool history = true);
+  static bool ImageHeaderToFITS(std::string &error, ImageFITSHeaderInfo &fhi,
                                 const ImageInterface<float> &image, bool preferVelocity = true,
                                 bool opticalVelocity = true, int BITPIX = -32, float minPix = 1.0,
                                 float maxPix = -1.0, bool degenerateLast = false,
                                 bool verbose = true, bool stokesLast = false,
                                 bool preferWavelength = false, bool airWavelength = false,
                                 bool primHead = true, bool allowAppend = true,
-                                const String &origin = String(), bool history = true);
+                                const std::string &origin = std::string(), bool history = true);
   // </group>
 
   // Helper function - used to calculate a cursor appropriate for the
   // desired memory use. It's not intended that application programmers
   // call this, but you may if it's useful to you.
-  static IPosition copyCursorShape(String &report, const IPosition &shape,
+  static IPosition copyCursorShape(std::string &report, const IPosition &shape,
                                    unsigned int imagePixelSize, unsigned int fitsPixelSize,
                                    unsigned int memoryInMB);
 
@@ -259,7 +260,7 @@ class ImageFITSConverter {
   // in a Record for ease of use.
   // Degenerate axes may be added to shape if needed.
   static CoordinateSystem getCoordinateSystem(int &imageType, RecordInterface &headerRec,
-                                              const Vector<String> &header, LogIO &os,
+                                              const Vector<std::string> &header, LogIO &os,
                                               unsigned int whichRep, IPosition &shape,
                                               bool dropStokes);
 
@@ -278,7 +279,7 @@ class ImageFITSConverter {
 
   // Read the BEAMS table if present and add the restoring beams to
   // <src>info</src>.
-  static void readBeamsTable(ImageInfo &info, const String &filename, const DataType type);
+  static void readBeamsTable(ImageInfo &info, const std::string &filename, const DataType type);
 
  private:
   // Put a CASA image to an opened FITS image
@@ -288,14 +289,14 @@ class ImageFITSConverter {
   //   <li> <src>primHead</src> Write to a primary HDU.
   //   <li> <src>allowAppend</src> Allow to append extension HDU's.
   // </ul>
-  static bool ImageToFITSOut(String &error, LogIO &os, const ImageInterface<float> &image,
+  static bool ImageToFITSOut(std::string &error, LogIO &os, const ImageInterface<float> &image,
                              FitsOutput *output, unsigned int memoryInMB = 64,
                              bool preferVelocity = true, bool opticalVelocity = true,
                              int BITPIX = -32, float minPix = 1.0, float maxPix = -1.0,
                              bool degenerateLast = false, bool verbose = true,
                              bool stokesLast = false, bool preferWavelength = false,
                              bool airWavelength = false, bool primHead = true,
-                             bool allowAppend = false, const String &origin = String(),
+                             bool allowAppend = false, const std::string &origin = std::string(),
                              bool history = true);
 
   // Put a CASA image with quality coordinate
@@ -304,22 +305,22 @@ class ImageFITSConverter {
   // <ul>
   //   <li> <src>output</src> The FITS output to write to.
   // </ul>
-  static bool QualImgToFITSOut(String &error, LogIO &os, ImageInterface<float> &image,
+  static bool QualImgToFITSOut(std::string &error, LogIO &os, ImageInterface<float> &image,
                                FitsOutput *outfile, unsigned int memoryInMB, bool preferVelocity,
                                bool opticalVelocity, int BITPIX, float minPix, float maxPix,
                                bool degenerateLast, bool verbose, bool stokesLast,
-                               bool preferWavelength, bool airWavelength, const String &origin,
+                               bool preferWavelength, bool airWavelength, const std::string &origin,
                                bool history);
 
   // If existing, remove the file, symlink, or directory given by
   // <src>outFile</src>. It is only removed if allowOverwrite=True.
   // An exception (using argument outName) is thrown if the file could
   // not be removed.
-  static bool removeFile(String &error, const File &outFile, const String &outName,
+  static bool removeFile(std::string &error, const File &outFile, const std::string &outName,
                          bool allowOverwrite);
 
   // Create an open FITS file with the name given
-  static bool openFitsOutput(String &error, FitsOutput *(&openFitsOutput), const String &fitsName,
+  static bool openFitsOutput(std::string &error, FitsOutput *(&openFitsOutput), const std::string &fitsName,
                              const bool &allowOverwrite);
 
   static void _writeBeamsTable(FitsOutput *const &outfile, const ImageInfo &info);
@@ -339,9 +340,9 @@ class ImageFITSConverter {
 template <class HDUType>
 class ImageFITSConverterImpl {
  public:
-  static void FITSToImage(ImageInterface<float> *&newImage, String &error,
-                          const String &newImageName, const unsigned int whichRep,
-                          HDUType &fitsImage, const String &fitsFilename, const DataType dataType,
+  static void FITSToImage(ImageInterface<float> *&newImage, std::string &error,
+                          const std::string &newImageName, const unsigned int whichRep,
+                          HDUType &fitsImage, const std::string &fitsFilename, const DataType dataType,
                           const unsigned int memoryInMB = 64, const bool zeroBlanks = false);
 };
 

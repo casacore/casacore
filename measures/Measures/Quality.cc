@@ -27,6 +27,8 @@
 #include <casacore/measures/Measures/Quality.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 Quality::QualityTypes Quality::type(int qualityNumber) {
@@ -37,9 +39,9 @@ Quality::QualityTypes Quality::type(int qualityNumber) {
   return val;
 }
 
-Quality::QualityTypes Quality::type(const String &qualityName) {
+Quality::QualityTypes Quality::type(const std::string &qualityName) {
   QualityTypes val = Undefined;
-  String name = qualityName;
+  std::string name = qualityName;
   ToUpperCaseInPlace(name);
   if (name == "DATA")
     val = DATA;
@@ -48,8 +50,8 @@ Quality::QualityTypes Quality::type(const String &qualityName) {
   return val;
 }
 
-String Quality::name(QualityTypes qualityType) {
-  String qualityName;
+std::string Quality::name(QualityTypes qualityType) {
+  std::string qualityName;
   switch (qualityType) {
     case Undefined:
       qualityName = "??";
@@ -64,9 +66,9 @@ String Quality::name(QualityTypes qualityType) {
   return qualityName;
 }
 
-Vector<String> Quality::allNames(bool includeUndefined) {
+Vector<std::string> Quality::allNames(bool includeUndefined) {
   unsigned int size = includeUndefined ? NumberOfTypes : NumberOfTypes - 1;
-  Vector<String> names(size);
+  Vector<std::string> names(size);
   unsigned int idx = 0;
   for (unsigned int i = 0; i < NumberOfTypes; i++) {
     if (includeUndefined || (QualityTypes)i != Undefined) {

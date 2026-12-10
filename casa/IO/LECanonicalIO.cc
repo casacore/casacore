@@ -27,6 +27,8 @@
 #include <casacore/casa/OS/LECanonicalConversion.h>
 #include <casacore/casa/IO/ByteIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LECanonicalIO::LECanonicalIO(const std::shared_ptr<ByteIO>& byteIO, unsigned int bufferLength)
@@ -233,7 +235,7 @@ size_t LECanonicalIO::write(size_t nvalues, const DComplex* value) {
   return TypeIO::write(nvalues, value);
 }
 
-size_t LECanonicalIO::write(size_t nvalues, const String* value) {
+size_t LECanonicalIO::write(size_t nvalues, const std::string* value) {
   return TypeIO::write(nvalues, value);
 }
 
@@ -413,6 +415,6 @@ size_t LECanonicalIO::read(size_t nvalues, Complex* value) { return TypeIO::read
 
 size_t LECanonicalIO::read(size_t nvalues, DComplex* value) { return TypeIO::read(nvalues, value); }
 
-size_t LECanonicalIO::read(size_t nvalues, String* value) { return TypeIO::read(nvalues, value); }
+size_t LECanonicalIO::read(size_t nvalues, std::string* value) { return TypeIO::read(nvalues, value); }
 
 }  // namespace casacore

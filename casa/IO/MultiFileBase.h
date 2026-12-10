@@ -33,6 +33,7 @@
 #include <casacore/casa/ostream.h>
 #include <vector>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -85,7 +86,7 @@ struct MultiFileInfo {
   std::vector<int64_t> blockNrs;            // physical blocknrs for this logical file
   int64_t curBlock;                         // the data block held in buffer (<0 is none)
   int64_t fsize;                            // file size (in bytes)
-  String name;                              // the virtual file name
+  std::string name;                              // the virtual file name
   bool nested;                              // is the file a nested MultiFile?
   bool dirty;                               // has data in buffer been changed?
   std::shared_ptr<MultiFileBuffer> buffer;  // buffer holding a data block
@@ -134,7 +135,7 @@ class MultiFileBase {
   // support it (as determined at configure time), the flag will always be
   // set to false. If true, the data buffers will have a proper alignment
   // and size (as needed by O_DIRECT).
-  MultiFileBase(const String& name, int blockSize, bool useODirect);
+  MultiFileBase(const std::string& name, int blockSize, bool useODirect);
 
   // The destructor flushes dirty blocks and closes the container file.
   virtual ~MultiFileBase();
@@ -146,15 +147,15 @@ class MultiFileBase {
   MultiFileBase& operator=(const MultiFileBase&) = delete;
 
   // Open the correct MultiFileBase (as plain or HDF5).
-  static std::shared_ptr<MultiFileBase> openMF(const String& fileName);
+  static std::shared_ptr<MultiFileBase> openMF(const std::string& fileName);
 
   // Make the correct MultiFileBase object for a nested file.
   virtual std::shared_ptr<MultiFileBase> makeNested(const std::shared_ptr<MultiFileBase>& parent,
-                                                    const String& name, ByteIO::OpenOption,
+                                                    const std::string& name, ByteIO::OpenOption,
                                                     int blockSize) const = 0;
 
   // Get the file name of the MultiFileBase container file.
-  String fileName() const { return itsName; }
+  std::string fileName() const { return itsName; }
 
   // Is the container file writable?
   bool isWritable() const { return itsWritable; }
@@ -162,7 +163,7 @@ class MultiFileBase {
   // Open the given logical file and return its file id.
   // If the name is unknown, an exception is thrown.
   // It allocates the internal buffer of the logical file.
-  int openFile(const String& name);
+  int openFile(const std::string& name);
 
   // Create a new logical file and return its file id.
   // Only the base name of the given file name is used. In this way the
@@ -170,7 +171,7 @@ class MultiFileBase {
   // If the logical file already exists, it is deleted if ByteIO::New is
   // given. Otherwise an exception is thrown.
   // It allocates the internal buffer of the logical file.
-  int createFile(const String& name, ByteIO::OpenOption = ByteIO::New);
+  int createFile(const std::string& name, ByteIO::OpenOption = ByteIO::New);
 
   // Flush the possible dirty buffer of the given logical file.
   void flushFile(int fileId);
@@ -223,7 +224,7 @@ class MultiFileBase {
   // Return the file id of a file in the MultiFileBase object.
   // If the name is unknown, an exception is thrown if throwExcp is set.
   // Otherwise it returns -1.
-  int fileId(const String& name, bool throwExcp = true) const;
+  int fileId(const std::string& name, bool throwExcp = true) const;
 
   // Is O_DIRECT used?
   bool useODirect() const { return itsUseODirect; }
@@ -246,7 +247,7 @@ class MultiFileBase {
   // Add a file to the MultiFileBase object. It returns the file id.
   // Only the base name of the given file name is used. In this way the
   // MultiFileBase container file can be moved.
-  int addFile(const String& name);
+  int addFile(const std::string& name);
 
   // Do the class-specific actions on opening a logical file.
   virtual void doOpenFile(MultiFileInfo&) = 0;
@@ -279,7 +280,7 @@ class MultiFileBase {
   void setNewFile();
 
   // # Data members
-  String itsName;
+  std::string itsName;
   int64_t itsBlockSize;   // The blocksize used
   int64_t itsNrBlock;     // The total nr of blocks actually used
   int64_t itsHdrCounter;  // Counter of header changes

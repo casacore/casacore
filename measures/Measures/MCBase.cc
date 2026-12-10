@@ -29,6 +29,8 @@
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iomanip.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -114,7 +116,7 @@ bool MCBase::findState(unsigned int &len, unsigned int *state, unsigned int *mcn
   return true;
 }
 
-String MCBase::showState(unsigned int *state, const unsigned int ntyp, const unsigned int,
+std::string MCBase::showState(unsigned int *state, const unsigned int ntyp, const unsigned int,
                          const unsigned int list[][3]) {
   ostringstream oss;
   oss << "   |";

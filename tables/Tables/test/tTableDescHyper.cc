@@ -34,6 +34,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary> Test program for hypercolumns in TableDesc </summary>
 
 // This program tests the hypercolumn functionality in class TableDesc.
@@ -67,7 +69,7 @@ void a() {
   td.addColumn(ScalarColumnDesc<Complex>("DataScalar"));
   td.addColumn(ArrayColumnDesc<float>("Pol", IPosition(1, 16), ColumnDesc::FixedShape));
   td.addColumn(ArrayColumnDesc<float>("Freq", 1));
-  td.addColumn(ScalarColumnDesc<String>("Id"));
+  td.addColumn(ScalarColumnDesc<std::string>("Id"));
   td.addColumn(ArrayColumnDesc<float>("Data", 2));
   td.addColumn(ArrayColumnDesc<float>("Weight", IPosition(2, 16, 25), ColumnDesc::FixedShape));
   td.defineHypercolumn("TSMExample1", 4, stringToVector("Data,Weight"),
@@ -89,10 +91,10 @@ void a() {
                        stringToVector("Pol,,,Baseline"));
 }
 
-void showHyper(const TableDesc& td, const String& name) {
-  Vector<String> idNames;
-  Vector<String> coordNames;
-  Vector<String> dataNames;
+void showHyper(const TableDesc& td, const std::string& name) {
+  Vector<std::string> idNames;
+  Vector<std::string> coordNames;
+  Vector<std::string> dataNames;
   unsigned int ndim = td.hypercolumnDesc(name, dataNames, coordNames, idNames);
   cout << name << ": ndim=" << ndim << endl;
   cout << "  Data=" << dataNames;

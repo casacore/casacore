@@ -39,6 +39,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Initialize the statics.
@@ -135,7 +137,7 @@ DataType ColumnDesc::trueDataType() const {
 }
 
 // Return the column name.
-const String& ColumnDesc::name() const { return colPtr_p->name(); }
+const std::string& ColumnDesc::name() const { return colPtr_p->name(); }
 
 AipsIO& operator<<(AipsIO& ios, const ColumnDesc& cd) {
   cd.putFile(ios, TableAttr());
@@ -161,7 +163,7 @@ void ColumnDesc::putFile(AipsIO& ios, const TableAttr& parentAttr) const {
 void ColumnDesc::getFile(AipsIO& ios, const TableAttr& parentAttr) {
   unsigned int version;
   ios >> version;
-  String tp;
+  std::string tp;
   ios >> tp;
   if (allocated_p) {
     delete colPtr_p;
@@ -191,31 +193,31 @@ void ColumnDesc::show(ostream& os) const {
 }
 
 // # Register a mapping.
-void ColumnDesc::registerCtor(const String& name, ColumnDesc::ColumnDescCtor* func) {
+void ColumnDesc::registerCtor(const std::string& name, ColumnDesc::ColumnDescCtor* func) {
   std::lock_guard<std::mutex> lock(theirMutex);
   getRegisterMap().insert(std::make_pair(name, func));
 }
 
 // # Get a ColumnDesc constructor.
 // # Return default function if undefined.
-ColumnDesc::ColumnDescCtor* ColumnDesc::getCtor(const String& name) {
-  std::map<String, ColumnDesc::ColumnDescCtor*>& regMap = getRegisterMap();
-  std::map<String, ColumnDesc::ColumnDescCtor*>::iterator iter = regMap.find(name);
+ColumnDesc::ColumnDescCtor* ColumnDesc::getCtor(const std::string& name) {
+  std::map<std::string, ColumnDesc::ColumnDescCtor*>& regMap = getRegisterMap();
+  std::map<std::string, ColumnDesc::ColumnDescCtor*>::iterator iter = regMap.find(name);
   if (iter == regMap.end()) {
     throw;
   }
   return iter->second;
 }
 
-std::map<String, ColumnDesc::ColumnDescCtor*>& ColumnDesc::getRegisterMap() {
-  static std::map<String, ColumnDesc::ColumnDescCtor*> regMap(initRegisterMap());
+std::map<std::string, ColumnDesc::ColumnDescCtor*>& ColumnDesc::getRegisterMap() {
+  static std::map<std::string, ColumnDesc::ColumnDescCtor*> regMap(initRegisterMap());
   return regMap;
 }
 
 // # Register the main "static constructors" of all XColumnDesc classes.
 //  No locking since private and only called by ctor of static member init.
-std::map<String, ColumnDesc::ColumnDescCtor*> ColumnDesc::initRegisterMap() {
-  std::map<String, ColumnDesc::ColumnDescCtor*> regMap;
+std::map<std::string, ColumnDesc::ColumnDescCtor*> ColumnDesc::initRegisterMap() {
+  std::map<std::string, ColumnDesc::ColumnDescCtor*> regMap;
 
   ScalarColumnDesc<bool> scdb("x");
   regMap.insert(std::make_pair(scdb.className(), &scdb.makeDesc));
@@ -239,7 +241,7 @@ std::map<String, ColumnDesc::ColumnDescCtor*> ColumnDesc::initRegisterMap() {
   regMap.insert(std::make_pair(scdcx.className(), &scdcx.makeDesc));
   ScalarColumnDesc<DComplex> scddx("x");
   regMap.insert(std::make_pair(scddx.className(), &scddx.makeDesc));
-  ScalarColumnDesc<String> scdst("x");
+  ScalarColumnDesc<std::string> scdst("x");
   regMap.insert(std::make_pair(scdst.className(), &scdst.makeDesc));
 
   ScalarRecordColumnDesc srcd("x");
@@ -267,7 +269,7 @@ std::map<String, ColumnDesc::ColumnDescCtor*> ColumnDesc::initRegisterMap() {
   regMap.insert(std::make_pair(acdcx.className(), &acdcx.makeDesc));
   ArrayColumnDesc<DComplex> acddx("x");
   regMap.insert(std::make_pair(acddx.className(), &acddx.makeDesc));
-  ArrayColumnDesc<String> acdst("x");
+  ArrayColumnDesc<std::string> acdst("x");
   regMap.insert(std::make_pair(acdst.className(), &acdst.makeDesc));
 
   SubTableDesc std("x", "", TableDesc());

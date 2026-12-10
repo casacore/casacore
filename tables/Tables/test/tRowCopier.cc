@@ -35,6 +35,8 @@
 #include <casacore/casa/stdio.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   // first, create a short table with a few columns to use during testing
   // Do the descriptor first
@@ -194,7 +196,7 @@ int main() {
       cout << "tRowCopier fails!" << endl;
       return 1;
     }
-    Vector<String> inname(1), outname(1);
+    Vector<std::string> inname(1), outname(1);
     inname(0) = "ICol1";
     outname(0) = "ICol3";
     RowCopier named(partialtab, maintab, outname, inname);
@@ -218,7 +220,7 @@ int main() {
   // copy ICol1 to ICol3 in reverse order
   {
     cout << "Named copy of ICol1 to ICol3, in reverse order" << endl;
-    Vector<String> inname(1), outname(1);
+    Vector<std::string> inname(1), outname(1);
     unsigned int inrownr, outrownr;
     inname(0) = "ICol1";
     outname(0) = "ICol3";
@@ -253,7 +255,7 @@ int main() {
   // construct a copier using a non-existant column
   try {
     cout << "Invalid column name : ";
-    Vector<String> colname(1);
+    Vector<std::string> colname(1);
     colname(0) = "Garbage";
     RowCopier rc(partialtab, maintab, colname, colname);
   } catch (TableError& x) {
@@ -271,7 +273,7 @@ int main() {
   // different types
   try {
     cout << "Different column types : ";
-    Vector<String> inname(1), outname(1);
+    Vector<std::string> inname(1), outname(1);
     inname(0) = "FCol";
     outname(0) = "DCol";
     RowCopier rc(maintab, maintab, inname, outname);
@@ -289,7 +291,7 @@ int main() {
   // different dimensionality, Scalar versus Array
   try {
     cout << "Different column dimensionality, scalar vs array : ";
-    Vector<String> inname(1), outname(1);
+    Vector<std::string> inname(1), outname(1);
     inname(0) = "ICol1";
     outname(0) = "IACol";
     RowCopier rc(maintab, maintab, inname, outname);
@@ -307,7 +309,7 @@ int main() {
   // different dimensionality of input strings
   try {
     cout << "Different dimensionality of the two Vector<String> : ";
-    Vector<String> inname(1), outname(2);
+    Vector<std::string> inname(1), outname(2);
     inname(0) = "IACol";
     outname(0) = "IACol";
     outname(1) = "DCol";

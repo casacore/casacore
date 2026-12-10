@@ -33,6 +33,8 @@
 #include <casacore/lattices/LatticeMath/CLInterpolator2D.h>
 #include <casacore/casa/Arrays/AxesMapping.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -158,7 +160,7 @@ class CurvedLattice2D : public MaskedLattice<T> {
   virtual IPosition shape() const;
 
   // Return the name of the parent lattice.
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // This function returns the recommended maximum number of pixels to
   // include in the cursor of an iterator.

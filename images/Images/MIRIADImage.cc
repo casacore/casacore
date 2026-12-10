@@ -64,12 +64,14 @@
 #include <casacore/mirlib/maxdimc.h>
 #include <casacore/mirlib/miriad.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 //   set this to 1 or 0 to benchmark tiled access vs. xyio(native miriad) access
 #define USE_TILE 1
 
-MIRIADImage::MIRIADImage(const String& name)
+MIRIADImage::MIRIADImage(const std::string& name)
     : ImageInterface<float>(),
       name_p(name),
       pPixelMask_p(nullptr),
@@ -80,7 +82,7 @@ MIRIADImage::MIRIADImage(const String& name)
   setup();
 }
 
-MIRIADImage::MIRIADImage(const String& name, const MaskSpecifier& maskSpec)
+MIRIADImage::MIRIADImage(const std::string& name, const MaskSpecifier& maskSpec)
     : ImageInterface<float>(),
       name_p(name),
       maskSpec_p(maskSpec),
@@ -141,7 +143,7 @@ MIRIADImage& MIRIADImage::operator=(const MIRIADImage& other)
 
 MIRIADImage::~MIRIADImage() { delete pPixelMask_p; }
 
-LatticeBase* MIRIADImage::openMIRIADImage(const String& name, const MaskSpecifier& spec) {
+LatticeBase* MIRIADImage::openMIRIADImage(const std::string& name, const MaskSpecifier& spec) {
   return new MIRIADImage(name, spec);
 }
 
@@ -151,7 +153,7 @@ void MIRIADImage::registerOpenFunction() {
 
 ImageInterface<float>* MIRIADImage::cloneII() const { return new MIRIADImage(*this); }
 
-String MIRIADImage::imageType() const { return "MIRIADImage"; }
+std::string MIRIADImage::imageType() const { return "MIRIADImage"; }
 
 bool MIRIADImage::isMasked() const { return hasBlanks_p; }
 
@@ -191,7 +193,7 @@ Unit MIRIADImage::units() const
 }
 #endif
 
-String MIRIADImage::name(bool stripPath) const {
+std::string MIRIADImage::name(bool stripPath) const {
   Path path(name_p);
   if (stripPath) {
     return path.baseName();
@@ -304,7 +306,7 @@ void MIRIADImage::setup() {
     throw AipsError("MIRIADImage " + name_p + " has no named masks");
   }
   Path path(name_p);
-  String fullName = path.absoluteName();
+  std::string fullName = path.absoluteName();
 
   // cerr << "MIRIAD::setup name=" << fullName << endl;
 
@@ -350,7 +352,7 @@ void MIRIADImage::setup() {
 void MIRIADImage::open() {
   bool writable = false;
   bool canonical = true;
-  String iname = name_p + "/image";  // fails for very small miriad images !!
+  std::string iname = name_p + "/image";  // fails for very small miriad images !!
 
   // The tile shape must not be a subchunk in all dimensions
 
@@ -372,7 +374,7 @@ void MIRIADImage::open() {
 
 void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, ImageInfo& imageInfo,
                                      Unit& brightnessUnit, Record&, bool& hasBlanks,
-                                     const String& name) {
+                                     const std::string& name) {
   LogIO os(LogOrigin("MIRIADImage", "getImageAttributes", WHERE));
   int naxis = MAXNAX, axes[MAXNAX];  // see miriad's maxdimc.h
   int i, ndim;
@@ -407,9 +409,9 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
 
   Vector<double> cdelt, crval, crpix;
   Vector<int> naxes;
-  Vector<String> ctype;
+  Vector<std::string> ctype;
   Matrix<double> pc(2, 2);
-  String tmps, digit;
+  std::string tmps, digit;
   char tmps64[64];
 
   cdelt.resize(ndim);
@@ -420,7 +422,7 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
   // Units : miriad uses 'bunit' FITS like units without case cares.
 
   rdhda_c(tno_p, "bunit", tmps64, "", 64);
-  String cunit = tmps64;
+  std::string cunit = tmps64;
   UnitMap::addFITS();
   if (UnitVal::check(cunit)) {
     brightnessUnit = UnitMap::fromFITS(Unit(cunit));
@@ -454,9 +456,9 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
   int longAxis = -1, latAxis = -1, stokesAxis = -1, spectralAxis = -1;
 
   for (i = 0; i < ndim; i++) {
-    String subRA(ctype(i).substr(0, 2));
-    String subDEC(ctype(i).substr(0, 3));
-    if (subRA == String("RA") || StringContains(ctype(i), "LON") || subRA == String("LL")) {
+    std::string subRA(ctype(i).substr(0, 2));
+    std::string subDEC(ctype(i).substr(0, 3));
+    if (subRA == std::string("RA") || StringContains(ctype(i), "LON") || subRA == std::string("LL")) {
       if (longAxis >= 0) {
         os << LogIO::SEVERE
            << "More than one longitude axis is "
@@ -464,7 +466,7 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
         // return false;
       }
       longAxis = i;
-    } else if (subDEC == String("DEC") || StringContains(ctype(i), "LAT") ||
+    } else if (subDEC == std::string("DEC") || StringContains(ctype(i), "LAT") ||
                StringContains(subDEC, "MM")) {
       if (latAxis >= 0) {
         os << LogIO::SEVERE
@@ -495,7 +497,7 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
 
   // DIRECTION
 
-  String proj1, proj2;
+  std::string proj1, proj2;
   bool isGalactic = false;
   if (longAxis >= 0) {
     proj1 = ctype(longAxis);
@@ -507,8 +509,8 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
 
     const int l1 = proj1.length();
     const int l2 = proj2.length();
-    proj1 = l1 < 4 ? "" : String(proj1.substr(4, l1 - 4));
-    proj2 = l2 < 4 ? "" : String(proj2.substr(4, l2 - 4));
+    proj1 = l1 < 4 ? "" : std::string(proj1.substr(4, l1 - 4));
+    proj2 = l2 < 4 ? "" : std::string(proj2.substr(4, l2 - 4));
 
     // Get rid of leading -'s
     LTrimInPlace(proj1, '-');
@@ -664,7 +666,7 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
     }
 
     // Try to work out OPTICAL/RADIO/. Default to Optical
-    String type(ctype(spectralAxis).substr(0, 4));
+    std::string type(ctype(spectralAxis).substr(0, 4));
     MDoppler::Types velocityPreference = MDoppler::OPTICAL;
     if (velref > 256) {
       velocityPreference = MDoppler::RADIO;
@@ -675,7 +677,7 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
     restFrequency *= 1e9;  // miriad uses GHz
 
     // convert the velocity frame tag in ctype  to a reference frame
-    String spectralAxisQualifier;
+    std::string spectralAxisQualifier;
     if (ctype(spectralAxis).length() <= 5) {
       spectralAxisQualifier = "";
     } else {
@@ -959,7 +961,7 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
 
   // ImageInfo.
 
-  String btype;
+  std::string btype;
   rdhda_c(tno_p, "btype", tmps64, "", 64);
   btype = tmps64;
   ImageInfo::ImageTypes type = ImageInfo::MiriadImageType(btype);
@@ -993,7 +995,7 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
 
   // TELESCOP
 
-  String telescop;
+  std::string telescop;
   rdhda_c(tno_p, "telescop", tmps64, "", 64);
   telescop = tmps64;
   if (!telescop.empty()) {

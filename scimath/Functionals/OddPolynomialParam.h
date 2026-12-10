@@ -33,6 +33,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>  Parameter handling for odd polynomials
@@ -124,8 +126,8 @@ class OddPolynomialParam : public Function1D<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("oddpolynomial");
+  virtual const std::string &name() const {
+    static std::string x("oddpolynomial");
     return x;
   }
 

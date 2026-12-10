@@ -33,6 +33,8 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/casa/Arrays/Slicer.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -97,13 +99,13 @@ class TableExprNodeArray : public TableExprNodeBinary {
   bool contains(const TableExprId& id, int64_t value) override;
   bool contains(const TableExprId& id, double value) override;
   bool contains(const TableExprId& id, DComplex value) override;
-  bool contains(const TableExprId& id, String value) override;
+  bool contains(const TableExprId& id, std::string value) override;
   bool contains(const TableExprId& id, MVTime value) override;
   MArray<bool> contains(const TableExprId& id, const MArray<bool>& value) override;
   MArray<bool> contains(const TableExprId& id, const MArray<int64_t>& value) override;
   MArray<bool> contains(const TableExprId& id, const MArray<double>& value) override;
   MArray<bool> contains(const TableExprId& id, const MArray<DComplex>& value) override;
-  MArray<bool> contains(const TableExprId& id, const MArray<String>& value) override;
+  MArray<bool> contains(const TableExprId& id, const MArray<std::string>& value) override;
   MArray<bool> contains(const TableExprId& id, const MArray<MVTime>& value) override;
   // </group>
 
@@ -113,7 +115,7 @@ class TableExprNodeArray : public TableExprNodeBinary {
   virtual int64_t getElemInt(const TableExprId& id, const Slicer& index);
   virtual double getElemDouble(const TableExprId& id, const Slicer& index);
   virtual DComplex getElemDComplex(const TableExprId& id, const Slicer& index);
-  virtual String getElemString(const TableExprId& id, const Slicer& index);
+  virtual std::string getElemString(const TableExprId& id, const Slicer& index);
   virtual MVTime getElemDate(const TableExprId& id, const Slicer& index);
   // </group>
 
@@ -123,7 +125,7 @@ class TableExprNodeArray : public TableExprNodeBinary {
   virtual MArray<int64_t> getSliceInt(const TableExprId& id, const Slicer&);
   virtual MArray<double> getSliceDouble(const TableExprId& id, const Slicer&);
   virtual MArray<DComplex> getSliceDComplex(const TableExprId& id, const Slicer&);
-  virtual MArray<String> getSliceString(const TableExprId& id, const Slicer&);
+  virtual MArray<std::string> getSliceString(const TableExprId& id, const Slicer&);
   virtual MArray<MVTime> getSliceDate(const TableExprId& id, const Slicer&);
   // </group>
 
@@ -140,7 +142,7 @@ class TableExprNodeArray : public TableExprNodeBinary {
   virtual Array<double> getElemColumnDouble(const Vector<rownr_t>& rownrs, const Slicer&);
   virtual Array<Complex> getElemColumnComplex(const Vector<rownr_t>& rownrs, const Slicer&);
   virtual Array<DComplex> getElemColumnDComplex(const Vector<rownr_t>& rownrs, const Slicer&);
-  virtual Array<String> getElemColumnString(const Vector<rownr_t>& rownrs, const Slicer&);
+  virtual Array<std::string> getElemColumnString(const Vector<rownr_t>& rownrs, const Slicer&);
   // </group>
 
   // Make an array with the given shape and fill it with the value.
@@ -617,13 +619,13 @@ class TableExprNodeArrayColumnString : public TableExprNodeArrayColumn {
   // Re-create the column object for a selection of rows.
   void applySelection(const Vector<rownr_t>& rownrs) override;
 
-  String getElemString(const TableExprId& id, const Slicer& index) override;
-  MArray<String> getArrayString(const TableExprId& id) override;
-  MArray<String> getSliceString(const TableExprId& id, const Slicer&) override;
-  Array<String> getElemColumnString(const Vector<rownr_t>& rownrs, const Slicer&) override;
+  std::string getElemString(const TableExprId& id, const Slicer& index) override;
+  MArray<std::string> getArrayString(const TableExprId& id) override;
+  MArray<std::string> getSliceString(const TableExprId& id, const Slicer&) override;
+  Array<std::string> getElemColumnString(const Vector<rownr_t>& rownrs, const Slicer&) override;
 
  protected:
-  ArrayColumn<String> col_p;
+  ArrayColumn<std::string> col_p;
 };
 
 // <summary>
@@ -740,14 +742,14 @@ class TableExprNodeArrayPart : public TableExprNodeArray {
   int64_t getInt(const TableExprId& id) override;
   double getDouble(const TableExprId& id) override;
   DComplex getDComplex(const TableExprId& id) override;
-  String getString(const TableExprId& id) override;
+  std::string getString(const TableExprId& id) override;
   MVTime getDate(const TableExprId& id) override;
 
   MArray<bool> getArrayBool(const TableExprId& id) override;
   MArray<int64_t> getArrayInt(const TableExprId& id) override;
   MArray<double> getArrayDouble(const TableExprId& id) override;
   MArray<DComplex> getArrayDComplex(const TableExprId& id) override;
-  MArray<String> getArrayString(const TableExprId& id) override;
+  MArray<std::string> getArrayString(const TableExprId& id) override;
   MArray<MVTime> getArrayDate(const TableExprId& id) override;
 
   // Get the data type of this column (if possible).
@@ -766,7 +768,7 @@ class TableExprNodeArrayPart : public TableExprNodeArray {
   Array<double> getColumnDouble(const Vector<rownr_t>& rownrs) override;
   Array<Complex> getColumnComplex(const Vector<rownr_t>& rownrs) override;
   Array<DComplex> getColumnDComplex(const Vector<rownr_t>& rownrs) override;
-  Array<String> getColumnString(const Vector<rownr_t>& rownrs) override;
+  Array<std::string> getColumnString(const Vector<rownr_t>& rownrs) override;
 
   // Get the index node.
   const TableExprNodeIndex* getIndexNode() const;

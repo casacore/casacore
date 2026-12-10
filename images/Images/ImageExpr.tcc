@@ -46,26 +46,28 @@
 
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
 ImageExpr<T>::ImageExpr() {}
 
 template <class T>
-ImageExpr<T>::ImageExpr(const LatticeExpr<T>& latticeExpr, const String& expr,
-                        const String& fileName) {
+ImageExpr<T>::ImageExpr(const LatticeExpr<T>& latticeExpr, const std::string& expr,
+                        const std::string& fileName) {
   init(latticeExpr, expr, fileName, JsonKVMap());
 }
 
 template <class T>
-ImageExpr<T>::ImageExpr(const LatticeExpr<T>& latticeExpr, const String& expr,
-                        const String& fileName, const JsonKVMap& jmap) {
+ImageExpr<T>::ImageExpr(const LatticeExpr<T>& latticeExpr, const std::string& expr,
+                        const std::string& fileName, const JsonKVMap& jmap) {
   init(latticeExpr, expr, fileName, jmap);
 }
 
 template <class T>
-void ImageExpr<T>::init(const LatticeExpr<T>& latticeExpr, const String& expr,
-                        const String& fileName, const JsonKVMap& jmap) {
+void ImageExpr<T>::init(const LatticeExpr<T>& latticeExpr, const std::string& expr,
+                        const std::string& fileName, const JsonKVMap& jmap) {
   latticeExpr_p = latticeExpr;
   fileName_p = fileName;
   exprString_p = expr;
@@ -92,8 +94,8 @@ void ImageExpr<T>::init(const LatticeExpr<T>& latticeExpr, const String& expr,
 }
 
 template <class T>
-ImageExpr<T>::ImageExpr(const LatticeExpr<T>& latticeExpr, const String& expr,
-                        const String& fileName, const LELImageCoord& imCoord)
+ImageExpr<T>::ImageExpr(const LatticeExpr<T>& latticeExpr, const std::string& expr,
+                        const std::string& fileName, const LELImageCoord& imCoord)
 
     : latticeExpr_p(latticeExpr), fileName_p(fileName) {
   exprString_p = expr;
@@ -132,7 +134,7 @@ ImageInterface<T>* ImageExpr<T>::cloneII() const {
 }
 
 template <class T>
-void ImageExpr<T>::save(const String& fileName) const {
+void ImageExpr<T>::save(const std::string& fileName) const {
   // Note that an ImageExpr is opened by ImageOpener.
   // Check that the expression is given.
   if (exprString_p.empty()) {
@@ -149,7 +151,7 @@ void ImageExpr<T>::save(const String& fileName) const {
   JsonOut jout(fileName + "/imageexpr.json");
   jout.start();
   jout.write("Version", 1);
-  String dt(ValType::getTypeStr(this->dataType()));
+  std::string dt(ValType::getTypeStr(this->dataType()));
   TrimInPlace(dt);
   jout.write("DataType", dt);
   jout.write("ImageExpr", exprString_p);
@@ -168,7 +170,7 @@ bool ImageExpr<T>::setMiscInfo(const RecordInterface& newInfo) {
 }
 
 template <class T>
-String ImageExpr<T>::imageType() const {
+std::string ImageExpr<T>::imageType() const {
   return "ImageExpr";
 }
 
@@ -210,7 +212,7 @@ void ImageExpr<T>::doPutSlice(const Array<T>&, const IPosition&, const IPosition
 }
 
 template <class T>
-String ImageExpr<T>::name(bool stripPath) const {
+std::string ImageExpr<T>::name(bool stripPath) const {
   if (fileName_p.empty()) {
     if (exprString_p.empty()) {
       return exprString_p;

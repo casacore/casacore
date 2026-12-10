@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/lattices/LEL/LELInterface.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -107,7 +109,7 @@ class LELConvert : public LELInterface<T> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>

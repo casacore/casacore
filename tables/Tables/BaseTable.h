@@ -36,6 +36,7 @@
 #include <casacore/casa/IO/FileLocker.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <memory>
+#include <string>
 
 #ifdef HAVE_MPI
 #include <mpi.h>
@@ -98,15 +99,15 @@ class AipsIO;
 class BaseTable : public std::enable_shared_from_this<BaseTable> {
  public:
   // Initialize the object.
-  BaseTable(const String& tableName, int tableOption, rownr_t nrrow);
+  BaseTable(const std::string& tableName, int tableOption, rownr_t nrrow);
 
 #ifdef HAVE_MPI
   // MPI version of the constructor
-  BaseTable(MPI_Comm mpiComm, const String& tableName, int tableOption, rownr_t nrrow);
+  BaseTable(MPI_Comm mpiComm, const std::string& tableName, int tableOption, rownr_t nrrow);
 #endif
 
   // Common code shared by the MPI constructor and non-MPI constructor
-  void BaseTableCommon(const String& tableName, int tableOption, rownr_t nrrow);
+  void BaseTableCommon(const std::string& tableName, int tableOption, rownr_t nrrow);
 
   // The destructor will delete the table if needed.
   virtual ~BaseTable();
@@ -178,22 +179,22 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
 
   // Test if the given column is writable.
   // <group>
-  bool isColumnWritable(const String& columnName) const;
+  bool isColumnWritable(const std::string& columnName) const;
   bool isColumnWritable(unsigned int columnIndex) const;
   // </group>
 
   // Test if the given column is stored (otherwise it is virtual).
   // <group>
-  bool isColumnStored(const String& columnName) const;
+  bool isColumnStored(const std::string& columnName) const;
   bool isColumnStored(unsigned int columnIndex) const;
   // </group>
 
   // Get the table name.
-  const String& tableName() const { return name_p; }
+  const std::string& tableName() const { return name_p; }
 
   // Get the names of the tables this table consists of.
   // The default implementation adds the name of this table to the block.
-  virtual void getPartNames(Block<String>& names, bool recursive) const;
+  virtual void getPartNames(Block<std::string>& names, bool recursive) const;
 
   // Rename the table.
   // The following options can be given:
@@ -216,7 +217,7 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   // The rename function in this base class renames the table file.
   // In a derived class (e.g. PlainTable) the function should also
   // be implemented to rename subtables in its keywords.
-  virtual void rename(const String& newName, int tableOption);
+  virtual void rename(const std::string& newName, int tableOption);
 
   // Copy the table and all its subtables.
   // The default implementation of deepCopy is to call copy.
@@ -231,8 +232,8 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   // <dd> Same as Table::New, but followed by markForDelete().
   // </dl>
   // <group>
-  virtual void copy(const String& newName, int tableOption) const;
-  virtual void deepCopy(const String& newName, const Record& dataManagerInfo, const StorageOption&,
+  virtual void copy(const std::string& newName, int tableOption) const;
+  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo, const StorageOption&,
                         int tableOption, bool valueCopy, int endianFormat, bool noRows) const;
   // </group>
 
@@ -247,12 +248,12 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   // This means that the underlying table gets deleted when it is
   // actually destructed.
   // The scratchCallback function is called when needed.
-  void markForDelete(bool callback, const String& oldName);
+  void markForDelete(bool callback, const std::string& oldName);
 
   // Unmark the table for delete.
   // This means the underlying table does not get deleted when destructed.
   // The scratchCallback function is called when needed.
-  void unmarkForDelete(bool callback, const String& oldName);
+  void unmarkForDelete(bool callback, const std::string& oldName);
 
   // Test if the table is marked for delete.
   bool isMarkedForDelete() const { return delete_p; }
@@ -283,7 +284,7 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
 
   // Get the table info of the table with the given name.
   // An empty object is returned when the table is unknown.
-  static TableInfo tableInfo(const String& tableName);
+  static TableInfo tableInfo(const std::string& tableName);
 
   // Write the TableInfo object.
   virtual void flushTableInfo();
@@ -295,7 +296,7 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   virtual BaseColumn* getColumn(unsigned int columnIndex) const = 0;
 
   // Get a column object using its name.
-  virtual BaseColumn* getColumn(const String& columnName) const = 0;
+  virtual BaseColumn* getColumn(const std::string& columnName) const = 0;
 
   // Test if it is possible to add a row to this table.
   virtual bool canAddRow() const;
@@ -330,7 +331,7 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   // </group>
 
   // Find the data manager with the given name or for the given column.
-  virtual DataManager* findDataManager(const String& name, bool byColumn) const = 0;
+  virtual DataManager* findDataManager(const std::string& name, bool byColumn) const = 0;
 
   // Select rows using the given expression (which can be null).
   // Skip first <src>offset</src> matching rows.
@@ -349,7 +350,7 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   std::shared_ptr<BaseTable> select(const Block<bool>& mask);
 
   // Project the given columns (i.e. select the columns).
-  std::shared_ptr<BaseTable> project(const Block<String>& columnNames);
+  std::shared_ptr<BaseTable> project(const Block<std::string>& columnNames);
 
   // Do logical operations on a table.
   // <group>
@@ -366,14 +367,14 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   // </group>
 
   // Sort a table on one or more columns of scalars.
-  std::shared_ptr<BaseTable> sort(const Block<String>& columnNames,
+  std::shared_ptr<BaseTable> sort(const Block<std::string>& columnNames,
                                   const Block<std::shared_ptr<BaseCompare>>& compareObjects,
                                   const Block<int>& sortOrder, int sortOption,
                                   std::shared_ptr<Vector<rownr_t>> sortIterBoundaries = nullptr,
                                   std::shared_ptr<Vector<size_t>> sortIterKeyIdxChange = nullptr);
 
   // Create an iterator.
-  BaseTableIterator* makeIterator(const Block<String>& columnNames,
+  BaseTableIterator* makeIterator(const Block<std::string>& columnNames,
                                   const Block<std::shared_ptr<BaseCompare>>&,
                                   const Block<int>& orders, int option,
                                   bool cacheIterationBoundaries = false);
@@ -382,7 +383,7 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   // The default implementation throws an "invalid operation" exception.
   // <group>
   virtual void addColumn(const ColumnDesc& columnDesc, bool addToParent);
-  virtual void addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
+  virtual void addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
                          bool addToParent);
   virtual void addColumn(const ColumnDesc& columnDesc, const DataManager& dataManager,
                          bool addToParent);
@@ -395,25 +396,25 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   void addColumns(const TableDesc& tableDesc, const Record& dmInfo, bool addToParent);
 
   // Test if columns can be removed.
-  virtual bool canRemoveColumn(const Vector<String>& columnNames) const = 0;
+  virtual bool canRemoveColumn(const Vector<std::string>& columnNames) const = 0;
 
   // Remove columns.
-  virtual void removeColumn(const Vector<String>& columnNames) = 0;
+  virtual void removeColumn(const Vector<std::string>& columnNames) = 0;
 
   // Check if the set of columns can be removed.
   // It checks if columns have not been specified twice and it
   // checks if they exist.
   // If the flag is set an exception is thrown if errors are found.
-  bool checkRemoveColumn(const Vector<String>& columnNames, bool throwException) const;
+  bool checkRemoveColumn(const Vector<std::string>& columnNames, bool throwException) const;
 
   // Test if a column can be renamed.
-  virtual bool canRenameColumn(const String& columnName) const = 0;
+  virtual bool canRenameColumn(const std::string& columnName) const = 0;
 
   // Rename a column.
-  virtual void renameColumn(const String& newName, const String& oldName) = 0;
+  virtual void renameColumn(const std::string& newName, const std::string& oldName) = 0;
 
   // Rename a hypercolumn.
-  virtual void renameHypercolumn(const String& newName, const String& oldName) = 0;
+  virtual void renameHypercolumn(const std::string& newName, const std::string& oldName) = 0;
 
   // Get a vector of row numbers.
   // By default it returns the row numbers 0..nrrow()-1.
@@ -467,7 +468,7 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   rownr_t nrrow_p;                        // # #rows in this table
   rownr_t nrrowToAdd_p;                   // # #rows to be added
   std::shared_ptr<TableDesc> tdescPtr_p;  // # Pointer to table description
-  String name_p;                          // # table name
+  std::string name_p;                          // # table name
   int option_p;                           // # Table constructor option
   bool noWrite_p;                         // # false = do not write the table
   bool delete_p;                          // # true = delete when destructed
@@ -476,7 +477,7 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   int itsTraceId;                         // # table-id for TableTrace tracing
 
   // Do the callback for scratch tables (if callback is set).
-  void scratchCallback(bool isScratch, const String& oldName) const;
+  void scratchCallback(bool isScratch, const std::string& oldName) const;
 
   // Create the table directory when needed (and possible).
   // When the file already exists, check if it is a directory.
@@ -485,16 +486,16 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
 
   // Make a true deep copy of the table.
   // The table is flushed before making the copy.
-  void trueDeepCopy(const String& newName, const Record& dataManagerInfo, const StorageOption&,
+  void trueDeepCopy(const std::string& newName, const Record& dataManagerInfo, const StorageOption&,
                     int tableOption, int endianFormat, bool noRows) const;
 
   // Prepare for copying or renaming a table.
   // It checks if the target table already exists and removes it
   // when necessary.
-  void prepareCopyRename(const String& newName, int tableOption) const;
+  void prepareCopyRename(const std::string& newName, int tableOption) const;
 
   // Rename the subtables (used by rename function).
-  virtual void renameSubTables(const String& newName, const String& oldName);
+  virtual void renameSubTables(const std::string& newName, const std::string& oldName);
 
   // Check if the table already exists.
   // Throw an exception if so.
@@ -525,7 +526,7 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   // Show the info of the given columns.
   // Sort the columns if needed.
   void showColumnInfo(ostream& os, const TableDesc&, unsigned int maxNameLength,
-                      const Array<String>& columnNames, bool sort, bool cOrder) const;
+                      const Array<std::string>& columnNames, bool sort, bool cOrder) const;
 
   // Throw an exception for checkRowNumber.
   void checkRowNumberThrow(rownr_t rownr) const;
@@ -546,7 +547,7 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
 
   // Make the name absolute.
   // It first checks if the name contains valid characters (not only . and /).
-  String makeAbsoluteName(const String& name) const;
+  std::string makeAbsoluteName(const std::string& name) const;
 
 #ifdef HAVE_MPI
   // MPI communicator for parallel I/O.

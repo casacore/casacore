@@ -41,6 +41,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for a very large table.
 // </summary>
@@ -130,7 +132,7 @@ void createTableTSM() {
   AlwaysAssertExit(tab.nrow() == 10 * nrowStep);
 }
 
-void readTable(const String& name, int add) {
+void readTable(const std::string& name, int add) {
   cout << "Reading some rows from ISM table with " << 10 * nrowStep << " rows" << endl;
   Table tab(name);
   AlwaysAssertExit(tab.nrow() == 10 * nrowStep);

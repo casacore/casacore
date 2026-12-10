@@ -32,6 +32,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -75,15 +77,15 @@ class Template {
   //  Default constructor. Need to read data into it
   Template();
   // Create from the file names given
-  explicit Template(const Vector<String> &files);
+  explicit Template(const Vector<std::string> &files);
   // Create from the file name given
-  explicit Template(const String &filename);
+  explicit Template(const std::string &filename);
 
   // Destructor
   ~Template();
 
   // Operators
-  const String &operator[](unsigned int n) { return output_p[n]; }
+  const std::string &operator[](unsigned int n) { return output_p[n]; }
 
   // # Member functions
   //  Clear the object for a re-use.
@@ -91,8 +93,8 @@ class Template {
   // Read the templates file or files into the class. Multiple reading is additive.
   // Errors are reported to cerr, and commented out in the file.
   // <group>
-  void read(const Vector<String> &files);
-  void read(const String &filename);
+  void read(const Vector<std::string> &files);
+  void read(const std::string &filename);
   // </group>
   // Get the number of template entries
   unsigned int getCount() const { return count_p; };
@@ -105,11 +107,11 @@ class Template {
   // Get the various template definition information fields.
   // Meant for testing and special projects only.
   // <group>
-  const String &getTDFlist(unsigned int n) { return tdflist_p[n]; };
-  const String &getTDlist(unsigned int n) { return tdlist_p[n]; };
+  const std::string &getTDFlist(unsigned int n) { return tdflist_p[n]; };
+  const std::string &getTDlist(unsigned int n) { return tdlist_p[n]; };
   const unsigned int &getTDfile(unsigned int n) { return tdfile_p[n]; };
   const unsigned int &getTDline(unsigned int n) { return tdline_p[n]; };
-  const String &getTDname(unsigned int n) { return tdname_p[n]; };
+  const std::string &getTDname(unsigned int n) { return tdname_p[n]; };
   // </group>
 
   // Canonicalise the template entries in the object. If switch true, do only
@@ -125,18 +127,18 @@ class Template {
   // compressed into a general warning.
   void writeOut(ostream &os, const bool warn = false);
   // Write the duplicate list; the userFile gets ***; isSys gives the system switch
-  void writeDup(ostream &os, const String &userFile, bool isSys = false);
+  void writeDup(ostream &os, const std::string &userFile, bool isSys = false);
 
  private:
   // # Data
   //  Each element is a template entry on a single line
-  Block<String> output_p;
+  Block<std::string> output_p;
   // Count the lines
   unsigned int count_p;
   // Count the templates
   unsigned int tcount_p;
   // Record comment lines
-  Block<String> comout_p;
+  Block<std::string> comout_p;
   // And where they originated
   Block<int> comptr_p;
   // And count the comment lines
@@ -146,26 +148,26 @@ class Template {
   // Count the duplicates
   unsigned int dcount_p;
   // Data split of number string (or empty/spaces)
-  Block<String> nstring_p;
+  Block<std::string> nstring_p;
   // Data split all text
-  Block<String> allstring_p;
+  Block<std::string> allstring_p;
   // Data split name string (first include file)
-  Block<String> namstring_p;
+  Block<std::string> namstring_p;
   // Data split numeric number
   Block<unsigned int> nval_p;
 
   // List of files used
-  Block<String> tdflist_p;
+  Block<std::string> tdflist_p;
   // Number of template definitions extracted from input
   unsigned int tdcount_p;
   // List of template definitions
-  Block<String> tdlist_p;
+  Block<std::string> tdlist_p;
   // Pointers to in which file in list
   Block<unsigned int> tdfile_p;
   // Line number in file at which template found
   Block<unsigned int> tdline_p;
   // List of comparison names
-  Block<String> tdname_p;
+  Block<std::string> tdname_p;
 
   // # Constructors
   //  Copy constructor (not implemented)
@@ -175,9 +177,9 @@ class Template {
   Template &operator=(const Template &other);
   // # Member functions
   //  Save comment
-  void setComment(const String &txt, const bool atstart = false);
+  void setComment(const std::string &txt, const bool atstart = false);
   // Save a line
-  void setOutput(const String &txt);
+  void setOutput(const std::string &txt);
 
   // # Static conversion data
   //  Patterns to analyse an input line
@@ -196,18 +198,18 @@ class Template {
   // Simple pattern and replacements to make canonical templates files
   static const unsigned int Ncanon = 52;
   static const Regex PATcanon[Ncanon];
-  static const String REPcanon[Ncanon];
+  static const std::string REPcanon[Ncanon];
 
   // For canonical change: replacement of pattern with pattern
   static const unsigned int Ncanon2 = 15;
   static const Regex PATcanon20[Ncanon2];
   static const Regex PATcanon21[Ncanon2];
-  static const String REPcanon2[Ncanon2];
+  static const std::string REPcanon2[Ncanon2];
 
   // Make canonical numbers of 4 digits minimum
   static const unsigned int Nnmin = 4;
   static const Regex PATnmin[Nnmin];
-  static const String REPnmin[Nnmin];
+  static const std::string REPnmin[Nnmin];
   // Make canonical numbers of 4 digits maximum
   static const unsigned int Nnmax = 1;
   static const Regex PATnmax[Nnmax];
@@ -232,8 +234,8 @@ class Template {
 
   // Replacement patterns for ifs in saved line
   static const unsigned int Ninif = 5;
-  static const String PATinif[Ninif];
-  static const String REPinif[Ninif];
+  static const std::string PATinif[Ninif];
+  static const std::string REPinif[Ninif];
 
   // Tests for finding real templates for duplicate tests
   static const Regex classprelude;
@@ -247,8 +249,8 @@ class Template {
   static const Regex endsp;
   static const Regex mulsp;
   static const Regex constsp;
-  static const String nullsp;
-  static const String singlesp;
+  static const std::string nullsp;
+  static const std::string singlesp;
 
   // Patterns to make all typedefs comparisons for duplicates possible
   // Note that the first three should be in that position for run-time
@@ -256,10 +258,10 @@ class Template {
   static const unsigned int Ntypedef = 23;
   static const Regex PATtypedef0[Ntypedef];
   static const Regex PATtypedef1[Ntypedef];
-  static String REPtypedef[Ntypedef];
+  static std::string REPtypedef[Ntypedef];
 
   // Name of repository files
-  static const String reposName;
+  static const std::string reposName;
 };
 
 }  // namespace casacore

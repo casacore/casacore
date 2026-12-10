@@ -27,6 +27,7 @@
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <vector>
+#include <string>
 
 using namespace std;
 
@@ -49,12 +50,12 @@ MSSelectionErrorHandler& MSSelectionErrorHandler::operator=(const MSSelectionErr
 
 MSSelectionErrorHandler::~MSSelectionErrorHandler() {}
 
-void MSSelectionErrorHandler::reportError(const char* token, const String message) {
+void MSSelectionErrorHandler::reportError(const char* token, const std::string message) {
   if (token != NULL) tokenList.push_back(token);
   messageList.push_back(message);
 }
 
-String MSSelectionErrorHandler::constructMessage() {
+std::string MSSelectionErrorHandler::constructMessage() {
   std::ostringstream Mesg;
   if (messageList.size() > 0) {
     Mesg << messageList[0];
@@ -63,13 +64,13 @@ String MSSelectionErrorHandler::constructMessage() {
     else
       for (unsigned int i = 1; i < messageList.size(); i++) Mesg << std::endl << messageList[i];
   }
-  String casaMesg(Mesg.str());
+  std::string casaMesg(Mesg.str());
   return casaMesg;
 }
 
 void MSSelectionErrorHandler::handleError(MSSelectionError& mssErrorType) {
   if (messageList.size() > 0) {
-    String mesg(constructMessage());
+    std::string mesg(constructMessage());
     mssErrorType.addMessage(mesg);
     throw(mssErrorType);
     // LogIO logIO;

@@ -25,13 +25,15 @@
 
 #include <casacore/meas/MeasUDF/FrequencyUDF.h>
 
+#include <string>
+
 namespace casacore {
 
 FrequencyUDF::FrequencyUDF(FuncType type) : itsType(type), itsRefType(MFrequency::DEFAULT) {}
 
-UDFBase* FrequencyUDF::makeFREQ(const String&) { return new FrequencyUDF(FREQUENCY); }
-UDFBase* FrequencyUDF::makeREST(const String&) { return new FrequencyUDF(REST); }
-UDFBase* FrequencyUDF::makeSHIFT(const String&) { return new FrequencyUDF(SHIFT); }
+UDFBase* FrequencyUDF::makeFREQ(const std::string&) { return new FrequencyUDF(FREQUENCY); }
+UDFBase* FrequencyUDF::makeREST(const std::string&) { return new FrequencyUDF(REST); }
+UDFBase* FrequencyUDF::makeSHIFT(const std::string&) { return new FrequencyUDF(SHIFT); }
 
 void FrequencyUDF::setup(const Table&, const TaQLStyle&) {
   if (operands().size() < 1) {

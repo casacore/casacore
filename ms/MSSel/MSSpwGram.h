@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -67,11 +69,11 @@ class TableExprNode;
 // <group name=MSSpwGramFunctions>
 
 // Declare the bison parser (is implemented by bison command).
-int msSpwGramParseCommand(const MeasurementSet* ms, const String& command);
-int msSpwGramParseCommand(const MeasurementSet* ms, const String& command, Vector<int>& selectedIDs,
+int msSpwGramParseCommand(const MeasurementSet* ms, const std::string& command);
+int msSpwGramParseCommand(const MeasurementSet* ms, const std::string& command, Vector<int>& selectedIDs,
                           Matrix<int>& selectedChanIDs);
 int msSpwGramParseCommand(const MSSpectralWindow& spwSubTable, const MSDataDescription& ddSubTable,
-                          const TableExprNode& colAsTEN, const String& command,
+                          const TableExprNode& colAsTEN, const std::string& command,
                           Vector<int>& selectedIDs, Matrix<int>& selectedChans,
                           Vector<int>& selectedDDIDs);
 

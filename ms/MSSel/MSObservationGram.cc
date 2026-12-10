@@ -36,6 +36,8 @@
 #include <casacore/tables/TaQL/TableParse.h>       // routines used by bison actions
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
 // # Bison defines WHERE, which is also defined in LogOrigin.h (which
@@ -68,7 +70,7 @@ static int posMSObservationGram = 0;
 
 // # Parse the command.
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-TableExprNode baseMSObservationGramParseCommand(MSObservationParse* parser, const String& command,
+TableExprNode baseMSObservationGramParseCommand(MSObservationParse* parser, const std::string& command,
                                                 Vector<int>& selectedIDs) {
   try {
     MSObservationGramrestart(MSObservationGramin);
@@ -84,7 +86,7 @@ TableExprNode baseMSObservationGramParseCommand(MSObservationParse* parser, cons
     selectedIDs = parser->selectedIDs();
     return parser->node();
   } catch (MSSelectionObservationError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msObservationGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
@@ -92,7 +94,7 @@ TableExprNode baseMSObservationGramParseCommand(MSObservationParse* parser, cons
 }
 TableExprNode msObservationGramParseCommand(const MeasurementSet* ms,
                                             const MSObservation& obsSubTable,
-                                            const TableExprNode& colAsTEN, const String& command,
+                                            const TableExprNode& colAsTEN, const std::string& command,
                                             Vector<int>& selectedIDs) {
   TableExprNode ret;
   MSObservationParse* thisParser = new MSObservationParse(ms, obsSubTable, colAsTEN);
@@ -162,7 +164,7 @@ int msObservationGramInput(char* buf, int max_size) {
 
 void MSObservationGramerror(const char*) {
   throw(MSSelectionObservationError("Scan Expression: Parse error at or near '" +
-                                    String(MSObservationGramtext) + "'"));
+                                    std::string(MSObservationGramtext) + "'"));
 }
 
 // String msObservationGramRemoveEscapes (const String& in)

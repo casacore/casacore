@@ -32,6 +32,8 @@
 #include <casacore/tables/DataMan/DataManager.h>
 #include <casacore/casa/Arrays/IPosition.h>
 
+#include <string>
+
 namespace casacore {
 // # Forward Declarations
 class TableExprNode;
@@ -94,7 +96,7 @@ class TableExprNode;
 class VirtualTaQLColumn : public VirtualColumnEngine, public DataManagerColumn {
  public:
   // Construct it with the given TaQL expression.
-  VirtualTaQLColumn(const String& expr, const String& style = String());
+  VirtualTaQLColumn(const std::string& expr, const std::string& style = std::string());
 
   // Construct it with the given specification.
   VirtualTaQLColumn(const Record& spec);
@@ -116,10 +118,10 @@ class VirtualTaQLColumn : public VirtualColumnEngine, public DataManagerColumn {
 
   // Return the type name of the engine.
   // (i.e. its class name VirtualTaQLColumn).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Return the name of the class.
-  static String className();
+  static std::string className();
 
   // Register the class name and the static makeObject "constructor".
   // This will make the engine known to the table system.
@@ -131,10 +133,10 @@ class VirtualTaQLColumn : public VirtualColumnEngine, public DataManagerColumn {
   // If the engine is commonly used, its registration can be added
   // into the registerAllCtor function in DataManReg.cc.
   // This function gets automatically invoked by the table system.
-  static DataManager* makeObject(const String& dataManagerName, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerName, const Record& spec);
 
   // Return the TaQL expression used.
-  const String& expression() const { return itsExpr; }
+  const std::string& expression() const { return itsExpr; }
 
   // Set the shape of an array in the column.
   // It is only called (right after the constructor) if the array has
@@ -157,12 +159,12 @@ class VirtualTaQLColumn : public VirtualColumnEngine, public DataManagerColumn {
 
  private:
   // Create the column object for the scalar column in this engine.
-  virtual DataManagerColumn* makeScalarColumn(const String& columnName, int dataType,
-                                              const String&);
+  virtual DataManagerColumn* makeScalarColumn(const std::string& columnName, int dataType,
+                                              const std::string&);
 
   // Create the column object for the indirect array column in this engine.
-  virtual DataManagerColumn* makeIndArrColumn(const String& columnName, int dataType,
-                                              const String& dataTypeId);
+  virtual DataManagerColumn* makeIndArrColumn(const std::string& columnName, int dataType,
+                                              const std::string& dataTypeId);
 
   // Let the engine initialize the object for a new table.
   // It defines a column keyword holding the expression.
@@ -184,7 +186,7 @@ class VirtualTaQLColumn : public VirtualColumnEngine, public DataManagerColumn {
   virtual void getdouble(rownr_t rownr, double* dataPtr);
   virtual void getComplex(rownr_t rownr, Complex* dataPtr);
   virtual void getDComplex(rownr_t rownr, DComplex* dataPtr);
-  virtual void getString(rownr_t rownr, String* dataPtr);
+  virtual void getString(rownr_t rownr, std::string* dataPtr);
   // </group>
 
   // Get the array value in the given row.
@@ -216,9 +218,9 @@ class VirtualTaQLColumn : public VirtualColumnEngine, public DataManagerColumn {
   bool itsIsArray;
   bool itsIsConst;  // # Constant expression?
   bool itsTempWritable;
-  String itsColumnName;
-  String itsExpr;          // # TaQL expression
-  String itsStyle;         // # TaQL style
+  std::string itsColumnName;
+  std::string itsExpr;          // # TaQL expression
+  std::string itsStyle;         // # TaQL style
   TableExprNode* itsNode;  // # compiled TaQL expression
   IPosition itsShape;      // # The shape of the column.
   unsigned int itsMaxLen;  // # The maximum length of a 'fixed length' string.
@@ -235,7 +237,7 @@ class VirtualTaQLColumn : public VirtualColumnEngine, public DataManagerColumn {
   };
   Complex itsComplex;
   DComplex itsDComplex;
-  String itsString;
+  std::string itsString;
   ArrayBase* itsCurArray;  // # array value (constant or in itsCurRow)
   rownr_t itsCurRow;       // # row of current array value
 };

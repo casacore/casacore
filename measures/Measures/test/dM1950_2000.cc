@@ -41,6 +41,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 namespace casacore {
 void fk45(double R1950, double D1950, double BEPOCH, double &R2000, double &D2000, double X2000[3],
           Vector<double> V2000[]);
@@ -174,7 +176,7 @@ int main() {
     cout << "Demonstrate B1950<-> J2000" << endl;
     cout << "----------------------------------------------------" << endl;
 
-    String epoch;
+    std::string epoch;
     //	while (epoch != "B1950" && epoch != "J2000") {
     //  cout << "Specify the base epoch (B1950, J2000) [B1950]: ";
     // The following and other flush() are necessary for cfront (although

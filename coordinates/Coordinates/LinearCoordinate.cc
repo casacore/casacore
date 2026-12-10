@@ -42,12 +42,14 @@
 
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LinearCoordinate::LinearCoordinate(unsigned int naxis) : Coordinate() {
   Vector<double> refVal(naxis), refPix(naxis), incr(naxis);
   Matrix<double> pc(naxis, naxis);
-  Vector<String> names(naxis), units(naxis);
+  Vector<std::string> names(naxis), units(naxis);
   //
   pc = 0.0;
   for (unsigned int i = 0; i < naxis; i++) {
@@ -55,8 +57,8 @@ LinearCoordinate::LinearCoordinate(unsigned int naxis) : Coordinate() {
     refPix[i] = 0.0;
     incr[i] = 1.0;
     pc(i, i) = 1.0;
-    units[i] = String("");
-    names[i] = String("");
+    units[i] = std::string("");
+    names[i] = std::string("");
   }
   //
   makeWCS(wcs_p, naxis, refPix, refVal, incr, pc, units, names);
@@ -64,7 +66,7 @@ LinearCoordinate::LinearCoordinate(unsigned int naxis) : Coordinate() {
   setDefaultWorldMixRanges();
 }
 
-LinearCoordinate::LinearCoordinate(const Vector<String>& names, const Vector<String>& units,
+LinearCoordinate::LinearCoordinate(const Vector<std::string>& names, const Vector<std::string>& units,
                                    const Vector<double>& refVal, const Vector<double>& inc,
                                    const Matrix<double>& pc, const Vector<double>& refPix)
     : Coordinate() {
@@ -74,7 +76,7 @@ LinearCoordinate::LinearCoordinate(const Vector<String>& names, const Vector<Str
   setDefaultWorldMixRanges();
 }
 
-LinearCoordinate::LinearCoordinate(const Vector<String>& names,
+LinearCoordinate::LinearCoordinate(const Vector<std::string>& names,
                                    const Vector<Quantum<double>>& refVal,
                                    const Vector<Quantum<double>>& inc, const Matrix<double>& pc,
                                    const Vector<double>& refPix)
@@ -87,7 +89,7 @@ LinearCoordinate::LinearCoordinate(const Vector<String>& names,
                AipsError);
   //
   Vector<double> cdelt(n), crval(n);
-  Vector<String> units(n);
+  Vector<std::string> units(n);
   for (unsigned int i = 0; i < n; i++) {
     if (refVal[i].isConform(inc[i])) {
       // Assign
@@ -124,7 +126,7 @@ LinearCoordinate::LinearCoordinate(const ::wcsprm& wcs, bool oneRel) : Coordinat
 
     // Fix up FITS units case
 
-    String name(wcs.cunit[i]);
+    std::string name(wcs.cunit[i]);
     Unit u(name);
     Unit u2 = UnitMap::fromFITS(u);
     strncpy(wcs_p.cunit[i], u2.getName().c_str(), 9);
@@ -154,7 +156,7 @@ LinearCoordinate::~LinearCoordinate() {
 
 Coordinate::Type LinearCoordinate::type() const { return Coordinate::LINEAR; }
 
-String LinearCoordinate::showType() const { return String("Linear"); }
+std::string LinearCoordinate::showType() const { return std::string("Linear"); }
 
 unsigned int LinearCoordinate::nPixelAxes() const { return wcs_p.naxis; }
 
@@ -168,20 +170,20 @@ bool LinearCoordinate::toPixel(Vector<double>& pixel, const Vector<double>& worl
   return toPixelWCS(pixel, world, wcs_p);
 }
 
-Vector<String> LinearCoordinate::worldAxisNames() const {
+Vector<std::string> LinearCoordinate::worldAxisNames() const {
   const unsigned int n = nPixelAxes();
-  Vector<String> tmp(n);
+  Vector<std::string> tmp(n);
   for (unsigned int i = 0; i < n; i++) {
-    tmp[i] = String(wcs_p.ctype[i]);
+    tmp[i] = std::string(wcs_p.ctype[i]);
   }
   return tmp;
 }
 
-Vector<String> LinearCoordinate::worldAxisUnits() const {
+Vector<std::string> LinearCoordinate::worldAxisUnits() const {
   const unsigned int n = nWorldAxes();
-  Vector<String> tmp(n);
+  Vector<std::string> tmp(n);
   for (unsigned int i = 0; i < n; i++) {
-    tmp[i] = String(wcs_p.cunit[i]);
+    tmp[i] = std::string(wcs_p.cunit[i]);
   }
   return tmp;
 }
@@ -219,7 +221,7 @@ Vector<double> LinearCoordinate::referencePixel() const {
   return tmp;
 }
 
-bool LinearCoordinate::setWorldAxisNames(const Vector<String>& names) {
+bool LinearCoordinate::setWorldAxisNames(const Vector<std::string>& names) {
   bool ok = (names.nelements() == nWorldAxes());
   if (!ok) {
     set_error("names vector has the wrong size");
@@ -232,7 +234,7 @@ bool LinearCoordinate::setWorldAxisNames(const Vector<String>& names) {
   return ok;
 }
 
-bool LinearCoordinate::setWorldAxisUnits(const Vector<String>& units) {
+bool LinearCoordinate::setWorldAxisUnits(const Vector<std::string>& units) {
   Vector<double> d1 = increment();
   bool ok = Coordinate::setWorldAxisUnits(units);
   if (ok) {
@@ -247,7 +249,7 @@ bool LinearCoordinate::setWorldAxisUnits(const Vector<String>& units) {
   return ok;
 }
 
-bool LinearCoordinate::overwriteWorldAxisUnits(const Vector<String>& units) {
+bool LinearCoordinate::overwriteWorldAxisUnits(const Vector<std::string>& units) {
   bool ok = units.nelements() == nWorldAxes();
   if (ok) {
     for (unsigned int i = 0; i < nWorldAxes(); i++) {
@@ -328,10 +330,10 @@ bool LinearCoordinate::near(const Coordinate& other, const Vector<int>& excludeA
 
   // Check descriptor vector lengths
 
-  Vector<String> names1(worldAxisNames());
-  Vector<String> names2(lCoord.worldAxisNames());
-  Vector<String> units1(worldAxisUnits());
-  Vector<String> units2(lCoord.worldAxisUnits());
+  Vector<std::string> names1(worldAxisNames());
+  Vector<std::string> names2(lCoord.worldAxisNames());
+  Vector<std::string> units1(worldAxisUnits());
+  Vector<std::string> units2(lCoord.worldAxisUnits());
   Vector<double> crval1(referenceValue());
   Vector<double> crval2(lCoord.referenceValue());
   Vector<double> cdelt1(increment());
@@ -387,9 +389,9 @@ bool LinearCoordinate::near(const Coordinate& other, const Vector<int>& excludeA
       // trailing white space (FITS length will be 8 chars)
       //
       {
-        String x1 = names1(i);
+        std::string x1 = names1(i);
         ToUpperCaseInPlace(x1);
-        String x2 = names2(i);
+        std::string x2 = names2(i);
         ToUpperCaseInPlace(x2);
         //
         size_t i1 = x1.find_first_of(kExtendedWhiteSpaceCharacters);
@@ -397,8 +399,8 @@ bool LinearCoordinate::near(const Coordinate& other, const Vector<int>& excludeA
         size_t i2 = x2.find_first_of(kExtendedWhiteSpaceCharacters);
         if (i2 == std::string::npos) i2 = x2.length();
         //
-        String y1 = x1.substr(0, i1);
-        String y2 = x2.substr(0, i2);
+        std::string y1 = x1.substr(0, i1);
+        std::string y2 = x2.substr(0, i2);
         //
         if (y1 != y2) {
           oss << "The LinearCoordinates have differing axis names for axis " << i;
@@ -415,9 +417,9 @@ bool LinearCoordinate::near(const Coordinate& other, const Vector<int>& excludeA
       // but case different if its been throgh FITS...
 
       {
-        String x1 = units1(i);
+        std::string x1 = units1(i);
         ToUpperCaseInPlace(x1);
-        String x2 = units2(i);
+        std::string x2 = units2(i);
         ToUpperCaseInPlace(x2);
         //
         size_t i1 = x1.find_first_of(kExtendedWhiteSpaceCharacters);
@@ -425,8 +427,8 @@ bool LinearCoordinate::near(const Coordinate& other, const Vector<int>& excludeA
         size_t i2 = x2.find_first_of(kExtendedWhiteSpaceCharacters);
         if (i2 == std::string::npos) i2 = x2.length();
         //
-        String y1 = String(x1.substr(0, i1));
-        String y2 = String(x2.substr(0, i2));
+        std::string y1 = std::string(x1.substr(0, i1));
+        std::string y2 = std::string(x2.substr(0, i2));
         if (y1 != y2) {
           oss << "The LinearCoordinates have differing axis units for axis " << i;
           set_error(oss.str());
@@ -463,11 +465,11 @@ bool LinearCoordinate::near(const Coordinate& other, const Vector<int>& excludeA
   Matrix<double> pc1 = linearTransform();
   Matrix<double> pc2 = lCoord.linearTransform();
   if (pc1.nrow() != pc2.nrow()) {
-    set_error(String("The LinearCoordinates have different PC matrix shapes"));
+    set_error(std::string("The LinearCoordinates have different PC matrix shapes"));
     return false;
   }
   if (pc1.ncolumn() != pc2.ncolumn()) {
-    set_error(String("The LinearCoordinates have different PC matrix shapes"));
+    set_error(std::string("The LinearCoordinates have different PC matrix shapes"));
     return false;
   }
 
@@ -482,7 +484,7 @@ bool LinearCoordinate::near(const Coordinate& other, const Vector<int>& excludeA
       for (unsigned int i = 0; i < row1.nelements(); i++) {
         if (!exclude(i)) {
           if (!casacore::near(row1(i), row2(i), tol)) {
-            set_error(String("The LinearCoordinates have different PC matrices"));
+            set_error(std::string("The LinearCoordinates have different PC matrices"));
             return false;
           }
         }
@@ -493,7 +495,7 @@ bool LinearCoordinate::near(const Coordinate& other, const Vector<int>& excludeA
   return true;
 }
 
-bool LinearCoordinate::save(RecordInterface& container, const String& fieldName) const {
+bool LinearCoordinate::save(RecordInterface& container, const std::string& fieldName) const {
   bool ok = (!container.isDefined(fieldName));
   if (ok) {
     Record subrec;
@@ -510,7 +512,7 @@ bool LinearCoordinate::save(RecordInterface& container, const String& fieldName)
 }
 
 LinearCoordinate* LinearCoordinate::restore(const RecordInterface& container,
-                                            const String& fieldName) {
+                                            const std::string& fieldName) {
   if (!container.isDefined(fieldName)) {
     return nullptr;
   }
@@ -540,13 +542,13 @@ LinearCoordinate* LinearCoordinate::restore(const RecordInterface& container,
   if (!subrec.isDefined("axes")) {
     return nullptr;
   }
-  Vector<String> axes;
+  Vector<std::string> axes;
   subrec.get("axes", axes);
   //
   if (!subrec.isDefined("units")) {
     return nullptr;
   }
-  Vector<String> units;
+  Vector<std::string> units;
   subrec.get("units", units);
   //
   LinearCoordinate* pLinear = new LinearCoordinate(axes, units, crval, cdelt, pc, crpix);
@@ -583,12 +585,12 @@ Coordinate* LinearCoordinate::makeFourierCoordinate(const Vector<bool>& axes,
   // Find the canonical input units that we should convert to.
   // Find the Fourier coordinate names and units
 
-  const Vector<String>& units(worldAxisUnits());
-  const Vector<String>& names(worldAxisNames());
+  const Vector<std::string>& units(worldAxisUnits());
+  const Vector<std::string>& names(worldAxisNames());
   //
-  Vector<String> unitsCanon(worldAxisUnits().copy());
-  Vector<String> unitsOut = worldAxisUnits().copy();
-  Vector<String> namesOut(worldAxisNames().copy());
+  Vector<std::string> unitsCanon(worldAxisUnits().copy());
+  Vector<std::string> unitsOut = worldAxisUnits().copy();
+  Vector<std::string> namesOut(worldAxisNames().copy());
   //
   Vector<double> crval2(referenceValue().copy());
   Vector<double> crpix(referencePixel().copy());
@@ -618,7 +620,7 @@ Coordinate* LinearCoordinate::makeFourierCoordinate(const Vector<bool>& axes,
 
   LinearXform linear(referencePixel(), increment(), linearTransform());
   //
-  String errMsg;
+  std::string errMsg;
   LinearXform* pLinearF = linear.fourierInvert(errMsg, axes, crpix, scale);
   if (pLinearF == nullptr) {
     set_error(errMsg);
@@ -633,8 +635,8 @@ Coordinate* LinearCoordinate::makeFourierCoordinate(const Vector<bool>& axes,
 
 void LinearCoordinate::makeWCS(::wcsprm& wcs, unsigned int naxis, const Vector<double>& refPix,
                                const Vector<double>& refVal, const Vector<double>& incr,
-                               const Matrix<double>& pc, const Vector<String>& units,
-                               const Vector<String>& names) {
+                               const Matrix<double>& pc, const Vector<std::string>& units,
+                               const Vector<std::string>& names) {
   AlwaysAssert(refPix.nelements() == naxis && refVal.nelements() == naxis &&
                    incr.nelements() == naxis && pc.nrow() == naxis && pc.ncolumn() == naxis &&
                    units.nelements() == naxis && names.nelements() == naxis,

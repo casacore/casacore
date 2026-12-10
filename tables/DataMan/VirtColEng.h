@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/DataManager.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -198,18 +200,18 @@ class VirtualColumnEngine : public DataManager {
   // Create a scalar column.
   // The default implementation throws an exception that it cannot
   // do it for this column.
-  virtual DataManagerColumn* makeScalarColumn(const String& columnName, int dataType,
-                                              const String& dataTypeId);
+  virtual DataManagerColumn* makeScalarColumn(const std::string& columnName, int dataType,
+                                              const std::string& dataTypeId);
   // Create a direct array column.
   // The default implementation calls makeIndArrColumn
   // (when reading the user sees no difference between direct and indirect).
-  virtual DataManagerColumn* makeDirArrColumn(const String& columnName, int dataType,
-                                              const String& dataTypeId);
+  virtual DataManagerColumn* makeDirArrColumn(const std::string& columnName, int dataType,
+                                              const std::string& dataTypeId);
   // Create an indirect array column.
   // The default implementation throws an exception that it cannot
   // do it for this column.
-  virtual DataManagerColumn* makeIndArrColumn(const String& columnName, int dataType,
-                                              const String& dataTypeId);
+  virtual DataManagerColumn* makeIndArrColumn(const std::string& columnName, int dataType,
+                                              const std::string& dataTypeId);
   // </group>
 };
 

@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/TaQL/TableExprData.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -49,7 +51,7 @@ class LogMessage;
 class LogFilterExpr : public TableExprData {
  public:
   // Construct it from an expression which gets parsed.
-  LogFilterExpr(const String& expr);
+  LogFilterExpr(const std::string& expr);
 
   // Copy constructor (copy semantics).
   LogFilterExpr(const LogFilterExpr&);
@@ -65,7 +67,7 @@ class LogFilterExpr : public TableExprData {
   // Get the data.
   // <group>
   virtual double getDouble(const Block<int>& fieldNrs) const;
-  virtual String getString(const Block<int>& fieldNrs) const;
+  virtual std::string getString(const Block<int>& fieldNrs) const;
   // </group>
 
   // Get the data type of the various values.

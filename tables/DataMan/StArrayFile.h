@@ -35,6 +35,7 @@
 
 #include <memory>
 #include <type_traits>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -133,7 +134,7 @@ class StManArrayFile {
   // The buffersize is used to allocate a buffer of a proper size
   // for the underlying filebuf object (see iostream package).
   // A bufferSize 0 means using the default size (currently 65536).
-  StManArrayFile(const String& name, ByteIO::OpenOption, unsigned int version = 0,
+  StManArrayFile(const std::string& name, ByteIO::OpenOption, unsigned int version = 0,
                  bool bigEndian = true, unsigned int bufferSize = 0,
                  const std::shared_ptr<MultiFileBase>& = std::shared_ptr<MultiFileBase>());
 
@@ -193,7 +194,7 @@ class StManArrayFile {
   }
   unsigned int putShape(const IPosition& shape, int64_t& fileOffset, const Complex*);
   unsigned int putShape(const IPosition& shape, int64_t& fileOffset, const DComplex*);
-  unsigned int putShape(const IPosition& shape, int64_t& fileOffset, const String*);
+  unsigned int putShape(const IPosition& shape, int64_t& fileOffset, const std::string*);
   // </group>
 
   // Get the reference count.
@@ -244,7 +245,7 @@ class StManArrayFile {
   // data);
   void put(int64_t fileOffset, int64_t arrayOffset, uint64_t nr, const Complex* data);
   void put(int64_t fileOffset, int64_t arrayOffset, uint64_t nr, const DComplex* data);
-  void put(int64_t fileOffset, int64_t arrayOffset, uint64_t nr, const String* data);
+  void put(int64_t fileOffset, int64_t arrayOffset, uint64_t nr, const std::string* data);
   // </group>
 
   // Get the shape at the given file offset.
@@ -292,7 +293,7 @@ class StManArrayFile {
   // #//    void get (int64_t fileOffset, int64_t arrayOffset, uint64_t nr, long double* data);
   void get(int64_t fileOffset, int64_t arrayOffset, uint64_t nr, Complex* data);
   void get(int64_t fileOffset, int64_t arrayOffset, uint64_t nr, DComplex* data);
-  void get(int64_t fileOffset, int64_t arrayOffset, uint64_t nr, String* data);
+  void get(int64_t fileOffset, int64_t arrayOffset, uint64_t nr, std::string* data);
   // </group>
 
   // Copy the array with <src>nr</src> elements from one file offset

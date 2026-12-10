@@ -30,6 +30,8 @@
 #include <casacore/casa/System/ProgressMeter.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LatticeHistProgress::~LatticeHistProgress() { delete itsMeter; }
@@ -46,8 +48,8 @@ void LatticeHistProgress::initDerived()
   // is set by calling LatticeProgress::init which then
   // calls this initDerived function
   //
-  itsMeter = new ProgressMeter(0.0, double(expectedNsteps()), String("Generate Storage Image"),
-                               String("Accumulation Iterations"), String(""), String(""), true,
+  itsMeter = new ProgressMeter(0.0, double(expectedNsteps()), std::string("Generate Storage Image"),
+                               std::string("Accumulation Iterations"), std::string(""), std::string(""), true,
                                max(1, int(expectedNsteps() / 20)));
 }
 

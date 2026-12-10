@@ -34,6 +34,7 @@
 
 #include <map>
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -176,7 +177,7 @@ class ColumnDesc {
 
   // Get the name of the column.
   // # Maybe it can be inlined.
-  const String& name() const;
+  const std::string& name() const;
 
   // Get the data type of the column.
   // This always returns the type of a scalar, even when the column
@@ -190,30 +191,30 @@ class ColumnDesc {
 
   // Get the type id for non-standard data types (i.e. for TpOther).
   // For standard data types the returned string is empty.
-  const String& dataTypeId() const { return colPtr_p->dataTypeId(); }
+  const std::string& dataTypeId() const { return colPtr_p->dataTypeId(); }
 
   // Get the type name of the default data manager.
-  const String& dataManagerType() const { return colPtr_p->dataManagerType(); }
+  const std::string& dataManagerType() const { return colPtr_p->dataManagerType(); }
 
   // Get the type name of the default data manager
   // (allowing it to be changed).
-  String& dataManagerType() { return colPtr_p->dataManagerType(); }
+  std::string& dataManagerType() { return colPtr_p->dataManagerType(); }
 
   // Get the data manager group.
-  const String& dataManagerGroup() const { return colPtr_p->dataManagerGroup(); }
+  const std::string& dataManagerGroup() const { return colPtr_p->dataManagerGroup(); }
 
   // Get the data manager group.
   // (allowing it to be changed).
-  String& dataManagerGroup() { return colPtr_p->dataManagerGroup(); }
+  std::string& dataManagerGroup() { return colPtr_p->dataManagerGroup(); }
 
   // If <src>always==true</src> they are always set, otherwise only if empty.
   void setDefaultDataManager(bool always = true) { colPtr_p->setDefaultDataManager(always); }
 
   // Get comment string.
-  const String& comment() const { return colPtr_p->comment(); }
+  const std::string& comment() const { return colPtr_p->comment(); }
 
   // Get comment string (allowing it to be changed).
-  String& comment() { return colPtr_p->comment(); }
+  std::string& comment() { return colPtr_p->comment(); }
 
   // Get the options. The possible options are defined by the enum Option.
   // E.g.
@@ -304,7 +305,7 @@ class ColumnDesc {
   friend ostream& operator<<(ostream& ios, const ColumnDesc& cd);
 
   // Set the name of the column.
-  void setName(const String& name) { colPtr_p->setName(name); }
+  void setName(const std::string& name) { colPtr_p->setName(name); }
 
   // Create a RefColumn column object out of this column description.
   RefColumn* makeRefColumn(RefTable* rtp, BaseColumn* bcp) const {
@@ -315,13 +316,13 @@ class ColumnDesc {
   ConcatColumn* makeConcatColumn(ConcatTable* rtp) const { return colPtr_p->makeConcatColumn(rtp); }
 
   // Define the type of a XXColumnDesc construction function.
-  typedef BaseColumnDesc* ColumnDescCtor(const String& className);
+  typedef BaseColumnDesc* ColumnDescCtor(const std::string& className);
 
   // Get a construction function for a XXColumnDesc object (thread-safe).
-  static ColumnDescCtor* getCtor(const String& name);
+  static ColumnDescCtor* getCtor(const std::string& name);
 
   // Register a "XXColumnDesc" constructor (thread-safe).
-  static void registerCtor(const String& name, ColumnDescCtor* func);
+  static void registerCtor(const std::string& name, ColumnDescCtor* func);
 
  private:
   // A mutex for additions to the constructor map.
@@ -335,10 +336,10 @@ class ColumnDesc {
   // The map is filled with the main XXColumnDesc construction functions
   // by the function registerColumnDesc upon the first call of
   // <src>ColumnDesc::getFile</src>.
-  static std::map<String, ColumnDescCtor*>& getRegisterMap();
+  static std::map<std::string, ColumnDescCtor*>& getRegisterMap();
 
   // Register the main data managers.
-  static std::map<String, ColumnDescCtor*> initRegisterMap();
+  static std::map<std::string, ColumnDescCtor*> initRegisterMap();
 
   // Construct from a pointer (for class BaseColumn).
   ColumnDesc(BaseColumnDesc*);
@@ -352,7 +353,7 @@ class ColumnDesc {
   void checkAdd(const ColumnDescSet& cds) const { colPtr_p->checkAdd(cds); }
   // Check when a column gets renamed in a table description.
   // It is not used.
-  void checkRename(const ColumnDescSet& cds, const String& newName) const {
+  void checkRename(const ColumnDescSet& cds, const std::string& newName) const {
     colPtr_p->checkRename(cds, newName);
   }
   // </group>
@@ -363,7 +364,7 @@ class ColumnDesc {
   // to update the virtual column list.
   // <group>
   void handleAdd(ColumnDescSet& cds) { colPtr_p->handleAdd(cds); }
-  void handleRename(ColumnDescSet& cds, const String& oldName) {
+  void handleRename(ColumnDescSet& cds, const std::string& oldName) {
     colPtr_p->handleRename(cds, oldName);
   }
   void handleRemove(ColumnDescSet& cds) { colPtr_p->handleRemove(cds); }
@@ -372,7 +373,7 @@ class ColumnDesc {
   // This function allows each column to act upon a rename of another column.
   // If the old name is used internally, the column can update itself.
   // It is called after handleRename has been called.
-  void renameAction(const String& newName, const String& oldName) {
+  void renameAction(const std::string& newName, const std::string& oldName) {
     colPtr_p->renameAction(newName, oldName);
   }
 

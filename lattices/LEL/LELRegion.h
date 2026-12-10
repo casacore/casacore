@@ -31,6 +31,8 @@
 #include <casacore/lattices/LEL/LELInterface.h>
 #include <casacore/lattices/LRegions/LatticeRegion.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -105,7 +107,7 @@ class LELRegion : public LELInterface<bool> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Form a compound from the regions.
   // <group>
@@ -183,7 +185,7 @@ class LELRegionAsBool : public LELInterface<bool> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
  private:
   // Member variables.

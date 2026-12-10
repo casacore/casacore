@@ -32,6 +32,8 @@
 #include <casacore/casa/Utilities/ValType.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SSMIndStringColumn::SSMIndStringColumn(SSMBase* aParent, int aDataType, unsigned int aColNr)
@@ -62,7 +64,7 @@ IPosition SSMIndStringColumn::shape(rownr_t aRowNr) {
     itsSSMPtr->getStringHandler()->getShape(aShape, buf[0], buf[1], buf[2]);
   } else {
     throw DataManInvOper("SSMIndStringColumn::getShape: no array in row " +
-                         String(std::to_string(aRowNr)) + " in column " + columnName() +
+                         std::string(std::to_string(aRowNr)) + " in column " + columnName() +
                          " of table " + itsSSMPtr->table().tableName());
   }
   return aShape;
@@ -90,10 +92,10 @@ void SSMIndStringColumn::getArrayV(rownr_t aRowNr, ArrayBase& aDataPtr) {
     getRowValue(buf, aRowNr);
     if (buf[2] == 0) {
       throw DataManInvOper("SSMIndStringColumn::getArrayStringV: no array in row " +
-                           String(std::to_string(aRowNr)) + " in column " + columnName() +
+                           std::string(std::to_string(aRowNr)) + " in column " + columnName() +
                            " of table " + itsSSMPtr->table().tableName());
     }
-    itsSSMPtr->getStringHandler()->get(static_cast<Array<String>&>(aDataPtr), buf[0], buf[1],
+    itsSSMPtr->getStringHandler()->get(static_cast<Array<std::string>&>(aDataPtr), buf[0], buf[1],
                                        buf[2], true);
   }
 }
@@ -107,7 +109,7 @@ void SSMIndStringColumn::putArrayV(rownr_t aRowNr, const ArrayBase& aDataPtr) {
     // an overwrite.
     getRowValue(buf, aRowNr);
     itsSSMPtr->getStringHandler()->put(buf[0], buf[1], buf[2],
-                                       static_cast<const Array<String>&>(aDataPtr), true);
+                                       static_cast<const Array<std::string>&>(aDataPtr), true);
     putValue(aRowNr, buf);
   }
 }

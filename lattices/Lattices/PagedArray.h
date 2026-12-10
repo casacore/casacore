@@ -35,6 +35,8 @@
 #include <casacore/tables/DataMan/TiledStManAccessor.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -382,7 +384,7 @@ class PagedArray : public Lattice<T> {
   // Construct a new PagedArray with the specified shape. A new Table with
   // the specified filename is constructed to hold the array. The Table will
   // remain on disk after the PagedArray goes out of scope or is deleted.
-  PagedArray(const TiledShape& shape, const String& filename);
+  PagedArray(const TiledShape& shape, const std::string& filename);
 
   // Construct a new PagedArray with the specified shape. A scratch Table is
   // created in the current working directory to hold the array. This Table
@@ -396,11 +398,11 @@ class PagedArray : public Lattice<T> {
 
   // Construct a new PagedArray, with the specified shape, in the specified
   // row and column of the supplied Table.
-  PagedArray(const TiledShape& shape, Table& file, const String& columnName, unsigned int rowNum);
+  PagedArray(const TiledShape& shape, Table& file, const std::string& columnName, unsigned int rowNum);
 
   // Reconstruct from a pre-existing PagedArray in the default row and
   // column of the supplied Table with the supplied filename.
-  explicit PagedArray(const String& filename);
+  explicit PagedArray(const std::string& filename);
 
   // Reconstruct from a pre-existing PagedArray in the default row and
   // column of the supplied Table.
@@ -408,7 +410,7 @@ class PagedArray : public Lattice<T> {
 
   // Reconstruct from a pre-existing PagedArray in the specified row and
   // column of the supplied Table.
-  PagedArray(Table& file, const String& columnName, unsigned int rowNum);
+  PagedArray(Table& file, const std::string& columnName, unsigned int rowNum);
 
   // The copy constructor which uses reference semantics. Copying by value
   // doesn't make sense, because it would require the creation of a
@@ -439,7 +441,7 @@ class PagedArray : public Lattice<T> {
 
   // Return the current Table name. By default this includes the full path.
   // The path preceeding the file name can be stripped off on request.
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // Functions to resize the PagedArray. The old contents are lost. Usage of
   // this function is NOT currently recommended (see the <linkto
@@ -447,7 +449,7 @@ class PagedArray : public Lattice<T> {
   void resize(const TiledShape& newShape);
 
   // Returns the current table name (ie. filename) of this PagedArray.
-  const String& tableName() const;
+  const std::string& tableName() const;
 
   // Return the current table object.
   // <group>
@@ -456,10 +458,10 @@ class PagedArray : public Lattice<T> {
   // </group>
 
   // Returns the current Table column name of this PagedArray.
-  const String& columnName() const;
+  const std::string& columnName() const;
 
   // Returns the default TableColumn name for a PagedArray.
-  static String defaultColumn();
+  static std::string defaultColumn();
 
   // Returns an accessor to the tiled storage manager.
   const ROTiledStManAccessor& accessor() const;
@@ -570,9 +572,9 @@ class PagedArray : public Lattice<T> {
   // make the ArrayColumn
   void makeArray(const TiledShape& shape);
   // Make a Table to hold this PagedArray
-  void makeTable(const String& filename, Table::TableOption option);
+  void makeTable(const std::string& filename, Table::TableOption option);
   // The default comment for PagedArray Colums
-  static String defaultComment();
+  static std::string defaultComment();
   // Get the writable ArrayColumn object.
   // It reopens the table for write if needed.
   ArrayColumn<T>& getRWArray();
@@ -583,11 +585,11 @@ class PagedArray : public Lattice<T> {
   // </group>
 
   mutable Table itsTable;
-  String itsColumnName;
+  std::string itsColumnName;
   unsigned int itsRowNumber;
   mutable bool itsIsClosed;
   mutable bool itsMarkDelete;
-  String itsTableName;
+  std::string itsTableName;
   bool itsWritable;
   TableLock itsLockOpt;
   mutable ArrayColumn<T> itsArray;
@@ -618,12 +620,12 @@ inline const Table& PagedArray<T>::table() const {
 }
 
 template <class T>
-inline const String& PagedArray<T>::columnName() const {
+inline const std::string& PagedArray<T>::columnName() const {
   return itsColumnName;
 }
 
 template <class T>
-inline String PagedArray<T>::defaultColumn() {
+inline std::string PagedArray<T>::defaultColumn() {
   return "PagedArray";
 }
 

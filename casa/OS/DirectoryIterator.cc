@@ -28,6 +28,7 @@
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <errno.h>                 // needed for errno
+#include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -124,7 +125,7 @@ void DirectoryIterator::operator++() {
   }
   // Read the entries until a match with the expression is found.
   // Skip . and ..
-  String name;
+  std::string name;
   do {
 #if defined(AIPS_CRAY_PGI)
     if (itsNameInx >= itsNrNames) {
@@ -145,7 +146,7 @@ void DirectoryIterator::operator++() {
 
 void DirectoryIterator::operator++(int) { operator++(); }
 
-String DirectoryIterator::name() const {
+std::string DirectoryIterator::name() const {
   if (itsEnd) {
     throw(AipsError("DirectoryIterator::name past end on " + itsDirectory.path().expandedName()));
   }

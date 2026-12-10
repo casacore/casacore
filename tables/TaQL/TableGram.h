@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/MVTime.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -68,7 +70,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // <group name=TableGramFunctions>
 
 // Declare the bison parser (is implemented by bison command).
-int tableGramParseCommand(const String& command);
+int tableGramParseCommand(const std::string& command);
 
 // The yyerror function for the parser.
 // It throws an exception with the current token.
@@ -82,20 +84,20 @@ int& tableGramPosition();
 int tableGramInput(char* buf, int max_size);
 
 // A function to remove escape characters.
-String tableGramRemoveEscapes(const String& in);
+std::string tableGramRemoveEscapes(const std::string& in);
 
 // A function to remove escape characters and quotes.
-String tableGramRemoveEscapesQuotes(const String& in);
+std::string tableGramRemoveEscapesQuotes(const std::string& in);
 
 // A function to remove quotes from a quoted string.
-String tableGramRemoveQuotes(const String& in);
+std::string tableGramRemoveQuotes(const std::string& in);
 
 // A function to parse a date/time string.
-MVTime tableGramParseDateTime(const String& in);
+MVTime tableGramParseDateTime(const std::string& in);
 
 // A function to parse a time/position string.
 // The value is returned in radians.
-double tableGramParseTime(const String& in);
+double tableGramParseTime(const std::string& in);
 
 // </group>
 

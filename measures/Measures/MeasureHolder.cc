@@ -47,6 +47,8 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Logging/LogOrigin.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -192,51 +194,51 @@ const Muvw &MeasureHolder::asMuvw() const {
   return dynamic_cast<const Muvw &>(*hold_p.get());
 }
 
-bool MeasureHolder::fromRecord(String &error, const RecordInterface &in) {
-  if (in.isDefined(String("type")) && in.isDefined(String("refer")) &&
+bool MeasureHolder::fromRecord(std::string &error, const RecordInterface &in) {
+  if (in.isDefined(std::string("type")) && in.isDefined(std::string("refer")) &&
       in.type(in.idToNumber(RecordFieldId("type"))) == TpString &&
       in.type(in.idToNumber(RecordFieldId("refer"))) == TpString) {
     if (!getType(error, in)) {
-      error += String("Unknown Measure record in MeasureHolder::fromRecord\n");
+      error += std::string("Unknown Measure record in MeasureHolder::fromRecord\n");
       return false;
     }
-    String rf;
+    std::string rf;
     in.get(RecordFieldId("refer"), rf);
     if (!hold_p->setRefString(rf)) {
       if (!rf.empty()) {
         LogIO os(
-            LogOrigin("MeasureHolder", String("fromRecord(String, const RecordInterface"), WHERE));
+            LogOrigin("MeasureHolder", std::string("fromRecord(String, const RecordInterface"), WHERE));
         os << LogIO::WARN
-           << String("Illegal or unknown reference type '") + rf + "' for " +
-                  downcase(String(hold_p->tellMe())) + " definition. DEFAULT (" +
+           << std::string("Illegal or unknown reference type '") + rf + "' for " +
+                  downcase(std::string(hold_p->tellMe())) + " definition. DEFAULT (" +
                   hold_p->getDefaultType() + ") assumed."
            << LogIO::POST;
       }
     }
-    if (in.isDefined(String("offset")) &&
+    if (in.isDefined(std::string("offset")) &&
         in.type(in.idToNumber(RecordFieldId("offset"))) == TpRecord) {
       MeasureHolder x;
       if (!x.fromRecord(error, in.asRecord(RecordFieldId("offset")))) {
         return false;
       }
       if (!hold_p->setOffset(x.asMeasure())) {
-        error += String("Unmatched offset type in MeasureHolder::fromRecord\n");
+        error += std::string("Unmatched offset type in MeasureHolder::fromRecord\n");
         return false;
       }
     }
     QuantumHolder q0, q1, q2;
     unsigned int n(0);
-    if (in.isDefined(String("m0")) && in.type(in.idToNumber(RecordFieldId("m0"))) == TpRecord) {
+    if (in.isDefined(std::string("m0")) && in.type(in.idToNumber(RecordFieldId("m0"))) == TpRecord) {
       if (!q0.fromRecord(error, in.asRecord(RecordFieldId("m0")))) {
         return false;
       }
       n = 1;
-      if (in.isDefined(String("m1")) && in.type(in.idToNumber(RecordFieldId("m1"))) == TpRecord) {
+      if (in.isDefined(std::string("m1")) && in.type(in.idToNumber(RecordFieldId("m1"))) == TpRecord) {
         if (!q1.fromRecord(error, in.asRecord(RecordFieldId("m1")))) {
           return false;
         }
         n = 2;
-        if (in.isDefined(String("m2")) && in.type(in.idToNumber(RecordFieldId("m2"))) == TpRecord) {
+        if (in.isDefined(std::string("m2")) && in.type(in.idToNumber(RecordFieldId("m2"))) == TpRecord) {
           if (!q2.fromRecord(error, in.asRecord(RecordFieldId("m2")))) {
             return false;
           }
@@ -255,17 +257,17 @@ bool MeasureHolder::fromRecord(String &error, const RecordInterface &in) {
       vq(2) = Quantity(q2.asQuantumVectorDouble().getValue()(0),
                        q2.asQuantumVectorDouble().getFullUnit());
     if (!hold_p->putValue(vq)) {
-      error += String("Illegal quantity in MeasureHolder::fromRecord\n");
+      error += std::string("Illegal quantity in MeasureHolder::fromRecord\n");
       return false;
     }
     unsigned int nel(0);
     if (n > 0) nel = q0.asQuantumVectorDouble().getValue().nelements();
     if (n > 1 && nel != q1.asQuantumVectorDouble().getValue().nelements()) {
-      error += String("Illegal number of values in MeasureHolder m1\n");
+      error += std::string("Illegal number of values in MeasureHolder m1\n");
       return false;
     }
     if (n > 2 && nel != q2.asQuantumVectorDouble().getValue().nelements()) {
-      error += String("Illegal number of values in MeasureHolder m2\n");
+      error += std::string("Illegal number of values in MeasureHolder m2\n");
       return false;
     }
     if (nel > 1) {
@@ -281,11 +283,11 @@ bool MeasureHolder::fromRecord(String &error, const RecordInterface &in) {
           vq(2) = Quantity(q2.asQuantumVectorDouble().getValue()(i),
                            q2.asQuantumVectorDouble().getFullUnit());
         if (!hold_p->putValue(vq)) {
-          error += String("Illegal quantity in MeasureHolder value\n");
+          error += std::string("Illegal quantity in MeasureHolder value\n");
           return false;
         }
         if (!setMV(i, *hold_p->getData())) {
-          error += String("Illegal MeasValue in MeasureHolder value\n");
+          error += std::string("Illegal MeasValue in MeasureHolder value\n");
           return false;
         }
       }
@@ -293,19 +295,19 @@ bool MeasureHolder::fromRecord(String &error, const RecordInterface &in) {
     convertmv_p = false;
     return true;
   }
-  error += String("Illegal Measure record in MeasureHolder::fromRecord\n");
+  error += std::string("Illegal Measure record in MeasureHolder::fromRecord\n");
   return false;
 }
 
-bool MeasureHolder::fromString(String &error, const String &in) {
+bool MeasureHolder::fromString(std::string &error, const std::string &in) {
   if (!getType(error, in)) {
-    error += String("Unknown Measure type in MeasureHolder::fromString\n");
+    error += std::string("Unknown Measure type in MeasureHolder::fromString\n");
     return false;
   }
   return true;
 }
 
-bool MeasureHolder::toRecord(String &error, RecordInterface &out) const {
+bool MeasureHolder::toRecord(std::string &error, RecordInterface &out) const {
   if (hold_p && putType(error, out)) {
     out.define(RecordFieldId("refer"), hold_p->getRefString());
     const Measure *off = hold_p->getRefPtr()->offset();
@@ -339,7 +341,7 @@ bool MeasureHolder::toRecord(String &error, RecordInterface &out) const {
       Vector<double> m0(nel);
       for (unsigned int i = 0; i < nelements(); i++) {
         if (!mvhold_p[i]) {
-          error += String("No value specified in MeasureHolder::toRecord\n");
+          error += std::string("No value specified in MeasureHolder::toRecord\n");
           return false;
         }
         res = mvhold_p[i]->getRecordValue();
@@ -365,37 +367,37 @@ bool MeasureHolder::toRecord(String &error, RecordInterface &out) const {
     }
     return true;
   }
-  error += String("No Measure specified in MeasureHolder::toRecord\n");
+  error += std::string("No Measure specified in MeasureHolder::toRecord\n");
   return false;
 }
 
 void MeasureHolder::toRecord(RecordInterface &out) const {
-  String error;
+  std::string error;
   if (!toRecord(error, out)) {
     throw AipsError(error);
   }
 }
 
-bool MeasureHolder::toType(String &error, RecordInterface &out) const {
+bool MeasureHolder::toType(std::string &error, RecordInterface &out) const {
   if (hold_p && putType(error, out)) return true;
-  error += String("No Measure specified in MeasureHolder::toType\n");
+  error += std::string("No Measure specified in MeasureHolder::toType\n");
   return false;
 }
 
-bool MeasureHolder::fromType(String &error, const RecordInterface &in) {
-  if (in.isDefined(String("type")) && in.type(in.idToNumber(RecordFieldId("type"))) == TpString) {
+bool MeasureHolder::fromType(std::string &error, const RecordInterface &in) {
+  if (in.isDefined(std::string("type")) && in.type(in.idToNumber(RecordFieldId("type"))) == TpString) {
     if (!getType(error, in)) {
-      error += String("Unknown Measure record in MeasureHolder::fromType\n");
+      error += std::string("Unknown Measure record in MeasureHolder::fromType\n");
       return false;
     }
     return true;
   }
-  error += String("Illegal Measure record in MeasureHolder::fromType\n");
+  error += std::string("Illegal Measure record in MeasureHolder::fromType\n");
   return false;
 }
 
-const String &MeasureHolder::ident() const {
-  static String myid = "meas";
+const std::string &MeasureHolder::ident() const {
+  static std::string myid = "meas";
   return myid;
 }
 
@@ -415,19 +417,19 @@ MeasValue *MeasureHolder::getMV(unsigned int pos) const {
     return static_cast<MeasValue *>(nullptr);
 }
 
-bool MeasureHolder::putType(String &, RecordInterface &out) const {
-  out.define(RecordFieldId("type"), downcase(String(hold_p->tellMe())));
+bool MeasureHolder::putType(std::string &, RecordInterface &out) const {
+  out.define(RecordFieldId("type"), downcase(std::string(hold_p->tellMe())));
   return true;
 }
 
-bool MeasureHolder::getType(String &error, const RecordInterface &in) {
-  String tp;
+bool MeasureHolder::getType(std::string &error, const RecordInterface &in) {
+  std::string tp;
   in.get(RecordFieldId("type"), tp);
   return getType(error, tp);
 }
 
-bool MeasureHolder::getType(String &error, const String &in) {
-  String tp(in);
+bool MeasureHolder::getType(std::string &error, const std::string &in) {
+  std::string tp(in);
   ToLowerCaseInPlace(tp);
   hold_p.reset();
   if (tp == downcase(MDirection::showMe())) {

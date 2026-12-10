@@ -35,6 +35,8 @@
 #include <casacore/ms/MSSel/MSFeedIndex.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
 
+#include <string>
+
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
 // # Bison defines WHERE, which is also defined in LogOrigin.h (which
@@ -67,7 +69,7 @@ static int posMSFeedGram = 0;
 
 // # Parse the command.
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-TableExprNode baseMSFeedGramParseCommand(MSFeedParse* parser, const String& command,
+TableExprNode baseMSFeedGramParseCommand(MSFeedParse* parser, const std::string& command,
                                          Vector<int>& selectedFeeds1, Vector<int>& selectedFeeds2,
                                          Matrix<int>& selectedFeedPairs) {
   try {
@@ -83,7 +85,7 @@ TableExprNode baseMSFeedGramParseCommand(MSFeedParse* parser, const String& comm
     selectedFeedPairs.reference(parser->selectedFeedPairs());
     return parser->node();
   } catch (MSSelectionFeedError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msFeedGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
@@ -91,7 +93,7 @@ TableExprNode baseMSFeedGramParseCommand(MSFeedParse* parser, const String& comm
 }
 
 TableExprNode msFeedGramParseCommand(Table& subTable, TableExprNode& col1TEN,
-                                     TableExprNode& col2TEN, const String& command,
+                                     TableExprNode& col2TEN, const std::string& command,
                                      Vector<int>& selectedFeeds1, Vector<int>& selectedFeeds2,
                                      Matrix<int>& selectedFeedPairs) {
   TableExprNode feedTEN;
@@ -106,7 +108,7 @@ TableExprNode msFeedGramParseCommand(Table& subTable, TableExprNode& col1TEN,
   return feedTEN;
 }
 
-TableExprNode msFeedGramParseCommand(MSFeedParse* thisParser, const String& command,
+TableExprNode msFeedGramParseCommand(MSFeedParse* thisParser, const std::string& command,
                                      Vector<int>& selectedFeeds1, Vector<int>& selectedFeeds2,
                                      Matrix<int>& selectedFeedPairs) {
   TableExprNode feedTEN;
@@ -121,7 +123,7 @@ TableExprNode msFeedGramParseCommand(MSFeedParse* thisParser, const String& comm
   return feedTEN;
 }
 
-TableExprNode msFeedGramParseCommand(const MeasurementSet* ms, const String& command,
+TableExprNode msFeedGramParseCommand(const MeasurementSet* ms, const std::string& command,
                                      Vector<int>& selectedFeeds1, Vector<int>& selectedFeeds2,
                                      Matrix<int>& selectedFeedPairs) {
   TableExprNode feedTEN;
@@ -156,7 +158,7 @@ int msFeedGramInput(char* buf, int max_size) {
 
 void MSFeedGramerror(const char*) {
   throw(MSSelectionFeedParseError("Feed Expression: Parse error at or near '" +
-                                  String(MSFeedGramtext) + "'"));
+                                  std::string(MSFeedGramtext) + "'"));
 }
 
 }  // namespace casacore

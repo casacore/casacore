@@ -30,6 +30,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LatticeStepper::LatticeStepper(const IPosition& latticeShape, const IPosition& cursorShape,
@@ -439,7 +441,7 @@ bool LatticeStepper::ok() const {
   if (itsCursorShape.nelements() != latticeDim) {
     str << "cursor shape " << itsCursorShape << " has wrong number of dimensions (ie. not "
         << latticeDim << ')';
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   for (unsigned int i = 0; i < latticeDim; i++) {
@@ -448,7 +450,7 @@ bool LatticeStepper::ok() const {
     if (itsCursorShape(i) > int(itsIndexer.fullShape(i)) || itsCursorShape(i) <= 0) {
       str << "cursor shape " << itsCursorShape << " is too big or small for full lattice shape "
           << itsIndexer.fullShape();
-      throw AipsError(String(str.str()));
+      throw AipsError(std::string(str.str()));
       return false;
     }
   }
@@ -456,7 +458,7 @@ bool LatticeStepper::ok() const {
   if (itsCursorPos.nelements() != latticeDim) {
     str << "cursor position " << itsCursorPos << " has wrong number of dimensions (ie. not "
         << latticeDim << ')';
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
 
@@ -465,7 +467,7 @@ bool LatticeStepper::ok() const {
         itsIndexer.isInside(itsCursorPos + itsCursorShape - 1))) {
     str << "cursor beginning " << itsCursorPos << " or end " << itsCursorPos + itsCursorShape - 1
         << " is entirely outside the lattice shape " << itsIndexer.shape();
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
 
@@ -473,14 +475,14 @@ bool LatticeStepper::ok() const {
   if (itsAxisPath.nelements() != latticeDim) {
     str << "axis path " << itsAxisPath << " has wrong number of dimensions (ie. not " << latticeDim
         << ')';
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   // each itsAxisPath value must be a lattice axis number, 0..n-1
   for (unsigned int n = 0; n < latticeDim; n++) {
     if (itsAxisPath(n) >= int(latticeDim)) {
       str << "axis path " << itsAxisPath << " has elements >= the lattice dim " << latticeDim - 1;
-      throw AipsError(String(str.str()));
+      throw AipsError(std::string(str.str()));
       return false;
     }
   }
@@ -489,7 +491,7 @@ bool LatticeStepper::ok() const {
     for (unsigned int j = k + 1; j < latticeDim; j++) {
       if (itsAxisPath(k) == itsAxisPath(j)) {
         str << "axis path " << itsAxisPath << " does not have unique elements";
-        throw AipsError(String(str.str()));
+        throw AipsError(std::string(str.str()));
         return false;
       }
     }
@@ -497,13 +499,13 @@ bool LatticeStepper::ok() const {
   // Check the LatticeIndexer is OK
   if (itsIndexer.ok() == false) {
     str << "LatticeIndexer thinks things are bad";
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   // Check if itsNiceFit is correct.
   if (itsNiceFit != niceFit()) {
     str << "itsNiceFit " << itsNiceFit << " is inconsistent with niceFit()";
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   // Otherwise it has passed all the tests

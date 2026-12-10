@@ -26,6 +26,7 @@
 */
 
 %{
+#include <string>
 #include <errno.h>
   using namespace casacore;
 %}
@@ -41,7 +42,7 @@
   // TableExprNodeSet* settp;
   // Int ival[2];
   // Double dval;
-  // Vector<String>* is;
+  // Vector<std::string>* is;
 }
 
 
@@ -82,11 +83,11 @@
   {
     if ((list.nelements() == 0) || force)
       {
-	String errorMesg;
+	std::string errorMesg;
 	ostringstream Mesg;
 	Mesg << "State Expression: " << msg.str().c_str();
 	
-	errorMesg = String(Mesg.str().c_str());
+	errorMesg = std::string(Mesg.str().c_str());
 	
 	MSStateParse::thisMSSErrorHandler->reportError(NULL,Mesg.str());
 	//throw(MSSelectionStateParseError(errorMesg));

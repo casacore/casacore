@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/Slicer.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -95,16 +97,16 @@ class LCBox : public LCRegionFixed {
   LCRegion* cloneRegion() const override;
 
   // Get the class name (to store in the record).
-  static String className();
+  static std::string className();
 
   // Get the region type.  Returns className()
-  String type() const override;
+  std::string type() const override;
 
   // Convert the (derived) object to a record.
-  TableRecord toRecord(const String& tableName) const override;
+  TableRecord toRecord(const std::string& tableName) const override;
 
   // Convert correct object from a record.
-  static LCBox* fromRecord(const TableRecord&, const String& tablename);
+  static LCBox* fromRecord(const TableRecord&, const std::string& tablename);
 
   // Get the box blc
   Vector<float> blc() const;

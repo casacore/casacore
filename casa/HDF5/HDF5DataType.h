@@ -34,6 +34,7 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -105,12 +106,12 @@ class HDF5DataType {
   explicit HDF5DataType(const double*);
   explicit HDF5DataType(const Complex*);
   explicit HDF5DataType(const DComplex*);
-  explicit HDF5DataType(const String*);
+  explicit HDF5DataType(const std::string*);
   // </group>
 
   // Create an HDF5 datatype object for a scalar string.
   // The length of the string is part of the type.
-  explicit HDF5DataType(const String& value);
+  explicit HDF5DataType(const std::string& value);
 
   // Create an HDF5 datatype object for an empty array.
   // Both arguments are dummy (needed to distinguish the constructor).
@@ -121,7 +122,7 @@ class HDF5DataType {
   // Define a compound data type consisting of the given fields and types.
   // An exception is thrown if the vectors are empty or have mismatching
   // sizes.
-  HDF5DataType(const std::vector<String>& names, const std::vector<HDF5DataType>& types);
+  HDF5DataType(const std::vector<std::string>& names, const std::vector<HDF5DataType>& types);
 
   // Create an array of the given data type.
   // An exception is thrown if the shape is empty.

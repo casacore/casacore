@@ -35,6 +35,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // This test program tests the AipsIO class.
 // It writes all kind of stuff, reads it back and writes it to stdout.
 // A script compares this output with a reference output file.
@@ -139,30 +141,30 @@ void doIO(bool doExcp, bool out, AipsIO& io) {
 
   int i, j;
   unsigned int len;
-  String str("aa van Diepenaa");
-  String a("bcdefg");
-  String cp;
+  std::string str("aa van Diepenaa");
+  std::string a("bcdefg");
+  std::string cp;
   int* ip;
   int* lp;
   int lo;
-  String* cptr;
-  String* sptr;
-  String sap[6];
-  String cap[6];
+  std::string* cptr;
+  std::string* sptr;
+  std::string sap[6];
+  std::string cap[6];
   static char s0[10] = "string000";
   static char s1[10] = "str1";
   static char s2[10] = "strin2";
   static char s3[10] = "stri3";
   static char s4[10] = "string45";
   static char s5[10] = "s";
-  String ca[6];
+  std::string ca[6];
   ca[0] = s0;
   ca[1] = s1;
   ca[2] = s2;
   ca[3] = s3;
   ca[4] = s4;
   ca[5] = s5;
-  String sa[6];
+  std::string sa[6];
   sa[0] = s1;
   sa[1] = s2;
   sa[2] = s3;

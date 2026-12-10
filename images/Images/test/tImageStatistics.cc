@@ -27,10 +27,12 @@
 #include <casacore/images/Images/FITSImage.h>
 #include <casacore/casa/namespace.h>
 
-void writeTestString(const String& test) { cout << "\n" << "*** " << test << " ***" << endl; }
+#include <string>
+
+void writeTestString(const std::string& test) { cout << "\n" << "*** " << test << " ***" << endl; }
 
 int main() {
-  String test;
+  std::string test;
   FITSImage image("imageStats.fits");
   try {
     {

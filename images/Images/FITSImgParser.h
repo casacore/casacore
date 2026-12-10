@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -87,7 +89,7 @@ class HeaderDataUnit;
 class FITSImgParser {
  public:
   // Construct a parser from the FITS file.
-  FITSImgParser(const String &name);
+  FITSImgParser(const std::string &name);
 
   // Copy constructor (reference semantics).
   FITSImgParser(const FITSImgParser &other);
@@ -99,13 +101,13 @@ class FITSImgParser {
   FITSImgParser &operator=(const FITSImgParser &other);
 
   // Returns the name of the disk file.
-  String fitsname(bool stripPath = false) const;
+  std::string fitsname(bool stripPath = false) const;
 
   // Identify the index of an extension.
   int get_index(const FITSExtInfo &extinfo);
 
   // Find an extension; return -1 if not found.
-  int find_extension(const String &extname, const int &extversion = -1);
+  int find_extension(const std::string &extname, const int &extversion = -1);
 
   // Get the index of the first extension with data.
   unsigned int get_firstdata_index(void);
@@ -114,27 +116,27 @@ class FITSImgParser {
   unsigned int get_numhdu(void) { return numhdu_p; };
 
   // Get a string representation of the extension list.
-  String get_extlist_string(const String &delimiter, const String &qualmarker = "",
-                            const String &fitsmarker = "", const bool &listall = true);
+  std::string get_extlist_string(const std::string &delimiter, const std::string &qualmarker = "",
+                            const std::string &fitsmarker = "", const bool &listall = true);
 
   // Get the flag indicating at least one quality image.
   bool has_qualityimg(void) { return qualimglist_p.size() > 0 ? true : false; };
 
   // Check whether the extensions named in the extension expression
   // can be loaded as a quality image.
-  bool is_qualityimg(const String &extexpr);
+  bool is_qualityimg(const std::string &extexpr);
 
   // Find all necessary access information for the extensions to be loaded
   // as a quality image.
-  bool get_quality_data(const String &extexpr, int &data_HDU, int &error_HDU, String &error_type,
-                        int &mask_HDU, String &mask_type, int &mask_value);
+  bool get_quality_data(const std::string &extexpr, int &data_HDU, int &error_HDU, std::string &error_type,
+                        int &mask_HDU, std::string &mask_type, int &mask_value);
 
  private:
-  String name_p;
+  std::string name_p;
   unsigned int numhdu_p;
 
   FITSExtInfo *extensions_p;
-  Vector<String> qualimglist_p;
+  Vector<std::string> qualimglist_p;
 
   bool hasmeasurement_p;
 
@@ -148,23 +150,23 @@ class FITSImgParser {
   void process_extension(HeaderDataUnit *h, const unsigned int &extindex);
 
   // Extract the list of extensions from the extension expression.
-  bool get_extlist(const String &extexpr, Vector<String> &extlist);
+  bool get_extlist(const std::string &extexpr, Vector<std::string> &extlist);
 
   // Get the first extension with HDU type "data" from the
   // list of indices. Returns "-1" if there is none.
   int get_dataindex(const Vector<int> &extindex);
 
   // Get the error extension name for the given data extension.
-  String get_errorext(const int &ext_index);
+  std::string get_errorext(const int &ext_index);
 
   // Get the mask extension name for the given data extension.
-  String get_maskext(const int &ext_index);
+  std::string get_maskext(const int &ext_index);
 
   // Check the keywords with fixed values
   bool confirm_fix_keywords(const int &ext_index);
 
   // Check whether the extension has a certain HDU type.
-  bool index_is_HDUtype(const int &ext_index, const String &hdutype);
+  bool index_is_HDUtype(const int &ext_index, const std::string &hdutype);
 
   // Find and store all set of extensions
   // that can be loaded as a quality image.
@@ -213,7 +215,7 @@ class FITSImgParser {
 class FITSExtInfo {
  public:
   // Construct the object
-  FITSExtInfo(const String &name, const unsigned int &extindex, const String &extname,
+  FITSExtInfo(const std::string &name, const unsigned int &extindex, const std::string &extname,
               const int &extversion, const bool &hasdata);
 
   // Construct the object
@@ -232,10 +234,10 @@ class FITSExtInfo {
   bool operator==(const FITSExtInfo &extinfo);
 
   // All extension information as a string.
-  String get_extexpr(void);
+  std::string get_extexpr(void);
 
   // Return the extension name.
-  String get_extname(void) { return extname_p; };
+  std::string get_extname(void) { return extname_p; };
 
   // Return the extension version.
   int get_extversion(void) { return extversion_p; };
@@ -247,12 +249,12 @@ class FITSExtInfo {
   void add_kwlist(FitsKeywordList &kwlist);
 
   // Return a keyword.
-  FitsKeyword *get_keyword(const String kname) { return kwlist_p(kname.c_str()); };
+  FitsKeyword *get_keyword(const std::string kname) { return kwlist_p(kname.c_str()); };
 
  private:
-  String name_p;
+  std::string name_p;
   unsigned int extindex_p;
-  String extname_p;
+  std::string extname_p;
   int extversion_p;
   bool hasdata_p;
   FitsKeywordList kwlist_p;

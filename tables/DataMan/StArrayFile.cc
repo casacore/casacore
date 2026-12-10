@@ -39,9 +39,11 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-StManArrayFile::StManArrayFile(const String& fname, ByteIO::OpenOption fop, unsigned int version,
+StManArrayFile::StManArrayFile(const std::string& fname, ByteIO::OpenOption fop, unsigned int version,
                                bool bigEndian, unsigned int bufferSize,
                                const std::shared_ptr<MultiFileBase>& mfile)
     : leng_p(16), version_p(version), hasPut_p(false) {
@@ -184,7 +186,7 @@ unsigned int StManArrayFile::putShape(const IPosition& shape, int64_t& offset, c
 unsigned int StManArrayFile::putShape(const IPosition& shape, int64_t& offset, const DComplex*) {
   return putRes(shape, offset, 2 * sizeDouble_p);
 }
-unsigned int StManArrayFile::putShape(const IPosition& shape, int64_t& offset, const String*) {
+unsigned int StManArrayFile::putShape(const IPosition& shape, int64_t& offset, const std::string*) {
   unsigned int n = putRes(shape, offset, sizeuInt_p);
   uint64_t nr = shape.product();
   Block<unsigned int> data(nr, 0u);
@@ -205,7 +207,7 @@ void StManArrayFile::put(int64_t fileOff, int64_t arrayOff, uint64_t nr, const D
 }
 
 // # Put a string at the given file offset.
-void StManArrayFile::put(int64_t fileOff, int64_t arrayOff, uint64_t nr, const String* data) {
+void StManArrayFile::put(int64_t fileOff, int64_t arrayOff, uint64_t nr, const std::string* data) {
   // # Get file offset for string offset array.
   // # Allocate a buffer to hold 4096 string offsets.
   int64_t offs = fileOff + arrayOff * sizeuInt_p;
@@ -242,7 +244,7 @@ void StManArrayFile::get(int64_t fileOff, int64_t arrayOff, uint64_t nr, DComple
 }
 
 // # Get a string at the given file offset.
-void StManArrayFile::get(int64_t fileOff, int64_t arrayOff, uint64_t nr, String* data) {
+void StManArrayFile::get(int64_t fileOff, int64_t arrayOff, uint64_t nr, std::string* data) {
   // # Get file offset for string offset array.
   // # Allocate a buffer to hold 4096 string offsets.
   int64_t offs = fileOff + arrayOff * sizeuInt_p;
@@ -255,7 +257,7 @@ void StManArrayFile::get(int64_t fileOff, int64_t arrayOff, uint64_t nr, String*
     offs += iofil_p->read(n, buf);
     for (uint64_t i = 0; i < n; i++) {
       if (buf[i] == 0) {
-        *data = String();
+        *data = std::string();
       } else {
         setpos(buf[i]);
         get(l);                     // read string length
@@ -279,7 +281,7 @@ void StManArrayFile::copyArrayDComplex(int64_t to, int64_t from, uint64_t nr) {
   copyData(to, from, nr * 2 * sizeDouble_p);
 }
 void StManArrayFile::copyArrayString(int64_t to, int64_t from, uint64_t nr) {
-  String data[4096];
+  std::string data[4096];
   uint64_t ndone = 0;
   for (uint64_t n = 0; nr > 0; nr -= n) {
     n = (nr < 4096 ? nr : 4096);

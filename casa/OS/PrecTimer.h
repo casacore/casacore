@@ -29,6 +29,7 @@
 #include <casacore/casa/aips.h>
 #include <cstdlib>
 #include <iostream>
+#include <string>
 
 #if defined __ia64__ && defined __INTEL_COMPILER
 #include <ia64regs.h>
@@ -37,7 +38,6 @@
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Forward Declaration.
-class String;
 
 // <summary>
 // Precision timer to measure elapsed times in a cumulative way
@@ -118,8 +118,8 @@ class PrecTimer {
   // Show real time on cout or a user supplied
   // stream preceeded by the string parameter.
   // <group>
-  void show(const String&) const;
-  void show(std::ostream& os, const String& prefix) const;
+  void show(const std::string&) const;
+  void show(std::ostream& os, const std::string& prefix) const;
   // </group>
 
   // Get the real time (in seconds).

@@ -33,6 +33,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary> A Multi-dimensional Gaussian parameter handling. </summary>
@@ -220,8 +222,8 @@ class GaussianNDParam : public Function<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("gaussiannd");
+  virtual const std::string &name() const {
+    static std::string x("gaussiannd");
     return x;
   }
 

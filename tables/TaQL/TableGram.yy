@@ -27,6 +27,7 @@
 
 
 %{
+#include <string>
 using namespace casacore;
 %}
 
@@ -1202,7 +1203,7 @@ colspecl: colspec {
 */
 colspec:   NAME NAME {
 	       $$ = new TaQLNode(
-                    new TaQLColSpecNodeRep($1->getString(), String(), $2->getString(),
+                    new TaQLColSpecNodeRep($1->getString(), std::string(), $2->getString(),
 		                           TaQLMultiNode()));
 	       TaQLNode::theirNodesCreated.push_back ($$);
 	   }
@@ -1210,20 +1211,20 @@ colspec:   NAME NAME {
                TaQLMultiNode re(false);
 	       re.add (*$3);
 	       $$ = new TaQLNode(
-                    new TaQLColSpecNodeRep($1->getString(), String(), $2->getString(),
+                    new TaQLColSpecNodeRep($1->getString(), std::string(), $2->getString(),
 		                           re));
 	       TaQLNode::theirNodesCreated.push_back ($$);
 	   }
          | NAME NAME LBRACKET recexpr RBRACKET {
 	       $$ = new TaQLNode(
-                    new TaQLColSpecNodeRep($1->getString(), String(), $2->getString(),
+                    new TaQLColSpecNodeRep($1->getString(), std::string(), $2->getString(),
 		                           *$4));
 	       TaQLNode::theirNodesCreated.push_back ($$);
 	   }
          | NAME LIKE namefld {
 	       $$ = new TaQLNode(
 		    new TaQLColSpecNodeRep($1->getString(), $3->getString(),
-		                           String(), TaQLMultiNode()));
+		                           std::string(), TaQLMultiNode()));
 	       TaQLNode::theirNodesCreated.push_back ($$);
 	   }
          | NAME LIKE namefld srecfield {	
@@ -1231,13 +1232,13 @@ colspec:   NAME NAME {
 	       re.add (*$4);
 	       $$ = new TaQLNode(
                     new TaQLColSpecNodeRep($1->getString(), $3->getString(),
-		                           String(), re));
+		                           std::string(), re));
 	       TaQLNode::theirNodesCreated.push_back ($$);
 	   }
          | NAME LIKE namefld LBRACKET recexpr RBRACKET {
 	       $$ = new TaQLNode(
                     new TaQLColSpecNodeRep($1->getString(), $3->getString(),
-		                           String(), *$5));
+		                           std::string(), *$5));
 	       TaQLNode::theirNodesCreated.push_back ($$);
 	   }
          | NAME LIKE namefld NAME {
@@ -1432,7 +1433,7 @@ concgiven: GIVING {
                setTABLENAMEstate();
            }
 concinto:  {   /* no GIVING */
-               $$ = new TaQLConstNode(new TaQLConstNodeRep(String()));
+               $$ = new TaQLConstNode(new TaQLConstNodeRep(std::string()));
                TaQLNode::theirNodesCreated.push_back ($$);
            }
          | concgiven tabname {
@@ -1481,7 +1482,7 @@ joinlist:  joinlist join {
            }
          | join {
 	       $$ = new TaQLMultiNode(false);
-               $$->setSeparator (String());
+               $$->setSeparator (std::string());
 	       TaQLNode::theirNodesCreated.push_back ($$);
                $$->add (*$1);
            }
@@ -2295,7 +2296,7 @@ rrecfield: NAME EQASS brackval {
 
 /* An optional data type */
 asdtype:   {   /* no datatype */
-               $$ = new TaQLConstNode(new TaQLConstNodeRep(String()));
+               $$ = new TaQLConstNode(new TaQLConstNodeRep(std::string()));
 	       TaQLNode::theirNodesCreated.push_back ($$);
            }
          | AS NAME {

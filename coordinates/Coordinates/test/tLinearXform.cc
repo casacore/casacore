@@ -36,6 +36,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main() {
   try {
     // Constructors
@@ -191,7 +193,7 @@ int main() {
       crpix2(1) = 2.0;
       scale(0) = 5.0;
       scale(1) = 2.0;
-      String errMsg;
+      std::string errMsg;
       //
       {
         LinearXform* lxf2 = lxf.fourierInvert(errMsg, axes, crpix2, scale);
@@ -288,10 +290,10 @@ int main() {
       //
       Vector<double> world(crpix.copy());
       Vector<double> pixel(3);
-      String error;
+      std::string error;
       bool ok = lxf.forward(pixel, world, error);
       if (!ok) {
-        throw(AipsError(String("Forwards conversion failed because ") + error));
+        throw(AipsError(std::string("Forwards conversion failed because ") + error));
       }
       for (unsigned int i = 0; i < crpix.nelements(); i++) {
         if (!near(pixel(i), (world(i) / cdelt(i)) + crpix(i), 1e-6)) {
@@ -304,7 +306,7 @@ int main() {
       world(2) = -10.2;
       ok = lxf.forward(pixel, world, error);
       if (!ok) {
-        throw(AipsError(String("Forwards conversion failed because ") + error));
+        throw(AipsError(std::string("Forwards conversion failed because ") + error));
       }
       Vector<double> world2;
       ok = lxf.reverse(world2, pixel, error);

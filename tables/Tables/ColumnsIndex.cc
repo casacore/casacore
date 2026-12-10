@@ -36,17 +36,19 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-ColumnsIndex::ColumnsIndex(const Table& table, const String& columnName, Compare* compareFunction,
+ColumnsIndex::ColumnsIndex(const Table& table, const std::string& columnName, Compare* compareFunction,
                            bool noSort)
     : itsLowerKeyPtr(nullptr), itsUpperKeyPtr(nullptr) {
-  Vector<String> columnNames(1);
+  Vector<std::string> columnNames(1);
   columnNames(0) = columnName;
   create(table, columnNames, compareFunction, noSort);
 }
 
-ColumnsIndex::ColumnsIndex(const Table& table, const Vector<String>& columnNames,
+ColumnsIndex::ColumnsIndex(const Table& table, const Vector<std::string>& columnNames,
                            Compare* compareFunction, bool noSort) {
   create(table, columnNames, compareFunction, noSort);
 }
@@ -74,10 +76,10 @@ void ColumnsIndex::copy(const ColumnsIndex& that) {
   }
 }
 
-Vector<String> ColumnsIndex::columnNames() const {
+Vector<std::string> ColumnsIndex::columnNames() const {
   const RecordDesc& desc = itsLowerKeyPtr->description();
   const unsigned int nrfield = desc.nfields();
-  Vector<String> names(nrfield);
+  Vector<std::string> names(nrfield);
   for (unsigned int i = 0; i < nrfield; i++) {
     names(i) = desc.name(i);
   }
@@ -139,9 +141,9 @@ void ColumnsIndex::deleteObjects() {
         delete (Vector<DComplex>*)(itsDataVectors[i]);
         break;
       case TpString:
-        delete (RecordFieldPtr<String>*)(itsLowerFields[i]);
-        delete (RecordFieldPtr<String>*)(itsUpperFields[i]);
-        delete (Vector<String>*)(itsDataVectors[i]);
+        delete (RecordFieldPtr<std::string>*)(itsLowerFields[i]);
+        delete (RecordFieldPtr<std::string>*)(itsUpperFields[i]);
+        delete (Vector<std::string>*)(itsDataVectors[i]);
         break;
       default:
         throw(TableError("ColumnsIndex: unknown data type"));
@@ -166,7 +168,7 @@ void ColumnsIndex::addColumnToDesc(RecordDesc& description, const TableColumn& c
   description.addField(columnDesc.name(), dataType);
 }
 
-void ColumnsIndex::create(const Table& table, const Vector<String>& columnNames,
+void ColumnsIndex::create(const Table& table, const Vector<std::string>& columnNames,
                           Compare* compareFunction, bool noSort) {
   itsTable = table;
   itsNrrow = itsTable.nrow();
@@ -268,9 +270,9 @@ void ColumnsIndex::makeObjects(const RecordDesc& description) {
         break;
       }
       case TpString: {
-        itsLowerFields[i] = new RecordFieldPtr<String>(*itsLowerKeyPtr, i);
-        itsUpperFields[i] = new RecordFieldPtr<String>(*itsUpperKeyPtr, i);
-        itsDataVectors[i] = new Vector<String>;
+        itsLowerFields[i] = new RecordFieldPtr<std::string>(*itsLowerKeyPtr, i);
+        itsUpperFields[i] = new RecordFieldPtr<std::string>(*itsUpperKeyPtr, i);
+        itsDataVectors[i] = new Vector<std::string>;
         break;
       }
       default:
@@ -296,7 +298,7 @@ void ColumnsIndex::readData() {
   const RecordDesc& desc = itsLowerKeyPtr->description();
   unsigned int nrfield = itsDataTypes.nelements();
   for (unsigned int i = 0; i < nrfield; i++) {
-    const String& name = desc.name(i);
+    const std::string& name = desc.name(i);
     switch (itsDataTypes[i]) {
       case TpBool: {
         Vector<bool>* vecptr = (Vector<bool>*)itsDataVectors[i];
@@ -389,9 +391,9 @@ void ColumnsIndex::readData() {
         break;
       }
       case TpString: {
-        Vector<String>* vecptr = (Vector<String>*)itsDataVectors[i];
+        Vector<std::string>* vecptr = (Vector<std::string>*)itsDataVectors[i];
         if (itsColumnChanged[i]) {
-          ScalarColumn<String>(itsTable, name).getColumn(*vecptr, true);
+          ScalarColumn<std::string>(itsTable, name).getColumn(*vecptr, true);
         }
         itsData[i] = vecptr->getStorage(deleteIt);
         sort.sortKey(itsData[i], desc.type(i));
@@ -546,8 +548,8 @@ int ColumnsIndex::compare(const Block<void*>& fieldPtrs, const Block<void*>& dat
         break;
       }
       case TpString: {
-        const String& left = *(*(RecordFieldPtr<String>*)(fieldPtrs[i]));
-        const String& right = ((const String*)(dataPtrs[i]))[index];
+        const std::string& left = *(*(RecordFieldPtr<std::string>*)(fieldPtrs[i]));
+        const std::string& right = ((const std::string*)(dataPtrs[i]))[index];
         if (left < right) {
           return -1;
         } else if (left > right) {
@@ -651,7 +653,7 @@ void ColumnsIndex::setChanged() {
   itsChanged = true;
 }
 
-void ColumnsIndex::setChanged(const String& columnName) {
+void ColumnsIndex::setChanged(const std::string& columnName) {
   const RecordDesc& desc = itsLowerKeyPtr->description();
   unsigned int nrfield = itsColumnChanged.nelements();
   for (unsigned int i = 0; i < nrfield; i++) {
@@ -696,7 +698,7 @@ void ColumnsIndex::copyKeyField(void* fieldPtr, int dtype, const Record& key) {
       copyKeyField(*(RecordFieldPtr<DComplex>*)(fieldPtr), key);
       break;
     case TpString:
-      copyKeyField(*(RecordFieldPtr<String>*)(fieldPtr), key);
+      copyKeyField(*(RecordFieldPtr<std::string>*)(fieldPtr), key);
       break;
     default:
       throw(TableError("ColumnsIndex: unknown data type"));

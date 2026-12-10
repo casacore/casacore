@@ -32,10 +32,12 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Utilities/DataType.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
-bool LattStatsSpecialize::setIncludeExclude(String& errorMessage, Vector<T>& range, bool& noInclude,
+bool LattStatsSpecialize::setIncludeExclude(std::string& errorMessage, Vector<T>& range, bool& noInclude,
                                             bool& noExclude, const Vector<T>& include,
                                             const Vector<T>& exclude) {
   //
@@ -70,7 +72,7 @@ bool LattStatsSpecialize::setIncludeExclude(String& errorMessage, Vector<T>& ran
     range(1) = max(include(0), include(1));
     noInclude = false;
   } else {
-    errorMessage = String("Too many elements for argument include");
+    errorMessage = std::string("Too many elements for argument include");
     return false;
   }
   noExclude = true;
@@ -87,11 +89,11 @@ bool LattStatsSpecialize::setIncludeExclude(String& errorMessage, Vector<T>& ran
     range(1) = max(exclude(0), exclude(1));
     noExclude = false;
   } else {
-    errorMessage = String("Too many elements for argument exclude");
+    errorMessage = std::string("Too many elements for argument exclude");
     return false;
   }
   if (!noInclude && !noExclude) {
-    errorMessage = String("You can only give one of arguments include or exclude");
+    errorMessage = std::string("You can only give one of arguments include or exclude");
     return false;
   }
   return true;

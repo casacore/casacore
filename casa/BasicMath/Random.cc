@@ -29,6 +29,7 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -357,32 +358,32 @@ unsigned int MLCG::asuInt() {
 
 Random::~Random() {}
 
-String Random::asString(Random::Types type) {
+std::string Random::asString(Random::Types type) {
   switch (type) {
     case BINOMIAL:
-      return String("BINOMIAL");
+      return std::string("BINOMIAL");
     case DISCRETEUNIFORM:
-      return String("DISCRETEUNIFORM");
+      return std::string("DISCRETEUNIFORM");
     case ERLANG:
-      return String("ERLANG");
+      return std::string("ERLANG");
     case GEOMETRIC:
-      return String("GEOMETRIC");
+      return std::string("GEOMETRIC");
     case HYPERGEOMETRIC:
-      return String("HYPERGEOMETRIC");
+      return std::string("HYPERGEOMETRIC");
     case NORMAL:
-      return String("NORMAL");
+      return std::string("NORMAL");
     case LOGNORMAL:
-      return String("LOGNORMAL");
+      return std::string("LOGNORMAL");
     case NEGATIVEEXPONENTIAL:
-      return String("NEGATIVEEXPONENTIAL");
+      return std::string("NEGATIVEEXPONENTIAL");
     case POISSON:
-      return String("POISSON");
+      return std::string("POISSON");
     case UNIFORM:
-      return String("UNIFORM");
+      return std::string("UNIFORM");
     case WEIBULL:
-      return String("WEIBULL");
+      return std::string("WEIBULL");
     case UNKNOWN:
-      return String("UNKNOWN");
+      return std::string("UNKNOWN");
     case NUMBER_TYPES:
       throw(AipsError("NUMBER_TYPES has no string equivalent"));
     default:
@@ -390,11 +391,11 @@ String Random::asString(Random::Types type) {
   }
 }
 
-Random::Types Random::asType(const String& str) {
-  String canonicalCase(str);
+Random::Types Random::asType(const std::string& str) {
+  std::string canonicalCase(str);
   ToUpperCaseInPlace(canonicalCase);
   Random::Types t;
-  String s2;
+  std::string s2;
   for (unsigned int i = 0; i < NUMBER_TYPES; i++) {
     t = static_cast<Random::Types>(i);
     s2 = Random::asString(t);

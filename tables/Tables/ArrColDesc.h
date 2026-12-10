@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -60,8 +62,8 @@ class ColumnSet;
 class ArrayColumnDescBase : public BaseColumnDesc {
  public:
   // Construct with given parameters.
-  ArrayColumnDescBase(const String& name, const String& comment, const String& dataManagerType,
-                      const String& dataManagerGroup, DataType, const String& dataTypeId,
+  ArrayColumnDescBase(const std::string& name, const std::string& comment, const std::string& dataManagerType,
+                      const std::string& dataManagerGroup, DataType, const std::string& dataTypeId,
                       int options, unsigned int ndim, const IPosition& shape);
 
   // Copy constructor (copy semantics);
@@ -74,7 +76,7 @@ class ArrayColumnDescBase : public BaseColumnDesc {
 
   // Get the name of this class. It is used by the registration process.
   // The template argument gets part of the name.
-  String className() const;
+  std::string className() const;
 
   // Create a Column object out of this.
   // This is used by class ColumnSet to construct a table column object.
@@ -217,7 +219,7 @@ class ArrayColumnDescBase : public BaseColumnDesc {
 //  <li> Default constructor
 //  <li> Copy constructor
 //  <li> Assignment operator
-//  <li> <src>static String dataTypeId();  // (not needed for builtin types)</src>
+//  <li> <src>static std::string dataTypeId();  // (not needed for builtin types)</src>
 //       This should return the unique "name" of the class.
 // </templating>
 
@@ -237,7 +239,7 @@ class ArrayColumnDesc : public ArrayColumnDescBase {
   // be defined when creating the table (rows). Ndim>0 means that
   // the arrays in this column must have the given dimensionality.
   // The possible options are defined in ColumnDesc.h.
-  explicit ArrayColumnDesc(const String& name, int ndim = -1, int options = 0);
+  explicit ArrayColumnDesc(const std::string& name, int ndim = -1, int options = 0);
 
   // Construct the column with the given name, dimensionality, and comment.
   // The data manager type defaults to the StandardStman storage manager.
@@ -246,7 +248,7 @@ class ArrayColumnDesc : public ArrayColumnDescBase {
   // be defined when creating the table (rows). Ndim>0 means that
   // the arrays in this column must have the given dimensionality.
   // The possible options are defined in ColumnDesc.h.
-  ArrayColumnDesc(const String& name, const String& comment, int ndim = -1, int options = 0);
+  ArrayColumnDesc(const std::string& name, const std::string& comment, int ndim = -1, int options = 0);
 
   // Construct the column with the given name, dimensionality, comment,
   // and default data manager type and group.
@@ -255,8 +257,8 @@ class ArrayColumnDesc : public ArrayColumnDescBase {
   // be defined when creating the table (rows). Ndim>0 means that
   // the arrays in this column must have the given dimensionality.
   // The possible options are defined in ColumnDesc.h.
-  ArrayColumnDesc(const String& name, const String& comment, const String& dataManName,
-                  const String& dataManGroup, int ndim = -1, int options = 0);
+  ArrayColumnDesc(const std::string& name, const std::string& comment, const std::string& dataManName,
+                  const std::string& dataManGroup, int ndim = -1, int options = 0);
 
   // Construct the column with the given name and shape.
   // The data manager type defaults to the StandardStman storage manager.
@@ -264,7 +266,7 @@ class ArrayColumnDesc : public ArrayColumnDescBase {
   // The possible options are defined in ColumnDesc.h.
   // This constructor can only be used for FixedShape arrays, because the
   // shape of other arrays can only be set per row.
-  ArrayColumnDesc(const String& name, const IPosition& shape, int options = 0);
+  ArrayColumnDesc(const std::string& name, const IPosition& shape, int options = 0);
 
   // Construct the column with the given name, shape, and comment.
   // The data manager type defaults to the StandardStman storage manager.
@@ -272,7 +274,7 @@ class ArrayColumnDesc : public ArrayColumnDescBase {
   // The possible options are defined in ColumnDesc.h.
   // This constructor can only be used for FixedShape arrays, because the
   // shape of other arrays can only be set per row.
-  ArrayColumnDesc(const String& name, const String& comment, const IPosition& shape,
+  ArrayColumnDesc(const std::string& name, const std::string& comment, const IPosition& shape,
                   int options = 0);
 
   // Construct the column with the given name, shape, comment,
@@ -283,8 +285,8 @@ class ArrayColumnDesc : public ArrayColumnDescBase {
   // shape of other arrays can only be set per row.
   // If both ndim and shape are given as > 0, ndim should match the length
   // of shape.
-  ArrayColumnDesc(const String& name, const String& comment, const String& dataManName,
-                  const String& dataManGroup, const IPosition& shape, int options = 0,
+  ArrayColumnDesc(const std::string& name, const std::string& comment, const std::string& dataManName,
+                  const std::string& dataManGroup, const IPosition& shape, int options = 0,
                   int ndim = -1);
 
   // Copy constructor (copy semantics);
@@ -302,7 +304,7 @@ class ArrayColumnDesc : public ArrayColumnDescBase {
   void registerClass() const;
 
   // Create the object from AipsIO (this function is registered).
-  static BaseColumnDesc* makeDesc(const String& name);
+  static BaseColumnDesc* makeDesc(const std::string& name);
 };
 
 // # Explicitly instantiate these templates in ArrColDesc_tmpl.cc
@@ -317,7 +319,7 @@ extern template class ArrayColumnDesc<float>;
 extern template class ArrayColumnDesc<double>;
 extern template class ArrayColumnDesc<Complex>;
 extern template class ArrayColumnDesc<DComplex>;
-extern template class ArrayColumnDesc<String>;
+extern template class ArrayColumnDesc<std::string>;
 
 }  // namespace casacore
 

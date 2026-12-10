@@ -40,7 +40,6 @@ namespace casacore {
 class MEpoch;
 class MDirection;
 class MPosition;
-class String;
 
 // <summary>
 // Aligns spectra in frequency space

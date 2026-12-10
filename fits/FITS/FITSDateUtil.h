@@ -29,9 +29,10 @@
 #include <casacore/casa/aips.h>
 #include <casacore/measures/Measures/MEpoch.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-class String;
 class MVTime;
 
 // <summary>
@@ -87,7 +88,7 @@ class FITSDateUtil {
   // The default (16) gives 10^(-10) second accuracy, 6 gives second level
   // accuracy. Default is 10^(-6)s (1 micro-s) accuracy. 0 means date only,
   // no time (equivalent to NEW_DATEONLY).
-  static void toFITS(String &date, String &timesys, const MVTime &time,
+  static void toFITS(std::string &date, std::string &timesys, const MVTime &time,
                      MEpoch::Types system = MEpoch::UTC, DateStyle style = AUTO_PICK,
                      unsigned int precision = 12);
 
@@ -97,12 +98,12 @@ class FITSDateUtil {
   // attempts to decode the time. It sets the date to Jan 1/1900 if it can't
   // decode the time, and UTC if it can't decode timesys. If timesys is the
   // empty string then UTC is assumed.
-  static bool fromFITS(MVTime &time, MEpoch::Types &system, const String &date,
-                       const String &timesys);
+  static bool fromFITS(MVTime &time, MEpoch::Types &system, const std::string &date,
+                       const std::string &timesys);
 
   // Convert a FITS Date string to the current format. If the "in" format is
   // already correct it is just copied through.
-  static bool convertDateString(String &out, const String &in);
+  static bool convertDateString(std::string &out, const std::string &in);
 
   // Determine the precision in a FITS date string.
   // Old style dates or no time returns 0, New style + time returns 6 + the number
@@ -112,7 +113,7 @@ class FITSDateUtil {
   //
   // This is mostly meant to be a helper function for convertDateString, but
   // it may be called by anyone.
-  static unsigned int findPrecision(const String &fitsDate);
+  static unsigned int findPrecision(const std::string &fitsDate);
 };
 
 }  // namespace casacore

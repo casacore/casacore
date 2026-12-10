@@ -37,6 +37,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -170,7 +172,7 @@ void LELSpectralIndex<T>::eval(LELArray<T>& result, const Slicer& section) const
 }
 
 template <class T>
-String LELSpectralIndex<T>::className() const {
+std::string LELSpectralIndex<T>::className() const {
   return "LELSpectralIndex";
 }
 

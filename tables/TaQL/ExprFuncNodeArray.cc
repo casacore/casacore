@@ -37,6 +37,8 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Helper function to fill an array from another one.
@@ -636,9 +638,9 @@ MArray<bool> TableExprFuncNodeArray::getArrayBool(const TableExprId& id) {
       } else if (operands()[0]->dataType() == NTDate) {
         return (operands()[0]->getArrayDouble(id) != 0.);
       } else {
-        MArray<String> values = operands()[0]->getArrayString(id);
+        MArray<std::string> values = operands()[0]->getArrayString(id);
         Array<bool> res(values.shape());
-        Array<String>::const_iterator in = values.array().begin();
+        Array<std::string>::const_iterator in = values.array().begin();
         for (Array<bool>::contiter out = res.cbegin(); out != res.cend(); ++out, ++in) {
           *out = TableExprFuncNode::string2Bool(*in);
         }
@@ -872,7 +874,7 @@ MArray<bool> TableExprFuncNodeArray::getArrayBool(const TableExprId& id) {
           break;
         }
         case NTString: {
-          MArray<String> arr(operands()[0]->getStringAS(id));
+          MArray<std::string> arr(operands()[0]->getStringAS(id));
           if (arr.hasMask()) {
             return MArray<bool>(arr.mask());
           }
@@ -921,9 +923,9 @@ MArray<int64_t> TableExprFuncNodeArray::getArrayInt(const TableExprId& id) {
       return abs(operands()[0]->getArrayInt(id));
     case TableExprFuncNode::intFUNC:
       if (operands()[0]->dataType() == NTString) {
-        MArray<String> values(operands()[0]->getArrayString(id));
+        MArray<std::string> values(operands()[0]->getArrayString(id));
         Array<int64_t> res(values.shape());
-        Array<String>::const_iterator in = values.array().begin();
+        Array<std::string>::const_iterator in = values.array().begin();
         for (Array<int64_t>::contiter out = res.cbegin(); out != res.cend(); ++out, ++in) {
           *out = TableExprFuncNode::string2Int(*in);
         }
@@ -966,10 +968,10 @@ MArray<int64_t> TableExprFuncNodeArray::getArrayInt(const TableExprId& id) {
       return MArray<int64_t>(result);
     }
     case TableExprFuncNode::strlengthFUNC: {
-      MArray<String> values(operands()[0]->getArrayString(id));
+      MArray<std::string> values(operands()[0]->getArrayString(id));
       Array<int64_t> res(values.shape());
       bool deleteVal, deleteRes;
-      const String* val = values.array().getStorage(deleteVal);
+      const std::string* val = values.array().getStorage(deleteVal);
       int64_t* resp = res.getStorage(deleteRes);
       size_t n = values.size();
       for (size_t i = 0; i < n; i++) {
@@ -1298,9 +1300,9 @@ MArray<double> TableExprFuncNodeArray::getArrayDouble(const TableExprId& id) {
       return phase(operands()[0]->getArrayDComplex(id));
     case TableExprFuncNode::realFUNC:
       if (operands()[0]->dataType() == NTString) {
-        MArray<String> values(operands()[0]->getArrayString(id));
+        MArray<std::string> values(operands()[0]->getArrayString(id));
         Array<double> res(values.shape());
-        Array<String>::const_iterator in = values.array().begin();
+        Array<std::string>::const_iterator in = values.array().begin();
         for (Array<double>::contiter out = res.cbegin(); out != res.cend(); ++out, ++in) {
           *out = TableExprFuncNode::string2Real(*in);
         }
@@ -1910,9 +1912,9 @@ MArray<DComplex> TableExprFuncNodeArray::getArrayDComplex(const TableExprId& id)
       return TEFResize(operands()[0]->getArrayDComplex(id), id);
     case TableExprFuncNode::complexFUNC: {
       if (operands().size() == 1) {
-        MArray<String> values(operands()[0]->getArrayString(id));
+        MArray<std::string> values(operands()[0]->getArrayString(id));
         Array<DComplex> res(values.shape());
-        Array<String>::const_iterator in = values.array().begin();
+        Array<std::string>::const_iterator in = values.array().begin();
         for (Array<DComplex>::contiter out = res.cbegin(); out != res.cend(); ++out, ++in) {
           *out = TableExprFuncNode::string2Complex(*in);
         }
@@ -1961,7 +1963,7 @@ MArray<DComplex> TableExprFuncNodeArray::getArrayDComplex(const TableExprId& id)
       std::to_string(funcType()));
 }
 
-MArray<String> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
+MArray<std::string> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
   switch (funcType()) {
     case TableExprFuncNode::upcaseFUNC:
     case TableExprFuncNode::downcaseFUNC:
@@ -1974,10 +1976,10 @@ MArray<String> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
     case TableExprFuncNode::replaceFUNC: {
       static Regex leadingWS("^[ \t]*");
       static Regex trailingWS("[ \t]*$");
-      MArray<String> mstrings(operands()[0]->getArrayString(id));
-      Array<String> strings(mstrings.array().copy());
+      MArray<std::string> mstrings(operands()[0]->getArrayString(id));
+      Array<std::string> strings(mstrings.array().copy());
       bool deleteStr;
-      String* str = strings.getStorage(deleteStr);
+      std::string* str = strings.getStorage(deleteStr);
       size_t n = strings.size();
       switch (funcType()) {
         case TableExprFuncNode::upcaseFUNC:
@@ -2007,17 +2009,17 @@ MArray<String> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
           break;
         case TableExprFuncNode::ltrimFUNC:
           for (size_t i = 0; i < n; i++) {
-            RegexReplaceAll(str[i], leadingWS, String());
+            RegexReplaceAll(str[i], leadingWS, std::string());
           }
           break;
         case TableExprFuncNode::rtrimFUNC:
           for (size_t i = 0; i < n; i++) {
-            RegexReplaceAll(str[i], trailingWS, String());
+            RegexReplaceAll(str[i], trailingWS, std::string());
           }
           break;
         case TableExprFuncNode::substrFUNC: {
           int64_t stv = operands()[1]->getInt(id);
-          int64_t sz = String::npos;
+          int64_t sz = std::string::npos;
           if (operands().size() > 2) {
             sz = std::max(int64_t(0), operands()[2]->getInt(id));
           }
@@ -2029,12 +2031,12 @@ MArray<String> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
           }
         } break;
         case TableExprFuncNode::replaceFUNC: {
-          String repl;
+          std::string repl;
           if (operands().size() > 2) {
             repl = operands()[2]->getString(id);
           }
           if (operands()[1]->dataType() == TableExprNodeRep::NTString) {
-            String patt = operands()[1]->getString(id);
+            std::string patt = operands()[1]->getString(id);
             for (size_t i = 0; i < n; i++) {
               ReplaceAllInPlace(str[i], patt, repl);
             }
@@ -2052,7 +2054,7 @@ MArray<String> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
               std::to_string(funcType()));
       }
       strings.putStorage(str, deleteStr);
-      return MArray<String>(strings, mstrings);
+      return MArray<std::string>(strings, mstrings);
       break;
     }
     case TableExprFuncNode::cmonthFUNC:
@@ -2061,10 +2063,10 @@ MArray<String> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
     case TableExprFuncNode::cdateFUNC:
     case TableExprFuncNode::ctimeFUNC: {
       MArray<MVTime> values(operands()[0]->getArrayDate(id));
-      Array<String> strings(values.shape());
+      Array<std::string> strings(values.shape());
       bool deleteVal, deleteStr;
       const MVTime* val = values.array().getStorage(deleteVal);
-      String* str = strings.getStorage(deleteStr);
+      std::string* str = strings.getStorage(deleteStr);
       size_t n = values.size();
       switch (funcType()) {
         case TableExprFuncNode::cmonthFUNC:
@@ -2100,87 +2102,87 @@ MArray<String> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
       }
       values.array().freeStorage(val, deleteVal);
       strings.putStorage(str, deleteStr);
-      return MArray<String>(strings, values);
+      return MArray<std::string>(strings, values);
       break;
     }
     case TableExprFuncNode::stringFUNC: {
-      String fmt;
+      std::string fmt;
       int width, prec;
       TableExprFuncNode::getPrintFormat(fmt, width, prec, operands(), id);
-      Array<String> res;
+      Array<std::string> res;
       if (operands()[0]->dataType() == NTBool) {
         MArray<bool> arr(operands()[0]->getArrayBool(id));
         res.resize(arr.shape());
         Array<bool>::const_iterator arrIter = arr.array().begin();
-        Array<String>::iterator iterEnd = res.end();
-        for (Array<String>::iterator resIter = res.begin(); resIter != iterEnd;
+        Array<std::string>::iterator iterEnd = res.end();
+        for (Array<std::string>::iterator resIter = res.begin(); resIter != iterEnd;
              ++resIter, ++arrIter) {
           *resIter = TableExprFuncNode::stringValue(*arrIter, fmt, width);
         }
-        return MArray<String>(res, arr);
+        return MArray<std::string>(res, arr);
       } else if (operands()[0]->dataType() == NTInt) {
         MArray<int64_t> arr(operands()[0]->getArrayInt(id));
         res.resize(arr.shape());
         Array<int64_t>::const_iterator arrIter = arr.array().begin();
-        Array<String>::iterator iterEnd = res.end();
-        for (Array<String>::iterator resIter = res.begin(); resIter != iterEnd;
+        Array<std::string>::iterator iterEnd = res.end();
+        for (Array<std::string>::iterator resIter = res.begin(); resIter != iterEnd;
              ++resIter, ++arrIter) {
           *resIter = TableExprFuncNode::stringValue(*arrIter, fmt, width);
         }
-        return MArray<String>(res, arr);
+        return MArray<std::string>(res, arr);
       } else if (operands()[0]->dataType() == NTDouble) {
         std::pair<int, int> mvFormat = TableExprFuncNode::getMVFormat(fmt);
         MArray<double> arr(operands()[0]->getArrayDouble(id));
         res.resize(arr.shape());
         Array<double>::const_iterator arrIter = arr.array().begin();
-        Array<String>::iterator iterEnd = res.end();
-        for (Array<String>::iterator resIter = res.begin(); resIter != iterEnd;
+        Array<std::string>::iterator iterEnd = res.end();
+        for (Array<std::string>::iterator resIter = res.begin(); resIter != iterEnd;
              ++resIter, ++arrIter) {
           *resIter = TableExprFuncNode::stringValue(*arrIter, fmt, width, prec, mvFormat,
                                                     operands()[0]->unit());
         }
-        return MArray<String>(res, arr);
+        return MArray<std::string>(res, arr);
       } else if (operands()[0]->dataType() == NTComplex) {
         MArray<DComplex> arr(operands()[0]->getArrayDComplex(id));
         res.resize(arr.shape());
         Array<DComplex>::const_iterator arrIter = arr.array().begin();
-        Array<String>::iterator iterEnd = res.end();
-        for (Array<String>::iterator resIter = res.begin(); resIter != iterEnd;
+        Array<std::string>::iterator iterEnd = res.end();
+        for (Array<std::string>::iterator resIter = res.begin(); resIter != iterEnd;
              ++resIter, ++arrIter) {
           *resIter = TableExprFuncNode::stringValue(*arrIter, fmt, width, prec);
         }
-        return MArray<String>(res, arr);
+        return MArray<std::string>(res, arr);
       } else if (operands()[0]->dataType() == NTDate) {
         std::pair<int, int> mvFormat = TableExprFuncNode::getMVFormat(fmt);
         MArray<MVTime> arr(operands()[0]->getArrayDate(id));
         res.resize(arr.shape());
         Array<MVTime>::const_iterator arrIter = arr.array().begin();
-        Array<String>::iterator iterEnd = res.end();
-        for (Array<String>::iterator resIter = res.begin(); resIter != iterEnd;
+        Array<std::string>::iterator iterEnd = res.end();
+        for (Array<std::string>::iterator resIter = res.begin(); resIter != iterEnd;
              ++resIter, ++arrIter) {
           *resIter = TableExprFuncNode::stringValue(*arrIter, fmt, width, mvFormat);
         }
-        return MArray<String>(res, arr);
+        return MArray<std::string>(res, arr);
       } else {
-        MArray<String> arr(operands()[0]->getArrayString(id));
-        Array<String> res(arr.shape());
-        Array<String>::const_iterator arrIter = arr.array().begin();
-        Array<String>::iterator iterEnd = res.end();
-        for (Array<String>::iterator resIter = res.begin(); resIter != iterEnd;
+        MArray<std::string> arr(operands()[0]->getArrayString(id));
+        Array<std::string> res(arr.shape());
+        Array<std::string>::const_iterator arrIter = arr.array().begin();
+        Array<std::string>::iterator iterEnd = res.end();
+        for (Array<std::string>::iterator resIter = res.begin(); resIter != iterEnd;
              ++resIter, ++arrIter) {
           *resIter = TableExprFuncNode::stringValue(*arrIter, fmt, width);
         }
-        return MArray<String>(res, arr);
+        return MArray<std::string>(res, arr);
       }
     }
     case TableExprFuncNode::hmsFUNC:
     case TableExprFuncNode::dmsFUNC:
     case TableExprFuncNode::hdmsFUNC: {
       MArray<double> values(operands()[0]->getArrayDouble(id));
-      Array<String> strings(values.shape());
+      Array<std::string> strings(values.shape());
       bool deleteVal, deleteStr;
       const double* val = values.array().getStorage(deleteVal);
-      String* str = strings.getStorage(deleteStr);
+      std::string* str = strings.getStorage(deleteStr);
       size_t n = values.size();
       switch (funcType()) {
         case TableExprFuncNode::hmsFUNC:
@@ -2210,17 +2212,17 @@ MArray<String> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
       }
       values.array().freeStorage(val, deleteVal);
       strings.putStorage(str, deleteStr);
-      return MArray<String>(strings, values);
+      return MArray<std::string>(strings, values);
       break;
     }
     case TableExprFuncNode::arrayFUNC: {
       IPosition shp(getArrayShape(id));
-      Array<String> res(shp);
+      Array<std::string> res(shp);
       Array<bool> mask;
       if (operands()[0]->valueType() == VTScalar) {
         res = operands()[0]->getString(id);
       } else {
-        MArray<String> arr(operands()[0]->getArrayString(id));
+        MArray<std::string> arr(operands()[0]->getArrayString(id));
         if (arr.isNull()) {
           return arr;
         }
@@ -2230,39 +2232,39 @@ MArray<String> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
           TEFNAFillArray(mask, arr.mask());
         }
       }
-      return MArray<String>(res, mask);
+      return MArray<std::string>(res, mask);
     }
     case TableExprFuncNode::transposeFUNC: {
-      MArray<String> arr(operands()[0]->getArrayString(id));
+      MArray<std::string> arr(operands()[0]->getArrayString(id));
       return reorderArray(arr, getOrder(id, arr.ndim()), false);
     }
     case TableExprFuncNode::areverseFUNC: {
-      MArray<String> arr(operands()[0]->getArrayString(id));
+      MArray<std::string> arr(operands()[0]->getArrayString(id));
       return reverseArray(arr, getReverseAxes(id, arr.ndim()));
     }
     case TableExprFuncNode::diagonalFUNC: {
-      MArray<String> arr(operands()[0]->getArrayString(id));
+      MArray<std::string> arr(operands()[0]->getArrayString(id));
       if (arr.isNull()) {
         return arr;
       }
       const IPosition parms = getDiagonalArg(id, arr.shape());
       if (arr.hasMask()) {
-        return MArray<String>(arr.array().diagonals(parms[0], parms[1]),
+        return MArray<std::string>(arr.array().diagonals(parms[0], parms[1]),
                               arr.mask().diagonals(parms[0], parms[1]));
       }
-      return MArray<String>(arr.array().diagonals(parms[0], parms[1]));
+      return MArray<std::string>(arr.array().diagonals(parms[0], parms[1]));
     }
     case TableExprFuncNode::resizeFUNC:
       return TEFResize(operands()[0]->getArrayString(id), id);
     case TableExprFuncNode::iifFUNC:
-      return TEFNAiif<String>(operands(), id);
+      return TEFNAiif<std::string>(operands(), id);
     case TableExprFuncNode::nullarrayFUNC:
-      return MArray<String>();
+      return MArray<std::string>();
     case TableExprFuncNode::marrayFUNC:
-      return MArray<String>(operands()[0]->getStringAS(id), operands()[1]->getBoolAS(id));
+      return MArray<std::string>(operands()[0]->getStringAS(id), operands()[1]->getBoolAS(id));
     case TableExprFuncNode::arrdataFUNC: {
-      MArray<String> arr(operands()[0]->getStringAS(id).array());
-      return arr.isNull() ? arr : MArray<String>(arr.array());
+      MArray<std::string> arr(operands()[0]->getStringAS(id).array());
+      return arr.isNull() ? arr : MArray<std::string>(arr.array());
     }
     case TableExprFuncNode::negatemaskFUNC:
       return TEFMASKneg(operands()[0]->getStringAS(id));
@@ -2271,7 +2273,7 @@ MArray<String> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
     case TableExprFuncNode::replunmaskedFUNC:
       return TEFMASKrepl(operands()[0]->getStringAS(id), operands()[1], id, false);
     case TableExprFuncNode::arrflatFUNC:
-      return MArray<String>(operands()[0]->getStringAS(id).flatten());
+      return MArray<std::string>(operands()[0]->getStringAS(id).flatten());
     default:
       break;
   }
@@ -2284,10 +2286,10 @@ MArray<String> TableExprFuncNodeArray::getArrayString(const TableExprId& id) {
 MArray<MVTime> TableExprFuncNodeArray::getArrayDate(const TableExprId& id) {
   switch (funcType()) {
     case TableExprFuncNode::datetimeFUNC: {
-      MArray<String> values(operands()[0]->getArrayString(id));
+      MArray<std::string> values(operands()[0]->getArrayString(id));
       Array<MVTime> dates(values.shape());
       bool deleteVal, deleteDat;
-      const String* val = values.array().getStorage(deleteVal);
+      const std::string* val = values.array().getStorage(deleteVal);
       MVTime* dat = dates.getStorage(deleteDat);
       Quantity quant;
       size_t n = values.size();

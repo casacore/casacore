@@ -37,6 +37,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     {
@@ -160,7 +162,7 @@ int main() {
       MSFieldColumns msfc(ms.field());
       msfc.updateMeasComets();
       // use VGEO and VTOP as example ephemerides
-      String tablePathName;
+      std::string tablePathName;
       {
         Table x;
         Table* y = nullptr;
@@ -171,7 +173,7 @@ int main() {
 
       AlwaysAssertExit(ms.field().addEphemeris(0, tablePathName, "Venus"));
 
-      String tablePathName2;
+      std::string tablePathName2;
       {
         Table x2;
         Table* y2 = nullptr;

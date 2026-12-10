@@ -35,10 +35,12 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-BaseColumnDesc::BaseColumnDesc(const String& name, const String& comment, const String& dataManType,
-                               const String& dataManGroup, DataType dt, const String& dtId, int opt,
+BaseColumnDesc::BaseColumnDesc(const std::string& name, const std::string& comment, const std::string& dataManType,
+                               const std::string& dataManGroup, DataType dt, const std::string& dtId, int opt,
                                unsigned int ndim, const IPosition& shape, bool isScalar,
                                bool isArray, bool isTable)
     : colName_p(name),
@@ -116,11 +118,11 @@ BaseColumnDesc& BaseColumnDesc::operator=(const BaseColumnDesc& that) {
 // # and call this basic implementation when needed.
 
 void BaseColumnDesc::checkAdd(const ColumnDescSet&) const {}
-void BaseColumnDesc::checkRename(const ColumnDescSet&, const String&) const {}
+void BaseColumnDesc::checkRename(const ColumnDescSet&, const std::string&) const {}
 void BaseColumnDesc::handleAdd(ColumnDescSet&) {}
-void BaseColumnDesc::handleRename(ColumnDescSet&, const String&) {}
+void BaseColumnDesc::handleRename(ColumnDescSet&, const std::string&) {}
 void BaseColumnDesc::handleRemove(ColumnDescSet&) {}
-void BaseColumnDesc::renameAction(const String&, const String&) {}
+void BaseColumnDesc::renameAction(const std::string&, const std::string&) {}
 
 void BaseColumnDesc::setDefaultDataManager(bool always) {
   // The default data manager for standard types is StandardStMan.

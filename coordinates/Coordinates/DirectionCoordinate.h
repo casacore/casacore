@@ -35,6 +35,8 @@
 #include <casacore/casa/Quanta/RotMatrix.h>
 #include <wcslib/wcs.h>
 
+#include <string>
+
 struct celprm;
 struct prjprm;
 struct wcsprm;
@@ -134,7 +136,7 @@ class Quantum;
 // In this example it is more convenient to change the units to degrees. This can
 // be accomplished as follows:
 // <srcblock>
-//    Vector<String> units(2); units = "deg";                       //  9
+//    Vector<std::string> units(2); units = "deg";                       //  9
 //    radec.setWorldAxisUnits(units);                               // 10
 // </srcblock>
 // The increment and reference value are updated appropriately.
@@ -189,7 +191,7 @@ class Quantum;
 // units to be degrees, then again you can use
 //
 // <srcblock>
-//    Vector<String> units(2); units = "deg";
+//    Vector<std::string> units(2); units = "deg";
 //    radec.setWorldAxisUnits(units);
 // </srcblock>
 // and thereafter degrees are the native units.
@@ -274,7 +276,7 @@ class DirectionCoordinate : public Coordinate {
   virtual Coordinate::Type type() const;
 
   // Always returns the String "Direction".
-  virtual String showType() const;
+  virtual std::string showType() const;
 
   // Always returns 2.
   // <group>
@@ -440,8 +442,8 @@ class DirectionCoordinate : public Coordinate {
   // <group>
   MDirection::Types directionType(bool showConversion = false) const;
   Projection projection() const;
-  virtual Vector<String> worldAxisNames() const;
-  virtual Vector<String> worldAxisUnits() const;
+  virtual Vector<std::string> worldAxisNames() const;
+  virtual Vector<std::string> worldAxisUnits() const;
   virtual Vector<double> referenceValue() const;
   virtual Vector<double> increment() const;
   virtual Matrix<double> linearTransform() const;
@@ -451,7 +453,7 @@ class DirectionCoordinate : public Coordinate {
   // Set the value of the requested attribute.  Note that these just
   // change the internal values, they do not cause any recomputation.
   // <group>
-  virtual bool setWorldAxisNames(const Vector<String>& names);
+  virtual bool setWorldAxisNames(const Vector<std::string>& names);
   virtual bool setReferencePixel(const Vector<double>& refPix);
   virtual bool setLinearTransform(const Matrix<double>& xform);
   virtual bool setIncrement(const Vector<double>& inc);
@@ -462,13 +464,13 @@ class DirectionCoordinate : public Coordinate {
   // reference value by the ratio of the old and new units.
   // The units must be compatible with
   // angle. The units are initially "rad" (radians).
-  virtual bool setWorldAxisUnits(const Vector<String>& units);
+  virtual bool setWorldAxisUnits(const Vector<std::string>& units);
 
   // Return canonical axis names for the given MDirection type,
   // giving FITS names if desired.
   // BEG think this should be in the MDirection class, but WNB
   // disagrees. Leave it here for now.
-  static Vector<String> axisNames(MDirection::Types type, bool FITSName = false);
+  static Vector<std::string> axisNames(MDirection::Types type, bool FITSName = false);
 
   // Comparison function. Any private Double data members are compared
   // with the specified fractional tolerance.  Don't compare on the specified
@@ -501,7 +503,7 @@ class DirectionCoordinate : public Coordinate {
   //<group>
   virtual void getPrecision(int& precision, Coordinate::formatType& format, bool showAsAbsolute,
                             int defPrecScientific, int defPrecFixed, int defPrecTime) const;
-  virtual String format(String& units, Coordinate::formatType format, double worldValue,
+  virtual std::string format(std::string& units, Coordinate::formatType format, double worldValue,
                         unsigned int axis, bool isAbsolute, bool showAsAbsolute, int precision = -1,
                         bool usePrecForMixed = false) const;
   //</group>
@@ -524,11 +526,11 @@ class DirectionCoordinate : public Coordinate {
 
   // Save the DirectionCoordinate into the supplied record using the supplied field name.
   // The field must not exist, otherwise <src>false</src> is returned.
-  virtual bool save(RecordInterface& container, const String& fieldName) const;
+  virtual bool save(RecordInterface& container, const std::string& fieldName) const;
 
   // Recover the DirectionCoordinate from a record.
   // A null pointer means that the restoration did not succeed.
-  static DirectionCoordinate* restore(const RecordInterface& container, const String& fieldName);
+  static DirectionCoordinate* restore(const RecordInterface& container, const std::string& fieldName);
 
   // Make a copy of the DirectionCoordinate using new. The caller
   // is responsible for calling delete.
@@ -588,10 +590,10 @@ class DirectionCoordinate : public Coordinate {
   Vector<double> to_radians_p;  // From current units to radians
 
   // Axis names.
-  Vector<String> names_p;
+  Vector<std::string> names_p;
 
   // Current units.
-  Vector<String> units_p;
+  Vector<std::string> units_p;
 
   // Rotation matrix used to handle relative coordinates
   RotMatrix rot_p;
@@ -612,10 +614,10 @@ class DirectionCoordinate : public Coordinate {
   void checkFormat(Coordinate::formatType& format, bool absolute) const;
 
   // Format a latitude.
-  String formatLatitude(String& units, MVAngle& mVA, bool absolute, Coordinate::formatType form,
+  std::string formatLatitude(std::string& units, MVAngle& mVA, bool absolute, Coordinate::formatType form,
                         int prec) const;
   // Format a longitude.
-  String formatLongitude(String& units, MVAngle& mVA, MDirection::GlobalTypes gtype, bool absolute,
+  std::string formatLongitude(std::string& units, MVAngle& mVA, MDirection::GlobalTypes gtype, bool absolute,
                          Coordinate::formatType form, int prec) const;
 
   // Mixed pixel/world coordinate conversion.  Vector in must
@@ -647,7 +649,7 @@ class DirectionCoordinate : public Coordinate {
   // See Greisen & Calabretta, A&A 395, 1061-1075 (2002), equation (4)
   void normalizePCMatrix();
 
-  double putLongInPiRange(double lon, const String& unit) const;
+  double putLongInPiRange(double lon, const std::string& unit) const;
 
   // Set up conversion machine
   void makeConversionMachines();

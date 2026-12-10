@@ -30,6 +30,7 @@
 #include <vector>
 #include <ostream>
 #include <regex>
+#include <string>
 
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
@@ -40,7 +41,6 @@ class LogIO;
 class IPosition;
 template <typename T>
 class Block;
-class String;
 
 // <summary>
 //    Input/output operators for Arrays.
@@ -222,8 +222,8 @@ Block<T> makeBlock(const Array<T>& array);
 template <typename T>
 Vector<T> makeVector(const Block<T>& block);
 
-Vector<String> stringToVector(const String& string, char delim = ',');
-Vector<String> stringToVector(const String& string, const std::regex& delim);
+Vector<std::string> stringToVector(const std::string& string, char delim = ',');
+Vector<std::string> stringToVector(const std::string& string, const std::regex& delim);
 
 }  // namespace casacore
 

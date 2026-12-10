@@ -28,6 +28,8 @@
 #include <casacore/casa/Quanta/QuantumHolder.h>
 #include <casacore/lattices/LRegions/LCEllipsoid.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 WCEllipsoid::WCEllipsoid() {}
@@ -66,19 +68,19 @@ WCEllipsoid::WCEllipsoid(const Quantity& xcenter, const Quantity& ycenter,
     : _csys(csys), _absRel(absRel), _specType(ELLIPSE_2D) {
   AlwaysAssert(csys.nPixelAxes() >= 2, AipsError);
   AlwaysAssert(csys.nWorldAxes() >= 2, AipsError);
-  String msg;
+  std::string msg;
   if (!theta.isConform("rad")) {
-    throw AipsError(String(__FUNCTION__) + ": theta is not an angular quantity");
+    throw AipsError(std::string(__FUNCTION__) + ": theta is not an angular quantity");
   }
   if (!xcenter.isConform(ycenter)) {
-    throw AipsError(String(__FUNCTION__) + ": xcenter and ycenter do not have the same base unit");
+    throw AipsError(std::string(__FUNCTION__) + ": xcenter and ycenter do not have the same base unit");
   }
   if (!majorAxis.isConform(minorAxis)) {
-    throw AipsError(String(__FUNCTION__) +
+    throw AipsError(std::string(__FUNCTION__) +
                     ": major and and minor axes do not have the same base unit");
   }
   if (majorAxis.getValue() < minorAxis.getValue(majorAxis.getUnit())) {
-    throw AipsError(String(__FUNCTION__) + ": major axis is smaller than minor axis.");
+    throw AipsError(std::string(__FUNCTION__) + ": major axis is smaller than minor axis.");
   }
   _theta.setValue(fmod(theta.getValue("rad"), M_PI));
   _theta.setUnit("rad");
@@ -165,11 +167,11 @@ WCRegion* WCEllipsoid::cloneRegion() const { return new WCEllipsoid(*this); }
 
 bool WCEllipsoid::canExtend() const { return false; }
 
-String WCEllipsoid::type() const { return className(); }
+std::string WCEllipsoid::type() const { return className(); }
 
-String WCEllipsoid::className() { return "WCEllipsoid"; }
+std::string WCEllipsoid::className() { return "WCEllipsoid"; }
 
-TableRecord WCEllipsoid::toRecord(const String&) const {
+TableRecord WCEllipsoid::toRecord(const std::string&) const {
   unitInit();
   TableRecord rec;
   defineRecordFields(rec, className());
@@ -184,20 +186,20 @@ TableRecord WCEllipsoid::toRecord(const String&) const {
   rec.define("pixelAxes", pixelAxes);
 
   // Save ellipsoid. Convert abspix to one rel
-  String error;
+  std::string error;
 
   {
     // center
     TableRecord rec2, rec3;
     for (unsigned int i = 0; i < _center.size(); i++) {
       double tmp = _center[i].getValue();
-      String units = _center[i].getUnit();
+      std::string units = _center[i].getUnit();
       if (units == "pix" && _absRel == RegionType::Abs) {
         tmp += 1.0;
       }
       QuantumHolder qh(Quantity(tmp, units));
       if (!qh.toRecord(error, rec2)) {
-        throw(AipsError("WCEllipsoid::" + String(__FUNCTION__) +
+        throw(AipsError("WCEllipsoid::" + std::string(__FUNCTION__) +
                         ": could not save center because " + error));
       }
       rec3.defineRecord(i, rec2);
@@ -213,7 +215,7 @@ TableRecord WCEllipsoid::toRecord(const String&) const {
       case SPHERE:
         qh = QuantumHolder(_radii[0]);
         if (!qh.toRecord(error, rec2)) {
-          throw(AipsError("WCEllipsoid::" + String(__FUNCTION__) +
+          throw(AipsError("WCEllipsoid::" + std::string(__FUNCTION__) +
                           ": could not save sphere radius because " + error));
         }
         rec.defineRecord("radius", rec2);
@@ -222,11 +224,11 @@ TableRecord WCEllipsoid::toRecord(const String&) const {
       case NOT_SPECIAL:
       default:
         // both general and 2-d ellipse go here
-        String error;
+        std::string error;
         for (unsigned int i = 0; i < _radii.size(); i++) {
           qh = QuantumHolder(_radii[i]);
           if (!qh.toRecord(error, rec2)) {
-            throw(AipsError("WCEllipsoid::" + String(__FUNCTION__) +
+            throw(AipsError("WCEllipsoid::" + std::string(__FUNCTION__) +
                             ": could not save radii because " + error));
           }
           rec3.defineRecord(i, rec2);
@@ -239,7 +241,7 @@ TableRecord WCEllipsoid::toRecord(const String&) const {
     TableRecord rec2;
     QuantumHolder qh(_theta);
     if (!qh.toRecord(error, rec2)) {
-      throw(AipsError("WCEllipsoid::" + String(__FUNCTION__) + ": could not save theta because " +
+      throw(AipsError("WCEllipsoid::" + std::string(__FUNCTION__) + ": could not save theta because " +
                       error));
     }
     rec.defineRecord("theta", rec2);
@@ -250,7 +252,7 @@ TableRecord WCEllipsoid::toRecord(const String&) const {
   return rec;
 }
 
-WCEllipsoid* WCEllipsoid::fromRecord(const TableRecord& rec, const String&) {
+WCEllipsoid* WCEllipsoid::fromRecord(const TableRecord& rec, const std::string&) {
   // Get CoordinateSystem
 
   unitInit();
@@ -270,7 +272,7 @@ WCEllipsoid* WCEllipsoid::fromRecord(const TableRecord& rec, const String&) {
   // Get the ellipsoid
 
   Vector<Quantity> center(pixelAxes.size());
-  String error, units;
+  std::string error, units;
   WCEllipsoid* ellipsoid = nullptr;
   Vector<Quantity> radii(pixelAxes.size());
   Quantity radius, theta;
@@ -350,10 +352,10 @@ LCRegion* WCEllipsoid::doToLCRegion(const CoordinateSystem& csys, const IPositio
                                     const IPosition& pixelAxesMap,
                                     const IPosition& outOrder) const {
   Vector<double> wCenter(csys.referenceValue().copy());
-  Vector<String> centerUnits(csys.worldAxisUnits().copy());
+  Vector<std::string> centerUnits(csys.worldAxisUnits().copy());
 
   Vector<double> wRadius(csys.nWorldAxes(), 0);
-  Vector<String> radiusUnits(csys.worldAxisUnits().copy());
+  Vector<std::string> radiusUnits(csys.worldAxisUnits().copy());
 
   // Reorder world coordinates for output CS and set units.
   // "funny" values and units (pix, frac) are handled later and are
@@ -448,11 +450,11 @@ LCRegion* WCEllipsoid::doToLCRegion(const CoordinateSystem& csys, const IPositio
 
 void WCEllipsoid::_init() {
   if (_pixelAxes.size() != _center.size()) {
-    throw AipsError("LCEllipsoid::" + String(__FUNCTION__) +
+    throw AipsError("LCEllipsoid::" + std::string(__FUNCTION__) +
                     ": Different sizes for pixel axes and center vectors");
   }
   if (_pixelAxes.size() != _radii.size()) {
-    throw AipsError("LCEllipsoid::" + String(__FUNCTION__) +
+    throw AipsError("LCEllipsoid::" + std::string(__FUNCTION__) +
                     ": Different sizes for pixel axes and radii vectors");
   }
   _checkPixelAxes();
@@ -467,22 +469,22 @@ void WCEllipsoid::_init() {
 void WCEllipsoid::_checkPixelAxes() const {
   std::ostringstream oss;
   oss << _pixelAxes;
-  String paAsString = oss.str();
+  std::string paAsString = oss.str();
   for (unsigned int i = 0; i < _pixelAxes.size(); i++) {
     if (_pixelAxes[i] > int(_csys.nPixelAxes() - 1)) {
-      throw(AipsError("WCEllipsoid::" + String(__FUNCTION__) +
+      throw(AipsError("WCEllipsoid::" + std::string(__FUNCTION__) +
                       ": the specified pixel axes are greater than" +
                       "the number of pixel axes in the coordinate system"));
     }
     if (SubStringCount(paAsString, ValueToString(_pixelAxes[i])) > 1) {
-      throw(AipsError("WCEllipsoid::" + String(__FUNCTION__) +
+      throw(AipsError("WCEllipsoid::" + std::string(__FUNCTION__) +
                       ": You have specified the same pixel axis more than once"));
     }
   }
 }
 
 void WCEllipsoid::_checkUnits() const {
-  Vector<String> units(_radii.size());
+  Vector<std::string> units(_radii.size());
   for (unsigned int i = 0; i < units.size(); i++) {
     units[i] = _radii[i].getUnit();
   }

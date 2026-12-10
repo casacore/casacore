@@ -31,10 +31,11 @@
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class IPosition;
 template <class T>
 class Block;
@@ -103,7 +104,7 @@ class Block;
 // {
 // public:
 //   // Constructor checks if both vectors have equal length.
-//   MyTestClass (const Vector<Int>& fld1, const Vector<String>& fld2)
+//   MyTestClass (const Vector<Int>& fld1, const Vector<std::string>& fld2)
 //     : itsFld1(fld1), itsFld2(fld2), itsEntry(0)
 //     { AlwaysAssert (fld1.nelements() == fld2.nelements(), AipsError); }
 //   virtual ~MyTestClass()
@@ -150,12 +151,12 @@ class Block;
 //     }
 // private:
 //   Vector<Int>    itsFld1;
-//   Vector<String> itsFld2;
+//   Vector<std::string> itsFld2;
 //   uInt           itsEntry;
 // };
 //
 // Vector<uInt> findMatches (const Vector<Int>& fld1,
-//                           const Vector<String>& fld2)
+//                           const Vector<std::string>& fld2)
 // {
 //   // Make some expression.
 //   // First create a Record to make the names and types known.
@@ -223,7 +224,7 @@ class TableExprData {
   virtual int64_t getInt(const Block<int>& fieldNrs) const;
   virtual double getDouble(const Block<int>& fieldNrs) const;
   virtual DComplex getDComplex(const Block<int>& fieldNrs) const;
-  virtual String getString(const Block<int>& fieldNrs) const;
+  virtual std::string getString(const Block<int>& fieldNrs) const;
   // </group>
 
   // Get an array in the given type.
@@ -236,7 +237,7 @@ class TableExprData {
   virtual Array<int64_t> getArrayInt(const Block<int>& fieldNrs) const;
   virtual Array<double> getArrayDouble(const Block<int>& fieldNrs) const;
   virtual Array<DComplex> getArrayDComplex(const Block<int>& fieldNrs) const;
-  virtual Array<String> getArrayString(const Block<int>& fieldNrs) const;
+  virtual Array<std::string> getArrayString(const Block<int>& fieldNrs) const;
   // </group>
 };
 

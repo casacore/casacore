@@ -27,6 +27,8 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TaQLStyle::TaQLStyle(unsigned int origin)
@@ -40,8 +42,8 @@ TaQLStyle::TaQLStyle(unsigned int origin)
   defineSynonym("py", "pytaql");
 }
 
-void TaQLStyle::set(const String& value) {
-  String val = upcase(value);
+void TaQLStyle::set(const std::string& value) {
+  std::string val = upcase(value);
   if (val == "GLISH") {
     itsOrigin = 1;
     itsEndExcl = false;
@@ -81,19 +83,19 @@ void TaQLStyle::reset() {
   itsDoTracing = false;
 }
 
-void TaQLStyle::defineSynonym(const String& synonym, const String& udfLibName) {
+void TaQLStyle::defineSynonym(const std::string& synonym, const std::string& udfLibName) {
   itsUDFLibNameMap[downcase(synonym)] = udfLibName;
 }
 
-void TaQLStyle::defineSynonym(const String& command) {
-  String cmd(command);  // to make it non-const
-  String::size_type pos = cmd.find('=');
-  AlwaysAssert(pos != String::npos, AipsError);
-  defineSynonym(trim(String(cmd.substr(0, pos))), trim(String(cmd.substr(pos + 1))));
+void TaQLStyle::defineSynonym(const std::string& command) {
+  std::string cmd(command);  // to make it non-const
+  std::string::size_type pos = cmd.find('=');
+  AlwaysAssert(pos != std::string::npos, AipsError);
+  defineSynonym(trim(std::string(cmd.substr(0, pos))), trim(std::string(cmd.substr(pos + 1))));
 }
 
-String TaQLStyle::findSynonym(const String& synonym) const {
-  map<String, String>::const_iterator it = itsUDFLibNameMap.find(synonym);
+std::string TaQLStyle::findSynonym(const std::string& synonym) const {
+  map<std::string, std::string>::const_iterator it = itsUDFLibNameMap.find(synonym);
   if (it == itsUDFLibNameMap.end()) {
     return synonym;
   }

@@ -32,6 +32,8 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Arrays/IPosition.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -40,7 +42,6 @@ class LCRegion;
 class CoordinateSystem;
 class RecordInterface;
 class TableRecord;
-class String;
 
 // <summary>
 // Base class for compound WCRegion objects.
@@ -120,10 +121,10 @@ class WCCompound : public WCRegion {
                        const IPosition& extendAxes) const;
 
   // Store the contributing regions in a record.
-  TableRecord makeRecord(const String& tableName) const;
+  TableRecord makeRecord(const std::string& tableName) const;
 
   // Retrieve the contributing objects from the record.
-  static void unmakeRecord(Block<const WCRegion*>&, const TableRecord&, const String& tableName);
+  static void unmakeRecord(Block<const WCRegion*>&, const TableRecord&, const std::string& tableName);
 
  private:
   // Check if the ImageRegion's contain WCRegion's and extract them.

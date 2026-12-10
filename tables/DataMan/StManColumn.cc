@@ -35,6 +35,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 StManColumn::~StManColumn() {}
@@ -172,13 +174,13 @@ void StManColumn::getDComplexV(unsigned int, DComplex*) { throwInvalidOp("getDCo
 
 void StManColumn::putDComplexV(unsigned int, const DComplex*) { throwInvalidOp("putDComplexV"); }
 
-void StManColumn::getString(rownr_t rownr, String* dataPtr) { getStringV(rownr, dataPtr); }
+void StManColumn::getString(rownr_t rownr, std::string* dataPtr) { getStringV(rownr, dataPtr); }
 
-void StManColumn::putString(rownr_t rownr, const String* dataPtr) { putStringV(rownr, dataPtr); }
+void StManColumn::putString(rownr_t rownr, const std::string* dataPtr) { putStringV(rownr, dataPtr); }
 
-void StManColumn::getStringV(unsigned int, String*) { throwInvalidOp("getStringV"); }
+void StManColumn::getStringV(unsigned int, std::string*) { throwInvalidOp("getStringV"); }
 
-void StManColumn::putStringV(unsigned int, const String*) { throwInvalidOp("putStringV"); }
+void StManColumn::putStringV(unsigned int, const std::string*) { throwInvalidOp("putStringV"); }
 
 // # Call the correct getScalarColumnX function depending on the data type.
 void StManColumn::getScalarColumnV(ArrayBase& dataPtr) {
@@ -217,7 +219,7 @@ void StManColumn::getScalarColumnV(ArrayBase& dataPtr) {
       getScalarColumnDComplexV(static_cast<Vector<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      getScalarColumnStringV(static_cast<Vector<String>*>(&dataPtr));
+      getScalarColumnStringV(static_cast<Vector<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::getScalarColumn"));
@@ -261,7 +263,7 @@ void StManColumn::putScalarColumnV(const ArrayBase& dataPtr) {
       putScalarColumnDComplexV(static_cast<const Vector<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      putScalarColumnStringV(static_cast<const Vector<String>*>(&dataPtr));
+      putScalarColumnStringV(static_cast<const Vector<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::putScalarColumn"));
@@ -305,7 +307,7 @@ void StManColumn::getScalarColumnCellsV(const RefRows& rownrs, ArrayBase& dataPt
       getScalarColumnCellsDComplexV(rownrs, static_cast<Vector<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      getScalarColumnCellsStringV(rownrs, static_cast<Vector<String>*>(&dataPtr));
+      getScalarColumnCellsStringV(rownrs, static_cast<Vector<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::getScalarColumnCells"));
@@ -349,7 +351,7 @@ void StManColumn::putScalarColumnCellsV(const RefRows& rownrs, const ArrayBase& 
       putScalarColumnCellsDComplexV(rownrs, static_cast<const Vector<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      putScalarColumnCellsStringV(rownrs, static_cast<const Vector<String>*>(&dataPtr));
+      putScalarColumnCellsStringV(rownrs, static_cast<const Vector<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::putScalarColumnCells"));
@@ -393,7 +395,7 @@ void StManColumn::getArrayV(rownr_t rownr, ArrayBase& dataPtr) {
       getArrayDComplexV(rownr, static_cast<Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      getArrayStringV(rownr, static_cast<Array<String>*>(&dataPtr));
+      getArrayStringV(rownr, static_cast<Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::getArray"));
@@ -437,7 +439,7 @@ void StManColumn::putArrayV(rownr_t rownr, const ArrayBase& dataPtr) {
       putArrayDComplexV(rownr, static_cast<const Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      putArrayStringV(rownr, static_cast<const Array<String>*>(&dataPtr));
+      putArrayStringV(rownr, static_cast<const Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::putArray"));
@@ -481,7 +483,7 @@ void StManColumn::getSliceV(rownr_t rownr, const Slicer& ns, ArrayBase& dataPtr)
       getSliceDComplexV(rownr, ns, static_cast<Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      getSliceStringV(rownr, ns, static_cast<Array<String>*>(&dataPtr));
+      getSliceStringV(rownr, ns, static_cast<Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::getSlice"));
@@ -525,7 +527,7 @@ void StManColumn::putSliceV(rownr_t rownr, const Slicer& ns, const ArrayBase& da
       putSliceDComplexV(rownr, ns, static_cast<const Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      putSliceStringV(rownr, ns, static_cast<const Array<String>*>(&dataPtr));
+      putSliceStringV(rownr, ns, static_cast<const Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::putSlice"));
@@ -569,7 +571,7 @@ void StManColumn::getArrayColumnV(ArrayBase& dataPtr) {
       getArrayColumnDComplexV(static_cast<Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      getArrayColumnStringV(static_cast<Array<String>*>(&dataPtr));
+      getArrayColumnStringV(static_cast<Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::getArrayColumn"));
@@ -613,7 +615,7 @@ void StManColumn::putArrayColumnV(const ArrayBase& dataPtr) {
       putArrayColumnDComplexV(static_cast<const Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      putArrayColumnStringV(static_cast<const Array<String>*>(&dataPtr));
+      putArrayColumnStringV(static_cast<const Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::putArrayColumn"));
@@ -657,7 +659,7 @@ void StManColumn::getArrayColumnCellsV(const RefRows& rownrs, ArrayBase& dataPtr
       getArrayColumnCellsDComplexV(rownrs, static_cast<Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      getArrayColumnCellsStringV(rownrs, static_cast<Array<String>*>(&dataPtr));
+      getArrayColumnCellsStringV(rownrs, static_cast<Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::getArrayColumnCells"));
@@ -701,7 +703,7 @@ void StManColumn::putArrayColumnCellsV(const RefRows& rownrs, const ArrayBase& d
       putArrayColumnCellsDComplexV(rownrs, static_cast<const Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      putArrayColumnCellsStringV(rownrs, static_cast<const Array<String>*>(&dataPtr));
+      putArrayColumnCellsStringV(rownrs, static_cast<const Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::putArrayColumnCells"));
@@ -745,7 +747,7 @@ void StManColumn::getColumnSliceV(const Slicer& ns, ArrayBase& dataPtr) {
       getColumnSliceDComplexV(ns, static_cast<Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      getColumnSliceStringV(ns, static_cast<Array<String>*>(&dataPtr));
+      getColumnSliceStringV(ns, static_cast<Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::getColumnSlice"));
@@ -789,7 +791,7 @@ void StManColumn::putColumnSliceV(const Slicer& ns, const ArrayBase& dataPtr) {
       putColumnSliceDComplexV(ns, static_cast<const Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      putColumnSliceStringV(ns, static_cast<const Array<String>*>(&dataPtr));
+      putColumnSliceStringV(ns, static_cast<const Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::putColumnSlice"));
@@ -834,7 +836,7 @@ void StManColumn::getColumnSliceCellsV(const RefRows& rownrs, const Slicer& ns,
       getColumnSliceCellsDComplexV(rownrs, ns, static_cast<Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      getColumnSliceCellsStringV(rownrs, ns, static_cast<Array<String>*>(&dataPtr));
+      getColumnSliceCellsStringV(rownrs, ns, static_cast<Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::getColumnSliceCells"));
@@ -879,14 +881,14 @@ void StManColumn::putColumnSliceCellsV(const RefRows& rownrs, const Slicer& ns,
       putColumnSliceCellsDComplexV(rownrs, ns, static_cast<const Array<DComplex>*>(&dataPtr));
       break;
     case TpString:
-      putColumnSliceCellsStringV(rownrs, ns, static_cast<const Array<String>*>(&dataPtr));
+      putColumnSliceCellsStringV(rownrs, ns, static_cast<const Array<std::string>*>(&dataPtr));
       break;
     default:
       throw(DataManInvDT("StManColumn::putColumnSliceCells"));
   }
 }
 
-void StManColumn::throwInvalidOp(const String& op) const {
+void StManColumn::throwInvalidOp(const std::string& op) const {
   throw(DataManInvOper("StManColumn::" + op +
                        " not possible"
                        " for column " +
@@ -961,49 +963,49 @@ STMANCOLUMN_GETPUT(double, doubleV)
 STMANCOLUMN_GETPUT(Complex, ComplexV)
 STMANCOLUMN_GETPUT(DComplex, DComplexV)
 
-void StManColumn::getScalarColumnStringV(Vector<String>* dataPtr) { getScalarColumnBase(*dataPtr); }
-void StManColumn::putScalarColumnStringV(const Vector<String>* dataPtr) {
+void StManColumn::getScalarColumnStringV(Vector<std::string>* dataPtr) { getScalarColumnBase(*dataPtr); }
+void StManColumn::putScalarColumnStringV(const Vector<std::string>* dataPtr) {
   putScalarColumnBase(*dataPtr);
 }
-void StManColumn::getArrayStringV(unsigned int, Array<String>*) {
+void StManColumn::getArrayStringV(unsigned int, Array<std::string>*) {
   throwInvalidOp("getArrayStringV");
 }
-void StManColumn::putArrayStringV(unsigned int, const Array<String>*) {
+void StManColumn::putArrayStringV(unsigned int, const Array<std::string>*) {
   throwInvalidOp("putArrayStringV");
 }
-void StManColumn::getSliceStringV(unsigned int rownr, const Slicer& slicer, Array<String>* arr) {
+void StManColumn::getSliceStringV(unsigned int rownr, const Slicer& slicer, Array<std::string>* arr) {
   getSliceBase(rownr, slicer, *arr);
 }
 void StManColumn::putSliceStringV(unsigned int rownr, const Slicer& slicer,
-                                  const Array<String>* arr) {
+                                  const Array<std::string>* arr) {
   putSliceBase(rownr, slicer, *arr);
 }
-void StManColumn::getArrayColumnStringV(Array<String>* arr) { getArrayColumnBase(*arr); }
-void StManColumn::putArrayColumnStringV(const Array<String>* arr) { putArrayColumnBase(*arr); }
-void StManColumn::getColumnSliceStringV(const Slicer& slicer, Array<String>* arr) {
+void StManColumn::getArrayColumnStringV(Array<std::string>* arr) { getArrayColumnBase(*arr); }
+void StManColumn::putArrayColumnStringV(const Array<std::string>* arr) { putArrayColumnBase(*arr); }
+void StManColumn::getColumnSliceStringV(const Slicer& slicer, Array<std::string>* arr) {
   getColumnSliceBase(slicer, *arr);
 }
-void StManColumn::putColumnSliceStringV(const Slicer& slicer, const Array<String>* arr) {
+void StManColumn::putColumnSliceStringV(const Slicer& slicer, const Array<std::string>* arr) {
   putColumnSliceBase(slicer, *arr);
 }
-void StManColumn::getScalarColumnCellsStringV(const RefRows& rownrs, Vector<String>* values) {
+void StManColumn::getScalarColumnCellsStringV(const RefRows& rownrs, Vector<std::string>* values) {
   getScalarColumnCellsBase(rownrs, *values);
 }
-void StManColumn::putScalarColumnCellsStringV(const RefRows& rownrs, const Vector<String>* values) {
+void StManColumn::putScalarColumnCellsStringV(const RefRows& rownrs, const Vector<std::string>* values) {
   putScalarColumnCellsBase(rownrs, *values);
 }
-void StManColumn::getArrayColumnCellsStringV(const RefRows& rownrs, Array<String>* values) {
+void StManColumn::getArrayColumnCellsStringV(const RefRows& rownrs, Array<std::string>* values) {
   getArrayColumnCellsBase(rownrs, *values);
 }
-void StManColumn::putArrayColumnCellsStringV(const RefRows& rownrs, const Array<String>* values) {
+void StManColumn::putArrayColumnCellsStringV(const RefRows& rownrs, const Array<std::string>* values) {
   putArrayColumnCellsBase(rownrs, *values);
 }
 void StManColumn::getColumnSliceCellsStringV(const RefRows& rownrs, const Slicer& ns,
-                                             Array<String>* values) {
+                                             Array<std::string>* values) {
   getColumnSliceCellsBase(rownrs, ns, *values);
 }
 void StManColumn::putColumnSliceCellsStringV(const RefRows& rownrs, const Slicer& ns,
-                                             const Array<String>* values) {
+                                             const Array<std::string>* values) {
   putColumnSliceCellsBase(rownrs, ns, *values);
 }
 

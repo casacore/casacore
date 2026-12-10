@@ -38,6 +38,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -265,17 +267,17 @@ void LatticeSlice1D<T>::makeInterpolator(Method method) {
 }
 
 template <class T>
-typename LatticeSlice1D<T>::Method LatticeSlice1D<T>::stringToMethod(const String& method) {
-  String typeU = method;
+typename LatticeSlice1D<T>::Method LatticeSlice1D<T>::stringToMethod(const std::string& method) {
+  std::string typeU = method;
   ToUpperCaseInPlace(typeU);
   //
   Method method2;
-  String tmp = typeU.substr(0, 1);
-  if (tmp == String("N")) {
+  std::string tmp = typeU.substr(0, 1);
+  if (tmp == std::string("N")) {
     method2 = NEAREST;
-  } else if (tmp == String("L")) {
+  } else if (tmp == std::string("L")) {
     method2 = LINEAR;
-  } else if (tmp == String("C")) {
+  } else if (tmp == std::string("C")) {
     method2 = CUBIC;
   } else {
     throw(AipsError("Illegal interpolation method"));

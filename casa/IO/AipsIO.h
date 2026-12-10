@@ -34,6 +34,8 @@
 #include <casacore/casa/IO/ByteIO.h>
 #include <casacore/casa/vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -170,7 +172,7 @@ class AipsIO {
   // using buffered IO with a buffer of the given size.
   // <br>If the MultiFileBase pointer is not null, a virtual file in the
   // MultiFileBase will be used instead of a regular file.
-  explicit AipsIO(const String& fileName, ByteIO::OpenOption = ByteIO::Old,
+  explicit AipsIO(const std::string& fileName, ByteIO::OpenOption = ByteIO::Old,
                   unsigned int filebufSize = 65536,
                   const std::shared_ptr<MultiFileBase>& = std::shared_ptr<MultiFileBase>());
 
@@ -194,7 +196,7 @@ class AipsIO {
 
   // Open/create file (either a regular file or a MultiFileBase virtual file).
   // An exception is thrown if the object contains an already open file.
-  void open(const String& fileName, ByteIO::OpenOption = ByteIO::Old,
+  void open(const std::string& fileName, ByteIO::OpenOption = ByteIO::Old,
             unsigned int filebufSize = 65536,
             const std::shared_ptr<MultiFileBase>& = std::shared_ptr<MultiFileBase>());
 
@@ -230,7 +232,7 @@ class AipsIO {
   // After all values (inclusing nested objects) of the object have
   // been put, a call to putend has to be done.
   // <group>
-  unsigned int putstart(const String& objectType, unsigned int objectVersion);
+  unsigned int putstart(const std::string& objectType, unsigned int objectVersion);
   unsigned int putstart(const char* objectType, unsigned int objectVersion);
   // </group>
 
@@ -249,7 +251,7 @@ class AipsIO {
   AipsIO& operator<<(const double& value);
   AipsIO& operator<<(const Complex& value);
   AipsIO& operator<<(const DComplex& value);
-  AipsIO& operator<<(const String& value);
+  AipsIO& operator<<(const std::string& value);
   AipsIO& operator<<(const char* value);
   // </group>
 
@@ -269,7 +271,7 @@ class AipsIO {
   AipsIO& put(unsigned int nrval, const double* values, bool putNR = true);
   AipsIO& put(unsigned int nrval, const Complex* values, bool putNR = true);
   AipsIO& put(unsigned int nrval, const DComplex* values, bool putNR = true);
-  AipsIO& put(unsigned int nrval, const String* values, bool putNR = true);
+  AipsIO& put(unsigned int nrval, const std::string* values, bool putNR = true);
   // </group>
 
   // Put a vector as an array of values
@@ -298,7 +300,7 @@ class AipsIO {
 
   // Get the type of the next object stored.
   // This is not possible if a put is in progress.
-  const String& getNextType();
+  const std::string& getNextType();
 
   // Start reading an object. It will check if the given type matches
   // the one stored by putstart. It returns the object version which
@@ -307,7 +309,7 @@ class AipsIO {
   // After all values (inclusing nested objects) of the object have
   // been read, a call to getend has to be done.
   // <group>
-  unsigned int getstart(const String& objectType);
+  unsigned int getstart(const std::string& objectType);
   unsigned int getstart(const char* objectType);
   // </group>
 
@@ -326,7 +328,7 @@ class AipsIO {
   AipsIO& operator>>(double& value);
   AipsIO& operator>>(Complex& value);
   AipsIO& operator>>(DComplex& value);
-  AipsIO& operator>>(String& value);
+  AipsIO& operator>>(std::string& value);
   // </group>
 
   // Read in nrval values into the user-supplied values buffer.
@@ -345,7 +347,7 @@ class AipsIO {
   AipsIO& get(unsigned int nrval, double* values);
   AipsIO& get(unsigned int nrval, Complex* values);
   AipsIO& get(unsigned int nrval, DComplex* values);
-  AipsIO& get(unsigned int nrval, String* values);
+  AipsIO& get(unsigned int nrval, std::string* values);
   // </group>
 
   // Get a vector as an array of values (similar to getnew).
@@ -383,7 +385,7 @@ class AipsIO {
   AipsIO& getnew(unsigned int& nrval, double*& values);
   AipsIO& getnew(unsigned int& nrval, Complex*& values);
   AipsIO& getnew(unsigned int& nrval, DComplex*& values);
-  AipsIO& getnew(unsigned int& nrval, String*& values);
+  AipsIO& getnew(unsigned int& nrval, std::string*& values);
   // </group>
 
   // End reading an object. It returns the object length (including
@@ -442,7 +444,7 @@ class AipsIO {
   // true = the object type has already been read
   bool hasCachedType_p;
   // The cached object type.
-  String objectType_p;
+  std::string objectType_p;
   // The file object.
   std::shared_ptr<ByteIO> file_p;
   // The actual IO object.

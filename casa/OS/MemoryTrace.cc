@@ -45,7 +45,7 @@ void (*MemoryTrace::theirOldFreeHook)(void*, const void*) = nullptr;
 
 void MemoryTrace::open() {
   if (!theirFile.is_open()) {
-    String name(EnvironmentVariable::get("CASACORE_MEMORYTRACE"));
+    std::string name(EnvironmentVariable::get("CASACORE_MEMORYTRACE"));
     if (name.empty()) {
       name = "casacore_memorytrace.log";
     }
@@ -229,6 +229,7 @@ MemoryTraceBlock::~MemoryTraceBlock() { traceMemoryBlockEnd(itsName); }
 #include <stdio.h>
 #include <dlfcn.h>
 #include <stdlib.h>
+#include <string>
 
 void* malloc(size_t size) noexcept
 {

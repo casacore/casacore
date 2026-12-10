@@ -34,6 +34,8 @@
 #include <casacore/casa/Inputs.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main(int argc, const char* argv[]) {
   try {
     Input inputs(1);
@@ -43,13 +45,13 @@ int main(int argc, const char* argv[]) {
     inputs.create("fitsappend", "", "Fits file to append");
     inputs.readArguments(argc, argv);
 
-    const String fitsName = inputs.getString("fits");
-    const String fitsAppendName = inputs.getString("fitsappend");
-    const String msName = inputs.getString("ms");
-    const String appendName = inputs.getString("append");
+    const std::string fitsName = inputs.getString("fits");
+    const std::string fitsAppendName = inputs.getString("fitsappend");
+    const std::string msName = inputs.getString("ms");
+    const std::string appendName = inputs.getString("append");
     if (!Table::isReadable(msName)) {
       if (fitsName.length() == 0) {
-        String errorMsg =
+        std::string errorMsg =
             "Input ms called " + msName + " does not exist\n" + " and no FITS file is specified";
         throw(AipsError(errorMsg));
       }
@@ -59,7 +61,7 @@ int main(int argc, const char* argv[]) {
     }
     if (!Table::isReadable(appendName)) {
       if (fitsAppendName.length() == 0) {
-        String errorMsg =
+        std::string errorMsg =
             "Input ms called " + msName + " does not exist\n" + " and no FITS file is specified";
         throw(AipsError(errorMsg));
       }

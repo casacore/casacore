@@ -35,6 +35,7 @@
 #include <casacore/tables/DataMan/DataManError.h>
 
 #include <cassert>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -129,7 +130,7 @@ bool StIndArray::setShape(StManArrayFile& ios, int dataType, const IPosition& sh
       arrOffset_p = ios.putShape(shape_p, fileOffset_p, static_cast<DComplex*>(nullptr));
       break;
     case TpString:
-      arrOffset_p = ios.putShape(shape_p, fileOffset_p, static_cast<String*>(nullptr));
+      arrOffset_p = ios.putShape(shape_p, fileOffset_p, static_cast<std::string*>(nullptr));
       break;
   }
   return true;
@@ -243,7 +244,7 @@ void StIndArray::getArrayV(StManArrayFile& ios, ArrayBase& arr, DataType dtype) 
       ios.get(fileOffset_p + arrOffset_p, 0, shape_p.product(), static_cast<DComplex*>(value));
       break;
     case TpString:
-      ios.get(fileOffset_p + arrOffset_p, 0, shape_p.product(), static_cast<String*>(value));
+      ios.get(fileOffset_p + arrOffset_p, 0, shape_p.product(), static_cast<std::string*>(value));
       break;
     default:
       const void* cvalue = value;
@@ -297,7 +298,7 @@ void StIndArray::putArrayV(StManArrayFile& ios, const ArrayBase& arr, DataType d
               static_cast<const DComplex*>(value));
       break;
     case TpString:
-      ios.put(fileOffset_p + arrOffset_p, 0, shape_p.product(), static_cast<const String*>(value));
+      ios.put(fileOffset_p + arrOffset_p, 0, shape_p.product(), static_cast<const std::string*>(value));
       break;
     default:
       arr.freeVStorage(value, deleteIt);

@@ -39,7 +39,6 @@
 #include <unistd.h>
 
 using casacore::Path;
-using casacore::String;
 
 namespace {
 
@@ -85,7 +84,7 @@ class ScopedEnv {
   std::optional<std::string> old_value_;
 };
 
-void checkNames(const String& path, const String& expanded, const String& absolute) {
+void checkNames(const std::string& path, const std::string& expanded, const std::string& absolute) {
   BOOST_TEST_CONTEXT("path = " << path) {
     const Path test(path);
     BOOST_CHECK_EQUAL(test.originalName(), path);
@@ -94,7 +93,7 @@ void checkNames(const String& path, const String& expanded, const String& absolu
   }
 }
 
-void checkDirBase(const std::string& path, const String& dir, const String& base) {
+void checkDirBase(const std::string& path, const std::string& dir, const std::string& base) {
   BOOST_TEST_CONTEXT("path = " << path) {
     const Path test(path);
     BOOST_CHECK_EQUAL(test.dirName(), dir);
@@ -163,7 +162,7 @@ BOOST_AUTO_TEST_CASE(resolved_name) {
   fs::remove_all(tmpdir);
   fs::create_directories(tmpdir / "d1" / "d2");
 
-  const String tp_dir = Path("tPath_tmpdir").absoluteName();
+  const std::string tp_dir = Path("tPath_tmpdir").absoluteName();
   BOOST_CHECK_EQUAL(Path("tPath_tmpdir//d1/../d1/.//d2/").resolvedName(), tp_dir + "/d1/d2");
 
   fs::remove_all(tmpdir);
@@ -281,16 +280,16 @@ BOOST_AUTO_TEST_CASE(add_directory_parent_reference) {
 }
 
 BOOST_AUTO_TEST_CASE(strip_add_directory_round_trip) {
-  const String base = "/tmp/compat.ms";
-  const String child = base + "/SORTED_TABLE";
-  const String relative = Path::stripDirectory(base, child);
+  const std::string base = "/tmp/compat.ms";
+  const std::string child = base + "/SORTED_TABLE";
+  const std::string relative = Path::stripDirectory(base, child);
   BOOST_CHECK_EQUAL(relative, "SORTED_TABLE/.");
   BOOST_CHECK_EQUAL(Path::addDirectory(relative, child), base);
 
   // Sibling and nested children round-trip as well.
-  const String sibling = "/tmp/other.ms";
+  const std::string sibling = "/tmp/other.ms";
   BOOST_CHECK_EQUAL(Path::addDirectory(Path::stripDirectory(sibling, child), child), sibling);
-  const String nested = child + "/SUB";
+  const std::string nested = child + "/SUB";
   BOOST_CHECK_EQUAL(Path::addDirectory(Path::stripDirectory(nested, child), child), nested);
 }
 

@@ -36,6 +36,8 @@
 #include <casacore/ms/MSSel/MSSelection.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 
+#include <string>
+
 using namespace casacore;
 
 void makeMS() {
@@ -71,7 +73,7 @@ void makeMS() {
   }
 }
 
-void doSel(const MeasurementSet& ms, const String& command, bool showBL = false) {
+void doSel(const MeasurementSet& ms, const std::string& command, bool showBL = false) {
   cout << command << std::endl;
   Vector<int> selectedAnts1;
   Vector<int> selectedAnts2;

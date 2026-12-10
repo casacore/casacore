@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/TableRow.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -71,7 +73,7 @@ class TableRowProxy {
   TableRowProxy();
 
   // Construct for the given columns in the table.
-  TableRowProxy(const TableProxy& table, const Vector<String>& columnNames, bool exclude);
+  TableRowProxy(const TableProxy& table, const Vector<std::string>& columnNames, bool exclude);
 
   // Copy constructor (copy semantics).
   TableRowProxy(const TableRowProxy&);

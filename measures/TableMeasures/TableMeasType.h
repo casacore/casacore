@@ -30,10 +30,11 @@
 #include <casacore/casa/aips.h>
 #include <casacore/measures/Measures/MeasureHolder.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class Table;
 class RecordInterface;
 
@@ -94,21 +95,21 @@ class TableMeasType {
   TableMeasType& operator=(const TableMeasType& that);
 
   // Returns the descriptor's measure type as a String.
-  const String& type() const;
+  const std::string& type() const;
 
   // Translates the refCode for the descriptors measure type.
-  const String& refType(unsigned int refCode) const;
+  const std::string& refType(unsigned int refCode) const;
 
   // Returns the reference code for this object given a string.  Throws
   // an exception if the refString is invalid for this object.
-  unsigned int refCode(const String& refString) const;
+  unsigned int refCode(const std::string& refString) const;
 
   // Creates a record from the MeasureHolder.
   void toRecord(RecordInterface& rec);
 
  private:
   int itsNtypes;                // # number of refcodes/strings
-  const String* itsStypes;      // # refcode strings
+  const std::string* itsStypes;      // # refcode strings
   const unsigned int* itsTyps;  // # refcodes
   MeasureHolder itsMeasHolder;  // # Holds the measure
 };

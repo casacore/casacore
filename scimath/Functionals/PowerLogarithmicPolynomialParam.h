@@ -34,6 +34,8 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>  Parameter handling for one-dimensional power logarithmic polynomials
@@ -120,8 +122,8 @@ class PowerLogarithmicPolynomialParam : public Function1D<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("power logarithmic polynomial");
+  virtual const std::string &name() const {
+    static std::string x("power logarithmic polynomial");
     return x;
   }
 

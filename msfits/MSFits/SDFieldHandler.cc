@@ -40,6 +40,8 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/tables/Tables/ColumnsIndex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SDFieldHandler::SDFieldHandler()
@@ -101,7 +103,7 @@ void SDFieldHandler::resetRow(const Record &row) {
   initRow(dummyCols, row);
 }
 
-void SDFieldHandler::fill(const Record &, const String &name, int directionRefType,
+void SDFieldHandler::fill(const Record &, const std::string &name, int directionRefType,
                           const Matrix<double> &directionPoly, double time, int sourceId) {
   // don't bother unless there is something there
   if (msField_p) {

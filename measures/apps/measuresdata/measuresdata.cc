@@ -55,6 +55,7 @@
 #include <map>
 #include <vector>
 #include <algorithm>
+#include <string>
 
 #include <casacore/casa/namespace.h>
 
@@ -127,19 +128,19 @@ struct formatDescr;
 int last_mjd(const Table *tab);
 double today_mjd();
 double today_now();
-double double_data(const String &in);
-String date_string(double date);
-String version_string(double vs, unsigned int w = 9, unsigned int p = 4);
+double double_data(const std::string &in);
+std::string date_string(double date);
+std::string version_string(double vs, unsigned int w = 9, unsigned int p = 4);
 double vsdate_mjd(const Table *tab);
-String get_version(const Table *tab);
+std::string get_version(const Table *tab);
 double dget_version(const Table *tab);
 double dget_tversion(const Table *tab);
 void put_version(Table *tab, double vs);
 void put_vsdate(Table *tab);
-int int_data(const String &in);
-bool split_data(vector<String> &out, const String &in, const Regex &pat = RXwhite);
-Table *openr_table(const String &tnam);
-bool close_table(const String &tnam, Table *&tab, double vsup = 0, bool timup = true,
+int int_data(const std::string &in);
+bool split_data(vector<std::string> &out, const std::string &in, const Regex &pat = RXwhite);
+Table *openr_table(const std::string &tnam);
+bool close_table(const std::string &tnam, Table *&tab, double vsup = 0, bool timup = true,
                  bool timshow = true);
 bool IERSeop(tableProperties &tprop, inputValues &inVal);
 bool IERSpred(tableProperties &tprop, inputValues &inVal);
@@ -160,23 +161,23 @@ bool DE405(tableProperties &tprop, inputValues &inVal);
 // Inputs description
 struct inputValues {
   // Data derived from argv inputs
-  String appVersion;      // Program version
-  String type;            // Table type (e.g. TAI_UTC)
-  String dir;             // Table data base directory (e.g. /aips++/data)
-  String in;              // Input file name (e.g. ./tai.in)
+  std::string appVersion;      // Program version
+  std::string type;            // Table type (e.g. TAI_UTC)
+  std::string dir;             // Table data base directory (e.g. /aips++/data)
+  std::string in;              // Input file name (e.g. ./tai.in)
   bool refresh;           // Refresh, even if not necesaary for this file
   bool renew;             // Force renew complete table, rather than an update
   Block<int> derange;     // Range of DE table years.
-  String ofile;           // Name of output link file
+  std::string ofile;           // Name of output link file
   unsigned int x__n;      // Current pointer in list of processes
   bool x__rep;            // Repeating
   bool x__fn;             // Should be a filename given
   vector<double> x__val;  // Parameter values
   // Derived data
   bool testOnly;         // Test if to be updated/renewed
-  vector<String> types;  // List of all types to do (e.g. TAI_UTC IERSeop97)
-  String intype;         // Given intype (e.g. al)
-  String fulltype;       // Given proper input type (e.g. ALL)
+  vector<std::string> types;  // List of all types to do (e.g. TAI_UTC IERSeop97)
+  std::string intype;         // Given intype (e.g. al)
+  std::string fulltype;       // Given proper input type (e.g. ALL)
   double lastmjd;        // Current last mjd
   bool noup;             // Skip update
   bool forcedel;         // Force delete
@@ -199,7 +200,7 @@ const inputValues defVal = {
     vector<double>(),   // Parameter values
     // Derived
     true,              // Test if to be updated/renewed
-    vector<String>(),  // All types to do
+    vector<std::string>(),  // All types to do
     "",                // Given type in input
     "",                // Full input type name
     0.0,               // Current last mjd
@@ -229,14 +230,14 @@ struct formatDescr {
 };
 
 // IERSpredict
-const String IERSpredictFormat = String("") + "i2 i2 i2 x f8 x a1 x f9 f9 x f9 f9 x2 " +
+const std::string IERSpredictFormat = std::string("") + "i2 i2 i2 x f8 x a1 x f9 f9 x f9 f9 x2 " +
                                  "a1 f10 f10 x f7 f7 x2 a1 x f9 f9 x f9 f9 X51";
 
 // IERSpredict2000
-const String &IERSpredict2000Format = IERSpredictFormat;
+const std::string &IERSpredict2000Format = IERSpredictFormat;
 
 // IGRF
-const String IGRFFormat = String("") + "a1 i3 i3 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7" +
+const std::string IGRFFormat = std::string("") + "a1 i3 i3 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7" +
                           " f7 f7 f7 f7 f7 f7 f7 f7 f7 f9 f10 f10 f9 f8";  // 24 coefficients and SV
 
 //*************************************************************************//
@@ -251,8 +252,8 @@ struct columnDescr {
     CTAD,       // Double array
     N_ColTypes  // Number of types
   };
-  String colName;      // Name of column
-  String unit;         // Units in column
+  std::string colName;      // Name of column
+  std::string unit;         // Units in column
   ColTypes colType;    // Column type
   unsigned int colId;  // Number input column
 };
@@ -324,33 +325,33 @@ const columnDescr DE405Col[] = {{"MJD", "d", columnDescr::CTD, 0},
 
 // Table properties
 struct tableProperties {
-  String type;       // Table type (e.g. TAI_UTC)
+  std::string type;       // Table type (e.g. TAI_UTC)
   double version;    // Double version of table
   double updper;     // Minimum update period in days
   bool renew;        // Always renew, not update this table (normally false)
   double MJD0;       // Start MJD of table
   double dMJD;       // Increment MJD in table
-  String tnam;       // Table name (e.g. geodetic/TAI_UTC)
-  String connectAs;  // Connection protocol (ftp or html)
-  String protoc;     // Data protocol (ascii)
+  std::string tnam;       // Table name (e.g. geodetic/TAI_UTC)
+  std::string connectAs;  // Connection protocol (ftp or html)
+  std::string protoc;     // Data protocol (ascii)
   bool (*rout)(tableProperties &, inputValues &);  // Routine to call
   const columnDescr *cdesc;                        // Column descriptions
   TableDesc *td;                                   // Table descriptor
-  vector<String> colnames;                         // Column names
+  vector<std::string> colnames;                         // Column names
   vector<unsigned int> colids;                     // Input column id
   vector<TableColumn *> columns;                   // Table columns for access
-  String title;                                    // Long title
-  String contents;                                 // Contents indicator; e.g. leapSecond
+  std::string title;                                    // Long title
+  std::string contents;                                 // Contents indicator; e.g. leapSecond
   bool repeat;                                     // More than one input possible
-  String info;                                     // Information fields space separated
-  vector<String> vinfo;                            // Information fields
-  const String *formatString;                      // Format string
+  std::string info;                                     // Information fields space separated
+  vector<std::string> vinfo;                            // Information fields
+  const std::string *formatString;                      // Format string
   vector<formatDescr> fdesc;                       // Input format descriptions
-  String fileAddress[3];  // Remote file address (node, directory, file name)
+  std::string fileAddress[3];  // Remote file address (node, directory, file name)
 };
 
 // Types that can be specified
-const String intypes[][2] = {{"ALL", "IERS IGRF JPL"},
+const std::string intypes[][2] = {{"ALL", "IERS IGRF JPL"},
                              {"IERS", "TAI_UTC EOP Predict"},
                              {"EOP", "IERSeop97 IERSeop2000"},
                              {"Predict", "IERSpredict IERSpredict2000"},
@@ -388,14 +389,14 @@ const tableProperties allProperties[] = {
      &TAI_UTC,
      TAI_UTCCol,
      nullptr,
-     vector<String>(),
+     vector<std::string>(),
      vector<unsigned int>(),
      vector<TableColumn *>(),
      "TAI_UTC difference obtained from USNO",
      "leapSecond",
      false,
      "",
-     vector<String>(),
+     vector<std::string>(),
      nullptr,
      vector<formatDescr>(),
      {"maia.usno.navy.mil", "ser7", "tai-utc.dat"}},
@@ -414,14 +415,14 @@ const tableProperties allProperties[] = {
      &IERSeop97,
      IERSeop97Col,
      nullptr,
-     vector<String>(),
+     vector<std::string>(),
      vector<unsigned int>(),
      vector<TableColumn *>(),
      "IERS EOPC04_20 Earth Orientation Data from IERS",
      "eop97",
      true,
      "",
-     vector<String>(),
+     vector<std::string>(),
      nullptr,
      vector<formatDescr>(),
      {"hpiers.obspm.fr", "iers/eop/eopc04", "eopc04.dPsi_dEps.IAU1980.1962-now"}},
@@ -440,14 +441,14 @@ const tableProperties allProperties[] = {
      &IERSeop2000,
      IERSeop2000Col,
      nullptr,
-     vector<String>(),
+     vector<std::string>(),
      vector<unsigned int>(),
      vector<TableColumn *>(),
      "IERS EOP2000C04_20 Earth Orientation Data IAU2000",
      "eop2000",
      true,
      "",
-     vector<String>(),
+     vector<std::string>(),
      nullptr,
      vector<formatDescr>(),
      {"hpiers.obspm.fr", "iers/eop/eopc04", "eopc04_IAU2000.62-now"}},
@@ -466,14 +467,14 @@ const tableProperties allProperties[] = {
      &IERSpredict,
      IERSpredictCol,
      nullptr,
-     vector<String>(),
+     vector<std::string>(),
      vector<unsigned int>(),
      vector<TableColumn *>(),
      "IERS Earth Orientation Data predicted from NEOS",
      "predict",
      false,
      "",
-     vector<String>(),
+     vector<std::string>(),
      &IERSpredictFormat,
      vector<formatDescr>(),
      {"maia.usno.navy.mil", "ser7", "finals.daily"}},
@@ -492,14 +493,14 @@ const tableProperties allProperties[] = {
      &IERSpredict2000,
      IERSpredict2000Col,
      nullptr,
-     vector<String>(),
+     vector<std::string>(),
      vector<unsigned int>(),
      vector<TableColumn *>(),
      "IERS EOP2000C04_05 Earth Orientation Data IAU2000",
      "predict2000",
      false,
      "",
-     vector<String>(),
+     vector<std::string>(),
      &IERSpredict2000Format,
      vector<formatDescr>(),
      {"maia.usno.navy.mil", "ser7", "finals2000A.daily"}},
@@ -518,14 +519,14 @@ const tableProperties allProperties[] = {
      &IGRF,
      IGRFCol,
      nullptr,
-     vector<String>(),
+     vector<std::string>(),
      vector<unsigned int>(),
      vector<TableColumn *>(),
      "IGRF12 reference magnetic field",
      "earthField",
      false,
      "",
-     vector<String>(),
+     vector<std::string>(),
      &IGRFFormat,
      vector<formatDescr>(),
      {"www.ngdc.noaa.gov", "IAGA/vmod/coeffs", "igrf12coeffs.txt"}},
@@ -544,14 +545,14 @@ const tableProperties allProperties[] = {
      &DE200,
      DE200Col,
      nullptr,
-     vector<String>(),
+     vector<std::string>(),
      vector<unsigned int>(),
      vector<TableColumn *>(),
      "JPL Planetary ephemeris DE200",
      "DE200",
      true,
      "header.200 ascp****.200",
-     vector<String>(),
+     vector<std::string>(),
      nullptr,
      vector<formatDescr>(),
      {"ssd.jpl.nasa.gov", "pub/eph/planets/ascii/de200", ""}},
@@ -570,14 +571,14 @@ const tableProperties allProperties[] = {
      &DE405,
      DE405Col,
      nullptr,
-     vector<String>(),
+     vector<std::string>(),
      vector<unsigned int>(),
      vector<TableColumn *>(),
      "JPL Planetary ephemeris DE405",
      "DE405",
      true,
      "header.405 ascp****.405",
-     vector<String>(),
+     vector<std::string>(),
      nullptr,
      vector<formatDescr>(),
      {"ssd.jpl.nasa.gov", "pub/eph/planets/ascii/de405", ""}},
@@ -596,14 +597,14 @@ const tableProperties allProperties[] = {
      nullptr,
      DE405Col,
      nullptr,
-     vector<String>(),
+     vector<std::string>(),
      vector<unsigned int>(),
      vector<TableColumn *>(),
      "",
      "",
      true,
      "",
-     vector<String>(),
+     vector<std::string>(),
      nullptr,
      vector<formatDescr>(),
      {"", "", ""}}  // last table
@@ -611,14 +612,14 @@ const tableProperties allProperties[] = {
 
 // As vectors/maps
 // All input types
-vector<String> types;
+vector<std::string> types;
 // Expansion per input type
-map<String, vector<String>> multypes;
+map<std::string, vector<std::string>> multypes;
 // Properties
-map<String, tableProperties> properties;
+map<std::string, tableProperties> properties;
 
 // Check existence of and fill properties
-void fillProperty(vector<String> &field, const String &in) {
+void fillProperty(vector<std::string> &field, const std::string &in) {
   for (unsigned int i = 0;; ++i) {  // Check if properties exist
     if (allProperties[i].type.empty()) break;
     if (allProperties[i].type == in) {
@@ -629,8 +630,8 @@ void fillProperty(vector<String> &field, const String &in) {
 }
 
 // Expand multiple fields and fill properties and types
-void expandTypes(vector<String> &field, const String &in) {
-  vector<String> tmp;
+void expandTypes(vector<std::string> &field, const std::string &in) {
+  vector<std::string> tmp;
   for (unsigned int i = 0;; ++i) {
     if (intypes[i][0].empty()) break;
     if (intypes[i][0] == in && !split_data(tmp, intypes[i][1])) tmp.resize(0);
@@ -645,7 +646,7 @@ void expandTypes(vector<String> &field, const String &in) {
 void makeMaps() {
   // Multiple types
   for (unsigned int i = 0;; ++i) {
-    vector<String> field;
+    vector<std::string> field;
     if (intypes[i][0].empty()) break;
     types.push_back(intypes[i][0]);
     expandTypes(field, intypes[i][0]);
@@ -680,7 +681,7 @@ void makeProperties() {
           };
           break;
         case columnDescr::CTS:
-          tcd = new ScalarColumnDesc<String>(allProperties[i].cdesc[j].colName, "",
+          tcd = new ScalarColumnDesc<std::string>(allProperties[i].cdesc[j].colName, "",
                                              "IncrementalStMan", "IncrementalStMan");
           if (!allProperties[i].cdesc[j].unit.empty()) {
             tcd->rwKeywordSet().define("UNIT", allProperties[i].cdesc[j].unit);
@@ -708,7 +709,7 @@ void makeProperties() {
     if (allProperties[i].type.empty()) break;      // End of list
     if (!allProperties[i].formatString) continue;  // No format given
     // Split the long format
-    vector<String> tmp;
+    vector<std::string> tmp;
     if (!split_data(tmp, *allProperties[i].formatString)) tmp.resize(0);
     unsigned int off(0);
     for (unsigned int j = 0; j < tmp.size(); ++j) {
@@ -769,7 +770,7 @@ void createColumns(Table *tab, tableProperties &tprop) {
         tprop.columns.push_back(new ScalarColumn<int>(*tab, tprop.colnames[j]));
         break;
       case columnDescr::CTS:
-        tprop.columns.push_back(new ScalarColumn<String>(*tab, tprop.colnames[j]));
+        tprop.columns.push_back(new ScalarColumn<std::string>(*tab, tprop.colnames[j]));
         break;
       case columnDescr::CTAD:
         tprop.columns.push_back(new ArrayColumn<double>(*tab, tprop.colnames[j]));
@@ -786,9 +787,9 @@ void createColumns(Table *tab, tableProperties &tprop) {
 //*************************************************************************//
 
 // Match a string (non-case sensitive) to a list
-String minimaxNC(const String &in, const vector<String> &tname) {
-  String a;
-  String b;
+std::string minimaxNC(const std::string &in, const vector<std::string> &tname) {
+  std::string a;
+  std::string b;
   unsigned int N_name(tname.size());
   unsigned int i(0);
   a = upcase(in);
@@ -819,20 +820,20 @@ String minimaxNC(const String &in, const vector<String> &tname) {
     };
   };
   if (i < N_name) return tname[i];
-  return String("");
+  return std::string("");
 }
 
-String boolToString(bool yn) { return (yn ? String("y") : String("n")); }
+std::string boolToString(bool yn) { return (yn ? std::string("y") : std::string("n")); }
 
-String uIntToString(unsigned int yn) {
-  String out;
+std::string uIntToString(unsigned int yn) {
+  std::string out;
   ostringstream sout(out);
   sout << yn;
   return sout.str();
 }
 
-String blockIntToString(Block<int> yn) {
-  String out;
+std::string blockIntToString(Block<int> yn) {
+  std::string out;
   for (unsigned int i = 0; i < yn.nelements(); ++i) {
     if (i > 0) out += ",";
     out += uIntToString(static_cast<unsigned int>(yn[i]));
@@ -840,7 +841,7 @@ String blockIntToString(Block<int> yn) {
   return out;
 }
 
-unsigned int StringToUInt(String s) {
+unsigned int StringToUInt(std::string s) {
   unsigned int out;
   istringstream ss(s);
   ss >> out;
@@ -860,13 +861,13 @@ double today_now() {
 }
 
 // Get string from date
-String date_string(double date) {
+std::string date_string(double date) {
   return (MVTime(date).string((MVTime::formatTypes)(MVTime::YMD | MVTime::CLEAN), 4));
 }
 
 // Get version string
-String version_string(double vs, unsigned int w, unsigned int p) {
-  String out;
+std::string version_string(double vs, unsigned int w, unsigned int p) {
+  std::string out;
   ostringstream sout(out);
   sout.setf(ios::fixed, ios::floatfield);
   sout << setw(w) << setfill('0') << setprecision(p) << vs;
@@ -874,10 +875,10 @@ String version_string(double vs, unsigned int w, unsigned int p) {
 }
 
 // Split line (at pattern) into vector of strings.
-bool split_data(vector<String> &out, const String &in, const Regex &pat) {
+bool split_data(vector<std::string> &out, const std::string &in, const Regex &pat) {
   out.resize(0);
   const int maxn = 100;
-  String sout[maxn];
+  std::string sout[maxn];
   int N = split(in, sout, maxn, pat);
   for (int i = 0; i < N; ++i)
     if (!sout[i].empty()) out.push_back(sout[i]);
@@ -886,14 +887,14 @@ bool split_data(vector<String> &out, const String &in, const Regex &pat) {
 }
 
 // Make Double from string
-double double_data(const String &in) {
+double double_data(const std::string &in) {
   Regex tst(RXdouble);
   double x;
   int mlen;
-  if (tst.find(in.c_str(), in.size(), mlen) == String::npos)
+  if (tst.find(in.c_str(), in.size(), mlen) == std::string::npos)
     x = 0;
   else {
-    String tmp(in);
+    std::string tmp(in);
     if (int(tmp.size()) > mlen && (tmp[mlen] == 'D' || tmp[mlen] == 'd')) tmp[mlen] = 'e';
     istringstream(tmp) >> x;
   };
@@ -901,11 +902,11 @@ double double_data(const String &in) {
 }
 
 // Make Int from string
-int int_data(const String &in) {
+int int_data(const std::string &in) {
   Regex tst(RXint);
   int x;
   int mlen;
-  if (tst.find(in.c_str(), in.size(), mlen) == String::npos)
+  if (tst.find(in.c_str(), in.size(), mlen) == std::string::npos)
     x = 0;
   else
     istringstream(in) >> x;
@@ -917,7 +918,7 @@ int int_data(const String &in) {
 //*************************************************************************//
 
 // Test if readable table exists
-bool testr_table(const String &tnam) { return Table::isReadable(tnam); }
+bool testr_table(const std::string &tnam) { return Table::isReadable(tnam); }
 
 //*************************************************************************//
 // Test if table tnam has to be updated. tprop are the table properties;
@@ -941,7 +942,7 @@ bool testu_table(const tableProperties &tprop, inputValues &inVal) {
       if (dget_tversion(tab) < tprop.version) {  // A new program version
         inVal.forcedel = true;
         inVal.noup = false;
-      } else if (String(inVal.type, 0, 2) == String("DE")) {
+      } else if (std::string(inVal.type, 0, 2) == std::string("DE")) {
         int uyr = MVTime(inVal.lastmjd).year();
         if (uyr < inVal.derange[1]) {
           // this only guarantees there will be /some/ data from derange[1]
@@ -972,9 +973,9 @@ bool testu_table(const tableProperties &tprop, inputValues &inVal) {
 
 //*************************************************************************//
 // Open readable table
-Table *openr_table(const String &tnam) {
+Table *openr_table(const std::string &tnam) {
   if (!testr_table(tnam)) {
-    throw(AipsError(String("Unexpected problem finding table ") + tnam));
+    throw(AipsError(std::string("Unexpected problem finding table ") + tnam));
   };
   return (new Table(tnam));
 }
@@ -991,7 +992,7 @@ Table *create_table(const inputValues &inVal, tableProperties &tprop) {
     if (inVal.forcedel || !Table::isWritable(tprop.tnam)) {
       Table t(tprop.tnam);
       vs = int_data(get_version(&t)) + 1.0;
-      String oldt(tprop.tnam + ".old");
+      std::string oldt(tprop.tnam + ".old");
       t.rename(oldt, Table::New);
     };
   };
@@ -1022,7 +1023,7 @@ Table *create_table(const inputValues &inVal, tableProperties &tprop) {
 // Close table tab (with name tnam) and update version (if vsup>0);
 // the version date (if timup true);
 // and show the table time statistics (if timshow true).
-bool close_table(const String &tnam, Table *&tab, double vsup, bool timup, bool timshow) {
+bool close_table(const std::string &tnam, Table *&tab, double vsup, bool timup, bool timshow) {
   double vs = dget_version(tab);
   unsigned int n = tab->nrow();
   int tim(0);
@@ -1059,8 +1060,8 @@ int last_mjd(const Table *tab) {
 //*************************************************************************//
 // Obtain VS_DATE from table
 double vsdate_mjd(const Table *tab) {
-  String dat;
-  tab->keywordSet().get(String("VS_DATE"), dat);
+  std::string dat;
+  tab->keywordSet().get(std::string("VS_DATE"), dat);
   Quantity qdat;
   if (!Quantity::read(qdat, dat)) {
     throw(AipsError("Illegal date in VS_DATE: " + dat));
@@ -1071,14 +1072,14 @@ double vsdate_mjd(const Table *tab) {
 //*************************************************************************//
 // Put VS_DATE in table
 void put_vsdate(Table *tab) {
-  String vs;
+  std::string vs;
   tab->rwKeywordSet().define("VS_DATE", (date_string(today_now())));
 }
 
 //*************************************************************************//
 // Obtain VS_VERSION from table
-String get_version(const Table *tab) {
-  String vs;
+std::string get_version(const Table *tab) {
+  std::string vs;
   tab->keywordSet().get("VS_VERSION", vs);
   return vs;
 }
@@ -1093,8 +1094,8 @@ void put_version(Table *tab, double vs) {
 
 //*************************************************************************//
 // Obtain TAB_VERSION from table
-String get_tversion(const Table *tab) {
-  String vs;
+std::string get_tversion(const Table *tab) {
+  std::string vs;
   if (tab->keywordSet().isDefined("TAB_VERSION")) {
     tab->keywordSet().get("TAB_VERSION", vs);
   } else
@@ -1117,13 +1118,13 @@ void put_tversion(Table *tab, double vs) {
 
 // Read data from ascii input file. The table (for reference only) is tnam;
 // input file is inpath; out is vector of file lines.
-bool read_data(vector<String> &out, const String &, const Path &in, bool del = true) {
+bool read_data(vector<std::string> &out, const std::string &, const Path &in, bool del = true) {
   out.resize(0);
   ifstream infile(in.absoluteName().c_str());
   if (!infile) {
-    throw(AipsError(String("Cannot open the input data file ") + in.absoluteName()));
+    throw(AipsError(std::string("Cannot open the input data file ") + in.absoluteName()));
   };
-  String line;
+  std::string line;
   while (getline(infile, line)) out.push_back(line);
   infile.clear();
   infile.close();
@@ -1134,8 +1135,8 @@ bool read_data(vector<String> &out, const String &, const Path &in, bool del = t
   return true;
 }
 
-bool read_line(vector<String> &out, ifstream &infile) {
-  String line;
+bool read_line(vector<std::string> &out, ifstream &infile) {
+  std::string line;
   out.resize(0);
   if (getline(infile, line))
     split_data(out, line);
@@ -1187,12 +1188,12 @@ bool TAI_UTC(tableProperties &tprop, inputValues &inVal) {
   if (inVal.testOnly || !inVal.x__fn) return true;
 
   // Read the data file
-  vector<String> lines;
+  vector<std::string> lines;
   read_data(lines, tprop.tnam, Path(inVal.in), true);
 
   // Split data lines into fields
-  vector<vector<String>> fields;
-  vector<String> field;
+  vector<vector<std::string>> fields;
+  vector<std::string> field;
   for (unsigned int i = 0; i < lines.size(); ++i) {
     if (split_data(field, lines[i])) fields.push_back(field);
   };
@@ -1264,12 +1265,12 @@ bool IERSeop(tableProperties &tprop, inputValues &inVal) {
   if (inVal.testOnly || !inVal.x__fn || tprop.fileAddress[2] != inVal.in) return true;
 
   // Read the data file
-  vector<String> lines;
+  vector<std::string> lines;
   read_data(lines, tprop.tnam, Path(inVal.in), true);
 
   // Split data lines into fields
-  vector<vector<String>> fields;
-  vector<String> field;
+  vector<vector<std::string>> fields;
+  vector<std::string> field;
   for (unsigned int i = 0; i < lines.size(); ++i) {
     if (split_data(field, lines[i])) fields.push_back(field);
   };
@@ -1290,7 +1291,7 @@ bool IERSeop(tableProperties &tprop, inputValues &inVal) {
     allcol.push_back(vector<double>());
   };
   for (unsigned int i = 0; i < fields.size(); ++i) {
-    if (fields[i].size() != 0 and fields[i][0] == '#') continue;
+    if (fields[i].size() != 0 and fields[i][0] == "#") continue;
     if (fields[i].size() == ncol) {
       for (unsigned int j = 0; j < tprop.colnames.size(); ++j) {
         allcol[j].push_back(double_data(fields[i][tprop.colids[j]]));
@@ -1344,12 +1345,12 @@ bool IERSpred(tableProperties &tprop, inputValues &inVal) {
   if (inVal.testOnly || !inVal.x__fn) return true;
 
   // Read the data file
-  vector<String> lines;
+  vector<std::string> lines;
   read_data(lines, tprop.tnam, Path(inVal.in), true);
 
   // Split data lines into fields
-  vector<vector<String>> fields;
-  vector<String> field;
+  vector<vector<std::string>> fields;
+  vector<std::string> field;
   for (unsigned int i = 0; i < lines.size(); ++i) {
     if (lines[i].size() >= tprop.fdesc.back().start + tprop.fdesc.back().n) {
       field.resize(0);
@@ -1420,12 +1421,12 @@ bool IGRF(tableProperties &tprop, inputValues &inVal) {
   if (inVal.testOnly || !inVal.x__fn) return true;
 
   // Read the data file
-  vector<String> lines;
+  vector<std::string> lines;
   read_data(lines, tprop.tnam, Path(inVal.in), true);
 
   // Split data lines into fields
-  vector<vector<String>> fields;
-  vector<String> field;
+  vector<vector<std::string>> fields;
+  vector<std::string> field;
   unsigned int expsize = tprop.fdesc.back().start + tprop.fdesc.back().n;  // Size
   for (unsigned int i = 0; i < lines.size(); ++i) {
     if (lines[i].size() > 180) {
@@ -1520,7 +1521,7 @@ bool JPLDE(tableProperties &tprop, inputValues &inVal) {
       Path dpath(inVal.in);
       if (dpath.isValid() && File(dpath).exists() && File(dpath).isReadable()) {
         // file data file is present; output the next one to be retrieved
-        String syr(inVal.in.substr(4, 4));
+        std::string syr(inVal.in.substr(4, 4));
         uyr = StringToUInt(syr);
         tprop.fileAddress[2] = tprop.vinfo[1];
         tprop.fileAddress[2].replace(4, 4, uIntToString(uyr + DE_FN_INC));
@@ -1545,16 +1546,16 @@ bool JPLDE(tableProperties &tprop, inputValues &inVal) {
   unsigned int ncoeff(0);
   double stepo(0);
   unsigned int incepo(0);
-  vector<String> kwnames;
+  vector<std::string> kwnames;
   vector<double> kwval;
   vector<int> ptt;
   Vector<int> pttA;
-  vector<String> hlines;
+  vector<std::string> hlines;
   read_data(hlines, tprop.vinfo[0], hpath, false);
 
   // Split header lines into fields
-  vector<vector<String>> hfields;
-  vector<String> field;
+  vector<vector<std::string>> hfields;
+  vector<std::string> field;
   for (unsigned int i = 0; i < hlines.size(); ++i) {
     if (split_data(field, hlines[i])) hfields.push_back(field);
   };
@@ -1629,7 +1630,7 @@ bool JPLDE(tableProperties &tprop, inputValues &inVal) {
 
   // Read data file
   ifstream infile(Path(inVal.in).absoluteName().c_str());
-  vector<String> line;
+  vector<std::string> line;
   vector<double> allmjd;
   vector<vector<double>> allcol;
   while (read_line(line, infile)) {
@@ -1779,7 +1780,7 @@ int main(int argc, const char **argv) {
     if (inVal.derange.nelements() < 2 || inVal.derange[0] >= inVal.derange[1]) {
       throw(AipsError("Illegal DE table range specified"));
     };
-    if (String(inVal.types[inVal.x__n], 0, 2) == String("DE")) {
+    if (std::string(inVal.types[inVal.x__n], 0, 2) == std::string("DE")) {
       cout << "The requested DE table range is " << inVal.derange[0] << "-" << inVal.derange[1]
            << endl;
     };
@@ -1842,9 +1843,9 @@ int main(int argc, const char **argv) {
     inVal.x__rep = inputs.getBool("x__rep");
 
     // Get extra parameters
-    String val = inputs.getString("x__val");
+    std::string val = inputs.getString("x__val");
     if (val.empty()) val = inputs.getString("param");
-    vector<String> out;
+    vector<std::string> out;
     if (split_data(out, val, Regex("[(]"))) {
       val = out[0];
       if (split_data(out, val, Regex("[)]"))) {

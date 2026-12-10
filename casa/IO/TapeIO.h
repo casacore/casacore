@@ -30,6 +30,8 @@
 #include <casacore/casa/IO/ByteIO.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class Path;
@@ -166,7 +168,7 @@ class TapeIO : public ByteIO {
 
   // Get the name of the attached device or return a zero length string if it
   // cannot be determined.
-  virtual String fileName() const;
+  virtual std::string fileName() const;
 
   // Some static convenience functions for file descriptor opening &
   // closing. The open function returns a file descriptor and the close
@@ -206,7 +208,7 @@ class TapeIO : public ByteIO {
   bool itsReadable;
   bool itsWritable;
   bool itsSeekable;
-  String itsDeviceName;
+  std::string itsDeviceName;
 };
 
 }  // namespace casacore

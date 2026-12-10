@@ -30,13 +30,15 @@
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Define extern templates for often used types.
 template class Quantum<double>;
 
 istream &operator>>(istream &is, Quantity &ku) {
-  String str;
+  std::string str;
   is >> str;
   if (ios::failbit & is.rdstate()) return is;
   Quantity t;
@@ -50,7 +52,7 @@ istream &operator>>(istream &is, Quantity &ku) {
 
 bool readQuantity(Quantity &res, MUString &in) {
   double val0 = 0.0;
-  String unit = "";
+  std::string unit = "";
   res = Quantity();
   UnitVal uv;
   in.push();
@@ -77,7 +79,7 @@ bool readQuantity(Quantity &res, MUString &in) {
   return true;
 }
 
-bool readQuantity(Quantity &res, const String &in) {
+bool readQuantity(Quantity &res, const std::string &in) {
   static const std::regex ex("^[[:space:][:punct:]]*[[:digit:]]");
   static const std::regex ex2("[tT][oO][dD][aA][yY]");
   static const std::regex ex3("[nN][oO][wW]");
@@ -88,7 +90,7 @@ bool readQuantity(Quantity &res, const String &in) {
   ///		      in[0] == 'Y')) {
   if (!in.empty() && !std::regex_search(in, ex2) && !std::regex_search(in, ex3) &&
       !std::regex_search(in, ex)) {
-    tmp = MUString(String("0.0") + in);  // Pointed non-const String
+    tmp = MUString(std::string("0.0") + in);  // Pointed non-const String
   }
   return readQuantity(res, tmp);
 }

@@ -79,6 +79,8 @@
 #include <casacore/scimath/Mathematics/RigidVector.h>
 #include <casacore/scimath/Mathematics/SquareMatrix.h>
 
+#include <string>
+
 // temporary to get access to beam_offsets
 #include <casacore/ms/MeasurementSets/MSIter.h>
 //
@@ -87,15 +89,15 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 const unsigned int nCat = 6;  // Number of Flag categories
 
-const String sigmaCol = "sigmaHyperColumn";
-const String dataCol = "dataHyperColumn";
-const String scratchDataCol = "scratchDataHyperColumn";
-const String flagCol = "flagHyperColumn";
+const std::string sigmaCol = "sigmaHyperColumn";
+const std::string dataCol = "dataHyperColumn";
+const std::string scratchDataCol = "scratchDataHyperColumn";
+const std::string flagCol = "flagHyperColumn";
 
-const String sigmaTileId = "SIGMA_HYPERCUBE_ID";
-const String dataTileId = "DATA_HYPERCUBE_ID";
-const String scratchDataTileId = "SCRATCH_DATA_HYPERCUBE_ID";
-const String flagTileId = "FLAG_CATEGORY_HYPERCUBE_ID";
+const std::string sigmaTileId = "SIGMA_HYPERCUBE_ID";
+const std::string dataTileId = "DATA_HYPERCUBE_ID";
+const std::string scratchDataTileId = "SCRATCH_DATA_HYPERCUBE_ID";
+const std::string flagTileId = "FLAG_CATEGORY_HYPERCUBE_ID";
 
 // a but ugly solution to use the feed table parser of MSIter
 // to extract antennaMounts and BeamOffsets.
@@ -132,7 +134,7 @@ void NewMSSimulator::defaults() {
   mRefTime_p = MEpoch(today, MEpoch::UTC);
 }
 
-NewMSSimulator::NewMSSimulator(const String& MSName)
+NewMSSimulator::NewMSSimulator(const std::string& MSName)
     : dataAcc_p(), scratchDataAcc_p(), sigmaAcc_p(), flagAcc_p(), maxData_p(2e9) {
   LogIO os(LogOrigin("NewMSSimulator", "NewMSSimulator<const String& MSName)", WHERE));
 
@@ -160,60 +162,60 @@ NewMSSimulator::NewMSSimulator(const String& MSName)
   */
   // setup hypercolumns for the data/flag/flag_catagory/sigma & weight columns.
   {
-    Vector<String> dataCols(1);
+    Vector<std::string> dataCols(1);
     dataCols(0) = MeasurementSet::columnName(MeasurementSet::DATA);
-    const Vector<String> coordCols(0);
-    const Vector<String> idCols(1, dataTileId);
+    const Vector<std::string> coordCols(0);
+    const Vector<std::string> idCols(1, dataTileId);
     // msDesc.defineHypercolumn(dataCol, 3, dataCols, coordCols, idCols);
     msDesc.defineHypercolumn(dataCol, 3, dataCols);
   }
   {
-    Vector<String> dataCols(1);
+    Vector<std::string> dataCols(1);
     dataCols(0) = MeasurementSet::columnName(MeasurementSet::FLAG);
-    const Vector<String> coordCols(0);
-    const Vector<String> idCols(1, dataTileId);
+    const Vector<std::string> coordCols(0);
+    const Vector<std::string> idCols(1, dataTileId);
     // msDesc.defineHypercolumn(dataCol, 3, dataCols, coordCols, idCols);
     msDesc.defineHypercolumn("FlagColumn", 3, dataCols);
   }
   {
-    Vector<String> dataCols(1);
+    Vector<std::string> dataCols(1);
     dataCols(0) = MeasurementSet::columnName(MeasurementSet::MODEL_DATA);
-    const Vector<String> coordCols(0);
-    const Vector<String> idCols(1, scratchDataTileId);
+    const Vector<std::string> coordCols(0);
+    const Vector<std::string> idCols(1, scratchDataTileId);
     //    msDesc.defineHypercolumn(scratchDataCol, 3, dataCols, coordCols, idCols);
     msDesc.defineHypercolumn("ModelDataColumn", 3, dataCols);
   }
   {
-    Vector<String> dataCols(1);
+    Vector<std::string> dataCols(1);
     dataCols(0) = MeasurementSet::columnName(MeasurementSet::CORRECTED_DATA);
-    const Vector<String> coordCols(0);
-    const Vector<String> idCols(1, scratchDataTileId);
+    const Vector<std::string> coordCols(0);
+    const Vector<std::string> idCols(1, scratchDataTileId);
     // msDesc.defineHypercolumn(scratchDataCol, 3, dataCols, coordCols, idCols);
     msDesc.defineHypercolumn("CorrectedDataColumn", 3, dataCols);
   }
 
   {
-    Vector<String> dataCols(1);
+    Vector<std::string> dataCols(1);
     dataCols(0) = MeasurementSet::columnName(MeasurementSet::SIGMA);
-    const Vector<String> coordCols(0);
-    const Vector<String> idCols(1, sigmaTileId);
+    const Vector<std::string> coordCols(0);
+    const Vector<std::string> idCols(1, sigmaTileId);
     // msDesc.defineHypercolumn(sigmaCol, 2, dataCols, coordCols, idCols);
     msDesc.defineHypercolumn("SigmaColumn", 2, dataCols);
   }
   {
-    Vector<String> dataCols(1);
+    Vector<std::string> dataCols(1);
     dataCols(0) = MeasurementSet::columnName(MeasurementSet::WEIGHT);
-    const Vector<String> coordCols(0);
-    const Vector<String> idCols(1, sigmaTileId);
+    const Vector<std::string> coordCols(0);
+    const Vector<std::string> idCols(1, sigmaTileId);
     // msDesc.defineHypercolumn(sigmaCol, 2, dataCols, coordCols, idCols);
     msDesc.defineHypercolumn("WeightColumn", 2, dataCols);
   }
 
   {
-    Vector<String> dataCols(1);
+    Vector<std::string> dataCols(1);
     dataCols(0) = MeasurementSet::columnName(MeasurementSet::FLAG_CATEGORY);
-    const Vector<String> coordCols(0);
-    const Vector<String> idCols(1, flagTileId);
+    const Vector<std::string> coordCols(0);
+    const Vector<std::string> idCols(1, flagTileId);
     //    msDesc.defineHypercolumn(flagCol, 4, dataCols, coordCols, idCols);
     msDesc.defineHypercolumn(flagCol, 4, dataCols);
   }
@@ -301,7 +303,7 @@ NewMSSimulator::NewMSSimulator(const String& MSName)
   {
     TableInfo& info(ms_p->tableInfo());
     info.setType(TableInfo::type(TableInfo::MEASUREMENTSET));
-    info.setSubType(String("simulator"));
+    info.setSubType(std::string("simulator"));
     info.readmeAddLine(
         "This is a MeasurementSet Table holding simulated astronomical observations");
   }
@@ -383,11 +385,11 @@ void NewMSSimulator::addHyperCubes(const int id, const int nBase, const int nCha
 
 NewMSSimulator::NewMSSimulator(const NewMSSimulator& mss) { operator=(mss); }
 
-void NewMSSimulator::initAnt(const String& telescope, const Vector<double>& x,
+void NewMSSimulator::initAnt(const std::string& telescope, const Vector<double>& x,
                              const Vector<double>& y, const Vector<double>& z,
                              const Vector<double>& dishDiameter, const Vector<double>&,
-                             const Vector<String>& mount, const Vector<String>& name,
-                             const Vector<String>& padname, const String& coordsystem,
+                             const Vector<std::string>& mount, const Vector<std::string>& name,
+                             const Vector<std::string>& padname, const std::string& coordsystem,
                              const MPosition& mRefLocation) {
   LogIO os(LogOrigin("NewMSSimulator", "initAnt()", WHERE));
 
@@ -453,10 +455,10 @@ void NewMSSimulator::initAnt(const String& telescope, const Vector<double>& x,
 
 // getAnt(telescope_p, nAnt, xyz_p, diam_p, offset_p, mount_p, antName_p,
 //		    coordsystem_p, mRefLocation_p)) {
-bool NewMSSimulator::getAnt(String& telescope, int& nAnt, Matrix<double>* antXYZ,
+bool NewMSSimulator::getAnt(std::string& telescope, int& nAnt, Matrix<double>* antXYZ,
                             Vector<double>& antDiam, Vector<double>& /*offset*/,
-                            Vector<String>& mount, Vector<String>& name, Vector<String>& padname,
-                            String& coordsystem, MPosition& mRefLocation) {
+                            Vector<std::string>& mount, Vector<std::string>& name, Vector<std::string>& padname,
+                            std::string& coordsystem, MPosition& mRefLocation) {
   // return already set config info
   LogIO os(LogOrigin("NewMSSimulator", "getAnt()", WHERE));
 
@@ -524,8 +526,8 @@ void NewMSSimulator::longlat2global(Vector<double>&, Vector<double>&, Vector<dou
   os << LogIO::SEVERE << "NewMSSimulator::longlat2global not yet implemented" << LogIO::POST;
 }
 
-void NewMSSimulator::initFields(const String& sourceName, const MDirection& sourceDirection,
-                                const String& calCode) {
+void NewMSSimulator::initFields(const std::string& sourceName, const MDirection& sourceDirection,
+                                const std::string& calCode) {
   LogIO os(LogOrigin("MSsimulator", "initFields()", WHERE));
 
   MSColumns msc(*ms_p);
@@ -595,15 +597,15 @@ void NewMSSimulator::initFields(const String& sourceName, const MDirection& sour
     sourcec.spectralWindowId().put(baseSrcID, 0);
     Vector<double> rfV(1, spwc.refFrequency()(0));
     sourcec.restFrequency().put(baseSrcID, rfV);
-    Vector<String> tV(1, "X");
+    Vector<std::string> tV(1, "X");
     sourcec.transition().put(baseSrcID, tV);
     Vector<double> svV(1, 0.);
     sourcec.sysvel().put(baseSrcID, svV);
   }
 }
 
-bool NewMSSimulator::getFields(int& nField, Vector<String>& sourceName,
-                               Vector<MDirection>& sourceDirection, Vector<String>& calCode) {
+bool NewMSSimulator::getFields(int& nField, Vector<std::string>& sourceName,
+                               Vector<MDirection>& sourceDirection, Vector<std::string>& calCode) {
   LogIO os(LogOrigin("MSsimulator", "getFields()", WHERE));
 
   //  os << sourceName_p
@@ -633,15 +635,15 @@ bool NewMSSimulator::getFields(int& nField, Vector<String>& sourceName,
 
 std::shared_ptr<MeasurementSet> NewMSSimulator::getMs() const { return ms_p; }
 
-void NewMSSimulator::initSpWindows(const String& spWindowName, const int& nChan,
+void NewMSSimulator::initSpWindows(const std::string& spWindowName, const int& nChan,
                                    const Quantity& startFreq, const Quantity& freqInc,
                                    const Quantity&, const MFrequency::Types& freqType,
-                                   const String& stokesString) {
+                                   const std::string& stokesString) {
   LogIO os(LogOrigin("MSsimulator", "initSpWindows()", WHERE));
 
   Vector<int> stokesTypes(4);
   stokesTypes = Stokes::Undefined;
-  String myStokesString = stokesString;
+  std::string myStokesString = stokesString;
   int nCorr = 0;
   for (int j = 0; j < 4; j++) {
     while (myStokesString.substr(0, 1) == " ") {
@@ -722,9 +724,9 @@ void NewMSSimulator::initSpWindows(const String& spWindowName, const int& nChan,
 }
 
 // if known already e.g. from openfromms()
-bool NewMSSimulator::getSpWindows(int& nSpw, Vector<String>& spWindowName, Vector<int>& nChan,
+bool NewMSSimulator::getSpWindows(int& nSpw, Vector<std::string>& spWindowName, Vector<int>& nChan,
                                   Vector<Quantity>& startFreq, Vector<Quantity>& freqInc,
-                                  Vector<String>& stokesString) {
+                                  Vector<std::string>& stokesString) {
   LogIO os(LogOrigin("MSsimulator", "getSpWindows()", WHERE));
 
   MSColumns msc(*ms_p);
@@ -767,14 +769,14 @@ bool NewMSSimulator::getSpWindows(int& nSpw, Vector<String>& spWindowName, Vecto
       stokes.resize(nCorr);
       polc.corrType().get(0, stokes);
     }
-    String t;
+    std::string t;
     for (int j = 0; j < nCorr; j++) t += Stokes::name(Stokes::StokesTypes(stokes(j))) + " ";
     stokesString[i] = t;
   }
   return true;
 }
 
-void NewMSSimulator::initFeeds(const String& mode) {
+void NewMSSimulator::initFeeds(const std::string& mode) {
   LogIO os(LogOrigin("MSsimulator", "initFeeds()", WHERE));
   if (mode == "list") {
     os << "Mode list not supported without x,y,pol set" << LogIO::EXCEPTION;
@@ -782,13 +784,13 @@ void NewMSSimulator::initFeeds(const String& mode) {
 
   Vector<double> x;
   Vector<double> y;
-  Vector<String> pol;
+  Vector<std::string> pol;
   initFeeds(mode, x, y, pol);
 }
 
 // NOTE:  initAnt and initSpWindows must be called before this one!
-void NewMSSimulator::initFeeds(const String& mode, const Vector<double>& x, const Vector<double>& y,
-                               const Vector<String>& pol) {
+void NewMSSimulator::initFeeds(const std::string& mode, const Vector<double>& x, const Vector<double>& y,
+                               const Vector<std::string>& pol) {
   LogIO os(LogOrigin("MSsimulator", "initFeeds()", WHERE));
 
   MSColumns msc(*ms_p);
@@ -803,7 +805,7 @@ void NewMSSimulator::initFeeds(const String& mode, const Vector<double>& x, cons
 
   //  cout << "nFeed = " << nFeed << std::endl;
 
-  String feedPol0 = "R", feedPol1 = "L";
+  std::string feedPol0 = "R", feedPol1 = "L";
   bool isList = false;
   if (nFeed > 1) {
     isList = true;
@@ -836,7 +838,7 @@ void NewMSSimulator::initFeeds(const String& mode, const Vector<double>& x, cons
   Vector<int> feedNumRec(nRow);
   Cube<double> beamOffset(2, 2, nRow);
 
-  Matrix<String> feedPol(2, nRow);
+  Matrix<std::string> feedPol(2, nRow);
   Matrix<double> feedXYZ(3, nRow);
   Matrix<double> feedAngle(2, nRow);
   Cube<Complex> polResp(2, 2, nRow);
@@ -921,7 +923,7 @@ void NewMSSimulator::initFeeds(const String& mode, const Vector<double>& x, cons
   os << "Added rows to FEED table" << LogIO::POST;
 }
 
-bool NewMSSimulator::getFeedMode(String& mode) {
+bool NewMSSimulator::getFeedMode(std::string& mode) {
   LogIO os(LogOrigin("MSsimulator", "getFeedMode()", WHERE));
 
   MSColumns msc(*ms_p);
@@ -940,7 +942,7 @@ bool NewMSSimulator::getFeedMode(String& mode) {
   else {
     if (numFeeds < 1) return false;
     // quick and dirty - assume all ants the same kind
-    Vector<String> feedPol(2);
+    Vector<std::string> feedPol(2);
     feedc.polarizationType().get(0, feedPol, true);
     // we only support setting perfect feeds in Simulator.
     int nF = feedPol.shape()[0];
@@ -976,13 +978,13 @@ void NewMSSimulator::settimes(const Quantity& qIntegrationTime, const bool useHo
 }
 
 // old interface:
-void NewMSSimulator::observe(const String& sourceName, const String& spWindowName,
+void NewMSSimulator::observe(const std::string& sourceName, const std::string& spWindowName,
                              const Quantity& qStartTime, const Quantity& qStopTime,
                              const bool add_observation, const bool state_sig, const bool state_ref,
                              const double& state_cal, const double& state_load,
-                             const unsigned int state_sub_scan, const String& state_obs_mode,
-                             const String& observername, const String& projectname) {
-  Vector<String> sourceNames(1, sourceName);
+                             const unsigned int state_sub_scan, const std::string& state_obs_mode,
+                             const std::string& observername, const std::string& projectname) {
+  Vector<std::string> sourceNames(1, sourceName);
   Vector<Quantity> qStartTimes(1, qStartTime);
   Vector<Quantity> qStopTimes(1, qStopTime);
   Vector<MDirection> directions;  // constructs Array<T>(IPosition(1,0))
@@ -993,14 +995,14 @@ void NewMSSimulator::observe(const String& sourceName, const String& spWindowNam
 }
 
 // new interface:
-void NewMSSimulator::observe(const Vector<String>& sourceNames, const String& spWindowName,
+void NewMSSimulator::observe(const Vector<std::string>& sourceNames, const std::string& spWindowName,
                              const Vector<Quantity>& qStartTimes,
                              const Vector<Quantity>& qStopTimes,
                              const Vector<MDirection>& directions, const bool add_observation,
                              const bool state_sig, const bool state_ref, const double& state_cal,
                              const double& state_load, const unsigned int state_sub_scan,
-                             const String& state_obs_mode, const String& observername,
-                             const String& projectname) {
+                             const std::string& state_obs_mode, const std::string& observername,
+                             const std::string& projectname) {
   // It is assumed that if there are multiple pointings, that they
   // are in chronological order.  There is not (yet) any checking that
   // e.g. startTimes[2] not be less than stopTimes[1]
@@ -1040,7 +1042,7 @@ void NewMSSimulator::observe(const Vector<String>& sourceNames, const String& sp
   int existingSpWID = -1;
   // Check for existing spectral window with correct name
   if (baseSpWID > 0) {
-    Vector<String> spWindowNames;
+    Vector<std::string> spWindowNames;
     spwc.name().getColumn(spWindowNames);
     for (unsigned int i = 0; i < spWindowNames.nelements(); i++) {
       if (spWindowNames(i) == spWindowName) {
@@ -1085,7 +1087,7 @@ void NewMSSimulator::observe(const Vector<String>& sourceNames, const String& sp
 
   // Check for existing field with correct name
   if (baseFieldID > 0) {
-    Vector<String> fieldNames;
+    Vector<std::string> fieldNames;
     fieldc.name().getColumn(fieldNames);
     for (unsigned int i = 0; i < fieldNames.nelements(); i++) {
       if (fieldNames(i) == sourceNames[iSrc]) {
@@ -1109,7 +1111,7 @@ void NewMSSimulator::observe(const Vector<String>& sourceNames, const String& sp
 
   // A bit ugly solution to extract the information about beam offsets
   Cube<RigidVector<double, 2>> beam_offsets;
-  Vector<String> antenna_mounts;
+  Vector<std::string> antenna_mounts;
   {  // to close MSIter, when the job is done
     MSFeedParameterExtractor msfpe_tmp(*ms_p);
     beam_offsets = msfpe_tmp.getBeamOffsets();
@@ -1215,7 +1217,7 @@ void NewMSSimulator::observe(const Vector<String>& sourceNames, const String& sp
     msstateCol.cal().put(staterow, state_cal);
     msstateCol.load().put(staterow, state_load);
     msstateCol.subScan().put(staterow, state_sub_scan);
-    msstateCol.obsMode().put(staterow, String(state_obs_mode));
+    msstateCol.obsMode().put(staterow, std::string(state_obs_mode));
     msstateCol.flagRow().put(staterow, false);
   }
 
@@ -1349,7 +1351,7 @@ void NewMSSimulator::observe(const Vector<String>& sourceNames, const String& sp
           // Check for existing field with correct name
           existingFieldID = -1;
           if (baseFieldID > 0) {
-            Vector<String> fieldNames;
+            Vector<std::string> fieldNames;
             fieldc.name().getColumn(fieldNames);
             for (unsigned int i = 0; i < fieldNames.nelements(); i++) {
               if (fieldNames(i) == sourceNames(pointing)) {
@@ -1666,7 +1668,7 @@ void NewMSSimulator::blockage(double& fraction1, double& fraction2, const Vector
   return;
 }
 
-String NewMSSimulator::formatDirection(const MDirection& direction) {
+std::string NewMSSimulator::formatDirection(const MDirection& direction) {
   MVAngle mvRa = direction.getAngle().getValue()(0);
   MVAngle mvDec = direction.getAngle().getValue()(1);
   std::ostringstream oss;
@@ -1679,7 +1681,7 @@ String NewMSSimulator::formatDirection(const MDirection& direction) {
   return oss.str();
 }
 
-String NewMSSimulator::formatTime(const double time) {
+std::string NewMSSimulator::formatTime(const double time) {
   MVTime mvtime(Quantity(time, "s"));
   return mvtime.string(MVTime::DMY, 7);
 }

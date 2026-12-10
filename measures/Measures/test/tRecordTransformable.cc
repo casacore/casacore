@@ -34,6 +34,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     Record rec;
@@ -43,23 +45,23 @@ int main() {
         const MDirection tmp;
         measure = MeasureHolder(tmp);
       }
-      String errorMessage;
+      std::string errorMessage;
       if (!measure.toRecord(errorMessage, rec)) {
         throw(
-            AipsError(String("Cannot convert class to a Record. The reason is:\n") + errorMessage));
+            AipsError(std::string("Cannot convert class to a Record. The reason is:\n") + errorMessage));
       }
       AlwaysAssert(measure.ident() == "meas", AipsError);
       AlwaysAssert(measure.RecordTransformable::ident() == "", AipsError);
     }
     AlwaysAssert(rec.isDefined("refer"), AipsError);
     AlwaysAssert(rec.isDefined("type"), AipsError);
-    rec.define(RecordFieldId("refer"), String("b1950"));
+    rec.define(RecordFieldId("refer"), std::string("b1950"));
     {
       MeasureHolder m;
-      String errorMessage;
+      std::string errorMessage;
       if (!m.fromRecord(errorMessage, rec)) {
         throw(AipsError(
-            String("Cannot update class from a Record. The reason is:\n" + errorMessage)));
+            std::string("Cannot update class from a Record. The reason is:\n" + errorMessage)));
       }
       AlwaysAssert(m.isMDirection(), AipsError);
       MDirection md = m.asMDirection();

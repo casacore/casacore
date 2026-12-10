@@ -33,6 +33,8 @@
 #include <casacore/casa/Quanta/UnitVal.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -126,8 +128,8 @@ class UnitName {
 
   // Construct from different parts
   // <group>
-  UnitName(const String &nameTag, const UnitVal &kind, const String &fullName = String());
-  UnitName(const Unit &unit, const String &fullName = String());
+  UnitName(const std::string &nameTag, const UnitVal &kind, const std::string &fullName = std::string());
+  UnitName(const Unit &unit, const std::string &fullName = std::string());
   // </group>
 
   // Destructor
@@ -142,10 +144,10 @@ class UnitName {
   const UnitVal &getVal() const { return basicKind; }
 
   // Get the name tag of the defined unit
-  const String &getName() const { return basicTag; }
+  const std::string &getName() const { return basicTag; }
 
   // Get the full name of the defined unit
-  const String &getFullName() const { return basicName; }
+  const std::string &getFullName() const { return basicName; }
 
  private:
   // # Data members
@@ -153,10 +155,10 @@ class UnitName {
   UnitVal basicKind;
 
   // Name tag of unit
-  String basicTag;
+  std::string basicTag;
 
   // Full name and description of unit
-  String basicName;
+  std::string basicName;
 };
 
 // # Inline Implementations

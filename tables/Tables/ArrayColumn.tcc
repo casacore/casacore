@@ -39,13 +39,15 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
 ArrayColumn<T>::ArrayColumn() : ArrayColumnBase() {}
 
 template <class T>
-ArrayColumn<T>::ArrayColumn(const Table& tab, const String& columnName)
+ArrayColumn<T>::ArrayColumn(const Table& tab, const std::string& columnName)
     : ArrayColumnBase(tab, columnName) {
   checkDataType();
 }

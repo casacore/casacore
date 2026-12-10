@@ -32,30 +32,32 @@
 #include <casacore/casa/Containers/RecordInterface.h>
 #include <casacore/casa/IO/AipsIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Constants
-const String LSQFit::recid = String("recid");
-const String LSQFit::state = String("state");
-const String LSQFit::nun = String("nun");
-const String LSQFit::ncon = String("ncon");
-const String LSQFit::prec = String("prec");
-const String LSQFit::startnon = String("startnon");
-const String LSQFit::nonlin = String("nonlin");
-const String LSQFit::rank = String("rank");
-const String LSQFit::nnc = String("nnc");
-const String LSQFit::piv = String("piv");
-const String LSQFit::constr = String("constr");
-const String LSQFit::known = String("known");
-const String LSQFit::errors = String("error");
-const String LSQFit::sol = String("sol");
-const String LSQFit::lar = String("lar");
-const String LSQFit::wsol = String("wsol");
-const String LSQFit::wcov = String("wcov");
-const String LSQFit::nceq = String("nceq");
-const String LSQFit::nar = String("nar");
+const std::string LSQFit::recid = std::string("recid");
+const std::string LSQFit::state = std::string("state");
+const std::string LSQFit::nun = std::string("nun");
+const std::string LSQFit::ncon = std::string("ncon");
+const std::string LSQFit::prec = std::string("prec");
+const std::string LSQFit::startnon = std::string("startnon");
+const std::string LSQFit::nonlin = std::string("nonlin");
+const std::string LSQFit::rank = std::string("rank");
+const std::string LSQFit::nnc = std::string("nnc");
+const std::string LSQFit::piv = std::string("piv");
+const std::string LSQFit::constr = std::string("constr");
+const std::string LSQFit::known = std::string("known");
+const std::string LSQFit::errors = std::string("error");
+const std::string LSQFit::sol = std::string("sol");
+const std::string LSQFit::lar = std::string("lar");
+const std::string LSQFit::wsol = std::string("wsol");
+const std::string LSQFit::wcov = std::string("wcov");
+const std::string LSQFit::nceq = std::string("nceq");
+const std::string LSQFit::nar = std::string("nar");
 
-bool LSQFit::toRecord(String &error, RecordInterface &out) const {
+bool LSQFit::toRecord(std::string &error, RecordInterface &out) const {
   out.define(RecordFieldId(recid), ident());
   out.define(RecordFieldId(state), static_cast<int>(state_p));
   out.define(RecordFieldId(nun), static_cast<int>(nun_p));
@@ -87,7 +89,7 @@ bool LSQFit::toRecord(String &error, RecordInterface &out) const {
   return true;
 }
 
-bool LSQFit::fromRecord(String &error, const RecordInterface &in) {
+bool LSQFit::fromRecord(std::string &error, const RecordInterface &in) {
   if (in.isDefined(recid) && in.type(in.idToNumber(RecordFieldId(recid))) == TpString &&
       in.isDefined(state) && in.type(in.idToNumber(RecordFieldId(state))) == TpInt &&
       in.isDefined(nun) && in.type(in.idToNumber(RecordFieldId(nun))) == TpInt &&
@@ -97,10 +99,10 @@ bool LSQFit::fromRecord(String &error, const RecordInterface &in) {
       in.isDefined(nonlin) && in.type(in.idToNumber(RecordFieldId(nonlin))) == TpDouble &&
       in.isDefined(rank) && in.type(in.idToNumber(RecordFieldId(rank))) == TpInt &&
       in.isDefined(nnc) && in.type(in.idToNumber(RecordFieldId(nnc))) == TpInt) {
-    String rrecid;
+    std::string rrecid;
     in.get(RecordFieldId(recid), rrecid);
     if (rrecid != ident()) {
-      error += String("Unknown record identity ") + rrecid + " for fitting record";
+      error += std::string("Unknown record identity ") + rrecid + " for fitting record";
       return false;
     }
     int rnun;
@@ -141,15 +143,15 @@ bool LSQFit::fromRecord(String &error, const RecordInterface &in) {
       }
     }
   } else {
-    error += String("Incorrect fields for fitting record");
+    error += std::string("Incorrect fields for fitting record");
     return false;
   }
 
   return true;
 }
 
-const String &LSQFit::ident() const {
-  static String myid = "lfit";
+const std::string &LSQFit::ident() const {
+  static std::string myid = "lfit";
   return myid;
 }
 

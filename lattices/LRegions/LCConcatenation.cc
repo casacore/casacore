@@ -30,6 +30,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCConcatenation::LCConcatenation() {}
@@ -114,11 +116,11 @@ LCRegion* LCConcatenation::doTranslate(const Vector<float>& translateVector,
   return extPtr;
 }
 
-String LCConcatenation::className() { return "LCConcatenation"; }
+std::string LCConcatenation::className() { return "LCConcatenation"; }
 
-String LCConcatenation::type() const { return className(); }
+std::string LCConcatenation::type() const { return className(); }
 
-TableRecord LCConcatenation::toRecord(const String& tableName) const {
+TableRecord LCConcatenation::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("regions", makeRecord(tableName));
@@ -127,7 +129,7 @@ TableRecord LCConcatenation::toRecord(const String& tableName) const {
   return rec;
 }
 
-LCConcatenation* LCConcatenation::fromRecord(const TableRecord& rec, const String& tableName) {
+LCConcatenation* LCConcatenation::fromRecord(const TableRecord& rec, const std::string& tableName) {
   Block<const LCRegion*> regions;
   unmakeRecord(regions, rec.asRecord("regions"), tableName);
   LCBox* boxPtr = (LCBox*)(LCRegion::fromRecord(rec.asRecord("box"), tableName));

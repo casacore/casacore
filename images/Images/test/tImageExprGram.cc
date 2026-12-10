@@ -48,8 +48,10 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // # This function simulates the same function in DOImage2.cc.
-String substituteOID(Block<LatticeExprNode>& nodes, String& exprName, const String& expr) {
+std::string substituteOID(Block<LatticeExprNode>& nodes, std::string& exprName, const std::string& expr) {
   nodes.resize(0, false, true);
   exprName = expr;
   return expr;
@@ -63,7 +65,7 @@ void makeRegionBlock(Block<const ImageRegion*>& regions, const Record&, LogIO&) 
 
 // # This function is a copy of the expr function in DOImage2.cc, which
 // # failed mysteriously on sneffels (RedHat Linux 5.2) in April 1999.
-void doExpr(const String& expr, const Record& regions) {
+void doExpr(const std::string& expr, const Record& regions) {
   LogIO os(LogOrigin("image", "expr(const String& expr)", WHERE));
 
   // Get LatticeExprNode (tree) from parser
@@ -74,8 +76,8 @@ void doExpr(const String& expr, const Record& regions) {
     os << "You must specify an expression" << LogIO::EXCEPTION;
   }
   Block<LatticeExprNode> temps;
-  String exprName;
-  String newexpr = substituteOID(temps, exprName, expr);
+  std::string exprName;
+  std::string newexpr = substituteOID(temps, exprName, expr);
   Block<const ImageRegion*> tempRegs;
   makeRegionBlock(tempRegs, regions, os);
   LatticeExprNode node = ImageExprParse::command(newexpr, temps, tempRegs);

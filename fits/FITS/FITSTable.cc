@@ -46,6 +46,8 @@
 #include <casacore/casa/stdlib.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Just returns the scalar type.
@@ -108,7 +110,7 @@ TableRecord FITSTabular::keywordsFromHDU(HeaderDataUnit &hdu, bool allKeywords) 
   const FitsKeyword *key = hdu.currkw();
   bool noValue = false;
 
-  String name;
+  std::string name;
   FITS::ReservedName kwname;
   while (key) {
     name = key->name();
@@ -137,7 +139,7 @@ TableRecord FITSTabular::keywordsFromHDU(HeaderDataUnit &hdu, bool allKeywords) 
       case FITS::STRING: {
         const char *cptr = key->asString();
         unsigned int length = charLength(cptr, key->valStrlen());
-        keywords.define(name, String(cptr, length));
+        keywords.define(name, std::string(cptr, length));
       } break;
       case FITS::FLOAT:
         keywords.define(name, key->asFloat());
@@ -185,7 +187,7 @@ RecordDesc FITSTabular::descriptionFromHDU(BinaryTableExtension &hdu) {
     for (unsigned int j = 0; j < shape.nelements(); j++) {
       shape(j) = hdu.field(i).dim(j);
     }
-    String colname(hdu.ttype(i));
+    std::string colname(hdu.ttype(i));
     RTrimInPlace(colname, ' ');
     // watch for VADESC columns
     if (hdu.field(i).fieldtype() == FITS::VADESC) {
@@ -237,9 +239,9 @@ Record FITSTabular::subStringShapeFromHDU(BinaryTableExtension &hdu) {
 
   Regex trailing(" *$");  // trailing blanks
   for (unsigned int i = 0; i < ncol; i++) {
-    String colname(hdu.ttype(i));
+    std::string colname(hdu.ttype(i));
     RTrimInPlace(colname, ' ');
-    String tform(hdu.tform(i));
+    std::string tform(hdu.tform(i));
     RTrimInPlace(tform, ' ');
     // Look for the sub-string convention, described in appendix C of
     // Cotton, Tody, and Pence.  Its in the TFIELD for this column.
@@ -247,15 +249,15 @@ Record FITSTabular::subStringShapeFromHDU(BinaryTableExtension &hdu) {
     // But I understand this better so do it here.
     if (RegexMatches(tform, Regex("^.*A:SSTR[0-9]+(/[0-9]+)?$"))) {
       Record info;
-      String sstr = tform.substr(tform.find("SSTR") + 4);
-      String::size_type slinx = sstr.find('/');
-      if (slinx != String::npos) {
+      std::string sstr = tform.substr(tform.find("SSTR") + 4);
+      std::string::size_type slinx = sstr.find('/');
+      if (slinx != std::string::npos) {
         // two integers separate by a the slash
         int maxChars = atol(sstr.substr(0, slinx).c_str());
         int delim = atol(sstr.substr(slinx + 1).c_str());
         info.define("NCHAR", maxChars);
         info.define("NELEM", -1);
-        info.define("DELIM", String(1, char(delim)));
+        info.define("DELIM", std::string(1, char(delim)));
       } else {
         // it must be just an integer at this point
         int nchars = atol(sstr.c_str());
@@ -265,7 +267,7 @@ Record FITSTabular::subStringShapeFromHDU(BinaryTableExtension &hdu) {
         if (nelem < 1) nelem = 1;
         info.define("NCHAR", nchars);
         info.define("NELEM", nelem);
-        info.define("DELIM", String(1, char('\0')));
+        info.define("DELIM", std::string(1, char('\0')));
       }
       subStringShapes.defineRecord(colname, info);
     }
@@ -278,9 +280,9 @@ Record FITSTabular::unitsFromHDU(BinaryTableExtension &hdu) {
   unsigned int ncol = hdu.ncols();
 
   for (unsigned int i = 0; i < ncol; i++) {
-    String colname(hdu.ttype(i));
+    std::string colname(hdu.ttype(i));
     RTrimInPlace(colname, ' ');
-    String unitval(hdu.tunit(i));
+    std::string unitval(hdu.tunit(i));
     RTrimInPlace(unitval, ' ');
     if (!unitval.empty()) units.define(colname, unitval);
   }
@@ -292,9 +294,9 @@ Record FITSTabular::displayFormatsFromHDU(BinaryTableExtension &hdu) {
   unsigned int ncol = hdu.ncols();
 
   for (unsigned int i = 0; i < ncol; i++) {
-    String colname(hdu.ttype(i));
+    std::string colname(hdu.ttype(i));
     RTrimInPlace(colname, ' ');
-    String dispval(hdu.tdisp(i));
+    std::string dispval(hdu.tdisp(i));
     RTrimInPlace(dispval, ' ');
     if (!dispval.empty()) disps.define(colname, dispval);
   }
@@ -320,7 +322,7 @@ Record FITSTabular::nullsFromHDU(BinaryTableExtension &hdu) {
         (hdu.field(i).fieldtype() == FITS::BYTE || hdu.field(i).fieldtype() == FITS::SHORT ||
          hdu.field(i).fieldtype() == FITS::LONG) &&
         hdu.tscal(i) == 1.0 && hdu.tzero(i) == 0.0) {
-      String colname(hdu.ttype(i));
+      std::string colname(hdu.ttype(i));
       RTrimInPlace(colname, ' ');
       nulls.define(colname, (hdu.kw(tnull, i))->asInt());
     }
@@ -407,11 +409,11 @@ TableDesc FITSTabular::tableDesc(const FITSTabular &fitstabular) {
         // td.addColumn(ScalarColumnDesc<DComplex>(desc.name(i), desc.comment(i)));
         break;
         case TpString: {
-          ScalarColumnDesc<String> scd(desc.name(i), desc.comment(i));
+          ScalarColumnDesc<std::string> scd(desc.name(i), desc.comment(i));
           scd.setDefault(ValType::undefString());
           td.addColumn(scd);
         }
-        // td.addColumn(ScalarColumnDesc<String>(desc.name(i), desc.comment(i)));
+        // td.addColumn(ScalarColumnDesc<std::string>(desc.name(i), desc.comment(i)));
         break;
         default:
           cerr << "Unrecognized scalar column data type in column " << desc.name(i) << " : "
@@ -509,9 +511,9 @@ TableDesc FITSTabular::tableDesc(const FITSTabular &fitstabular) {
         case TpString:
         case TpArrayString:
           if (fixedShape) {
-            td.addColumn(ArrayColumnDesc<String>(desc.name(i), desc.comment(i), shape, options));
+            td.addColumn(ArrayColumnDesc<std::string>(desc.name(i), desc.comment(i), shape, options));
           } else {
-            td.addColumn(ArrayColumnDesc<String>(desc.name(i), desc.comment(i)));
+            td.addColumn(ArrayColumnDesc<std::string>(desc.name(i), desc.comment(i)));
           }
           break;
         default:
@@ -551,7 +553,7 @@ FITSTable::FITSTable(unsigned int whichHDU, bool allKeywords)
   isValid_p = false;
 }
 
-FITSTable::FITSTable(const String &fileName, unsigned int whichHDU, bool allKeywords)
+FITSTable::FITSTable(const std::string &fileName, unsigned int whichHDU, bool allKeywords)
     : hdu_nr_p(whichHDU),
       row_nr_p(-1),
       raw_table_p(nullptr),
@@ -568,7 +570,7 @@ FITSTable::FITSTable(const String &fileName, unsigned int whichHDU, bool allKeyw
   isValid_p = reopen(fileName);
 }
 
-bool FITSTable::reopen(const String &fileName) {
+bool FITSTable::reopen(const std::string &fileName) {
   clear_self();
 
   // use the Path class so that ~ is parsed if present in the file name
@@ -657,7 +659,7 @@ bool FITSTable::reopen(const String &fileName) {
     }
     if (RegexMatches(description_p.name(i), Regex("^TDIM[0-9]+$")) &&
         description_p.type(i) == TpString) {
-      String tdim = description_p.name(i);
+      std::string tdim = description_p.name(i);
       tdim = tdim.substr(4);
       int which = atol(tdim.c_str()) - 1;
       if (which >= 0 && which < int(tdims_p.nelements())) {
@@ -777,10 +779,10 @@ bool FITSTable::reopen(const String &fileName) {
         row_fields_p[i] = new RecordFieldPtr<Array<DComplex>>(row_p, i);
         break;
       case TpString:
-        row_fields_p[i] = new RecordFieldPtr<String>(row_p, i);
+        row_fields_p[i] = new RecordFieldPtr<std::string>(row_p, i);
         break;
       case TpArrayString:
-        row_fields_p[i] = new RecordFieldPtr<Array<String>>(row_p, i);
+        row_fields_p[i] = new RecordFieldPtr<Array<std::string>>(row_p, i);
         break;
       default:
         throw(AipsError("FITSTable::reopen() - unknown field type"));
@@ -909,7 +911,7 @@ void FITSTable::fill_row() {
         while (length > 0 && (cptr[length - 1] == '\0' || cptr[length - 1] == ' ')) {
           length--;
         }
-        String tdim((char *)fitsRef.data(), length);
+        std::string tdim((char *)fitsRef.data(), length);
         // remove the surrounding parenthesis
         tdim = tdim.substr(tdim.find('(') + 1);
         tdim = tdim.substr(0, tdim.find(')'));
@@ -917,8 +919,8 @@ void FITSTable::fill_row() {
         int ncommas = std::count(tdim.begin(), tdim.end(), ',');
         shape.resize(ncommas + 1, false);
         for (int j = 0; j < ncommas; j++) {
-          String::size_type inx = tdim.find(',');
-          String field = tdim.substr(0, inx);
+          std::string::size_type inx = tdim.find(',');
+          std::string field = tdim.substr(0, inx);
           tdim = tdim.substr(inx + 1);
           shape(j) = atol(field.c_str());
         }
@@ -982,27 +984,27 @@ void FITSTable::fill_row() {
         }
       } break;
       case FITS::CHAR: {
-        String fieldName = description_p.name(i);
+        std::string fieldName = description_p.name(i);
         if (!subStrShapes_p.isDefined(fieldName)) {
           DebugAssert(field_types_p[i] == TpString, AipsError);
           FitsField<char> &fitsRef = (FitsField<char> &)(raw_table_p->field(i));
-          RecordFieldPtr<String> &rowRef = *((RecordFieldPtr<String> *)row_fields_p[i]);
+          RecordFieldPtr<std::string> &rowRef = *((RecordFieldPtr<std::string> *)row_fields_p[i]);
           char *cptr = (char *)fitsRef.data();
           unsigned int length = charLength(cptr, fitsRef.nelements());
-          (*rowRef) = String(cptr, length);
+          (*rowRef) = std::string(cptr, length);
         } else {
           DebugAssert(field_types_p[i] == TpArrayString, AipsError);
           FitsField<char> &fitsRef = (FitsField<char> &)(raw_table_p->field(i));
-          RecordFieldPtr<Array<String>> &rowRef =
-              *((RecordFieldPtr<Array<String>> *)row_fields_p[i]);
+          RecordFieldPtr<Array<std::string>> &rowRef =
+              *((RecordFieldPtr<Array<std::string>> *)row_fields_p[i]);
           char *cptr = (char *)fitsRef.data();
           unsigned int length = charLength(cptr, fitsRef.nelements());
-          String rawValue(cptr, length);
+          std::string rawValue(cptr, length);
           // figure out a way to cache this to make it faster
           Record info(subStrShapes_p.asRecord(fieldName));
           int nels = info.asInt("NELEM");
           int nchar = info.asInt("NCHAR");
-          Vector<String> result;
+          Vector<std::string> result;
           if (nels > 0) {
             // fixed shape
             result.resize(nels);
@@ -1015,12 +1017,12 @@ void FITSTable::fill_row() {
           } else {
             // variable shape
             // count the number of delimiters and add 1
-            String delim(info.asString("DELIM"));
+            std::string delim(info.asString("DELIM"));
             nels = SubStringCount(rawValue, delim) + 1;
             result.resize(nels);
             (*rowRef).resize(result.shape());
             for (int z = 0; z < (nels - 1); z++) {
-              String::size_type inx = rawValue.find(delim);
+              std::string::size_type inx = rawValue.find(delim);
               result(z) = rawValue.substr(0, inx);
               rawValue = rawValue.substr(inx + delim.size());
             }
@@ -1357,9 +1359,9 @@ void FITSTable::fill_row() {
             char *vptr = (char *)(vaptr_p[i]);
             FITS::f2l(vptr, (void *)(theheap_p + thisva.offset()), thisva.num());
             DebugAssert(field_types_p[i] == TpString, AipsError);
-            RecordFieldPtr<String> &rowRef = *((RecordFieldPtr<String> *)row_fields_p[i]);
+            RecordFieldPtr<std::string> &rowRef = *((RecordFieldPtr<std::string> *)row_fields_p[i]);
             unsigned int length = charLength(vptr, thisva.num());
-            (*rowRef) = String(vptr, length);
+            (*rowRef) = std::string(vptr, length);
           } break;
           case FITS::BYTE: {
             unsigned char *vptr = (unsigned char *)(vaptr_p[i]);
@@ -1611,10 +1613,10 @@ void FITSTable::clear_self() {
         delete (RecordFieldPtr<Array<DComplex>> *)row_fields_p[i];
         break;
       case TpString:
-        delete (RecordFieldPtr<String> *)row_fields_p[i];
+        delete (RecordFieldPtr<std::string> *)row_fields_p[i];
         break;
       case TpArrayString:
-        delete (RecordFieldPtr<Array<String>> *)row_fields_p[i];
+        delete (RecordFieldPtr<Array<std::string>> *)row_fields_p[i];
         break;
       default:
         throw(AipsError("FITSTable::clear_self() - unknown field type"));
@@ -1705,7 +1707,7 @@ bool FITSTable::pastEnd() const {
   return ((isValid() && row_nr_p >= raw_table_p->nrows()) || !isValid());
 }
 
-bool FITSTable::virtualColumns(const Vector<String> &keyNames) {
+bool FITSTable::virtualColumns(const Vector<std::string> &keyNames) {
   // move keyNames
   bool result = true;
   for (unsigned int i = 0; i < keyNames.nelements(); i++) {
@@ -1758,7 +1760,7 @@ bool FITSTable::virtualColumns(const Vector<String> &keyNames) {
           row_p.define(keyNames(i), value);
         } break;
         case TpString: {
-          String value;
+          std::string value;
           keywords_p.get(keyNames(i), value);
           row_p.define(keyNames(i), value);
         } break;
@@ -1781,7 +1783,7 @@ bool FITSTable::virtualColumns(const Vector<String> &keyNames) {
   return result;
 }
 
-void FITSTable::reopenAtFirstHDU(const String &name) {
+void FITSTable::reopenAtFirstHDU(const std::string &name) {
   delete io_p;
   io_p = nullptr;
   io_p = new FitsInput(name.c_str(), FITS::Disk);

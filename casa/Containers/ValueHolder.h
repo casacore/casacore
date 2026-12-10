@@ -31,6 +31,7 @@
 #include <casacore/casa/Containers/ValueHolderRep.h>
 #include <casacore/casa/Arrays/Array.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -79,7 +80,7 @@ class ValueHolder {
   explicit ValueHolder(const Complex& value);
   explicit ValueHolder(const DComplex& value);
   explicit ValueHolder(const char* value);
-  explicit ValueHolder(const String& value);
+  explicit ValueHolder(const std::string& value);
   explicit ValueHolder(const Array<bool>& value);
   explicit ValueHolder(const Array<unsigned char>& value);
   explicit ValueHolder(const Array<short>& value);
@@ -91,7 +92,7 @@ class ValueHolder {
   explicit ValueHolder(const Array<double>& value);
   explicit ValueHolder(const Array<Complex>& value);
   explicit ValueHolder(const Array<DComplex>& value);
-  explicit ValueHolder(const Array<String>& value);
+  explicit ValueHolder(const Array<std::string>& value);
   explicit ValueHolder(const Record& value);
   // </group>
 
@@ -132,7 +133,7 @@ class ValueHolder {
   double asDouble() const;
   Complex asComplex() const;
   DComplex asDComplex() const;
-  const String& asString() const;
+  const std::string& asString() const;
   const Array<bool> asArrayBool() const;
   const Array<unsigned char> asArrayuChar() const;
   const Array<short> asArrayShort() const;
@@ -144,7 +145,7 @@ class ValueHolder {
   const Array<double> asArrayDouble() const;
   const Array<Complex> asArrayComplex() const;
   const Array<DComplex> asArrayDComplex() const;
-  const Array<String> asArrayString() const;
+  const Array<std::string> asArrayString() const;
   const Record& asRecord() const;
   // </group>
 
@@ -162,7 +163,7 @@ class ValueHolder {
   void getValue(double& value) const { value = asDouble(); }
   void getValue(Complex& value) const { value = asComplex(); }
   void getValue(DComplex& value) const { value = asDComplex(); }
-  void getValue(String& value) const { value = asString(); }
+  void getValue(std::string& value) const { value = asString(); }
   void getValue(Array<bool>& value) const { value.reference(asArrayBool()); }
   void getValue(Array<unsigned char>& value) const { value.reference(asArrayuChar()); }
   void getValue(Array<short>& value) const { value.reference(asArrayShort()); }
@@ -174,7 +175,7 @@ class ValueHolder {
   void getValue(Array<double>& value) const { value.reference(asArrayDouble()); }
   void getValue(Array<Complex>& value) const { value.reference(asArrayComplex()); }
   void getValue(Array<DComplex>& value) const { value.reference(asArrayDComplex()); }
-  void getValue(Array<String>& value) const { value.reference(asArrayString()); }
+  void getValue(Array<std::string>& value) const { value.reference(asArrayString()); }
   // </group>
 
   // Put the value as a field in a record.
@@ -215,7 +216,7 @@ inline float ValueHolder::asFloat() const { return itsRep->asFloat(); }
 inline double ValueHolder::asDouble() const { return itsRep->asDouble(); }
 inline Complex ValueHolder::asComplex() const { return itsRep->asComplex(); }
 inline DComplex ValueHolder::asDComplex() const { return itsRep->asDComplex(); }
-inline const String& ValueHolder::asString() const { return itsRep->asString(); }
+inline const std::string& ValueHolder::asString() const { return itsRep->asString(); }
 inline const Array<bool> ValueHolder::asArrayBool() const { return itsRep->asArrayBool(); }
 inline const Array<unsigned char> ValueHolder::asArrayuChar() const {
   return itsRep->asArrayuChar();
@@ -233,7 +234,7 @@ inline const Array<Complex> ValueHolder::asArrayComplex() const { return itsRep-
 inline const Array<DComplex> ValueHolder::asArrayDComplex() const {
   return itsRep->asArrayDComplex();
 }
-inline const Array<String> ValueHolder::asArrayString() const { return itsRep->asArrayString(); }
+inline const Array<std::string> ValueHolder::asArrayString() const { return itsRep->asArrayString(); }
 inline const Record& ValueHolder::asRecord() const { return itsRep->asRecord(); }
 
 }  // namespace casacore

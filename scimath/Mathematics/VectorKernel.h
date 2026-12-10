@@ -30,11 +30,12 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class Regex;
-class String;
 
 // <summary>
 // Make a Vector smoothing kernel from a kernel specification
@@ -112,10 +113,10 @@ class VectorKernel {
   // A new value is added to the output vector (which is resized appropriately) if any of the
   // substrings "boxcar", "gaussian" or "hanning" (actually "box", "gauss", and "hann"
   // will do) is present.
-  static Vector<int> toKernelTypes(const String& kernels, const std::regex& delimiter);
-  static Vector<int> toKernelTypes(const Vector<String>& kernels);
-  static VectorKernel::KernelTypes toKernelType(const String& kernel);
-  static String fromKernelType(KernelTypes kernelType);
+  static Vector<int> toKernelTypes(const std::string& kernels, const std::regex& delimiter);
+  static Vector<int> toKernelTypes(const Vector<std::string>& kernels);
+  static VectorKernel::KernelTypes toKernelType(const std::string& kernel);
+  static std::string fromKernelType(KernelTypes kernelType);
 };
 
 }  // namespace casacore

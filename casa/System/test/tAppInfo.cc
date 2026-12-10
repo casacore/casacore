@@ -34,6 +34,8 @@
 #include <casacore/casa/Utilities/Regex.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   double tz = AppInfo::timeZone();
   cout << "Timezone offset (hours) : " << tz * 24.0 << endl;
@@ -44,21 +46,21 @@ int main() {
 
     // We have to initialize the work directories first before
     // we register the directories we really want.
-    Vector<String> tmp = AppInfo::workDirectories();
+    Vector<std::string> tmp = AppInfo::workDirectories();
     tmp.resize(0);
 
-    Vector<String> dirs(3);
+    Vector<std::string> dirs(3);
     dirs(0) = ".";
     dirs(1) = "/tmp";
     dirs(2) = "/doesnotexist";
-    unsigned int index = AipsrcVector<String>::registerRC("user.directories.work", dirs);
-    AipsrcVector<String>::set(index, dirs);
+    unsigned int index = AipsrcVector<std::string>::registerRC("user.directories.work", dirs);
+    AipsrcVector<std::string>::set(index, dirs);
     cerr << "\n\n=====Expect a single WARN level log message\n" << endl;
     tmp = AppInfo::workDirectories();
     AlwaysAssertExit(tmp.nelements() == 2 && tmp(0) == dirs(0) && tmp(1) == dirs(1));
     // OK, now only have valid directories so we don't get all kinds
     // of log WARNings.
-    AipsrcVector<String>::set(index, tmp);
+    AipsrcVector<std::string>::set(index, tmp);
     tmp.resize(0);
     // Someday this test will fail!
     tmp = AppInfo::workDirectories(1000000);
@@ -69,12 +71,12 @@ int main() {
     // Check that we cycle through the valid directories
     tmp.resize(0);
     tmp = AppInfo::workDirectories();
-    String dir1 = AppInfo::workDirectory();
-    String dir2 = AppInfo::workDirectory();
+    std::string dir1 = AppInfo::workDirectory();
+    std::string dir2 = AppInfo::workDirectory();
     AlwaysAssertExit(dir1 != dir2 && (dir1 == tmp(0) || dir2 == tmp(1)) &&
                      (dir2 == tmp(0) || dir2 == tmp(1)));
 
-    String file = AppInfo::workFileName();
+    std::string file = AppInfo::workFileName();
     AlwaysAssertExit(StringContains(file, dir1) || StringContains(file, dir2));
     AlwaysAssertExit(std::regex_search(file, std::regex("/aipstmp_")));
     file = AppInfo::workFileName(0, "foo_");

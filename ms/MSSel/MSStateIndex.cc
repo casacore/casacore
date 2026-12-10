@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/ArrayUtil.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/ms/MSSel/MSSelectionTools.h>
+
+#include <string>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 //-------------------------------------------------------------------------
@@ -43,7 +45,7 @@ MSStateIndex::MSStateIndex(const MSState& state) : msStateCols_p(state) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSStateIndex::matchStateRegexOrPattern(const String& pattern, const bool regex) {
+Vector<int> MSStateIndex::matchStateRegexOrPattern(const std::string& pattern, const bool regex) {
   Vector<int> IDs;
   IDs = matchStateObsModeRegexOrPattern(pattern, regex);
   // if (IDs.nelements()==0)
@@ -51,14 +53,14 @@ Vector<int> MSStateIndex::matchStateRegexOrPattern(const String& pattern, const 
   return IDs;
 }
 //-------------------------------------------------------------------------
-int MSStateIndex::matchAnyRegex(const Vector<String>& strList, const Regex& regex, const int pos) {
+int MSStateIndex::matchAnyRegex(const Vector<std::string>& strList, const Regex& regex, const int pos) {
   int ret = 0;
   for (unsigned int i = 0; i < strList.nelements(); i++)
     if ((ret = RegexMatches(strList[i], regex, pos)) > 0) break;
   return ret;
 }
 //-------------------------------------------------------------------------
-Vector<int> MSStateIndex::matchStateObsModeRegexOrPattern(const String& pattern, const bool regex) {
+Vector<int> MSStateIndex::matchStateObsModeRegexOrPattern(const std::string& pattern, const bool regex) {
   // Match a state name to a set of state id's
   // Input:
   //    name             const String&            State name to match
@@ -68,7 +70,7 @@ Vector<int> MSStateIndex::matchStateObsModeRegexOrPattern(const String& pattern,
   int pos = 0;
   Regex reg;
   //   String strippedPattern = stripWhite(pattern);
-  const String& strippedPattern = pattern;
+  const std::string& strippedPattern = pattern;
   try {
     if (regex)
       reg = strippedPattern;
@@ -85,10 +87,10 @@ Vector<int> MSStateIndex::matchStateObsModeRegexOrPattern(const String& pattern,
   LogicalArray maskArray(sh, false);
   IPosition i = sh;
   for (i(0) = 0; i(0) < sh(0); i(0)++) {
-    String name = msStateCols_p.obsMode().getColumn()(i);
-    String sname = stripWhite(name);  // Strip leading and trailing blanks
+    std::string name = msStateCols_p.obsMode().getColumn()(i);
+    std::string sname = stripWhite(name);  // Strip leading and trailing blanks
     //	Int ret=(sname.matches(reg,pos));
-    Vector<String> substr;
+    Vector<std::string> substr;
     split(sname, ',', substr);
     int ret = matchAnyRegex(substr, reg, pos);
     maskArray(i) = ((ret > 0) && !msStateCols_p.flagRow().getColumn()(i));
@@ -104,7 +106,7 @@ Vector<int> MSStateIndex::maskStateIDs(const Vector<int>& ids) {
 }
 //-------------------------------------------------------------------------
 
-Vector<int> MSStateIndex::matchStateObsMode(const String& name) {
+Vector<int> MSStateIndex::matchStateObsMode(const std::string& name) {
   // Match a state name to a set of state id's
   // Input:
   //    name             const String&            State name to match
@@ -116,7 +118,7 @@ Vector<int> MSStateIndex::matchStateObsMode(const String& name) {
 
   for (irow(0) = 0; irow(0) < nrows_p; irow(0)++)
     if (!msStateCols_p.flagRow().getColumn()[irow(0)]) {
-      Vector<String> substr;
+      Vector<std::string> substr;
       split(msStateCols_p.obsMode().getColumn()[irow(0)], ',', substr);
       for (unsigned int istr = 0; istr < substr.nelements(); istr++)
         if (substr[istr] == name) {
@@ -133,10 +135,10 @@ Vector<int> MSStateIndex::matchStateObsMode(const String& name) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSStateIndex::matchStateObsMode(const Vector<String>& names) {
+Vector<int> MSStateIndex::matchStateObsMode(const Vector<std::string>& names) {
   // Match a set of state names to a set of state id's
   // Input:
-  //    names            const Vector<String>&    State names to match
+  //    names            const Vector<std::string>&    State names to match
   // Output:
   //    matchStateNames  Vector<Int>              Matching state id's
   //

@@ -30,13 +30,14 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Containers/RecordField.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class MeasurementSet;
 class MSField;
 class MSFieldColumns;
-class String;
 class Record;
 class ColumnsIndex;
 
@@ -107,7 +108,7 @@ class SDFieldHandler {
   // fill - a new row is added at each call unless the data is from a previous MS fill
   // in which case an existing MAIN_FIELD_ID is used to see if that existing row might
   // be reused
-  void fill(const Record &row, const String &name, int directionRefType,
+  void fill(const Record &row, const std::string &name, int directionRefType,
             const Matrix<double> &directionPoly, double time, int sourceId);
 
   // get the current field ID
@@ -121,14 +122,14 @@ class SDFieldHandler {
 
   // fields which might be present if the data is originally from a MS
   RORecordFieldPtr<int> fieldIdField_p;
-  RORecordFieldPtr<String> codeField_p, nameField_p;
+  RORecordFieldPtr<std::string> codeField_p, nameField_p;
   RORecordFieldPtr<double> timeField_p;
   RORecordFieldPtr<Array<double>> delayDirField_p, delayDirRateField_p, phaseDirField_p,
       phaseDirRateField_p, referenceDirField_p, referenceDirRateField_p;
   RORecordFieldPtr<bool> flagRowField_p;
 
   ColumnsIndex *index_p;
-  RecordFieldPtr<String> nameKey_p;
+  RecordFieldPtr<std::string> nameKey_p;
   RecordFieldPtr<int> sourceIdKey_p;
   RecordFieldPtr<double> timeKey_p;
 

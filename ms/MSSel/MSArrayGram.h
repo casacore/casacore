@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -67,7 +69,7 @@ class TableExprNode;
 // <group name=MSArrayGramFunctions>
 
 // Declare the bison parser (is implemented by bison command).
-TableExprNode msArrayGramParseCommand(const MeasurementSet* ms, const String& command,
+TableExprNode msArrayGramParseCommand(const MeasurementSet* ms, const std::string& command,
                                       Vector<int>& idList, int maxArrays = 1000);
 
 // The yyerror function for the parser.

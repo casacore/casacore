@@ -36,11 +36,13 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ArrayColumnBase::ArrayColumnBase() : TableColumn() {}
 
-ArrayColumnBase::ArrayColumnBase(const Table& tab, const String& columnName)
+ArrayColumnBase::ArrayColumnBase(const Table& tab, const std::string& columnName)
     : TableColumn(tab, columnName) {}
 
 ArrayColumnBase::ArrayColumnBase(const TableColumn& column) : TableColumn(column) {}
@@ -52,12 +54,12 @@ void ArrayColumnBase::reference(const ArrayColumnBase& that) { TableColumn::refe
 ArrayColumnBase::~ArrayColumnBase() {}
 
 bool ArrayColumnBase::checkShape(const IPosition& expShape, const IPosition& arrShape,
-                                 bool noSlicing, int64_t rownr, const String& where) const {
+                                 bool noSlicing, int64_t rownr, const std::string& where) const {
   if (!expShape.isEqual(arrShape)) {
     if (noSlicing && canChangeShape_p) {
       return false;
     }
-    String msg(where);
+    std::string msg(where);
     if (rownr >= 0) {
       msg += " for row " + std::to_string(rownr);
     }
@@ -68,7 +70,7 @@ bool ArrayColumnBase::checkShape(const IPosition& expShape, const IPosition& arr
 }
 
 void ArrayColumnBase::adaptShape(const IPosition& shp, ArrayBase& arr, bool resize, int64_t rownr,
-                                 const String& where) const {
+                                 const std::string& where) const {
   if (!shp.isEqual(arr.shape())) {
     if (resize || arr.nelements() == 0) {
       arr.resize(shp);
@@ -622,7 +624,7 @@ void ArrayColumnBase::handleSlices(const Vector<Vector<Slice>>& slices, BaseSlic
 ColumnSlicer::ColumnSlicer(const IPosition& shape, const Vector<Slicer*>& dataSlicers,
                            const Vector<Slicer*>& destinationSlicers)
     : dataSlicers_p(dataSlicers), destinationSlicers_p(destinationSlicers), shape_p(shape) {
-  String message = validateParameters();
+  std::string message = validateParameters();
   if (!message.empty()) {
     freeSlicers();  // Call gave them to us; set them free.
     throw AipsError("ColumnSlicer (ctor):: " + message);
@@ -643,7 +645,7 @@ void ColumnSlicer::freeSlicers() {
   }
 }
 
-String ColumnSlicer::validateParameters() const {
+std::string ColumnSlicer::validateParameters() const {
   // Validate the contruction parameters to see if they are consistent.
   if (dataSlicers_p.size() != destinationSlicers_p.size()) {
     return FormatString(
@@ -665,7 +667,7 @@ String ColumnSlicer::validateParameters() const {
           destinationSlicers_p[i]->length().toString().c_str());
     }
   }
-  return String();
+  return std::string();
 }
 
 }  // namespace casacore

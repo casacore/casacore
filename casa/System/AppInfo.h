@@ -31,10 +31,11 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/System/AipsrcValue.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
-class String;
 
 // <summary>
 // General information for applications.
@@ -92,7 +93,7 @@ class AppInfo {
   // enough free space), a zero-length vector is returned. A warning is
   // issued to the logging system for directories which do not exist or are
   // not writable.
-  static Vector<String> workDirectories(unsigned int minimumFreeSpaceInMB = 0);
+  static Vector<std::string> workDirectories(unsigned int minimumFreeSpaceInMB = 0);
 
   // Choose a workDirectory with at least <src>minimumFreeSpace</src> MB of
   // free space available. It uses <src>workDirectories</src>. If there is
@@ -106,7 +107,7 @@ class AppInfo {
   //  <li> An <linkto class=AipsError>AipsError</linkto> is thrown if no
   //       directory with enough free space is found.
   // </thrown>
-  static String workDirectory(unsigned int minimumFreeSpaceInMB = 0);
+  static std::string workDirectory(unsigned int minimumFreeSpaceInMB = 0);
 
   // This function returns a fully qualified filename for a non-existent file
   // in a work directory with enough free space. That is, you can create a
@@ -118,8 +119,8 @@ class AppInfo {
   //  <li> An <linkto class=AipsError>AipsError</linkto> is thrown if no
   //       directory with enough free space is found.
   // </thrown>
-  static String workFileName(unsigned int minimumFreeSpaceInMB = 0,
-                             const String &filenamePrefix = "aipstmp_");
+  static std::string workFileName(unsigned int minimumFreeSpaceInMB = 0,
+                             const std::string &filenamePrefix = "aipstmp_");
 
   // Return the local time zone offset in day fractions. This value has to be
   // added to UTC to get local time. Generally the OS supplied value will be
