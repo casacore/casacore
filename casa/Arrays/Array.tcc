@@ -997,8 +997,8 @@ void Array<T>::takeStorage(const IPosition &shape, const T *storage) {
     preTakeStorage(shape);
 
     const size_t new_nels = shape.product();
-    const bool reuse = std::is_copy_assignable_v<T> && data_p && isUnique() &&
-                       data_p->size() == new_nels;
+    const bool reuse =
+        std::is_copy_assignable_v<T> && data_p && isUnique() && data_p->size() == new_nels;
     if (!reuse) {
       data_p = std::make_shared<arrays_internal::Storage<T>>(storage, storage + new_nels);
     } else if constexpr (std::is_copy_assignable_v<T>) {
