@@ -43,7 +43,7 @@ struct TestTableFixture {
     tableDesc.addColumn(columnDesc);
     if (secondColumn) {
       casacore::ArrayColumnDesc<casacore::Complex> modelDesc("MODEL_DATA", "", "DyscoStMan", "",
-                                                            shape);
+                                                             shape);
       modelDesc.setOptions(casacore::ColumnDesc::Direct | casacore::ColumnDesc::FixedShape);
       tableDesc.addColumn(modelDesc);
     }
@@ -198,14 +198,17 @@ BOOST_AUTO_TEST_CASE(single_timestep_unwritten_second_column) {
 }
 
 BOOST_AUTO_TEST_CASE(multiple_timesteps_unwritten_second_column) {
-  // Same situation for the last block of a multi-timestep table.
+  // Same situation for the last block of a multi-timestep table. Many
+  // timesteps are used so that the encoding threads write blocks out of
+  // order. Values grow large here, so the tolerance accounts for the lossy
+  // compression.
   const size_t nAnt = 3;
-  TestTableFixture fixture(nAnt, 3, false, true);
+  TestTableFixture fixture(nAnt, 200, false, true);
   casacore::Table table("TestTable");
   casacore::ArrayColumn<casacore::Complex> dataCol(table, "DATA");
   casacore::ArrayColumn<casacore::Complex> modelCol(table, "MODEL_DATA");
   for (size_t i = 0; i != table.nrow(); ++i) {
-    BOOST_CHECK_CLOSE_FRACTION((*dataCol(i).cbegin()).real(), float(i), 1e-4);
+    BOOST_CHECK_CLOSE_FRACTION((*dataCol(i).cbegin()).real(), float(i), 1e-2);
     BOOST_CHECK_EQUAL(*modelCol(i).cbegin(), casacore::Complex(0.0, 0.0));
   }
 }

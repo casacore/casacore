@@ -297,11 +297,8 @@ casacore::rownr_t DyscoStMan::open64(casacore::rownr_t nRow, casacore::AipsIO &)
   _fStream->seekg(0, std::ios_base::end);
   if (_fStream->fail()) throw DyscoStManError("I/O error: error reading file '" + fileName());
   std::streampos size = _fStream->tellg();
-  if (size > _headerSize && _blockSize != 0)
-    // Round up: files written by older versions may end with an incomplete
-    // block when one of the columns was not written in the last block.
-    // readCompressedData() handles reading past the end of the last block.
-    _nBlocksInFile = (size_t(size) - _headerSize + _blockSize - 1) / _blockSize;
+  if (size > _headerSize)
+    _nBlocksInFile = (size_t(size) - _headerSize) / _blockSize;
   else
     _nBlocksInFile = 0;
   return nRow;
