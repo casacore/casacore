@@ -608,3 +608,14 @@ Sol: 0; sd: 2.22276e-162
 Real -- 2 unknowns, 2 constraints --- solution near overflow ---
 Sol: 4.49423e+307, -4.49423e+307; sd: 1.41421; chi2: 4
 ---------------------------------------------------
+Real -- invert again after new data ---
+equation after getCovariance: invert 1, rank 3, again 3; Sol: 4.5 5.5 6.5
+equation after getCovariance, 1 constraint: invert 1, rank 4, again 4; Sol: 5 5 6.5
+constraint after invert: invert 1, rank 4, again 4; Sol: 2 2
+equation after a rank 2 SVD: invert 1, rank 3, again 3; Sol: 1 1 3
+---------------------------------------------------
+Real -- 2 unknowns --- restore after getCovariance ---
+record: state 3 -> 3, nnc 2 -> 2; Sol: 1, 2
+AipsIO: Sol: 1, 2
+constrained record, state 3; restored state: no piv: 0; no sol: 0; no nceq: 0; nnc 0: 0;
+---------------------------------------------------

@@ -117,7 +117,7 @@ bool LSQFit::fromRecord(String &error, const RecordInterface &in) {
     in.get(RecordFieldId(state), tmp);
     state_p = tmp;
     in.get(RecordFieldId(nnc), tmp);
-    state_p = tmp;
+    nnc_p = tmp;
     if (!norm_p->fromRecord(error, in)) return false;
     if (in.isDefined(piv) && !LSQMatrix::getCArray(error, in, piv, n_p, piv_p)) return false;
     if (in.isDefined(constr) && !LSQMatrix::getCArray(error, in, constr, 0, constr_p)) return false;
@@ -133,6 +133,11 @@ bool LSQFit::fromRecord(String &error, const RecordInterface &in) {
       if (!nceq_p->fromRecord(error, in.asRecord(RecordFieldId(nceq)))) {
         return false;
       }
+    }
+    if (!nceq_p || !piv_p || !sol_p || nceq_p->nrows() != nnc_p) {
+      delete nceq_p;
+      nceq_p = nullptr;
+      state_p &= ~(INVERTED | TRIANGLE);
     }
     if (in.isDefined(nar)) {
       if (!nar_p) nar_p = new LSQFit;
@@ -190,8 +195,10 @@ void LSQFit::toAipsIO(AipsIO &out) const {
 void LSQFit::fromAipsIO(AipsIO &in) {
   bool flag;
   in.getstart(ident());
-  in >> state_p >> nun_p >> ncon_p;
+  unsigned int savedState;
+  in >> savedState >> nun_p >> ncon_p;
   set(nun_p, ncon_p);
+  state_p = savedState;
   in >> prec_p >> startnon_p >> nonlin_p >> r_p >> nnc_p;
   in >> flag;
   if (flag) {

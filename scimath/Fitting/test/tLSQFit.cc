@@ -1588,6 +1588,110 @@ int main() {
            << "; chi2: " << fit.getChi2() << endl;
     }
     cout << "---------------------------------------------------" << endl;
+    cout << "Real -- invert again after new data ---" << endl;
+    {
+      auto show = [](const char *name, LSQFit &fit, unsigned int n, bool svd) {
+        unsigned int rank = 0;
+        unsigned int again = 0;
+        double sol[3];
+        bool inv = fit.invert(rank, svd);
+        fit.solve(sol);
+        fit.invert(again, svd);
+        cout << name << ": invert " << inv << ", rank " << rank << ", again " << again << "; Sol:";
+        for (unsigned int i = 0; i < n; i++) cout << " " << Y(sol[i], 1e-12);
+        cout << endl;
+      };
+      double ce[4][3] = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {1, 1, 1}};
+      double obs[4] = {1, 2, 3, 20};
+      double con[3] = {1, -1, 0};
+      double con2[2] = {1, 1};
+      double cov[9];
+      unsigned int rank;
+      for (unsigned int ncon = 0; ncon < 2; ncon++) {
+        LSQFit fit(3, ncon);
+        if (ncon) fit.setConstraint(0, &con[0], 0.0);
+        for (unsigned int i = 0; i < 3; i++) fit.makeNorm(&ce[i][0], 1.0, obs[i]);
+        fit.invert(rank);
+        fit.getCovariance(cov);
+        fit.makeNorm(&ce[3][0], 1.0, obs[3]);
+        show(ncon ? "equation after getCovariance, 1 constraint" : "equation after getCovariance",
+             fit, 3, false);
+      }
+      LSQFit two(2, 1);
+      two.setConstraint(0, &con[0], 0.0);
+      two.makeNorm(&ce[0][0], 1.0, 1.0);
+      two.makeNorm(&ce[1][0], 1.0, 3.0);
+      two.invert(rank);
+      two.addConstraint(&con2[0], 4.0);
+      show("constraint after invert", two, 2, false);
+      double svdCe[3][3] = {{1, 1, 0}, {0, 0, 1}, {1, -1, 0}};
+      LSQFit svd(3);
+      svd.makeNorm(&svdCe[0][0], 1.0, 2.0);
+      svd.makeNorm(&svdCe[1][0], 1.0, 3.0);
+      svd.invert(rank, true);
+      svd.makeNorm(&svdCe[2][0], 1.0, 0.0);
+      show("equation after a rank 2 SVD", svd, 3, true);
+    }
+    cout << "---------------------------------------------------" << endl;
+    cout << "Real -- 2 unknowns --- restore after getCovariance ---" << endl;
+    {
+      double ce[3][2] = {{1, 0}, {1, 1}, {1, 1}};
+      double obs[3] = {1, 3, 3};
+      double con[2] = {1, -1};
+      LSQFit fit(2);
+      LSQFit cfit(2, 1);
+      cfit.setConstraint(0, &con[0], 0.0);
+      for (unsigned int r = 0; r < 3; r++) {
+        fit.makeNorm(&ce[r][0], 1.0, obs[r]);
+        cfit.makeNorm(&ce[r][0], 1.0, obs[r]);
+      }
+      unsigned int rank;
+      double cov[4];
+      fit.invert(rank);
+      fit.getCovariance(cov);
+      cfit.invert(rank);
+      String error;
+      Record rec;
+      Record crec;
+      fit.toRecord(error, rec);
+      cfit.toRecord(error, crec);
+      auto mio = std::make_shared<MemoryIO>();
+      AipsIO aio(mio);
+      fit.toAipsIO(aio);
+      aio.setpos(0);
+      LSQFit fromRec;
+      LSQFit fromAio;
+      fromRec.fromRecord(error, rec);
+      fromAio.fromAipsIO(aio);
+      Record again;
+      fromRec.toRecord(error, again);
+      double sol[2];
+      double solAio[2];
+      fromRec.solve(sol);
+      fromAio.solve(solAio);
+      cout << "record: state " << rec.asInt("state") << " -> " << again.asInt("state") << ", nnc "
+           << rec.asInt("nnc") << " -> " << again.asInt("nnc") << "; Sol: " << Y(sol[0], 1e-12)
+           << ", " << Y(sol[1], 1e-12) << endl;
+      cout << "AipsIO: Sol: " << Y(solAio[0], 1e-12) << ", " << Y(solAio[1], 1e-12) << endl;
+      const char *fields[3] = {"piv", "sol", "nceq"};
+      const char *labels[4] = {"no piv", "no sol", "no nceq", "nnc 0"};
+      cout << "constrained record, state " << crec.asInt("state") << "; restored state:";
+      for (unsigned int k = 0; k < 4; k++) {
+        Record r(crec);
+        if (k < 3) {
+          r.removeField(fields[k]);
+        } else {
+          r.define("nnc", 0);
+        }
+        LSQFit f;
+        Record out;
+        f.fromRecord(error, r);
+        f.toRecord(error, out);
+        cout << " " << labels[k] << ": " << out.asInt("state") << ";";
+      }
+      cout << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
   } catch (std::exception &x) {
     cout << x.what() << endl;
   }
