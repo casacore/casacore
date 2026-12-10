@@ -1,9 +1,11 @@
 #ifndef DYSCO_DICTIONARY_H_
 #define DYSCO_DICTIONARY_H_
 
+#include <algorithm>
 #include <bit>
 #include <cassert>
 #include <cstddef>
+#include <limits>
 
 #include "uvector.h"
 
@@ -18,16 +20,20 @@ class Dictionary {
 
   Dictionary() = default;
 
-  explicit Dictionary(size_t size) : _values(size) {}
+  explicit Dictionary(size_t size) : search_step_(std::bit_floor(size)), values_(size) {}
 
-  void reserve(size_t size) { _values.reserve(size); }
+  void reserve(size_t size) { values_.reserve(size); }
 
-  void resize(size_t size) { _values.resize(size); }
+  void resize(size_t size) {
+    values_.resize(size);
+    search_step_ = std::bit_floor(size);
+  }
 
   /**
    * Returns an iterator pointing to the first element in the dictionary
    * that is not less than (i.e. greater or equal to) value. This method assumes
-   * the dictionary is sorted.
+   * the dictionary is sorted, has at least size of 2 and has only unique
+   * values.
    */
   inline const_iterator lower_bound(value_t val) const {
     return lower_bound_branchless_two_minimum(val);
@@ -35,65 +41,45 @@ class Dictionary {
 
   /**
    * Like lower_bound_branchless, but with the loop unrolled once because
-   * we know the dictionary's size is always at least of size 2.
+   * we know the dictionary's size is always at least of size 2, and one
+   * more optimization.
+   *
+   * This is currently (2026) the fastest implementation, and is
+   * about two times faster than lower_bound_two_minimum.
    */
   const_iterator lower_bound_branchless_two_minimum(value_t val) const {
-    assert(_values.size() >= 2);
+    assert(values_.size() >= 2);
 
-    const value_t* base = _values.data();
-    const size_t n = _values.size();
-
-    // Largest power of two <= n
-    size_t step = BitFloor(n);
-    const value_t* it = base;
-
-    // This is the loop below unrolled once
-    const size_t idx = std::min(step, n - 1);
-    const value_t* probe = it + idx;
-    if (probe < base + n && *probe < val) it = probe;
-    step >>= 1;
+    const size_t n = values_.size();
+    size_t step = search_step_;
+    size_t pos = static_cast<size_t>(-1);
 
     while (step != 0) {
-      const size_t idx = std::min(step, n - 1);
-      const value_t* probe = it + idx;
-
-      // Branchless: compiler should emit cmov
-      if (probe < base + n && *probe < val) it = probe;
-
+      const size_t probe = pos + step;
+      if (probe < n && values_[probe] < val) pos = probe;
       step >>= 1;
     }
 
-    // Final correction: ensure we return first >= val
-    return (it < base + n && *it < val) ? it + 1 : it;
+    return begin() + (pos + 1);
   }
 
   /**
    * Branchless version of lower_bound. Dictionary may not be empty.
-   * This is currently (2026) the fastest implementation, and is
-   * about two times faster than lower_bound_two_minimum.
    */
   const_iterator lower_bound_branchless(value_t val) const {
     assert(!empty());
 
-    const value_t* base = _values.data();
-    const size_t n = _values.size();
-
-    // Largest power of two <= n
-    size_t step = BitFloor(n);
-    const value_t* it = base;
+    const size_t n = values_.size();
+    size_t step = std::bit_floor(n);
+    size_t pos = 0;
 
     while (step != 0) {
-      const size_t idx = std::min(step, n - 1);
-      const value_t* probe = it + idx;
-
-      // Branchless: compiler should emit cmov
-      if (probe < base + n && *probe < val) it = probe;
-
+      const size_t probe = pos + step;
+      if (probe < n && values_[probe] < val) pos = probe;
       step >>= 1;
     }
 
-    // Final correction: ensure we return first >= val
-    return (it < base + n && *it < val) ? it + 1 : it;
+    return begin() + pos + (values_[pos] < val);
   }
 
   /**
@@ -105,21 +91,21 @@ class Dictionary {
    * improvement.
    */
   const_iterator lower_bound_two_minimum(value_t val) const {
-    assert(_values.size() >= 2);
-    size_t p = 0, q = _values.size();
+    assert(values_.size() >= 2);
+    size_t p = 0, q = values_.size();
     const size_t m = (p + q) / 2;
-    if (_values[m] <= val)
+    if (values_[m] <= val)
       p = m;
     else
       q = m;
     while (p + 1 != q) {
       const size_t l = (p + q) / 2;
-      if (_values[l] <= val)
+      if (values_[l] <= val)
         p = l;
       else
         q = l;
     }
-    return (_values[p] < val) ? (&_values[q]) : (&_values[p]);
+    return (values_[p] < val) ? (values_.begin() + q) : (values_.begin() + p);
   }
 
   /**
@@ -134,15 +120,15 @@ class Dictionary {
    */
   const_iterator lower_bound_one_minimum(value_t val) const {
     assert(!empty());
-    size_t p = 0, q = _values.size();
+    size_t p = 0, q = values_.size();
     while (p + 1 != q) {
       size_t m = (p + q) / 2;
-      if (_values[m] <= val)
+      if (values_[m] <= val)
         p = m;
       else
         q = m;
     }
-    return (_values[p] < val) ? (&_values[q]) : (&_values[p]);
+    return (values_[p] < val) ? (values_.data() + q) : (values_.data() + p);
   }
 
   /**
@@ -153,7 +139,7 @@ class Dictionary {
    */
   const_iterator lower_bound_slow(value_t val) const {
     assert(!empty());
-    const value_t *p = _values.data(), *q = p + _values.size();
+    const value_t *p = values_.data(), *q = p + values_.size();
     while (p + 1 != q) {
       // This is a bit inefficient, but (p + q)/2 was not allowed, because
       // operator+(ptr,ptr) is not allowed.
@@ -167,34 +153,39 @@ class Dictionary {
   }
 
   symbol_t symbol(const_iterator iter) const {
-    assert(iter > begin());
-    return (iter - begin());
+    assert(values_.size() <= std::numeric_limits<symbol_t>::max());
+    assert(iter >= begin());
+    assert(iter < end());
+    return static_cast<symbol_t>(iter - begin());
   }
 
   symbol_t largest_symbol() const {
+    assert(values_.size() <= std::numeric_limits<symbol_t>::max());
     assert(!empty());
-    return _values.size() - 1;
+    return static_cast<symbol_t>(end() - begin() - 1);
   }
 
-  iterator begin() { return _values.data(); }
-  const_iterator begin() const { return _values.data(); }
-  iterator end() { return _values.data() + _values.size(); }
-  const_iterator end() const { return _values.data() + _values.size(); }
+  iterator begin() { return values_.data(); }
+  const_iterator begin() const { return values_.data(); }
+  iterator end() { return values_.data() + values_.size(); }
+  const_iterator end() const { return values_.data() + values_.size(); }
   value_t value(const_iterator iter) const { return *iter; }
-  value_t value(symbol_t sym) const { return _values[sym]; }
-  bool empty() const { return _values.empty(); }
-  size_t size() const { return _values.size(); }
+  value_t value(symbol_t sym) const { return values_[sym]; }
+  bool empty() const { return values_.empty(); }
+  size_t size() const { return values_.size(); }
 
-  value_t largest_value() const { return _values.back(); }
-  value_t smallest_value() const { return _values.front(); }
+  value_t largest_value() const {
+    assert(!empty());
+    return values_.back();
+  }
+  value_t smallest_value() const {
+    assert(!empty());
+    return values_.front();
+  }
 
  private:
-  static size_t BitFloor(size_t n) {
-    // Calculate largest power of two <= n
-    return std::bit_floor(n);
-  }
-
-  aocommon::UVector<value_t> _values;
+  size_t search_step_;
+  aocommon::UVector<value_t> values_;
 };
 
 }  // namespace dyscostman
