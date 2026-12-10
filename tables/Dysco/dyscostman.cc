@@ -6,6 +6,8 @@
 
 #include "header.h"
 
+#include <algorithm>
+
 void register_dyscostman() { dyscostman::DyscoStMan::registerClass(); }
 
 namespace dyscostman {
@@ -103,7 +105,23 @@ void DyscoStMan::setFromSpec(const casacore::Record &spec) {
   }
 }
 
+void DyscoStMan::initializeRowsPerBlockFromBufferedRows() {
+  if (areOffsetsInitialized() || !_fStream) return;
+  size_t rowsPerBlock = 0, maxAntennaIndex = 0;
+  for (std::unique_ptr<DyscoStManColumn> &col : _columns) {
+    size_t nRows, colMaxAntennaIndex;
+    col->GetBufferedRowInfo(nRows, colMaxAntennaIndex);
+    if (nRows != 0) {
+      rowsPerBlock = std::max(rowsPerBlock, nRows);
+      maxAntennaIndex = std::max(maxAntennaIndex, colMaxAntennaIndex);
+    }
+  }
+  // The buffered rows form the first (and only) time block.
+  if (rowsPerBlock != 0) initializeRowsPerBlock(rowsPerBlock, maxAntennaIndex + 1, true);
+}
+
 void DyscoStMan::makeEmpty() {
+  initializeRowsPerBlockFromBufferedRows();
   for (std::unique_ptr<DyscoStManColumn> &col : _columns) {
     col->shutdown();
   }

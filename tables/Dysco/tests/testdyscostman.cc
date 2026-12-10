@@ -27,7 +27,7 @@ casacore::Record GetDyscoSpec() {
 }
 
 struct TestTableFixture {
-  explicit TestTableFixture(size_t nAnt) {
+  explicit TestTableFixture(size_t nAnt, size_t nTimesteps = 2, bool readBeforeClose = false) {
     casacore::TableDesc tableDesc;
     IPosition shape(2, 1, 1);
     casacore::ArrayColumnDesc<casacore::Complex> columnDesc("DATA", "", "DyscoStMan", "", shape);
@@ -51,7 +51,7 @@ struct TestTableFixture {
 
     size_t a1 = 0, a2 = 1;
     double time = 10.0;
-    const size_t nRow = 2 * nAnt * (nAnt - 1) / 2;
+    const size_t nRow = nTimesteps * nAnt * (nAnt - 1) / 2;
     newTable.addRow(nRow);
     casacore::ScalarColumn<int> a1Col(newTable, "ANTENNA1"), a2Col(newTable, "ANTENNA2"),
         fieldCol(newTable, "FIELD_ID"), dataDescIdCol(newTable, "DATA_DESC_ID");
@@ -79,6 +79,11 @@ struct TestTableFixture {
       casacore::Array<casacore::Complex> arr(shape);
       *arr.cbegin() = i;
       dataCol.put(i, arr);
+    }
+    if (readBeforeClose) {
+      for (size_t i = 0; i != nRow; ++i) {
+        BOOST_CHECK_CLOSE_FRACTION((*dataCol(i).cbegin()).real(), float(i), 1e-4);
+      }
     }
   }
   ~TestTableFixture() { boost::filesystem::remove_all("TestTable"); }
@@ -129,6 +134,34 @@ BOOST_AUTO_TEST_CASE(maketable) {
   size_t nAnt = 3;
   TestTableFixture fixture(nAnt);
 
+  casacore::Table table("TestTable");
+  casacore::ArrayColumn<casacore::Complex> dataCol(table, "DATA");
+  for (size_t i = 0; i != table.nrow(); ++i) {
+    BOOST_CHECK_CLOSE_FRACTION((*dataCol(i).cbegin()).real(), float(i), 1e-4);
+  }
+}
+
+BOOST_AUTO_TEST_CASE(single_timestep) {
+  // A measurement set with only one timestep never triggers the detection of
+  // the time block size during writing, so it has to be determined when the
+  // storage manager is closed.
+  const size_t nAnt = 4;
+  TestTableFixture fixture(nAnt, 1);
+
+  casacore::Table table("TestTable");
+  BOOST_REQUIRE_EQUAL(table.nrow(), nAnt * (nAnt - 1) / 2);
+  casacore::ArrayColumn<casacore::Complex> dataCol(table, "DATA");
+  for (size_t i = 0; i != table.nrow(); ++i) {
+    // 10-bit compression is quite lossy, hence the larger tolerance.
+    BOOST_CHECK_CLOSE_FRACTION((*dataCol(i).cbegin()).real(), float(i), 1e-2);
+  }
+}
+
+BOOST_AUTO_TEST_CASE(single_timestep_read_before_close) {
+  // Rows of the first time block should be readable in the same session that
+  // wrote them, i.e. before the block size is known.
+  const size_t nAnt = 3;
+  TestTableFixture fixture(nAnt, 1, true);
   casacore::Table table("TestTable");
   casacore::ArrayColumn<casacore::Complex> dataCol(table, "DATA");
   for (size_t i = 0; i != table.nrow(); ++i) {

@@ -310,6 +310,14 @@ class DyscoStMan : public casacore::DataManager {
 
   void makeEmpty();
 
+  /**
+   * If the number of rows per block is not yet known but rows have been
+   * written, determine it from the rows buffered by the columns. This happens
+   * when the table is closed before a second time block was written, which
+   * is always the case for a measurement set with a single timestep.
+   */
+  void initializeRowsPerBlockFromBufferedRows();
+
   void setFromSpec(const casacore::Record &spec);
 
   size_t getFileOffset(size_t blockIndex) const { return _blockSize * blockIndex + _headerSize; }
