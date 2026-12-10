@@ -34,7 +34,6 @@
 
 namespace casacore {
 
-
 // This class defines the enum of supported statistics types in the statistics
 // framework.
 

@@ -31,7 +31,6 @@
 #include <casacore/casa/IO/FileLocker.h>
 #include <casacore/casa/OS/Time.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <sys/types.h>
 
 #include <string>
@@ -313,11 +312,11 @@ class LockFile {
   FileLocker itsLocker;
   FileLocker itsUseLocker;
   std::shared_ptr<FiledesIO> itsFileIO;
-  bool itsWritable;    // # lock file is writable?
-  bool itsAddToList;   // # Should acquire add to request list?
-  double itsInterval;  // # interval between inspections
-  Time itsLastTime;    // # time of last inspection
-  std::string itsName;      // # Name of lock file
+  bool itsWritable;     // # lock file is writable?
+  bool itsAddToList;    // # Should acquire add to request list?
+  double itsInterval;   // # interval between inspections
+  Time itsLastTime;     // # time of last inspection
+  std::string itsName;  // # Name of lock file
   unsigned int itsPid;
   unsigned int itsHostId;
   Block<int> itsReqId;  // # Id's of processes requesting lock

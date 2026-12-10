@@ -31,7 +31,6 @@
 #include <casacore/casa/Arrays/ArrayPosIter.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
 #include <cassert>
@@ -298,7 +297,8 @@ void StIndArray::putArrayV(StManArrayFile& ios, const ArrayBase& arr, DataType d
               static_cast<const DComplex*>(value));
       break;
     case TpString:
-      ios.put(fileOffset_p + arrOffset_p, 0, shape_p.product(), static_cast<const std::string*>(value));
+      ios.put(fileOffset_p + arrOffset_p, 0, shape_p.product(),
+              static_cast<const std::string*>(value));
       break;
     default:
       arr.freeVStorage(value, deleteIt);

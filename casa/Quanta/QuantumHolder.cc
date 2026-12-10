@@ -31,7 +31,6 @@
 #include <casacore/casa/Containers/RecordInterface.h>
 #include <casacore/casa/Containers/RecordFieldId.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/IO/ArrayIO.h>
@@ -443,7 +442,7 @@ const Quantum<Array<DComplex>> &QuantumHolder::asQuantumArrayDComplex() {
 
 bool QuantumHolder::fromRecord(std::string &error, const RecordInterface &in) {
   std::string un;
-  if (in.isDefined(std::string("value")) && in.isDefined(std::string("unit")) &&
+  if (in.isDefined("value") && in.isDefined("unit") &&
       in.type(in.idToNumber(RecordFieldId("unit"))) == TpString) {
     std::string un;
     in.get(RecordFieldId("unit"), un);
@@ -512,15 +511,15 @@ bool QuantumHolder::fromRecord(std::string &error, const RecordInterface &in) {
         break;
     }
   }
-  error += std::string("Illegal Quantum record in QuantumHolder::fromRecord\n");
+  error += "Illegal Quantum record in QuantumHolder::fromRecord\n";
   return false;
 }
 
 bool QuantumHolder::fromString(std::string &error, const std::string &in) {
   Quantum<double> res;
   if (!Quantum<double>::read(res, in)) {
-    error += std::string("in QuantumHolder::fromString with input string \"") + in +
-             std::string("\": Illegal input units or format\n");
+    error += "in QuantumHolder::fromString with input string \"" + in +
+             "\": Illegal input units or format\n";
     return false;
   }
   hold_p.reset(new Quantum<double>(res));
@@ -578,7 +577,7 @@ bool QuantumHolder::toRecord(std::string &error, RecordInterface &out) const {
     out.define(RecordFieldId("unit"), hold_p->getFullUnit().getName());
     return true;
   }
-  error += std::string("No Quantum specified in QuantumHolder::toRecord\n");
+  error += "No Quantum specified in QuantumHolder::toRecord\n";
   return false;
 }
 

@@ -27,7 +27,6 @@
 #define CASA_LOGORIGIN_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/System/ObjectID.h>
 #include <casacore/casa/iosfwd.h>
 
@@ -106,7 +105,8 @@ class LogOrigin {
   // class member function. Normally <src>where</src> is provided using
   // the <src>WHERE</src> macro.
   LogOrigin(const std::string &className, const std::string &memberFuncName);
-  LogOrigin(const std::string &className, const std::string &memberFuncName, const SourceLocation &where);
+  LogOrigin(const std::string &className, const std::string &memberFuncName,
+            const SourceLocation &where);
 
   // Use this constructor if the log message origination is from a
   // distributed object (don't worry if you don't know what this

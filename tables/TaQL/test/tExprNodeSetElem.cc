@@ -112,8 +112,8 @@ void checkMatchDate(const TableExprNodeSetElem& tset, MVTime val, bool result) {
 
 bool testAttr(const TableExprNodeSetElem& elem, TableExprNodeRep::NodeDataType dt, bool hasStart,
               bool hasEnd, bool hasIncrement, bool isDiscrete, bool isSingle,
-              const std::string& unit = std::string(), bool isLeftClosed = false, bool isRightClosed = false,
-              bool isMidWidth = false) {
+              const std::string& unit = std::string(), bool isLeftClosed = false,
+              bool isRightClosed = false, bool isMidWidth = false) {
   bool res =
       (elem.getElem()->dataType() == dt && bool(elem.getElem()->start()) == hasStart &&
        bool(elem.getElem()->end()) == hasEnd && bool(elem.getElem()->increment()) == hasIncrement &&

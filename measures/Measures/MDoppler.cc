@@ -87,7 +87,8 @@ MDoppler::Types MDoppler::castType(unsigned int tp) {
 }
 
 const std::string &MDoppler::showType(MDoppler::Types tp) {
-  static const std::string tname[MDoppler::N_Types] = {"RADIO", "OPTICAL", "RATIO", "TRUE", "GAMMA"};
+  static const std::string tname[MDoppler::N_Types] = {"RADIO", "OPTICAL", "RATIO", "TRUE",
+                                                       "GAMMA"};
 
   MDoppler::checkMyTypes();
   return tname[tp];
@@ -101,7 +102,7 @@ const std::string *MDoppler::allMyTypes(int &nall, int &nextra, const unsigned i
   static const int N_name = 8;
   static const int N_extra = 0;
   static const std::string tname[N_name] = {"RADIO", "Z",       "RATIO", "BETA",
-                                       "GAMMA", "OPTICAL", "TRUE",  "RELATIVISTIC"};
+                                            "GAMMA", "OPTICAL", "TRUE",  "RELATIVISTIC"};
 
   static const unsigned int oname[N_name] = {MDoppler::RADIO, MDoppler::Z,     MDoppler::RATIO,
                                              MDoppler::BETA,  MDoppler::GAMMA, MDoppler::Z,
@@ -181,7 +182,9 @@ bool MDoppler::setRefString(const std::string &in) {
   return false;
 }
 
-const std::string &MDoppler::getDefaultType() const { return MDoppler::showType(MDoppler::DEFAULT); }
+const std::string &MDoppler::getDefaultType() const {
+  return MDoppler::showType(MDoppler::DEFAULT);
+}
 
 std::string MDoppler::getRefString() const { return MDoppler::showType(ref.getType()); }
 

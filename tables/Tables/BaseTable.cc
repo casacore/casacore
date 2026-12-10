@@ -25,6 +25,7 @@
 
 #include <thread>
 #include <utility>
+#include <ostream>
 #include <string>
 
 #include <casacore/casa/aips.h>
@@ -49,7 +50,7 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Containers/ValueHolder.h>
 #include <casacore/casa/Utilities/Sort.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Utilities/GenSort.h>
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/OS/File.h>
@@ -923,7 +924,8 @@ const TableDesc& BaseTable::makeEmptyTableDesc() const {
   return *tdescPtr_p;
 }
 
-bool BaseTable::checkRemoveColumn(const Vector<std::string>& columnNames, bool throwException) const {
+bool BaseTable::checkRemoveColumn(const Vector<std::string>& columnNames,
+                                  bool throwException) const {
   for (unsigned int i = 0; i < columnNames.nelements(); i++) {
     // Check if the column exists.
     if (!tdescPtr_p->isColumn(columnNames(i))) {
@@ -951,8 +953,7 @@ bool BaseTable::checkRemoveColumn(const Vector<std::string>& columnNames, bool t
 
 void BaseTable::checkRowNumberThrow(rownr_t rownr) const {
   throw(TableError("TableColumn: row number " + std::to_string(rownr) + " exceeds #rows " +
-                   std::to_string(nrrow_p + nrrowToAdd_p) + " in table " +
-                   std::string(tableName())));
+                   std::to_string(nrrow_p + nrrowToAdd_p) + " in table " + tableName()));
 }
 
 void BaseTable::showStructure(ostream& os, bool showDataMans, bool showColumns, bool showSubTables,
@@ -1066,7 +1067,8 @@ void BaseTable::showStructure(ostream& os, bool showDataMans, bool showColumns, 
 void BaseTable::showStructureExtra(ostream&) const {}
 
 void BaseTable::showColumnInfo(ostream& os, const TableDesc& tdesc, unsigned int maxl,
-                               const Array<std::string>& columnNames, bool sort, bool cOrder) const {
+                               const Array<std::string>& columnNames, bool sort,
+                               bool cOrder) const {
   Vector<std::string> columns(columnNames);
   if (sort) {
     GenSort<std::string>::sort(columns);

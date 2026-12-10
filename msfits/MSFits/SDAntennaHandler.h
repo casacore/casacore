@@ -28,7 +28,7 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Containers/RecordField.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/measures/Measures/MPosition.h>
 #include <casacore/casa/Arrays/Array.h>
 

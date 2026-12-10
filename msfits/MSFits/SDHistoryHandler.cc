@@ -34,7 +34,7 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/fits/FITS/FITSDateUtil.h>
 #include <casacore/measures/Measures/MEpoch.h>
 #include <casacore/casa/Quanta/MVTime.h>

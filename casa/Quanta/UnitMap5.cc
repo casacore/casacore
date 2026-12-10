@@ -60,10 +60,10 @@ void UnitMap::initUMCust1(UMaps& maps) {
       "\"_2", UnitName("\"_2", UnitVal(C::square_arcsec, "sr", &maps), "square arcsec")));
   mapCust.insert(
       map<std::string, UnitName>::value_type(":", UnitName(":", UnitVal(1., "h", &maps), "hour")));
-  mapCust.insert(
-      map<std::string, UnitName>::value_type("::", UnitName("::", UnitVal(1., "min", &maps), "minute")));
-  mapCust.insert(
-      map<std::string, UnitName>::value_type(":::", UnitName(":::", UnitVal(1., "s", &maps), "second")));
+  mapCust.insert(map<std::string, UnitName>::value_type(
+      "::", UnitName("::", UnitVal(1., "min", &maps), "minute")));
+  mapCust.insert(map<std::string, UnitName>::value_type(
+      ":::", UnitName(":::", UnitVal(1., "s", &maps), "second")));
   mapCust.insert(map<std::string, UnitName>::value_type(
       "FU", UnitName("FU", UnitVal(1., "Jy", &maps), "flux unit")));
   mapCust.insert(map<std::string, UnitName>::value_type(

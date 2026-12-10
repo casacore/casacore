@@ -88,7 +88,8 @@ class MSFreqOffset : public MSFreqOffsetEnums, public MSTable<MSFreqOffsetEnums>
   // </thrown>
   // <group name=tableLikeConstructors>
   MSFreqOffset(const std::string &tableName, TableOption = Table::Old);
-  MSFreqOffset(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
+  MSFreqOffset(const std::string &tableName, const std::string &tableDescName,
+               TableOption = Table::Old);
   MSFreqOffset(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSFreqOffset(const Table &table);
   MSFreqOffset(const MSFreqOffset &other);

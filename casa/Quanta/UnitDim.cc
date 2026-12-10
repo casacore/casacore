@@ -24,10 +24,9 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 // # Includes
-
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/UnitDim.h>
 
+#include <ostream>
 #include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -120,14 +119,14 @@ bool UnitDim::operator!=(const UnitDim &other) const {
 
 const std::string &UnitDim::dimName(unsigned int which) {
   static const std::string Nlist[UnitDim::Dnumber] = {"m",  "kg",  "s",   "A",  "K",
-                                                 "cd", "mol", "rad", "sr", "_"};
+                                                      "cd", "mol", "rad", "sr", "_"};
   return Nlist[which];
 }
 
 const std::string &UnitDim::dimFull(unsigned int which) {
-  static const std::string Flist[UnitDim::Dnumber] = {"metre",     "kilogram",     "second", "ampere",
-                                                 "kelvin",    "candela",      "mole",   "radian",
-                                                 "steradian", "undimensioned"};
+  static const std::string Flist[UnitDim::Dnumber] = {
+      "metre",   "kilogram", "second", "ampere",    "kelvin",
+      "candela", "mole",     "radian", "steradian", "undimensioned"};
   return Flist[which];
 }
 

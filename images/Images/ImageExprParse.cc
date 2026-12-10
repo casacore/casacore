@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/images/Images/ImageExprParse.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/images/Images/ImageExprGram.h>
 #include <casacore/images/Images/PagedImage.h>
 #include <casacore/images/Images/ImageOpener.h>
@@ -71,7 +72,7 @@ static std::shared_ptr<HDF5File> theLastHDF5;
 #define SAVE_GLOBALS                                                \
   const Block<LatticeExprNode>* savTempLattices = theTempLattices;  \
   const Block<const ImageRegion*>* savTempRegions = theTempRegions; \
-  std::string savDirName = theDirName;                                   \
+  std::string savDirName = theDirName;                              \
   Block<void*> savNodes = theNodes;                                 \
   Block<bool> savNodesType = theNodesType;                          \
   unsigned int savNrNodes = theNrNodes;                             \
@@ -754,7 +755,8 @@ bool ImageExprParse::tryLatticeNode(LatticeExprNode& node, const std::string& na
   return true;
 }
 
-LatticeExprNode ImageExprParse::makeImageNode(const std::string& name, const std::string& mask) const {
+LatticeExprNode ImageExprParse::makeImageNode(const std::string& name,
+                                              const std::string& mask) const {
   // Look if we need a mask for the image.
   // By default we do need one.
   MaskSpecifier spec(true);

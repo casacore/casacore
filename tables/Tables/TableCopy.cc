@@ -37,7 +37,6 @@
 #include <casacore/casa/Utilities/LinearSearch.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/OS/Path.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -119,7 +118,8 @@ void TableCopy::copyInfo(Table& out, const Table& in) {
   out.flushTableInfo();
 }
 
-void TableCopy::copySubTables(Table& out, const Table& in, bool noRows, const Block<std::string>& omit) {
+void TableCopy::copySubTables(Table& out, const Table& in, bool noRows,
+                              const Block<std::string>& omit) {
   copySubTables(out.rwKeywordSet(), in.keywordSet(), out.tableName(), out.tableType(), in, noRows,
                 omit);
   const TableDesc& outDesc = out.tableDesc();

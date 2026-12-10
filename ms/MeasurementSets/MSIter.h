@@ -35,7 +35,6 @@
 #include <casacore/measures/Measures/MPosition.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
 #include <casacore/casa/Utilities/Compare.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/scimath/Mathematics/SquareMatrix.h>
 #include <casacore/scimath/Mathematics/RigidVector.h>
 
@@ -400,7 +399,8 @@ class MSIter {
   // handle the construction details
   void construct(const Block<int>& sortColumns, bool addDefaultSortColumns);
   // handle the construction details using explicit comparison functions
-  void construct(const std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>>& sortColumns);
+  void construct(
+      const std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>>& sortColumns);
   // advance the iteration
   void advance();
   // set the iteration state
@@ -477,7 +477,7 @@ class MSIter {
   mutable Vector<SquareMatrix<Complex, 2>> CJonesFeed0_p;  // a temporary reference
                                                            // similar to receptorAngle_p
   mutable Matrix<SquareMatrix<Complex, 2>> CJones_p;
-  Vector<std::string> antennaMounts_p;                      // a string mount identifier for each
+  Vector<std::string> antennaMounts_p;                 // a string mount identifier for each
                                                        // antenna (e.g. EQUATORIAL, ALT-AZ,...)
   mutable Cube<RigidVector<double, 2>> beamOffsets_p;  // angular offsets (two values for
                                                        // each element of the cube in radians)

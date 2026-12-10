@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 #include <casacore/ms/MSSel/MSSelectionKeywords.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <map>

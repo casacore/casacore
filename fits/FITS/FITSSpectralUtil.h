@@ -171,7 +171,8 @@ class FITSSpectralUtil {
   //  <li> The tag is empty and velref is < 0 (no velref was supplied).
   // </ul>
   // The default value (set when the return value is false) is TOPO.
-  static bool frameFromTag(MFrequency::Types &referenceFrame, const std::string &tag, int velref = -1);
+  static bool frameFromTag(MFrequency::Types &referenceFrame, const std::string &tag,
+                           int velref = -1);
 
   // Construct a reference frame tag from the given referenceFrame
   // An appropriate velref value is also constructed (this may need

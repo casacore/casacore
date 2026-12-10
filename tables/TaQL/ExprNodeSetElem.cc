@@ -104,7 +104,8 @@ void TableExprNodeSetElemBase::fillVector(Vector<double>&, int64_t&, const Table
 void TableExprNodeSetElemBase::fillVector(Vector<DComplex>&, int64_t&, const TableExprId&) const {
   throw TableInvExpr("TableExprNodeSetElem::fillVector<DComplex>");
 }
-void TableExprNodeSetElemBase::fillVector(Vector<std::string>&, int64_t&, const TableExprId&) const {
+void TableExprNodeSetElemBase::fillVector(Vector<std::string>&, int64_t&,
+                                          const TableExprId&) const {
   throw TableInvExpr("TableExprNodeSetElem::fillVector<String>");
 }
 void TableExprNodeSetElemBase::fillVector(Vector<MVTime>&, int64_t&, const TableExprId&) const {
@@ -124,7 +125,8 @@ void TableExprNodeSetElemBase::matchDComplex(bool*, const DComplex*, size_t,
                                              const TableExprId&) const {
   throw TableInvExpr("TableExprNodeSetElem::matchDComplex");
 }
-void TableExprNodeSetElemBase::matchString(bool*, const std::string*, size_t, const TableExprId&) const {
+void TableExprNodeSetElemBase::matchString(bool*, const std::string*, size_t,
+                                           const TableExprId&) const {
   throw TableInvExpr("TableExprNodeSetElem::matchString");
 }
 void TableExprNodeSetElemBase::matchDate(bool*, const MVTime*, size_t, const TableExprId&) const {

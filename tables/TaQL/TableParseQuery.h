@@ -38,7 +38,6 @@
 #include <casacore/tables/TaQL/ExprNode.h>
 #include <casacore/tables/TaQL/ExprGroup.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Sort.h>
 #include <casacore/casa/Containers/Block.h>
 #include <vector>
@@ -174,8 +173,8 @@ class TableParseQuery {
                     const std::vector<TableParseQuery*>& stack);
 
   // Keep the column specification in a create table command.
-  void handleColSpec(const std::string& columnName, const std::string& likeColName, const std::string& dataType,
-                     const Record& spec, bool isCOrder = false);
+  void handleColSpec(const std::string& columnName, const std::string& likeColName,
+                     const std::string& dataType, const Record& spec, bool isCOrder = false);
 
   // Reopen the table (for update) used in the ALTER TABLE command.
   void handleAltTab();
@@ -242,11 +241,13 @@ class TableParseQuery {
                                    const TaQLStyle&);
 
   // Handle a function.
-  TableExprNode handleFunc(const std::string& name, const TableExprNodeSet& arguments, const TaQLStyle&);
+  TableExprNode handleFunc(const std::string& name, const TableExprNodeSet& arguments,
+                           const TaQLStyle&);
 
   // Add a column to the list of column names.
-  void handleColumn(int type, const std::string& name, const TableExprNode& expr, const std::string& newName,
-                    const std::string& nameMask, const std::string& newDtype);
+  void handleColumn(int type, const std::string& name, const TableExprNode& expr,
+                    const std::string& newName, const std::string& nameMask,
+                    const std::string& newDtype);
 
   // Finish the addition of columns to the list of column names.
   void handleColumnFinish(bool distinct);

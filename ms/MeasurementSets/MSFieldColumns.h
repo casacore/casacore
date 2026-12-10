@@ -39,7 +39,6 @@
 #include <casacore/measures/TableMeasures/ScalarQuantColumn.h>
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <map>
 #include <string>
 

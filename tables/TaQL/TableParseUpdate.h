@@ -29,7 +29,6 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/tables/TaQL/ExprNode.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -66,8 +65,8 @@ class TableParseUpdate {
 
   // Construct from a column name and expression.
   // By default it checks if no aggregate functions are used.
-  TableParseUpdate(const std::string& columnName, const std::string& columnNameMask, const TableExprNode&,
-                   bool checkAggr = true);
+  TableParseUpdate(const std::string& columnName, const std::string& columnNameMask,
+                   const TableExprNode&, bool checkAggr = true);
 
   // Construct from a column name, subscripts or mask, and expression.
   // It checks if no aggregate functions are used.

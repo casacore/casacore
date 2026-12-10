@@ -1017,7 +1017,8 @@ TableExprNode TableExprNode::newColumnNode(const TableExprInfo& tableInfo, const
 
 // Find the last TableRecord of the field names of a keyword.
 TableRecord* TableExprNode::findLastKeyRec(const TableRecord& keyset,
-                                           const Vector<std::string>& fieldNames, std::string& fullName) {
+                                           const Vector<std::string>& fieldNames,
+                                           std::string& fullName) {
   const TableRecord* ksPtr = &keyset;
   // All field names, except last one, should be records.
   unsigned int last = fieldNames.size() - 1;

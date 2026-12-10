@@ -318,7 +318,8 @@ inline unsigned int RecordDesc::addField(const std::string& fieldName, const Rec
   return desc_p.rwRef().addRecord(fieldName, subDesc);
 }
 
-inline unsigned int RecordDesc::addTable(const std::string& fieldName, const std::string& tableDescName) {
+inline unsigned int RecordDesc::addTable(const std::string& fieldName,
+                                         const std::string& tableDescName) {
   return desc_p.rwRef().addTable(fieldName, tableDescName);
 }
 

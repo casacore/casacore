@@ -120,7 +120,7 @@ class AppInfo {
   //       directory with enough free space is found.
   // </thrown>
   static std::string workFileName(unsigned int minimumFreeSpaceInMB = 0,
-                             const std::string &filenamePrefix = "aipstmp_");
+                                  const std::string &filenamePrefix = "aipstmp_");
 
   // Return the local time zone offset in day fractions. This value has to be
   // added to UTC to get local time. Generally the OS supplied value will be

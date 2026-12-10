@@ -39,7 +39,6 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/measures/Measures/MFrequency.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <map>
 #include <string>
 

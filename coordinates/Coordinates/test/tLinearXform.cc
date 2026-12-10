@@ -293,7 +293,7 @@ int main() {
       std::string error;
       bool ok = lxf.forward(pixel, world, error);
       if (!ok) {
-        throw(AipsError(std::string("Forwards conversion failed because ") + error));
+        throw(AipsError("Forwards conversion failed because " + error));
       }
       for (unsigned int i = 0; i < crpix.nelements(); i++) {
         if (!near(pixel(i), (world(i) / cdelt(i)) + crpix(i), 1e-6)) {
@@ -306,7 +306,7 @@ int main() {
       world(2) = -10.2;
       ok = lxf.forward(pixel, world, error);
       if (!ok) {
-        throw(AipsError(std::string("Forwards conversion failed because ") + error));
+        throw(AipsError("Forwards conversion failed because " + error));
       }
       Vector<double> world2;
       ok = lxf.reverse(world2, pixel, error);

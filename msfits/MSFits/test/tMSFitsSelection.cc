@@ -25,7 +25,6 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/VectorIter.h>
 #include <casacore/casa/Arrays/VectorSTLIterator.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>

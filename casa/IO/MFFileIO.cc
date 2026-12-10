@@ -54,8 +54,8 @@ int64_t MFFileIO::read(int64_t size, void* buffer, bool throwException) {
   itsPosition += n;
   if (throwException && n < size) {
     throw AipsError("MFFileIO::read - incorrect number of bytes (" + std::to_string(n) +
-                    " out of " + std::to_string(size) + ") read for logical file " +
-                    std::string(itsName) + " in MultiFileBase " + std::string(itsFile->fileName()));
+                    " out of " + std::to_string(size) + ") read for logical file " + itsName +
+                    " in MultiFileBase " + itsFile->fileName());
   }
   return n;
 }

@@ -30,7 +30,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/TiledStMan.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

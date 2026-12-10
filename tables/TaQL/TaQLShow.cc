@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/tables/TaQL/TaQLShow.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/TaQL/ExprNode.h>
 #include <casacore/tables/TaQL/ExprNodeSet.h>
@@ -1139,7 +1140,7 @@ std::string TaQLShow::showCommand(const std::string& cmd) {
 }
 
 std::string TaQLShow::showFuncs(const std::string& type, const Vector<std::string>& parts,
-                           const TaQLStyle& style) {
+                                const TaQLStyle& style) {
   if (type.empty() || type == "all") {
     return getHelp(allFuncHelp);
   } else if (type == "math") {
@@ -1180,8 +1181,10 @@ std::string TaQLShow::showFuncs(const std::string& type, const Vector<std::strin
   }
 }
 
-void TaQLShow::showUnitKind(ostream& os, const UnitVal& kind, const map<std::string, UnitName>& units) {
-  for (map<std::string, UnitName>::const_iterator iter = units.begin(); iter != units.end(); ++iter) {
+void TaQLShow::showUnitKind(ostream& os, const UnitVal& kind,
+                            const map<std::string, UnitName>& units) {
+  for (map<std::string, UnitName>::const_iterator iter = units.begin(); iter != units.end();
+       ++iter) {
     if (Unit(iter->first).getValue() == kind) {
       os << "    " << iter->second << endl;
     }

@@ -28,7 +28,6 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/scimath/Functionals/FuncExprData.h>
 #include <casacore/casa/stdvector.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>

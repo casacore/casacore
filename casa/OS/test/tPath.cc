@@ -25,7 +25,6 @@
 
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/OS/EnvVar.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <boost/test/unit_test.hpp>

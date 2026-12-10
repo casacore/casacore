@@ -24,9 +24,11 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/Tables.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <stdexcept>
 #include <iostream>
 #include <string>
+#include <string_view>
 using namespace casacore;
 using namespace std;
 
@@ -122,12 +124,12 @@ void testCloneColumns() {
 int main(int argc, const char* argv[]) {
   Table::TableType ttyp = Table::Plain;
   if (argc > 1) {
-    if (std::string(argv[1]) == std::string("m")) {
+    if (std::string_view(argv[1]) == "m") {
       ttyp = Table::Memory;
     }
   }
   bool noRows = false;
-  if (argc > 2 && std::string(argv[2]) == std::string("n")) {
+  if (argc > 2 && std::string_view(argv[2]) == "n") {
     noRows = true;
   }
   try {

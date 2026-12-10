@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/lattices/LatticeMath/Fit2D.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/Vector.h>
@@ -264,24 +265,24 @@ void Fit2D::resetRange() { itsPixelRange.resize(0); }
 
 std::string Fit2D::type(Fit2D::Types type) {
   if (type == Fit2D::LEVEL) {
-    return std::string("Level");
+    return "Level";
   } else if (type == Fit2D::DISK) {
-    return std::string("Disk");
+    return "Disk";
   } else if (type == Fit2D::GAUSSIAN) {
-    return std::string("Gaussian");
+    return "Gaussian";
   }
-  return std::string("");
+  return "";
 }
 
 Fit2D::Types Fit2D::type(const std::string& type) {
   std::string t0 = type;
   std::string tmp = upcase(t0.substr(0, 1));
   Fit2D::Types tmp2;
-  if (tmp == std::string("L")) {
+  if (tmp == "L") {
     tmp2 = Fit2D::LEVEL;
-  } else if (tmp == std::string("D")) {
+  } else if (tmp == "D") {
     tmp2 = Fit2D::DISK;
-  } else if (tmp == std::string("G")) {
+  } else if (tmp == "G") {
     tmp2 = Fit2D::GAUSSIAN;
   } else {
     throw(AipsError("Fit2D::type - illegal model type"));
@@ -563,7 +564,7 @@ Fit2D::ErrorTypes Fit2D::fitData(const Vector<double>& values, const Matrix<doub
     itsSolution = itsFitter.fit(pos, values, weights);
     itsErrors = itsFitter.errors();
     if (!itsFitter.converged()) {
-      itsErrorMessage = std::string("The fit did not converge");
+      itsErrorMessage = "The fit did not converge";
       status = Fit2D::NOCONVERGE;
     }
     //

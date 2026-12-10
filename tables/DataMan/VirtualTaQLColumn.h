@@ -219,8 +219,8 @@ class VirtualTaQLColumn : public VirtualColumnEngine, public DataManagerColumn {
   bool itsIsConst;  // # Constant expression?
   bool itsTempWritable;
   std::string itsColumnName;
-  std::string itsExpr;          // # TaQL expression
-  std::string itsStyle;         // # TaQL style
+  std::string itsExpr;     // # TaQL expression
+  std::string itsStyle;    // # TaQL style
   TableExprNode* itsNode;  // # compiled TaQL expression
   IPosition itsShape;      // # The shape of the column.
   unsigned int itsMaxLen;  // # The maximum length of a 'fixed length' string.

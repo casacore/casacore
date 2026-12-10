@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/derivedmscal/DerivedMC/UDFMSCal.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSAntennaGram.h>
 #include <casacore/ms/MSSel/MSCorrGram.h>
 #include <casacore/ms/MSSel/MSTimeGram.h>
@@ -53,18 +54,19 @@ UDFMSCal::UDFMSCal(ColType type, int arg) : itsType(type), itsArg(arg) {
   }
 }
 
-UDFMSCal::UDFMSCal(const std::string& funcName) : itsType(GETVALUE), itsArg(0), itsFuncName(funcName) {}
+UDFMSCal::UDFMSCal(const std::string& funcName)
+    : itsType(GETVALUE), itsArg(0), itsFuncName(funcName) {}
 
-UDFMSCal::UDFMSCal(const std::string& funcName, const std::string& subtabName, const std::string& idcolName,
-                   int arg)
+UDFMSCal::UDFMSCal(const std::string& funcName, const std::string& subtabName,
+                   const std::string& idcolName, int arg)
     : itsType(GETVALUE),
       itsArg(arg),
       itsFuncName(funcName),
       itsSubTabName(subtabName),
       itsIdColName(idcolName) {}
 
-UDFMSCal::UDFMSCal(const std::string& funcName, const std::string& subtabName, const std::string& idcolName,
-                   const std::string& subcolName)
+UDFMSCal::UDFMSCal(const std::string& funcName, const std::string& subtabName,
+                   const std::string& idcolName, const std::string& subcolName)
     : itsType(GETVALUE),
       itsArg(0),
       itsFuncName(funcName),

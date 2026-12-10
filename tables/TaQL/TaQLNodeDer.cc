@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/tables/TaQL/TaQLNodeDer.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/TaQLNodeVisitor.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/IO/AipsIO.h>
@@ -448,7 +449,8 @@ TaQLNode TaQLBinaryNodeRep::restore(AipsIO& aio) {
 
 TaQLMultiNodeRep::TaQLMultiNodeRep(bool isSetOrArray)
     : TaQLNodeRep(TaQLNode_Multi), itsIsSetOrArray(isSetOrArray), itsSep(","), itsIncr(1) {}
-TaQLMultiNodeRep::TaQLMultiNodeRep(const std::string& prefix, const std::string& postfix, bool isSetOrArray)
+TaQLMultiNodeRep::TaQLMultiNodeRep(const std::string& prefix, const std::string& postfix,
+                                   bool isSetOrArray)
     : TaQLNodeRep(TaQLNode_Multi),
       itsIsSetOrArray(isSetOrArray),
       itsPrefix(prefix),
@@ -674,8 +676,8 @@ TaQLNode TaQLTableNodeRep::restore(AipsIO& aio) {
   return new TaQLTableNodeRep(TaQLNode::restoreNode(aio), alias);
 }
 
-TaQLColNodeRep::TaQLColNodeRep(const TaQLNode& expr, const std::string& name, const std::string& nameMask,
-                               const std::string& dtype)
+TaQLColNodeRep::TaQLColNodeRep(const TaQLNode& expr, const std::string& name,
+                               const std::string& nameMask, const std::string& dtype)
     : TaQLNodeRep(TaQLNode_Col),
       itsExpr(expr),
       itsName(name),

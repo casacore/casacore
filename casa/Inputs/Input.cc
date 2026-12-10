@@ -26,6 +26,7 @@
 //  Class Input: the user interface
 
 #include <casacore/casa/Inputs/Input.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/OS/EnvVar.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/Slice.h>
@@ -34,6 +35,7 @@
 #include <casacore/casa/iostream.h>
 
 #include <string>
+#include <string_view>
 
 #if defined(TESTBED)
 #define DEBUG 1
@@ -79,24 +81,26 @@ void Input::create(const std::string& key, const std::string& value, const std::
   createPar(0, key, value, help, "", "", "");
 }
 
-void Input::create(const std::string& key, const std::string& value, const std::string& help, const std::string& type) {
+void Input::create(const std::string& key, const std::string& value, const std::string& help,
+                   const std::string& type) {
   createPar(0, key, value, help, type, "", "");
 }
 
-void Input::create(const std::string& key, const std::string& value, const std::string& help, const std::string& type,
-                   const std::string& range) {
+void Input::create(const std::string& key, const std::string& value, const std::string& help,
+                   const std::string& type, const std::string& range) {
   createPar(0, key, value, help, type, range, "");
 }
 
-void Input::create(const std::string& key, const std::string& value, const std::string& help, const std::string& type,
-                   const std::string& range, const std::string& unit) {
+void Input::create(const std::string& key, const std::string& value, const std::string& help,
+                   const std::string& type, const std::string& range, const std::string& unit) {
   createPar(0, key, value, help, type, range, unit);
 }
 
 // CreatePar() is the workhorse function, it is a private member function
 
-void Input::createPar(int system, const std::string& key, const std::string& value, const std::string& help,
-                      const std::string& type, const std::string& range, const std::string& unit) {
+void Input::createPar(int system, const std::string& key, const std::string& value,
+                      const std::string& help, const std::string& type, const std::string& range,
+                      const std::string& unit) {
   if (is_closed) {
     std::string msg = "Input::createPar: " + key + ": Cannot create any more Parameters";
     throw(AipsError(msg));
@@ -296,7 +300,8 @@ int Input::getParam(const std::string& name) const {
 
 void Input::prompt(Param& x) const {
   if (x.getHelp().length() == 0) {
-    std::string msg = "Input::Prompt: keyword=" + x.getKey() + " doesn't have an associated help field.";
+    std::string msg =
+        "Input::Prompt: keyword=" + x.getKey() + " doesn't have an associated help field.";
     throw(AipsError(msg));
   }
   bool ok = false;
@@ -346,22 +351,23 @@ void Input::readArguments(int ac, char const* const* av) {
   }
   close();  // close creation
 
+  const std::string_view option = av[1] ? av[1] : "";
   // Show version on screen if -v or --version is given.
-  if (av[1] && (std::string(av[1]) == "-v" || std::string(av[1]) == "--version")) {
+  if (option == "-v" || option == "--version") {
     cerr << av[0] << "  version " << version_id << endl;
     exit(1);
   }
   // Show parameters on screen if -h or --help given.
-  if (av[1] && (std::string(av[1]) == "-h" || std::string(av[1]) == "--help")) {
+  if (option == "-h" || option == "--help") {
     cerr << av[0] << "  version " << version_id << endl;
     for (const auto& x : parList_p) {
       if (x.getIndex() > 0) {
         cerr << x.getKey() << ", " << x.getType() << ", ";
-        if (std::string(x.get()) != "") {
+        if (!x.get().empty()) {
           cerr << '(' << x.get() << ')';
         }
         cerr << endl;
-        if (std::string(x.getHelp()) != "") {
+        if (!x.getHelp().empty()) {
           cerr << "    " << x.getHelp() << endl;
         }
       }
@@ -417,9 +423,10 @@ Vector<bool> Input::makeMaskFromRanges(const std::string& ranges, unsigned int l
   for (unsigned int i = 0; i < expressions.nelements(); i++) {
     // Validate
     if (!std::regex_search(expressions[i], single) && !std::regex_search(expressions[i], range)) {
-      throw(AipsError(std::string("Input::makeMaskFromRanges - "
-                             "invalid range:") +
-                      expressions[i]));
+      throw(
+          AipsError("Input::makeMaskFromRanges - "
+                    "invalid range:" +
+                    expressions[i]));
     }
     int left, right;
     std::string::size_type inx = expressions[i].find('-');
@@ -434,9 +441,10 @@ Vector<bool> Input::makeMaskFromRanges(const std::string& ranges, unsigned int l
       right -= 1;
     }
     if (left + 1 > int(mask.nelements()) || right + 1 > int(mask.nelements()) || left > right) {
-      throw(AipsError(std::string("Input::makeMaskFromRanges - "
-                             "out of range or end<start ") +
-                      ranges));
+      throw(
+          AipsError("Input::makeMaskFromRanges - "
+                    "out of range or end<start " +
+                    ranges));
     }
     mask(Slice(int(left), int(right - left + 1))) = true;
   }

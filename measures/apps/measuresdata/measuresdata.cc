@@ -161,27 +161,27 @@ bool DE405(tableProperties &tprop, inputValues &inVal);
 // Inputs description
 struct inputValues {
   // Data derived from argv inputs
-  std::string appVersion;      // Program version
-  std::string type;            // Table type (e.g. TAI_UTC)
-  std::string dir;             // Table data base directory (e.g. /aips++/data)
-  std::string in;              // Input file name (e.g. ./tai.in)
-  bool refresh;           // Refresh, even if not necesaary for this file
-  bool renew;             // Force renew complete table, rather than an update
-  Block<int> derange;     // Range of DE table years.
-  std::string ofile;           // Name of output link file
-  unsigned int x__n;      // Current pointer in list of processes
-  bool x__rep;            // Repeating
-  bool x__fn;             // Should be a filename given
-  vector<double> x__val;  // Parameter values
+  std::string appVersion;  // Program version
+  std::string type;        // Table type (e.g. TAI_UTC)
+  std::string dir;         // Table data base directory (e.g. /aips++/data)
+  std::string in;          // Input file name (e.g. ./tai.in)
+  bool refresh;            // Refresh, even if not necesaary for this file
+  bool renew;              // Force renew complete table, rather than an update
+  Block<int> derange;      // Range of DE table years.
+  std::string ofile;       // Name of output link file
+  unsigned int x__n;       // Current pointer in list of processes
+  bool x__rep;             // Repeating
+  bool x__fn;              // Should be a filename given
+  vector<double> x__val;   // Parameter values
   // Derived data
-  bool testOnly;         // Test if to be updated/renewed
+  bool testOnly;              // Test if to be updated/renewed
   vector<std::string> types;  // List of all types to do (e.g. TAI_UTC IERSeop97)
   std::string intype;         // Given intype (e.g. al)
   std::string fulltype;       // Given proper input type (e.g. ALL)
-  double lastmjd;        // Current last mjd
-  bool noup;             // Skip update
-  bool forcedel;         // Force delete
-  bool end;              // End of cyle
+  double lastmjd;             // Current last mjd
+  bool noup;                  // Skip update
+  bool forcedel;              // Force delete
+  bool end;                   // End of cyle
 };
 
 // Default inputs
@@ -199,14 +199,14 @@ const inputValues defVal = {
     false,              // Should be a filename given
     vector<double>(),   // Parameter values
     // Derived
-    true,              // Test if to be updated/renewed
+    true,                   // Test if to be updated/renewed
     vector<std::string>(),  // All types to do
-    "",                // Given type in input
-    "",                // Full input type name
-    0.0,               // Current last mjd
-    false,             // Skip update
-    false,             // Force delete
-    true               // End of cycle
+    "",                     // Given type in input
+    "",                     // Full input type name
+    0.0,                    // Current last mjd
+    false,                  // Skip update
+    false,                  // Force delete
+    true                    // End of cycle
 };
 
 // Current inputs
@@ -231,14 +231,15 @@ struct formatDescr {
 
 // IERSpredict
 const std::string IERSpredictFormat = std::string("") + "i2 i2 i2 x f8 x a1 x f9 f9 x f9 f9 x2 " +
-                                 "a1 f10 f10 x f7 f7 x2 a1 x f9 f9 x f9 f9 X51";
+                                      "a1 f10 f10 x f7 f7 x2 a1 x f9 f9 x f9 f9 X51";
 
 // IERSpredict2000
 const std::string &IERSpredict2000Format = IERSpredictFormat;
 
 // IGRF
-const std::string IGRFFormat = std::string("") + "a1 i3 i3 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7" +
-                          " f7 f7 f7 f7 f7 f7 f7 f7 f7 f9 f10 f10 f9 f8";  // 24 coefficients and SV
+const std::string IGRFFormat =
+    std::string("") + "a1 i3 i3 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7" +
+    " f7 f7 f7 f7 f7 f7 f7 f7 f7 f9 f10 f10 f9 f8";  // 24 coefficients and SV
 
 //*************************************************************************//
 
@@ -252,10 +253,10 @@ struct columnDescr {
     CTAD,       // Double array
     N_ColTypes  // Number of types
   };
-  std::string colName;      // Name of column
-  std::string unit;         // Units in column
-  ColTypes colType;    // Column type
-  unsigned int colId;  // Number input column
+  std::string colName;  // Name of column
+  std::string unit;     // Units in column
+  ColTypes colType;     // Column type
+  unsigned int colId;   // Number input column
 };
 
 // TAI_UTC
@@ -326,45 +327,45 @@ const columnDescr DE405Col[] = {{"MJD", "d", columnDescr::CTD, 0},
 // Table properties
 struct tableProperties {
   std::string type;       // Table type (e.g. TAI_UTC)
-  double version;    // Double version of table
-  double updper;     // Minimum update period in days
-  bool renew;        // Always renew, not update this table (normally false)
-  double MJD0;       // Start MJD of table
-  double dMJD;       // Increment MJD in table
+  double version;         // Double version of table
+  double updper;          // Minimum update period in days
+  bool renew;             // Always renew, not update this table (normally false)
+  double MJD0;            // Start MJD of table
+  double dMJD;            // Increment MJD in table
   std::string tnam;       // Table name (e.g. geodetic/TAI_UTC)
   std::string connectAs;  // Connection protocol (ftp or html)
   std::string protoc;     // Data protocol (ascii)
   bool (*rout)(tableProperties &, inputValues &);  // Routine to call
   const columnDescr *cdesc;                        // Column descriptions
   TableDesc *td;                                   // Table descriptor
-  vector<std::string> colnames;                         // Column names
+  vector<std::string> colnames;                    // Column names
   vector<unsigned int> colids;                     // Input column id
   vector<TableColumn *> columns;                   // Table columns for access
-  std::string title;                                    // Long title
-  std::string contents;                                 // Contents indicator; e.g. leapSecond
+  std::string title;                               // Long title
+  std::string contents;                            // Contents indicator; e.g. leapSecond
   bool repeat;                                     // More than one input possible
-  std::string info;                                     // Information fields space separated
-  vector<std::string> vinfo;                            // Information fields
-  const std::string *formatString;                      // Format string
+  std::string info;                                // Information fields space separated
+  vector<std::string> vinfo;                       // Information fields
+  const std::string *formatString;                 // Format string
   vector<formatDescr> fdesc;                       // Input format descriptions
   std::string fileAddress[3];  // Remote file address (node, directory, file name)
 };
 
 // Types that can be specified
 const std::string intypes[][2] = {{"ALL", "IERS IGRF JPL"},
-                             {"IERS", "TAI_UTC EOP Predict"},
-                             {"EOP", "IERSeop97 IERSeop2000"},
-                             {"Predict", "IERSpredict IERSpredict2000"},
-                             {"JPL", "DE200 DE405"},
-                             {"TAI_UTC", "TAI_UTC"},
-                             {"IERSeop97", "IERSeop97"},
-                             {"IERSeop2000", "IERSeop2000"},
-                             {"IERSpredict", "IERSpredict"},
-                             {"IERSpredict2000", "IERSpredict2000"},
-                             {"IGRF", "IGRF"},
-                             {"DE200", "DE200"},
-                             {"DE405", "DE405"},
-                             {"", ""}};
+                                  {"IERS", "TAI_UTC EOP Predict"},
+                                  {"EOP", "IERSeop97 IERSeop2000"},
+                                  {"Predict", "IERSpredict IERSpredict2000"},
+                                  {"JPL", "DE200 DE405"},
+                                  {"TAI_UTC", "TAI_UTC"},
+                                  {"IERSeop97", "IERSeop97"},
+                                  {"IERSeop2000", "IERSeop2000"},
+                                  {"IERSpredict", "IERSpredict"},
+                                  {"IERSpredict2000", "IERSpredict2000"},
+                                  {"IGRF", "IGRF"},
+                                  {"DE200", "DE200"},
+                                  {"DE405", "DE405"},
+                                  {"", ""}};
 
 const tableProperties allProperties[] = {
     // Type			Version			Update period
@@ -682,7 +683,7 @@ void makeProperties() {
           break;
         case columnDescr::CTS:
           tcd = new ScalarColumnDesc<std::string>(allProperties[i].cdesc[j].colName, "",
-                                             "IncrementalStMan", "IncrementalStMan");
+                                                  "IncrementalStMan", "IncrementalStMan");
           if (!allProperties[i].cdesc[j].unit.empty()) {
             tcd->rwKeywordSet().define("UNIT", allProperties[i].cdesc[j].unit);
           };
@@ -820,7 +821,7 @@ std::string minimaxNC(const std::string &in, const vector<std::string> &tname) {
     };
   };
   if (i < N_name) return tname[i];
-  return std::string("");
+  return "";
 }
 
 std::string boolToString(bool yn) { return (yn ? std::string("y") : std::string("n")); }
@@ -942,7 +943,7 @@ bool testu_table(const tableProperties &tprop, inputValues &inVal) {
       if (dget_tversion(tab) < tprop.version) {  // A new program version
         inVal.forcedel = true;
         inVal.noup = false;
-      } else if (std::string(inVal.type, 0, 2) == std::string("DE")) {
+      } else if (std::string(inVal.type, 0, 2) == "DE") {
         int uyr = MVTime(inVal.lastmjd).year();
         if (uyr < inVal.derange[1]) {
           // this only guarantees there will be /some/ data from derange[1]
@@ -975,7 +976,7 @@ bool testu_table(const tableProperties &tprop, inputValues &inVal) {
 // Open readable table
 Table *openr_table(const std::string &tnam) {
   if (!testr_table(tnam)) {
-    throw(AipsError(std::string("Unexpected problem finding table ") + tnam));
+    throw(AipsError("Unexpected problem finding table " + tnam));
   };
   return (new Table(tnam));
 }
@@ -1122,7 +1123,7 @@ bool read_data(vector<std::string> &out, const std::string &, const Path &in, bo
   out.resize(0);
   ifstream infile(in.absoluteName().c_str());
   if (!infile) {
-    throw(AipsError(std::string("Cannot open the input data file ") + in.absoluteName()));
+    throw(AipsError("Cannot open the input data file " + in.absoluteName()));
   };
   std::string line;
   while (getline(infile, line)) out.push_back(line);
@@ -1780,7 +1781,7 @@ int main(int argc, const char **argv) {
     if (inVal.derange.nelements() < 2 || inVal.derange[0] >= inVal.derange[1]) {
       throw(AipsError("Illegal DE table range specified"));
     };
-    if (std::string(inVal.types[inVal.x__n], 0, 2) == std::string("DE")) {
+    if (std::string(inVal.types[inVal.x__n], 0, 2) == "DE") {
       cout << "The requested DE table range is " << inVal.derange[0] << "-" << inVal.derange[1]
            << endl;
     };

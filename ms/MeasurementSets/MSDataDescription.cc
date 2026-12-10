@@ -24,8 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSDataDescription.h>
-
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -140,8 +138,8 @@ MSTableMaps MSDataDescription::initMaps() {
   return maps;
 }
 
-MSDataDescription MSDataDescription::referenceCopy(const std::string &newTableName,
-                                                   const Block<std::string> &writableColumns) const {
+MSDataDescription MSDataDescription::referenceCopy(
+    const std::string &newTableName, const Block<std::string> &writableColumns) const {
   return MSDataDescription(
       MSTable<MSDataDescriptionEnums>::referenceCopy(newTableName, writableColumns));
 }

@@ -34,7 +34,7 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/BasicMath/Random.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 

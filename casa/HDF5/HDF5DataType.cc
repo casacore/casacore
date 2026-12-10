@@ -134,7 +134,8 @@ HDF5DataType::HDF5DataType(int, int) {
   addToCompound("casatype", 2 * sizeof(int), dtype);
 }
 
-HDF5DataType::HDF5DataType(const std::vector<std::string>& names, const std::vector<HDF5DataType>& types)
+HDF5DataType::HDF5DataType(const std::vector<std::string>& names,
+                           const std::vector<HDF5DataType>& types)
     : itsSize(0) {
   AlwaysAssert(names.size() > 0, AipsError);
   AlwaysAssert(types.size() == names.size(), AipsError);

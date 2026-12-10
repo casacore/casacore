@@ -34,7 +34,6 @@
 #include <casacore/casa/Arrays/ArrayIter.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/Slicer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/ValTypeId.h>
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Utilities/Assert.h>

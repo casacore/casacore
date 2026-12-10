@@ -55,8 +55,9 @@ MSHistoryHandler::~MSHistoryHandler() {
   delete msHistCol_p;
 }
 
-void MSHistoryHandler::addMessage(MeasurementSet& ms, const std::string& message, const std::string& app,
-                                  const std::string& cliComm, const std::string& origin) {
+void MSHistoryHandler::addMessage(MeasurementSet& ms, const std::string& message,
+                                  const std::string& app, const std::string& cliComm,
+                                  const std::string& origin) {
   if (message.length() == 0 && cliComm.length() == 0) {
     // No need to record an entry.
     return;

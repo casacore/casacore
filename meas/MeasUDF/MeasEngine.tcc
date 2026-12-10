@@ -28,6 +28,7 @@
 
 // # Includes
 #include <casacore/meas/MeasUDF/MeasEngine.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/ExprDerNode.h>
 #include <casacore/tables/TaQL/ExprNodeArray.h>
 
@@ -134,10 +135,9 @@ void MeasEngine<M>::handleMeasArray(const TENShPtr& operand) {
         unsigned int refCode = measTmp.measDesc().getRefCode();
         nodeRefType = static_cast<typename M::Types>(refCode);
         if (itsRefType != M::N_Types && nodeRefType != itsRefType) {
-          throw AipsError("MEAS " + std::string(M::showMe()) + " reference type " +
-                          std::to_string(itsRefType) + " mismatches type " +
-                          std::to_string(nodeRefType) + " of column " +
-                          std::string(tabCol->columnDesc().name()));
+          throw AipsError("MEAS " + M::showMe() + " reference type " + std::to_string(itsRefType) +
+                          " mismatches type " + std::to_string(nodeRefType) + " of column " +
+                          tabCol->columnDesc().name());
         }
         itsRefType = nodeRefType;
       }

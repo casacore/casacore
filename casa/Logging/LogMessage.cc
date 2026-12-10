@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/Logging/LogMessage.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/Regex.h>
 
@@ -42,7 +43,8 @@ LogMessage::LogMessage(const LogOrigin &sourceLocation, Priority priority)
   // Nothing
 }
 
-LogMessage::LogMessage(const std::string &message, const LogOrigin &sourceLocation, Priority priority)
+LogMessage::LogMessage(const std::string &message, const LogOrigin &sourceLocation,
+                       Priority priority)
     : origin_p(sourceLocation), priority_p(priority) {
   this->message(message);
 }
@@ -121,7 +123,7 @@ LogMessage &LogMessage::messageTime(const Time &theTime) {
 
 const std::string &LogMessage::toString(Priority which) {
   static std::string names[11] = {"DEBUGGING", "DEBUG2", "DEBUG1", "INFO5", "INFO4", "INFO3",
-                             "INFO2",     "INFO1",  "INFO",   "WARN",  "SEVERE"};
+                                  "INFO2",     "INFO1",  "INFO",   "WARN",  "SEVERE"};
 
   AlwaysAssert(which >= DEBUGGING && which <= SEVERE, AipsError);
   return names[which];

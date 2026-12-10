@@ -42,7 +42,6 @@
 #include <casacore/casa/OS/Time.h>
 #include <casacore/casa/Quanta/RotMatrix.h>
 #include <casacore/casa/System/AipsrcValue.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 
 #include "SofaTest.h"

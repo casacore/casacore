@@ -29,7 +29,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/scimath/Functionals/Function.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

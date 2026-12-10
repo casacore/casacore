@@ -31,7 +31,6 @@
 //    what you get from a stop watch timer.
 
 #include <casacore/casa/OS/Timer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/iomanip.h>
 

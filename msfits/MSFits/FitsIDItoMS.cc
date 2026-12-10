@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <optional>
+#include <casacore/casa/BasicSL/String.h>
 #include <string>
 
 #include <casacore/msfits/MSFits/FitsIDItoMS.h>
@@ -136,7 +137,8 @@ static int getIndex(Vector<std::string>& map, const std::string& key, unsigned i
 }
 
 // Like getIndex, but only checks for containment, not exact identity
-static int getIndexContains(Vector<std::string>& map, const std::string& key, unsigned int which = 0) {
+static int getIndexContains(Vector<std::string>& map, const std::string& key,
+                            unsigned int which = 0) {
   unsigned int count = 0;
   const unsigned int nMap = map.nelements();
   for (unsigned int i = 0; i < nMap; i++) {
@@ -158,7 +160,7 @@ bool FITSIDItoMS1::firstGainCurve = true;      // initialize the class variable 
 bool FITSIDItoMS1::firstPhaseCal = true;       // initialize the class variable firstPhaseCal
 bool FITSIDItoMS1::firstEOP = true;            // initialize the class variable firstEOP
 double FITSIDItoMS1::rdate = 0.;               // initialize the class variable rdate
-std::string FITSIDItoMS1::array_p = "";             // initialize the class variable array_p
+std::string FITSIDItoMS1::array_p = "";        // initialize the class variable array_p
 std::map<int, int> FITSIDItoMS1::antIdFromNo;  // initialize the class variable antIdFromNo
 std::map<int, int> FITSIDItoMS1::digiLevels;   // initialize the class variable digiLevels
 Vector<double> FITSIDItoMS1::effChBw;
@@ -1509,7 +1511,7 @@ void FITSIDItoMS1::setupMeasurementSet(const std::string& MSFileName, bool useTS
   // with other shapes to be appended.
   MS::addColumnToDesc(td, MS::DATA, 2);
   Vector<std::string> tiledDataNames;
-  std::string hcolName = std::string("Tiled") + std::string("DATA");
+  std::string hcolName = "TiledDATA";
   td.defineHypercolumn(hcolName, 3, stringToVector("DATA"));
   tiledDataNames.resize(1);
   tiledDataNames[0] = hcolName;
@@ -2559,10 +2561,10 @@ void FITSIDItoMS1::fillAntennaTable() {
     ant.mount().put(row, mount);
     std::string temps = ValueToString(anNo(i));
     if (anNo(i) < 10) {
-      temps = std::string("0") + temps;
+      temps = "0" + temps;
     }
     if (name(i) == "") {
-      ant.name().put(row, std::string("ANT") + temps);
+      ant.name().put(row, "ANT" + temps);
       ant.station().put(row, arrnam + ":" + temps);
     } else {
       ant.name().put(row, name(i));
@@ -3004,13 +3006,13 @@ void FITSIDItoMS1::fillFieldTable() {
   } else if (suTab.tableDesc().isColumn("EPOCH")) {
     epoch.attach(suTab, "EPOCH");
   }
-  ScalarColumn<double> raapp(suTab, "RAAPP");     // degrees
-  ScalarColumn<double> decapp(suTab, "DECAPP");   // degrees
+  ScalarColumn<double> raapp(suTab, "RAAPP");          // degrees
+  ScalarColumn<double> decapp(suTab, "DECAPP");        // degrees
   ScalarColumn<std::string> veltype(suTab, "VELTYP");  //
   ScalarColumn<std::string> veldef(suTab, "VELDEF");   //
-  ScalarColumn<double> pmra(suTab, "PMRA");       // deg/day
-  ScalarColumn<double> pmdec(suTab, "PMDEC");     // deg/day
-  ScalarColumn<float> pllx(suTab, "PARALLAX");    // arcsec
+  ScalarColumn<double> pmra(suTab, "PMRA");            // deg/day
+  ScalarColumn<double> pmdec(suTab, "PMDEC");          // deg/day
+  ScalarColumn<float> pllx(suTab, "PARALLAX");         // arcsec
 
   // if (Int(suTab.nrow())<nField) {
   //   *itsLog << LogIO::NORMAL

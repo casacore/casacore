@@ -176,8 +176,7 @@ void JsonGramerror(const char*) {
   std::ostringstream os2;
   os2 << JsonParser::position();
   std::string s2(os2.str());
-  throw JsonError("Json parse error at position " + s2 + " (at or near '" + std::string(JsonGramtext) +
-                  "')");
+  throw JsonError("Json parse error at position " + s2 + " (at or near '" + JsonGramtext + "')");
 }
 
 }  // namespace casacore

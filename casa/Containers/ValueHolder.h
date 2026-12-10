@@ -234,7 +234,9 @@ inline const Array<Complex> ValueHolder::asArrayComplex() const { return itsRep-
 inline const Array<DComplex> ValueHolder::asArrayDComplex() const {
   return itsRep->asArrayDComplex();
 }
-inline const Array<std::string> ValueHolder::asArrayString() const { return itsRep->asArrayString(); }
+inline const Array<std::string> ValueHolder::asArrayString() const {
+  return itsRep->asArrayString();
+}
 inline const Record& ValueHolder::asRecord() const { return itsRep->asRecord(); }
 
 }  // namespace casacore

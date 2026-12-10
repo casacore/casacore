@@ -63,7 +63,8 @@ void check(const TableRecord&, int intValue, unsigned int nrField);
 // This function checks if a field name is correct.
 // A name has to be > 0 characters and start with an uppercase.
 // The extra argument should not be 10.
-bool nameCallBack(const std::string& name, DataType, const void* extraArgument, std::string& message) {
+bool nameCallBack(const std::string& name, DataType, const void* extraArgument,
+                  std::string& message) {
   if (name.length() < 1) {
     message = "length<1";
     return false;

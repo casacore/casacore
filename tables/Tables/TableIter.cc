@@ -26,7 +26,6 @@
 #include <casacore/tables/Tables/TableIter.h>
 #include <casacore/tables/Tables/BaseTabIter.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableError.h>
 
 #include <string>
@@ -53,8 +52,8 @@ TableIterator::TableIterator(const Table& tab, const Block<std::string>& keys, O
   next();  // get first subtable
 }
 
-TableIterator::TableIterator(const Table& tab, const Block<std::string>& keys, const Block<int>& orders,
-                             Option option)
+TableIterator::TableIterator(const Table& tab, const Block<std::string>& keys,
+                             const Block<int>& orders, Option option)
     : tabIterPtr_p(nullptr) {
   Block<std::shared_ptr<BaseCompare>> cmpObj(keys.nelements());
   tabIterPtr_p = tab.baseTablePtr()->makeIterator(keys, cmpObj, orders, option);

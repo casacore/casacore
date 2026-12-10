@@ -81,20 +81,22 @@ MEpoch::Types MEpoch::castType(unsigned int tp) {
 
 const std::string &MEpoch::showType(MEpoch::Types tp) {
   static const std::string tname[MEpoch::N_Types] = {"LAST", "LMST", "GMST1", "GAST", "UT1", "UT2",
-                                                "UTC",  "TAI",  "TDT",   "TCG",  "TDB", "TCB"};
+                                                     "UTC",  "TAI",  "TDT",   "TCG",  "TDB", "TCB"};
 
   MEpoch::checkMyTypes();
   return tname[tp & ~MEpoch::EXTRA];
 }
 
-const std::string &MEpoch::showType(unsigned int tp) { return MEpoch::showType(MEpoch::castType(tp)); }
+const std::string &MEpoch::showType(unsigned int tp) {
+  return MEpoch::showType(MEpoch::castType(tp));
+}
 
 const std::string *MEpoch::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 17;
   static const int N_extra = 0;
   static const std::string tname[N_name] = {"LAST", "LMST", "GMST1", "GAST", "UT1", "UT2",
-                                       "UTC",  "TAI",  "TDT",   "TCG",  "TDB", "TCB",
-                                       "IAT",  "GMST", "TT",    "ET",   "UT"};
+                                            "UTC",  "TAI",  "TDT",   "TCG",  "TDB", "TCB",
+                                            "IAT",  "GMST", "TT",    "ET",   "UT"};
 
   static const unsigned int oname[N_name] = {
       MEpoch::LAST, MEpoch::LMST,  MEpoch::GMST1, MEpoch::GAST, MEpoch::UT1, MEpoch::UT2,
@@ -189,7 +191,7 @@ const std::string &MEpoch::getDefaultType() const { return MEpoch::showType(MEpo
 
 std::string MEpoch::getRefString() const {
   std::string x;
-  if ((ref.getType() & MEpoch::RAZE) != 0) x = std::string("R_");
+  if ((ref.getType() & MEpoch::RAZE) != 0) x = "R_";
   x += MEpoch::showType(ref.getType());
   return x;
 }

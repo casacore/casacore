@@ -35,8 +35,8 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-SubTableDesc::SubTableDesc(const std::string& name, const std::string& comment, const std::string& descname,
-                           int opt)
+SubTableDesc::SubTableDesc(const std::string& name, const std::string& comment,
+                           const std::string& descname, int opt)
     : BaseColumnDesc(name, comment, "", "", TpTable, "", opt, 1, IPosition(), false, false, true),
       tabDescPtr_p(nullptr),
       tabDescTyp_p(descname),
@@ -46,8 +46,8 @@ SubTableDesc::SubTableDesc(const std::string& name, const std::string& comment, 
   readTableDesc();
 }
 
-SubTableDesc::SubTableDesc(const std::string& name, const std::string& comment, const TableDesc& desc,
-                           int opt)
+SubTableDesc::SubTableDesc(const std::string& name, const std::string& comment,
+                           const TableDesc& desc, int opt)
     : BaseColumnDesc(name, comment, "", "", TpTable, "", opt, 1, IPosition(), false, false, true),
       tabDescPtr_p(new TableDesc(desc, "", "", TableDesc::Scratch)),
       tabDescTyp_p(desc.getType()),
@@ -55,7 +55,8 @@ SubTableDesc::SubTableDesc(const std::string& name, const std::string& comment, 
       allocSelf_p(true),
       shallowCopy_p(false) {}
 
-SubTableDesc::SubTableDesc(const std::string& name, const std::string& comment, TableDesc* descptr, int opt)
+SubTableDesc::SubTableDesc(const std::string& name, const std::string& comment, TableDesc* descptr,
+                           int opt)
     : BaseColumnDesc(name, comment, "", "", TpTable, "", opt, 1, IPosition(), false, false, true),
       tabDescPtr_p(descptr),
       tabDescTyp_p(descptr->getType()),

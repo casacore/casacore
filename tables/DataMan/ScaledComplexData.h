@@ -352,8 +352,8 @@ class ScaledComplexData : public BaseMappedArrayEngine<VirtualType, StoredType> 
   Slicer storedSlicer(const Slicer& virtualSlicer) const;
 
   // # Now define the data members.
-  std::string scaleName_p;                         // # name of scale column
-  std::string offsetName_p;                        // # name of offset column
+  std::string scaleName_p;                    // # name of scale column
+  std::string offsetName_p;                   // # name of offset column
   VirtualType scale_p;                        // # scale factor
   VirtualType offset_p;                       // # offset value
   bool fixedScale_p;                          // # scale is a fixed column

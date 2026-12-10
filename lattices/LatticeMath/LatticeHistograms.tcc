@@ -53,7 +53,7 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Utilities/ValType.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 
 #include <casacore/casa/iomanip.h>
 #include <casacore/casa/stdlib.h>

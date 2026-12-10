@@ -28,7 +28,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/scimath/Mathematics/Gridder.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

@@ -26,7 +26,6 @@
 #include <casacore/fits/FITS/FITSTable.h>
 #include <casacore/fits/FITS/FITSFieldCopier.h>
 #include <casacore/casa/Containers/RecordField.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/fits/FITS/fitsio.h>
@@ -255,7 +254,7 @@ FITSTableWriter::FITSTableWriter(FitsOutput *file, const RecordDesc &description
     // see if there are units for this column
     if (units.isDefined(description.name(i)) && units.dataType(description.name(i)) == TpString) {
       std::string unitString(units.asString(description.name(i)));
-      if (unitString != std::string("")) columns.mk(thisColumn, FITS::TUNIT, unitString.c_str());
+      if (unitString != "") columns.mk(thisColumn, FITS::TUNIT, unitString.c_str());
     }
     fieldMap[i] = thisColumn - 1;
     fieldSizes[i] = size;

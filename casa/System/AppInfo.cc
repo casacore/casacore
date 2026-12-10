@@ -108,7 +108,8 @@ std::string AppInfo::workDirectory(unsigned int minimumFreeSpaceInMB) {
   return candidates((count - 1) % candidates.nelements());
 }
 
-std::string AppInfo::workFileName(unsigned int minimumFreeSpaceInMB, const std::string &filenamePrefix) {
+std::string AppInfo::workFileName(unsigned int minimumFreeSpaceInMB,
+                                  const std::string &filenamePrefix) {
   std::string dir = workDirectory(minimumFreeSpaceInMB);
   return File::newUniqueName(dir, filenamePrefix).originalName();
 }

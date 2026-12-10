@@ -260,8 +260,8 @@ class ImageInterface : public MaskedLattice<T> {
   // If overwrite=False, an exception will be thrown if the region
   // already exists.
   // <br>An exception is thrown if canDefineRegion is false.
-  virtual void defineRegion(const std::string& name, const ImageRegion& region, RegionHandler::GroupType,
-                            bool overwrite = false);
+  virtual void defineRegion(const std::string& name, const ImageRegion& region,
+                            RegionHandler::GroupType, bool overwrite = false);
 
   // Does the image have a region with the given name?
   virtual bool hasRegion(const std::string& regionName,

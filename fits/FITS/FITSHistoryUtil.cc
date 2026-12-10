@@ -137,7 +137,7 @@ void FITSHistoryUtil::addHistoryGroup(FitsKeywordList &out, const vector<std::st
   }
 
   if (groupType != "") {
-    std::string tmp = std::string("CASA START ") + groupType;
+    std::string tmp = "CASA START " + groupType;
     out.history(tmp.c_str());
   }
 
@@ -179,7 +179,7 @@ void FITSHistoryUtil::addHistoryGroup(FitsKeywordList &out, const vector<std::st
   }
 
   if (groupType != "") {
-    out.history((std::string("CASA END ") + groupType).c_str());
+    out.history(("CASA END " + groupType).c_str());
   }
 }
 

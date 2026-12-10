@@ -209,7 +209,9 @@ bool MPosition::setRefString(const std::string &in) {
   return false;
 }
 
-const std::string &MPosition::getDefaultType() const { return MPosition::showType(MPosition::DEFAULT); }
+const std::string &MPosition::getDefaultType() const {
+  return MPosition::showType(MPosition::DEFAULT);
+}
 
 std::string MPosition::getRefString() const { return MPosition::showType(ref.getType()); }
 

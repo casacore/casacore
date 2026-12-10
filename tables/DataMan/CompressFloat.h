@@ -142,8 +142,8 @@ class CompressFloat : public BaseMappedArrayEngine<float, short> {
   // StoredColumnName is the name of the column where the scaled
   // data will be put and must have data type Short.
   // The virtual column using this engine must have data type Float.
-  CompressFloat(const std::string& virtualColumnName, const std::string& storedColumnName, float scale,
-                float offset = 0);
+  CompressFloat(const std::string& virtualColumnName, const std::string& storedColumnName,
+                float scale, float offset = 0);
 
   // Construct an engine to scale the arrays in a column.
   // The scale and offset values are taken from a column with
@@ -283,8 +283,8 @@ class CompressFloat : public BaseMappedArrayEngine<float, short> {
   void scaleColumnOnPut(const Array<float>& array, Array<short>& target);
 
   // # Now define the data members.
-  std::string scaleName_p;                   // # name of scale column
-  std::string offsetName_p;                  // # name of offset column
+  std::string scaleName_p;              // # name of scale column
+  std::string offsetName_p;             // # name of offset column
   float scale_p;                        // # fixed scale factor
   float offset_p;                       // # fixed offset value
   bool fixed_p;                         // # scale/offset is fixed

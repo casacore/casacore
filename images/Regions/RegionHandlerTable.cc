@@ -29,7 +29,6 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <string>
@@ -256,8 +255,8 @@ ImageRegion* RegionHandlerTable::getRegion(const std::string& name, RegionHandle
   return nullptr;
 }
 
-int RegionHandlerTable::findRegionGroup(const std::string& regionName, RegionHandler::GroupType type,
-                                        bool throwIfUnknown) const {
+int RegionHandlerTable::findRegionGroup(const std::string& regionName,
+                                        RegionHandler::GroupType type, bool throwIfUnknown) const {
   const Table& tab = table();
   // Check if the region is defined in "regions" or "masks".
   // If so, return its groupName.

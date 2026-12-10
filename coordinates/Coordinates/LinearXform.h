@@ -35,7 +35,6 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-
 // <summary>
 // Perform a linear transform between input and output vectors
 // </summary>
@@ -164,8 +163,8 @@ class LinearXform {
   // Invert the LinearXform ready for use in a Fourier Transformed Coordinate.
   // It is the callers responsibility to delete the pointer. If it fails
   // the pointer is 0 and an error message is provided
-  LinearXform *fourierInvert(std::string &errMsg, const Vector<bool> &axes, const Vector<double> &crpix,
-                             const Vector<double> &scale) const;
+  LinearXform *fourierInvert(std::string &errMsg, const Vector<bool> &axes,
+                             const Vector<double> &crpix, const Vector<double> &scale) const;
 
   // Comparison function. Any private Double data members are compared
   // with the specified fractional tolerance.  You can specify axes to

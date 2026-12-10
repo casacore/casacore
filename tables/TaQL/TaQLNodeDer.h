@@ -30,7 +30,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/TaQL/TaQLNode.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/Containers/Block.h>
@@ -227,7 +226,8 @@ class TaQLBinaryNodeRep : public TaQLNodeRep {
 class TaQLMultiNodeRep : public TaQLNodeRep {
  public:
   explicit TaQLMultiNodeRep(bool isSetOrArray = false);
-  TaQLMultiNodeRep(const std::string& prefix, const std::string& postfix, bool isSetOrArray = false);
+  TaQLMultiNodeRep(const std::string& prefix, const std::string& postfix,
+                   bool isSetOrArray = false);
   void setIsSetOrArray() { itsIsSetOrArray = true; }
   void setPPFix(const std::string& prefix, const std::string& postfix) {
     itsPrefix = prefix;
@@ -649,10 +649,11 @@ class TaQLGivingNodeRep : public TaQLNodeRep {
 class TaQLUpdExprNodeRep : public TaQLNodeRep {
  public:
   TaQLUpdExprNodeRep(const std::string& name, const std::string& nameMask, const TaQLNode& expr);
-  TaQLUpdExprNodeRep(const std::string& name, const std::string& nameMask, const TaQLMultiNode& indices,
+  TaQLUpdExprNodeRep(const std::string& name, const std::string& nameMask,
+                     const TaQLMultiNode& indices, const TaQLNode& expr);
+  TaQLUpdExprNodeRep(const std::string& name, const std::string& nameMask,
+                     const TaQLMultiNode& indices1, const TaQLMultiNode& indices2,
                      const TaQLNode& expr);
-  TaQLUpdExprNodeRep(const std::string& name, const std::string& nameMask, const TaQLMultiNode& indices1,
-                     const TaQLMultiNode& indices2, const TaQLNode& expr);
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;

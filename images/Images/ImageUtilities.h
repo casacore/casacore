@@ -102,8 +102,9 @@ class ImageUtilities {
 
   // Copy a mask from one image to another
   template <typename T, typename U>
-  static void copyMask(ImageInterface<T>& out, const ImageInterface<U>& in, const std::string& maskOut,
-                       const std::string& maskIn, AxesSpecifier axesSpecifier);
+  static void copyMask(ImageInterface<T>& out, const ImageInterface<U>& in,
+                       const std::string& maskOut, const std::string& maskIn,
+                       AxesSpecifier axesSpecifier);
 
   // Copy the attributes from one image to another.
   static void copyAttributes(ImageAttrHandler& out, ImageAttrHandler& in);
@@ -114,8 +115,8 @@ class ImageUtilities {
   template <typename T>
   static void addDegenerateAxes(LogIO& os, std::unique_ptr<ImageInterface<T>>& outImage,
                                 const ImageInterface<T>& inImage, const std::string& outFile,
-                                bool direction, bool spectral, const std::string& stokes, bool linear,
-                                bool tabular, bool overwrite, bool silent = false);
+                                bool direction, bool spectral, const std::string& stokes,
+                                bool linear, bool tabular, bool overwrite, bool silent = false);
 
   // Function to bin up (average data) one axis of an N-D MaskedArray. The interface
   // is pretty specific to a particular application. It's here because
@@ -141,9 +142,9 @@ class ImageUtilities {
   // element is returned as "?"    Returns <src>false</src> if the lengths of
   // <<src>blc</src> and <src>trc</src> are not equal to the number of pixel axes
   // in the coordinate system.
-  static bool pixToWorld(Vector<std::string>& sWorld, const CoordinateSystem& cSys, const int& pixelAxis,
-                         const Vector<int>& cursorAxes, const IPosition& blc, const IPosition& trc,
-                         const Vector<double>& pixels, const int& prec,
+  static bool pixToWorld(Vector<std::string>& sWorld, const CoordinateSystem& cSys,
+                         const int& pixelAxis, const Vector<int>& cursorAxes, const IPosition& blc,
+                         const IPosition& trc, const Vector<double>& pixels, const int& prec,
                          const bool usePrecForMixed = false);
 
   // Convert long axis names "Right Ascension", "Declination", "Frequency" and

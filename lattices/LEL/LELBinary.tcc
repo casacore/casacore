@@ -185,7 +185,7 @@ bool LELBinary<T>::prepareScalarExpr() {
 
 template <class T>
 std::string LELBinary<T>::className() const {
-  return std::string("LELBinary");
+  return "LELBinary";
 }
 
 template <class T>
@@ -378,7 +378,7 @@ bool LELBinaryCmp<T>::prepareScalarExpr() {
 
 template <class T>
 std::string LELBinaryCmp<T>::className() const {
-  return std::string("LELBinaryCmp");
+  return "LELBinaryCmp";
 }
 
 template <class T>

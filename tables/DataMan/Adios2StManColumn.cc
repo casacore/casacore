@@ -29,8 +29,8 @@
 
 namespace casacore {
 
-Adios2StManColumn::Adios2StManColumn(Adios2StMan::impl *aParent, int aDataType, std::string aColName,
-                                     std::shared_ptr<adios2::IO> aAdiosIO)
+Adios2StManColumn::Adios2StManColumn(Adios2StMan::impl *aParent, int aDataType,
+                                     std::string aColName, std::shared_ptr<adios2::IO> aAdiosIO)
     : StManColumnBase(aDataType),
       itsStManPtr(aParent),
       itsColumnName(aColName),
@@ -365,7 +365,7 @@ void Adios2StManColumnT<std::string>::create(std::shared_ptr<adios2::Engine> aAd
 }
 
 void Adios2StManColumn::putString(rownr_t rownr, const std::string *dataPtr) {
-  std::string variableName = static_cast<std::string>(itsColumnName) + std::to_string(rownr);
+  std::string variableName = itsColumnName + std::to_string(rownr);
   adios2::Variable<std::string> v = itsAdiosIO->InquireVariable<std::string>(variableName);
   if (!v) {
     v = itsAdiosIO->DefineVariable<std::string>(variableName);
@@ -374,7 +374,7 @@ void Adios2StManColumn::putString(rownr_t rownr, const std::string *dataPtr) {
 }
 
 void Adios2StManColumn::getString(rownr_t rownr, std::string *dataPtr) {
-  std::string variableName = static_cast<std::string>(itsColumnName) + std::to_string(rownr);
+  std::string variableName = itsColumnName + std::to_string(rownr);
   adios2::Variable<std::string> v = itsAdiosIO->InquireVariable<std::string>(variableName);
   if (v) {
     itsAdiosEngine->Get(v, reinterpret_cast<std::string *>(dataPtr), adios2::Mode::Sync);

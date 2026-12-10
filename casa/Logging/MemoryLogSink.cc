@@ -32,9 +32,9 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-std::string MemoryLogSink::localId() { return std::string("MemoryLogSink"); }
+std::string MemoryLogSink::localId() { return "MemoryLogSink"; }
 
-std::string MemoryLogSink::id() const { return std::string("MemoryLogSink"); }
+std::string MemoryLogSink::id() const { return "MemoryLogSink"; }
 
 MemoryLogSink::MemoryLogSink() : LogSinkInterface(), nmsg_p(0) {}
 
@@ -107,8 +107,9 @@ bool MemoryLogSink::postLocally(const LogMessage& message) {
   return posted;
 }
 
-void MemoryLogSink::writeLocally(double time, const std::string& message, const std::string& priority,
-                                 const std::string& location, const std::string& objectID) {
+void MemoryLogSink::writeLocally(double time, const std::string& message,
+                                 const std::string& priority, const std::string& location,
+                                 const std::string& objectID) {
   if (nmsg_p >= time_p.nelements()) {
     resize(nmsg_p + 1);
   }

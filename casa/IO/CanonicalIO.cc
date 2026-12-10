@@ -415,6 +415,8 @@ size_t CanonicalIO::read(size_t nvalues, Complex* value) { return TypeIO::read(n
 
 size_t CanonicalIO::read(size_t nvalues, DComplex* value) { return TypeIO::read(nvalues, value); }
 
-size_t CanonicalIO::read(size_t nvalues, std::string* value) { return TypeIO::read(nvalues, value); }
+size_t CanonicalIO::read(size_t nvalues, std::string* value) {
+  return TypeIO::read(nvalues, value);
+}
 
 }  // namespace casacore

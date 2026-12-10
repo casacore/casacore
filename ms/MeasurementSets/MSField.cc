@@ -24,7 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSField.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <sstream>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -197,7 +197,7 @@ bool MSField::addEphemeris(const unsigned int id, const std::string& inputEphemT
       Directory inputDir(inputEphemTableName);
       std::stringstream ss;
       ss << "/EPHEM" << id << "_" << comment << ".tab";
-      std::string destTableName = Path(this->tableName()).absoluteName() + std::string(ss.str());
+      std::string destTableName = Path(this->tableName()).absoluteName() + ss.str();
       removeEphemeris(id);  // remove preexisting ephemerides with the same id
       inputDir.copy(destTableName);
       rval = true;

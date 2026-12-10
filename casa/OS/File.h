@@ -29,7 +29,6 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/casa/OS/Path.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <atomic>
 #include <string>
 

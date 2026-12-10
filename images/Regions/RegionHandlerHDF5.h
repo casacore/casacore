@@ -122,11 +122,12 @@ class RegionHandlerHDF5 : public RegionHandler {
   // already exists in the "regions" or "masks" keyword.
   // Otherwise the region will be removed first.
   // <br>A false status is returned if the table is not writable
-  virtual bool defineRegion(const std::string& name, const ImageRegion& region, RegionHandler::GroupType,
-                            bool overwrite = false);
+  virtual bool defineRegion(const std::string& name, const ImageRegion& region,
+                            RegionHandler::GroupType, bool overwrite = false);
 
   // Does the table have a region with the given name?
-  virtual bool hasRegion(const std::string& name, RegionHandler::GroupType = RegionHandler::Any) const;
+  virtual bool hasRegion(const std::string& name,
+                         RegionHandler::GroupType = RegionHandler::Any) const;
 
   // Get a region belonging to the table.
   // A zero pointer is returned if the region does not exist.

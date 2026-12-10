@@ -32,7 +32,6 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Utilities/RecordTransformable.h>
 #include <casacore/scimath/Functionals/Function.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iosfwd.h>
 
 #include <string>

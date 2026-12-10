@@ -101,9 +101,9 @@ rownr_t getCheckNRow(const std::vector<Table>& tables) {
       first = false;
     } else {
       if (tab.nrow() != nrow) {
-        throw TableInvExpr("Table " + std::string(tab.tableName()) + " has " +
-                           std::to_string(tab.nrow()) + " rows, " + "but previous tables have " +
-                           std::to_string(nrow) + " rows");
+        throw TableInvExpr("Table " + tab.tableName() + " has " + std::to_string(tab.nrow()) +
+                           " rows, " + "but previous tables have " + std::to_string(nrow) +
+                           " rows");
       }
     }
   }

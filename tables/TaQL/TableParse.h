@@ -53,7 +53,8 @@ TaQLResult tableCommand(const std::string& command);
 TaQLResult tableCommand(const std::string& command, const Table& tempTable);
 TaQLResult tableCommand(const std::string& command, const std::vector<const Table*>& tempTables);
 TaQLResult tableCommand(const std::string& command, Vector<std::string>& columnNames);
-TaQLResult tableCommand(const std::string& command, Vector<std::string>& columnNames, std::string& commandType);
+TaQLResult tableCommand(const std::string& command, Vector<std::string>& columnNames,
+                        std::string& commandType);
 TaQLResult tableCommand(const std::string& command, const std::vector<const Table*>& tempTables,
                         Vector<std::string>& columnNames);
 TaQLResult tableCommand(const std::string& command, const std::vector<const Table*>& tempTables,

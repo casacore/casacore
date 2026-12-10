@@ -32,7 +32,6 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/tables/Tables.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/stdlib.h>
 #include <casacore/casa/iostream.h>

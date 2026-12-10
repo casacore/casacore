@@ -47,7 +47,7 @@ bool LSQMatrix::fromRecord(std::string &error, const RecordInterface &in) {
   if (in.isDefined(tmatsiz) && in.type(in.idToNumber(RecordFieldId(tmatsiz))) == TpInt) {
     in.get(RecordFieldId(tmatsiz), vlen);
   } else {
-    error += std::string("No triangular matrix length present");
+    error += "No triangular matrix length present";
     return false;
   }
   set(vlen);
@@ -73,7 +73,7 @@ bool LSQMatrix::putCArray(std::string &error, RecordInterface &out, const std::s
       std::copy(in, in + len, vt.data());
       out.define(RecordFieldId(fname), vt);
     } else {
-      error += std::string("No data for non-empty ") + fname + "vector";
+      error += "No data for non-empty " + fname + "vector";
       return false;
     }
   }
@@ -88,7 +88,7 @@ bool LSQMatrix::getCArray(std::string &error, const RecordInterface &in, const s
     unsigned int vlen = vt.nelements();
     if (!out) out = new double[vlen];
     if (len && vlen != len) {
-      error += std::string("Inconsistency between lengths in " + fname + "field in record");
+      error += ("Inconsistency between lengths in " + fname + "field in record");
       return false;
     }
     std::copy(vt.data(), vt.data() + len, out);
@@ -104,7 +104,7 @@ bool LSQMatrix::putCArray(std::string &error, RecordInterface &out, const std::s
       std::copy(in, in + len, vt.data());
       out.define(RecordFieldId(fname), vt);
     } else {
-      error += std::string("No data for non-empty ") + fname + "vector";
+      error += "No data for non-empty " + fname + "vector";
       return false;
     }
   }
@@ -119,7 +119,7 @@ bool LSQMatrix::getCArray(std::string &error, const RecordInterface &in, const s
     unsigned int vlen = vt.nelements();
     if (!out) out = new unsigned int[vlen];
     if (len && vlen != len) {
-      error += std::string("Inconsistency between lengths in " + fname + "field in record");
+      error += ("Inconsistency between lengths in " + fname + "field in record");
       return false;
     }
     std::copy(vt.data(), vt.data() + len, out);

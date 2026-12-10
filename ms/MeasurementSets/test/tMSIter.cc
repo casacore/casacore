@@ -316,7 +316,7 @@ void createMSSeveralDDFeedField(int nAnt, int nTime, int nDD, int nField, double
     dir.data()[1] = 1.5;
     fieldcols.delayDir().put(iField, dir);
     fieldcols.phaseDir().put(iField, dir);
-    fieldcols.name().put(iField, std::string("TESTFIELD") + std::to_string(iField));
+    fieldcols.name().put(iField, "TESTFIELD" + std::to_string(iField));
     fieldcols.sourceId().put(iField, 0);
   }
 

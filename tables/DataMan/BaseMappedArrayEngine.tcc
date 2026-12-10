@@ -33,7 +33,6 @@
 #include <casacore/tables/Tables/ColumnDesc.h>
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/tables/Tables/TableRecord.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

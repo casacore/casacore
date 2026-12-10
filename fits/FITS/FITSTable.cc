@@ -511,7 +511,8 @@ TableDesc FITSTabular::tableDesc(const FITSTabular &fitstabular) {
         case TpString:
         case TpArrayString:
           if (fixedShape) {
-            td.addColumn(ArrayColumnDesc<std::string>(desc.name(i), desc.comment(i), shape, options));
+            td.addColumn(
+                ArrayColumnDesc<std::string>(desc.name(i), desc.comment(i), shape, options));
           } else {
             td.addColumn(ArrayColumnDesc<std::string>(desc.name(i), desc.comment(i)));
           }

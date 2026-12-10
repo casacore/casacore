@@ -29,7 +29,6 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -277,7 +276,8 @@ class TableQuantumDesc {
   // The column should have already been added to the TableDesc.
   // An exception is thrown if the column doesn't exist.
   // <group>
-  TableQuantumDesc(const TableDesc& td, const std::string& column, const Vector<std::string>& unitNames);
+  TableQuantumDesc(const TableDesc& td, const std::string& column,
+                   const Vector<std::string>& unitNames);
   TableQuantumDesc(const TableDesc& td, const std::string& column, const Vector<Unit>&);
   // </group>
 

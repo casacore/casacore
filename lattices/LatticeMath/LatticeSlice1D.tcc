@@ -27,6 +27,7 @@
 #define LATTICES_LATTICESLICE1D_TCC
 
 #include <casacore/lattices/LatticeMath/LatticeSlice1D.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/Matrix.h>

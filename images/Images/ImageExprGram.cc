@@ -126,7 +126,8 @@ int imageExprGramInput(char* buf, int max_size) {
 }
 
 void ImageExprGramerror(const char*) {
-  throw(AipsError("Image Expression: Parse error at or near '" + std::string(ImageExprGramtext) + "'"));
+  throw(AipsError("Image Expression: Parse error at or near '" + std::string(ImageExprGramtext) +
+                  "'"));
 }
 
 std::string imageExprGramRemoveEscapes(const std::string& in) {

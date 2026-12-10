@@ -196,8 +196,9 @@ class QualityCoordinate : public Coordinate {
   //
   // Thus, all other arguments to do with formatting and precision are ignored.
   virtual std::string format(std::string &units, Coordinate::formatType format, double worldValue,
-                        unsigned int worldAxis, bool isAbsolute = true, bool showAsAbsolute = true,
-                        int precision = -1, bool usePrecForMixed = false) const;
+                             unsigned int worldAxis, bool isAbsolute = true,
+                             bool showAsAbsolute = true, int precision = -1,
+                             bool usePrecForMixed = false) const;
 
   // Comparison function. Any private Double data members are compared
   // with the specified fractional tolerance.  Don't compare on the specified

@@ -28,7 +28,7 @@
 
 // # Includes
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/measures/Measures/MeasRef.h>
 #include <casacore/casa/iostream.h>
 

@@ -46,9 +46,10 @@ FuncExpression::FuncExpression(const std::string &prog)
     : exd(), error_p(), code_p(), rps_p(), const_p(), npar_p(0), ndim_p(0), exec_p() {
   initState();
   if (!create(prog)) {
-    throw(AipsError(std::string("Illegal program string in "
-                           "FuncExpression ctor:\n") +
-                    error_p));
+    throw(
+        AipsError("Illegal program string in "
+                  "FuncExpression ctor:\n" +
+                  error_p));
   }
 }
 
@@ -216,7 +217,7 @@ bool FuncExpression::compTerm(MUString &prg) {
       oper.info = n;
       if (!setOp(oper)) return false;
     } else {
-      error_p = std::string("Unknown function name ") + t;
+      error_p = "Unknown function name " + t;
       return false;
     }
   } else if (prg.testDouble()) {
@@ -403,7 +404,7 @@ bool FuncExpression::exec(double &res) const {
           case FuncExprData::UNAPLUS:
             break;
           default:
-            error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
+            error_p = "Unknown execution code '" + pos->name + "': programming error";
             break;
         }
         break;
@@ -454,7 +455,7 @@ bool FuncExpression::exec(double &res) const {
             exec_p.back() = t;
             break;
           default:
-            error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
+            error_p = "Unknown execution code '" + pos->name + "': programming error";
             break;
         }
         break;
@@ -483,7 +484,7 @@ bool FuncExpression::exec(double &res) const {
             }
             break;
           default:
-            error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
+            error_p = "Unknown execution code '" + pos->name + "': programming error";
             break;
         }
         break;
@@ -591,14 +592,14 @@ bool FuncExpression::exec(double &res) const {
             exec_p.back() = double(0);
             break;
           default:
-            error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
+            error_p = "Unknown execution code '" + pos->name + "': programming error";
             break;
         }
         break;
       }
 
       default:
-        error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
+        error_p = "Unknown execution code '" + pos->name + "': programming error";
         break;
     }
     if (!error_p.empty()) break;

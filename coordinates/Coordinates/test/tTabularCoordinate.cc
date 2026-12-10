@@ -231,7 +231,7 @@ void doit(TabularCoordinate& lc, const std::string& axisName, const std::string&
   }
   names(0) = "Horsies";
   if (!lc.setWorldAxisNames(names)) {
-    throw(AipsError(std::string("Failed to set world axis name because") + lc.errorMessage()));
+    throw(AipsError("Failed to set world axis name because" + lc.errorMessage()));
   }
   if (!allEQ(names, lc.worldAxisNames())) {
     throw(AipsError("Failed axis name set/recovery test"));
@@ -244,7 +244,7 @@ void doit(TabularCoordinate& lc, const std::string& axisName, const std::string&
   }
   units(0) = "m";
   if (!lc.setWorldAxisUnits(units)) {
-    throw(AipsError(std::string("Failed to set world axis units because ") + lc.errorMessage()));
+    throw(AipsError("Failed to set world axis units because " + lc.errorMessage()));
   }
   if (!allEQ(units, lc.worldAxisUnits())) {
     throw(AipsError("Failed world axis units set/recovery test"));
@@ -327,7 +327,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   //
   crval(0) = 111.1;
   if (!lc.setReferenceValue(crval)) {
-    throw(AipsError(std::string("Failed to set reference value because") + lc.errorMessage()));
+    throw(AipsError("Failed to set reference value because" + lc.errorMessage()));
   }
   if (!allEQ(crval, lc.referenceValue())) {
     throw(AipsError("Failed reference value set/recovery test"));
@@ -335,7 +335,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   //
   cdelt(0) = -10.3;
   if (!lc.setIncrement(cdelt)) {
-    throw(AipsError(std::string("Failed to set increment because") + lc.errorMessage()));
+    throw(AipsError("Failed to set increment because" + lc.errorMessage()));
   }
   if (!allEQ(cdelt, lc.increment())) {
     throw(AipsError("Failed increment set/recovery test"));
@@ -343,7 +343,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   //
   crpix(0) = 23.0;
   if (!lc.setReferencePixel(crpix)) {
-    throw(AipsError(std::string("Failed to set reference pixel because") + lc.errorMessage()));
+    throw(AipsError("Failed to set reference pixel because" + lc.errorMessage()));
   }
   if (!allEQ(crpix, lc.referencePixel())) {
     throw(AipsError("Failed reference pixel set/recovery test"));
@@ -351,7 +351,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   //
   xform.diagonal() = -2.0;
   if (!lc.setLinearTransform(xform)) {
-    throw(AipsError(std::string("Failed to set linear transform because") + lc.errorMessage()));
+    throw(AipsError("Failed to set linear transform because" + lc.errorMessage()));
   }
   if (!allEQ(xform, lc.linearTransform())) {
     throw(AipsError("Failed linear transform set/recovery test"));
@@ -362,7 +362,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   Vector<double> pixel(1), world2(1), world;
   pixel(0) = 12.2;
   if (!lc.toWorld(world, pixel)) {
-    throw(AipsError(std::string("toWorld conversion failed because ") + lc.errorMessage()));
+    throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
   }
   //
   // Compute expected values.
@@ -375,7 +375,7 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
   //
   Vector<double> pixel2;
   if (!lc.toPixel(pixel2, world)) {
-    throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
+    throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
   }
   if (!allNear(pixel2, pixel, 1e-6)) {
     throw(AipsError("Coordinate conversion reflection failed"));
@@ -398,11 +398,11 @@ void doitLinear(const double refVal, const double refPix, const double incr, con
       Vector<std::string> names2 = pC->worldAxisNames();
       Vector<double> crval2 = pC->referenceValue();
       Vector<double> crpix2 = pC->referencePixel();
-      std::string tt = std::string("1/") + lc.worldAxisUnits()(0);
+      std::string tt = "1/" + lc.worldAxisUnits()(0);
       if (units2(0) != tt) {
         throw(AipsError("makeFourierCoordinate (1) failed units test"));
       }
-      tt = std::string("Inverse(") + lc.worldAxisNames()(0) + std::string(")");
+      tt = "Inverse(" + lc.worldAxisNames()(0) + ")";
       if (names2(0) != tt) {
         throw(AipsError("makeFourierCoordinate (1) failed names test"));
       }
@@ -449,7 +449,7 @@ void doitNonLinear(const Vector<double>& pixelValues, const Vector<double>& worl
   //
   crval(0) = 111.1;
   if (!lc.setReferenceValue(crval)) {
-    throw(AipsError(std::string("Failed to set reference value because") + lc.errorMessage()));
+    throw(AipsError("Failed to set reference value because" + lc.errorMessage()));
   }
   if (!allEQ(crval, lc.referenceValue())) {
     throw(AipsError("Failed reference value set/recovery test"));
@@ -457,7 +457,7 @@ void doitNonLinear(const Vector<double>& pixelValues, const Vector<double>& worl
   //
   cdelt(0) = -10.3;
   if (!lc.setIncrement(cdelt)) {
-    throw(AipsError(std::string("Failed to set increment because") + lc.errorMessage()));
+    throw(AipsError("Failed to set increment because" + lc.errorMessage()));
   }
   if (!allEQ(cdelt, lc.increment())) {
     throw(AipsError("Failed increment set/recovery test"));
@@ -465,7 +465,7 @@ void doitNonLinear(const Vector<double>& pixelValues, const Vector<double>& worl
   //
   crpix(0) = 23.0;
   if (!lc.setReferencePixel(crpix)) {
-    throw(AipsError(std::string("Failed to set reference pixel because") + lc.errorMessage()));
+    throw(AipsError("Failed to set reference pixel because" + lc.errorMessage()));
   }
   if (!allEQ(crpix, lc.referencePixel())) {
     throw(AipsError("Failed reference pixel set/recovery test"));
@@ -473,7 +473,7 @@ void doitNonLinear(const Vector<double>& pixelValues, const Vector<double>& worl
   //
   xform.diagonal() = -2.0;
   if (!lc.setLinearTransform(xform)) {
-    throw(AipsError(std::string("Failed to set Tabular transform because") + lc.errorMessage()));
+    throw(AipsError("Failed to set Tabular transform because" + lc.errorMessage()));
   }
   if (!allEQ(xform, lc.linearTransform())) {
     throw(AipsError("Failed Tabular transform set/recovery test"));
@@ -484,10 +484,10 @@ void doitNonLinear(const Vector<double>& pixelValues, const Vector<double>& worl
   Vector<double> pixel(1), world, pixel2;
   pixel(0) = 123.123;
   if (!lc.toWorld(world, pixel)) {
-    throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
+    throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
   }
   if (!lc.toPixel(pixel2, world)) {
-    throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
+    throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
   }
   if (!allNear(pixel2, pixel, 1e-6)) {
     throw(AipsError("Coordinate conversion reflection failed"));

@@ -32,7 +32,6 @@
 #include <casacore/tables/Tables/TableRow.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Containers/RecordField.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/MVPosition.h>
 #include <casacore/measures/Measures/MDirection.h>
 

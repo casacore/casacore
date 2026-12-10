@@ -162,11 +162,11 @@ VectorKernel::KernelTypes VectorKernel::toKernelType(const std::string& kernel) 
   std::string kernel2 = upcase(kernel);
   std::string kernel3(kernel2.substr(0, 1));
 
-  if (kernel3 == std::string("B")) {
+  if (kernel3 == "B") {
     return VectorKernel::BOXCAR;
-  } else if (kernel3 == std::string("G")) {
+  } else if (kernel3 == "G") {
     return VectorKernel::GAUSSIAN;
-  } else if (kernel3 == std::string("H")) {
+  } else if (kernel3 == "H") {
     return VectorKernel::HANNING;
   } else {
     ThrowIf(true, "Illegal kernel type " + kernel);
@@ -177,11 +177,11 @@ VectorKernel::KernelTypes VectorKernel::toKernelType(const std::string& kernel) 
 std::string VectorKernel::fromKernelType(KernelTypes kernelType) {
   std::string type;
   if (kernelType == BOXCAR) {
-    type = std::string("BOXCAR");
+    type = "BOXCAR";
   } else if (kernelType == GAUSSIAN) {
-    type = std::string("GAUSSIAN");
+    type = "GAUSSIAN";
   } else if (kernelType == HANNING) {
-    type = std::string("HANNING");
+    type = "HANNING";
   }
   return type;
 }

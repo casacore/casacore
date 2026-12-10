@@ -144,8 +144,8 @@ class ProgressMeter {
 
   // These are set by ObjectController for executables that have the tasking
   // system in them, otherwise they are null and this class just does no-ops.
-  static int (*creation_function_p)(double, double, const std::string &, const std::string &, const std::string &,
-                                    const std::string &, bool);
+  static int (*creation_function_p)(double, double, const std::string &, const std::string &,
+                                    const std::string &, const std::string &, bool);
   static void (*update_function_p)(int, double);
   static void (*show_function_p)(int, double);
   static void (*busy_function_p)(int);

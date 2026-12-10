@@ -53,7 +53,7 @@
 #include <casacore/casa/Quanta/Unit.h>
 #include <casacore/casa/Quanta/UnitMap.h>
 #include <casacore/casa/Utilities/Regex.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iomanip.h>
@@ -748,7 +748,8 @@ const StokesCoordinate& CoordinateSystem::stokesCoordinate(unsigned int which) c
 
 const StokesCoordinate& CoordinateSystem::stokesCoordinate() const {
   if (!this->hasPolarizationCoordinate()) {
-    throw AipsError(std::string(__FUNCTION__) + ": Coordinate system has no polarization coordinate");
+    throw AipsError(std::string(__FUNCTION__) +
+                    ": Coordinate system has no polarization coordinate");
   }
   return stokesCoordinate(polarizationCoordinateNumber());
 }
@@ -937,7 +938,7 @@ Vector<int> CoordinateSystem::pixelAxes(unsigned int whichCoord) const {
 
 Coordinate::Type CoordinateSystem::type() const { return Coordinate::COORDSYS; }
 
-std::string CoordinateSystem::showType() const { return std::string("System"); }
+std::string CoordinateSystem::showType() const { return "System"; }
 
 unsigned int CoordinateSystem::nWorldAxes() const {
   unsigned int count = 0;
@@ -2399,9 +2400,10 @@ bool CoordinateSystem::nearPixel(const CoordinateSystem& other, double tol) cons
   return true;
 }
 
-std::string CoordinateSystem::format(std::string& units, Coordinate::formatType format, double worldValue,
-                                unsigned int worldAxis, bool isAbsolute, bool showAsAbsolute,
-                                int precision, bool usePrecForMixed) const {
+std::string CoordinateSystem::format(std::string& units, Coordinate::formatType format,
+                                     double worldValue, unsigned int worldAxis, bool isAbsolute,
+                                     bool showAsAbsolute, int precision,
+                                     bool usePrecForMixed) const {
   AlwaysAssert(worldAxis < nWorldAxes(), AipsError);
   //
   int coord, axis;
@@ -2504,13 +2506,13 @@ bool CoordinateSystem::save(RecordInterface& container, const std::string& field
     std::string num = onum.str();
     std::string name = basename + num;
     coordinates_p[i]->save(subrec, name);
-    name = std::string("worldmap") + num;
+    name = "worldmap" + num;
     subrec.define(name, Vector<int>(world_maps_p[i]->begin(), world_maps_p[i]->end()));
-    name = std::string("worldreplace") + num;
+    name = "worldreplace" + num;
     subrec.define(name, Vector<double>(*world_replacement_values_p[i]));
-    name = std::string("pixelmap") + num;
+    name = "pixelmap" + num;
     subrec.define(name, Vector<int>(pixel_maps_p[i]->begin(), pixel_maps_p[i]->end()));
-    name = std::string("pixelreplace") + num;
+    name = "pixelreplace" + num;
     subrec.define(name, Vector<double>(*pixel_replacement_values_p[i]));
   }
   //
@@ -2596,15 +2598,15 @@ CoordinateSystem* CoordinateSystem::restore(const RecordInterface& container,
     onum << i;
     Vector<int> dummy;
     std::string num(onum.str()), name;
-    name = std::string("worldmap") + num;
+    name = "worldmap" + num;
     subrec.get(name, dummy);
     *(retval->world_maps_p[i]) = makeBlock(dummy);
-    name = std::string("worldreplace") + num;
+    name = "worldreplace" + num;
     subrec.get(name, *(retval->world_replacement_values_p[i]));
-    name = std::string("pixelmap") + num;
+    name = "pixelmap" + num;
     subrec.get(name, dummy);
     *(retval->pixel_maps_p[i]) = makeBlock(dummy);
-    name = std::string("pixelreplace") + num;
+    name = "pixelreplace" + num;
     subrec.get(name, *(retval->pixel_replacement_values_p[i]));
   }
   //
@@ -2850,8 +2852,8 @@ bool CoordinateSystem::checkAxesInThisCoordinate(const Vector<bool>& axes, unsig
 }
 
 Vector<std::string> CoordinateSystem::list(LogIO& os, MDoppler::Types doppler,
-                                      const IPosition& latticeShape, const IPosition& tileShape,
-                                      bool postLocally) const {
+                                           const IPosition& latticeShape,
+                                           const IPosition& tileShape, bool postLocally) const {
   LogSinkInterface& lsi = os.localSink();
   unsigned int n = lsi.nelements();
   int iStart = 0;
@@ -3039,10 +3041,11 @@ void CoordinateSystem::getFieldWidths(
     unsigned int& widthShape, unsigned int& widthTile, unsigned int& widthRefValue,
     unsigned int& widthRefPixel, unsigned int& widthInc, unsigned int& widthUnits,
     int& precRefValSci, int& precRefValFloat, int& precRefValRADEC, int& precRefPixFloat,
-    int& precIncSci, std::string& nameAxis, std::string& nameCoordType, std::string& nameCoordNumber,
-    std::string& nameName, std::string& nameProj, std::string& nameShape, std::string& nameTile, std::string& nameRefValue,
-    std::string& nameRefPixel, std::string& nameInc, std::string& nameUnits, MDoppler::Types doppler,
-    const IPosition& latticeShape, const IPosition& tileShape) const
+    int& precIncSci, std::string& nameAxis, std::string& nameCoordType,
+    std::string& nameCoordNumber, std::string& nameName, std::string& nameProj,
+    std::string& nameShape, std::string& nameTile, std::string& nameRefValue,
+    std::string& nameRefPixel, std::string& nameInc, std::string& nameUnits,
+    MDoppler::Types doppler, const IPosition& latticeShape, const IPosition& tileShape) const
 //
 // All these silly format and precision things should really be
 // in  a little class, but I can't be bothered !
@@ -3303,7 +3306,7 @@ void CoordinateSystem::listHeader(LogIO& os, Coordinate* pc, unsigned int& width
             temp = "?";
           }
           if (i > 0) {
-            sName += std::string(" ") + temp;
+            sName += " " + temp;
           } else {
             sName += temp;
           }
@@ -3338,7 +3341,7 @@ void CoordinateSystem::listHeader(LogIO& os, Coordinate* pc, unsigned int& width
             temp = "?";
           }
           if (i > 0) {
-            sName += std::string(" ") + temp;
+            sName += " " + temp;
           } else {
             sName += temp;
           }
@@ -3632,7 +3635,8 @@ void CoordinateSystem::clearFlags(LogIO& os) const
 }
 
 bool CoordinateSystem::velocityIncrement(double& velocityInc, SpectralCoordinate& sc,
-                                         MDoppler::Types doppler, const std::string& velUnits) const {
+                                         MDoppler::Types doppler,
+                                         const std::string& velUnits) const {
   // DO this the hard way for now until Wim gives me spectralMachine
 
   if (sc.nWorldAxes() != 1) return false;
@@ -3715,8 +3719,10 @@ void CoordinateSystem::listPointingCenter(LogIO& os) const {
       Quantum<double> qLat = pc.getLat(Unit(std::string("deg")));
       //
       std::string listUnits;
-      std::string lon = coordinates_p[iC]->formatQuantity(listUnits, form, qLon, 0, true, true, prec);
-      std::string lat = coordinates_p[iC]->formatQuantity(listUnits, form, qLat, 1, true, true, prec);
+      std::string lon =
+          coordinates_p[iC]->formatQuantity(listUnits, form, qLon, 0, true, true, prec);
+      std::string lat =
+          coordinates_p[iC]->formatQuantity(listUnits, form, qLat, 1, true, true, prec);
       //
       ostringstream oss;
       oss << "Pointing center     :  " << lon << "  " << lat;
@@ -4386,17 +4392,18 @@ void CoordinateSystem::setSpectralConversion(const std::string frequencySystem) 
   ThrowIf(!setSpectralConversion(err, frequencySystem), err);
 }
 
-bool CoordinateSystem::setSpectralConversion(std::string& errorMsg, const std::string frequencySystem) {
+bool CoordinateSystem::setSpectralConversion(std::string& errorMsg,
+                                             const std::string frequencySystem) {
   if (!hasSpectralAxis()) {
     return true;
   }
   if (!hasDirectionCoordinate()) {
-    errorMsg = std::string("No DirectionCoordinate; cannot set Spectral conversion layer");
+    errorMsg = "No DirectionCoordinate; cannot set Spectral conversion layer";
     return false;
   }
   MFrequency::Types ctype;
   if (!MFrequency::getType(ctype, frequencySystem)) {
-    errorMsg = std::string("invalid frequency system " + frequencySystem);
+    errorMsg = ("invalid frequency system " + frequencySystem);
     return false;
   }
 
@@ -4419,13 +4426,13 @@ bool CoordinateSystem::setSpectralConversion(std::string& errorMsg, const std::s
   const ObsInfo& oi = obsInfo();
   std::string telescope = oi.telescope();
   if (!MeasTable::Observatory(position, telescope)) {
-    errorMsg = std::string("Cannot find observatory; cannot set Spectral conversion layer");
+    errorMsg = "Cannot find observatory; cannot set Spectral conversion layer";
     return false;
   }
   epoch = oi.obsDate();
   double t = epoch.getValue().get();
   if (t <= 0.0) {
-    errorMsg = std::string("Epoch not valid; cannot set Spectral conversion layer");
+    errorMsg = "Epoch not valid; cannot set Spectral conversion layer";
     return false;
   }
   coord.setReferenceConversion(ctype, epoch, position, direction);

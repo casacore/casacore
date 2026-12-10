@@ -26,7 +26,6 @@
 #include <time.h>
 #include <casacore/casa/fstream.h>
 #include <casacore/casa/System/ProgressMeter.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/IO/AipsIO.h>
@@ -49,8 +48,9 @@ static Block<std::string> stderr_title;
 static Block<int> stderr_time;
 static Block<bool> stderr_startflag;
 const char *ProgressMeter::PROGRESSFILE = "/tmp/xidjapdfs";
-static int stderr_creation_function(double min, double max, const std::string &t, const std::string &,
-                                    const std::string &, const std::string &, bool) {
+static int stderr_creation_function(double min, double max, const std::string &t,
+                                    const std::string &, const std::string &, const std::string &,
+                                    bool) {
   int n = stderr_min.nelements() + 1;
   stderr_min.resize(n);
   stderr_max.resize(n);
@@ -152,9 +152,9 @@ void (*ProgressMeter::done_function_p)(int) = stderr_done_function;
 ProgressMeter::ProgressMeter()
     : id_p(-1), min_p(0.0), max_p(1.0), update_every_p(1), update_count_p(0) {}
 
-ProgressMeter::ProgressMeter(double min, double max, const std::string &title, const std::string &subtitle,
-                             const std::string &minlabel, const std::string &maxlabel, bool estimateTime,
-                             int updateEvery)
+ProgressMeter::ProgressMeter(double min, double max, const std::string &title,
+                             const std::string &subtitle, const std::string &minlabel,
+                             const std::string &maxlabel, bool estimateTime, int updateEvery)
     : id_p(-1), min_p(min), max_p(max), update_every_p(updateEvery), update_count_p(0) {
   // Correct silently
   if (update_every_p <= 0) {

@@ -31,7 +31,6 @@
 #include <casacore/ms/MeasurementSets/MSAntenna.h>
 #include <casacore/ms/MeasurementSets/MSAntennaColumns.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

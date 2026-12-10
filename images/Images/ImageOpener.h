@@ -109,14 +109,16 @@ class ImageOpener {
   // Non-Casacore image types must have been registered to be known.
   // Note that class ImageProxy has a function to open an image from a file
   // or from an image expression.
-  static LatticeBase* openImage(const std::string& fileName, const MaskSpecifier& = MaskSpecifier());
+  static LatticeBase* openImage(const std::string& fileName,
+                                const MaskSpecifier& = MaskSpecifier());
 
   // Open a Casacore paged image of any data type.
   static LatticeBase* openPagedImage(const std::string& fileName,
                                      const MaskSpecifier& = MaskSpecifier());
 
   // Open an HDF5 paged image of any data type.
-  static LatticeBase* openHDF5Image(const std::string& fileName, const MaskSpecifier& = MaskSpecifier());
+  static LatticeBase* openHDF5Image(const std::string& fileName,
+                                    const MaskSpecifier& = MaskSpecifier());
 
   // Open a persistent image concatenation of any type.
   static LatticeBase* openImageConcat(const std::string& fileName);

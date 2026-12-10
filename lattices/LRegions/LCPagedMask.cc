@@ -45,7 +45,8 @@ LCPagedMask::LCPagedMask(const TiledShape& latticShape, const std::string& table
   setMaskPtr(itsMask);
 }
 
-LCPagedMask::LCPagedMask(const TiledShape& maskShape, const LCBox& box, const std::string& tableName)
+LCPagedMask::LCPagedMask(const TiledShape& maskShape, const LCBox& box,
+                         const std::string& tableName)
     : LCRegionSingle(box.latticeShape()), itsBox(box) {
   // Check if box shape and mask shape are equal.
   if (itsBox.shape() != maskShape.shape()) {

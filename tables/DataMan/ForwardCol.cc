@@ -168,7 +168,8 @@ void ForwardColumnEngine::reopenRW() {
   }
 }
 
-DataManager* ForwardColumnEngine::makeObject(const std::string& dataManagerName, const Record& spec) {
+DataManager* ForwardColumnEngine::makeObject(const std::string& dataManagerName,
+                                             const Record& spec) {
   DataManager* dmPtr = new ForwardColumnEngine(dataManagerName, spec);
   return dmPtr;
 }
@@ -235,7 +236,8 @@ void ForwardColumn::basePrepare(const Table& thisTable, bool writable) {
   // Open the original table as stored in the special keyword.
   // Open it for read/write if this table is writable and if the
   // original table file is writable.
-  std::string name = thisCol.keywordSet().asString("_ForwardColumn_TableName" + enginePtr_p->suffix());
+  std::string name =
+      thisCol.keywordSet().asString("_ForwardColumn_TableName" + enginePtr_p->suffix());
   name = Path::addDirectory(name, thisTable.tableName());
   writable_p = writable;
   if (writable_p) {
@@ -413,7 +415,9 @@ void ForwardColumn::putDComplex(rownr_t rownr, const DComplex* dataPtr) {
   colPtr_p->put(rownr, dataPtr);
 }
 
-void ForwardColumn::getString(rownr_t rownr, std::string* dataPtr) { colPtr_p->get(rownr, dataPtr); }
+void ForwardColumn::getString(rownr_t rownr, std::string* dataPtr) {
+  colPtr_p->get(rownr, dataPtr);
+}
 void ForwardColumn::putString(rownr_t rownr, const std::string* dataPtr) {
   colPtr_p->put(rownr, dataPtr);
 }

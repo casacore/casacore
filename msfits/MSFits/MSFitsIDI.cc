@@ -25,6 +25,7 @@
 //----------------------------------------------------------------------------
 
 #include <casacore/msfits/MSFits/MSFitsIDI.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/msfits/MSFits/FitsIDItoMS.h>
 #include <casacore/fits/FITS/fitsio.h>
 #include <casacore/casa/IO/ArrayIO.h>

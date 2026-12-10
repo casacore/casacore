@@ -58,7 +58,7 @@
 #include <casacore/tables/Tables/TabVecMath.h>
 #include <casacore/tables/Tables/TableCopy.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <sstream>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/OS/Directory.h>
@@ -1779,15 +1779,18 @@ void MSConcat::checkShape(const IPosition& otherShape) const {
   const unsigned int nAxes = std::min(itsFixedShape.nelements(), otherShape.nelements());
   DebugAssert(nAxes > 0 && nAxes < 4, AipsError);
   if (nAxes > 1 && itsFixedShape(1) != otherShape(1)) {
-    throw(AipsError(
-        std::string("MSConcat::checkShapes\n") + std::string("cannot concatenate this measurement set as ") +
-        std::string("it has a different number of channels\n") + std::string("and this cannot be changed")));
+    throw(
+        AipsError("MSConcat::checkShapes\n"
+                  "cannot concatenate this measurement set as "
+                  "it has a different number of channels\n"
+                  "and this cannot be changed"));
   }
   if (itsFixedShape(0) != otherShape(0)) {
-    throw(AipsError(std::string("MSConcat::checkShapes\n") +
-                    std::string("cannot concatenate this measurement set as ") +
-                    std::string("it has a different number of correlations\n") +
-                    std::string("and this cannot be changed")));
+    throw(
+        AipsError("MSConcat::checkShapes\n"
+                  "cannot concatenate this measurement set as "
+                  "it has a different number of correlations\n"
+                  "and this cannot be changed"));
   }
 }
 
@@ -3492,7 +3495,8 @@ Block<unsigned int> MSConcat::copySpwAndPol(const MSSpectralWindow& otherSpw,
   MSDataDescColumns& ddCols = dataDescription();
 
   const Quantum<double> freqTol = itsFreqTol;
-  const std::string& spwIdxName = MSDataDescription::columnName(MSDataDescription::SPECTRAL_WINDOW_ID);
+  const std::string& spwIdxName =
+      MSDataDescription::columnName(MSDataDescription::SPECTRAL_WINDOW_ID);
   const std::string& polIdxName = MSDataDescription::columnName(MSDataDescription::POLARIZATION_ID);
   Vector<std::string> ddIndexCols(2);
   ddIndexCols(0) = spwIdxName;

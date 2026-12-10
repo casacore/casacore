@@ -29,7 +29,6 @@
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/fits/FITS/hdu.h>
 #include <casacore/fits/FITS/fitsio.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/stdlib.h>
 #include <casacore/casa/namespace.h>

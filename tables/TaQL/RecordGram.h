@@ -28,7 +28,6 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/TableGram.h>
 #include <casacore/tables/TaQL/TaQLStyle.h>
 #include <casacore/tables/Tables/Table.h>
@@ -92,10 +91,14 @@ int& recordGramPosition();
 int recordGramInput(char* buf, int max_size);
 
 // A function to remove escaped characters.
-inline std::string recordGramRemoveEscapes(const std::string& in) { return tableGramRemoveEscapes(in); }
+inline std::string recordGramRemoveEscapes(const std::string& in) {
+  return tableGramRemoveEscapes(in);
+}
 
 // A function to remove quotes from a quoted string.
-inline std::string recordGramRemoveQuotes(const std::string& in) { return tableGramRemoveQuotes(in); }
+inline std::string recordGramRemoveQuotes(const std::string& in) {
+  return tableGramRemoveQuotes(in);
+}
 
 // </group>
 
@@ -116,11 +119,11 @@ inline std::string recordGramRemoveQuotes(const std::string& in) { return tableG
 
 class RecordGramVal {
  public:
-  int type;        // # i=Int, f=Double, c=DComplex, s=String r=Regex
-  std::string str;      // # string literal; table name; field name; unit
-  bool bval;       // # bool literal
-  int64_t ival;    // # integer literal
-  double dval[2];  // # Double/DComplex literal
+  int type;         // # i=Int, f=Double, c=DComplex, s=String r=Regex
+  std::string str;  // # string literal; table name; field name; unit
+  bool bval;        // # bool literal
+  int64_t ival;     // # integer literal
+  double dval[2];   // # Double/DComplex literal
 };
 
 // <summary>
@@ -200,7 +203,8 @@ class RecordGram {
   static Array<double> expr2ArrayDouble(const std::string& expr, const Record& vars = Record(),
                                         const std::string& unit = std::string());
   static Array<DComplex> expr2ArrayComplex(const std::string& expr, const Record& vars = Record());
-  static Array<std::string> expr2ArrayString(const std::string& expr, const Record& vars = Record());
+  static Array<std::string> expr2ArrayString(const std::string& expr,
+                                             const Record& vars = Record());
   static Array<MVTime> expr2ArrayDate(const std::string& expr, const Record& vars = Record());
   // </group>
 

@@ -37,7 +37,8 @@ template <class t>
 indexError<t>::indexError(t oI, const char *str, Category c) : IndexError(str, c), oIndex(oI) {}
 
 template <class t>
-indexError<t>::indexError(t oI, const std::string &str, Category c) : IndexError(str, c), oIndex(oI) {}
+indexError<t>::indexError(t oI, const std::string &str, Category c)
+    : IndexError(str, c), oIndex(oI) {}
 
 template <class t>
 indexError<t>::~indexError() noexcept {}

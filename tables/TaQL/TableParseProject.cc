@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/TableParseProject.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/TableParseQuery.h>
 #include <casacore/tables/TaQL/TableParseGroupby.h>
 #include <casacore/tables/TaQL/TableParseUpdate.h>
@@ -54,9 +55,10 @@ TableParseProject::TableParseProject(const TableParseTableList& tableList)
 // # Only take the part beyond the period.
 // # Extend the block each time. Since there are only a few column names,
 // # this will not be too expensive.
-void TableParseProject::handleColumn(int stringType, const std::string& name, const TableExprNode& expr,
-                                     const std::string& newName, const std::string& newNameMask,
-                                     const std::string& newDtype, TableParseQuery& tpq) {
+void TableParseProject::handleColumn(int stringType, const std::string& name,
+                                     const TableExprNode& expr, const std::string& newName,
+                                     const std::string& newNameMask, const std::string& newDtype,
+                                     TableParseQuery& tpq) {
   if (expr.isNull() && stringType >= 0) {
     // A wildcarded column name is given.
     handleWildColumn(stringType, name);
@@ -525,7 +527,8 @@ void TableParseProject::addColumnDesc(TableDesc& td, DataType dtype, const std::
                                       int options, int ndim, const IPosition& shape,
                                       const std::string& dmType, const std::string& dmGroup,
                                       const std::string& comment, const TableRecord& keywordSet,
-                                      const Vector<std::string>& unitName, const Record& attributes) {
+                                      const Vector<std::string>& unitName,
+                                      const Record& attributes) {
   if (ndim < 0) {
     switch (dtype) {
       case TpBool:
@@ -657,8 +660,8 @@ void TableParseProject::addColumnDesc(TableDesc& td, DataType dtype, const std::
   }
 }
 
-std::pair<ColumnDesc, Record> TableParseProject::findColumnInfo(const std::string& colName,
-                                                                const std::string& newColName) const {
+std::pair<ColumnDesc, Record> TableParseProject::findColumnInfo(
+    const std::string& colName, const std::string& newColName) const {
   std::string columnName, shorthand;
   Vector<std::string> fieldNames;
   if (TableParseUtil::splitName(shorthand, columnName, fieldNames, colName, true, false, true)) {
@@ -759,8 +762,7 @@ TableExprNode TableParseProject::handleKeyCol(const std::string& name, bool tryP
       } else {
         if (tab.nrow() != firstColTable_p.nrow()) {
           throw TableInvExpr("Nr of rows (" + std::to_string(tab.nrow()) + ") in table column " +
-                             std::string(name) + " differs from column " +
-                             std::string(firstColName_p) + " (" +
+                             name + " differs from column " + firstColName_p + " (" +
                              std::to_string(firstColTable_p.nrow()) + ')');
         }
       }

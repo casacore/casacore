@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MSSel/MSUvDistParse.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MeasurementSets/MSColumns.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/tables/TaQL/RecordGram.h>
@@ -84,9 +85,10 @@ const TableExprNode* MSUvDistParse::selectUVRange(const double& startUV, const d
     endPoint = endUV;
     wavelengthUnit = true;
   } else {
-    std::string Mesg = "Unrecognized units " + units +
-                  " found.  Possible (case insensitive) units are [KM]LAMBDA for wavelengths or "
-                  "[K]M for distance.";
+    std::string Mesg =
+        "Unrecognized units " + units +
+        " found.  Possible (case insensitive) units are [KM]LAMBDA for wavelengths or "
+        "[K]M for distance.";
     throw(MSSelectionUvDistParseError(Mesg));
   }
 

@@ -25,7 +25,6 @@
 
 // # Includes
 #include <casacore/casa/Json/JsonOut.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Containers/Record.h>
 
@@ -61,12 +60,14 @@ template <typename T>
 inline void JsonOut::putArray(const Array<T>& arr, const std::string& indent, bool firstLine) {
   putArray(arr, indent, firstLine, false);
 }
-inline void JsonOut::putArray(const Array<std::string>& arr, const std::string& indent, bool firstLine) {
+inline void JsonOut::putArray(const Array<std::string>& arr, const std::string& indent,
+                              bool firstLine) {
   putArray(arr, indent, firstLine, true);
 }
 
 template <typename T>
-void JsonOut::putArray(const Array<T>& arr, const std::string& indent, bool firstLine, bool valueEndl) {
+void JsonOut::putArray(const Array<T>& arr, const std::string& indent, bool firstLine,
+                       bool valueEndl) {
   if (!firstLine) itsStream << indent;
   itsStream << '[';
   bool first = true;

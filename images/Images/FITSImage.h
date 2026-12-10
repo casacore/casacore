@@ -34,7 +34,6 @@
 #include <casacore/tables/DataMan/TiledFileAccess.h>
 #include <casacore/lattices/Lattices/TiledShape.h>
 #include <casacore/fits/FITS/fits.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 
 #include <string>

@@ -36,7 +36,7 @@ bool EnvironmentVariable::isDefined(const std::string& name) { return getenv(nam
 
 std::string EnvironmentVariable::get(const std::string& name) {
   char* env = getenv(name.c_str());
-  if (env) return std::string(env);
+  if (env) return env;
   return std::string();
 }
 

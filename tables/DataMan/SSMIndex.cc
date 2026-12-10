@@ -214,7 +214,7 @@ unsigned int SSMIndex::getIndex(rownr_t aRowNumber, const std::string& colName) 
   unsigned int anIndex = binarySearchBrackets(isFound, itsLastRow, aRowNumber, itsNUsed);
   if (anIndex >= itsNUsed) {
     throw TableError("SSMIndex::getIndex - access to non-existing row " +
-                     std::string(std::to_string(aRowNumber)) + " in column " + colName + " of table " +
+                     std::to_string(aRowNumber) + " in column " + colName + " of table " +
                      itsSSMPtr->table().tableName());
   }
   return anIndex;

@@ -27,6 +27,7 @@
 #define IMAGES_IMAGECONCAT_TCC
 
 #include <casacore/images/Images/ImageConcat.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/images/Images/ImageOpener.h>
 
 #include <casacore/casa/OS/Timer.h>

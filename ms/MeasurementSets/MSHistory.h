@@ -88,7 +88,8 @@ class MSHistory : public MSHistoryEnums, public MSTable<MSHistoryEnums> {
   // </thrown>
   // <group name=tableLikeConstructors>
   MSHistory(const std::string &tableName, TableOption = Table::Old);
-  MSHistory(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
+  MSHistory(const std::string &tableName, const std::string &tableDescName,
+            TableOption = Table::Old);
   MSHistory(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSHistory(const Table &table);
   MSHistory(const MSHistory &other);
@@ -112,7 +113,8 @@ class MSHistory : public MSHistoryEnums, public MSTable<MSHistoryEnums> {
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSHistory referenceCopy(const std::string &newTableName, const Block<std::string> &writableColumns) const;
+  MSHistory referenceCopy(const std::string &newTableName,
+                          const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

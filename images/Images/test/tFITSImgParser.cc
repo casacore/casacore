@@ -61,7 +61,7 @@ int main(int argc, const char* argv[]) {
     // process the default image
     if (isdefaultinput) {
       // check the name information
-      AlwaysAssert(fitsImg.fitsname(true) == std::string("mexinputtest.fits"), AipsError);
+      AlwaysAssert(fitsImg.fitsname(true) == "mexinputtest.fits", AipsError);
 
       // check the number of extensions
       AlwaysAssert(fitsImg.get_numhdu() == 7, AipsError);

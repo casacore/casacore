@@ -33,8 +33,8 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-FITSErrorImage::FITSErrorImage(const std::string& name, unsigned int whichRep, unsigned int whichHDU,
-                               FITSErrorImage::ErrorType errtype)
+FITSErrorImage::FITSErrorImage(const std::string& name, unsigned int whichRep,
+                               unsigned int whichHDU, FITSErrorImage::ErrorType errtype)
     : FITSImage(name, whichRep, whichHDU), errtype_p(errtype) {
   setupMask();
 }

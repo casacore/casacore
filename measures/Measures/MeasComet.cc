@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/measures/Measures/MeasComet.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/measures/Measures/MeasIERS.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Quanta/MVRadialVelocity.h>
@@ -218,15 +219,15 @@ bool MeasComet::initMeas(const std::string &which, const Table *tabin) {
   reqcols[0] = "MJD";
   reqcols[1] = "RA";
   reqcols[2] = "DEC";
-  reqcols[3] = "Rho";         // Distance from Earth in AU.
-  reqcols[4] = "RadVel";      // AU/d
+  reqcols[3] = "Rho";              // Distance from Earth in AU.
+  reqcols[4] = "RadVel";           // AU/d
   Vector<std::string> optcols(2);  // Get these columns if the table has them.
-  optcols[0] = "DiskLong";    // The positions of surface features may be
-  optcols[1] = "DiskLat";     // neither known nor needed.
+  optcols[0] = "DiskLong";         // The positions of surface features may be
+  optcols[1] = "DiskLat";          // neither known nor needed.
   static const std::string tplc = "measures.comet.directory";
 
   if (!measured_p && measFlag_p) {
-    LogIO os(LogOrigin("MeasComet", std::string("initMeas(String, Table *)"), WHERE));
+    LogIO os(LogOrigin("MeasComet", "initMeas(String, Table *)", WHERE));
 
     closeMeas();  // seems to need this to ensure full initialization (TT)
     measFlag_p = false;
@@ -307,7 +308,7 @@ bool MeasComet::initMeas(const std::string &which, const Table *tabin) {
       }
     }
     if (!ok) {
-      os << std::string("Invalid comet table ") + tp_p << LogIO::EXCEPTION;
+      os << "Invalid comet table " + tp_p << LogIO::EXCEPTION;
     }
     measured_p = true;
   }
@@ -321,7 +322,7 @@ double MeasComet::getTemperature(const bool squawk) {
   if (!haveTriedExtras_p) getExtras();
 
   if (temperature_p < 0.0 && squawk) {
-    LogIO os(LogOrigin("MeasComet", std::string("getTemperature(True)"), WHERE));
+    LogIO os(LogOrigin("MeasComet", "getTemperature(True)", WHERE));
 
     os << LogIO::SEVERE
        << "The comet table is missing the T_mean keyword, which holds the temperature."
@@ -334,7 +335,7 @@ double MeasComet::getMeanRad(const bool squawk) {
   if (!haveTriedExtras_p) getExtras();
 
   if (mean_rad_p < 0.0 && squawk) {
-    LogIO os(LogOrigin("MeasComet", std::string("getMeanRad(True)"), WHERE));
+    LogIO os(LogOrigin("MeasComet", "getMeanRad(True)", WHERE));
 
     os << LogIO::SEVERE  // Remove/modify this when it starts supporting triaxiality.
        << "The table is missing the meanrad keyword, needed to calculate the apparent diameter."
@@ -343,8 +344,8 @@ double MeasComet::getMeanRad(const bool squawk) {
   return mean_rad_p;
 }
 
-double MeasComet::get_Quantity_keyword(const TableRecord &ks, const std::string &kw, const Unit &unit,
-                                       bool &success) {
+double MeasComet::get_Quantity_keyword(const TableRecord &ks, const std::string &kw,
+                                       const Unit &unit, bool &success) {
   try {
     const Record rec(ks.asRecord(kw));
     const Quantity q(rec.asDouble("value"), rec.asString("unit"));

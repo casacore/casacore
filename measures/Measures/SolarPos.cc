@@ -169,8 +169,8 @@ const MVPosition &SolarPos::barySunDerivative(double epoch) {
 
 void SolarPos::initialize_statics() {
   // Get the interpolation interval
-  interval_reg = AipsrcValue<double>::registerRC(std::string("measures.solarpos.d_interval"), Unit("d"),
-                                                 Unit("d"), SolarPos::INTV);
+  interval_reg = AipsrcValue<double>::registerRC(std::string("measures.solarpos.d_interval"),
+                                                 Unit("d"), Unit("d"), SolarPos::INTV);
   usejpl_reg = AipsrcValue<bool>::registerRC(std::string("measures.solarpos.b_usejpl"), false);
 }
 

@@ -409,11 +409,11 @@ class TableExprFuncNode : public TableExprNodeMulti {
   static std::string stringValue(bool val, const std::string& fmt, int width);
   static std::string stringValue(int64_t val, const std::string& fmt, int width);
   static std::string stringValue(double val, const std::string& fmt, int width, int prec,
-                            const std::pair<int, int>& mvFormat, const Unit& unit);
+                                 const std::pair<int, int>& mvFormat, const Unit& unit);
   static std::string stringValue(const DComplex& val, const std::string& fmt, int width, int prec);
   static std::string stringValue(const std::string& val, const std::string& fmt, int width);
   static std::string stringValue(const MVTime& val, const std::string& fmt, int width,
-                            const std::pair<int, int>& mvFormat);
+                                 const std::pair<int, int>& mvFormat);
 
   // Convert angle to a string (hms or dms).
   // <group>

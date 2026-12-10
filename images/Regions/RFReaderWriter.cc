@@ -23,6 +23,7 @@
 // #                        520 Edgemont Road
 // #                        Charlottesville, VA 22903-2475 USA
 #include <casacore/images/Regions/RFReaderWriter.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/images/Regions/AipsIOReaderWriter.h>
 
 #include <string>
@@ -51,9 +52,13 @@ void RFError::set(const std::string& error, bool isFatal) {
 
 // Non-Static Methods //
 
-void RFReaderWriter::setFile(const std::string& filename) { pFilename_p = new std::string(filename.c_str()); }
+void RFReaderWriter::setFile(const std::string& filename) {
+  pFilename_p = new std::string(filename.c_str());
+}
 
-void RFReaderWriter::setName(const std::string& regionName) { pRegionName_p = new std::string(regionName); }
+void RFReaderWriter::setName(const std::string& regionName) {
+  pRegionName_p = new std::string(regionName);
+}
 
 const RFError& RFReaderWriter::lastError() const { return lastError_p; }
 

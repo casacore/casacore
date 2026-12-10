@@ -67,8 +67,8 @@ ImageAttrHandlerHDF5& ImageAttrHandlerHDF5::attachHid(const HDF5Object& hid, boo
 }
 
 void ImageAttrHandlerHDF5::flush() {
-  for (map<std::string, ImageAttrGroupHDF5>::iterator it = itsGroupMap.begin(); it != itsGroupMap.end();
-       ++it) {
+  for (map<std::string, ImageAttrGroupHDF5>::iterator it = itsGroupMap.begin();
+       it != itsGroupMap.end(); ++it) {
     it->second.flush(*itsGroup, it->first);
   }
 }

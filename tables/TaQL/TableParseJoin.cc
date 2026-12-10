@@ -57,7 +57,8 @@ int64_t TableParseJoin::findRow(const TableExprId& id) const {
 }
 
 void TableParseJoin::addTable(int tabnr, const std::string& name, const Table& ftab,
-                              const std::string& shorthand, const std::vector<const Table*>& tempTables,
+                              const std::string& shorthand,
+                              const std::vector<const Table*>& tempTables,
                               const std::vector<TableParseQuery*>& stack) {
   // First add the table to the FROM tables in the parent which gives
   // the Table object.

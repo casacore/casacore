@@ -235,8 +235,9 @@ void MSTable<MSEnum>::addColumnCompression(TableDesc& td, MSTable<MSEnum>::ColEn
 
 template <class MSEnum>
 void MSTable<MSEnum>::colMapDef(MSTableMaps& maps, MSTable<MSEnum>::ColEnum col,
-                                const std::string& colName, DataType colType, const std::string& colComment,
-                                const std::string& colUnit, const std::string& colMeasureType) {
+                                const std::string& colName, DataType colType,
+                                const std::string& colComment, const std::string& colUnit,
+                                const std::string& colMeasureType) {
   MSTableImpl::colMapDef(maps.columnMap_p, maps.colDTypeMap_p, maps.colCommentMap_p,
                          maps.colUnitMap_p, maps.colMeasureTypeMap_p, col, colName, colType,
                          colComment, colUnit, colMeasureType);
@@ -244,7 +245,8 @@ void MSTable<MSEnum>::colMapDef(MSTableMaps& maps, MSTable<MSEnum>::ColEnum col,
 
 template <class MSEnum>
 void MSTable<MSEnum>::keyMapDef(MSTableMaps& maps, MSTable<MSEnum>::KeyEnum key,
-                                const std::string& keyName, DataType keyType, const std::string& keyComment) {
+                                const std::string& keyName, DataType keyType,
+                                const std::string& keyComment) {
   MSTableImpl::keyMapDef(maps.keywordMap_p, maps.keyDTypeMap_p, maps.keyCommentMap_p, key, keyName,
                          keyType, keyComment);
 }

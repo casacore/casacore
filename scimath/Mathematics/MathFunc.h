@@ -34,7 +34,6 @@
 #include <casacore/casa/BasicSL/Constants.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

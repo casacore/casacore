@@ -31,7 +31,6 @@
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/tables/Tables/Table.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <map>
@@ -106,8 +105,8 @@ class MSTableImpl {
                            const std::string& keyComment);
 
   // add a MeasureColumn for the specified Measure, with default reference
-  static void addMeasColumn(TableDesc& td, const std::string& colName, const std::string& colMeasure,
-                            const std::string& refCol);
+  static void addMeasColumn(TableDesc& td, const std::string& colName,
+                            const std::string& colMeasure, const std::string& refCol);
 
   // Add the compress option for the given column to the TableDesc.
   static void addColumnCompression(TableDesc&, const std::string& colName, bool autoScale,
@@ -118,15 +117,16 @@ class MSTableImpl {
 
   // Define an entry in the column maps
   static void colMapDef(std::map<int, std::string>& colMap, std::map<int, int>& colDTypeMap,
-                        std::map<int, std::string>& colCommentMap, std::map<int, std::string>& colUnitMap,
-                        std::map<int, std::string>& colMeasureTypeMap, int col, const std::string& colName,
-                        int colType, const std::string& colComment, const std::string& colUnit,
-                        const std::string& colMeasureType);
+                        std::map<int, std::string>& colCommentMap,
+                        std::map<int, std::string>& colUnitMap,
+                        std::map<int, std::string>& colMeasureTypeMap, int col,
+                        const std::string& colName, int colType, const std::string& colComment,
+                        const std::string& colUnit, const std::string& colMeasureType);
 
   // Define an entry in the keyword maps
   static void keyMapDef(std::map<int, std::string>& keyMap, std::map<int, int>& keyDTypeMap,
-                        std::map<int, std::string>& keyCommentMap, int key, const std::string& keyName,
-                        int keyType, const std::string& keyComment);
+                        std::map<int, std::string>& keyCommentMap, int key,
+                        const std::string& keyName, int keyType, const std::string& keyComment);
 
   // tableDesc convenience functions
   // <group>

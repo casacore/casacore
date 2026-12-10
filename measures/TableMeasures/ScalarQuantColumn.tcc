@@ -36,7 +36,6 @@
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColumnDesc.h>
 #include <casacore/tables/Tables/TableError.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -54,7 +53,8 @@ ScalarQuantColumn<T>::ScalarQuantColumn(const Table& tab, const std::string& col
 }
 
 template <class T>
-ScalarQuantColumn<T>::ScalarQuantColumn(const Table& tab, const std::string& columnName, const Unit& u)
+ScalarQuantColumn<T>::ScalarQuantColumn(const Table& tab, const std::string& columnName,
+                                        const Unit& u)
     : itsDataCol(nullptr), itsUnitsCol(nullptr) {
   init(tab, columnName);
   itsUnitOut = u;

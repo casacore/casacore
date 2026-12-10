@@ -27,7 +27,8 @@
 #include <casacore/ms/MSSel/MSSpwIndex.h>
 #include <casacore/ms/MeasurementSets/MSColumns.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
+#include <sstream>
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/ms/MSSel/MSSelectionErrorHandler.h>
 
@@ -87,7 +88,8 @@ const TableExprNode* MSSpwParse::selectSpwIdsFromIDList(const Vector<int>& SpwId
   int nDDIDRows;
   bool Found;
   TableExprNode condition;
-  const std::string DATA_DESC_ID = MS::columnName(MS::DATA_DESC_ID), FLAG_COL = MS::columnName(MS::FLAG);
+  const std::string DATA_DESC_ID = MS::columnName(MS::DATA_DESC_ID),
+                    FLAG_COL = MS::columnName(MS::FLAG);
 
   nDDIDRows = msDataDescSubTable.nrow();
   mapDDID2SpwID.resize(nDDIDRows);

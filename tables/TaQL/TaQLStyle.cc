@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/TaQLStyle.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Utilities/Assert.h>
 
@@ -91,7 +92,7 @@ void TaQLStyle::defineSynonym(const std::string& command) {
   std::string cmd(command);  // to make it non-const
   std::string::size_type pos = cmd.find('=');
   AlwaysAssert(pos != std::string::npos, AipsError);
-  defineSynonym(trim(std::string(cmd.substr(0, pos))), trim(std::string(cmd.substr(pos + 1))));
+  defineSynonym(trim(cmd.substr(0, pos)), trim(cmd.substr(pos + 1)));
 }
 
 std::string TaQLStyle::findSynonym(const std::string& synonym) const {

@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MSSel/MSFieldIndex.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/casa/Arrays/MaskedArray.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
@@ -63,7 +64,8 @@ Vector<int> MSFieldIndex::matchFieldRegexOrPattern(const std::string& pattern, c
 }
 //-------------------------------------------------------------------------
 
-Vector<int> MSFieldIndex::matchFieldNameRegexOrPattern(const std::string& pattern, const bool regex) {
+Vector<int> MSFieldIndex::matchFieldNameRegexOrPattern(const std::string& pattern,
+                                                       const bool regex) {
   // Match a field name to a set of field id's
   // Input:
   //    name             const String&            Field name to match
@@ -107,7 +109,8 @@ Vector<int> MSFieldIndex::maskFieldIDs(const Vector<int>& ids) {
 }
 //-------------------------------------------------------------------------
 
-Vector<int> MSFieldIndex::matchFieldCodeRegexOrPattern(const std::string& pattern, const bool regex) {
+Vector<int> MSFieldIndex::matchFieldCodeRegexOrPattern(const std::string& pattern,
+                                                       const bool regex) {
   // Match a field name to a set of field id's
   // Input:
   //    name             const String&            Field name to match

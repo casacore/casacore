@@ -126,8 +126,8 @@ class ImageAttrHandlerHDF5 : public ImageAttrHandler {
   virtual void closeGroup(const std::string& groupName);
 
  private:
-  bool itsCanWrite;                                  // # writable?
-  std::shared_ptr<HDF5Group> itsGroup;               // # HDF5 group to add to
+  bool itsCanWrite;                                       // # writable?
+  std::shared_ptr<HDF5Group> itsGroup;                    // # HDF5 group to add to
   std::map<std::string, ImageAttrGroupHDF5> itsGroupMap;  // # attribute groups
 };
 

@@ -33,7 +33,6 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/measures/TableMeasures/ScalarMeasColumn.h>
 #include <casacore/measures/TableMeasures/ScalarQuantColumn.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

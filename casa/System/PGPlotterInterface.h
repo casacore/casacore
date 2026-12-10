@@ -145,13 +145,13 @@ class PGPlotterInterface {
   virtual void ask(bool flag) = 0;
   virtual void bbuf() = 0;
   virtual void bin(const Vector<float> &x, const Vector<float> &data, bool center) = 0;
-  virtual void box(const std::string &xopt, float xtick, int nxsub, const std::string &yopt, float ytick,
-                   int nysub) = 0;
+  virtual void box(const std::string &xopt, float xtick, int nxsub, const std::string &yopt,
+                   float ytick, int nysub) = 0;
   virtual void circ(float xcent, float ycent, float radius) = 0;
   virtual void conb(const Matrix<float> &a, const Vector<float> &c, const Vector<float> &tr,
                     float blank) = 0;
-  virtual void conl(const Matrix<float> &a, float c, const Vector<float> &tr, const std::string &label,
-                    int intval, int minint) = 0;
+  virtual void conl(const Matrix<float> &a, float c, const Vector<float> &tr,
+                    const std::string &label, int intval, int minint) = 0;
   virtual void cons(const Matrix<float> &a, const Vector<float> &c, const Vector<float> &tr) = 0;
   virtual void cont(const Matrix<float> &a, const Vector<float> &c, bool nc,
                     const Vector<float> &tr) = 0;
@@ -207,7 +207,8 @@ class PGPlotterInterface {
   virtual int qlw() = 0;
   virtual Vector<float> qpos() = 0;
   virtual int qtbg() = 0;
-  virtual Vector<float> qtxt(float x, float y, float angle, float fjust, const std::string &text) = 0;
+  virtual Vector<float> qtxt(float x, float y, float angle, float fjust,
+                             const std::string &text) = 0;
   virtual Vector<float> qvp(int units) = 0;
   virtual Vector<float> qvsz(int units) = 0;
   virtual Vector<float> qwin() = 0;
@@ -232,8 +233,8 @@ class PGPlotterInterface {
   virtual void subp(int nxsub, int nysub) = 0;
   virtual void svp(float xleft, float xright, float ybot, float ytop) = 0;
   virtual void swin(float x1, float x2, float y1, float y2) = 0;
-  virtual void tbox(const std::string &xopt, float xtick, int nxsub, const std::string &yopt, float ytick,
-                    int nysub) = 0;
+  virtual void tbox(const std::string &xopt, float xtick, int nxsub, const std::string &yopt,
+                    float ytick, int nysub) = 0;
   virtual void text(float x, float y, const std::string &text) = 0;
   virtual void unsa() = 0;
   virtual void updt() = 0;

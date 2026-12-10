@@ -26,7 +26,6 @@
 // # Includes
 #include <casacore/tables/Tables/TableInfo.h>
 #include <casacore/tables/Tables/PlainTable.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/OS/File.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/fstream.h>
@@ -59,14 +58,14 @@ TableInfo::TableInfo(const std::string& fileName) : writeIt_p(true) {
   }
   len = os.gcount();
   if (len > 7) {
-    type_p = std::string(buf + 7);
+    type_p = (buf + 7);
   }
   if (!os.getline(buf, 1024)) {  // SubType = string
     return;
   }
   len = os.gcount();
   if (len > 10) {
-    subType_p = std::string(buf + 10);
+    subType_p = (buf + 10);
   }
   if (!os.getline(buf, 1024)) {  // blank string
     return;

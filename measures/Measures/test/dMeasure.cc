@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/measures/Measures/MEpoch.h>
 #include <casacore/measures/Measures/MDirection.h>

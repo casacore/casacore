@@ -286,7 +286,8 @@ int checkArrDouble(const std::string& func, const std::string& arg, const std::s
   return 0;
 }
 
-int checkArrDComplex(const std::string& func, const std::string& arg, const std::string& expResult) {
+int checkArrDComplex(const std::string& func, const std::string& arg,
+                     const std::string& expResult) {
   ntest++;
   std::string comm1 = "using style python calc " + func + '(' + arg + ')';
   std::string comm2 = "using style python calc " + expResult;
@@ -355,7 +356,8 @@ int checkArrDComplex1(const std::string& func, const std::string& arg1, const st
                           '[' + func + '(' + arg1 + ")," + func + '(' + arg2 + ")]");
 }
 
-int checkArrInt2(const std::string& func, const std::string& arg1, const std::string& arg2, const std::string& arg3) {
+int checkArrInt2(const std::string& func, const std::string& arg1, const std::string& arg2,
+                 const std::string& arg3) {
   // Check an array function with 2 arguments by comparing with its scalar counterpart.
   int nfail = 0;
   // arr-arr
@@ -392,7 +394,8 @@ int checkArrDouble2(const std::string& func, const std::string& arg1, const std:
   return nfail;
 }
 
-int checkExcp(const std::string& func, const std::string& arg, const std::string& msgPart = std::string()) {
+int checkExcp(const std::string& func, const std::string& arg,
+              const std::string& msgPart = std::string()) {
   ntest++;
   std::string comm = "using style python calc " + func + '(' + arg + ')';
   try {

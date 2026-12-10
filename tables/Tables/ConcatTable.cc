@@ -446,8 +446,8 @@ void ConcatTable::addColumn(const ColumnDesc& columnDesc, bool addToParent) {
   addConcatCol(columnDesc);
 }
 
-void ConcatTable::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
-                            bool addToParent) {
+void ConcatTable::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager,
+                            bool byName, bool addToParent) {
   checkAddColumn(columnDesc.name(), addToParent);
   for (unsigned int i = 0; i < tables_p.nelements(); ++i) {
     tables_p[i].addColumn(columnDesc, dataManager, byName, addToParent);

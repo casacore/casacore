@@ -42,14 +42,15 @@ ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, int ndim, int opt)
                           valDataTypeId(static_cast<T*>(nullptr)), opt, ndim, IPosition()) {}
 
 template <class T>
-ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, const std::string& comment, int ndim, int opt)
+ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, const std::string& comment, int ndim,
+                                    int opt)
     : ArrayColumnDescBase(name, comment, "", "", ValType::getType(static_cast<T*>(nullptr)),
                           valDataTypeId(static_cast<T*>(nullptr)), opt, ndim, IPosition()) {}
 
 template <class T>
 ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, const std::string& comment,
-                                    const std::string& dataManName, const std::string& dataManGroup, int ndim,
-                                    int opt)
+                                    const std::string& dataManName, const std::string& dataManGroup,
+                                    int ndim, int opt)
     : ArrayColumnDescBase(name, comment, dataManName, dataManGroup,
                           ValType::getType(static_cast<T*>(nullptr)),
                           valDataTypeId(static_cast<T*>(nullptr)), opt, ndim, IPosition()) {}
@@ -60,8 +61,8 @@ ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, const IPosition& sh
                           valDataTypeId(static_cast<T*>(nullptr)), opt, shp.nelements(), shp) {}
 
 template <class T>
-ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, const std::string& comment, const IPosition& shp,
-                                    int opt)
+ArrayColumnDesc<T>::ArrayColumnDesc(const std::string& name, const std::string& comment,
+                                    const IPosition& shp, int opt)
     : ArrayColumnDescBase(name, comment, "", "", ValType::getType(static_cast<T*>(nullptr)),
                           valDataTypeId(static_cast<T*>(nullptr)), opt, shp.nelements(), shp) {}
 

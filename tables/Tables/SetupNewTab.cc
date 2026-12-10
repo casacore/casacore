@@ -183,7 +183,8 @@ void SetupNewTableRep::bindAll(const DataManager& dataMan, bool rebind) {
   }
 }
 
-void SetupNewTableRep::bindGroup(const std::string& groupName, const DataManager& dataMan, bool rebind) {
+void SetupNewTableRep::bindGroup(const std::string& groupName, const DataManager& dataMan,
+                                 bool rebind) {
   // # Test if object is already in use for a table.
   if (isUsed()) {
     throw(TableInvOper("SetupNewTable::bindGroup, object already used by Table"));

@@ -90,8 +90,8 @@ class HDF5Group : public HDF5Object {
   HDF5Group& operator=(const HDF5Group& that);
 
   // Initialize (execute the constructor).
-  void init(hid_t parentHid, const std::string& parentName, const std::string& name, bool mustExist = false,
-            bool mustNotExist = false);
+  void init(hid_t parentHid, const std::string& parentName, const std::string& name,
+            bool mustExist = false, bool mustNotExist = false);
 };
 
 }  // namespace casacore

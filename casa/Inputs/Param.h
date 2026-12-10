@@ -28,7 +28,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/stdlib.h>
 #include <casacore/casa/string.h>  // need things like strlen() and such
@@ -115,8 +114,8 @@ class Param {
   Param();
 
   // normal constructor with optional value and help strings
-  Param(const std::string& key, const std::string& value, const std::string& help, const std::string& type,
-        const std::string& range, const std::string& unit);
+  Param(const std::string& key, const std::string& value, const std::string& help,
+        const std::string& type, const std::string& range, const std::string& unit);
 
   // copy constructor
   Param(const Param&);

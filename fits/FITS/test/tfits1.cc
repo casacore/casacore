@@ -27,7 +27,6 @@
 
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/fits/FITS/hdu.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/stdlib.h>
 
@@ -78,7 +77,7 @@ void show(HeaderDataUnit *h) {
     cout << "[ tftis1.cc::do_primary_array() ] called. " << endl;                           \
     int i, j, n0, n1;                                                                       \
     cout << " The header card images are( testing kwlist_str()): " << endl;                 \
-    Vector<std::string> imageCards = x.kwlist_str();                                             \
+    Vector<std::string> imageCards = x.kwlist_str();                                        \
     for (unsigned int k = 0; k < imageCards.nelements(); k++) {                             \
       cout << imageCards[k] << endl;                                                        \
     }                                                                                       \

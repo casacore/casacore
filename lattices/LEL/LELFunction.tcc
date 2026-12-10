@@ -385,7 +385,7 @@ bool LELFunction1D<T>::prepareScalarExpr() {
 
 template <class T>
 std::string LELFunction1D<T>::className() const {
-  return std::string("LELFunction1D");
+  return "LELFunction1D";
 }
 
 template <class T>
@@ -557,7 +557,7 @@ bool LELFunctionReal1D<T>::prepareScalarExpr() {
 
 template <class T>
 std::string LELFunctionReal1D<T>::className() const {
-  return std::string("LELFunctionReal1D");
+  return "LELFunctionReal1D";
 }
 
 template <class T>
@@ -947,7 +947,7 @@ bool LELFunctionND<T>::prepareScalarExpr() {
 
 template <class T>
 std::string LELFunctionND<T>::className() const {
-  return std::string("LELFunctionND");
+  return "LELFunctionND";
 }
 
 template <class T>

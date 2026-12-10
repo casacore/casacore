@@ -27,7 +27,6 @@
 #include <casacore/tables/DataMan/DataManagerColumn.h>
 #include <casacore/tables/Tables/RefRows.h>
 #include <casacore/casa/Arrays/IPosition.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/tables/DataMan/DataManError.h>

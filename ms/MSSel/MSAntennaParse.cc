@@ -244,7 +244,8 @@ const TableExprNode* MSAntennaParse::selectBLRegex(const std::vector<std::string
   Vector<std::string> names = ScalarColumn<std::string>(msSubTable_p, "NAME").getColumn();
   Matrix<bool> match(names.size(), names.size());
   match = false;
-  for (std::vector<std::string>::const_iterator iter = blRegex.begin(); iter != blRegex.end(); ++iter) {
+  for (std::vector<std::string>::const_iterator iter = blRegex.begin(); iter != blRegex.end();
+       ++iter) {
     // Create the Regex object. Take care of a possibly negated one.
     std::string str(*iter);
     bool neg = (str[0] == '^');

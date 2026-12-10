@@ -34,7 +34,6 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/Slicer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
@@ -273,7 +272,7 @@ void TempImage<T>::doPutSlice(const Array<T>& buffer, const IPosition& where,
 
 template <class T>
 std::string TempImage<T>::name(bool) const {
-  return std::string("Temporary_Image");
+  return "Temporary_Image";
 }
 
 template <class T>

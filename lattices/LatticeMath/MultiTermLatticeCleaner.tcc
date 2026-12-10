@@ -55,7 +55,6 @@
 #include <casacore/casa/Arrays/VectorIter.h>
 
 #include <casacore/casa/Utilities/GenSort.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/Fallible.h>
 

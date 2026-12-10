@@ -30,7 +30,6 @@
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Arrays/IPosition.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <memory>
 #include <string>
@@ -192,10 +191,10 @@ class ImageFITSConverter {
   //   <li> <src>zeroBlanks</src> If true, allow any blanked pixels are set
   //         to zero rather than NaN
   // </ul>
-  static bool FITSToImage(ImageInterface<float> *&newImage, std::string &error, const std::string &imageName,
-                          const std::string &fitsName, unsigned int whichRep = 0, int whichHDU = 0,
-                          unsigned int memoryInMB = 64, bool allowOverwrite = false,
-                          bool zeroBlanks = false);
+  static bool FITSToImage(ImageInterface<float> *&newImage, std::string &error,
+                          const std::string &imageName, const std::string &fitsName,
+                          unsigned int whichRep = 0, int whichHDU = 0, unsigned int memoryInMB = 64,
+                          bool allowOverwrite = false, bool zeroBlanks = false);
 
   // Convert a Casacore image to a FITS file.
   // <ul>
@@ -231,10 +230,10 @@ class ImageFITSConverter {
   //        If empty, it defaults to "casacore-"getVersion().
   //   </ul>
   // <group>
-  static bool ImageToFITS(std::string &error, ImageInterface<float> &image, const std::string &fitsName,
-                          unsigned int memoryInMB = 64, bool preferVelocity = true,
-                          bool opticalVelocity = true, int BITPIX = -32, float minPix = 1.0,
-                          float maxPix = -1.0, bool allowOverwrite = false,
+  static bool ImageToFITS(std::string &error, ImageInterface<float> &image,
+                          const std::string &fitsName, unsigned int memoryInMB = 64,
+                          bool preferVelocity = true, bool opticalVelocity = true, int BITPIX = -32,
+                          float minPix = 1.0, float maxPix = -1.0, bool allowOverwrite = false,
                           bool degenerateLast = false, bool verbose = true, bool stokesLast = false,
                           bool preferWavelength = false, bool airWavelength = false,
                           const std::string &origin = std::string(), bool history = true);
@@ -320,8 +319,8 @@ class ImageFITSConverter {
                          bool allowOverwrite);
 
   // Create an open FITS file with the name given
-  static bool openFitsOutput(std::string &error, FitsOutput *(&openFitsOutput), const std::string &fitsName,
-                             const bool &allowOverwrite);
+  static bool openFitsOutput(std::string &error, FitsOutput *(&openFitsOutput),
+                             const std::string &fitsName, const bool &allowOverwrite);
 
   static void _writeBeamsTable(FitsOutput *const &outfile, const ImageInfo &info);
 };
@@ -342,8 +341,9 @@ class ImageFITSConverterImpl {
  public:
   static void FITSToImage(ImageInterface<float> *&newImage, std::string &error,
                           const std::string &newImageName, const unsigned int whichRep,
-                          HDUType &fitsImage, const std::string &fitsFilename, const DataType dataType,
-                          const unsigned int memoryInMB = 64, const bool zeroBlanks = false);
+                          HDUType &fitsImage, const std::string &fitsFilename,
+                          const DataType dataType, const unsigned int memoryInMB = 64,
+                          const bool zeroBlanks = false);
 };
 
 }  // namespace casacore

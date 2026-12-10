@@ -92,7 +92,7 @@ bool LELUnaryBool::prepareScalarExpr() {
   return LELInterface<bool>::replaceScalarExpr(pExpr_p);
 }
 
-std::string LELUnaryBool::className() const { return std::string("LELUnaryBool"); }
+std::string LELUnaryBool::className() const { return "LELUnaryBool"; }
 
 bool LELUnaryBool::lock(FileLocker::LockType type, unsigned int nattempts) {
   return pExpr_p->lock(type, nattempts);

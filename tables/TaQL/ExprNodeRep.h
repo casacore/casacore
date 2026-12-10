@@ -27,6 +27,7 @@
 #define TABLES_EXPRNODEREP_H
 
 // # Includes
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/TaQL/TableExprId.h>

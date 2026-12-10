@@ -25,7 +25,6 @@
 
 #include <casacore/casa/IO/TapeIO.h>
 #include <casacore/casa/OS/Path.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <unistd.h>                // needed for ::close
@@ -83,7 +82,7 @@ void TapeIO::attach(int fd) {
   itsDevice = fd;
   fillRWFlags();
   fillSeekable();
-  itsDeviceName = std::string("");
+  itsDeviceName = "";
 }
 
 void TapeIO::attach(const Path& device, bool writable) {
@@ -113,7 +112,7 @@ int64_t TapeIO::read(int64_t size, void* buf, bool throwException) {
   int64_t bytesRead = ::read(itsDevice, buf, size);
   if (bytesRead < 0) {
     throw(AipsError(std::string("TapeIO::read - "
-                           " error returned by system call: ") +
+                                " error returned by system call: ") +
                     strerror(errno)));
   }
   if (bytesRead > size) {  // Should never be executed
@@ -205,8 +204,8 @@ void TapeIO::setBlockSize(unsigned int sizeInBytes) {
   tapeCommand.mt_count = sizeInBytes;
   int error = ::ioctl(itsDevice, MTIOCTOP, &tapeCommand);
   if (error != 0) {
-    throw(AipsError(std::string("TapeIO::setVariableBlockSize - ") +
-                    std::string("error returned by ioctl: ") + strerror(errno)));
+    throw(AipsError(std::string("TapeIO::setVariableBlockSize - error returned by ioctl: ") +
+                    strerror(errno)));
   }
 #else
 void TapeIO::setBlockSize(unsigned int) {
@@ -219,8 +218,8 @@ unsigned int TapeIO::getBlockSize() const {
   struct mtget tapeInquiry;
   int error = ::ioctl(itsDevice, MTIOCGET, &tapeInquiry);
   if (error != 0) {
-    throw(AipsError(std::string("TapeIO::setVariableBlockSize - ") +
-                    std::string("error returned by ioctl: ") + strerror(errno)));
+    throw(AipsError(std::string("TapeIO::setVariableBlockSize - error returned by ioctl: ") +
+                    strerror(errno)));
   }
   return tapeInquiry.mt_dsreg & MT_ST_BLKSIZE_MASK;
 #else
@@ -230,8 +229,8 @@ unsigned int TapeIO::getBlockSize() const {
   tapeInquiry.mtdtp = &tapeInfo;
   int error = ::ioctl(itsDevice, MTIOCGETDRIVETYPE, &tapeInquiry);
   if (error != 0) {
-    throw(AipsError(std::string("TapeIO::setVariableBlockSize - ") +
-                    std::string("error returned by ioctl: ") + strerror(errno)));
+    throw(AipsError(std::string("TapeIO::setVariableBlockSize - error returned by ioctl: ") +
+                    strerror(errno)));
   }
   return tapeInfo.bsize;
 #endif
@@ -272,8 +271,7 @@ int TapeIO::open(const Path& device, bool writable) {
     fd = ::open(devicePtr, O_RDONLY);
   }
   if (fd == -1) {
-    throw(AipsError("TapeIO: device " + deviceString +
-                    " could not be opened: " + std::string(strerror(errno))));
+    throw(AipsError("TapeIO: device " + deviceString + " could not be opened: " + strerror(errno)));
   }
   return fd;
 }
@@ -290,7 +288,7 @@ void TapeIO::detach() {
     if (isWritable()) mark(1);
     TapeIO::close(itsDevice);
     itsOwner = false;
-    itsDeviceName = std::string("");
+    itsDeviceName = "";
   }
   itsDevice = -1;
   itsSeekable = itsReadable = itsWritable = false;

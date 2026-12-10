@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/Tables/TableTrace.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/ColumnDesc.h>
 #include <casacore/tables/Tables/RefRows.h>
 #include <casacore/tables/Tables/TableError.h>
@@ -185,7 +186,8 @@ void TableTrace::trace(int tabid, const std::string& columnName, char oper, cons
   *theirStream << endl;
 }
 
-void TableTrace::trace(int tabid, const std::string& columnName, char oper, const IPosition& shape) {
+void TableTrace::trace(int tabid, const std::string& columnName, char oper,
+                       const IPosition& shape) {
   writeTraceFirst(tabid, columnName, oper);
   *theirStream << "* ";
   showContainer(*theirStream, shape);

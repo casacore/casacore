@@ -37,7 +37,6 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/ArrayIter.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/ValTypeId.h>
 
 #include <string>

@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/python/Converters/PycValueHolder.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/python/Converters/PycBasicData.h>
 #include <casacore/python/Converters/PycRecord.h>
 #include <casacore/python/Converters/PycArray.h>
@@ -62,7 +63,7 @@ boost::python::object casa_value_to_python::makeobject(ValueHolder const& vh) {
     case TpDComplex:
       return boost::python::object(vh.asDComplex());
     case TpString:
-      return boost::python::object((std::string const&)(vh.asString()));
+      return boost::python::object(vh.asString());
     case TpArrayBool:
       return casa_array_to_python<bool>::makeobject(vh.asArrayBool());
     case TpArrayUChar:
@@ -153,7 +154,7 @@ ValueHolder casa_value_from_python::makeValueHolder(PyObject* obj_ptr) {
 #else
   } else if (PyString_Check(obj_ptr) || PyUnicode_Check(obj_ptr)) {
 #endif
-    return ValueHolder(std::string(extract<std::string>(obj_ptr)()));
+    return ValueHolder(extract<std::string>(obj_ptr)());
   } else if (PyDict_Check(obj_ptr)) {
     dict d = extract<dict>(obj_ptr)();
     if (d.has_key("shape") && d.has_key("array")) {

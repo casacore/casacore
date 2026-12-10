@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/IO/FileLocker.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 #include <unistd.h>
 #include <fcntl.h>

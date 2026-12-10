@@ -43,7 +43,6 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/COWPtr.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/BasicMath/Random.h>
 
 #include <casacore/casa/stdlib.h>

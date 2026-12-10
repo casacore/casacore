@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/Utilities/Compare.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

@@ -26,7 +26,6 @@
 #include <casacore/casa/OS/Directory.h>
 #include <casacore/casa/OS/RegularFile.h>
 #include <casacore/casa/OS/SymLink.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/GenSort.h>
@@ -100,12 +99,12 @@ void doIt(bool doExcp) {
     }
     //
     AlwaysAssertExit(list3.nelements() == 6);
-    AlwaysAssertExit(list3(0) == std::string("linkDir"));
-    AlwaysAssertExit(list3(1) == std::string("test1"));
-    AlwaysAssertExit(list3(2) == std::string("test2"));
-    AlwaysAssertExit(list3(3) == std::string("test5"));
-    AlwaysAssertExit(list3(4) == std::string("testFile"));
-    AlwaysAssertExit(list3(5) == std::string("testLink"));
+    AlwaysAssertExit(list3(0) == "linkDir");
+    AlwaysAssertExit(list3(1) == "test1");
+    AlwaysAssertExit(list3(2) == "test2");
+    AlwaysAssertExit(list3(3) == "test5");
+    AlwaysAssertExit(list3(4) == "testFile");
+    AlwaysAssertExit(list3(5) == "testLink");
     //
     list2.resize(0);
     list3.resize(0);
@@ -138,11 +137,11 @@ void doIt(bool doExcp) {
     }
     //
     AlwaysAssertExit(list3.nelements() == 5);
-    AlwaysAssertExit(list3(0) == std::string("test1"));
-    AlwaysAssertExit(list3(1) == std::string("test2"));
-    AlwaysAssertExit(list3(2) == std::string("test5"));
-    AlwaysAssertExit(list3(3) == std::string("testFile"));
-    AlwaysAssertExit(list3(4) == std::string("testLink"));
+    AlwaysAssertExit(list3(0) == "test1");
+    AlwaysAssertExit(list3(1) == "test2");
+    AlwaysAssertExit(list3(2) == "test5");
+    AlwaysAssertExit(list3(3) == "testFile");
+    AlwaysAssertExit(list3(4) == "testLink");
     //
     list2.resize(0);
     list3.resize(0);
@@ -159,7 +158,7 @@ void doIt(bool doExcp) {
     }
     //
     AlwaysAssertExit(list3.nelements() == 1);
-    AlwaysAssertExit(list3(0) == std::string("linkDir"));
+    AlwaysAssertExit(list3(0) == "linkDir");
   }
 
   {

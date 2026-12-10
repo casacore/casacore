@@ -38,7 +38,6 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/Utilities/COWPtr.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Inputs/Input.h>
 #include <casacore/casa/iostream.h>
 

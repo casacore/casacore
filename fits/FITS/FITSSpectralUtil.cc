@@ -76,12 +76,10 @@ bool FITSSpectralUtil::fromFITSHeader(int &spectralAxis, double &referenceChanne
            << n_cdelt << " does not exist or is the wrong type." << LogIO::POST;
     return false;
   }
-  bool has_altrval =
-      header.isDefined(std::string("altrval")) &&
-      (header.dataType("altrval") == TpDouble || header.dataType("altrval") == TpFloat);
-  bool has_altrpix =
-      header.isDefined(std::string("altrpix")) &&
-      (header.dataType("altrpix") == TpDouble || header.dataType("altrpix") == TpFloat);
+  bool has_altrval = header.isDefined("altrval") && (header.dataType("altrval") == TpDouble ||
+                                                     header.dataType("altrval") == TpFloat);
+  bool has_altrpix = header.isDefined("altrpix") && (header.dataType("altrpix") == TpDouble ||
+                                                     header.dataType("altrpix") == TpFloat);
 
   Vector<std::string> ctype, cunit;
   Vector<double> crval, crpix, cdelt;
@@ -361,9 +359,10 @@ bool FITSSpectralUtil::fromFITSHeader(int &spectralAxis, double &referenceChanne
 }
 
 bool FITSSpectralUtil::toFITSHeader(std::string &ctype, double &crval, double &cdelt, double &crpix,
-                                    std::string &cunit, bool &haveAlt, double &altrval, double &altrpix,
-                                    int &velref, double &restfreq, std::string &specsys, LogIO &logger,
-                                    double refFrequency, double refChannel, double freqIncrement,
+                                    std::string &cunit, bool &haveAlt, double &altrval,
+                                    double &altrpix, int &velref, double &restfreq,
+                                    std::string &specsys, LogIO &logger, double refFrequency,
+                                    double refChannel, double freqIncrement,
                                     MFrequency::Types referenceFrame, bool preferVelocity,
                                     MDoppler::Types velocityPreference, bool preferWavelength,
                                     bool airWavelength, bool useDeprecatedCtypes) {
@@ -440,7 +439,7 @@ bool FITSSpectralUtil::toFITSHeader(std::string &ctype, double &crval, double &c
     }
     if (airWavelength) {
       // use air wavelength
-      ctype = std::string("AWAV");
+      ctype = "AWAV";
       crval = roundDouble(C::c / refFrequency / refractiveIndex(C::c / refFrequency * 1E6), 12);
       cdelt = roundDouble(C::c / (refFrequency + freqIncrement) /
                                   refractiveIndex(C::c / (refFrequency + freqIncrement) * 1E6) -
@@ -449,7 +448,7 @@ bool FITSSpectralUtil::toFITSHeader(std::string &ctype, double &crval, double &c
       crpix = refChannel;
     } else {
       // use vacuum wavelength
-      ctype = std::string("WAVE");
+      ctype = "WAVE";
       crval = roundDouble(C::c / refFrequency, 12);
       cdelt = roundDouble(C::c / (refFrequency + freqIncrement) - crval, 12);
       crpix = refChannel;
@@ -476,7 +475,7 @@ bool FITSSpectralUtil::toFITSHeader(std::string &ctype, double &crval, double &c
     }
   } else if (!haveAlt || !preferVelocity) {
     // FREQ is primary
-    ctype = std::string("FREQ");
+    ctype = "FREQ";
     crval = refFrequency;
     cdelt = freqIncrement;
     crpix = refChannel;
@@ -489,16 +488,16 @@ bool FITSSpectralUtil::toFITSHeader(std::string &ctype, double &crval, double &c
     if (velref < 256) {
       // Optical
       if (useDeprecatedCtypes) {
-        ctype = std::string("FELO") + ctypetag;  // deprecated, non-standard FITS
+        ctype = "FELO" + ctypetag;  // deprecated, non-standard FITS
       } else {
-        ctype = std::string("VOPT");
+        ctype = "VOPT";
       }
     } else {
       // Radio
       if (useDeprecatedCtypes) {
-        ctype = std::string("VELO") + ctypetag;  // deprecated, non-standard FITS
+        ctype = "VELO" + ctypetag;  // deprecated, non-standard FITS
       } else {
-        ctype = std::string("VRAD");
+        ctype = "VRAD";
       }
     }
     crval = refVelocity;
@@ -513,7 +512,8 @@ bool FITSSpectralUtil::toFITSHeader(std::string &ctype, double &crval, double &c
   return true;
 }
 
-bool FITSSpectralUtil::frameFromTag(MFrequency::Types &refFrame, const std::string &tag, int velref) {
+bool FITSSpectralUtil::frameFromTag(MFrequency::Types &refFrame, const std::string &tag,
+                                    int velref) {
   std::string theTag;
   for (unsigned int i = 0; i < tag.length(); i++) {
     if (tag[i] != '-' && tag[i] != ' ') {

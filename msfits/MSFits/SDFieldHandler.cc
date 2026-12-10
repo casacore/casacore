@@ -35,7 +35,7 @@
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/tables/Tables/ColumnsIndex.h>

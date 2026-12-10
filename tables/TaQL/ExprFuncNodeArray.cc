@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/ExprFuncNodeArray.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/tables/TaQL/ExprNode.h>
 #include <casacore/tables/TaQL/ExprDerNode.h>
@@ -2250,7 +2251,7 @@ MArray<std::string> TableExprFuncNodeArray::getArrayString(const TableExprId& id
       const IPosition parms = getDiagonalArg(id, arr.shape());
       if (arr.hasMask()) {
         return MArray<std::string>(arr.array().diagonals(parms[0], parms[1]),
-                              arr.mask().diagonals(parms[0], parms[1]));
+                                   arr.mask().diagonals(parms[0], parms[1]));
       }
       return MArray<std::string>(arr.array().diagonals(parms[0], parms[1]));
     }

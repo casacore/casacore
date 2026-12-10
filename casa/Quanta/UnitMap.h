@@ -30,7 +30,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/BasicSL/Constants.h>
 #include <casacore/casa/stdmap.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/UnitDim.h>
 #include <casacore/casa/Quanta/UnitVal.h>
 #include <casacore/casa/Quanta/UnitName.h>

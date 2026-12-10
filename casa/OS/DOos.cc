@@ -32,7 +32,7 @@
 #include <casacore/casa/OS/DirectoryIterator.h>
 #include <casacore/casa/OS/SymLink.h>
 #include <casacore/casa/IO/LockFile.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <string>
@@ -92,8 +92,9 @@ Vector<std::string> DOos::fileType(const Vector<std::string>& pathName, bool fol
   return result;
 }
 
-Vector<std::string> DOos::fileNames(const std::string& directoryName, const std::string& fileNamePattern,
-                               const std::string& fileTypes, bool all, bool follow) {
+Vector<std::string> DOos::fileNames(const std::string& directoryName,
+                                    const std::string& fileNamePattern,
+                                    const std::string& fileTypes, bool all, bool follow) {
   // Determine if and how to select on file type.
   bool takeRegular = (fileTypes.find('r') != std::string::npos);
   bool takeDirectory = (fileTypes.find('d') != std::string::npos);
@@ -310,7 +311,8 @@ void DOos::remove(const std::string& fileName, bool recursive, bool mustExist, b
   remove(Vector<std::string>(1, fileName), recursive, mustExist, follow);
 }
 
-void DOos::remove(const Vector<std::string>& fileNames, bool recursive, bool mustExist, bool follow) {
+void DOos::remove(const Vector<std::string>& fileNames, bool recursive, bool mustExist,
+                  bool follow) {
   unsigned int i;
   if (mustExist) {
     for (i = 0; i < fileNames.nelements(); i++) {

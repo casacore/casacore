@@ -143,7 +143,8 @@ class UDFMSCal : public UDFBase {
   // Create the object for getting a value from a column in a subtable.
   // <group>
   explicit UDFMSCal(const std::string& funcName);
-  UDFMSCal(const std::string& funcName, const std::string& subtabName, const std::string& idColName, int arg = 0);
+  UDFMSCal(const std::string& funcName, const std::string& subtabName, const std::string& idColName,
+           int arg = 0);
   UDFMSCal(const std::string& funcName, const std::string& subtabName, const std::string& idColName,
            const std::string& colName);
   // </group>

@@ -29,7 +29,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/tables/Tables/Table.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/ColumnDesc.h>
 #include <map>
 #include <string>
@@ -263,8 +262,8 @@ class MSTable : public Table {
   MSTable(const std::string& tableName, TableOption option);
   MSTable(const std::string& tableName, const TableLock& lockOptions, TableOption option);
   MSTable(const std::string& tableName, const std::string& tableDescName, TableOption option);
-  MSTable(const std::string& tableName, const std::string& tableDescName, const TableLock& lockOptions,
-          TableOption option);
+  MSTable(const std::string& tableName, const std::string& tableDescName,
+          const TableLock& lockOptions, TableOption option);
   MSTable(SetupNewTable& newTab, rownr_t nrrow, bool initialize);
   MSTable(SetupNewTable& newTab, const TableLock& lockOptions, rownr_t nrrow, bool initialize);
 #ifdef HAVE_MPI
@@ -284,17 +283,18 @@ class MSTable : public Table {
   static MSTableMaps& getMaps();
 
   // Define an entry in the column maps
-  static void colMapDef(MSTableMaps& maps, ColEnum col, const std::string& colName, DataType colType,
-                        const std::string& colComment, const std::string& colUnit = "",
-                        const std::string& colMeasureType = "");
+  static void colMapDef(MSTableMaps& maps, ColEnum col, const std::string& colName,
+                        DataType colType, const std::string& colComment,
+                        const std::string& colUnit = "", const std::string& colMeasureType = "");
 
   // Define an entry in the keyword maps
-  static void keyMapDef(MSTableMaps& maps, KeyEnum key, const std::string& keyName, DataType keyType,
-                        const std::string& keyComment);
+  static void keyMapDef(MSTableMaps& maps, KeyEnum key, const std::string& keyName,
+                        DataType keyType, const std::string& keyComment);
 
   // Return a table that references all columns in this table except for
   // those given in writableColumns, those are empty and writable.
-  Table referenceCopy(const std::string& newTableName, const Block<std::string>& writableColumns) const;
+  Table referenceCopy(const std::string& newTableName,
+                      const Block<std::string>& writableColumns) const;
 
   // Convert a ColEnum to the actual column name.
   inline static const std::string& columnName(const MSTableMaps& maps, ColEnum which) {

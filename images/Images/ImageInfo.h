@@ -31,7 +31,6 @@
 
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Quanta/Quantum.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/coordinates/Coordinates/CoordinateSystem.h>
 

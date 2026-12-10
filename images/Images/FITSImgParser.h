@@ -29,7 +29,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -117,7 +116,7 @@ class FITSImgParser {
 
   // Get a string representation of the extension list.
   std::string get_extlist_string(const std::string &delimiter, const std::string &qualmarker = "",
-                            const std::string &fitsmarker = "", const bool &listall = true);
+                                 const std::string &fitsmarker = "", const bool &listall = true);
 
   // Get the flag indicating at least one quality image.
   bool has_qualityimg(void) { return qualimglist_p.size() > 0 ? true : false; };
@@ -128,8 +127,9 @@ class FITSImgParser {
 
   // Find all necessary access information for the extensions to be loaded
   // as a quality image.
-  bool get_quality_data(const std::string &extexpr, int &data_HDU, int &error_HDU, std::string &error_type,
-                        int &mask_HDU, std::string &mask_type, int &mask_value);
+  bool get_quality_data(const std::string &extexpr, int &data_HDU, int &error_HDU,
+                        std::string &error_type, int &mask_HDU, std::string &mask_type,
+                        int &mask_value);
 
  private:
   std::string name_p;

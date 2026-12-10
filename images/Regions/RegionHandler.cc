@@ -28,7 +28,6 @@
 #include <casacore/lattices/Lattices/LatticeBase.h>
 #include <casacore/lattices/Lattices/TiledShape.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/sstream.h>
 
@@ -61,14 +60,16 @@ bool RegionHandler::defineRegion(const std::string&, const ImageRegion&, RegionH
 
 bool RegionHandler::hasRegion(const std::string&, RegionHandler::GroupType) const { return false; }
 
-bool RegionHandler::renameRegion(const std::string&, const std::string&, RegionHandler::GroupType, bool) {
+bool RegionHandler::renameRegion(const std::string&, const std::string&, RegionHandler::GroupType,
+                                 bool) {
   throw AipsError(
       "RegionHandler::renameRegion"
       " cannot be used for this image type");
   return false;
 }
 
-bool RegionHandler::removeRegion(const std::string&, RegionHandler::GroupType, bool throwIfUnknown) {
+bool RegionHandler::removeRegion(const std::string&, RegionHandler::GroupType,
+                                 bool throwIfUnknown) {
   if (throwIfUnknown) {
     throw AipsError(
         "RegionHandler::removeRegion"
@@ -99,7 +100,7 @@ ImageRegion RegionHandler::makeMask(const LatticeBase&, const std::string&) {
 }
 
 std::string RegionHandler::makeUniqueRegionName(const std::string& rootName,
-                                           unsigned int startNumber) const {
+                                                unsigned int startNumber) const {
   while (true) {
     std::ostringstream oss;
     oss << startNumber;

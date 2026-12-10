@@ -80,7 +80,7 @@ bool LELUnaryConst<T>::prepareScalarExpr() {
 
 template <class T>
 std::string LELUnaryConst<T>::className() const {
-  return std::string("LELUnaryConst");
+  return "LELUnaryConst";
 }
 
 template <class T>
@@ -148,7 +148,7 @@ bool LELUnary<T>::prepareScalarExpr() {
 
 template <class T>
 std::string LELUnary<T>::className() const {
-  return std::string("LELUnary");
+  return "LELUnary";
 }
 
 template <class T>

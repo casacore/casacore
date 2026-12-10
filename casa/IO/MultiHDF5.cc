@@ -62,7 +62,8 @@ MultiHDF5::MultiHDF5(const std::string& name, const std::shared_ptr<MultiFileBas
 }
 
 std::shared_ptr<MultiFileBase> MultiHDF5::makeNested(const std::shared_ptr<MultiFileBase>& parent,
-                                                     const std::string& name, ByteIO::OpenOption option,
+                                                     const std::string& name,
+                                                     ByteIO::OpenOption option,
                                                      int blockSize) const {
   return std::make_shared<MultiHDF5>(name, parent, option, blockSize);
 }

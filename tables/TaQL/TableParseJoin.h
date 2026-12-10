@@ -73,8 +73,8 @@ class TableParseJoin {
   explicit TableParseJoin(TableParseQuery*);
 
   // Add a join table nr, name, or object to the container.
-  void addTable(int tabnr, const std::string& name, const Table& table, const std::string& shorthand,
-                const std::vector<const Table*>& tempTables,
+  void addTable(int tabnr, const std::string& name, const Table& table,
+                const std::string& shorthand, const std::vector<const Table*>& tempTables,
                 const std::vector<TableParseQuery*>& stack);
 
   // Handle the ON condition of a join.

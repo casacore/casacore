@@ -73,7 +73,8 @@ int main(int argc, const char* argv[]) {
                                    "A scalar column of Quantum<Double> with units 'deg'.");
     ScalarColumnDesc<Complex> scdQC("ScaQuantComplex",
                                     "A scalar column Quantum<Complex> with variable units.");
-    ScalarColumnDesc<std::string> scdStr("varUnitsColumn", "Units columns for column ScaQuantComplex");
+    ScalarColumnDesc<std::string> scdStr("varUnitsColumn",
+                                         "Units columns for column ScaQuantComplex");
 
     // Also create ArrayQuantum columns for the test
     ArrayColumnDesc<double> acdQD("ArrQuantDouble", "A Quantum<double> array column");
@@ -83,7 +84,7 @@ int main(int argc, const char* argv[]) {
     ArrayColumnDesc<double> acdQD2("ArrQuantScaUnits", "A Quantum<double> array column");
     ArrayColumnDesc<std::string> acdStr("varArrUnitsColumn", "String column for array of units");
     ScalarColumnDesc<std::string> ascdStr("varArrScaUnitsColumn",
-                                     "Scalar string column for variable units per row");
+                                          "Scalar string column for variable units per row");
 
     ArrayColumnDesc<double> bogusCol("BogusQuantCol",
                                      "an array column but won't be made a quantum column");

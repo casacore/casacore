@@ -30,9 +30,9 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-std::string NullLogSink::localId() { return std::string("NullLogSink"); }
+std::string NullLogSink::localId() { return "NullLogSink"; }
 
-std::string NullLogSink::id() const { return std::string("NullLogSink"); }
+std::string NullLogSink::id() const { return "NullLogSink"; }
 
 NullLogSink::NullLogSink() {
   // Nothing

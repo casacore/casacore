@@ -40,7 +40,8 @@ UnitName::UnitName(const UnitName &other)
 UnitName::UnitName(const std::string &tag, const UnitVal &kind, const std::string &name)
     : basicKind(kind), basicTag(tag), basicName(name) {}
 
-UnitName::UnitName(const Unit &tag, const std::string &name) : basicKind(), basicTag(), basicName(name) {
+UnitName::UnitName(const Unit &tag, const std::string &name)
+    : basicKind(), basicTag(), basicName(name) {
   basicKind = tag.getValue();
   basicTag = tag.getName();
 }

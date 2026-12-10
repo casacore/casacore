@@ -61,8 +61,7 @@ class StokesIStMan final : public casacore::DataManager {
    * casacore::Record& spec).
    * @returns A StokesIStMan with given specs.
    */
-  static casacore::DataManager *makeObject(const std::string &name,
-                                           const casacore::Record &spec) {
+  static casacore::DataManager *makeObject(const std::string &name, const casacore::Record &spec) {
     return new StokesIStMan(name, spec);
   }
 

@@ -459,7 +459,7 @@ void PagedArray<T>::makeTable(const std::string& filename, Table::TableOption op
 
 template <class T>
 std::string PagedArray<T>::defaultComment() {
-  return std::string("version 4.0");
+  return "version 4.0";
 }
 
 template <class T>

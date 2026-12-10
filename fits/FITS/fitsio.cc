@@ -25,7 +25,7 @@
 
 #include <casacore/fits/FITS/hdu.h>
 #include <casacore/fits/FITS/fitsio.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/string.h>
 #include <casacore/casa/sstream.h>
@@ -68,7 +68,7 @@ void readHeaderRecErrHandler(const char *errMessage, FITSError::ErrorLevel sever
     messages_.resize(newSize, true, true);
     errLevels_.resize(newSize, true, true);
   }
-  messages_[nerrs_] = std::string(errMessage);
+  messages_[nerrs_] = errMessage;
   errLevels_[nerrs_] = int(severity);
   nerrs_++;
 }

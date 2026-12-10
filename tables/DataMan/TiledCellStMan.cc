@@ -33,7 +33,6 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Utilities/DataType.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/BinarySearch.h>
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/IO/ArrayIO.h>
@@ -45,8 +44,8 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TiledCellStMan::TiledCellStMan() : TiledStMan() {}
 
-TiledCellStMan::TiledCellStMan(const std::string& hypercolumnName, const IPosition& defaultTileShape,
-                               uint64_t maximumCacheSize)
+TiledCellStMan::TiledCellStMan(const std::string& hypercolumnName,
+                               const IPosition& defaultTileShape, uint64_t maximumCacheSize)
     : TiledStMan(hypercolumnName, maximumCacheSize), defaultTileShape_p(defaultTileShape) {}
 
 TiledCellStMan::TiledCellStMan(const std::string& hypercolumnName, const Record& spec)
@@ -83,7 +82,8 @@ void TiledCellStMan::setShape(rownr_t, TSMCube* hypercube, const IPosition& shap
   hypercube->setShape(shape, tileShape);
 }
 
-void TiledCellStMan::setupCheck(const TableDesc& tableDesc, const Vector<std::string>& dataNames) const {
+void TiledCellStMan::setupCheck(const TableDesc& tableDesc,
+                                const Vector<std::string>& dataNames) const {
   // The data columns should only contain arrays matching the
   // dimensionality of the hypercolumn.
   for (unsigned int i = 0; i < dataNames.nelements(); i++) {

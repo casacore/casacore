@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MSOper/MSMetaData.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Arrays/MaskArrMath.h>
 #include <casacore/casa/Arrays/VectorSTLIterator.h>
@@ -173,10 +174,11 @@ void MSMetaData::_getStateToIntentsMap(vector<std::set<std::string>>& stateToInt
   unsigned int mysize = 0;
 
   vector<std::set<std::string>>::const_iterator lastState = stateToIntentsMap.end();
-  for (vector<std::set<std::string>>::const_iterator iter = stateToIntentsMap.begin(); iter != lastState;
-       ++iter) {
+  for (vector<std::set<std::string>>::const_iterator iter = stateToIntentsMap.begin();
+       iter != lastState; ++iter) {
     std::set<std::string>::const_iterator lastIntent = iter->end();
-    for (std::set<std::string>::const_iterator intent = iter->begin(); intent != lastIntent; ++intent) {
+    for (std::set<std::string>::const_iterator intent = iter->begin(); intent != lastIntent;
+         ++intent) {
       mysize += intent->size();
     }
   }
@@ -732,7 +734,8 @@ unsigned int MSMetaData::_sizeof(const std::map<T, std::set<std::string>>& m) {
   typename std::map<T, std::set<std::string>>::const_iterator end = m.end();
   while (iter != end) {
     std::set<std::string>::const_iterator end2 = iter->second.end();
-    for (std::set<std::string>::const_iterator iter2 = iter->second.begin(); iter2 != end2; ++iter2) {
+    for (std::set<std::string>::const_iterator iter2 = iter->second.begin(); iter2 != end2;
+         ++iter2) {
       size += iter2->size();
     }
     ++iter;
@@ -841,8 +844,8 @@ std::set<std::string> MSMetaData::getIntentsForSubScan(const SubScanKey& subScan
   return subScanToIntentsMap->find(subScan)->second;
 }
 
-std::shared_ptr<const std::map<SubScanKey, std::set<std::string>>> MSMetaData::getSubScanToIntentsMap()
-    const {
+std::shared_ptr<const std::map<SubScanKey, std::set<std::string>>>
+MSMetaData::getSubScanToIntentsMap() const {
   std::shared_ptr<const std::map<SubScanKey, std::set<std::string>>> subScanToIntentsMap;
   std::map<std::string, std::set<SubScanKey>> intentToSubScansMap;
   _getSubScansAndIntentsMaps(subScanToIntentsMap, intentToSubScansMap);
@@ -1050,7 +1053,7 @@ std::set<unsigned int> MSMetaData::getSpwsForField(const std::string& fieldName)
       spws.insert(myspws.begin(), myspws.end());
     }
   }
-  ThrowIf(spws.empty(), _ORIGIN + "field (" + std::string(fieldName) + " does not exist.");
+  ThrowIf(spws.empty(), _ORIGIN + "field (" + fieldName + " does not exist.");
   return spws;
 }
 
@@ -1414,7 +1417,7 @@ vector<std::string> MSMetaData::_getAntennaNames(
 }
 
 vector<std::string> MSMetaData::getAntennaNames(std::map<std::string, unsigned int>& namesToIDsMap,
-                                           const vector<unsigned int>& antennaIDs) const {
+                                                const vector<unsigned int>& antennaIDs) const {
   namesToIDsMap.clear();
   std::map<std::string, std::set<unsigned int>> allMap;
   vector<std::string> names = getAntennaNames(allMap, antennaIDs);
@@ -1426,8 +1429,9 @@ vector<std::string> MSMetaData::getAntennaNames(std::map<std::string, unsigned i
   return names;
 }
 
-vector<std::string> MSMetaData::getAntennaNames(std::map<std::string, std::set<unsigned int>>& namesToIDsMap,
-                                           const vector<unsigned int>& antennaIDs) const {
+vector<std::string> MSMetaData::getAntennaNames(
+    std::map<std::string, std::set<unsigned int>>& namesToIDsMap,
+    const vector<unsigned int>& antennaIDs) const {
   unsigned int nAnts = nAntennas();
   std::map<std::string, std::set<unsigned int>> allMap;
   vector<std::string> allNames = _getAntennaNames(allMap);
@@ -1455,7 +1459,8 @@ std::set<unsigned int> MSMetaData::getAntennaIDs(const std::string& antennaName)
   return getAntennaIDs(vector<std::string>(1, antennaName))[0];
 }
 
-vector<std::set<unsigned int>> MSMetaData::getAntennaIDs(const vector<std::string>& antennaNames) const {
+vector<std::set<unsigned int>> MSMetaData::getAntennaIDs(
+    const vector<std::string>& antennaNames) const {
   std::map<std::string, std::set<unsigned int>> namesToIDsMap;
   vector<std::string> names = getAntennaNames(namesToIDsMap);
   vector<std::string>::const_iterator end = antennaNames.end();
@@ -1463,7 +1468,7 @@ vector<std::set<unsigned int>> MSMetaData::getAntennaIDs(const vector<std::strin
   vector<std::set<unsigned int>> ids;
   for (vector<std::string>::const_iterator name = antennaNames.begin(); name != end; ++name) {
     std::map<std::string, std::set<unsigned int>>::const_iterator pair = namesToIDsMap.find(*name);
-    ThrowIf(pair == mapEnd, _ORIGIN + "Unknown antenna " + std::string(*name));
+    ThrowIf(pair == mapEnd, _ORIGIN + "Unknown antenna " + *name);
     ids.push_back(pair->second);
   }
   return ids;
@@ -1532,7 +1537,8 @@ vector<std::string> MSMetaData::getAntennaStations(const vector<unsigned int>& a
   return myStationNames;
 }
 
-vector<vector<std::string>> MSMetaData::getAntennaStations(const vector<std::string>& antennaNames) {
+vector<vector<std::string>> MSMetaData::getAntennaStations(
+    const vector<std::string>& antennaNames) {
   vector<std::set<unsigned int>> ids = getAntennaIDs(antennaNames);
   vector<std::set<unsigned int>>::const_iterator iter = ids.begin();
   vector<std::set<unsigned int>>::const_iterator end = ids.end();
@@ -2226,7 +2232,8 @@ std::set<int> MSMetaData::getFieldIDsForField(const std::string& field) const {
   return fieldIDs;
 }
 
-std::set<int> MSMetaData::getScansForIntent(const std::string& intent, int obsID, int arrayID) const {
+std::set<int> MSMetaData::getScansForIntent(const std::string& intent, int obsID,
+                                            int arrayID) const {
   std::set<std::string> uniqueIntents = getIntents();
   ThrowIf(uniqueIntents.find(intent) == uniqueIntents.end(),
           "Intent " + intent + " is not present in this dataset");
@@ -3113,7 +3120,9 @@ Matrix<bool> MSMetaData::getUniqueBaselines() {
   return baselines;
 }
 
-QVD MSMetaData::getAntennaOffset(const std::string& name) const { return getAntennaOffsets(name)[0]; }
+QVD MSMetaData::getAntennaOffset(const std::string& name) const {
+  return getAntennaOffsets(name)[0];
+}
 
 std::vector<QVD> MSMetaData::getAntennaOffsets(const std::string& name) const {
   std::set<unsigned int> ids = getAntennaIDs(name);
@@ -3135,7 +3144,7 @@ Quantity MSMetaData::getEffectiveTotalExposureTime() {
   unsigned int maxNBaselines = nAnts * (nAnts - 1) / 2;
   double totalExposure = 0;
   std::string taql = "select FLAG, DATA_DESC_ID, EXPOSURE, TIME from " + _ms->tableName() +
-                " where ANTENNA1 != ANTENNA2";
+                     " where ANTENNA1 != ANTENNA2";
   Table result(tableCommand(taql).table());
   Vector<int> ddIDs = ScalarColumn<int>(result, "DATA_DESC_ID").getColumn();
   Vector<double> exposures = ScalarColumn<double>(result, "EXPOSURE").getColumn();
@@ -3163,9 +3172,9 @@ Quantity MSMetaData::getEffectiveTotalExposureTime() {
     }
   }
   std::string unit = ScalarColumn<double>(*_ms, "EXPOSURE")
-                    .keywordSet()
-                    .asArrayString("QuantumUnits")
-                    .tovector()[0];
+                         .keywordSet()
+                         .asArrayString("QuantumUnits")
+                         .tovector()[0];
   Quantity eTime(totalExposure, unit);
   if (_cacheUpdated(10)) {
     _exposureTime = eTime;
@@ -3184,8 +3193,9 @@ void MSMetaData::_getScalarIntColumn(Vector<int>& v, TableProxy& tp, const std::
   v = tp.getColumn(colname, beginRow, nrows, 1).asArrayInt();
 }
 
-void MSMetaData::_getScalarDoubleColumn(Vector<double>& v, TableProxy& tp, const std::string& colname,
-                                        rownr_t beginRow, rownr_t nrows) {
+void MSMetaData::_getScalarDoubleColumn(Vector<double>& v, TableProxy& tp,
+                                        const std::string& colname, rownr_t beginRow,
+                                        rownr_t nrows) {
   v = tp.getColumn(colname, beginRow, nrows, 1).asArrayDouble();
 }
 
@@ -3857,8 +3867,9 @@ void MSMetaData::_getUnflaggedRowStats(double& nACRows, double& nXCRows,
   }
 }
 
-void MSMetaData::_getSpwsAndIntentsMaps(vector<std::set<std::string>>& spwToIntentsMap,
-                                        std::map<std::string, std::set<unsigned int>>& intentToSpwsMap) {
+void MSMetaData::_getSpwsAndIntentsMaps(
+    vector<std::set<std::string>>& spwToIntentsMap,
+    std::map<std::string, std::set<unsigned int>>& intentToSpwsMap) {
   if (!_spwToIntentsMap.empty() && !_intentToSpwsMap.empty()) {
     spwToIntentsMap = _spwToIntentsMap;
     intentToSpwsMap = _intentToSpwsMap;
@@ -4136,7 +4147,8 @@ vector<unsigned int> MSMetaData::getDataDescIDToSpwMap() const {
   if (!_dataDescIDToSpwMap.empty()) {
     return _dataDescIDToSpwMap;
   }
-  std::string spwColName = MSDataDescription::columnName(MSDataDescriptionEnums::SPECTRAL_WINDOW_ID);
+  std::string spwColName =
+      MSDataDescription::columnName(MSDataDescriptionEnums::SPECTRAL_WINDOW_ID);
   ScalarColumn<int> spwCol(_ms->dataDescription(), spwColName);
   Vector<int> spws = spwCol.getColumn();
   vector<unsigned int> dataDescToSpwMap(spws.begin(), spws.end());

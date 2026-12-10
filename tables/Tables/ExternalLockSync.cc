@@ -35,7 +35,8 @@ ExternalLockSync::ExternalLockSync(const TableLock& lockOptions)
 
 ExternalLockSync::~ExternalLockSync() {}
 
-void ExternalLockSync::makeLock(const std::string& tableName, bool create, FileLocker::LockType type) {
+void ExternalLockSync::makeLock(const std::string& tableName, bool create,
+                                FileLocker::LockType type) {
   itsLock.makeLock(tableName, create, type);
 }
 

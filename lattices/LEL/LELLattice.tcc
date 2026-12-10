@@ -117,7 +117,7 @@ bool LELLattice<T>::prepareScalarExpr() {
 
 template <class T>
 std::string LELLattice<T>::className() const {
-  return std::string("LELLattice");
+  return "LELLattice";
 }
 
 template <class T>

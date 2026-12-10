@@ -243,7 +243,7 @@ Record FittingProxy::functional(int id, const Record& fnc, const Vector<double>&
       throw(AipsError("Illegal definition of constraint in addconstraint"));
     }
     const RecordInterface& con = constraint.asRecord(fid);
-    if (con.isDefined(std::string("fnct")) && con.isDefined(std::string("x")) && con.isDefined(std::string("y")) &&
+    if (con.isDefined("fnct") && con.isDefined("x") && con.isDefined("y") &&
         con.type(con.idToNumber(RecordFieldId("fnct"))) == TpRecord &&
         con.type(con.idToNumber(RecordFieldId("x"))) == TpArrayDouble &&
         con.type(con.idToNumber(RecordFieldId("y"))) == TpDouble) {
@@ -322,7 +322,7 @@ Record FittingProxy::linear(int id, const Record& fnc, const Vector<double>& xva
       throw(AipsError("Illegal definition of constraint in addconstraint"));
     }
     const RecordInterface& con = constraint.asRecord(fid);
-    if (con.isDefined(std::string("fnct")) && con.isDefined(std::string("x")) && con.isDefined(std::string("y")) &&
+    if (con.isDefined("fnct") && con.isDefined("x") && con.isDefined("y") &&
         con.type(con.idToNumber(RecordFieldId("fnct"))) == TpRecord &&
         con.type(con.idToNumber(RecordFieldId("x"))) == TpArrayDouble &&
         con.type(con.idToNumber(RecordFieldId("y"))) == TpDouble) {
@@ -404,7 +404,7 @@ Record FittingProxy::cxfunctional(int id, const Record& fnc, const Vector<DCompl
       throw(AipsError("Illegal definition of constraint in addconstraint"));
     }
     const RecordInterface& con = constraint.asRecord(fid);
-    if (con.isDefined(std::string("fnct")) && con.isDefined(std::string("x")) && con.isDefined(std::string("y")) &&
+    if (con.isDefined("fnct") && con.isDefined("x") && con.isDefined("y") &&
         con.type(con.idToNumber(RecordFieldId("fnct"))) == TpRecord &&
         con.type(con.idToNumber(RecordFieldId("x"))) == TpArrayDComplex &&
         con.type(con.idToNumber(RecordFieldId("y"))) == TpDComplex) {
@@ -485,7 +485,7 @@ Record FittingProxy::cxlinear(int id, const Record& fnc, const Vector<DComplex>&
       throw(AipsError("Illegal definition of constraint in addconstraint"));
     }
     const RecordInterface& con = constraint.asRecord(fid);
-    if (con.isDefined(std::string("fnct")) && con.isDefined(std::string("x")) && con.isDefined(std::string("y")) &&
+    if (con.isDefined("fnct") && con.isDefined("x") && con.isDefined("y") &&
         con.type(con.idToNumber(RecordFieldId("fnct"))) == TpRecord &&
         con.type(con.idToNumber(RecordFieldId("x"))) == TpArrayDComplex &&
         con.type(con.idToNumber(RecordFieldId("y"))) == TpDComplex) {

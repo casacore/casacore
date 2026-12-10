@@ -39,9 +39,9 @@
 
 #include <string>
 
-LinearCoordinate makeCoordinate(Vector<std::string>& names, Vector<std::string>& units, Vector<double>& crpix,
-                                Vector<double>& crval, Vector<double>& cdelt, Matrix<double>& xform,
-                                unsigned int n = 2);
+LinearCoordinate makeCoordinate(Vector<std::string>& names, Vector<std::string>& units,
+                                Vector<double>& crpix, Vector<double>& crval, Vector<double>& cdelt,
+                                Matrix<double>& xform, unsigned int n = 2);
 
 int main() {
   try {
@@ -176,7 +176,7 @@ int main() {
       //
       names(0) = "horsies";
       if (!lc.setWorldAxisNames(names)) {
-        throw(AipsError(std::string("Failed to set world axis name because") + lc.errorMessage()));
+        throw(AipsError("Failed to set world axis name because" + lc.errorMessage()));
       }
       if (!allEQ(names, lc.worldAxisNames())) {
         throw(AipsError("Failed axis name set/recovery test"));
@@ -184,7 +184,7 @@ int main() {
       //
       crval(0) = 111.1;
       if (!lc.setReferenceValue(crval)) {
-        throw(AipsError(std::string("Failed to set reference value because") + lc.errorMessage()));
+        throw(AipsError("Failed to set reference value because" + lc.errorMessage()));
       }
       if (!allEQ(crval, lc.referenceValue())) {
         throw(AipsError("Failed reference value set/recovery test"));
@@ -192,7 +192,7 @@ int main() {
       //
       cdelt(0) = -10.3;
       if (!lc.setIncrement(cdelt)) {
-        throw(AipsError(std::string("Failed to set increment because") + lc.errorMessage()));
+        throw(AipsError("Failed to set increment because" + lc.errorMessage()));
       }
       if (!allEQ(cdelt, lc.increment())) {
         throw(AipsError("Failed increment set/recovery test"));
@@ -200,7 +200,7 @@ int main() {
       //
       crpix(0) = 23.0;
       if (!lc.setReferencePixel(crpix)) {
-        throw(AipsError(std::string("Failed to set reference pixel because") + lc.errorMessage()));
+        throw(AipsError("Failed to set reference pixel because" + lc.errorMessage()));
       }
       if (!allEQ(crpix, lc.referencePixel())) {
         throw(AipsError("Failed reference pixel set/recovery test"));
@@ -208,15 +208,14 @@ int main() {
       //
       units(0) = "km";
       if (!lc.setWorldAxisUnits(units)) {
-        throw(AipsError(std::string("Failed to set world axis units because ") + lc.errorMessage()));
+        throw(AipsError("Failed to set world axis units because " + lc.errorMessage()));
       }
       if (!allEQ(units, lc.worldAxisUnits())) {
         throw(AipsError("Failed world axis units set/recovery test 1"));
       }
       units(0) = "GHz";
       if (!lc.overwriteWorldAxisUnits(units)) {
-        throw(
-            AipsError(std::string("Failed to overwrite world axis units because ") + lc.errorMessage()));
+        throw(AipsError("Failed to overwrite world axis units because " + lc.errorMessage()));
       }
       if (!allEQ(units, lc.worldAxisUnits())) {
         throw(AipsError("Failed world axis units set/recovery test 2"));
@@ -224,7 +223,7 @@ int main() {
       //
       xform.diagonal() = -2.0;
       if (!lc.setLinearTransform(xform)) {
-        throw(AipsError(std::string("Failed to set linear transform because") + lc.errorMessage()));
+        throw(AipsError("Failed to set linear transform because" + lc.errorMessage()));
       }
       if (!allEQ(xform, lc.linearTransform())) {
         throw(AipsError("Failed linear transform set/recovery test"));
@@ -295,7 +294,7 @@ int main() {
       pixel(0) = 12.2;
       pixel(1) = -20.32;
       if (!lc.toWorld(world, pixel)) {
-        throw(AipsError(std::string("toWorld conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
       }
       //
       // Compute expected values.  This only works because xform is unity
@@ -309,7 +308,7 @@ int main() {
       //
       Vector<double> pixel2;
       if (!lc.toPixel(pixel2, world)) {
-        throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
       }
       if (!allNear(pixel2, pixel, 1e-6)) {
         throw(AipsError("Coordinate conversion reflection failed"));
@@ -325,19 +324,19 @@ int main() {
       xform(0, 1) = 1.5;
       xform(1, 1) = 2.5;
       if (!lc.setLinearTransform(xform)) {
-        throw(AipsError(std::string("Failed to set linear transform because") + lc.errorMessage()));
+        throw(AipsError("Failed to set linear transform because" + lc.errorMessage()));
       }
       //
       Vector<double> pixel(2), world;
       pixel(0) = 12.2;
       pixel(1) = -20.32;
       if (!lc.toWorld(world, pixel)) {
-        throw(AipsError(std::string("toWorld conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
       }
       //
       Vector<double> pixel2;
       if (!lc.toPixel(pixel2, world)) {
-        throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
       }
       if (!allNear(pixel2, pixel, 1e-6)) {
         throw(AipsError("Coordinate conversion reflection failed"));
@@ -369,11 +368,10 @@ int main() {
         Vector<std::string> names2 = pC->worldAxisNames();
         Vector<double> crval2 = pC->referenceValue();
         Vector<double> crpix2 = pC->referencePixel();
-        if (units2(0) != std::string("s") || units2(1) != std::string("s") || units2(2) != std::string("Hz")) {
+        if (units2(0) != "s" || units2(1) != "s" || units2(2) != "Hz") {
           throw(AipsError("makeFourierCoordinate (1) failed units test"));
         }
-        if (names2(0) != std::string("Time") || names2(1) != std::string("Time") ||
-            names2(2) != std::string("Frequency")) {
+        if (names2(0) != "Time" || names2(1) != "Time" || names2(2) != "Frequency") {
           throw(AipsError("makeFourierCoordinate (1) failed names test"));
         }
         if (!allNear(crval2, 0.0, 1e-13)) {
@@ -398,11 +396,10 @@ int main() {
         const Vector<std::string>& names2 = pC->worldAxisNames();
         const Vector<double>& crval2 = pC->referenceValue();
         const Vector<double>& crpix2 = pC->referencePixel();
-        if (units2(0) != std::string("s") || units2(1) != std::string("Hz") || units2(2) != std::string("Hz")) {
+        if (units2(0) != "s" || units2(1) != "Hz" || units2(2) != "Hz") {
           throw(AipsError("makeFourierCoordinate (2) failed units test"));
         }
-        if (names2(0) != std::string("Time") || names2(1) != names(1) ||
-            names2(2) != std::string("Frequency")) {
+        if (names2(0) != "Time" || names2(1) != names(1) || names2(2) != "Frequency") {
           throw(AipsError("makeFourierCoordinate (2) failed names test"));
         }
         for (unsigned int i = 0; i < pC->nPixelAxes(); i++) {
@@ -477,9 +474,9 @@ int main() {
   return (0);
 }
 
-LinearCoordinate makeCoordinate(Vector<std::string>& names, Vector<std::string>& units, Vector<double>& crpix,
-                                Vector<double>& crval, Vector<double>& cdelt, Matrix<double>& xform,
-                                unsigned int n) {
+LinearCoordinate makeCoordinate(Vector<std::string>& names, Vector<std::string>& units,
+                                Vector<double>& crpix, Vector<double>& crval, Vector<double>& cdelt,
+                                Matrix<double>& xform, unsigned int n) {
   Vector<std::string> uu(5);
   uu(0) = "m";
   uu(1) = "rad";

@@ -37,7 +37,6 @@
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColumnDesc.h>
 #include <casacore/tables/Tables/TableError.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -55,7 +54,8 @@ ArrayQuantColumn<T>::ArrayQuantColumn(const Table& tab, const std::string& colum
 }
 
 template <class T>
-ArrayQuantColumn<T>::ArrayQuantColumn(const Table& tab, const std::string& columnName, const Unit& u)
+ArrayQuantColumn<T>::ArrayQuantColumn(const Table& tab, const std::string& columnName,
+                                      const Unit& u)
     : itsDataCol(nullptr), itsArrUnitsCol(nullptr), itsScaUnitsCol(nullptr) {
   init(tab, columnName);
   itsUnitOut.resize(1);

@@ -62,7 +62,8 @@ std::string DerivedMSCal::dataManagerType() const { return "DerivedMSCal"; }
 
 Record DerivedMSCal::dataManagerSpec() const { return Record(); }
 
-DataManagerColumn* DerivedMSCal::makeScalarColumn(const std::string& name, int, const std::string&) {
+DataManagerColumn* DerivedMSCal::makeScalarColumn(const std::string& name, int,
+                                                  const std::string&) {
   DataManagerColumn* col;
   if (name == "HA") {
     col = new HourangleColumn(&itsEngine, -1);  // array center position
@@ -87,7 +88,8 @@ DataManagerColumn* DerivedMSCal::makeScalarColumn(const std::string& name, int, 
   return col;
 }
 
-DataManagerColumn* DerivedMSCal::makeIndArrColumn(const std::string& name, int, const std::string&) {
+DataManagerColumn* DerivedMSCal::makeIndArrColumn(const std::string& name, int,
+                                                  const std::string&) {
   DataManagerColumn* col;
   if (name == "HADEC") {
     col = new HaDecColumn(&itsEngine, -1);

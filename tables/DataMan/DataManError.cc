@@ -32,7 +32,9 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // Implementation of DataManager error classes.
 
 DataManError::DataManError() : AipsError("Table DataManager error") { ; }
-DataManError::DataManError(const std::string& str) : AipsError("Table DataManager error: " + str) { ; }
+DataManError::DataManError(const std::string& str) : AipsError("Table DataManager error: " + str) {
+  ;
+}
 DataManError::~DataManError() noexcept { ; }
 
 DataManInternalError::DataManInternalError(const std::string& str)

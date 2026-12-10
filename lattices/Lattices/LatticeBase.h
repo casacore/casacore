@@ -32,7 +32,6 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/IO/FileLocker.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

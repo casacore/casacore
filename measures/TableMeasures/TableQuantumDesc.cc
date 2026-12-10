@@ -39,7 +39,8 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column) : itsColName(column) {
+TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column)
+    : itsColName(column) {
   checkColumn(td);
 }
 
@@ -55,7 +56,8 @@ TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& colum
   checkColumn(td);
 }
 
-TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column, const Vector<Unit>& u)
+TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column,
+                                   const Vector<Unit>& u)
     : itsColName(column), itsUnitsName(u.nelements()) {
   checkColumn(td);
   for (unsigned int i = 0; i < u.nelements(); i++) {
@@ -70,7 +72,8 @@ TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& colum
   checkUnitsColumn(td);
 }
 
-TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column, const char* unitsCol)
+TableQuantumDesc::TableQuantumDesc(const TableDesc& td, const std::string& column,
+                                   const char* unitsCol)
     : itsColName(column), itsUnitsColName(unitsCol) {
   checkColumn(td);
   checkUnitsColumn(td);
@@ -93,7 +96,8 @@ TableQuantumDesc& TableQuantumDesc::operator=(const TableQuantumDesc& that) {
   return *this;
 }
 
-TableQuantumDesc* TableQuantumDesc::reconstruct(const TableDesc& td, const std::string& columnName) {
+TableQuantumDesc* TableQuantumDesc::reconstruct(const TableDesc& td,
+                                                const std::string& columnName) {
   TableQuantumDesc* p = nullptr;
   const TableRecord& columnKeyset = td[columnName].keywordSet();
   std::string refString;

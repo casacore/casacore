@@ -29,7 +29,7 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/BasicMath/Math.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Utilities/Copy.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/tables/DataMan/DataManError.h>
@@ -109,7 +109,7 @@ unsigned int MSMColumn::findExt(rownr_t index, bool setCache) {
     throw(indexError<rownr_t>(index,
                               "MSMColumn::findExt - "
                               "rownr " +
-                                  std::string(std::to_string(index)) + " in column " + columnName() +
+                                  std::to_string(index) + " in column " + columnName() +
                                   " out of range"));
   }
   if (setCache) {
@@ -506,7 +506,8 @@ void MSMColumn::removeData(void* dp, rownr_t inx, rownr_t nrvalAfter) {
   if (byPtr_p) {
     objmove(static_cast<void**>(dp) + inx, static_cast<void**>(dp) + inx + 1, nrvalAfter - inx);
   } else if (dtype() == TpString) {
-    objmove(static_cast<std::string*>(dp) + inx, static_cast<std::string*>(dp) + inx + 1, nrvalAfter - inx);
+    objmove(static_cast<std::string*>(dp) + inx, static_cast<std::string*>(dp) + inx + 1,
+            nrvalAfter - inx);
   } else {
     memmove(static_cast<char*>(dp) + inx * elemSize(),
             static_cast<char*>(dp) + (inx + 1) * elemSize(), (nrvalAfter - inx) * elemSize());

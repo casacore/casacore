@@ -29,7 +29,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/fits/FITS/blockio.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/Vector.h>
 
 #include <string>

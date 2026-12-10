@@ -36,7 +36,8 @@
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class V>
-void getArrayVal(V& val, int type, const Record& gr, const std::string& name, unsigned int index = 0);
+void getArrayVal(V& val, int type, const Record& gr, const std::string& name,
+                 unsigned int index = 0);
 
 template <class V>
 void getArray(Array<V>& val, int type, const Record& gr, const std::string& name);

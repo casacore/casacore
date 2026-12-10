@@ -71,7 +71,8 @@ DataManager* ForwardColumnIndexedRowEngine::clone() const {
   return dmPtr;
 }
 
-DataManagerColumn* ForwardColumnIndexedRowEngine::makeScalarColumn(const std::string& name, int dataType,
+DataManagerColumn* ForwardColumnIndexedRowEngine::makeScalarColumn(const std::string& name,
+                                                                   int dataType,
                                                                    const std::string& dataTypeId) {
   ForwardColumnIndexedRow* colp =
       new ForwardColumnIndexedRow(this, name, dataType, dataTypeId, refTable());
@@ -79,7 +80,8 @@ DataManagerColumn* ForwardColumnIndexedRowEngine::makeScalarColumn(const std::st
   return colp;
 }
 
-DataManagerColumn* ForwardColumnIndexedRowEngine::makeIndArrColumn(const std::string& name, int dataType,
+DataManagerColumn* ForwardColumnIndexedRowEngine::makeIndArrColumn(const std::string& name,
+                                                                   int dataType,
                                                                    const std::string& dataTypeId) {
   return makeScalarColumn(name, dataType, dataTypeId);
 }
@@ -121,7 +123,8 @@ Record ForwardColumnIndexedRowEngine::dataManagerSpec() const {
 
 ForwardColumnIndexedRow::ForwardColumnIndexedRow(ForwardColumnIndexedRowEngine* enginePtr,
                                                  const std::string& name, int dataType,
-                                                 const std::string& dataTypeId, const Table& refTable)
+                                                 const std::string& dataTypeId,
+                                                 const Table& refTable)
     : ForwardColumn(enginePtr, name, dataType, dataTypeId, refTable), enginePtr_p(enginePtr) {}
 
 ForwardColumnIndexedRow::~ForwardColumnIndexedRow() {}

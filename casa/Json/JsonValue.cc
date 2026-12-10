@@ -52,9 +52,11 @@ JsonValue::JsonValue(double value) : itsDataType(TpDouble), itsValuePtr(new doub
 JsonValue::JsonValue(const DComplex& value)
     : itsDataType(TpDComplex), itsValuePtr(new DComplex(value)) {}
 
-JsonValue::JsonValue(const char* value) : itsDataType(TpString), itsValuePtr(new std::string(value)) {}
+JsonValue::JsonValue(const char* value)
+    : itsDataType(TpString), itsValuePtr(new std::string(value)) {}
 
-JsonValue::JsonValue(const std::string& value) : itsDataType(TpString), itsValuePtr(new std::string(value)) {}
+JsonValue::JsonValue(const std::string& value)
+    : itsDataType(TpString), itsValuePtr(new std::string(value)) {}
 
 JsonValue::JsonValue(const vector<JsonValue>& value)
     : itsDataType(TpOther), itsValuePtr(new vector<JsonValue>(value)) {}

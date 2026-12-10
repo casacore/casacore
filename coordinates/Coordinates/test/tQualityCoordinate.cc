@@ -177,7 +177,7 @@ void doit(QualityCoordinate& lc, const Vector<int>& whichQuality, bool verbose) 
   //
   axisNames(0) = "Horsies";
   if (!lc.setWorldAxisNames(axisNames)) {
-    throw(AipsError(std::string("Failed to set world axis name because") + lc.errorMessage()));
+    throw(AipsError("Failed to set world axis name because" + lc.errorMessage()));
   }
   if (verbose) cout << "Passed to set world axis name!" << endl;
 
@@ -198,7 +198,7 @@ void doit(QualityCoordinate& lc, const Vector<int>& whichQuality, bool verbose) 
   if (verbose) cout << "Passed world axis units test!" << endl;
   //
   if (!lc.setWorldAxisUnits(axisUnits)) {
-    throw(AipsError(std::string("Failed to set world axis units because ") + lc.errorMessage()));
+    throw(AipsError("Failed to set world axis units because " + lc.errorMessage()));
   }
   if (verbose) cout << "Passed to set world axis units!" << endl;
 
@@ -211,7 +211,7 @@ void doit(QualityCoordinate& lc, const Vector<int>& whichQuality, bool verbose) 
   //
   axisUnits(0) = "Mulies";
   if (!lc.setWorldAxisUnits(axisUnits)) {
-    throw(AipsError(std::string("Failed to set world axis units because ") + lc.errorMessage()));
+    throw(AipsError("Failed to set world axis units because " + lc.errorMessage()));
   }
   if (verbose) cout << "Passed to set world axis units!" << endl;
 
@@ -295,7 +295,7 @@ void doit2(QualityCoordinate& lc, const Vector<int>& whichQuality, bool verbose)
 
   crval(0) = 111.1;
   if (!lc.setReferenceValue(crval)) {
-    throw(AipsError(std::string("Failed to set reference value because") + lc.errorMessage()));
+    throw(AipsError("Failed to set reference value because" + lc.errorMessage()));
   }
   if (verbose) cout << "Passed to set reference value!" << endl;
 
@@ -307,7 +307,7 @@ void doit2(QualityCoordinate& lc, const Vector<int>& whichQuality, bool verbose)
   //
   cdelt(0) = -10.3;
   if (!lc.setIncrement(cdelt)) {
-    throw(AipsError(std::string("Failed to set increment because") + lc.errorMessage()));
+    throw(AipsError("Failed to set increment because" + lc.errorMessage()));
   }
   if (verbose) cout << "Passed to set increment!" << endl;
 
@@ -320,7 +320,7 @@ void doit2(QualityCoordinate& lc, const Vector<int>& whichQuality, bool verbose)
   //
   crpix(0) = 23.0;
   if (!lc.setReferencePixel(crpix)) {
-    throw(AipsError(std::string("Failed to set reference pixel because") + lc.errorMessage()));
+    throw(AipsError("Failed to set reference pixel because" + lc.errorMessage()));
   }
   if (verbose) cout << "Passed to set reference pixel!" << endl;
 
@@ -333,7 +333,7 @@ void doit2(QualityCoordinate& lc, const Vector<int>& whichQuality, bool verbose)
   //
   xform.diagonal() = -2.0;
   if (!lc.setLinearTransform(xform)) {
-    throw(AipsError(std::string("Failed to set linear transform because") + lc.errorMessage()));
+    throw(AipsError("Failed to set linear transform because" + lc.errorMessage()));
   }
   if (verbose) cout << "Passed to set linear transform!" << endl;
 
@@ -351,14 +351,14 @@ void doit3(QualityCoordinate& lc, const Vector<int>& whichQuality,
   Vector<double> pixel(1), world;
   pixel(0) = lc.referencePixel()(0);
   if (!lc.toWorld(world, pixel)) {
-    throw(AipsError(std::string("toWorld conversion failed because ") + lc.errorMessage()));
+    throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
   }
   if (verbose) cout << "Passed toWorld conversion!" << endl;
 
   //
   Vector<double> pixel2(1);
   if (!lc.toPixel(pixel2, world)) {
-    throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
+    throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
   }
   if (verbose) cout << "Passed toPixel conversion!" << endl;
 
@@ -381,18 +381,17 @@ void doit3(QualityCoordinate& lc, const Vector<int>& whichQuality,
     Quality::QualityTypes sType = Quality::type(lc.quality()(i));
     Quality::QualityTypes sType2;
     if (!lc.toPixel(pixel3, sType)) {
-      throw(AipsError(std::string("toPixel conversion failed because ") + lc.errorMessage()));
+      throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
     }
     if (verbose) cout << "Passed toPixel conversion!" << endl;
 
     if (!lc.toWorld(sType2, pixel3)) {
-      throw(AipsError(std::string("toWorld conversion failed because ") + lc.errorMessage()));
+      throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
     }
     if (verbose) cout << "Passed toWorld conversion!" << endl;
 
     if (sType != sType2) {
-      throw(AipsError(std::string("Coordinate conversion and reflection failed because ") +
-                      lc.errorMessage()));
+      throw(AipsError("Coordinate conversion and reflection failed because " + lc.errorMessage()));
     }
     if (verbose) cout << "Passed coordinate conversion and reflection!" << endl;
 
@@ -400,8 +399,7 @@ void doit3(QualityCoordinate& lc, const Vector<int>& whichQuality,
     double w = QualityCoordinate::toWorld(sType);
     sType2 = QualityCoordinate::toWorld(w);
     if (sType != sType2) {
-      throw(AipsError(std::string("Coordinate conversion and reflection failed because ") +
-                      lc.errorMessage()));
+      throw(AipsError("Coordinate conversion and reflection failed because " + lc.errorMessage()));
     }
     if (verbose) cout << "Passed coordinate conversion and reflection!" << endl;
   }
@@ -413,7 +411,7 @@ void doit3(QualityCoordinate& lc, const Vector<int>& whichQuality,
   for (unsigned int i = 0; i < whichQuality.nelements(); i++) {
     pixel(0) = i;
     if (!lc.toWorld(world, pixel)) {
-      throw(AipsError(std::string("toWorld conversion failed because ") + lc.errorMessage()));
+      throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
     }
     if (verbose) cout << "Passed toWorld conversion!" << endl;
 
@@ -450,7 +448,7 @@ void doit5(bool verbose) {
     Vector<int> quality(1);
     quality(0) = Quality::DATA;
     Vector<std::string> qualityStrings(1);
-    qualityStrings(0) = std::string("DATA");
+    qualityStrings(0) = "DATA";
     QualityCoordinate lc(quality);
 
     //
@@ -458,8 +456,8 @@ void doit5(bool verbose) {
     qualityStrings.resize(2);
     quality(0) = Quality::DATA;
     quality(1) = Quality::ERROR;
-    qualityStrings(0) = std::string("DATA");
-    qualityStrings(1) = std::string("ERROR");
+    qualityStrings(0) = "DATA";
+    qualityStrings(1) = "ERROR";
     lc.setQuality(quality);
 
     //

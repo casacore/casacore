@@ -25,7 +25,6 @@
 
 #include <casacore/casa/IO/ByteSink.h>
 #include <casacore/casa/IO/TypeIO.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <string>

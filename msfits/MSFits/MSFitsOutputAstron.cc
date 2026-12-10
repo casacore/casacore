@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/msfits/MSFits/MSFitsOutputAstron.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/ms/MeasurementSets/MSColumns.h>
 #include <casacore/tables/Tables.h>
@@ -80,9 +81,9 @@ void MSFitsOutputAstron::timeToDay(int& day, double& dayFraction, double time) {
 }
 
 bool MSFitsOutputAstron::writeFitsFile(const std::string& fitsfile, const MeasurementSet& ms,
-                                       const std::string& column, int startchan, int nchan, int stepchan,
-                                       bool writeSysCal, bool asMultiSource, bool combineSpw,
-                                       bool writeStation, double sensitivity) {
+                                       const std::string& column, int startchan, int nchan,
+                                       int stepchan, bool writeSysCal, bool asMultiSource,
+                                       bool combineSpw, bool writeStation, double sensitivity) {
   LogIO os(LogOrigin("MSFitsOutputAstron", "writeFitsFile"));
   // A FITS table can handle only Int nrows.
   if (ms.nrow() > static_cast<rownr_t>(std::numeric_limits<int>::max())) {
@@ -236,8 +237,8 @@ FitsOutput* MSFitsOutputAstron::writeMain(int& refPixelFreq, double& refFreq, do
   {
     MSObservation obsTable(rawms.observation());
     if (obsTable.nrow() > 0) {
-      ScalarColumn<std::string> inarrayname(obsTable,
-                                       MSObservation::columnName(MSObservation::TELESCOPE_NAME));
+      ScalarColumn<std::string> inarrayname(
+          obsTable, MSObservation::columnName(MSObservation::TELESCOPE_NAME));
       doWsrt = inarrayname(0) == "WSRT";
     }
   }
@@ -906,8 +907,8 @@ bool MSFitsOutputAstron::writeFQ(FitsOutput* output, const MeasurementSet& ms,
   {
     MSObservation obsTable(ms.observation());
     if (obsTable.nrow() > 0) {
-      ScalarColumn<std::string> inarrayname(obsTable,
-                                       MSObservation::columnName(MSObservation::TELESCOPE_NAME));
+      ScalarColumn<std::string> inarrayname(
+          obsTable, MSObservation::columnName(MSObservation::TELESCOPE_NAME));
       doWsrt = inarrayname(0) == "WSRT";
       telescopeName = inarrayname(0);
     }
@@ -1002,7 +1003,7 @@ bool MSFitsOutputAstron::writeAN(FitsOutput* output, const MeasurementSet& ms, d
   LogIO os(LogOrigin("MSFitsOutputAstron", "writeAN"));
   MSObservation obsTable(ms.observation());
   ScalarColumn<std::string> inarrayname(obsTable,
-                                   MSObservation::columnName(MSObservation::TELESCOPE_NAME));
+                                        MSObservation::columnName(MSObservation::TELESCOPE_NAME));
 
   const unsigned int narray = obsTable.nrow();
   if (narray == 0) {

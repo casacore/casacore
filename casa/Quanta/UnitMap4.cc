@@ -48,20 +48,20 @@ void UnitMap::initUMSI2(UMaps& maps) {
       "arcsec", UnitName("arcsec", UnitVal(C::arcsec, "rad", &maps), "arcsec")));
   mapSI.insert(map<std::string, UnitName>::value_type(
       "as", UnitName("as", UnitVal(1., "arcsec", &maps), "arcsec")));
-  mapSI.insert(
-      map<std::string, UnitName>::value_type("L", UnitName("L", UnitVal(1., "dm3", &maps), "litre")));
+  mapSI.insert(map<std::string, UnitName>::value_type(
+      "L", UnitName("L", UnitVal(1., "dm3", &maps), "litre")));
   mapSI.insert(
       map<std::string, UnitName>::value_type("l", UnitName("l", UnitVal(1., "L", &maps), "litre")));
-  mapSI.insert(
-      map<std::string, UnitName>::value_type("d", UnitName("d", UnitVal(C::day, "s", &maps), "day")));
-  mapSI.insert(
-      map<std::string, UnitName>::value_type("h", UnitName("h", UnitVal(C::hour, "s", &maps), "hour")));
+  mapSI.insert(map<std::string, UnitName>::value_type(
+      "d", UnitName("d", UnitVal(C::day, "s", &maps), "day")));
+  mapSI.insert(map<std::string, UnitName>::value_type(
+      "h", UnitName("h", UnitVal(C::hour, "s", &maps), "hour")));
   mapSI.insert(map<std::string, UnitName>::value_type(
       "min", UnitName("min", UnitVal(C::minute, "s", &maps), "minute")));
   mapSI.insert(map<std::string, UnitName>::value_type(
       "a", UnitName("a", UnitVal(24. * 3600. * 365.25, "s", &maps), "year")));
-  mapSI.insert(
-      map<std::string, UnitName>::value_type("t", UnitName("t", UnitVal(1000., "kg", &maps), "tonne")));
+  mapSI.insert(map<std::string, UnitName>::value_type(
+      "t", UnitName("t", UnitVal(1000., "kg", &maps), "tonne")));
 
   // Astronomical SI units
   mapSI.insert(map<std::string, UnitName>::value_type(

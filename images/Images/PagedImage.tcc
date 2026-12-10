@@ -57,7 +57,6 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/tables/Tables/TableInfo.h>
 #include <casacore/tables/Tables/TableColumn.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Quanta/UnitMap.h>
 
@@ -140,8 +139,8 @@ PagedImage<T>::PagedImage(const std::string& filename, MaskSpecifier spec, unsig
 }
 
 template <class T>
-PagedImage<T>::PagedImage(const std::string& filename, const TableLock& lockOptions, MaskSpecifier spec,
-                          unsigned int rowNumber)
+PagedImage<T>::PagedImage(const std::string& filename, const TableLock& lockOptions,
+                          MaskSpecifier spec, unsigned int rowNumber)
     : ImageInterface<T>(RegionHandlerTable(getTable, this)), regionPtr_p(nullptr) {
   makePagedImage(filename, lockOptions, spec, rowNumber);
 }

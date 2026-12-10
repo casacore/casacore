@@ -145,7 +145,8 @@ void RecordRep::addDataField(const std::string& name, DataType type, const IPosi
   addDataPtr(ptr);
 }
 
-void RecordRep::addField(const std::string& name, const Record& rec, RecordInterface::RecordType type) {
+void RecordRep::addField(const std::string& name, const Record& rec,
+                         RecordInterface::RecordType type) {
   // When the record is empty, it is variable structured.
   if (rec.nfields() == 0) {
     type = RecordInterface::Variable;
@@ -606,7 +607,8 @@ void RecordRep::copyDataField(DataType type, void* ptr, const void* that) const 
       *static_cast<Array<DComplex>*>(ptr) = *static_cast<const Array<DComplex>*>(that);
       break;
     case TpArrayString:
-      static_cast<Array<std::string>*>(ptr)->resize(static_cast<const Array<std::string>*>(that)->shape());
+      static_cast<Array<std::string>*>(ptr)->resize(
+          static_cast<const Array<std::string>*>(that)->shape());
       *static_cast<Array<std::string>*>(ptr) = *static_cast<const Array<std::string>*>(that);
       break;
     default:

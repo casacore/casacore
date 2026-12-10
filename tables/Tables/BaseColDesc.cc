@@ -39,10 +39,10 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-BaseColumnDesc::BaseColumnDesc(const std::string& name, const std::string& comment, const std::string& dataManType,
-                               const std::string& dataManGroup, DataType dt, const std::string& dtId, int opt,
-                               unsigned int ndim, const IPosition& shape, bool isScalar,
-                               bool isArray, bool isTable)
+BaseColumnDesc::BaseColumnDesc(const std::string& name, const std::string& comment,
+                               const std::string& dataManType, const std::string& dataManGroup,
+                               DataType dt, const std::string& dtId, int opt, unsigned int ndim,
+                               const IPosition& shape, bool isScalar, bool isArray, bool isTable)
     : colName_p(name),
       comment_p(comment),
       dataManType_p(dataManType),

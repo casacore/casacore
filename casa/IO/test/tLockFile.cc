@@ -29,7 +29,6 @@
 #include <casacore/casa/IO/RegularFileIO.h>
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/OS/Timer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>

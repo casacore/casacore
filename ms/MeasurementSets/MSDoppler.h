@@ -88,7 +88,8 @@ class MSDoppler : public MSDopplerEnums, public MSTable<MSDopplerEnums> {
   // </thrown>
   // <group name=tableLikeConstructors>
   MSDoppler(const std::string &tableName, TableOption = Table::Old);
-  MSDoppler(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
+  MSDoppler(const std::string &tableName, const std::string &tableDescName,
+            TableOption = Table::Old);
   MSDoppler(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSDoppler(const Table &table);
   MSDoppler(const MSDoppler &other);
@@ -112,7 +113,8 @@ class MSDoppler : public MSDopplerEnums, public MSTable<MSDopplerEnums> {
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSDoppler referenceCopy(const std::string &newTableName, const Block<std::string> &writableColumns) const;
+  MSDoppler referenceCopy(const std::string &newTableName,
+                          const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

@@ -28,7 +28,7 @@
 #include <casacore/casa/Json/JsonError.h>
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/BasicMath/Math.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <cctype>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Containers/ValueHolder.h>
 #include <sstream>
@@ -40,14 +40,16 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 JsonOut::JsonOut() : itsStream(cout), itsLevel(0) {}
 
-JsonOut::JsonOut(const std::string& name) : itsFile(name.c_str()), itsStream(itsFile), itsLevel(0) {}
+JsonOut::JsonOut(const std::string& name)
+    : itsFile(name.c_str()), itsStream(itsFile), itsLevel(0) {}
 
 JsonOut::JsonOut(ostream& os) : itsStream(os), itsLevel(0) {}
 
 // Close the stream.
 JsonOut::~JsonOut() {}
 
-void JsonOut::start(const std::string& commentStart, const std::string& commentEnd, const std::string& indent) {
+void JsonOut::start(const std::string& commentStart, const std::string& commentEnd,
+                    const std::string& indent) {
   AlwaysAssert(itsLevel == 0, JsonError);
   itsStream << '{' << endl;
   itsIndent = indent;

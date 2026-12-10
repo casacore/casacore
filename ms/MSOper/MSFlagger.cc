@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MSOper/MSFlagger.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Arrays/ArrayLogical.h>
@@ -727,7 +728,8 @@ bool MSFlagger::createFlagHistory(int nHis) {
   return true;
 }
 
-bool MSFlagger::findHypercubeId(std::string& hypercubeId, const std::string& column, const Table& tab) {
+bool MSFlagger::findHypercubeId(std::string& hypercubeId, const std::string& column,
+                                const Table& tab) {
   // to find the corresponding id column (if any)
   TableDesc td(tab.tableDesc());
   Vector<std::string> hypercolumnNames = td.hypercolumnNames();

@@ -37,7 +37,6 @@
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/measures/Measures/MDirection.h>
 #include <casacore/measures/Measures/MFrequency.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MeasurementSets/MSTileLayout.h>
 #include <casacore/tables/Tables/BaseTable.h>
 
@@ -253,7 +252,8 @@ class MSFitsInput {
 
   // Create from output and input file names. This function opens the input
   // file, and checks the output file is writable.
-  MSFitsInput(const std::string& msFile, const std::string& fitsFile, const bool NewNameStyle = false);
+  MSFitsInput(const std::string& msFile, const std::string& fitsFile,
+              const bool NewNameStyle = false);
 
   MSFitsInput(const MSFitsInput& other) = delete;
 

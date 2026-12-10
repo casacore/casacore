@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/images/Regions/WCEllipsoid.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Quanta/QuantumHolder.h>
 #include <casacore/lattices/LRegions/LCEllipsoid.h>
@@ -73,7 +74,8 @@ WCEllipsoid::WCEllipsoid(const Quantity& xcenter, const Quantity& ycenter,
     throw AipsError(std::string(__FUNCTION__) + ": theta is not an angular quantity");
   }
   if (!xcenter.isConform(ycenter)) {
-    throw AipsError(std::string(__FUNCTION__) + ": xcenter and ycenter do not have the same base unit");
+    throw AipsError(std::string(__FUNCTION__) +
+                    ": xcenter and ycenter do not have the same base unit");
   }
   if (!majorAxis.isConform(minorAxis)) {
     throw AipsError(std::string(__FUNCTION__) +
@@ -241,8 +243,8 @@ TableRecord WCEllipsoid::toRecord(const std::string&) const {
     TableRecord rec2;
     QuantumHolder qh(_theta);
     if (!qh.toRecord(error, rec2)) {
-      throw(AipsError("WCEllipsoid::" + std::string(__FUNCTION__) + ": could not save theta because " +
-                      error));
+      throw(AipsError("WCEllipsoid::" + std::string(__FUNCTION__) +
+                      ": could not save theta because " + error));
     }
     rec.defineRecord("theta", rec2);
   }

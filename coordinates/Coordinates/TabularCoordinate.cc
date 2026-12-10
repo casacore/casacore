@@ -59,8 +59,8 @@ TabularCoordinate::TabularCoordinate()
   setDefaultWorldMixRanges();
 }
 
-TabularCoordinate::TabularCoordinate(double refval, double inc, double refpix, const std::string &unit,
-                                     const std::string &axisName)
+TabularCoordinate::TabularCoordinate(double refval, double inc, double refpix,
+                                     const std::string &unit, const std::string &axisName)
     : Coordinate(),
       crval_p(refval),
       cdelt_p(inc),
@@ -181,7 +181,7 @@ TabularCoordinate::~TabularCoordinate() { clear_self(); }
 
 Coordinate::Type TabularCoordinate::type() const { return Coordinate::TABULAR; }
 
-std::string TabularCoordinate::showType() const { return std::string("Tabular"); }
+std::string TabularCoordinate::showType() const { return "Tabular"; }
 
 unsigned int TabularCoordinate::nPixelAxes() const { return 1; }
 

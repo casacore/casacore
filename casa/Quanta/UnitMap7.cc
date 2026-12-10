@@ -54,8 +54,8 @@ void UnitMap::initUMCust3(UMaps& maps) {
       UnitName("gal", UnitVal(277.4193 * 2.54 * 2.54 * 2.54, "cm3", &maps), "gallon (Imp)")));
   mapCust.insert(map<std::string, UnitName>::value_type(
       "USgal", UnitName("USgal", UnitVal(231 * 2.54 * 2.54 * 2.54, "cm3", &maps), "gallon (US)")));
-  mapCust.insert(
-      map<std::string, UnitName>::value_type("G", UnitName("G", UnitVal(1.0e-4, "T", &maps), "gauss")));
+  mapCust.insert(map<std::string, UnitName>::value_type(
+      "G", UnitName("G", UnitVal(1.0e-4, "T", &maps), "gauss")));
   mapCust.insert(map<std::string, UnitName>::value_type(
       "Gb", UnitName("Gb", UnitVal(10.0 / (4.0 * M_PI), "A", &maps), "gilbert")));
   mapCust.insert(map<std::string, UnitName>::value_type(
@@ -64,8 +64,8 @@ void UnitMap::initUMCust3(UMaps& maps) {
       "hp", UnitName("hp", UnitVal(745.7, "W", &maps), "horsepower")));
   mapCust.insert(map<std::string, UnitName>::value_type(
       "cwt", UnitName("cwt", UnitVal(4 * 2 * 14 * 0.45359237, "kg", &maps), "hundredweight")));
-  mapCust.insert(
-      map<std::string, UnitName>::value_type("in", UnitName("in", UnitVal(2.54, "cm", &maps), "inch")));
+  mapCust.insert(map<std::string, UnitName>::value_type(
+      "in", UnitName("in", UnitVal(2.54, "cm", &maps), "inch")));
   mapCust.insert(map<std::string, UnitName>::value_type(
       "kn", UnitName("kn", UnitVal(6080 * 12 * 2.54, "cm/h", &maps), "knot (Imp)")));
   mapCust.insert(map<std::string, UnitName>::value_type(

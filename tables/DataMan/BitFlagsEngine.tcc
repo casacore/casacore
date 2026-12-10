@@ -37,7 +37,6 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/ValTypeId.h>
 
 #include <string>
@@ -45,8 +44,8 @@
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <typename T>
-BitFlagsEngine<T>::BitFlagsEngine(const std::string& virtualColumnName, const std::string& storedColumnName,
-                                  T readMask, T writeMask)
+BitFlagsEngine<T>::BitFlagsEngine(const std::string& virtualColumnName,
+                                  const std::string& storedColumnName, T readMask, T writeMask)
     : BaseMappedArrayEngine<bool, T>(virtualColumnName, storedColumnName),
       itsBFEReadMask(readMask),
       itsBFEWriteMask(writeMask),
@@ -55,7 +54,8 @@ BitFlagsEngine<T>::BitFlagsEngine(const std::string& virtualColumnName, const st
       itsIsNew(false) {}
 
 template <typename T>
-BitFlagsEngine<T>::BitFlagsEngine(const std::string& virtualColumnName, const std::string& storedColumnName,
+BitFlagsEngine<T>::BitFlagsEngine(const std::string& virtualColumnName,
+                                  const std::string& storedColumnName,
                                   const Array<std::string>& readMaskKeys,
                                   const Array<std::string>& writeMaskKeys)
     : BaseMappedArrayEngine<bool, T>(virtualColumnName, storedColumnName),

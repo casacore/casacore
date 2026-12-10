@@ -110,7 +110,8 @@ class LCRegionMulti : public LCRegion {
   TableRecord makeRecord(const std::string& tableName) const;
 
   // Retrieve the contributing objects from the record.
-  static void unmakeRecord(Block<const LCRegion*>&, const TableRecord&, const std::string& tableName);
+  static void unmakeRecord(Block<const LCRegion*>&, const TableRecord&,
+                           const std::string& tableName);
 
   // Translate all regions.
   void multiTranslate(Block<const LCRegion*>&, const Vector<float>& translateVector,

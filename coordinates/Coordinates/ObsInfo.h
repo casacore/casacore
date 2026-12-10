@@ -28,8 +28,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/RecordTransformable.h>
-
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/measures/Measures/MEpoch.h>
 #include <casacore/measures/Measures/MPosition.h>
 #include <casacore/casa/Quanta/MVDirection.h>

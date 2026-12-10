@@ -31,7 +31,6 @@
 #include <casacore/measures/TableMeasures/TableMeasOffsetDesc.h>
 #include <casacore/casa/Quanta/Unit.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -266,7 +265,8 @@ class TableMeasRefDesc {
   // to add extra codes when testing.
   // <br> The default function simply calls MeasureHolder.asMeasure.allTypes.
   // <group>
-  typedef void TypesFunc(Vector<std::string>& types, Vector<unsigned int>& codes, const MeasureHolder&);
+  typedef void TypesFunc(Vector<std::string>& types, Vector<unsigned int>& codes,
+                         const MeasureHolder&);
   static void setTypesFunc(TypesFunc* func) { theirTypesFunc = func; }
   static void defaultTypesFunc(Vector<std::string>& types, Vector<unsigned int>& codes,
                                const MeasureHolder&);

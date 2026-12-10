@@ -137,8 +137,8 @@ class PlainColumn : public BaseColumn {
   DataManagerColumn* dataColPtr_p;  // # Pointer to column in data manager.
   ColumnSet* colSetPtr_p;
   std::string originalName_p;  // # Column name before any rename
-  bool rtraceColumn_p;    // # trace reads of the column?
-  bool wtraceColumn_p;    // # trace writes of the column?
+  bool rtraceColumn_p;         // # trace reads of the column?
+  bool wtraceColumn_p;         // # trace writes of the column?
 
   // Get the trace-id of the table.
   int traceId() const { return colSetPtr_p->traceId(); }

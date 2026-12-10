@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/images/Images/ImageAttrGroupHDF5.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/HDF5/HDF5Group.h>
 #include <casacore/casa/HDF5/HDF5Record.h>
 #include <casacore/casa/Exceptions/Error.h>

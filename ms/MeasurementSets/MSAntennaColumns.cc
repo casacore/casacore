@@ -129,7 +129,8 @@ int64_t MSAntennaColumns::matchAntenna(const std::string& antName, const MPositi
   return matchAntennaAndStation(antName, "", antennaPos, tolerance, tryRow);
 }
 
-int64_t MSAntennaColumns::matchAntennaAndStation(const std::string& antName, const std::string& stationName,
+int64_t MSAntennaColumns::matchAntennaAndStation(const std::string& antName,
+                                                 const std::string& stationName,
                                                  const MPosition& antennaPos,
                                                  const Quantum<double>& tolerance, int64_t tryRow) {
   rownr_t r = nrow();

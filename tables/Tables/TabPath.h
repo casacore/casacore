@@ -28,7 +28,6 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/Block.h>
 
 #include <string>
@@ -77,7 +76,7 @@ class TabPath {
 
  private:
   Block<std::string> tabDir_p;  // file directories
-  unsigned int nrDir_p;    // # directories
+  unsigned int nrDir_p;         // # directories
 };
 
 }  // namespace casacore

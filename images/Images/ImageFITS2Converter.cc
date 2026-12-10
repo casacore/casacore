@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/images/Images/ImageFITSConverter.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/images/Images/PagedImage.h>
 #include <casacore/images/Images/ImageInfo.h>
 #include <casacore/images/Images/FITSQualityImage.h>
@@ -92,8 +93,7 @@ bool ImageFITSConverter::FITSToImage(ImageInterface<float>*& newImage, std::stri
 
     Directory imdir = imfile.path().dirName();
     if (!imdir.exists() || !imdir.isWritable()) {
-      error =
-          std::string("Directory ") + imdir.path().originalName() + " does not exist or is not writable";
+      error = "Directory " + imdir.path().originalName() + " does not exist or is not writable";
       return false;
     }
   }
@@ -109,7 +109,7 @@ bool ImageFITSConverter::FITSToImage(ImageInterface<float>*& newImage, std::stri
   FitsInput infile(fitsfile.path().expandedName().c_str(), FITS::Disk);
 
   if (infile.err()) {
-    error = std::string("Cannot open file (or other I/O error): ") + fitsName;
+    error = "Cannot open file (or other I/O error): " + fitsName;
     return false;
   }
   //
@@ -133,7 +133,7 @@ bool ImageFITSConverter::FITSToImage(ImageInterface<float>*& newImage, std::stri
     if (theHDU < 0) {
       stringstream ss;
       ss << numHDU;
-      error = "There are " + std::string(ss.str()) + " HDUs in FITS file " + fitsName +
+      error = "There are " + ss.str() + " HDUs in FITS file " + fitsName +
               " . None of them is an image.";
       return false;
     }
@@ -264,7 +264,7 @@ bool ImageFITSConverter::FITSToImage(ImageInterface<float>*& newImage, std::stri
   if (!success) {
     stringstream ss;
     ss << numHDU;
-    error = "There are " + std::string(ss.str()) + " HDUs in FITS file " + fitsName +
+    error = "There are " + ss.str() + " HDUs in FITS file " + fitsName +
             " . None of them is a legible image.";
     return false;
   }
@@ -398,9 +398,9 @@ IPosition ImageFITSConverter::copyCursorShape(std::string& report, const IPositi
 
 CoordinateSystem ImageFITSConverter::getCoordinateSystem(int& stokesFITSValue,
                                                          RecordInterface& headerRec,
-                                                         const Vector<std::string>& header, LogIO& os,
-                                                         unsigned int whichRep, IPosition& shape,
-                                                         bool dropStokes) {
+                                                         const Vector<std::string>& header,
+                                                         LogIO& os, unsigned int whichRep,
+                                                         IPosition& shape, bool dropStokes) {
   // Get CS and return un-used cards in a Record for further use
 
   CoordinateSystem cSys;
@@ -692,8 +692,8 @@ void ImageFITSConverter::restoreHistory(LoggerHolder& logger, ConstFitsKeywordLi
   }
 }
 
-bool ImageFITSConverter::removeFile(std::string& error, const File& outFile, const std::string& outName,
-                                    bool allowOverwrite) {
+bool ImageFITSConverter::removeFile(std::string& error, const File& outFile,
+                                    const std::string& outName, bool allowOverwrite) {
   std::string basename = outFile.path().baseName();
   if (basename.empty() || basename == "." || basename == "..") {
     throw AipsError("Invalid file path " + outFile.path().absoluteName() +
@@ -1389,7 +1389,7 @@ bool ImageFITSConverter::ImageToFITSOut(
       if (fhi.applyMask) fhi.pMask->freeStorage(maskPtr, deleteMaskPtr);
       //
       if ((fits32 && fits32->err()) || (fits16 && fits16->err()) || outfile->err()) {
-        error = std::string("Error writing into file!");
+        error = "Error writing into file!";
         delete outfile;
         return false;
       }
@@ -1468,12 +1468,11 @@ void ImageFITSConverter::_writeBeamsTable(FitsOutput* const& outfile, const Imag
   }
 }
 
-bool ImageFITSConverter::QualImgToFITSOut(std::string& error, LogIO& os, ImageInterface<float>& image,
-                                          FitsOutput* outfile, unsigned int memoryInMB,
-                                          bool preferVelocity, bool opticalVelocity, int BITPIX,
-                                          float minPix, float maxPix, bool degenerateLast,
-                                          bool verbose, bool stokesLast, bool preferWavelength,
-                                          bool airWavelength, const std::string& origin, bool history) {
+bool ImageFITSConverter::QualImgToFITSOut(
+    std::string& error, LogIO& os, ImageInterface<float>& image, FitsOutput* outfile,
+    unsigned int memoryInMB, bool preferVelocity, bool opticalVelocity, int BITPIX, float minPix,
+    float maxPix, bool degenerateLast, bool verbose, bool stokesLast, bool preferWavelength,
+    bool airWavelength, const std::string& origin, bool history) {
   // check whether the image is a generic FITS image
   FITSQualityImage* fitsQI = dynamic_cast<FITSQualityImage*>(&image);
   if (fitsQI) {
@@ -1602,8 +1601,7 @@ bool ImageFITSConverter::openFitsOutput(std::string& error, FitsOutput*(&fitsOut
     //
     Directory fitsdir = fitsfile.path().dirName();
     if (!fitsdir.exists() || !fitsdir.isWritable()) {
-      error = std::string("Directory ") + fitsdir.path().originalName() +
-              " does not exist or is not writable";
+      error = "Directory " + fitsdir.path().originalName() + " does not exist or is not writable";
       return false;
     }
     //
@@ -1613,7 +1611,7 @@ bool ImageFITSConverter::openFitsOutput(std::string& error, FitsOutput*(&fitsOut
   }
   //
   if (fitsOut == nullptr || fitsOut->err()) {
-    error = std::string("Cannot open file for writing: ") + fitsName;
+    error = "Cannot open file for writing: " + fitsName;
     if (fitsOut != nullptr) {
       delete fitsOut;
       fitsOut = nullptr;

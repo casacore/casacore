@@ -29,7 +29,6 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/images/Regions/RegionHandler.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <map>
 #include <string>
 
@@ -114,11 +113,12 @@ class RegionHandlerMemory : public RegionHandler {
   // already exists in the "regions" or "masks" group.
   // Otherwise the region will be removed first.
   // <br>It always returns a true status.
-  virtual bool defineRegion(const std::string& name, const ImageRegion& region, RegionHandler::GroupType,
-                            bool overwrite = false);
+  virtual bool defineRegion(const std::string& name, const ImageRegion& region,
+                            RegionHandler::GroupType, bool overwrite = false);
 
   // Is there a region with the given name?
-  virtual bool hasRegion(const std::string& name, RegionHandler::GroupType = RegionHandler::Any) const;
+  virtual bool hasRegion(const std::string& name,
+                         RegionHandler::GroupType = RegionHandler::Any) const;
 
   // Get a region with the given name from the given group.
   // A zero pointer is returned if the region does not exist.

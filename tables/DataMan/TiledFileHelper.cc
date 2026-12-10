@@ -34,8 +34,9 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TiledFileHelper::TiledFileHelper(const std::string& fileName, const IPosition& shape, DataType dtype,
-                                 const TSMOption& tsmOption, bool writable, bool bigEndian)
+TiledFileHelper::TiledFileHelper(const std::string& fileName, const IPosition& shape,
+                                 DataType dtype, const TSMOption& tsmOption, bool writable,
+                                 bool bigEndian)
     : TiledStMan("TiledFileHelper", std::max(0, tsmOption.maxCacheSizeMB()) * 1024 * 1024) {
   // TSM is used on an existing file. So set optional default accordingly.
   TSMOption tsmOpt(tsmOption);

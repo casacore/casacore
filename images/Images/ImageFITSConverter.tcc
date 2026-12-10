@@ -110,11 +110,11 @@ void ImageFITSConverterImpl<HDUType>::FITSToImage(
       delete pNewImage;
     }
     pNewImage = nullptr;
-    error = std::string("Error creating or writing file ") + newImageName + ":" + x.getMesg();
+    error = "Error creating or writing file " + newImageName + ":" + x.getMesg();
     return;
   }
   if (pNewImage == nullptr) {
-    error = std::string("Unknown error writing ") + newImageName;
+    error = "Unknown error writing " + newImageName;
     return;
   }
 
@@ -283,7 +283,7 @@ void ImageFITSConverterImpl<HDUType>::FITSToImage(
       }
     }
   } catch (const AipsError& x) {
-    error = std::string("Error writing pixel values to image: ") + x.getMesg();
+    error = "Error writing pixel values to image: " + x.getMesg();
     delete pNewImage;
     pNewImage = nullptr;
   }

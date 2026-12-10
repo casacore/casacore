@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/Utilities/StringDistance.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -88,13 +89,14 @@ int StringDistance::distance(const std::string& target) const {
   return doDistance(itsSource, t, itsCountSwaps, itsMatrix);
 }
 
-int StringDistance::distance(const std::string& source, const std::string& target, bool countSwaps) {
+int StringDistance::distance(const std::string& source, const std::string& target,
+                             bool countSwaps) {
   Matrix<int> matrix(source.size() + 1, target.size() + 1);
   return doDistance(source, target, countSwaps, matrix);
 }
 
-int StringDistance::doDistance(const std::string& source, const std::string& target, bool countSwaps,
-                               Matrix<int>& matrix) {
+int StringDistance::doDistance(const std::string& source, const std::string& target,
+                               bool countSwaps, Matrix<int>& matrix) {
   int n = source.size();
   int m = target.size();
   if (n == 0) {

@@ -23,7 +23,7 @@
 // #                        520 Edgemont Road
 // #                        Charlottesville, VA 22903-2475 USA
 
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/OS/HostInfo.h>
 #include <casacore/casa/System/Aipsrc.h>
 #include <casacore/casa/Utilities/Assert.h>
@@ -64,9 +64,9 @@ double HostInfo::secondsFrom1970() {
 
 #define HOSTINFO_IMPLEMENT_MEMBERS                                                      \
   int HostInfo::numCPUs(bool use_aipsrc) {                                              \
-    static const std::string keyword("system.resources.cores");                              \
+    static const std::string keyword("system.resources.cores");                         \
     if (use_aipsrc) {                                                                   \
-      std::string value;                                                                     \
+      std::string value;                                                                \
       if (resources_numCPUs > 0) {                                                      \
         return resources_numCPUs;                                                       \
       } else if (Aipsrc::find(value, keyword)) {                                        \
@@ -80,13 +80,13 @@ double HostInfo::secondsFrom1970() {
   }                                                                                     \
                                                                                         \
   ptrdiff_t HostInfo::memoryTotal(bool use_aipsrc) {                                    \
-    static const std::string memory("system.resources.memory");                              \
-    static const std::string fraction("system.resources.memfrac");                           \
+    static const std::string memory("system.resources.memory");                         \
+    static const std::string fraction("system.resources.memfrac");                      \
     int frac = 0;                                                                       \
     /** aipsrc memory is in megabytes whereas this **/                                  \
     /** returns the memory in kilobytes...         **/                                  \
     if (use_aipsrc) {                                                                   \
-      std::string value;                                                                     \
+      std::string value;                                                                \
       if (resources_memory > 0) {                                                       \
         return resources_memory;                                                        \
       } else if (Aipsrc::find(value, memory)) {                                         \

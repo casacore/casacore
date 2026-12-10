@@ -454,8 +454,8 @@ class BaseMappedArrayEngine : public VirtualColumnEngine, public VirtualArrayCol
   // # Now define the data members.
   std::string virtualName_p;  // # virtual column name
   std::string storedName_p;   // # stored column name
-  bool isWritable_p;     // # is virtual column writable?
-  bool tempWritable_p;   // # true =  create phase, so column
+  bool isWritable_p;          // # is virtual column writable?
+  bool tempWritable_p;        // # true =  create phase, so column
   // #                                              is temporarily writable
   // #                                      false = asks stored column
   rownr_t initialNrrow_p;             // # initial #rows in case of create
@@ -475,8 +475,8 @@ inline const std::string& BaseMappedArrayEngine<VirtualType, StoredType>::stored
 }
 
 template <class VirtualType, class StoredType>
-inline void BaseMappedArrayEngine<VirtualType, StoredType>::setNames(const std::string& virtualName,
-                                                                     const std::string& storedName) {
+inline void BaseMappedArrayEngine<VirtualType, StoredType>::setNames(
+    const std::string& virtualName, const std::string& storedName) {
   virtualName_p = virtualName;
   storedName_p = storedName;
 }

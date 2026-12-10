@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/Exceptions/Error.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/CasaErrorTools.h>
 #include <casacore/casa/stdlib.h>
 #include <casacore/casa/iostream.h>
@@ -47,9 +48,12 @@ AipsError::AipsError(Category c) : message(), category(c) { AddStackTrace(); }
 
 AipsError::AipsError(const char* str, Category c) : message(str), category(c) { AddStackTrace(); }
 
-AipsError::AipsError(const std::string& str, Category c) : message(str), category(c) { AddStackTrace(); }
+AipsError::AipsError(const std::string& str, Category c) : message(str), category(c) {
+  AddStackTrace();
+}
 
-AipsError::AipsError(const std::string& msg, const std::string& filename, unsigned int lineNumber, Category c)
+AipsError::AipsError(const std::string& msg, const std::string& filename, unsigned int lineNumber,
+                     Category c)
     : category(c) {
   std::ostringstream os;
   os << msg << " at File: " << filename << ", line: " << lineNumber;
@@ -140,8 +144,8 @@ void AipsError::throwIfError(int errorCode, const std::string& prefix, const cha
   }
 }
 
-AipsError AipsError::repackageAipsError(AipsError& error, const std::string& message, const char* file,
-                                        int line, const char* func) {
+AipsError AipsError::repackageAipsError(AipsError& error, const std::string& message,
+                                        const char* file, int line, const char* func) {
   std::ostringstream os;
   AipsError tmp(message, file, line);
   os << "+++Exception: " << tmp.getMesg() << ".\n...Thrown by " << func << ": "

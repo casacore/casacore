@@ -27,6 +27,7 @@
 #define SCIMATH_CLASSICALSTATISTICS_TCC
 
 #include <casacore/scimath/StatsFramework/ClassicalStatistics.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/scimath/StatsFramework/ClassicalStatisticsData.h>
 #include <casacore/scimath/StatsFramework/StatisticsIncrementer.h>

@@ -35,37 +35,37 @@
 int main() {
   try {
     std::string type = Coordinate::typeToString(Coordinate::DIRECTION);
-    if (type != std::string("Direction")) {
+    if (type != "Direction") {
       throw(AipsError("Failed typeToString for DIRECTION"));
     }
     //
     type = Coordinate::typeToString(Coordinate::SPECTRAL);
-    if (type != std::string("Spectral")) {
+    if (type != "Spectral") {
       throw(AipsError("Failed typeToString for SPECTRAL"));
     }
     //
     type = Coordinate::typeToString(Coordinate::TABULAR);
-    if (type != std::string("Tabular")) {
+    if (type != "Tabular") {
       throw(AipsError("Failed typeToString for TABULAR"));
     }
     //
     type = Coordinate::typeToString(Coordinate::STOKES);
-    if (type != std::string("Stokes")) {
+    if (type != "Stokes") {
       throw(AipsError("Failed typeToString for STOKES"));
     }
     //
     type = Coordinate::typeToString(Coordinate::QUALITY);
-    if (type != std::string("Quality")) {
+    if (type != "Quality") {
       throw(AipsError("Failed typeToString for QUALITY"));
     }
     //
     type = Coordinate::typeToString(Coordinate::LINEAR);
-    if (type != std::string("Linear")) {
+    if (type != "Linear") {
       throw(AipsError("Failed typeToString for LINEAR"));
     }
     //
     type = Coordinate::typeToString(Coordinate::COORDSYS);
-    if (type != std::string("System")) {
+    if (type != "System") {
       throw(AipsError("Failed typeToString for COORDSYS"));
     }
 

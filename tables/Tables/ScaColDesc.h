@@ -177,15 +177,17 @@ class ScalarColumnDesc : public BaseColumnDesc {
   // default data manager type and group.
   // A blank data manager group defaults to the data manager type.
   // The possible options are defined in ColumnDesc.h.
-  ScalarColumnDesc(const std::string& name, const std::string& comment, const std::string& dataManName,
-                   const std::string& dataManGroup, int options = 0);
+  ScalarColumnDesc(const std::string& name, const std::string& comment,
+                   const std::string& dataManName, const std::string& dataManGroup,
+                   int options = 0);
 
   // Construct the column with the given name, comment, default
   // data manager type and group, and default value.
   // A blank data manager group defaults to the data manager type.
   // The possible options are defined in ColumnDesc.h.
-  ScalarColumnDesc(const std::string& name, const std::string& comment, const std::string& dataManName,
-                   const std::string& dataManGroup, const T& defaultValue, int options = 0);
+  ScalarColumnDesc(const std::string& name, const std::string& comment,
+                   const std::string& dataManName, const std::string& dataManGroup,
+                   const T& defaultValue, int options = 0);
 
   // Copy constructor (copy semantics);
   ScalarColumnDesc(const ScalarColumnDesc<T>&);

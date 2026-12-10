@@ -458,7 +458,7 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
   for (i = 0; i < ndim; i++) {
     std::string subRA(ctype(i).substr(0, 2));
     std::string subDEC(ctype(i).substr(0, 3));
-    if (subRA == std::string("RA") || StringContains(ctype(i), "LON") || subRA == std::string("LL")) {
+    if (subRA == "RA" || StringContains(ctype(i), "LON") || subRA == "LL") {
       if (longAxis >= 0) {
         os << LogIO::SEVERE
            << "More than one longitude axis is "
@@ -466,8 +466,7 @@ void MIRIADImage::getImageAttributes(CoordinateSystem& cSys, IPosition& shape, I
         // return false;
       }
       longAxis = i;
-    } else if (subDEC == std::string("DEC") || StringContains(ctype(i), "LAT") ||
-               StringContains(subDEC, "MM")) {
+    } else if (subDEC == "DEC" || StringContains(ctype(i), "LAT") || StringContains(subDEC, "MM")) {
       if (latAxis >= 0) {
         os << LogIO::SEVERE
            << "More than one latitude axis is "

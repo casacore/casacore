@@ -35,7 +35,6 @@
 #include <casacore/measures/TableMeasures/ScalarQuantColumn.h>
 #include <casacore/measures/TableMeasures/ArrayMeasColumn.h>
 #include <casacore/measures/TableMeasures/ArrayQuantColumn.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/measures/Measures/MeasFrame.h>
 #include <casacore/ms/MeasurementSets/MSDopplerColumns.h>
 #include <casacore/ms/MeasurementSets/MSSourceColumns.h>

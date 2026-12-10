@@ -27,7 +27,7 @@
 #define CASA_AIPSRC_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Arrays/Vector.h>
 
@@ -242,20 +242,24 @@ class Aipsrc {
   // found). Matching is minimax, case insensitive. Always better to use
   // the one with default. return is false if no keyword or no match.
   // <group>
-  static bool find(unsigned int &value, const std::string &keyword, int Nname, const std::string tname[]);
-  static bool find(unsigned int &value, const std::string &keyword, const Vector<std::string> &tname);
+  static bool find(unsigned int &value, const std::string &keyword, int Nname,
+                   const std::string tname[]);
+  static bool find(unsigned int &value, const std::string &keyword,
+                   const Vector<std::string> &tname);
   // </group>
   // This find usually saves you some lines of code, since you can supply the
   // default you want to use when no such keyword is defined.
   // If the return value is false, the keyword was not found and the default
   // was used.
   // <group>
-  static bool find(std::string &value, const std::string &keyword, const std::string &default_value);
-  static bool findNoHome(std::string &value, const std::string &keyword, const std::string &default_value);
-  static bool find(unsigned int &value, const std::string &keyword, int Nname, const std::string tname[],
+  static bool find(std::string &value, const std::string &keyword,
                    const std::string &default_value);
-  static bool find(unsigned int &value, const std::string &keyword, const Vector<std::string> &tname,
-                   const std::string &default_value);
+  static bool findNoHome(std::string &value, const std::string &keyword,
+                         const std::string &default_value);
+  static bool find(unsigned int &value, const std::string &keyword, int Nname,
+                   const std::string tname[], const std::string &default_value);
+  static bool find(unsigned int &value, const std::string &keyword,
+                   const Vector<std::string> &tname, const std::string &default_value);
   // </group>
 
   // Sets foundDir to the first /firstPart/lastPart path that it finds
@@ -266,7 +270,8 @@ class Aipsrc {
   //   + contents of appends
   static bool findDir(std::string &foundDir, const std::string &lastPart = "",
                       const Vector<std::string> &prepends = Vector<std::string>(),
-                      const Vector<std::string> &appends = Vector<std::string>(), bool useStds = true);
+                      const Vector<std::string> &appends = Vector<std::string>(),
+                      bool useStds = true);
 
   // Functions to register keywords for later use in get() and set(). The
   // returned value is the index for get() and set().
@@ -290,7 +295,8 @@ class Aipsrc {
   static void set(unsigned int keyword, const std::string &default_value);
   static void set(unsigned int keyword, int Nname, const std::string tname[],
                   const std::string &default_value);
-  static void set(unsigned int keyword, const Vector<std::string> &tname, const std::string &default_value);
+  static void set(unsigned int keyword, const Vector<std::string> &tname,
+                  const std::string &default_value);
   // </group>
 
   // Save a registered keyword value to <src>$HOME/.aipsrc</src>
@@ -350,12 +356,14 @@ class Aipsrc {
   static unsigned int genRestore(Vector<std::string> &namlst, Vector<std::string> &vallst,
                                  const std::string &fileList);
   // Save the names/values in file
-  static void genSave(Vector<std::string> &namlst, Vector<std::string> &vallst, const std::string &fnam);
+  static void genSave(Vector<std::string> &namlst, Vector<std::string> &vallst,
+                      const std::string &fnam);
   // Set (new or overwrite) keyword/value pair
-  static void genSet(Vector<std::string> &namlst, Vector<std::string> &vallst, const std::string &nam,
-                     const std::string &val);
+  static void genSet(Vector<std::string> &namlst, Vector<std::string> &vallst,
+                     const std::string &nam, const std::string &val);
   // Remove a keyword from list (false if not in list)
-  static bool genUnSet(Vector<std::string> &namlst, Vector<std::string> &vallst, const std::string &nam);
+  static bool genUnSet(Vector<std::string> &namlst, Vector<std::string> &vallst,
+                       const std::string &nam);
   // Get the value of a keyword
   static bool genGet(std::string &val, Vector<std::string> &namlst, Vector<std::string> &vallst,
                      const std::string &nam);

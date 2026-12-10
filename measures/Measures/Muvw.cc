@@ -99,11 +99,11 @@ const std::string &Muvw::showType(unsigned int tp) { return Muvw::showType(Muvw:
 const std::string *Muvw::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 24;
   static const int N_extra = 0;
-  static const std::string tname[N_name] = {"J2000",     "JMEAN",  "JTRUE",    "APP",       "B1950",
-                                       "B1950_VLA", "BMEAN",  "BTRUE",    "GALACTIC",  "HADEC",
-                                       "AZEL",      "AZELSW", "AZELNE",   "AZELGEO",   "AZELSWGEO",
-                                       "AZELNEGEO", "JNAT",   "ECLIPTIC", "MECLIPTIC", "TECLIPTIC",
-                                       "SUPERGAL",  "ITRF",   "TOPO",     "ICRS"};
+  static const std::string tname[N_name] = {
+      "J2000",     "JMEAN",     "JTRUE",     "APP",       "B1950", "B1950_VLA",
+      "BMEAN",     "BTRUE",     "GALACTIC",  "HADEC",     "AZEL",  "AZELSW",
+      "AZELNE",    "AZELGEO",   "AZELSWGEO", "AZELNEGEO", "JNAT",  "ECLIPTIC",
+      "MECLIPTIC", "TECLIPTIC", "SUPERGAL",  "ITRF",      "TOPO",  "ICRS"};
 
   static const unsigned int oname[N_name] = {
       Muvw::J2000,     Muvw::JMEAN,  Muvw::JTRUE,    Muvw::APP,       Muvw::B1950,

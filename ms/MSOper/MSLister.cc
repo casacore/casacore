@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 // #
 #include <casacore/casa/Quanta/MVTime.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/RecordFieldId.h>
 #include <casacore/measures/Measures/Stokes.h>
 #include <casacore/ms/MeasurementSets/MSColumns.h>
@@ -207,11 +208,13 @@ void MSLister::getRanges(const MeasurementSet& ms) {
   logStream_p << LogIO::DEBUG1 << "End: MSLister::getRanges" << LogIO::POST;
 }
 
-void MSLister::list(const std::string&, const std::string& datacolumn, const std::string& field, const std::string& spw,
-                    const std::string& antenna, const std::string& timerange, const std::string& correlation,
-                    const std::string& scan, const std::string&, const std::string&, const std::string& observation,
-                    const std::string& uvrange, const std::string&, const bool, const std::string& msSelect,
-                    const long pagerows, const std::string& listfile) {
+void MSLister::list(const std::string&, const std::string& datacolumn, const std::string& field,
+                    const std::string& spw, const std::string& antenna,
+                    const std::string& timerange, const std::string& correlation,
+                    const std::string& scan, const std::string&, const std::string&,
+                    const std::string& observation, const std::string& uvrange, const std::string&,
+                    const bool, const std::string& msSelect, const long pagerows,
+                    const std::string& listfile) {
   try {
     logStream_p << LogIO::DEBUG1 << "Begin: MSLister::list" << LogIO::POST;
 
@@ -279,12 +282,14 @@ void MSLister::list(const std::string&, const std::string& datacolumn, const std
 
 // CLEANUP: Remove parameters that are not inputs to mssSetData; they are no
 //   longer used anywhere.
-void MSLister::selectvis(const std::string& timerange, const std::string& spw, const std::string& scan,
-                         const std::string& field, const std::string& antenna, const std::string& uvrange,
+void MSLister::selectvis(const std::string& timerange, const std::string& spw,
+                         const std::string& scan, const std::string& field,
+                         const std::string& antenna, const std::string& uvrange,
                          const std::string&,  // Not inputs to mssSetData
                          const int&, const int&, const int&, const MRadialVelocity&,
-                         const MRadialVelocity&, const std::string& correlation, const std::string& array,
-                         const std::string& observation, const std::string& msSelect) {
+                         const MRadialVelocity&, const std::string& correlation,
+                         const std::string& array, const std::string& observation,
+                         const std::string& msSelect) {
   try {
     logStream_p << LogIO::DEBUG1 << "Begin: MSLister::selectvis" << LogIO::POST;
 
@@ -649,7 +654,7 @@ void MSLister::listData(const int pageRows, const std::string listfile) {
       }
 
       // Convert antenna ID Vectors to antenna name Vectors
-      int ant1Length = ant1.size();          // Get length of ant1
+      int ant1Length = ant1.size();               // Get length of ant1
       Vector<std::string> antennaNames;           // Hold name for each antenna
       Vector<std::string> antNames1(ant1Length);  // Antenna names for the ID's held in ant1
       Vector<std::string> antNames2(ant1Length);  // Antenna names for the ID's held in ant2
@@ -1393,7 +1398,7 @@ void MSLister::polarizationParse(std::string correlation) {
       for (unsigned int j = 0; j < npols_p; j++) {
         // REMOVE COMMENTED DEBUGGING MESSAGES LATER
         /// logStream_p << LogIO::DEBUG2 << "index j = " << j << LogIO::POST;
-        if (parseCorrs[i] == std::string(pols_p(j))) {
+        if (parseCorrs[i] == pols_p(j)) {
           logStream_p << LogIO::DEBUG2 << "parseCorrs(" << i << ") = " << parseCorrs[i]
                       << ", and pols_p(" << j << ") = " << pols_p(j) << LogIO::POST;
           verifyCorr = true;

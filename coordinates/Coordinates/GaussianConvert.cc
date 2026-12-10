@@ -87,7 +87,7 @@ bool GaussianConvert::toWorld(Quantum<double>& majorAxisOut, Quantum<double>& mi
                               double minorAxisIn, const Quantum<double>& positionAngleIn) {
   if (!itsValid) {
     itsErrorMessage = std::string("the converter state is invalid; ") +
-                      std::string("use setCoordinateSystem and/or setWorldAxes");
+                      "use setCoordinateSystem and/or setWorldAxes";
     return false;
   }
 

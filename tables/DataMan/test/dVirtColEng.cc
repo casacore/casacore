@@ -37,7 +37,6 @@ int main() { return 0; }
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/Array.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/IO/AipsIO.h>
 
 #include <casacore/casa/namespace.h>
@@ -59,11 +58,13 @@ DataManager* DummyVirtualEngine::clone() const {
   return dmPtr;
 }
 
-DataManagerColumn* DummyVirtualEngine::makeScalarColumn(const std::string&, int, const std::string&) {
+DataManagerColumn* DummyVirtualEngine::makeScalarColumn(const std::string&, int,
+                                                        const std::string&) {
   return &data1_p;
 }
 
-DataManagerColumn* DummyVirtualEngine::makeIndArrColumn(const std::string&, int, const std::string&) {
+DataManagerColumn* DummyVirtualEngine::makeIndArrColumn(const std::string&, int,
+                                                        const std::string&) {
   return &data2_p;
 }
 

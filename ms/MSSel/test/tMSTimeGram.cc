@@ -25,7 +25,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 
 #include <casacore/tables/TaQL/ExprNode.h>
@@ -62,8 +61,7 @@
 int main(int argc, const char* argv[]) {
   try {
     if (argc < 3) {
-      std::string mesg =
-          std::string("Usage: ") + std::string(argv[0]) + std::string(" <MSNAME> <TIME SELECTION EXPRESSION>");
+      std::string mesg = std::string("Usage: ") + argv[0] + " <MSNAME> <TIME SELECTION EXPRESSION>";
       throw(AipsError(mesg));
     }
     const std::string msName = argv[1];
@@ -71,7 +69,7 @@ int main(int argc, const char* argv[]) {
     MeasurementSet* mssel;
     cout << "Original table has rows " << ms.nrow() << std::endl;
     MSSelection mss;
-    mss.setTimeExpr(std::string(argv[2]));
+    mss.setTimeExpr(argv[2]);
     TableExprNode node = mss.toTableExprNode(&ms);
 
     cout << "TableExprNode has rows = " << node.nrow() << std::endl;

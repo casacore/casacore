@@ -768,7 +768,8 @@ int ImageStatistics<T>::getPrecision() const {
 }
 
 template <class T>
-void ImageStatistics<T>::getLabels(std::string& hLabel, std::string& xLabel, const IPosition& dPos) const
+void ImageStatistics<T>::getLabels(std::string& hLabel, std::string& xLabel,
+                                   const IPosition& dPos) const
 //
 // Get labels for top of plot and listing for the higher order axes
 // and get the label for the X-axis when plotting
@@ -777,7 +778,7 @@ void ImageStatistics<T>::getLabels(std::string& hLabel, std::string& xLabel, con
   CoordinateSystem cSys = pInImage_p->coordinates();
   xLabel = cSys.worldAxisNames()(displayAxes_p(0)) + " (pixels)";
 
-  hLabel = std::string("");
+  hLabel = "";
   const unsigned int nDisplayAxes = displayAxes_p.nelements();
   ostringstream oss;
   if (nDisplayAxes > 1) {

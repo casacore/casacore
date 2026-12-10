@@ -28,7 +28,6 @@
 
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/System/ProgressMeter.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -52,10 +51,10 @@ void LattStatsProgress::initDerived()
   // calls this initDerived function
   //
 
-  _meter = std::make_shared<ProgressMeter>(0.0, double(expectedNsteps()),
-                                           std::string("Generate Storage Image"),
-                                           std::string("Accumulation Iterations"), std::string(""),
-                                           std::string(""), true, max(1, int(expectedNsteps() / 20)));
+  _meter = std::make_shared<ProgressMeter>(
+      0.0, double(expectedNsteps()), std::string("Generate Storage Image"),
+      std::string("Accumulation Iterations"), std::string(""), std::string(""), true,
+      max(1, int(expectedNsteps() / 20)));
 }
 
 void LattStatsProgress::nstepsDone(unsigned int nsteps) {

@@ -27,6 +27,7 @@
 #define IMAGES_IMAGEREGRID_TCC
 
 #include <casacore/images/Images/ImageRegrid.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Arrays/ArrayAccessor.h>
 #include <casacore/casa/Exceptions/Error.h>
@@ -267,8 +268,8 @@ void ImageRegrid<T>::_regridOneCoordinate(
     oss1 << outCoords.showType(outCoordinate);
     oss2 << outPixelAxis + 1;
     std::string msg = "Output axis (" + oss2.str() + ") of coordinate type " + oss1.str() +
-                 "does not have a coordinate in the input "
-                 "CoordinateSystem";
+                      "does not have a coordinate in the input "
+                      "CoordinateSystem";
     ThrowCc(msg);
   }
 
@@ -844,8 +845,9 @@ void ImageRegrid<T>::regridTwoAxisCoordinate(
     double nMax = double(outLattice.shape().product());
     ostringstream oss;
     oss << "Axes " << outPixelAxes + 1 << " : Pixels Regridded";
-    pProgressMeter = new ProgressMeter(nMin, nMax, oss.str(), std::string("Regridding"), std::string(""),
-                                       std::string(""), true, max(1, int(nMax / 20)));
+    pProgressMeter =
+        new ProgressMeter(nMin, nMax, oss.str(), std::string("Regridding"), std::string(""),
+                          std::string(""), true, max(1, int(nMax / 20)));
   }
   // Find scale factor for Jy/pixel images
 
@@ -1682,8 +1684,9 @@ void ImageRegrid<T>::regrid1D(MaskedLattice<T>& outLattice, const MaskedLattice<
     double nMax = double(outLattice.shape().product()) / double(outIter.cursorShape().product());
     ostringstream oss;
     oss << "Axis " << outPixelAxis + 1 << " : Lines Regridded";
-    pProgressMeter = new ProgressMeter(nMin, nMax, oss.str(), std::string("Regridding"), std::string(""),
-                                       std::string(""), true, max(1, int(nMax / 20)));
+    pProgressMeter =
+        new ProgressMeter(nMin, nMax, oss.str(), std::string("Regridding"), std::string(""),
+                          std::string(""), true, max(1, int(nMax / 20)));
   }
 
   // Iterate through output image by line
@@ -1992,7 +1995,7 @@ double ImageRegrid<T>::findScaleFactor(const Unit& units, const CoordinateSystem
   double fac = 1.0;
   std::string t = units.getName();
   ToUpperCaseInPlace(t);
-  if (t == std::string("JY/PIXEL")) {
+  if (t == "JY/PIXEL") {
     // Set units to the same thing
 
     if (inCoords.type(inCoordinate) == Coordinate::DIRECTION) {

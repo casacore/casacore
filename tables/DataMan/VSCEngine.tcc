@@ -59,7 +59,8 @@ bool VSCEngine<T>::isWritable() const {
 }
 
 template <class T>
-DataManagerColumn* VSCEngine<T>::makeScalarColumn(const std::string& columnName, int, const std::string&) {
+DataManagerColumn* VSCEngine<T>::makeScalarColumn(const std::string& columnName, int,
+                                                  const std::string&) {
   if (sourceName_p.empty()) {
     sourceName_p = columnName;
   } else {

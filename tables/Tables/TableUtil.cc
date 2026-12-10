@@ -40,7 +40,8 @@
 namespace casacore {
 namespace TableUtil {
 
-Table openTable(const std::string& tableName, Table::TableOption option, const TSMOption& tsmOption) {
+Table openTable(const std::string& tableName, Table::TableOption option,
+                const TSMOption& tsmOption) {
   return openTable(tableName, TableLock(), option, tsmOption);
 }
 
@@ -249,7 +250,7 @@ std::string getFullName(const std::string& tableName) {
 
 // Return Table and name of last part.
 std::pair<Table, std::string> findParentTable(const std::string& fullName, const TableLock& lockOpt,
-                                         Table::TableOption tabOpt, const TSMOption& tsmOpt) {
+                                              Table::TableOption tabOpt, const TSMOption& tsmOpt) {
   Table tab;
   std::string lastPart, msg;
   // Split the name on :: to get the main and subtable names.

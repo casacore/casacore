@@ -36,7 +36,6 @@
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/casa/Quanta/Unit.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <string>

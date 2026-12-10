@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/measures/Measures/MeasTable.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Containers/RecordField.h>
 #include <casacore/casa/Logging/LogIO.h>

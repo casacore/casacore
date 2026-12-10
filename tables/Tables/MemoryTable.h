@@ -29,7 +29,7 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/BaseTable.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/Vector.h>
 
 #include <string>
@@ -143,8 +143,9 @@ class MemoryTable : public BaseTable {
   // It copies the contents of each row to get a real copy.
   // <group>
   virtual void copy(const std::string& newName, int tableOption) const;
-  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo, const StorageOption&,
-                        int tableOption, bool, int endianFormat, bool noRows) const;
+  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo,
+                        const StorageOption&, int tableOption, bool, int endianFormat,
+                        bool noRows) const;
   // </group>
 
   // Rename the table. The tableOption is ignored.

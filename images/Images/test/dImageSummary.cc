@@ -28,7 +28,6 @@
 #include <casacore/casa/Inputs/Input.h>
 #include <casacore/casa/Logging.h>
 #include <casacore/casa/Utilities/DataType.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/images/Images/ImageUtilities.h>
 #include <casacore/images/Images/ImageOpener.h>
 #include <casacore/images/Images/ImageSummary.h>

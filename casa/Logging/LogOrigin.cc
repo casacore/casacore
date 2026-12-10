@@ -53,11 +53,12 @@ LogOrigin::LogOrigin(const std::string &className, const std::string &memberFunc
       file_p(where.fileName),
       node_p(getNode()) {}
 
-LogOrigin::LogOrigin(const std::string &className, const std::string &memberFuncName, const ObjectID &id)
+LogOrigin::LogOrigin(const std::string &className, const std::string &memberFuncName,
+                     const ObjectID &id)
     : function_p(memberFuncName), class_p(className), id_p(id), node_p(getNode()) {}
 
-LogOrigin::LogOrigin(const std::string &className, const std::string &memberFuncName, const ObjectID &id,
-                     const SourceLocation &where)
+LogOrigin::LogOrigin(const std::string &className, const std::string &memberFuncName,
+                     const ObjectID &id, const SourceLocation &where)
     : function_p(memberFuncName),
       class_p(className),
       id_p(id),

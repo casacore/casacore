@@ -33,8 +33,8 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 #ifdef HAVE_HDF5
 
-void HDF5Group::init(hid_t parentHid, const std::string& parentName, const std::string& name, bool mustExist,
-                     bool mustNotExist) {
+void HDF5Group::init(hid_t parentHid, const std::string& parentName, const std::string& name,
+                     bool mustExist, bool mustNotExist) {
   std::string type = "create";
   if (mustNotExist) {
     setHid(H5Gcreate2(parentHid, name.c_str(), H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT));
@@ -92,13 +92,17 @@ void HDF5Group::remove(const HDF5Object& parentHid, const std::string& name) {
 
 #else
 
-void HDF5Group::init(hid_t, const std::string&, const std::string&, bool, bool) { HDF5Object::throwNoHDF5(); }
+void HDF5Group::init(hid_t, const std::string&, const std::string&, bool, bool) {
+  HDF5Object::throwNoHDF5();
+}
 
 HDF5Group::~HDF5Group() {}
 
 void HDF5Group::close() {}
 
-std::vector<std::string> HDF5Group::linkNames(const HDF5Object&) { return std::vector<std::string>(); }
+std::vector<std::string> HDF5Group::linkNames(const HDF5Object&) {
+  return std::vector<std::string>();
+}
 
 bool HDF5Group::exists(const HDF5Object&, const std::string&) { return false; }
 

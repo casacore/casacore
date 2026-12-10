@@ -31,7 +31,6 @@
 #include <casacore/scimath/Functionals/CompiledFunction.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/scimath/Mathematics/AutoDiffIO.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/iostream.h>
 
@@ -50,32 +49,32 @@ int main() {
     cout << "--- Check expression syntax ----" << endl;
     const unsigned int n = 27;
     std::string exprlist[n] = {std::string("+-(25*30+2)--(75+2)"),
-                          std::string("1+2-3"),
-                          std::string("1+2/3"),
-                          std::string("2^2^3"),
-                          std::string("1+(2+3"),
-                          std::string("1"),
-                          std::string(""),
-                          std::string("pi"),
-                          std::string("sin(1)"),
-                          std::string("cop(1)"),
-                          std::string("pi(2)+1.5"),
-                          std::string("sin(1,2)"),
-                          std::string("2*p"),
-                          std::string("2*p1"),
-                          std::string("2*p[1]"),
-                          std::string("2*x0"),
-                          std::string("sin(sin(2))"),
-                          std::string("x==0"),
-                          std::string("(x==0)+1"),
-                          std::string("(x==0)+1"),
-                          std::string("((x==0) * 1)+((x!=0) * sin(x+(x==0)*1)/(x+(1)))"),
-                          std::string("1+(1==2)?5:8+20"),
-                          std::string("1+(2==2)?5:(8+20)"),
-                          std::string("1+((1==2)?5:8)+20"),
-                          std::string("1+((2==2)?5:(8+20))"),
-                          std::string("erf(1)"),
-                          std::string("erfc(1)")};
+                               std::string("1+2-3"),
+                               std::string("1+2/3"),
+                               std::string("2^2^3"),
+                               std::string("1+(2+3"),
+                               std::string("1"),
+                               std::string(""),
+                               std::string("pi"),
+                               std::string("sin(1)"),
+                               std::string("cop(1)"),
+                               std::string("pi(2)+1.5"),
+                               std::string("sin(1,2)"),
+                               std::string("2*p"),
+                               std::string("2*p1"),
+                               std::string("2*p[1]"),
+                               std::string("2*x0"),
+                               std::string("sin(sin(2))"),
+                               std::string("x==0"),
+                               std::string("(x==0)+1"),
+                               std::string("(x==0)+1"),
+                               std::string("((x==0) * 1)+((x!=0) * sin(x+(x==0)*1)/(x+(1)))"),
+                               std::string("1+(1==2)?5:8+20"),
+                               std::string("1+(2==2)?5:(8+20)"),
+                               std::string("1+((1==2)?5:8)+20"),
+                               std::string("1+((2==2)?5:(8+20))"),
+                               std::string("erf(1)"),
+                               std::string("erfc(1)")};
     for (unsigned int i = 0; i < n; ++i) {
       FuncExpression expr;
       std::string myexpr = exprlist[i];

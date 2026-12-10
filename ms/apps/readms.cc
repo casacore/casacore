@@ -26,6 +26,7 @@
 // # Includes
 
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSSelection.h>
 #include <casacore/tables/Tables/TableIter.h>
 #include <casacore/tables/Tables/TableRecord.h>
@@ -733,7 +734,7 @@ std::vector<int64_t> doHDF5(int seqnr, const std::string& name) {
     int64_t nrow = readStepsHDF5(hflag, hdata, hfloatdata, hweightspectrum, ntoread, niter);
     res[0] += nrow;
     timer.show("Read " + std::to_string(nrow) + " rows (in " + std::to_string(niter) +
-               " iterations) from MS " + std::string(name));
+               " iterations) from MS " + name);
   }
   res[1] = res[0];
   return res;
@@ -794,7 +795,7 @@ std::vector<int64_t> doOne(int seqnr, const std::string& msName) {
   int64_t niter;
   int64_t nrow = readSteps(ms, niter);
   timer.show("Read " + std::to_string(nrow) + " rows (in " + std::to_string(niter) +
-             " iterations) from MS " + std::string(msName));
+             " iterations) from MS " + msName);
   if (seqnr == 0) {
     showCacheStatistics(ms);
   }

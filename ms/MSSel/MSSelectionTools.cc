@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 // # Includes
 #include <casacore/casa/aips.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/ms/MSSel/MSSelection.h>
@@ -84,21 +85,24 @@ Vector<int> set_union(const Vector<int>& v1, const Vector<int>& v2) {
 //----------------------------------------------------------------------------
 //
 bool mssSetData(const MeasurementSet& ms, MeasurementSet& selectedMS, const std::string& outMSName,
-                const std::string& timeExpr, const std::string& antennaExpr, const std::string& fieldExpr,
-                const std::string& spwExpr, const std::string& uvDistExpr, const std::string& taQLExpr,
-                const std::string& polnExpr, const std::string& scanExpr, const std::string& arrayExpr,
-                const std::string& stateExpr, const std::string& obsExpr, MSSelection* mymss) {
+                const std::string& timeExpr, const std::string& antennaExpr,
+                const std::string& fieldExpr, const std::string& spwExpr,
+                const std::string& uvDistExpr, const std::string& taQLExpr,
+                const std::string& polnExpr, const std::string& scanExpr,
+                const std::string& arrayExpr, const std::string& stateExpr,
+                const std::string& obsExpr, MSSelection* mymss) {
   return mssSetData2(ms, selectedMS, outMSName, timeExpr, antennaExpr, fieldExpr, spwExpr,
                      uvDistExpr, taQLExpr, polnExpr, scanExpr, arrayExpr, stateExpr, obsExpr, "",
                      mymss);
 }
 
 bool mssSetData2(const MeasurementSet& ms, MeasurementSet& selectedMS, const std::string& outMSName,
-                 const std::string& timeExpr, const std::string& antennaExpr, const std::string& fieldExpr,
-                 const std::string& spwExpr, const std::string& uvDistExpr, const std::string& taQLExpr,
-                 const std::string& polnExpr, const std::string& scanExpr, const std::string& arrayExpr,
-                 const std::string& stateExpr, const std::string& obsExpr, const std::string& feedExpr,
-                 MSSelection* mymss) {
+                 const std::string& timeExpr, const std::string& antennaExpr,
+                 const std::string& fieldExpr, const std::string& spwExpr,
+                 const std::string& uvDistExpr, const std::string& taQLExpr,
+                 const std::string& polnExpr, const std::string& scanExpr,
+                 const std::string& arrayExpr, const std::string& stateExpr,
+                 const std::string& obsExpr, const std::string& feedExpr, MSSelection* mymss) {
   //
   // Parse the various expressions and produce the accmuluated TEN
   // internally.
@@ -133,11 +137,13 @@ bool mssSetData2(const MeasurementSet& ms, MeasurementSet& selectedMS, const std
 //
 bool mssSetData(const MeasurementSet& ms, MeasurementSet& selectedMS,
                 Vector<Vector<Slice>>& chanSlices, Vector<Vector<Slice>>& corrSlices,
-                const std::string& outMSName, const std::string& timeExpr, const std::string& antennaExpr,
-                const std::string& fieldExpr, const std::string& spwExpr, const std::string& uvDistExpr,
-                const std::string& taQLExpr, const std::string& polnExpr, const std::string& scanExpr,
-                const std::string& arrayExpr, const std::string& stateExpr, const std::string& obsExpr,
-                const int defaultChanStep, MSSelection* mymss) {
+                const std::string& outMSName, const std::string& timeExpr,
+                const std::string& antennaExpr, const std::string& fieldExpr,
+                const std::string& spwExpr, const std::string& uvDistExpr,
+                const std::string& taQLExpr, const std::string& polnExpr,
+                const std::string& scanExpr, const std::string& arrayExpr,
+                const std::string& stateExpr, const std::string& obsExpr, const int defaultChanStep,
+                MSSelection* mymss) {
   return mssSetData2(ms, selectedMS, chanSlices, corrSlices, outMSName, timeExpr, antennaExpr,
                      fieldExpr, spwExpr, uvDistExpr, taQLExpr, polnExpr, scanExpr, arrayExpr,
                      stateExpr, obsExpr, "", defaultChanStep, mymss);
@@ -145,10 +151,12 @@ bool mssSetData(const MeasurementSet& ms, MeasurementSet& selectedMS,
 
 bool mssSetData2(const MeasurementSet& ms, MeasurementSet& selectedMS,
                  Vector<Vector<Slice>>& chanSlices, Vector<Vector<Slice>>& corrSlices,
-                 const std::string& outMSName, const std::string& timeExpr, const std::string& antennaExpr,
-                 const std::string& fieldExpr, const std::string& spwExpr, const std::string& uvDistExpr,
-                 const std::string& taQLExpr, const std::string& polnExpr, const std::string& scanExpr,
-                 const std::string& arrayExpr, const std::string& stateExpr, const std::string& obsExpr,
+                 const std::string& outMSName, const std::string& timeExpr,
+                 const std::string& antennaExpr, const std::string& fieldExpr,
+                 const std::string& spwExpr, const std::string& uvDistExpr,
+                 const std::string& taQLExpr, const std::string& polnExpr,
+                 const std::string& scanExpr, const std::string& arrayExpr,
+                 const std::string& stateExpr, const std::string& obsExpr,
                  const std::string& feedExpr, const int defaultChanStep, MSSelection* mymss) {
   //
   // Parse the various expressions and produce the accmuluated TEN
@@ -246,7 +254,8 @@ Record mssSelectedIndices(MSSelection& thisSelection, const MeasurementSet* ms) 
 //
 //----------------------------------------------------------------------------
 //
-int tokenize(const std::string& str, const std::string& sep, Vector<std::string>& tokens, bool upcase) {
+int tokenize(const std::string& str, const std::string& sep, Vector<std::string>& tokens,
+             bool upcase) {
   std::string tmpStr(str);
   /* String::size_type tokpos,startpos=0; */
   if (upcase) ToUpperCaseInPlace(tmpStr);

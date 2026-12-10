@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/tables/TaQL/UDFBase.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/OS/DynLib.h>
 
@@ -209,7 +210,7 @@ UDFBase* UDFBase::createUDF(const std::string& name, const TaQLStyle& style) {
     if (iter == theirRegistry.end()) {
       // Try to load the dynamic library.
       DynLib dl(libname, std::string("libcasa_"), CASACORE_STRINGIFY(SOVERSION),
-                std::string("register_") + libname, false);
+                "register_" + libname, false);
       if (dl.getHandle()) {
         // Add to map to indicate library has been loaded.
         theirRegistry[libname] = nullptr;
@@ -222,7 +223,7 @@ UDFBase* UDFBase::createUDF(const std::string& name, const TaQLStyle& style) {
     }
   }
   std::string unk;
-  if (static_cast<std::string&>(fname) != sfname) {
+  if (fname != sfname) {
     unk = " (=" + fname + ')';
   }
   throw TableInvExpr("TaQL function " + sfname + unk + " is unknown" + "\n  Library " + libname +

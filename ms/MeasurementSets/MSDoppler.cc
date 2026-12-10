@@ -24,8 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSDoppler.h>
-
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -75,7 +73,8 @@ void MSDoppler::addVelDef() {
   }
 }
 
-MSDoppler::MSDoppler(const std::string &tableName, const std::string &tableDescName, TableOption option)
+MSDoppler::MSDoppler(const std::string &tableName, const std::string &tableDescName,
+                     TableOption option)
     : MSTable<MSDopplerEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   addVelDef();

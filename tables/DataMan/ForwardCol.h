@@ -33,7 +33,6 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableColumn.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -320,9 +319,9 @@ class ForwardColumn : public DataManagerColumn {
 
   // # Now define the data members.
   ForwardColumnEngine* enginePtr_p;  // # pointer to parent engine
-  std::string colName_p;                  // # The name of the column
+  std::string colName_p;             // # The name of the column
   int dataType_p;                    // # data type of the column
-  std::string dataTypeId_p;               // # data type Id of the column
+  std::string dataTypeId_p;          // # data type Id of the column
   TableColumn refCol_p;              // # Column in referenced table
   // #                                    This is only filled in when
   // #                                    a new table is created.

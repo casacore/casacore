@@ -200,7 +200,8 @@ class TSMCube {
   // to the given length with the given coordValues.
   // It will be initialized to zero if no coordValues are given.
   // If the coordinate vector does not exist yet, it will be created.
-  void extendCoordinates(const Record& coordValues, const std::string& coordName, unsigned int length);
+  void extendCoordinates(const Record& coordValues, const std::string& coordName,
+                         unsigned int length);
 
   // Read or write a section in the cube.
   // It is assumed that the section buffer is long enough.

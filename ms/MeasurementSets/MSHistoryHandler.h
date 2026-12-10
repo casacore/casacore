@@ -63,12 +63,14 @@ class MSHistoryHandler {
 
   // This method does not need construction ...can be called explicitly
   // it flushes the history table of the ms
-  static void addMessage(MeasurementSet& ms, const std::string& message, const std::string& app = "",
-                         const std::string& cliComm = "", const std::string& origin = "");
+  static void addMessage(MeasurementSet& ms, const std::string& message,
+                         const std::string& app = "", const std::string& cliComm = "",
+                         const std::string& origin = "");
 
   // Add message and/or CLI command to the history table. It does not flush the table (the
   // destructor will flush).
-  void addMessage(const std::string& message, const std::string& cliComm = "", const std::string& origin = "");
+  void addMessage(const std::string& message, const std::string& cliComm = "",
+                  const std::string& origin = "");
   // In this version the LogIO object need to have a valid LogSink with
   // messages in it.
   void addMessage(LogIO& message, const std::string& cliComm = "");

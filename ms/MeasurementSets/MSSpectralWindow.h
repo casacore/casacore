@@ -88,7 +88,8 @@ class MSSpectralWindow : public MSSpectralWindowEnums, public MSTable<MSSpectral
   // </thrown>
   // <group name=tableLikeConstructors>
   MSSpectralWindow(const std::string &tableName, TableOption = Table::Old);
-  MSSpectralWindow(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
+  MSSpectralWindow(const std::string &tableName, const std::string &tableDescName,
+                   TableOption = Table::Old);
   MSSpectralWindow(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSSpectralWindow(const Table &table);
   MSSpectralWindow(const MSSpectralWindow &other);

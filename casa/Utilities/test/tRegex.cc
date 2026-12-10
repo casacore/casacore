@@ -127,7 +127,7 @@ void testIO() {
   Regex exp2(".+");
   std::ostringstream oss;
   oss << exp5;
-  AlwaysAssertExit(std::string(oss.str()) == exp5.regexp());
+  AlwaysAssertExit(oss.str() == exp5.regexp());
   cout << "end of testIO" << endl;
 }
 
@@ -175,10 +175,10 @@ int main() {
     // Test parallel first to ensure initialization works fine.
     testParallel();
     // Test some specific pattern conversions.
-    AlwaysAssertExit(Regex::toEcma("[][]") == std::string("[\\]\\[]"));
-    AlwaysAssertExit(Regex::toEcma("[\\]\\[]") == std::string("[\\]\\[]"));
-    AlwaysAssertExit(Regex::toEcma("[[:alpha:]]") == std::string("[[:alpha:]]"));
-    AlwaysAssertExit(Regex::toEcma("(the)\\15a") == std::string("(the)\\1[5]a"));
+    AlwaysAssertExit(Regex::toEcma("[][]") == "[\\]\\[]");
+    AlwaysAssertExit(Regex::toEcma("[\\]\\[]") == "[\\]\\[]");
+    AlwaysAssertExit(Regex::toEcma("[[:alpha:]]") == "[[:alpha:]]");
+    AlwaysAssertExit(Regex::toEcma("(the)\\15a") == "(the)\\1[5]a");
     // Test the Regex functions.
     testBasic();
     testIO();

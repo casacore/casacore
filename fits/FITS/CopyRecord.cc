@@ -30,7 +30,7 @@
 #include <casacore/casa/Containers/RecordDesc.h>
 #include <casacore/tables/Tables.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 
 #include <string>
 
@@ -197,7 +197,8 @@ CopyRecordToTable::CopyRecordToTable(Table &outputTable, const RecordInterface &
           break;
         case TpArrayString:
           record_array_string[which].attachToRecord(inputBuffer, i);
-          table_array_string[which] = new ArrayColumn<std::string>(outputTable, colnames(inputMap(i)));
+          table_array_string[which] =
+              new ArrayColumn<std::string>(outputTable, colnames(inputMap(i)));
           AlwaysAssert(table_array_string[which] != nullptr, AipsError);
           break;
         default:
@@ -515,7 +516,8 @@ void CopyRecordToTable::clearAll() {
   table_array_string.set(static_cast<ArrayColumn<std::string> *>(nullptr));
 }
 
-void addRecordDesc(TableDesc &tableDescription, const RecordDesc &recDesc, const std::string &prefix) {
+void addRecordDesc(TableDesc &tableDescription, const RecordDesc &recDesc,
+                   const std::string &prefix) {
   unsigned int n = recDesc.nfields();
   std::string fullPrefix = prefix;
   if (!prefix.empty()) {
@@ -624,7 +626,8 @@ void addRecordDesc(TableDesc &tableDescription, const RecordDesc &recDesc, const
           break;
         case TpArrayString:
           if (options != 0) {
-            tableDescription.addColumn(ArrayColumnDesc<std::string>(colname, recDesc.shape(i), options));
+            tableDescription.addColumn(
+                ArrayColumnDesc<std::string>(colname, recDesc.shape(i), options));
           } else {
             tableDescription.addColumn(ArrayColumnDesc<std::string>(colname, options));
           }

@@ -39,7 +39,9 @@ UDFBase* EarthMagneticUDF::makeIGRFXYZ(const std::string&) { return new EarthMag
 UDFBase* EarthMagneticUDF::makeIGRFANG(const std::string&) { return new EarthMagneticUDF(IGRFANG); }
 UDFBase* EarthMagneticUDF::makeIGRFLEN(const std::string&) { return new EarthMagneticUDF(IGRFLEN); }
 UDFBase* EarthMagneticUDF::makeIGRFLOS(const std::string&) { return new EarthMagneticUDF(IGRFLOS); }
-UDFBase* EarthMagneticUDF::makeIGRFLONG(const std::string&) { return new EarthMagneticUDF(IGRFLONG); }
+UDFBase* EarthMagneticUDF::makeIGRFLONG(const std::string&) {
+  return new EarthMagneticUDF(IGRFLONG);
+}
 
 void EarthMagneticUDF::setup(const Table&, const TaQLStyle&) {
   if (operands().size() < 1) {

@@ -226,8 +226,8 @@ class TableDesc {
   // the input table description.
   // The given table description path is used for the description file.
   // The only options allowed are New, NewNoReplace and Scratch.
-  TableDesc(const TableDesc&, const std::string& type, const std::string& version, const TabPath&, TDOption,
-            bool copyColumns = true);
+  TableDesc(const TableDesc&, const std::string& type, const std::string& version, const TabPath&,
+            TDOption, bool copyColumns = true);
 
   // This copy constructor makes a copy of the table description
   // maintaining its name and version. By default a Scratch copy is made.
@@ -446,7 +446,8 @@ class TableDesc {
   // Get the columns involved in a hypercolumn.
   // It returns the dimensionality of the hypercolumn.
   // An exception is thrown if the hypercolumn does not exist.
-  unsigned int hypercolumnDesc(const std::string& hypercolumnName, Vector<std::string>& dataColumnNames,
+  unsigned int hypercolumnDesc(const std::string& hypercolumnName,
+                               Vector<std::string>& dataColumnNames,
                                Vector<std::string>& coordColumnNames,
                                Vector<std::string>& idColumnNames) const;
 
@@ -456,8 +457,9 @@ class TableDesc {
   // <src>keepUnknown==false</src>.
   // If all data columns of a hypercolumn are removed, the entire
   // hypercolumn is removed.
-  void adjustHypercolumns(const std::map<std::string, std::string>& old2new, bool keepUnknownData = false,
-                          bool keepUnknownCoord = false, bool keppUnknownId = false);
+  void adjustHypercolumns(const std::map<std::string, std::string>& old2new,
+                          bool keepUnknownData = false, bool keepUnknownCoord = false,
+                          bool keppUnknownId = false);
 
   // Remove ID-columns from the given hypercolumn definitions
   // and set their default data manager type to IncrementalStMan
@@ -513,8 +515,12 @@ inline unsigned int TableDesc::ncolumn() const { return col_p.ncolumn(); }
 inline bool TableDesc::isColumn(const std::string& name) const { return col_p.isDefined(name); }
 
 // # Get a column description.
-inline const ColumnDesc& TableDesc::columnDesc(const std::string& name) const { return col_p[name]; }
-inline const ColumnDesc& TableDesc::operator[](const std::string& name) const { return col_p[name]; }
+inline const ColumnDesc& TableDesc::columnDesc(const std::string& name) const {
+  return col_p[name];
+}
+inline const ColumnDesc& TableDesc::operator[](const std::string& name) const {
+  return col_p[name];
+}
 inline const ColumnDesc& TableDesc::columnDesc(unsigned int index) const { return col_p[index]; }
 inline const ColumnDesc& TableDesc::operator[](unsigned int index) const { return col_p[index]; }
 inline ColumnDesc& TableDesc::rwColumnDesc(const std::string& name) { return col_p[name]; }

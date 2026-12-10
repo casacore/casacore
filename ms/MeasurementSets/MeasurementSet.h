@@ -288,16 +288,18 @@ class MeasurementSet : public MSTable<MSMainEnums>, public MSMainEnums {
   // <group name=tableLikeConstructors>
 
   MeasurementSet(const std::string& tableName, TableOption = Table::Old);
-  MeasurementSet(const std::string& tableName, const TableLock& lockOptions, TableOption = Table::Old);
-
-  MeasurementSet(const std::string& tableName, const TableLock& lockOptions, bool doNotLockSubtables,
+  MeasurementSet(const std::string& tableName, const TableLock& lockOptions,
                  TableOption = Table::Old);
+
+  MeasurementSet(const std::string& tableName, const TableLock& lockOptions,
+                 bool doNotLockSubtables, TableOption = Table::Old);
   // Allows keeping subtables unlocked/read-locked independent of lock
   // mode of main table.
 
-  MeasurementSet(const std::string& tableName, const std::string& tableDescName, TableOption = Table::Old);
-  MeasurementSet(const std::string& tableName, const std::string& tableDescName, const TableLock& lockOptions,
+  MeasurementSet(const std::string& tableName, const std::string& tableDescName,
                  TableOption = Table::Old);
+  MeasurementSet(const std::string& tableName, const std::string& tableDescName,
+                 const TableLock& lockOptions, TableOption = Table::Old);
   MeasurementSet(SetupNewTable& newTab, rownr_t nrrow = 0, bool initialize = false);
   MeasurementSet(SetupNewTable& newTab, const TableLock& lockOptions, rownr_t nrrow = 0,
                  bool initialize = false);
@@ -436,8 +438,9 @@ class MeasurementSet : public MSTable<MSMainEnums>, public MSMainEnums {
   void flush(bool sync = false);
 
   // Return a record of the indices that the msselection selection selected
-  Record msseltoindex(const std::string& spw = "", const std::string& field = "", const std::string& baseline = "",
-                      const std::string& time = "", const std::string& scan = "", const std::string& uvrange = "",
+  Record msseltoindex(const std::string& spw = "", const std::string& field = "",
+                      const std::string& baseline = "", const std::string& time = "",
+                      const std::string& scan = "", const std::string& uvrange = "",
                       const std::string& observation = "", const std::string& poln = "",
                       const std::string& taql = "");
 

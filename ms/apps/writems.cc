@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/Inputs/Input.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/Quanta/MVAngle.h>
 #include <casacore/casa/Quanta/Quantum.h>
@@ -221,7 +222,8 @@ class MSCreate {
 
   // Fill the various subtables.
   // <group>
-  virtual void fillAntenna(const Block<MPosition>& antMPos, const std::string& antennaTableName) = 0;
+  virtual void fillAntenna(const Block<MPosition>& antMPos,
+                           const std::string& antennaTableName) = 0;
   virtual void fillSpwPol() = 0;
   virtual void fillField() = 0;
   virtual void fillFeed() = 0;
@@ -268,8 +270,9 @@ class MSCreate {
   // </group>
 
   // Create the MS and fill its subtables as much as possible.
-  virtual void createMS(const std::string& msName, int ntimeField, int useMultiFile, int multiBlockSize,
-                        bool createImagerColumns, const std::string& flagColumn, int flagBits) = 0;
+  virtual void createMS(const std::string& msName, int ntimeField, int useMultiFile,
+                        int multiBlockSize, bool createImagerColumns, const std::string& flagColumn,
+                        int flagBits) = 0;
 
   // Add a polarization to the subtable.
   // Return the row number where it is added.
@@ -341,8 +344,9 @@ class MSCreateCasa : public MSCreate {
   // </group>
 
   // Create the MS and fill its subtables as much as possible.
-  virtual void createMS(const std::string& msName, int ntimeField, int useMultiFile, int multiBlockSize,
-                        bool createImagerColumns, const std::string& flagColumn, int flagBits);
+  virtual void createMS(const std::string& msName, int ntimeField, int useMultiFile,
+                        int multiBlockSize, bool createImagerColumns, const std::string& flagColumn,
+                        int flagBits);
 
   // Close all subtables to limit the nr of open files.
   // This can be done once all subtables have been written.
@@ -419,8 +423,9 @@ class MSCreateHDF5 : public MSCreate {
   // </group>
 
   // Create the MS and fill its subtables as much as possible.
-  virtual void createMS(const std::string& msName, int ntimeField, int useMultiFile, int multiBlockSize,
-                        bool createImagerColumns, const std::string& flagColumn, int flagBits);
+  virtual void createMS(const std::string& msName, int ntimeField, int useMultiFile,
+                        int multiBlockSize, bool createImagerColumns, const std::string& flagColumn,
+                        int flagBits);
 
   // Close all subtables to limit the nr of open files.
   // This can be done once all subtables have been written.
@@ -592,8 +597,8 @@ MSCreateCasa::~MSCreateCasa() {
 }
 
 void MSCreateCasa::createMS(const std::string& msName, int ntimeField, int useMultiFile,
-                            int multiBlockSize, bool createImagerColumns, const std::string& flagColumn,
-                            int nflagBits) {
+                            int multiBlockSize, bool createImagerColumns,
+                            const std::string& flagColumn, int nflagBits) {
   // Create an integer flag column?
   if (flagColumn.empty()) {
     nflagBits = 0;
@@ -787,7 +792,8 @@ void MSCreateCasa::closeSubTables() {
   itsMS.keywordSet().closeTables();
 }
 
-void MSCreateCasa::fillAntenna(const Block<MPosition>& antMPos, const std::string& antennaTableName) {
+void MSCreateCasa::fillAntenna(const Block<MPosition>& antMPos,
+                               const std::string& antennaTableName) {
   // If a column is contained in the input ANTENNA table, copy it from there.
   // Otherwise fill in a default value.
   // Only the array positions are written directly.
@@ -1582,7 +1588,8 @@ Array<int64_t> parmArrayInt(Input& params, const std::string& name) {
   return RecordGram::expr2ArrayInt(params.getString(name));
 }
 
-Array<double> parmArrayDouble(Input& params, const std::string& name, const std::string& unit = std::string()) {
+Array<double> parmArrayDouble(Input& params, const std::string& name,
+                              const std::string& unit = std::string()) {
   return RecordGram::expr2ArrayDouble(params.getString(name), Record(), unit);
 }
 
@@ -1872,7 +1879,7 @@ std::string doOne(int seqnr, const std::string& msName) {
     msmaker->writeTimeStep(myNTimeField, myWriteRowWise);
   }
   msmaker->flush();
-  timer.show("Wrote " + std::to_string(msmaker->nrow()) + " rows into MS " + std::string(msName));
+  timer.show("Wrote " + std::to_string(msmaker->nrow()) + " rows into MS " + msName);
   if (seqnr == 0 && !myUseAdios2) {
     msmaker->showCacheStatistics();
   }

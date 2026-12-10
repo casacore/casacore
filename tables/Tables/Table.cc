@@ -78,7 +78,8 @@ Table::Table(const std::string& name, const TableLock& lockOptions, TableOption 
   open(name, "", option, lockOptions, tsmOpt);
 }
 
-Table::Table(const std::string& name, const std::string& type, TableOption option, const TSMOption& tsmOpt)
+Table::Table(const std::string& name, const std::string& type, TableOption option,
+             const TSMOption& tsmOpt)
     : baseTabPtr_p(nullptr), lastModCounter_p(0) {
   open(name, type, option, TableLock(), tsmOpt);
 }
@@ -205,13 +206,14 @@ Table::Table(MPI_Comm mpiComm, SetupNewTable& newtab, const TableLock& lockOptio
 
 #endif
 
-Table::Table(const Block<Table>& tables, const Block<std::string>& subTables, const std::string& subDirName)
+Table::Table(const Block<Table>& tables, const Block<std::string>& subTables,
+             const std::string& subDirName)
     : baseTabPtr_p(nullptr), lastModCounter_p(0) {
   initBasePtr(new ConcatTable(tables, subTables, subDirName));
 }
 
-Table::Table(const Block<std::string>& tableNames, const Block<std::string>& subTables, TableOption option,
-             const TSMOption& tsmOpt, const std::string& subDirName)
+Table::Table(const Block<std::string>& tableNames, const Block<std::string>& subTables,
+             TableOption option, const TSMOption& tsmOpt, const std::string& subDirName)
     : baseTabPtr_p(nullptr), lastModCounter_p(0) {
   initBasePtr(new ConcatTable(tableNames, subTables, subDirName, option, TableLock(), tsmOpt));
 }
@@ -407,7 +409,8 @@ std::shared_ptr<BaseTable> Table::makeBaseTable(const std::string& name, const s
   return baseTabPtr;
 }
 
-BaseTable* Table::lookCache(const std::string& name, int tableOption, const TableLock& lockOptions) {
+BaseTable* Table::lookCache(const std::string& name, int tableOption,
+                            const TableLock& lockOptions) {
   return PlainTable::tableCache().lookCache(name, tableOption, lockOptions);
 }
 
@@ -588,8 +591,9 @@ Table Table::sort(const Block<std::string>& names, const Block<int>& orders, int
 }
 
 // # Sort on multiple columns and orders with given functions.
-Table Table::sort(const Block<std::string>& names, const Block<std::shared_ptr<BaseCompare>>& cmpObjs,
-                  const Block<int>& orders, int option) const {
+Table Table::sort(const Block<std::string>& names,
+                  const Block<std::shared_ptr<BaseCompare>>& cmpObjs, const Block<int>& orders,
+                  int option) const {
   return Table(baseTabPtr_p->sort(names, cmpObjs, orders, option));
 }
 
@@ -608,7 +612,8 @@ TableExprNode Table::col(const std::string& columnName) const {
   Vector<std::string> fieldNames;
   return TableExprNode::newColumnNode(TableExprInfo(*this), columnName, fieldNames);
 }
-TableExprNode Table::col(const std::string& columnName, const Vector<std::string>& fieldNames) const {
+TableExprNode Table::col(const std::string& columnName,
+                         const Vector<std::string>& fieldNames) const {
   return TableExprNode::newColumnNode(TableExprInfo(*this), columnName, fieldNames);
 }
 
@@ -816,14 +821,15 @@ void Table::showKeywordSets(ostream& ios, bool showTabKey, bool showColKey, int 
 Table Table::openTable(const std::string& tableName, TableOption tabOpt, const TSMOption& tsmOpt) {
   return TableUtil::openTable(tableName, tabOpt, tsmOpt);
 }
-Table Table::openTable(const std::string& tableName, const TableLock& lockOptions, TableOption tabOpt,
-                       const TSMOption& tsmOpt) {
+Table Table::openTable(const std::string& tableName, const TableLock& lockOptions,
+                       TableOption tabOpt, const TSMOption& tsmOpt) {
   return TableUtil::openTable(tableName, lockOptions, tabOpt, tsmOpt);
 }
 bool Table::canDeleteTable(const std::string& tableName, bool checkSubTables) {
   return TableUtil::canDeleteTable(tableName, checkSubTables);
 }
-bool Table::canDeleteTable(std::string& message, const std::string& tableName, bool checkSubTables) {
+bool Table::canDeleteTable(std::string& message, const std::string& tableName,
+                           bool checkSubTables) {
   return TableUtil::canDeleteTable(message, tableName, checkSubTables);
 }
 void Table::deleteTable(const std::string& tableName, bool checkSubTables) {

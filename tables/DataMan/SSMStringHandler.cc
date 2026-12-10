@@ -210,8 +210,8 @@ void SSMStringHandler::put(int& bucketNr, int& offset, int& length, const std::s
   putData(length, string.c_str());
 }
 
-void SSMStringHandler::put(int& bucketNr, int& offset, int& length, const Array<std::string>& string,
-                           bool handleShape) {
+void SSMStringHandler::put(int& bucketNr, int& offset, int& length,
+                           const Array<std::string>& string, bool handleShape) {
   const IPosition& aShape = string.shape();
   int totalLength = 0;
   bool deleteIt;

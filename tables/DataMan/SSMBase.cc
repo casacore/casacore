@@ -260,7 +260,8 @@ void SSMBase::showIndexStatistics(ostream& anOs) const {
   }
 }
 
-DataManagerColumn* SSMBase::makeScalarColumn(const std::string&, int aDataType, const std::string&) {
+DataManagerColumn* SSMBase::makeScalarColumn(const std::string&, int aDataType,
+                                             const std::string&) {
   // # Extend itsPtrColumn block if needed.
   if (ncolumn() >= itsPtrColumn.nelements()) {
     itsPtrColumn.resize(itsPtrColumn.nelements() + 32);
@@ -270,7 +271,8 @@ DataManagerColumn* SSMBase::makeScalarColumn(const std::string&, int aDataType, 
   return aColumn;
 }
 
-DataManagerColumn* SSMBase::makeDirArrColumn(const std::string&, int aDataType, const std::string&) {
+DataManagerColumn* SSMBase::makeDirArrColumn(const std::string&, int aDataType,
+                                             const std::string&) {
   // # Extend itsPtrColumn block if needed.
   if (ncolumn() >= itsPtrColumn.nelements()) {
     itsPtrColumn.resize(itsPtrColumn.nelements() + 32);
@@ -280,7 +282,8 @@ DataManagerColumn* SSMBase::makeDirArrColumn(const std::string&, int aDataType, 
   return aColumn;
 }
 
-DataManagerColumn* SSMBase::makeIndArrColumn(const std::string&, int aDataType, const std::string&) {
+DataManagerColumn* SSMBase::makeIndArrColumn(const std::string&, int aDataType,
+                                             const std::string&) {
   // # Extend itsPtrColumn block if needed.
   if (ncolumn() >= itsPtrColumn.nelements()) {
     itsPtrColumn.resize(itsPtrColumn.nelements() + 32);

@@ -24,6 +24,7 @@
 // #
 
 #include <casacore/scimath/StatsFramework/StatisticsData.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/BasicMath/Math.h>

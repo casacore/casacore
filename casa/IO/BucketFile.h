@@ -31,7 +31,7 @@
 #include <casacore/casa/IO/ByteIO.h>
 #include <casacore/casa/IO/MMapfdIO.h>
 #include <casacore/casa/IO/FilebufIO.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <unistd.h>
 #include <memory>
 #include <string>

@@ -34,14 +34,13 @@
 #include <casacore/casa/Arrays/Slicer.h>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/BasicMath/Math.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-CompressFloat::CompressFloat(const std::string& virtualColumnName, const std::string& storedColumnName,
-                             float scale, float offset)
+CompressFloat::CompressFloat(const std::string& virtualColumnName,
+                             const std::string& storedColumnName, float scale, float offset)
     : BaseMappedArrayEngine<float, short>(virtualColumnName, storedColumnName),
       scale_p(scale),
       offset_p(offset),
@@ -50,9 +49,10 @@ CompressFloat::CompressFloat(const std::string& virtualColumnName, const std::st
       scaleColumn_p(nullptr),
       offsetColumn_p(nullptr) {}
 
-CompressFloat::CompressFloat(const std::string& virtualColumnName, const std::string& storedColumnName,
-                             const std::string& scaleColumnName, const std::string& offsetColumnName,
-                             bool autoScale)
+CompressFloat::CompressFloat(const std::string& virtualColumnName,
+                             const std::string& storedColumnName,
+                             const std::string& scaleColumnName,
+                             const std::string& offsetColumnName, bool autoScale)
     : BaseMappedArrayEngine<float, short>(virtualColumnName, storedColumnName),
       scaleName_p(scaleColumnName),
       offsetName_p(offsetColumnName),

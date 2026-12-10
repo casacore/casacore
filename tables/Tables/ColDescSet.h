@@ -30,7 +30,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/ColumnDesc.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/iosfwd.h>
 #include <map>
 #include <memory>
@@ -91,7 +91,9 @@ class ColumnDescSet {
   // Get a column by its name.
   // <group>
   ColumnDesc& operator[](const std::string& name);
-  const ColumnDesc& operator[](const std::string& name) const { return (*(ColumnDescSet*)this)[name]; }
+  const ColumnDesc& operator[](const std::string& name) const {
+    return (*(ColumnDescSet*)this)[name];
+  }
   // </group>
 
   // Get a column by its index.

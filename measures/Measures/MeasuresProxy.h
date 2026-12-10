@@ -34,7 +34,6 @@
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/measures/Measures/Measure.h>
 #include <casacore/measures/Measures/MeasFrame.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -70,11 +69,12 @@ class MeasuresProxy {
   std::string vec2str(const Vector<std::string>& lst);
   bool doFrame(const MeasureHolder& in);
   bool doFrame(const std::string& in);
-  bool makeMeasure(std::string& error, MeasureHolder& out, const MeasureHolder& in, const std::string& outref,
-                   const Record& off);
+  bool makeMeasure(std::string& error, MeasureHolder& out, const MeasureHolder& in,
+                   const std::string& outref, const Record& off);
   bool toUvw(std::string& error, MeasureHolder& out, Vector<double>& xyz, Vector<double>& dot,
              const MeasureHolder& in);
-  bool expandIt(std::string& error, MeasureHolder& out, Vector<double>& xyz, const MeasureHolder& in);
+  bool expandIt(std::string& error, MeasureHolder& out, Vector<double>& xyz,
+                const MeasureHolder& in);
   MeasureHolder rec2mh(const Record& rec);
   Record mh2rec(const MeasureHolder& mh);
 

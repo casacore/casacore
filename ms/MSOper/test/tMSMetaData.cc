@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/aips.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/ms/MSOper/MSMetaData.h>
 
@@ -135,23 +136,24 @@ void testIt(MSMetaData& md) {
       std::string mystr[] = {"CALIBRATE_POINTING#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 2);
     } else if (*scanNum == 2) {
-      std::string mystr[] = {"CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE", "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
-                        "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+      std::string mystr[] = {"CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
+                             "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
+                             "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 4);
     } else if (*scanNum == 3 || *scanNum == 6 || *scanNum == 9 || *scanNum == 11 ||
                *scanNum == 13 || *scanNum == 15 || *scanNum == 17 || *scanNum == 19 ||
                *scanNum == 22 || *scanNum == 24 || *scanNum == 26 || *scanNum == 29 ||
                *scanNum == 31) {
       std::string mystr[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                        "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+                             "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 4);
     } else if (*scanNum == 4) {
       std::string mystr[] = {"CALIBRATE_BANDPASS#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
-                        "CALIBRATE_WVR#ON_SOURCE"};
+                             "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 3);
     } else if (*scanNum == 7) {
       std::string mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
-                        "CALIBRATE_WVR#ON_SOURCE"};
+                             "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 3);
     } else if (*scanNum == 10 || *scanNum == 14 || *scanNum == 18 || *scanNum == 21 ||
                *scanNum == 25 || *scanNum == 28 || *scanNum == 32) {
@@ -198,32 +200,32 @@ void testIt(MSMetaData& md) {
     std::set<std::string> exp;
     if (spw == 0) {
       std::string mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE",
-                        "CALIBRATE_ATMOSPHERE#OFF_SOURCE",
-                        "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                        "CALIBRATE_BANDPASS#ON_SOURCE",
-                        "CALIBRATE_PHASE#ON_SOURCE",
-                        "CALIBRATE_POINTING#ON_SOURCE",
-                        "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
-                        "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
-                        "CALIBRATE_WVR#OFF_SOURCE",
-                        "CALIBRATE_WVR#ON_SOURCE",
-                        "OBSERVE_TARGET#ON_SOURCE"};
+                             "CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                             "CALIBRATE_ATMOSPHERE#ON_SOURCE",
+                             "CALIBRATE_BANDPASS#ON_SOURCE",
+                             "CALIBRATE_PHASE#ON_SOURCE",
+                             "CALIBRATE_POINTING#ON_SOURCE",
+                             "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
+                             "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
+                             "CALIBRATE_WVR#OFF_SOURCE",
+                             "CALIBRATE_WVR#ON_SOURCE",
+                             "OBSERVE_TARGET#ON_SOURCE"};
       exp.insert(mystr, mystr + 11);
     } else if (spw < 9) {
       std::string mystr[] = {"CALIBRATE_POINTING#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 2);
     } else if (spw < 17) {
       std::string mystr[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
-                        "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                        "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
-                        "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
-                        "CALIBRATE_WVR#OFF_SOURCE",
-                        "CALIBRATE_WVR#ON_SOURCE"};
+                             "CALIBRATE_ATMOSPHERE#ON_SOURCE",
+                             "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
+                             "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
+                             "CALIBRATE_WVR#OFF_SOURCE",
+                             "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 6);
     } else if (spw < 25) {
       std::string mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE", "CALIBRATE_BANDPASS#ON_SOURCE",
-                        "CALIBRATE_PHASE#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE",
-                        "OBSERVE_TARGET#ON_SOURCE"};
+                             "CALIBRATE_PHASE#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE",
+                             "OBSERVE_TARGET#ON_SOURCE"};
       exp.insert(mystr, mystr + 5);
     }
     AlwaysAssert(md.getIntentsForSpw(spw) == exp, AipsError);
@@ -372,7 +374,7 @@ void testIt(MSMetaData& md) {
       cout << "*** test getAntennaName()" << std::endl;
       std::string name;
       std::string expnames[] = {"DA43", "DA44", "DV02", "DV03", "DV05", "DV07", "DV08", "DV10",
-                           "DV12", "DV13", "DV14", "DV15", "DV16", "DV17", "DV18"};
+                                "DV12", "DV13", "DV14", "DV15", "DV16", "DV17", "DV18"};
       for (unsigned int i = 0; i < md.nAntennas(); ++i) {
         vector<unsigned int> ids(1);
         ids[0] = i;
@@ -597,11 +599,11 @@ void testIt(MSMetaData& md) {
         std::set<int> expec;
         expec.insert(i);
         std::string name = i == 0   ? "3C279"
-                      : i == 1 ? "J1337-129"
-                      : i == 2 ? "Titan"
-                      : i == 3 ? "J1625-254"
-                      : i == 4 ? "V866 Sco"
-                               : "RNO 90";
+                           : i == 1 ? "J1337-129"
+                           : i == 2 ? "Titan"
+                           : i == 3 ? "J1625-254"
+                           : i == 4 ? "V866 Sco"
+                                    : "RNO 90";
         AlwaysAssert(md.getFieldIDsForField(name) == expec, AipsError);
       }
     }
@@ -848,14 +850,14 @@ void testIt(MSMetaData& md) {
         switch (i) {
           case 0: {
             std::string mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
-                             "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                             "CALIBRATE_BANDPASS#ON_SOURCE",
-                             "CALIBRATE_PHASE#ON_SOURCE",
-                             "CALIBRATE_POINTING#ON_SOURCE",
-                             "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
-                             "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
-                             "CALIBRATE_WVR#OFF_SOURCE",
-                             "CALIBRATE_WVR#ON_SOURCE"};
+                                  "CALIBRATE_ATMOSPHERE#ON_SOURCE",
+                                  "CALIBRATE_BANDPASS#ON_SOURCE",
+                                  "CALIBRATE_PHASE#ON_SOURCE",
+                                  "CALIBRATE_POINTING#ON_SOURCE",
+                                  "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
+                                  "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
+                                  "CALIBRATE_WVR#OFF_SOURCE",
+                                  "CALIBRATE_WVR#ON_SOURCE"};
             expec.insert(mine, mine + 9);
             break;
           }
@@ -865,30 +867,32 @@ void testIt(MSMetaData& md) {
             break;
           }
           case 2: {
-            std::string mine[] = {"CALIBRATE_AMPLI#ON_SOURCE",      "CALIBRATE_ATMOSPHERE#OFF_SOURCE",
-                             "CALIBRATE_ATMOSPHERE#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
-                             "CALIBRATE_WVR#OFF_SOURCE",       "CALIBRATE_WVR#ON_SOURCE"};
+            std::string mine[] = {
+                "CALIBRATE_AMPLI#ON_SOURCE",      "CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                "CALIBRATE_ATMOSPHERE#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
+                "CALIBRATE_WVR#OFF_SOURCE",       "CALIBRATE_WVR#ON_SOURCE"};
             expec.insert(mine, mine + 6);
             break;
           }
           case 3: {
-            std::string mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                             "CALIBRATE_PHASE#ON_SOURCE",       "CALIBRATE_POINTING#ON_SOURCE",
-                             "CALIBRATE_WVR#OFF_SOURCE",        "CALIBRATE_WVR#ON_SOURCE"};
+            std::string mine[] = {
+                "CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
+                "CALIBRATE_PHASE#ON_SOURCE",       "CALIBRATE_POINTING#ON_SOURCE",
+                "CALIBRATE_WVR#OFF_SOURCE",        "CALIBRATE_WVR#ON_SOURCE"};
             expec.insert(mine, mine + 6);
             break;
           }
           case 4: {
-            std::string mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                             "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE",
-                             "OBSERVE_TARGET#ON_SOURCE"};
+            std::string mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                                  "CALIBRATE_ATMOSPHERE#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
+                                  "CALIBRATE_WVR#ON_SOURCE", "OBSERVE_TARGET#ON_SOURCE"};
             expec.insert(mine, mine + 5);
             break;
           }
           case 5: {
-            std::string mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                             "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE",
-                             "OBSERVE_TARGET#ON_SOURCE"};
+            std::string mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                                  "CALIBRATE_ATMOSPHERE#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
+                                  "CALIBRATE_WVR#ON_SOURCE", "OBSERVE_TARGET#ON_SOURCE"};
             expec.insert(mine, mine + 5);
             break;
           }
@@ -1755,22 +1759,23 @@ void testIt(MSMetaData& md) {
           exp.insert(mystr, mystr + 2);
         } else if (scan == 2) {
           std::string mystr[] = {"CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
-                            "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
-                            "CALIBRATE_WVR#ON_SOURCE"};
+                                 "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
+                                 "CALIBRATE_WVR#ON_SOURCE"};
           exp.insert(mystr, mystr + 4);
         } else if (scan == 3 || scan == 6 || scan == 9 || scan == 11 || scan == 13 || scan == 15 ||
                    scan == 17 || scan == 19 || scan == 22 || scan == 24 || scan == 26 ||
                    scan == 29 || scan == 31) {
-          std::string mystr[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                            "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+          std::string mystr[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                                 "CALIBRATE_ATMOSPHERE#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
+                                 "CALIBRATE_WVR#ON_SOURCE"};
           exp.insert(mystr, mystr + 4);
         } else if (scan == 4) {
           std::string mystr[] = {"CALIBRATE_BANDPASS#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
-                            "CALIBRATE_WVR#ON_SOURCE"};
+                                 "CALIBRATE_WVR#ON_SOURCE"};
           exp.insert(mystr, mystr + 3);
         } else if (scan == 7) {
           std::string mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
-                            "CALIBRATE_WVR#ON_SOURCE"};
+                                 "CALIBRATE_WVR#ON_SOURCE"};
           exp.insert(mystr, mystr + 3);
         } else if (scan == 10 || scan == 14 || scan == 18 || scan == 21 || scan == 25 ||
                    scan == 28 || scan == 32) {
@@ -2003,7 +2008,7 @@ void testIt(MSMetaData& md) {
 int main() {
   try {
     std::string* parts = new std::string[2];
-    split(EnvironmentVariable::get("CASAPATH"), parts, 2, std::string(" "));
+    split(EnvironmentVariable::get("CASAPATH"), parts, 2, " ");
     std::string datadir = parts[0] + "/data/";
     delete[] parts;
     casacore::MeasurementSet ms(datadir + "regression/unittest/MSMetaData/MSMetaData.ms");

@@ -88,7 +88,8 @@ class MSPointing : public MSPointingEnums, public MSTable<MSPointingEnums> {
   // </thrown>
   // <group name=tableLikeConstructors>
   MSPointing(const std::string &tableName, TableOption = Table::Old);
-  MSPointing(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
+  MSPointing(const std::string &tableName, const std::string &tableDescName,
+             TableOption = Table::Old);
   MSPointing(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSPointing(const Table &table);
   MSPointing(const MSPointing &other);
@@ -112,7 +113,8 @@ class MSPointing : public MSPointingEnums, public MSTable<MSPointingEnums> {
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSPointing referenceCopy(const std::string &newTableName, const Block<std::string> &writableColumns) const;
+  MSPointing referenceCopy(const std::string &newTableName,
+                           const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

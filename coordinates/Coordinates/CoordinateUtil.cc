@@ -160,7 +160,7 @@ void CoordinateUtil::addLinearAxes(CoordinateSystem& coords, const Vector<std::s
     } else {
       refPix(i) = 0.0;
     }
-    units(i) = std::string("km");
+    units(i) = "km";
   }
   Matrix<double> pc(n, n);
   pc = 0.0;
@@ -209,7 +209,8 @@ CoordinateSystem CoordinateUtil::defaultCoords(unsigned int dims) {
 }
 
 unsigned int CoordinateUtil::addAxes(CoordinateSystem& csys, bool direction, bool spectral,
-                                     const std::string& stokes, bool linear, bool tabular, bool silent) {
+                                     const std::string& stokes, bool linear, bool tabular,
+                                     bool silent) {
   unsigned int nExtra = 0;
   if (direction) {
     if (!csys.hasDirectionCoordinate()) {
@@ -653,11 +654,11 @@ bool CoordinateUtil::makeDirectionMachine(LogIO& os, MDirection::Convert& machin
 
   // Now add the position to the machine and see if that works
 
-  if (telFrom == std::string("UNKNOWN")) {
+  if (telFrom == "UNKNOWN") {
     os << "The output CoordinateSystem has no valid observatory name - cannot divine its position"
        << LogIO::EXCEPTION;
   }
-  if (telTo == std::string("UNKNOWN")) {
+  if (telTo == "UNKNOWN") {
     os << "The input CoordinateSystem has no valid observatory name - cannot divine its position"
        << LogIO::EXCEPTION;
   }
@@ -778,7 +779,8 @@ bool CoordinateUtil::makeFrequencyMachine(LogIO& os, MFrequency::Convert& machin
                               obsInfoFrom.obsDate(), posTo, posFrom, unit);
 }
 
-void CoordinateUtil::findObservatoryOrRaiseException(LogIO& os, MPosition& pos, const std::string& tel) {
+void CoordinateUtil::findObservatoryOrRaiseException(LogIO& os, MPosition& pos,
+                                                     const std::string& tel) {
   bool found = MeasTable::Observatory(pos, tel);
 
   if (!found) {
@@ -929,7 +931,7 @@ Stokes::StokesTypes CoordinateUtil::findSingleStokes(LogIO& os, const Coordinate
 }
 
 std::string CoordinateUtil::formatCoordinate(const IPosition& pixel, const CoordinateSystem& csys,
-                                        int precision) {
+                                             int precision) {
   ThrowIf(pixel.size() != csys.nPixelAxes(),
           "Number of elements in pixel (" + std::to_string(pixel.size()) +
               ") must be equal to number of pixel axes in coordinate system (" +
@@ -941,11 +943,11 @@ std::string CoordinateUtil::formatCoordinate(const IPosition& pixel, const Coord
   return CoordinateUtil::formatCoordinate(pixel2, csys, precision);
 }
 
-std::string CoordinateUtil::formatCoordinate(const Vector<double>& pixel, const CoordinateSystem& csys,
-                                        int precision) {
+std::string CoordinateUtil::formatCoordinate(const Vector<double>& pixel,
+                                             const CoordinateSystem& csys, int precision) {
   Vector<double> world;
   if (!csys.toWorld(world, pixel)) {
-    std::string err = std::string("Error converting coordinate position because ") + csys.errorMessage();
+    std::string err = "Error converting coordinate position because " + csys.errorMessage();
     throw(AipsError(err));
   }
   std::string s2;
@@ -1094,7 +1096,7 @@ bool CoordinateUtil::cylindricalFix(CoordinateSystem& csys, std::string& errorMe
   if (coord < 0) return true;
   //
   if (pixelAxes.nelements() < 2 || worldAxes.nelements() < 2) {
-    errorMessage = std::string("not enough pixel or world axes in DirectionCoordinate");
+    errorMessage = "not enough pixel or world axes in DirectionCoordinate";
     return false;
   }
 
@@ -1111,8 +1113,8 @@ bool CoordinateUtil::cylindricalFix(CoordinateSystem& csys, std::string& errorMe
   return true;
 }
 
-bool CoordinateUtil::setVelocityState(std::string& errorMsg, CoordinateSystem& csys, const std::string& unit,
-                                      const std::string& spcquant) {
+bool CoordinateUtil::setVelocityState(std::string& errorMsg, CoordinateSystem& csys,
+                                      const std::string& unit, const std::string& spcquant) {
   static Unit kms(std::string("km/s"));
   //
   int after = -1;
@@ -1137,7 +1139,7 @@ bool CoordinateUtil::setVelocityState(std::string& errorMsg, CoordinateSystem& c
     if (!spcquant.empty()) {
       if (!MDoppler::getType(newDoppler, spcquant) &&
           !SpectralCoordinate::stringtoSpecType(newspcType, spcquant)) {
-        errorMsg = std::string("Illegal velocity Doppler/spectral type");
+        errorMsg = "Illegal velocity Doppler/spectral type";
         return false;
       }
     }
@@ -1169,8 +1171,8 @@ bool CoordinateUtil::setVelocityState(std::string& errorMsg, CoordinateSystem& c
   return true;
 }
 
-bool CoordinateUtil::setSpectralState(std::string& errorMsg, CoordinateSystem& csys, const std::string& unit,
-                                      const std::string& spcquant) {
+bool CoordinateUtil::setSpectralState(std::string& errorMsg, CoordinateSystem& csys,
+                                      const std::string& unit, const std::string& spcquant) {
   static Unit KMS(std::string("km/s"));
   static Unit HZ(std::string("GHz"));
   static Unit M(std::string("m"));
@@ -1196,7 +1198,7 @@ bool CoordinateUtil::setSpectralState(std::string& errorMsg, CoordinateSystem& c
     if (!spcquant.empty()) {
       if (!MDoppler::getType(newDoppler, spcquant) &&
           !SpectralCoordinate::stringtoSpecType(newspcType, spcquant)) {
-        errorMsg = std::string("Illegal velocity Doppler/spectral type");
+        errorMsg = "Illegal velocity Doppler/spectral type";
         return false;
       }
     }
@@ -1218,7 +1220,7 @@ bool CoordinateUtil::setSpectralState(std::string& errorMsg, CoordinateSystem& c
         newWaveUnit = unit;
         // newWorldAxisUnits[0] = "Hz";
       } else {
-        errorMsg = std::string("Illegal spectral unit");
+        errorMsg = "Illegal spectral unit";
         return false;
       }
     }
@@ -1291,7 +1293,7 @@ bool CoordinateUtil::setSpectralFormatting(std::string& errorMsg, CoordinateSyst
     if (!spcquant.empty()) {
       if (!MDoppler::getType(newDoppler, spcquant) &&
           !SpectralCoordinate::stringtoSpecType(newspcType, spcquant)) {
-        errorMsg = std::string("Illegal velocity Doppler/spectral state - no change");
+        errorMsg = "Illegal velocity Doppler/spectral state - no change";
         newDoppler = oldDoppler;
         newspcType = oldspcType;
         return false;
@@ -1348,8 +1350,8 @@ bool CoordinateUtil::isSky(LogIO& os, const CoordinateSystem& cSys) {
   return xIsLong;
 }
 
-bool CoordinateUtil::setRestFrequency(std::string& errorMsg, CoordinateSystem& cSys, const std::string& unit,
-                                      const double& value) {
+bool CoordinateUtil::setRestFrequency(std::string& errorMsg, CoordinateSystem& cSys,
+                                      const std::string& unit, const double& value) {
   static Unit HZ(std::string("GHz"));
   static Unit M(std::string("m"));
   //
@@ -1362,13 +1364,13 @@ bool CoordinateUtil::setRestFrequency(std::string& errorMsg, CoordinateSystem& c
     // Check for weird value
 
     if (value < 0.0) {
-      errorMsg = std::string("The rest frequency/wavelength is below zero!");
+      errorMsg = "The rest frequency/wavelength is below zero!";
       return false;
     } else if (isNaN(value)) {
-      errorMsg = std::string("The rest frequency/wavelength is NaN!");
+      errorMsg = "The rest frequency/wavelength is NaN!";
       return false;
     } else if (isInf(value)) {
-      errorMsg = std::string("The rest frequency/wavelength is InF!");
+      errorMsg = "The rest frequency/wavelength is InF!";
       return false;
     }
 
@@ -1383,7 +1385,7 @@ bool CoordinateUtil::setRestFrequency(std::string& errorMsg, CoordinateSystem& c
       // Make sure the unit conforms with m or Hz
       Unit t(unit);
       if (t != HZ && t != M) {
-        errorMsg = std::string("Illegal spectral unit");
+        errorMsg = "Illegal spectral unit";
         return false;
       }
 
@@ -1396,10 +1398,10 @@ bool CoordinateUtil::setRestFrequency(std::string& errorMsg, CoordinateSystem& c
       // Exclude weird numbers
 
       if (isNaN(newValue)) {
-        errorMsg = std::string("The new rest frequency/wavelength is NaN!");
+        errorMsg = "The new rest frequency/wavelength is NaN!";
         return false;
       } else if (isInf(newValue)) {
-        errorMsg = std::string("The new rest frequency/wavelength is InF!");
+        errorMsg = "The new rest frequency/wavelength is InF!";
         return false;
       }
 
@@ -1437,7 +1439,7 @@ bool CoordinateUtil::setSpectralConversion(std::string& errorMsg, CoordinateSyst
     //
     MFrequency::Types ctype;
     if (!MFrequency::getType(ctype, frequencySystem)) {
-      errorMsg = std::string("invalid frequency system");
+      errorMsg = "invalid frequency system";
       return false;
     }
     //
@@ -1447,7 +1449,7 @@ bool CoordinateUtil::setSpectralConversion(std::string& errorMsg, CoordinateSyst
       after = -1;
       int cD = cSys.findCoordinate(Coordinate::DIRECTION, after);
       if (cD < 0) {
-        errorMsg = std::string("No DirectionCoordinate; cannot set Spectral conversion layer");
+        errorMsg = "No DirectionCoordinate; cannot set Spectral conversion layer";
         return false;
       } else {
         const DirectionCoordinate& dCoord = cSys.directionCoordinate(cD);
@@ -1462,13 +1464,13 @@ bool CoordinateUtil::setSpectralConversion(std::string& errorMsg, CoordinateSyst
         const ObsInfo& oi = cSys.obsInfo();
         std::string telescope = oi.telescope();
         if (!MeasTable::Observatory(position, telescope)) {
-          errorMsg = std::string("Cannot find observatory; cannot set Spectral conversion layer");
+          errorMsg = "Cannot find observatory; cannot set Spectral conversion layer";
           return false;
         } else {
           epoch = oi.obsDate();
           double t = epoch.getValue().get();
           if (t <= 0.0) {
-            errorMsg = std::string("Epoch not valid; cannot set Spectral conversion layer");
+            errorMsg = "Epoch not valid; cannot set Spectral conversion layer";
             return false;
           } else {
             coord.setReferenceConversion(ctype, epoch, position, direction);
@@ -1521,7 +1523,7 @@ bool CoordinateUtil::setDirectionConversion(std::string& errorMsg, CoordinateSys
     ToUpperCaseInPlace(code);
     MDirection::Types type;
     if (!MDirection::getType(type, code)) {
-      errorMsg = std::string("Invalid direction reference system");
+      errorMsg = "Invalid direction reference system";
       return false;
     }
 
@@ -1720,7 +1722,7 @@ CoordinateSystem CoordinateUtil::makeBinnedCoordinateSystem(const IPosition& fac
 }
 
 std::string CoordinateUtil::axisLabel(const Coordinate& coord, unsigned int axis, bool doWorld,
-                                 bool doAbs, bool doVel) {
+                                      bool doAbs, bool doVel) {
   std::string axisName = coord.worldAxisNames()(axis);
   //
   std::string nativeUnit = coord.worldAxisUnits()(axis);
@@ -1775,13 +1777,12 @@ std::string CoordinateUtil::axisLabel(const Coordinate& coord, unsigned int axis
     std::string stype = MDirection::showType(ctype);
     if (doAbs) {
       if (doWorld) {
-        base = stype + std::string(" ") + axisName;
+        base = stype + " " + axisName;
       } else {
-        base = stype + std::string(" ") + axisName + std::string(" (pixels)");
+        base = stype + " " + axisName + " (pixels)";
       }
     } else {
-      base = std::string("Relative ") + stype + std::string(" ") + axisName + std::string(" (") + nativeUnit +
-             std::string(")");
+      base = "Relative " + stype + " " + axisName + " (" + nativeUnit + ")";
     }
   } else if (ctype == Coordinate::SPECTRAL) {
     const SpectralCoordinate& dcoord = dynamic_cast<const SpectralCoordinate&>(coord);
@@ -1804,27 +1805,27 @@ std::string CoordinateUtil::axisLabel(const Coordinate& coord, unsigned int axis
       if (doVel) {
         std::string velUnit = dcoord.velocityUnit();
         std::string doppler = MDoppler::showType(dcoord.velocityDoppler());
-        base = freqType + std::string(" ") + doppler + std::string(" velocity (") + velUnit + std::string(")");
+        base = freqType + " " + doppler + " velocity (" + velUnit + ")";
       } else {
-        base = freqType + std::string(" ") + axisName + std::string(" (") + nativeUnit + std::string(")");
+        base = freqType + " " + axisName + " (" + nativeUnit + ")";
       }
     } else {
-      base = freqType + std::string(" ") + axisName + std::string(" (pixels)");
+      base = freqType + " " + axisName + " (pixels)";
     }
     //
     if (!doAbs) {
-      base = std::string("Relative ") + base;
+      base = "Relative " + base;
     }
   } else if (ctype == Coordinate::STOKES) {
     base = axisName;
     if (doWorld) {
-      if (!doAbs) base = std::string("Relative ") + base;
+      if (!doAbs) base = "Relative " + base;
     } else {
-      if (!doAbs) base = std::string("Relative ") + base + std::string(" (") + nativeUnit + std::string(")");
+      if (!doAbs) base = "Relative " + base + " (" + nativeUnit + ")";
     }
   } else {
-    base = axisName + std::string(" (") + nativeUnit + std::string(")");
-    if (!doAbs) base = std::string("Relative ") + base;
+    base = axisName + " (" + nativeUnit + ")";
+    if (!doAbs) base = "Relative " + base;
   }
   return base;
 }

@@ -94,7 +94,7 @@ Coordinate::Type QualityCoordinate::type() const {
 
 std::string QualityCoordinate::showType() const {
   // tested: tQualityCoordinate: 174
-  return std::string("Quality");
+  return "Quality";
 }
 
 unsigned int QualityCoordinate::nPixelAxes() const {
@@ -420,7 +420,7 @@ Coordinate *QualityCoordinate::clone() const {
 }
 
 std::string QualityCoordinate::format(std::string &units, Coordinate::formatType, double worldValue,
-                                 unsigned int worldAxis, bool, bool, int, bool) const
+                                      unsigned int worldAxis, bool, bool, int, bool) const
 //
 // world  abs=rel for Quality
 //

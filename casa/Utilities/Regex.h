@@ -31,7 +31,8 @@
 #include <casacore/casa/iosfwd.h>
 #include <regex>
 #include <string>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
+#include <string_view>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -254,7 +255,8 @@ class Regex : public std::regex {
   // Use <src>RegexMatches</src> to test if a string matches a regular expression.
   // <src>Regex::match</src> is pretty low-level.
   // </note>
-  std::string::size_type match(const char* s, std::string::size_type len, std::string::size_type pos = 0) const;
+  std::string::size_type match(const char* s, std::string::size_type len,
+                               std::string::size_type pos = 0) const;
 
   // Test if the regular expression matches the entire string.
   bool fullMatch(const char* s, std::string::size_type len) const;
@@ -271,14 +273,15 @@ class Regex : public std::regex {
   // <src>Regex::search</src> is pretty low-level.
   // </note>
   // <group>
-  std::string::size_type search(const char* s, std::string::size_type len, int& matchlen, int pos = 0) const;
+  std::string::size_type search(const char* s, std::string::size_type len, int& matchlen,
+                                int pos = 0) const;
   std::string::size_type find(const char* s, std::string::size_type len, int& matchlen,
-                         std::string::size_type pos = 0) const;
+                              std::string::size_type pos = 0) const;
   // </group>
 
   // Search backwards.
   std::string::size_type searchBack(const char* s, std::string::size_type len, int& matchlen,
-                               unsigned int pos) const;
+                                    unsigned int pos) const;
 
   // Write the regex string.
   friend ostream& operator<<(ostream& ios, const Regex& exp);

@@ -27,7 +27,7 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/Slicer.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/string.h>  // for memcpy
@@ -71,7 +71,7 @@ void MSMIndColumn::setShape(rownr_t rownr, const IPosition& shape) {
 MSMIndColumn::Data* MSMIndColumn::getShape(rownr_t rownr) {
   void* ptr = getArrayPtr(rownr);
   if (ptr == nullptr) {
-    throw(DataManInvOper("MSM: no array in row " + std::string(std::to_string(rownr)) + " in column " +
+    throw(DataManInvOper("MSM: no array in row " + std::to_string(rownr) + " in column " +
                          columnName() + " of " + stmanPtr_p->fileName()));
   }
   return static_cast<Data*>(ptr);
@@ -93,7 +93,8 @@ void MSMIndColumn::getArrayV(rownr_t rownr, ArrayBase& arr) {
   bool deleteIt;
   void* arrData = arr.getVStorage(deleteIt);
   if (dtype() == TpString) {
-    objcopy(static_cast<std::string*>(arrData), static_cast<const std::string*>(data->data()), arr.size());
+    objcopy(static_cast<std::string*>(arrData), static_cast<const std::string*>(data->data()),
+            arr.size());
   } else {
     memcpy(static_cast<char*>(arrData), static_cast<const char*>(data->data()),
            elemSize() * arr.size());
@@ -107,7 +108,8 @@ void MSMIndColumn::putArrayV(rownr_t rownr, const ArrayBase& arr) {
   bool deleteIt;
   const void* arrData = arr.getVStorage(deleteIt);
   if (dtype() == TpString) {
-    objcopy(static_cast<std::string*>(data->data()), static_cast<const std::string*>(arrData), arr.size());
+    objcopy(static_cast<std::string*>(data->data()), static_cast<const std::string*>(arrData),
+            arr.size());
   } else {
     memcpy(static_cast<char*>(data->data()), static_cast<const char*>(arrData),
            elemSize() * arr.size());
@@ -169,8 +171,9 @@ void MSMIndColumn::getSliceV(rownr_t rownr, const Slicer& ns, ArrayBase& arr) {
           Array<DComplex>(shp, static_cast<DComplex*>(data->data()), SHARE)(blc, trc, inc), false);
       break;
     case TpString:
-      arr.assignBase(Array<std::string>(shp, static_cast<std::string*>(data->data()), SHARE)(blc, trc, inc),
-                     false);
+      arr.assignBase(
+          Array<std::string>(shp, static_cast<std::string*>(data->data()), SHARE)(blc, trc, inc),
+          false);
       break;
     default:
       throw DataManInvDT("MSMIndColumn::getSliceV");

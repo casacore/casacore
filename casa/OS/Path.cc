@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/OS/Path.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/OS/EnvVar.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/ArrayUtil.h>
@@ -31,12 +32,12 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions.h>
 
-#include <pwd.h>                   // needed for getpwnam
-#include <unistd.h>                // needed for pathconf
-#include <limits.h>                // needed for PATH_MAX, etc.
-#include <ctype.h>                 // needed for isprint
-#include <stdlib.h>                // needed for realpath
-#include <errno.h>                 // needed for errno
+#include <pwd.h>     // needed for getpwnam
+#include <unistd.h>  // needed for pathconf
+#include <limits.h>  // needed for PATH_MAX, etc.
+#include <ctype.h>   // needed for isprint
+#include <stdlib.h>  // needed for realpath
+#include <errno.h>   // needed for errno
 #include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 
@@ -130,7 +131,7 @@ std::string Path::resolvedName() const {
   if (ptr == nullptr) {
     throw AipsError("resolvedName(" + absoluteName() + ") failed: " + strerror(errno));
   }
-  return std::string(name);
+  return name;
 }
 
 bool Path::isValid() const {

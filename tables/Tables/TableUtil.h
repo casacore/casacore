@@ -162,9 +162,9 @@ std::string getFullName(const std::string& tableName);
 // not contain subtable names.
 // In case of an error, an exception is thrown.
 std::pair<Table, std::string> findParentTable(const std::string& fullName,
-                                         const TableLock& lockOptions = TableLock(),
-                                         Table::TableOption option = Table::Old,
-                                         const TSMOption& tsmOption = TSMOption());
+                                              const TableLock& lockOptions = TableLock(),
+                                              Table::TableOption option = Table::Old,
+                                              const TSMOption& tsmOption = TSMOption());
 
 }  // namespace TableUtil
 }  // namespace casacore

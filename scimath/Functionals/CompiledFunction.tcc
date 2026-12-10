@@ -32,7 +32,6 @@
 #include <casacore/scimath/Functionals/FunctionTraits.h>
 #include <casacore/casa/BasicSL/Constants.h>
 #include <casacore/scimath/Mathematics/NumericTraits.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/stdvector.h>
 
 #include <string>
@@ -239,7 +238,7 @@ T CompiledFunction<T>::eval(typename Function<T>::FunctionArg x) const {
         exec_p.back() = T(0);
         break;
       default:
-        error_p = std::string("Unknown execution code '") + pos->name + "': programming error";
+        error_p = "Unknown execution code '" + pos->name + "': programming error";
         break;
     }
   }

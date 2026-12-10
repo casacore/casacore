@@ -39,7 +39,6 @@
 #include <casacore/casa/Quanta/QLogical.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -71,25 +70,25 @@ WCPolygon::WCPolygon(const Quantum<Vector<double>>& x, const Quantum<Vector<doub
   Vector<double> xV = itsX.getValue();
   Vector<double> yV = itsY.getValue();
   if (xV.nelements() != yV.nelements()) {
-    msg = std::string("WCPolygon - the X and Y vectors must be the same length");
+    msg = "WCPolygon - the X and Y vectors must be the same length";
     throw(AipsError(msg));
   }
   if (xV.nelements() < 3) {
-    msg = std::string("WCPolygon - you must give at least 3 vertices");
+    msg = "WCPolygon - you must give at least 3 vertices";
     throw(AipsError(msg));
   }
   if (itsPixelAxes.nelements() != 2) {
-    msg = std::string("WCPolygon - you must give 2 pixel axes");
+    msg = "WCPolygon - you must give 2 pixel axes";
     throw(AipsError(msg));
   }
   if (itsPixelAxes(0) > int(itsCSys.nPixelAxes() - 1) ||
       itsPixelAxes(1) > int(itsCSys.nPixelAxes() - 1)) {
     msg = std::string("WCPolygon - the specified pixel axes are greater than") +
-          std::string("the number of pixel axes in the CoordinateSystem");
+          "the number of pixel axes in the CoordinateSystem";
     throw(AipsError(msg));
   }
   if (itsPixelAxes(0) == itsPixelAxes(1)) {
-    msg = std::string("WCPolygon - you have specified the same pixel axis twice !");
+    msg = "WCPolygon - you have specified the same pixel axis twice !";
     throw(AipsError(msg));
   }
 
@@ -120,17 +119,17 @@ WCPolygon::WCPolygon(const LCPolygon& polyLC, const IPosition& pixelAxes,
   std::string msg;
   //
   if (itsPixelAxes.nelements() != 2) {
-    msg = std::string("WCPolygon - you must give 2 pixel axes");
+    msg = "WCPolygon - you must give 2 pixel axes";
     throw(AipsError(msg));
   }
   if (itsPixelAxes(0) > int(itsCSys.nPixelAxes() - 1) ||
       itsPixelAxes(1) > int(itsCSys.nPixelAxes() - 1)) {
     msg = std::string("WCPolygon - the specified pixel axes are greater than") +
-          std::string("the number of pixel axes in the CoordinateSystem");
+          "the number of pixel axes in the CoordinateSystem";
     throw(AipsError(msg));
   }
   if (itsPixelAxes(0) == itsPixelAxes(1)) {
-    msg = std::string("WCPolygon - you have specified the same pixel axis twice !");
+    msg = "WCPolygon - you have specified the same pixel axis twice !";
     throw(AipsError(msg));
   }
   Vector<int> worldAxes(2);

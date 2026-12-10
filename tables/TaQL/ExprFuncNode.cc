@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/ExprFuncNode.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/TableParseUtil.h>
 #include <casacore/tables/TaQL/ExprNode.h>
 #include <casacore/tables/TaQL/ExprNodeSet.h>
@@ -44,6 +45,7 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <iomanip>
 #include <string>
+#include <string_view>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -1099,7 +1101,7 @@ std::pair<int, int> TableExprFuncNode::getMVFormat(const std::string& fmt) {
       ToUpperCaseInPlace(fmts[i]);
       // Alas giveMe returns 0 for an invalid value, but that is also
       // the value of ANGLE (or abbrev). So treat that separately.
-      if (static_cast<std::string&>(fmts[i]) != std::string("ANGLE").substr(0, fmts[i].size())) {
+      if (!std::string_view("ANGLE").starts_with(fmts[i])) {
         int f = MVTime::giveMe(fmts[i]);
         if (f != 0) {
           mvFormat |= f;
@@ -1158,7 +1160,7 @@ std::string TableExprFuncNode::stringValue(int64_t val, const std::string& fmt, 
   return FormatString(fmt.c_str(), val);
 }
 std::string TableExprFuncNode::stringValue(double val, const std::string& fmt, int width, int prec,
-                                      const std::pair<int, int>& mvFormat, const Unit& unit) {
+                                           const std::pair<int, int>& mvFormat, const Unit& unit) {
   if (fmt.empty()) {
     ostringstream os;
     if (width > 0) os << std::setw(width);
@@ -1175,7 +1177,8 @@ std::string TableExprFuncNode::stringValue(double val, const std::string& fmt, i
   }
   return FormatString(fmt.c_str(), val);
 }
-std::string TableExprFuncNode::stringValue(const DComplex& val, const std::string& fmt, int width, int prec) {
+std::string TableExprFuncNode::stringValue(const DComplex& val, const std::string& fmt, int width,
+                                           int prec) {
   if (fmt.empty()) {
     ostringstream os;
     if (width <= 0 && prec <= 0) {
@@ -1193,7 +1196,8 @@ std::string TableExprFuncNode::stringValue(const DComplex& val, const std::strin
   }
   return FormatString(fmt.c_str(), val.real(), val.imag());
 }
-std::string TableExprFuncNode::stringValue(const std::string& val, const std::string& fmt, int width) {
+std::string TableExprFuncNode::stringValue(const std::string& val, const std::string& fmt,
+                                           int width) {
   if (fmt.empty()) {
     if (width <= 0) return val;
     ostringstream os;
@@ -1204,7 +1208,7 @@ std::string TableExprFuncNode::stringValue(const std::string& val, const std::st
   return FormatString(fmt.c_str(), val.c_str());
 }
 std::string TableExprFuncNode::stringValue(const MVTime& val, const std::string& fmt, int width,
-                                      const std::pair<int, int>& mvFormat) {
+                                           const std::pair<int, int>& mvFormat) {
   if (fmt.empty()) {
     if (width <= 0) width = 6;
     return stringDateTime(val, width);

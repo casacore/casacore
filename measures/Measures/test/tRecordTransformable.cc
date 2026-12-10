@@ -30,7 +30,6 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/measures/Measures/MDirection.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
@@ -47,8 +46,7 @@ int main() {
       }
       std::string errorMessage;
       if (!measure.toRecord(errorMessage, rec)) {
-        throw(
-            AipsError(std::string("Cannot convert class to a Record. The reason is:\n") + errorMessage));
+        throw(AipsError("Cannot convert class to a Record. The reason is:\n" + errorMessage));
       }
       AlwaysAssert(measure.ident() == "meas", AipsError);
       AlwaysAssert(measure.RecordTransformable::ident() == "", AipsError);

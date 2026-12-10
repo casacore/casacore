@@ -29,7 +29,6 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/ByteIO.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/ostream.h>
 #include <vector>
 #include <memory>
@@ -86,7 +85,7 @@ struct MultiFileInfo {
   std::vector<int64_t> blockNrs;            // physical blocknrs for this logical file
   int64_t curBlock;                         // the data block held in buffer (<0 is none)
   int64_t fsize;                            // file size (in bytes)
-  std::string name;                              // the virtual file name
+  std::string name;                         // the virtual file name
   bool nested;                              // is the file a nested MultiFile?
   bool dirty;                               // has data in buffer been changed?
   std::shared_ptr<MultiFileBuffer> buffer;  // buffer holding a data block

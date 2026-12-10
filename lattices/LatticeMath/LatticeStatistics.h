@@ -39,7 +39,7 @@
 #include <casacore/lattices/LatticeMath/MaskedLatticeStatsDataProvider.h>
 #include <casacore/scimath/Mathematics/NumericTraits.h>
 #include <casacore/casa/Utilities/DataType.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <sstream>
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/scimath/StatsFramework/FitToHalfStatisticsData.h>
 #include <casacore/scimath/StatsFramework/StatisticsData.h>
@@ -273,8 +273,8 @@ class LatticeStatistics : public LatticeStatsBase {
 
   bool display();
 
-  bool getLayerStats(std::string& stats, double area, int zAxis = -1, int zLayer = -1, int hAxis = -1,
-                     int hLayer = -1);
+  bool getLayerStats(std::string& stats, double area, int zAxis = -1, int zLayer = -1,
+                     int hAxis = -1, int hLayer = -1);
 
   typedef std::pair<std::string, std::string> stat_element;
   typedef std::list<stat_element> stat_list;

@@ -145,10 +145,10 @@ bool MeasIERS::get(double &returnValue, MeasIERS::Files file, MeasIERS::Types ty
 
 void MeasIERS::initMeas() {
   static const std::string names[MeasIERS::N_Types] = {"MJD",  "x",     "y",    "dUT1", "LOD",
-                                                  "dPsi", "dEps",  "Dx",   "Dy",   "DdUT1",
-                                                  "DLOD", "DdPsi", "DdEps"};
+                                                       "dPsi", "dEps",  "Dx",   "Dy",   "DdUT1",
+                                                       "DLOD", "DdPsi", "DdEps"};
   static const std::string tplc[N_Files] = {"measures.ierseop97.directory",
-                                       "measures.ierspredict.directory"};
+                                            "measures.ierspredict.directory"};
 
   predicttime_reg = AipsrcValue<double>::registerRC(std::string("measures.measiers.d_predicttime"),
                                                     Unit("d"), Unit("d"), MeasIERS::INTV);
@@ -231,8 +231,8 @@ void MeasIERS::closeTables() {
 // Table handling
 bool MeasIERS::getTable(Table &table, TableRecord &kws, ROTableRow &row,
                         RORecordFieldPtr<double> rfp[], std::string &vs, double &dt, int N,
-                        const std::string rfn[], const std::string &name, const std::string &rc, const std::string &dir,
-                        const Table *tabin) {
+                        const std::string rfn[], const std::string &name, const std::string &rc,
+                        const std::string &dir, const Table *tabin) {
   Table tab;
   bool ok = findTab(tab, tabin, rc, dir, name);
 
@@ -240,10 +240,10 @@ bool MeasIERS::getTable(Table &table, TableRecord &kws, ROTableRow &row,
 
   LogIO os(LogOrigin("MeasIERS",
                      std::string("getTable(Table &, TableRecord &, "
-                            "ROTableRow &, RORecordFieldPtr<Double> *, "
-                            "String &vs, Double &dt, "
-                            "Int N, const String *, const String &, "
-                            "const String &, const String &)"),
+                                 "ROTableRow &, RORecordFieldPtr<Double> *, "
+                                 "String &vs, Double &dt, "
+                                 "Int N, const String *, const String &, "
+                                 "const String &, const String &)"),
                      WHERE));
 
   TableRecord ks(tab.keywordSet());
@@ -274,8 +274,9 @@ bool MeasIERS::getTable(Table &table, TableRecord &kws, ROTableRow &row,
 
 bool MeasIERS::getTable(Table &table, TableRecord &kws, ROTableRow &row,
                         Vector<RORecordFieldPtr<double>> &rfp, std::string &vs, double &dt,
-                        const Vector<std::string> &reqcols, Vector<std::string> &optcols, const std::string &name,
-                        const std::string &rc, const std::string &dir, const Table *tabin) {
+                        const Vector<std::string> &reqcols, Vector<std::string> &optcols,
+                        const std::string &name, const std::string &rc, const std::string &dir,
+                        const Table *tabin) {
   Table tab;
   bool ok = findTab(tab, tabin, rc, dir, name);
 
@@ -330,8 +331,8 @@ bool MeasIERS::getTable(Table &table, TableRecord &kws, ROTableRow &row,
 }
 
 // Helper function for getTable().
-bool MeasIERS::findTab(Table &tab, const Table *tabin, const std::string &rc, const std::string &dir,
-                       const std::string &name) {
+bool MeasIERS::findTab(Table &tab, const Table *tabin, const std::string &rc,
+                       const std::string &dir, const std::string &name) {
   bool ok = true;
   LogIO os(LogOrigin("MeasIERS", "findTab", WHERE));
 
@@ -357,9 +358,8 @@ bool MeasIERS::findTab(Table &tab, const Table *tabin, const std::string &rc, co
           }
         }
         if (found == false) {
-          throw(AipsError(
-              std::string("Measures directory specified which does not contain the IERS data: ") +
-              measures_data));
+          throw(AipsError("Measures directory specified which does not contain the IERS data: " +
+                          measures_data));
         }
       }
 
@@ -441,7 +441,8 @@ bool MeasIERS::findTab(Table &tab, const Table *tabin, const std::string &rc, co
 }
 
 // Helper function for getTable().
-bool MeasIERS::handle_keywords(double &dt, std::string &vs, const TableRecord &ks, const Table &tab) {
+bool MeasIERS::handle_keywords(double &dt, std::string &vs, const TableRecord &ks,
+                               const Table &tab) {
   LogIO os(LogOrigin("MeasIERS", "handle_keywords", WHERE));
   bool ok = true;
 

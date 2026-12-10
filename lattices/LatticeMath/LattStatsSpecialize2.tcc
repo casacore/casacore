@@ -37,9 +37,9 @@
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
-bool LattStatsSpecialize::setIncludeExclude(std::string& errorMessage, Vector<T>& range, bool& noInclude,
-                                            bool& noExclude, const Vector<T>& include,
-                                            const Vector<T>& exclude) {
+bool LattStatsSpecialize::setIncludeExclude(std::string& errorMessage, Vector<T>& range,
+                                            bool& noInclude, bool& noExclude,
+                                            const Vector<T>& include, const Vector<T>& exclude) {
   //
   // Take the user's data inclusion and exclusion data ranges and
   // generate the range and Booleans to say what sort it is
@@ -72,7 +72,7 @@ bool LattStatsSpecialize::setIncludeExclude(std::string& errorMessage, Vector<T>
     range(1) = max(include(0), include(1));
     noInclude = false;
   } else {
-    errorMessage = std::string("Too many elements for argument include");
+    errorMessage = "Too many elements for argument include";
     return false;
   }
   noExclude = true;
@@ -89,11 +89,11 @@ bool LattStatsSpecialize::setIncludeExclude(std::string& errorMessage, Vector<T>
     range(1) = max(exclude(0), exclude(1));
     noExclude = false;
   } else {
-    errorMessage = std::string("Too many elements for argument exclude");
+    errorMessage = "Too many elements for argument exclude";
     return false;
   }
   if (!noInclude && !noExclude) {
-    errorMessage = std::string("You can only give one of arguments include or exclude");
+    errorMessage = "You can only give one of arguments include or exclude";
     return false;
   }
   return true;

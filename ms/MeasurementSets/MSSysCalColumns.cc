@@ -27,7 +27,6 @@
 #include <casacore/ms/MeasurementSets/MSSysCal.h>
 #include <casacore/tables/Tables/ColDescSet.h>
 #include <casacore/tables/Tables/TableDesc.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

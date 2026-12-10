@@ -83,14 +83,10 @@
   {
     if ((list.nelements() == 0) || force)
       {
-	std::string errorMesg;
 	ostringstream Mesg;
 	Mesg << "State Expression: " << msg.str().c_str();
 	
-	errorMesg = std::string(Mesg.str().c_str());
-	
 	MSStateParse::thisMSSErrorHandler->reportError(NULL,Mesg.str());
-	//throw(MSSelectionStateParseError(errorMesg));
       }
   }
 %}

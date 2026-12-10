@@ -129,7 +129,8 @@ TableMeasRefDesc::TableMeasRefDesc(const TableRecord& measInfo, const Table& tab
   itsOffset = TableMeasOffsetDesc::reconstruct(measInfo, "RefOff", tab);
 }
 
-void TableMeasRefDesc::defaultTypesFunc(Vector<std::string>& curTypes, Vector<unsigned int>& curCodes,
+void TableMeasRefDesc::defaultTypesFunc(Vector<std::string>& curTypes,
+                                        Vector<unsigned int>& curCodes,
                                         const MeasureHolder& measHolder) {
   int nall, nexact;
   const unsigned int* codes;
@@ -184,8 +185,9 @@ void TableMeasRefDesc::fillTabRefMap(const MeasureHolder& measHolder) {
 }
 
 unsigned int TableMeasRefDesc::fillMap(Block<int>& f2t, const Vector<unsigned int>& codesf,
-                                       const Vector<std::string>& typesf, Vector<unsigned int>& codest,
-                                       Vector<std::string>& typest, int maxnr) {
+                                       const Vector<std::string>& typesf,
+                                       Vector<unsigned int>& codest, Vector<std::string>& typest,
+                                       int maxnr) {
   f2t = -1;
   unsigned int nt = typest.nelements();
   for (unsigned int i = 0; i < typesf.size(); i++) {

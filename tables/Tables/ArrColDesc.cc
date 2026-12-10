@@ -36,8 +36,8 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 ArrayColumnDescBase::ArrayColumnDescBase(const std::string& name, const std::string& comment,
                                          const std::string& dataManagerType,
                                          const std::string& dataManagerGroup, DataType dt,
-                                         const std::string& dataTypeId, int options, unsigned int ndim,
-                                         const IPosition& shape)
+                                         const std::string& dataTypeId, int options,
+                                         unsigned int ndim, const IPosition& shape)
     : BaseColumnDesc(name, comment, dataManagerType, dataManagerGroup, dt, dataTypeId, options,
                      ndim, shape, false, true, false) {
   if (nrdim_p <= 0) {

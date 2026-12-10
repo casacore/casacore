@@ -103,8 +103,10 @@ class DOos {
   // </dl>
   // The all flag determines if file names starting with a . will also
   // be selected.
-  static Vector<std::string> fileNames(const std::string& directoryName, const std::string& fileNamePattern,
-                                  const std::string& fileTypes, bool all = false, bool follow = true);
+  static Vector<std::string> fileNames(const std::string& directoryName,
+                                       const std::string& fileNamePattern,
+                                       const std::string& fileTypes, bool all = false,
+                                       bool follow = true);
 
   // Make directories. It throws an exception if a file with that
   // name already exists.
@@ -142,12 +144,14 @@ class DOos {
   // Copy the file (or directory recursively).
   // If from is a symbolic link and follow is false, only the
   // symbolic link is copied.
-  static void copy(const std::string& to, const std::string& from, bool overwrite = true, bool follow = true);
+  static void copy(const std::string& to, const std::string& from, bool overwrite = true,
+                   bool follow = true);
 
   // Move the file or directory.
   // If from is a symbolic link and follow is false, only the
   // symbolic link is moved.
-  static void move(const std::string& to, const std::string& from, bool overwrite = true, bool follow = true);
+  static void move(const std::string& to, const std::string& from, bool overwrite = true,
+                   bool follow = true);
 
   // Remove the files (or directories recursively).
   // If fileName is a symbolic link and follow is false, only the

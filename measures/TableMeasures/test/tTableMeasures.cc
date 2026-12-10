@@ -69,7 +69,9 @@
 
 #include <string>
 
-void showKeys(const TableRecord& record, const std::string& indent) { record.print(cout, -1, indent); }
+void showKeys(const TableRecord& record, const std::string& indent) {
+  record.print(cout, -1, indent);
+}
 
 void testMain(bool doExcep) {
   // Need a table to work with.

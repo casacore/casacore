@@ -27,7 +27,6 @@
 #define MS_MSFITSOUTPUT_H
 
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 
@@ -113,9 +112,9 @@ class MSFitsOutput {
   //  @param avgchan       average every N channels
   //  @param fieldNumber   field number
   //  @param overwrite     overwrite existing file?
-  static bool writeFitsFile(const std::string& fitsfile, const MeasurementSet& ms, const std::string& column,
-                            int startchan = 0, int nchan = 1, int stepchan = 1,
-                            bool writeSysCal = false, bool asMultiSource = false,
+  static bool writeFitsFile(const std::string& fitsfile, const MeasurementSet& ms,
+                            const std::string& column, int startchan = 0, int nchan = 1,
+                            int stepchan = 1, bool writeSysCal = false, bool asMultiSource = false,
                             bool combineSpw = false, bool writeStation = false,
                             double sensitivity = 1.0, const bool padWithFlags = false,
                             int avgchan = 1, unsigned int fieldNumber = 0, bool overwrite = false);

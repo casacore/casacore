@@ -292,7 +292,9 @@ class RecordRep {
 
 inline const RecordDesc& RecordRep::description() const { return desc_p; }
 
-inline const std::string& RecordRep::comment(int whichField) const { return desc_p.comment(whichField); }
+inline const std::string& RecordRep::comment(int whichField) const {
+  return desc_p.comment(whichField);
+}
 
 inline void RecordRep::setComment(int whichField, const std::string& comment) {
   desc_p.setComment(whichField, comment);

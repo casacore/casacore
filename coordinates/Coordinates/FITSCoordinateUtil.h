@@ -125,10 +125,11 @@ class FITSCoordinateUtil {
   // Helper function to create a FITS style CTYPE vector from the
   // axis names from a DirectionCoordinate
   static Vector<std::string> cTypeFromDirection(bool& isNCP, const Projection& proj,
-                                           const Vector<std::string>& axisNames, double refLat,
-                                           bool printError);
-  static Vector<std::string> cTypeFromDirection(const Projection& proj, const Vector<std::string>& axisNames,
-                                           bool printError);
+                                                const Vector<std::string>& axisNames, double refLat,
+                                                bool printError);
+  static Vector<std::string> cTypeFromDirection(const Projection& proj,
+                                                const Vector<std::string>& axisNames,
+                                                bool printError);
 
  private:
   // Generate actual FITS keywords
@@ -136,10 +137,11 @@ class FITSCoordinateUtil {
                             Vector<double>& crval, Vector<double>& crpix, Vector<double>& cdelt,
                             // #   Vector<Double>& crota,
                             // #   Vector<Double>& projp,
-                            Vector<double>& pvi_ma, Vector<std::string>& ctype, Vector<std::string>& cunit,
-                            Matrix<double>& pc, const CoordinateSystem& cSys, int skyCoord,
-                            int longAxis, int latAxis, int specAxis, int stokesAxis, bool writeWCS,
-                            double offset, const std::string& sprefix) const;
+                            Vector<double>& pvi_ma, Vector<std::string>& ctype,
+                            Vector<std::string>& cunit, Matrix<double>& pc,
+                            const CoordinateSystem& cSys, int skyCoord, int longAxis, int latAxis,
+                            int specAxis, int stokesAxis, bool writeWCS, double offset,
+                            const std::string& sprefix) const;
 
   // Special Stokes processing  for conversion to FITS header
   bool toFITSHeaderStokes(Vector<double>& crval, Vector<double>& crpix, Vector<double>& cdelt,

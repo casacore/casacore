@@ -28,7 +28,6 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/Unit.h>
 #include <casacore/casa/Quanta/UnitVal.h>
 #include <casacore/casa/iosfwd.h>
@@ -128,7 +127,8 @@ class UnitName {
 
   // Construct from different parts
   // <group>
-  UnitName(const std::string &nameTag, const UnitVal &kind, const std::string &fullName = std::string());
+  UnitName(const std::string &nameTag, const UnitVal &kind,
+           const std::string &fullName = std::string());
   UnitName(const Unit &unit, const std::string &fullName = std::string());
   // </group>
 

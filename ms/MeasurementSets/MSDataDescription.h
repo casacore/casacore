@@ -88,7 +88,8 @@ class MSDataDescription : public MSDataDescriptionEnums, public MSTable<MSDataDe
   // </thrown>
   // <group name=tableLikeConstructors>
   MSDataDescription(const std::string &tableName, TableOption = Table::Old);
-  MSDataDescription(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
+  MSDataDescription(const std::string &tableName, const std::string &tableDescName,
+                    TableOption = Table::Old);
   MSDataDescription(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSDataDescription(const Table &table);
   MSDataDescription(const MSDataDescription &other);

@@ -106,11 +106,11 @@ const std::string &MBaseline::showType(unsigned int tp) {
 const std::string *MBaseline::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 24;
   static const int N_extra = 0;
-  static const std::string tname[N_name] = {"J2000",     "JMEAN",  "JTRUE",    "APP",       "B1950",
-                                       "B1950_VLA", "BMEAN",  "BTRUE",    "GALACTIC",  "HADEC",
-                                       "AZEL",      "AZELSW", "AZELNE",   "AZELGEO",   "AZELSWGEO",
-                                       "AZELNEGEO", "JNAT",   "ECLIPTIC", "MECLIPTIC", "TECLIPTIC",
-                                       "SUPERGAL",  "ITRF",   "TOPO",     "ICRS"};
+  static const std::string tname[N_name] = {
+      "J2000",     "JMEAN",     "JTRUE",     "APP",       "B1950", "B1950_VLA",
+      "BMEAN",     "BTRUE",     "GALACTIC",  "HADEC",     "AZEL",  "AZELSW",
+      "AZELNE",    "AZELGEO",   "AZELSWGEO", "AZELNEGEO", "JNAT",  "ECLIPTIC",
+      "MECLIPTIC", "TECLIPTIC", "SUPERGAL",  "ITRF",      "TOPO",  "ICRS"};
 
   static const unsigned int oname[N_name] = {
       MBaseline::J2000,    MBaseline::JMEAN,     MBaseline::JTRUE,     MBaseline::APP,
@@ -210,7 +210,9 @@ bool MBaseline::setRefString(const std::string &in) {
   return false;
 }
 
-const std::string &MBaseline::getDefaultType() const { return MBaseline::showType(MBaseline::DEFAULT); }
+const std::string &MBaseline::getDefaultType() const {
+  return MBaseline::showType(MBaseline::DEFAULT);
+}
 
 std::string MBaseline::getRefString() const { return MBaseline::showType(ref.getType()); }
 

@@ -61,8 +61,8 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-void MSTableImpl::addMeasColumn(TableDesc& td, const std::string& column, const std::string& measure,
-                                const std::string& refCol) {
+void MSTableImpl::addMeasColumn(TableDesc& td, const std::string& column,
+                                const std::string& measure, const std::string& refCol) {
   std::string meas = measure;
   ToLowerCaseInPlace(meas);
   TableMeasRefDesc measRef;
@@ -389,7 +389,8 @@ SetupNewTable& MSTableImpl::setupCompression(SetupNewTable& newtab) {
 }
 
 void MSTableImpl::colMapDef(std::map<int, std::string>& columnMap, std::map<int, int>& colDTypeMap,
-                            std::map<int, std::string>& colCommentMap, std::map<int, std::string>& colUnitMap,
+                            std::map<int, std::string>& colCommentMap,
+                            std::map<int, std::string>& colUnitMap,
                             std::map<int, std::string>& colMeasureTypeMap, int col,
                             const std::string& colName, int colType, const std::string& colComment,
                             const std::string& colUnit, const std::string& colMeasureType) {
@@ -401,8 +402,9 @@ void MSTableImpl::colMapDef(std::map<int, std::string>& columnMap, std::map<int,
 }
 
 void MSTableImpl::keyMapDef(std::map<int, std::string>& keywordMap, std::map<int, int>& keyDTypeMap,
-                            std::map<int, std::string>& keyCommentMap, int key, const std::string& keyName,
-                            int keyType, const std::string& keyComment) {
+                            std::map<int, std::string>& keyCommentMap, int key,
+                            const std::string& keyName, int keyType,
+                            const std::string& keyComment) {
   keywordMap[key] = keyName;
   keyDTypeMap[key] = keyType;
   keyCommentMap[key] = keyComment;

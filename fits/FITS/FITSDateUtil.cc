@@ -30,7 +30,7 @@
 #include <casacore/casa/OS/Time.h>
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <cctype>
 
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iomanip.h>
@@ -40,8 +40,8 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-void FITSDateUtil::toFITS(std::string &date, std::string &timesys, const MVTime &time, MEpoch::Types system,
-                          DateStyle style, unsigned int precision) {
+void FITSDateUtil::toFITS(std::string &date, std::string &timesys, const MVTime &time,
+                          MEpoch::Types system, DateStyle style, unsigned int precision) {
   date = "invalid";
   timesys = "invalid";
 

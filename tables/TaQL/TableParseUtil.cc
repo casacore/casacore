@@ -79,7 +79,8 @@ Table getTable(int tabnr, const std::string& name, const Table& ftab,
   Vector<std::string> subs = stringToVector(name, std::regex("::"));
   // No part, except first one, can be empty (unless :: is given).
   if (name != "::") {
-    if (subs.size() == 0 || (subs.size() > 1 && anyEQ(subs(Slice(1, subs.size() - 1)), std::string()))) {
+    if (subs.size() == 0 ||
+        (subs.size() > 1 && anyEQ(subs(Slice(1, subs.size() - 1)), std::string()))) {
       throw TableInvExpr("'" + name + "' is an invalid table name specification");
     }
   }

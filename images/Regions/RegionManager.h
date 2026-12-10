@@ -74,14 +74,15 @@ class RegionManager {
   static Record* box(const Vector<double>& blc, const Vector<double>& trc, const Vector<int>& shape,
                      const std::string& comment = "");
   Record* wbox(const Vector<Quantity>& blc, const Vector<Quantity>& trc,
-               const Vector<int>& pixelaxes, const CoordinateSystem& csys, const std::string& absrel,
-               const std::string& comment);
-  Record* wbox(const Vector<std::string>& blc, const Vector<std::string>& trc, const Vector<int>& pixelaxes,
-               const CoordinateSystem& csys, const std::string& absrel, const std::string& comment);
+               const Vector<int>& pixelaxes, const CoordinateSystem& csys,
+               const std::string& absrel, const std::string& comment);
+  Record* wbox(const Vector<std::string>& blc, const Vector<std::string>& trc,
+               const Vector<int>& pixelaxes, const CoordinateSystem& csys,
+               const std::string& absrel, const std::string& comment);
   Record* wbox(const Vector<Quantity>& blc, const Vector<Quantity>& trc,
                const Vector<int>& pixelaxes, const std::string& absrel, const std::string& comment);
-  Record* wbox(const Vector<std::string>& blc, const Vector<std::string>& trc, const Vector<int>& pixelaxes,
-               const std::string& absrel, const std::string& comment);
+  Record* wbox(const Vector<std::string>& blc, const Vector<std::string>& trc,
+               const Vector<int>& pixelaxes, const std::string& absrel, const std::string& comment);
   ImageRegion* wbox(const Vector<Quantity>& blc, const Vector<Quantity>& trc,
                     const Vector<int>& pixelaxes, const CoordinateSystem& csys,
                     const std::string& absrel = "abs");
@@ -176,11 +177,11 @@ class RegionManager {
                              const Record& regionRecord);
 
   // save region into a table (image, blank table or any other such)
-  std::string imageRegionToTable(const std::string& tabName, const ImageRegion& imreg, const std::string& regName,
-                            bool asmask = false);
+  std::string imageRegionToTable(const std::string& tabName, const ImageRegion& imreg,
+                                 const std::string& regName, bool asmask = false);
 
   std::string recordToTable(const std::string& tabName, const RecordInterface& rec,
-                       const std::string& regName = "", bool asmask = false);
+                            const std::string& regName = "", bool asmask = false);
   // recover region from table
   Record* tableToRecord(const std::string& tabName, const std::string& regname);
 

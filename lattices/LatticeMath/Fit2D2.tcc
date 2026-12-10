@@ -249,7 +249,7 @@ Fit2D::ErrorTypes Fit2D::fit(const Array<T>& data, const Array<T>& sigma) {
   Vector<double> weights;
   Array<bool> mask;
   if (!selectData(pos, values, weights, data, mask, sigma)) {
-    itsErrorMessage = std::string("There were no selected data points");
+    itsErrorMessage = "There were no selected data points";
     return Fit2D::NOGOOD;
   }
   //
@@ -284,7 +284,7 @@ Fit2D::ErrorTypes Fit2D::fit(const Array<T>& data, const Array<bool>& mask, cons
   Vector<double> values;
   Vector<double> weights;
   if (!selectData(pos, values, weights, data, mask, sigma)) {
-    itsErrorMessage = std::string("There were no selected data points");
+    itsErrorMessage = "There were no selected data points";
     return Fit2D::NOGOOD;
   }
 

@@ -165,46 +165,46 @@ std::string ImageInfo::imageType(ImageInfo::ImageTypes type) {
   std::string typeOut;
   switch (type) {
     case ImageInfo::Undefined:
-      typeOut = std::string("Undefined");
+      typeOut = "Undefined";
       break;
     case ImageInfo::Intensity:
-      typeOut = std::string("Intensity");
+      typeOut = "Intensity";
       break;
     case ImageInfo::Beam:
-      typeOut = std::string("Beam");
+      typeOut = "Beam";
       break;
     case ImageInfo::ColumnDensity:
-      typeOut = std::string("Column Density");
+      typeOut = "Column Density";
       break;
     case ImageInfo::DepolarizationRatio:
-      typeOut = std::string("Depolarization Ratio");
+      typeOut = "Depolarization Ratio";
       break;
     case ImageInfo::KineticTemperature:
-      typeOut = std::string("Kinetic Temperature");
+      typeOut = "Kinetic Temperature";
       break;
     case ImageInfo::MagneticField:
-      typeOut = std::string("Magnetic Field");
+      typeOut = "Magnetic Field";
       break;
     case ImageInfo::OpticalDepth:
-      typeOut = std::string("Optical Depth");
+      typeOut = "Optical Depth";
       break;
     case ImageInfo::RotationMeasure:
-      typeOut = std::string("Rotation Measure");
+      typeOut = "Rotation Measure";
       break;
     case ImageInfo::RotationalTemperature:
-      typeOut = std::string("Rotational Temperature");
+      typeOut = "Rotational Temperature";
       break;
     case ImageInfo::SpectralIndex:
-      typeOut = std::string("Spectral Index");
+      typeOut = "Spectral Index";
       break;
     case ImageInfo::Velocity:
-      typeOut = std::string("Velocity");
+      typeOut = "Velocity";
       break;
     case ImageInfo::VelocityDispersion:
-      typeOut = std::string("Velocity Dispersion");
+      typeOut = "Velocity Dispersion";
       break;
     default:
-      typeOut = std::string("Undefined");
+      typeOut = "Undefined";
       break;
   }
   return typeOut;
@@ -447,40 +447,40 @@ ImageInfo::ImageTypes ImageInfo::MiriadImageType(const std::string& type) {
   // some of them  (see below) are dealt with in Casacore by
   // the Stokes axis.
   std::string typeUp = upcase(type);
-  if (typeUp == std::string("INTENSITY")) {
+  if (typeUp == "INTENSITY") {
     return ImageInfo::Intensity;
   }
-  if (typeUp == std::string("BEAM")) {
+  if (typeUp == "BEAM") {
     return ImageInfo::Beam;
   }
-  if (typeUp == std::string("COLUMN_DENSITY")) {
+  if (typeUp == "COLUMN_DENSITY") {
     return ImageInfo::ColumnDensity;
   }
-  if (typeUp == std::string("DEPOLARIZATION_RATIO")) {
+  if (typeUp == "DEPOLARIZATION_RATIO") {
     return ImageInfo::DepolarizationRatio;
   }
-  if (typeUp == std::string("KINETIC_TEMPERATURE")) {
+  if (typeUp == "KINETIC_TEMPERATURE") {
     return ImageInfo::KineticTemperature;
   }
-  if (typeUp == std::string("MAGNETIC_FIELD")) {
+  if (typeUp == "MAGNETIC_FIELD") {
     return ImageInfo::MagneticField;
   }
-  if (typeUp == std::string("OPTICAL_DEPTH")) {
+  if (typeUp == "OPTICAL_DEPTH") {
     return ImageInfo::OpticalDepth;
   }
-  if (typeUp == std::string("ROTATION_MEASURE")) {
+  if (typeUp == "ROTATION_MEASURE") {
     return ImageInfo::RotationMeasure;
   }
-  if (typeUp == std::string("ROTATIONAL_TEMPERATURE")) {
+  if (typeUp == "ROTATIONAL_TEMPERATURE") {
     return ImageInfo::RotationalTemperature;
   }
-  if (typeUp == std::string("SPECTRAL_INDEX")) {
+  if (typeUp == "SPECTRAL_INDEX") {
     return ImageInfo::SpectralIndex;
   }
-  if (typeUp == std::string("VELOCITY")) {
+  if (typeUp == "VELOCITY") {
     return ImageInfo::Velocity;
   }
-  if (typeUp == std::string("VELOCITY_DISPERSION")) {
+  if (typeUp == "VELOCITY_DISPERSION") {
     return ImageInfo::VelocityDispersion;
   }
   return ImageInfo::Undefined;

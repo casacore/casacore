@@ -300,7 +300,8 @@ class DummyVirtualEngine : public VirtualColumnEngine {
   // # Usually you do not need to implement them.
 
   // Create the column object for the scalar column in this engine.
-  DataManagerColumn* makeScalarColumn(const std::string& columnName, int dataType, const std::string&);
+  DataManagerColumn* makeScalarColumn(const std::string& columnName, int dataType,
+                                      const std::string&);
 
   // Create the column object for the indirect array column in this engine.
   DataManagerColumn* makeIndArrColumn(const std::string& columnName, int dataType,

@@ -33,7 +33,6 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/Slicer.h>
 #include <casacore/casa/Utilities/ValTypeId.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableError.h>
 
 #include <string>

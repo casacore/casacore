@@ -90,7 +90,7 @@ bool readQuantity(Quantity &res, const std::string &in) {
   ///		      in[0] == 'Y')) {
   if (!in.empty() && !std::regex_search(in, ex2) && !std::regex_search(in, ex3) &&
       !std::regex_search(in, ex)) {
-    tmp = MUString(std::string("0.0") + in);  // Pointed non-const String
+    tmp = MUString("0.0" + in);  // Pointed non-const String
   }
   return readQuantity(res, tmp);
 }

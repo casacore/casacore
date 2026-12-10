@@ -296,22 +296,22 @@ void checktab(const std::string& prefix) {
       AlwaysAssertExit(str1(i) == s1);
       AlwaysAssertExit(str2(i) == s2);
       AlwaysAssertExit(allEQ(stra1(i), std::string("a1_") + filledArray + std::string(buf)));
-      AlwaysAssertExit(allEQ(
-          stra1.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
-          (std::string("a1_") + filledArray + std::string(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(stra1.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
+                             (std::string("a1_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
       AlwaysAssertExit(allEQ(stra2(i), std::string("a2_") + filledArray + std::string(buf)));
-      AlwaysAssertExit(allEQ(
-          stra2.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
-          (std::string("a2_") + filledArray + std::string(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(stra2.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
+                             (std::string("a2_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
       AlwaysAssertExit(allEQ(stra3(i), std::string("a3_") + filledArray + std::string(buf)));
-      AlwaysAssertExit(allEQ(
-          stra3.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
-          (std::string("a3_") + filledArray + std::string(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(stra3.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
+                             (std::string("a3_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
       if (i % 2 == 0) {
         AlwaysAssertExit(allEQ(stra4(i), std::string("a4_") + filledArray + std::string(buf)));
-        AlwaysAssertExit(allEQ(
-            stra4.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
-            (std::string("a4_") + filledArray + std::string(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
+        AlwaysAssertExit(allEQ(stra4.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
+                               (std::string("a4_") + filledArray + std::string(buf))(
+                                   IPosition(2, 1, 0), IPosition(2, 1, 1))));
       } else {
         AlwaysAssertExit(allEQ(stra4(i), emptyArray));
         AlwaysAssertExit(allEQ(stra4.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
@@ -434,13 +434,13 @@ void checktab(const std::string& prefix) {
     arrdc = RealToComplex(arrd);
     arrb = (fmod(arrf, float(4)) == float(0));
     Array<std::string> arr1 = stra1.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
-                             .reform(IPosition(2, 1, 2 * nrrow));
+                                  .reform(IPosition(2, 1, 2 * nrrow));
     Array<std::string> arr2 = stra2.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
-                             .reform(IPosition(2, 1, 2 * nrrow));
+                                  .reform(IPosition(2, 1, 2 * nrrow));
     Array<std::string> arr3 = stra3.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
-                             .reform(IPosition(2, 1, 2 * nrrow));
+                                  .reform(IPosition(2, 1, 2 * nrrow));
     Array<std::string> arr4 = stra4.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
-                             .reform(IPosition(2, 1, 2 * nrrow));
+                                  .reform(IPosition(2, 1, 2 * nrrow));
     Array<bool> barr1 = ba1.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
                             .reform(IPosition(2, 1, 2 * nrrow));
     Array<bool> barr2 = ba2.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
@@ -466,19 +466,19 @@ void checktab(const std::string& prefix) {
       if (s2.length() > 20) {
         s2 = prefix + "str2_";
       }
-      AlwaysAssertExit(allEQ(
-          arr1(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
-          (std::string("a1_") + filledArray + std::string(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
-      AlwaysAssertExit(allEQ(
-          arr2(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
-          (std::string("a2_") + filledArray + std::string(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
-      AlwaysAssertExit(allEQ(
-          arr3(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
-          (std::string("a3_") + filledArray + std::string(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(arr1(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
+                             (std::string("a1_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(arr2(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
+                             (std::string("a2_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(arr3(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
+                             (std::string("a3_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
       if (i % 2 == 0) {
-        AlwaysAssertExit(allEQ(
-            arr4(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
-            (std::string("a4_") + filledArray + std::string(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
+        AlwaysAssertExit(allEQ(arr4(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
+                               (std::string("a4_") + filledArray + std::string(buf))(
+                                   IPosition(2, 1, 0), IPosition(2, 1, 1))));
       } else {
         AlwaysAssertExit(allEQ(arr4(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
                                emptyArray(IPosition(2, 1, 0), IPosition(2, 1, 1))));

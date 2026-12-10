@@ -73,7 +73,7 @@
   funcName<double>(tab, prefix + "d", DoubleArrays);          \
   funcName<Complex>(tab, prefix + "cx", ComplexArrays);       \
   funcName<DComplex>(tab, prefix + "dcx", DComplexArrays);    \
-  funcName<std::string>(tab, prefix + "sf", FStringArrays);        \
+  funcName<std::string>(tab, prefix + "sf", FStringArrays);   \
   funcName<std::string>(tab, prefix + "sv", VStringArrays);
 
 #define updateTable(funcName)                        \
@@ -82,7 +82,7 @@
     if (!keepTable) {                                \
       tab = Table("tStMan_tmp.data", Table::Update); \
     }                                                \
-    ExecFunc(funcName, tab, std::string());               \
+    ExecFunc(funcName, tab, std::string());          \
   }                                                  \
   checktab(table);
 
@@ -123,7 +123,7 @@ template <>
 Array<std::string> makeArray(const IPosition& shape, std::string value, std::string) {
   Array<std::string> arr(shape);
   for (unsigned int i = 0; i < arr.size(); ++i) {
-    arr.data()[i] = value + std::string(std::to_string(i));
+    arr.data()[i] = value + std::to_string(i);
   }
   return arr;
 }
@@ -173,7 +173,8 @@ void createArrays(unsigned int nrow) {
 // Add 4 columns for the given data type to the table description.
 // These are: Scalar, Direct Array, Indirect FixedShape Array, Indirect Array.
 template <typename T>
-void addColDesc(TableDesc& td, const std::string& name, bool addVirtual, unsigned int maxLength = 0) {
+void addColDesc(TableDesc& td, const std::string& name, bool addVirtual,
+                unsigned int maxLength = 0) {
   // Give the scalars the group name 'scalar'.
   ScalarColumnDesc<T> s1(name + "s1", std::string(), std::string(), "scalar");
   if (maxLength > 0) s1.setMaxLength(maxLength);
@@ -199,8 +200,8 @@ void addColDesc(TableDesc& td, const std::string& name, bool addVirtual, unsigne
 // For TiledStMan arrays are always defined.
 // Optionally check the value (used for strings).
 template <typename T>
-void checkDefined(Table& tab, const std::string& name, bool tiled, const IPosition& shape = IPosition(),
-                  bool checkValue = false) {
+void checkDefined(Table& tab, const std::string& name, bool tiled,
+                  const IPosition& shape = IPosition(), bool checkValue = false) {
   ScalarColumn<T> s1(tab, name + "s1");
   ArrayColumn<T> a1(tab, name + "a1");
   ArrayColumn<T> a2(tab, name + "a2");

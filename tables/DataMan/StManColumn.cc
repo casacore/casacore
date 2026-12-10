@@ -176,7 +176,9 @@ void StManColumn::putDComplexV(unsigned int, const DComplex*) { throwInvalidOp("
 
 void StManColumn::getString(rownr_t rownr, std::string* dataPtr) { getStringV(rownr, dataPtr); }
 
-void StManColumn::putString(rownr_t rownr, const std::string* dataPtr) { putStringV(rownr, dataPtr); }
+void StManColumn::putString(rownr_t rownr, const std::string* dataPtr) {
+  putStringV(rownr, dataPtr);
+}
 
 void StManColumn::getStringV(unsigned int, std::string*) { throwInvalidOp("getStringV"); }
 
@@ -963,7 +965,9 @@ STMANCOLUMN_GETPUT(double, doubleV)
 STMANCOLUMN_GETPUT(Complex, ComplexV)
 STMANCOLUMN_GETPUT(DComplex, DComplexV)
 
-void StManColumn::getScalarColumnStringV(Vector<std::string>* dataPtr) { getScalarColumnBase(*dataPtr); }
+void StManColumn::getScalarColumnStringV(Vector<std::string>* dataPtr) {
+  getScalarColumnBase(*dataPtr);
+}
 void StManColumn::putScalarColumnStringV(const Vector<std::string>* dataPtr) {
   putScalarColumnBase(*dataPtr);
 }
@@ -973,7 +977,8 @@ void StManColumn::getArrayStringV(unsigned int, Array<std::string>*) {
 void StManColumn::putArrayStringV(unsigned int, const Array<std::string>*) {
   throwInvalidOp("putArrayStringV");
 }
-void StManColumn::getSliceStringV(unsigned int rownr, const Slicer& slicer, Array<std::string>* arr) {
+void StManColumn::getSliceStringV(unsigned int rownr, const Slicer& slicer,
+                                  Array<std::string>* arr) {
   getSliceBase(rownr, slicer, *arr);
 }
 void StManColumn::putSliceStringV(unsigned int rownr, const Slicer& slicer,
@@ -991,13 +996,15 @@ void StManColumn::putColumnSliceStringV(const Slicer& slicer, const Array<std::s
 void StManColumn::getScalarColumnCellsStringV(const RefRows& rownrs, Vector<std::string>* values) {
   getScalarColumnCellsBase(rownrs, *values);
 }
-void StManColumn::putScalarColumnCellsStringV(const RefRows& rownrs, const Vector<std::string>* values) {
+void StManColumn::putScalarColumnCellsStringV(const RefRows& rownrs,
+                                              const Vector<std::string>* values) {
   putScalarColumnCellsBase(rownrs, *values);
 }
 void StManColumn::getArrayColumnCellsStringV(const RefRows& rownrs, Array<std::string>* values) {
   getArrayColumnCellsBase(rownrs, *values);
 }
-void StManColumn::putArrayColumnCellsStringV(const RefRows& rownrs, const Array<std::string>* values) {
+void StManColumn::putArrayColumnCellsStringV(const RefRows& rownrs,
+                                             const Array<std::string>* values) {
   putArrayColumnCellsBase(rownrs, *values);
 }
 void StManColumn::getColumnSliceCellsStringV(const RefRows& rownrs, const Slicer& ns,

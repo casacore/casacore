@@ -457,8 +457,9 @@ void NewMSSimulator::initAnt(const std::string& telescope, const Vector<double>&
 //		    coordsystem_p, mRefLocation_p)) {
 bool NewMSSimulator::getAnt(std::string& telescope, int& nAnt, Matrix<double>* antXYZ,
                             Vector<double>& antDiam, Vector<double>& /*offset*/,
-                            Vector<std::string>& mount, Vector<std::string>& name, Vector<std::string>& padname,
-                            std::string& coordsystem, MPosition& mRefLocation) {
+                            Vector<std::string>& mount, Vector<std::string>& name,
+                            Vector<std::string>& padname, std::string& coordsystem,
+                            MPosition& mRefLocation) {
   // return already set config info
   LogIO os(LogOrigin("NewMSSimulator", "getAnt()", WHERE));
 
@@ -789,8 +790,8 @@ void NewMSSimulator::initFeeds(const std::string& mode) {
 }
 
 // NOTE:  initAnt and initSpWindows must be called before this one!
-void NewMSSimulator::initFeeds(const std::string& mode, const Vector<double>& x, const Vector<double>& y,
-                               const Vector<std::string>& pol) {
+void NewMSSimulator::initFeeds(const std::string& mode, const Vector<double>& x,
+                               const Vector<double>& y, const Vector<std::string>& pol) {
   LogIO os(LogOrigin("MSsimulator", "initFeeds()", WHERE));
 
   MSColumns msc(*ms_p);
@@ -995,8 +996,8 @@ void NewMSSimulator::observe(const std::string& sourceName, const std::string& s
 }
 
 // new interface:
-void NewMSSimulator::observe(const Vector<std::string>& sourceNames, const std::string& spWindowName,
-                             const Vector<Quantity>& qStartTimes,
+void NewMSSimulator::observe(const Vector<std::string>& sourceNames,
+                             const std::string& spWindowName, const Vector<Quantity>& qStartTimes,
                              const Vector<Quantity>& qStopTimes,
                              const Vector<MDirection>& directions, const bool add_observation,
                              const bool state_sig, const bool state_ref, const double& state_cal,

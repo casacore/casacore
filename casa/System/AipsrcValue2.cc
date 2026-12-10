@@ -41,7 +41,8 @@ template class AipsrcValue<double>;
 template class AipsrcValue<std::string>;
 
 template <>
-bool AipsrcValue<std::string>::find(std::string &value, const std::string &keyword, const Unit &, const Unit &) {
+bool AipsrcValue<std::string>::find(std::string &value, const std::string &keyword, const Unit &,
+                                    const Unit &) {
   std::string res;
   bool x = Aipsrc::find(res, keyword, 0);
   value = res;

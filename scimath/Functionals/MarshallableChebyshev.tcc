@@ -36,8 +36,8 @@
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
-const std::string MarshallableChebyshev<T>::modenames[] = {"default", "zeroth", "extrapolate", "cyclic",
-                                                      "edge"};
+const std::string MarshallableChebyshev<T>::modenames[] = {"default", "zeroth", "extrapolate",
+                                                           "cyclic", "edge"};
 
 template <class T>
 const std::string MarshallableChebyshev<T>::FUNCTYPE("chebyshev");

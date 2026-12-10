@@ -361,29 +361,29 @@ Random::~Random() {}
 std::string Random::asString(Random::Types type) {
   switch (type) {
     case BINOMIAL:
-      return std::string("BINOMIAL");
+      return "BINOMIAL";
     case DISCRETEUNIFORM:
-      return std::string("DISCRETEUNIFORM");
+      return "DISCRETEUNIFORM";
     case ERLANG:
-      return std::string("ERLANG");
+      return "ERLANG";
     case GEOMETRIC:
-      return std::string("GEOMETRIC");
+      return "GEOMETRIC";
     case HYPERGEOMETRIC:
-      return std::string("HYPERGEOMETRIC");
+      return "HYPERGEOMETRIC";
     case NORMAL:
-      return std::string("NORMAL");
+      return "NORMAL";
     case LOGNORMAL:
-      return std::string("LOGNORMAL");
+      return "LOGNORMAL";
     case NEGATIVEEXPONENTIAL:
-      return std::string("NEGATIVEEXPONENTIAL");
+      return "NEGATIVEEXPONENTIAL";
     case POISSON:
-      return std::string("POISSON");
+      return "POISSON";
     case UNIFORM:
-      return std::string("UNIFORM");
+      return "UNIFORM";
     case WEIBULL:
-      return std::string("WEIBULL");
+      return "WEIBULL";
     case UNKNOWN:
-      return std::string("UNKNOWN");
+      return "UNKNOWN";
     case NUMBER_TYPES:
       throw(AipsError("NUMBER_TYPES has no string equivalent"));
     default:

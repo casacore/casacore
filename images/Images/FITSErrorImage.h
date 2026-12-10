@@ -30,7 +30,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/images/Images/FITSImage.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -87,8 +86,8 @@ class FITSErrorImage : public FITSImage {
   };
 
   // Construct a FITSImage from the disk FITS file name  and extension and apply mask.
-  explicit FITSErrorImage(const std::string& name, unsigned int whichRep = 0, unsigned int whichHDU = 0,
-                          FITSErrorImage::ErrorType errtype = MSE);
+  explicit FITSErrorImage(const std::string& name, unsigned int whichRep = 0,
+                          unsigned int whichHDU = 0, FITSErrorImage::ErrorType errtype = MSE);
 
   // Construct a FITSImage from the disk FITS file name and extension and apply mask or not.
   FITSErrorImage(const std::string& name, const MaskSpecifier& mask, unsigned int whichRep = 0,

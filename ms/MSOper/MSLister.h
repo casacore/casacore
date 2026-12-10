@@ -31,7 +31,6 @@
 
 #include <string>
 // #include <casacore/casa/Logging/LogSink.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/ms/MSSel/MSSelector.h>
@@ -162,21 +161,25 @@ class MSLister {
 
   // List the visibilities, with optional data selection and output
   // specification.
-  void list(const std::string& options = "", const std::string& datacolumn = "", const std::string& field = "",
-            const std::string& spw = "", const std::string& antenna = "", const std::string& timerange = "",
-            const std::string& correlation = "", const std::string& scan = "", const std::string& feed = "",
-            const std::string& array = "", const std::string& observation = "", const std::string& uvrange = "",
-            const std::string& average = "", const bool showflags = false, const std::string& msSelect = "",
-            const long pagerows = 50, const std::string& listfile = "");
+  void list(const std::string& options = "", const std::string& datacolumn = "",
+            const std::string& field = "", const std::string& spw = "",
+            const std::string& antenna = "", const std::string& timerange = "",
+            const std::string& correlation = "", const std::string& scan = "",
+            const std::string& feed = "", const std::string& array = "",
+            const std::string& observation = "", const std::string& uvrange = "",
+            const std::string& average = "", const bool showflags = false,
+            const std::string& msSelect = "", const long pagerows = 50,
+            const std::string& listfile = "");
 
   // Set uv-data selection via MSSelection
-  void selectvis(const std::string& timerange = "", const std::string& spw = "", const std::string& scan = "",
-                 const std::string& field = "", const std::string& baseline = "", const std::string& uvrange = "",
+  void selectvis(const std::string& timerange = "", const std::string& spw = "",
+                 const std::string& scan = "", const std::string& field = "",
+                 const std::string& baseline = "", const std::string& uvrange = "",
                  const std::string& chanmode = "none", const int& nchan = 1, const int& start = 0,
                  const int& step = 1, const MRadialVelocity& mStart = MRadialVelocity(),
-                 const MRadialVelocity& mStep = MRadialVelocity(), const std::string& correlation = "",
-                 const std::string& array = "", const std::string& observation = "",
-                 const std::string& msSelect = "");
+                 const MRadialVelocity& mStep = MRadialVelocity(),
+                 const std::string& correlation = "", const std::string& array = "",
+                 const std::string& observation = "", const std::string& msSelect = "");
 
  private:
   // Initialise the listing.  initList() does things that need to be done

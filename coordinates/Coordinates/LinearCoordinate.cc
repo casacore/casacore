@@ -57,8 +57,8 @@ LinearCoordinate::LinearCoordinate(unsigned int naxis) : Coordinate() {
     refPix[i] = 0.0;
     incr[i] = 1.0;
     pc(i, i) = 1.0;
-    units[i] = std::string("");
-    names[i] = std::string("");
+    units[i] = "";
+    names[i] = "";
   }
   //
   makeWCS(wcs_p, naxis, refPix, refVal, incr, pc, units, names);
@@ -66,9 +66,10 @@ LinearCoordinate::LinearCoordinate(unsigned int naxis) : Coordinate() {
   setDefaultWorldMixRanges();
 }
 
-LinearCoordinate::LinearCoordinate(const Vector<std::string>& names, const Vector<std::string>& units,
-                                   const Vector<double>& refVal, const Vector<double>& inc,
-                                   const Matrix<double>& pc, const Vector<double>& refPix)
+LinearCoordinate::LinearCoordinate(const Vector<std::string>& names,
+                                   const Vector<std::string>& units, const Vector<double>& refVal,
+                                   const Vector<double>& inc, const Matrix<double>& pc,
+                                   const Vector<double>& refPix)
     : Coordinate() {
   unsigned int naxis = names.nelements();
   makeWCS(wcs_p, naxis, refPix, refVal, inc, pc, units, names);
@@ -156,7 +157,7 @@ LinearCoordinate::~LinearCoordinate() {
 
 Coordinate::Type LinearCoordinate::type() const { return Coordinate::LINEAR; }
 
-std::string LinearCoordinate::showType() const { return std::string("Linear"); }
+std::string LinearCoordinate::showType() const { return "Linear"; }
 
 unsigned int LinearCoordinate::nPixelAxes() const { return wcs_p.naxis; }
 

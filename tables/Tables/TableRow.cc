@@ -669,7 +669,8 @@ void ROTableRow::putField(rownr_t rownr, const TableRecord& record, int whichCol
       PutFieldArray<DComplex>(rownr, record, whichColumn, whichField);
       break;
     case TpString:
-      (*(ScalarColumn<std::string>*)(itsColumns[whichColumn])).put(rownr, record.asString(whichField));
+      (*(ScalarColumn<std::string>*)(itsColumns[whichColumn]))
+          .put(rownr, record.asString(whichField));
       break;
     case TpArrayString:
       PutFieldArray<std::string>(rownr, record, whichColumn, whichField);

@@ -310,7 +310,7 @@ bool MVAngle::unitString(UnitVal &uv, std::string &us, MUString &in) {
 
 bool MVAngle::handleReadError(MUString &in, bool throwExcp) {
   if (throwExcp) {
-    throw AipsError("Invalid date/time '" + std::string(in.get(0)) + "', invalid char about pos " +
+    throw AipsError("Invalid date/time '" + in.get(0) + "', invalid char about pos " +
                     std::to_string(in.getPtr()));
   }
   in.pop();
@@ -407,7 +407,9 @@ bool MVAngle::read(Quantity &res, MUString &in, bool chk, bool throwExcp) {
   return true;
 }
 
-bool MVAngle::read(Quantity &res, const std::string &in, bool chk) { return read(res, in, chk, false); }
+bool MVAngle::read(Quantity &res, const std::string &in, bool chk) {
+  return read(res, in, chk, false);
+}
 bool MVAngle::read(Quantity &res, const std::string &in, bool chk, bool throwExcp) {
   MUString tmp(in);  // Pointed non-const String
   if (!MVAngle::read(res, tmp, chk, throwExcp)) {

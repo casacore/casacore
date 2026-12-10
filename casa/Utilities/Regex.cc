@@ -26,7 +26,8 @@
 // Regex class implementation
 
 #include <casacore/casa/Utilities/Regex.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
+#include <cctype>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/stdexcept.h>
 #include <casacore/casa/iostream.h>
@@ -60,7 +61,8 @@ void Regex::operator=(const std::string& str) {
   itsStr = str;
 }
 
-std::string::size_type Regex::match(const char* s, std::string::size_type len, std::string::size_type pos) const {
+std::string::size_type Regex::match(const char* s, std::string::size_type len,
+                                    std::string::size_type pos) const {
   int ps = static_cast<int>(pos);
   if (ps < 0) {
     ps += len;
@@ -89,7 +91,7 @@ bool Regex::fullMatch(const char* s, std::string::size_type len) const {
 }
 
 std::string::size_type Regex::search(const char* s, std::string::size_type len, int& matchlen,
-                                int pos) const {
+                                     int pos) const {
   // Searching from the end means trying to match from the end on.
   if (pos < 0) {
     return searchBack(s, len, matchlen, -pos);
@@ -105,7 +107,7 @@ std::string::size_type Regex::search(const char* s, std::string::size_type len, 
 }
 
 std::string::size_type Regex::searchBack(const char* s, std::string::size_type len, int& matchlen,
-                                    unsigned int pos) const {
+                                         unsigned int pos) const {
   if (pos >= len) {
     return std::string::npos;
   }
@@ -121,7 +123,7 @@ std::string::size_type Regex::searchBack(const char* s, std::string::size_type l
 }
 
 std::string::size_type Regex::find(const char* s, std::string::size_type len, int& matchlen,
-                              std::string::size_type pos) const {
+                                   std::string::size_type pos) const {
   int xpos = pos;
   if (xpos < 0) return std::string::npos;
   return search(s, len, matchlen, xpos);

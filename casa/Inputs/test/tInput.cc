@@ -99,7 +99,7 @@ int main(int argc, const char* argv[]) {
 
     // Get the String value of the parameter (or "" if unknown key).
     // If the program is in prompt mode, ask the user for the value.
-    AlwaysAssertExit(std::string("three") == prgInput.getString("three"));
+    AlwaysAssertExit("three" == prgInput.getString("three"));
 
     // Get the boolean value of the parameter (or FALSE if unknown key).
     // If the program is in prompt mode, ask the user for the value.

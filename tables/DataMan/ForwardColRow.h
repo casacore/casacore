@@ -85,7 +85,8 @@ class ForwardColumnIndexedRow : public ForwardColumn {
  public:
   // Construct it for the given column.
   ForwardColumnIndexedRow(ForwardColumnIndexedRowEngine* enginePtr, const std::string& columnName,
-                          int dataType, const std::string& dataTypeId, const Table& referencedTable);
+                          int dataType, const std::string& dataTypeId,
+                          const Table& referencedTable);
 
   // Destructor is mandatory.
   ~ForwardColumnIndexedRow();

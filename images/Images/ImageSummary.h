@@ -199,7 +199,7 @@ class ImageSummary {
   // can specify what velocity definition you want with <src>velocityType</src>
   // If postLocally is true, the formatted strings are returned in the return value
   Vector<std::string> list(LogIO& os, const MDoppler::Types velocityType = MDoppler::RADIO,
-                      bool postLocally = false, const bool verbose = false);
+                           bool postLocally = false, const bool verbose = false);
 
   // Set a new image
   bool setNewImage(const ImageInterface<T>& image);

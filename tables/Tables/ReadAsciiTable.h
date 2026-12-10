@@ -28,7 +28,6 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/tables/Tables/Table.h>
 
@@ -210,18 +209,19 @@ class TableColumn;
 // first and last line to read from the file. firstLine <= 0 is the
 // same as 1. lastLine <= 0 means until end-of-file.
 // Note that lines matching the comment marker are also counted.
-std::string readAsciiTable(const std::string& filein, const std::string& tableDescName, const std::string& tableName,
-                      bool autoHeader = false, char separator = ' ',
-                      const std::string& commentMarkerRegex = "", int firstLine = 1, int lastLine = -1,
-                      const IPosition& autoShape = IPosition());
+std::string readAsciiTable(const std::string& filein, const std::string& tableDescName,
+                           const std::string& tableName, bool autoHeader = false,
+                           char separator = ' ', const std::string& commentMarkerRegex = "",
+                           int firstLine = 1, int lastLine = -1,
+                           const IPosition& autoShape = IPosition());
 
 // This form gets the header info in the given vectors.
 // Each element in the dataTypes vector has to be of the form as would
 // be given in a header line.
-std::string readAsciiTable(const std::string& filein, const std::string& tableproto, const std::string& tablename,
-                      const Vector<std::string>& columnNames, const Vector<std::string>& dataTypes,
-                      char separator, const std::string& commentMarkerRegex, int firstLine,
-                      int lastLine);
+std::string readAsciiTable(const std::string& filein, const std::string& tableproto,
+                           const std::string& tablename, const Vector<std::string>& columnNames,
+                           const Vector<std::string>& dataTypes, char separator,
+                           const std::string& commentMarkerRegex, int firstLine, int lastLine);
 
 // This form reads TWO Ascii files. The first file may contain
 // keywords and their values as well as the two lines described above for
@@ -247,35 +247,41 @@ std::string readAsciiTable(const std::string& filein, const std::string& tablepr
 // same as 1. lastLine <= 0 means until end-of-file.
 // Note that lines matching the comment marker are also counted.
 // <group>
-std::string readAsciiTable(const std::string& headerFile, const std::string& dataFile, const std::string& tableDescName,
-                      const std::string& tablename, char separator = ' ',
-                      const std::string& commentMarkerRegex = "", int firstLine = 1, int lastLine = -1);
+std::string readAsciiTable(const std::string& headerFile, const std::string& dataFile,
+                           const std::string& tableDescName, const std::string& tablename,
+                           char separator = ' ', const std::string& commentMarkerRegex = "",
+                           int firstLine = 1, int lastLine = -1);
 // # Note that this char* version is needed, because of the first version
 // # Taking a Bool as the 4th argument.
-std::string readAsciiTable(const std::string& headerFile, const std::string& dataFile, const std::string& tableDescName,
-                      const char* tablename, char separator = ' ',
-                      const std::string& commentMarkerRegex = "", int firstLine = 1, int lastLine = -1);
+std::string readAsciiTable(const std::string& headerFile, const std::string& dataFile,
+                           const std::string& tableDescName, const char* tablename,
+                           char separator = ' ', const std::string& commentMarkerRegex = "",
+                           int firstLine = 1, int lastLine = -1);
 // </group>
 
 // Similar versions as above, but returning a Table object.
 // The format string is returned in the first argument.
 // The type of Table can be given (Plain or Memory).
 // <group>
-Table readAsciiTable(std::string& formatString, Table::TableType tableType, const std::string& filein,
-                     const std::string& tableDescName, const std::string& tableName, bool autoHeader = false,
-                     char separator = ' ', const std::string& commentMarkerRegex = "", int firstLine = 1,
+Table readAsciiTable(std::string& formatString, Table::TableType tableType,
+                     const std::string& filein, const std::string& tableDescName,
+                     const std::string& tableName, bool autoHeader = false, char separator = ' ',
+                     const std::string& commentMarkerRegex = "", int firstLine = 1,
                      int lastLine = -1, const IPosition& autoShape = IPosition());
-Table readAsciiTable(std::string& formatString, Table::TableType tableType, const std::string& filein,
-                     const std::string& tableproto, const std::string& tablename,
-                     const Vector<std::string>& columnNames, const Vector<std::string>& dataTypes,
-                     char separator, const std::string& commentMarkerRegex, int firstLine, int lastLine);
-Table readAsciiTable(std::string& formatString, Table::TableType tableType, const std::string& headerFile,
-                     const std::string& dataFile, const std::string& tableDescName, const std::string& tablename,
-                     char separator = ' ', const std::string& commentMarkerRegex = "", int firstLine = 1,
-                     int lastLine = -1);
-Table readAsciiTable(std::string& formatString, Table::TableType tableType, const std::string& headerFile,
-                     const std::string& dataFile, const std::string& tableDescName, const char* tablename,
-                     char separator = ' ', const std::string& commentMarkerRegex = "", int firstLine = 1,
+Table readAsciiTable(std::string& formatString, Table::TableType tableType,
+                     const std::string& filein, const std::string& tableproto,
+                     const std::string& tablename, const Vector<std::string>& columnNames,
+                     const Vector<std::string>& dataTypes, char separator,
+                     const std::string& commentMarkerRegex, int firstLine, int lastLine);
+Table readAsciiTable(std::string& formatString, Table::TableType tableType,
+                     const std::string& headerFile, const std::string& dataFile,
+                     const std::string& tableDescName, const std::string& tablename,
+                     char separator = ' ', const std::string& commentMarkerRegex = "",
+                     int firstLine = 1, int lastLine = -1);
+Table readAsciiTable(std::string& formatString, Table::TableType tableType,
+                     const std::string& headerFile, const std::string& dataFile,
+                     const std::string& tableDescName, const char* tablename, char separator = ' ',
+                     const std::string& commentMarkerRegex = "", int firstLine = 1,
                      int lastLine = -1);
 // </group>
 
@@ -296,13 +302,16 @@ Table readAsciiTable(std::string& formatString, Table::TableType tableType, cons
 class ReadAsciiTable {
  public:
   // Run the readAsciiTable.
-  static std::string run(const std::string& headerfile, const std::string& filein, const std::string& tableproto,
-                    const std::string& tablename, bool autoHeader, const IPosition& autoShape,
-                    const Vector<std::string>& columnNames, const Vector<std::string>& dataTypes,
-                    char separator, const std::string& commentMarkerRegex, int firstLine, int lastLine);
-  static Table runt(std::string& formatString, Table::TableType tableType, const std::string& headerfile,
-                    const std::string& filein, const std::string& tableproto, const std::string& tablename,
-                    bool autoHeader, const IPosition& autoShape, const Vector<std::string>& columnNames,
+  static std::string run(const std::string& headerfile, const std::string& filein,
+                         const std::string& tableproto, const std::string& tablename,
+                         bool autoHeader, const IPosition& autoShape,
+                         const Vector<std::string>& columnNames,
+                         const Vector<std::string>& dataTypes, char separator,
+                         const std::string& commentMarkerRegex, int firstLine, int lastLine);
+  static Table runt(std::string& formatString, Table::TableType tableType,
+                    const std::string& headerfile, const std::string& filein,
+                    const std::string& tableproto, const std::string& tablename, bool autoHeader,
+                    const IPosition& autoShape, const Vector<std::string>& columnNames,
                     const Vector<std::string>& dataTypes, char separator,
                     const std::string& commentMarkerRegex, int firstLine, int lastLine);
 
@@ -330,19 +339,20 @@ class ReadAsciiTable {
   };
 
   // Do the actual run.
-  static std::string doRun(const std::string& headerfile, const std::string& filein, const std::string& tableproto,
-                      const std::string& tablename, bool autoHeader, const IPosition& autoShape,
-                      const Vector<std::string>& columnNames, const Vector<std::string>& dataTypes,
-                      char separator, bool testComment, const Regex& commentMarker, int firstLine,
-                      int lastLine);
+  static std::string doRun(const std::string& headerfile, const std::string& filein,
+                           const std::string& tableproto, const std::string& tablename,
+                           bool autoHeader, const IPosition& autoShape,
+                           const Vector<std::string>& columnNames,
+                           const Vector<std::string>& dataTypes, char separator, bool testComment,
+                           const Regex& commentMarker, int firstLine, int lastLine);
 
   // Do the actual work of making and filling the table.
-  static Table makeTab(std::string& formatString, Table::TableType tableType, const std::string& headerfile,
-                       const std::string& filein, const std::string& tableproto, const std::string& tablename,
-                       bool autoHeader, const IPosition& autoShape,
-                       const Vector<std::string>& columnNames, const Vector<std::string>& dataTypes,
-                       char separator, bool testComment, const Regex& commentMarker, int firstLine,
-                       int lastLine);
+  static Table makeTab(std::string& formatString, Table::TableType tableType,
+                       const std::string& headerfile, const std::string& filein,
+                       const std::string& tableproto, const std::string& tablename, bool autoHeader,
+                       const IPosition& autoShape, const Vector<std::string>& columnNames,
+                       const Vector<std::string>& dataTypes, char separator, bool testComment,
+                       const Regex& commentMarker, int firstLine, int lastLine);
 
   // Get the next line. Skip lines to be ignored.
   // It returns false when no more lines are available.

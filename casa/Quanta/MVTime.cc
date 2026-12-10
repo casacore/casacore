@@ -33,7 +33,6 @@
 #include <casacore/casa/OS/Time.h>
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/BasicSL/Constants.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 
 #include <string>
@@ -124,7 +123,7 @@ const std::string &MVTime::dayName() const { return (dayName(weekday())); }
 
 const std::string &MVTime::monthName(unsigned int which) {
   static const std::string mon[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+                                      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
   return mon[which - 1];
 }
 
@@ -232,37 +231,37 @@ MVTime::Format MVTime::getFormat() { return MVTime::defaultFormat; }
 MVTime::formatTypes MVTime::giveMe(const std::string &in) {
   const int N_name = 32;
   static const std::string tab[N_name] = {"ANGLE",
-                                     "TIME",
-                                     "CLEAN",
-                                     "NO_D",
-                                     "NO_DM",
-                                     "YMD",
-                                     "DMY",
-                                     "MJD",
-                                     "DAY",
-                                     "NO_TIME",
-                                     "DIG2",
-                                     "FITS",
-                                     "LOCAL",
-                                     "USE_SPACE",
-                                     "ALPHA",
-                                     "USE_Z",
-                                     "ISO",
-                                     "BOOST",
-                                     "NO_H",
-                                     "NO_HM",
-                                     "ANGLE_CLEAN",
-                                     "ANGLE_NO_D",
-                                     "ANGLE_NO_DM",
-                                     "ANGLE_CLEAN_NO_D",
-                                     "ANGLE_CLEAN_NO_DM",
-                                     "TIME_CLEAN",
-                                     "TIME_NO_H",
-                                     "TIME_NO_HM",
-                                     "TIME_CLEAN_NO_H",
-                                     "TIME_CLEAN_NO_HM",
-                                     "YMD_ONLY",
-                                     "MOD_MASK"};
+                                          "TIME",
+                                          "CLEAN",
+                                          "NO_D",
+                                          "NO_DM",
+                                          "YMD",
+                                          "DMY",
+                                          "MJD",
+                                          "DAY",
+                                          "NO_TIME",
+                                          "DIG2",
+                                          "FITS",
+                                          "LOCAL",
+                                          "USE_SPACE",
+                                          "ALPHA",
+                                          "USE_Z",
+                                          "ISO",
+                                          "BOOST",
+                                          "NO_H",
+                                          "NO_HM",
+                                          "ANGLE_CLEAN",
+                                          "ANGLE_NO_D",
+                                          "ANGLE_NO_DM",
+                                          "ANGLE_CLEAN_NO_D",
+                                          "ANGLE_CLEAN_NO_DM",
+                                          "TIME_CLEAN",
+                                          "TIME_NO_H",
+                                          "TIME_NO_HM",
+                                          "TIME_CLEAN_NO_H",
+                                          "TIME_CLEAN_NO_HM",
+                                          "YMD_ONLY",
+                                          "MOD_MASK"};
   static const MVTime::formatTypes nam[N_name] = {MVTime::ANGLE,
                                                   MVTime::TIME,
                                                   MVTime::CLEAN,
@@ -392,8 +391,8 @@ void MVTime::print(ostream &oss, const MVTime::Format &form) const {
 bool MVTime::read(Quantity &res, MUString &in, bool chk) { return read(res, in, chk, false); }
 bool MVTime::read(Quantity &res, MUString &in, bool chk, bool throwExcp) {
   static const std::string mon[12] = {"January",   "February", "March",    "April",
-                                 "May",       "June",     "July",     "August",
-                                 "September", "October",  "November", "December"};
+                                      "May",       "June",     "July",     "August",
+                                      "September", "October",  "November", "December"};
   res = Quantity(0.0, "d");
   int tp = 0;
   in.skipBlank();
@@ -511,7 +510,9 @@ bool MVTime::read(Quantity &res, MUString &in, bool chk, bool throwExcp) {
   return true;
 }
 
-bool MVTime::read(Quantity &res, const std::string &in, bool chk) { return read(res, in, chk, false); }
+bool MVTime::read(Quantity &res, const std::string &in, bool chk) {
+  return read(res, in, chk, false);
+}
 bool MVTime::read(Quantity &res, const std::string &in, bool chk, bool throwExcp) {
   MUString tmp(in);  // Pointed non-const String
   if (!MVTime::read(res, tmp, chk, throwExcp)) {

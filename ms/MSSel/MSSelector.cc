@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MSSel/MSSelector.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Arrays/ArrayLogical.h>
@@ -847,12 +848,12 @@ Record MSSelector::getData(const Vector<std::string>& items, bool ifrAxis, int i
               int ant1 = ifrAxis_p(k) / 1000;
               int ant2 = ifrAxis_p(k) % 1000;
               constexpr std::string_view kTerminatingZero("\0", 1);
-              ifrName(k) = std::string(GetStringUpToExcluding(antName(ant1), kTerminatingZero));
+              ifrName(k) = GetStringUpToExcluding(antName(ant1), kTerminatingZero);
               ifrName(k) += "-";
               ifrName(k) += GetStringUpToExcluding(antName(ant2), kTerminatingZero);
               if (prefix.length() > 1) {
-                sName(k) = std::string(GetStringUpToExcluding(GetStringAfter(antName(ant1), prefix),
-                                                              kTerminatingZero));
+                sName(k) =
+                    GetStringUpToExcluding(GetStringAfter(antName(ant1), prefix), kTerminatingZero);
                 sName(k) += "-";
                 sName(k) +=
                     GetStringUpToExcluding(GetStringAfter(antName(ant2), prefix), kTerminatingZero);

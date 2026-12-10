@@ -32,7 +32,6 @@
 #include <casacore/ms/MeasurementSets/MSObsColumns.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/Matrix.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

@@ -38,8 +38,7 @@ boost::python::dict casa_record_to_python::makeobject(Record const& rec) {
   // Copy over the record field by field
   unsigned int nf = rec.nfields();
   for (unsigned int i = 0; i < nf; i++) {
-    d.setdefault((std::string const&)(rec.name(i)),
-                 casa_value_to_python::makeobject(rec.asValueHolder(i)));
+    d.setdefault(rec.name(i), casa_value_to_python::makeobject(rec.asValueHolder(i)));
   }
   return d;
 }

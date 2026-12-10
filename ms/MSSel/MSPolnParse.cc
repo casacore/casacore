@@ -28,7 +28,8 @@
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/ms/MSSel/MSSelectionTools.h>
 #include <casacore/ms/MSSel/MSSpwGram.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
+#include <sstream>
 #include <casacore/casa/Logging/LogIO.h>
 
 #include <string>
@@ -353,8 +354,8 @@ int MSPolnParse::theParser(const std::string& command) {
     if (nTokens > 2)
       throw(
           MSSelectionPolnParseError(std::string("Too many ':'s.  [Tip: Channel "
-                                           "specification is not useful "
-                                           "and not allowed.]")));
+                                                "specification is not useful "
+                                                "and not allowed.]")));
     //
     // If there were two ":" separate tokens, they were of the form SPW:POLN
     //

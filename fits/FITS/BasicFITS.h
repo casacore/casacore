@@ -34,7 +34,6 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-
 //<summary>  read a FITS file from a Casacore array</summary>
 // <reviewed reviewer="UNKNOWN" date="before2004/08/25" tests="" demos="">
 // </reviewed>
@@ -82,10 +81,11 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 //<group name=ReadFITS>
 // blabla
-Array<float> ReadFITS(const char *FileName, bool &ok, std::string &ErrorMessage, std::string *unitName = 0,
-                      Vector<std::string> *axisNames = 0, Vector<float> *refPixel = 0,
-                      Vector<float> *refLocation = 0, Vector<float> *delta = 0,
-                      std::map<std::string, double> *keywords = 0, std::string *objectName = 0);
+Array<float> ReadFITS(const char *FileName, bool &ok, std::string &ErrorMessage,
+                      std::string *unitName = 0, Vector<std::string> *axisNames = 0,
+                      Vector<float> *refPixel = 0, Vector<float> *refLocation = 0,
+                      Vector<float> *delta = 0, std::map<std::string, double> *keywords = 0,
+                      std::string *objectName = 0);
 //</group>
 
 //<summary> write a FITS file to a Casacore array</summary>

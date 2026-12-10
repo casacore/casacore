@@ -56,7 +56,7 @@ Array<std::string> ArrayCopyStr_toArray(const IPosition& shape, void* data, size
   size_t nr = arr.size();
   for (size_t i = 0; i < nr; ++i) {
     if (src[slen - 1] == 0) {
-      to[i] = std::string(src);
+      to[i] = src;
     } else {
       to[i] = std::string(src, slen);
     }
@@ -84,7 +84,7 @@ Array<std::string> ArrayCopyUnicode_toArray(const IPosition& shape, void* data, 
         boost::python::handle<>(PyUnicode_DecodeUTF32(src, slen, NULL, NULL)));
     if (unicode) {
       boost::python::object utf8(boost::python::handle<>(PyUnicode_AsUTF8String(unicode.ptr())));
-      if (utf8) to[i] = std::string(PyBytes_AS_STRING(utf8.ptr()));
+      if (utf8) to[i] = PyBytes_AS_STRING(utf8.ptr());
     }
     src += slen;
   }

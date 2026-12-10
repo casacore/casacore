@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/System/PGPlotterNull.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Exceptions/Error.h>
@@ -63,7 +62,9 @@ void PGPlotterNull::ask(bool) { noplotter(); }
 
 void PGPlotterNull::bbuf() { noplotter(); }
 
-void PGPlotterNull::box(const std::string &, float, int, const std::string &, float, int) { noplotter(); }
+void PGPlotterNull::box(const std::string &, float, int, const std::string &, float, int) {
+  noplotter();
+}
 
 void PGPlotterNull::circ(float, float, float) { noplotter(); }
 
@@ -87,13 +88,17 @@ void PGPlotterNull::erry(const Vector<float> &, const Vector<float> &, const Vec
 
 void PGPlotterNull::hist(const Vector<float> &, float, float, int, int) { noplotter(); }
 
-void PGPlotterNull::lab(const std::string &, const std::string &, const std::string &) { noplotter(); }
+void PGPlotterNull::lab(const std::string &, const std::string &, const std::string &) {
+  noplotter();
+}
 
 void PGPlotterNull::line(const Vector<float> &, const Vector<float> &) { noplotter(); }
 
 void PGPlotterNull::move(float, float) { noplotter(); }
 
-void PGPlotterNull::mtxt(const std::string &, float, float, float, const std::string &) { noplotter(); }
+void PGPlotterNull::mtxt(const std::string &, float, float, float, const std::string &) {
+  noplotter();
+}
 
 void PGPlotterNull::page() { noplotter(); }
 
@@ -153,7 +158,9 @@ void PGPlotterNull::svp(float, float, float, float) { noplotter(); }
 
 void PGPlotterNull::swin(float, float, float, float) { noplotter(); }
 
-void PGPlotterNull::tbox(const std::string &, float, int, const std::string &, float, int) { noplotter(); }
+void PGPlotterNull::tbox(const std::string &, float, int, const std::string &, float, int) {
+  noplotter();
+}
 
 void PGPlotterNull::text(float, float, const std::string &) { noplotter(); }
 
@@ -165,8 +172,8 @@ void PGPlotterNull::vstd() { noplotter(); }
 
 void PGPlotterNull::wnad(float, float, float, float) { noplotter(); }
 
-void PGPlotterNull::conl(const Matrix<float> &, float, const Vector<float> &, const std::string &, int,
-                         int) {
+void PGPlotterNull::conl(const Matrix<float> &, float, const Vector<float> &, const std::string &,
+                         int, int) {
   noplotter();
 }
 

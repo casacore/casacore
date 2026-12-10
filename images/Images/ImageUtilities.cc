@@ -189,8 +189,8 @@ GaussianBeam ImageUtilities::makeFakeBeam(LogIO& logIO, const CoordinateSystem& 
 }
 
 void ImageUtilities::writeImage(const TiledShape& mapShape, const CoordinateSystem& coordinateInfo,
-                                const std::string& imageName, const Array<float>& pixels, LogIO& log,
-                                const Array<bool>& maskPixels) {
+                                const std::string& imageName, const Array<float>& pixels,
+                                LogIO& log, const Array<bool>& maskPixels) {
   // using pattern from ImageProxy
   if (!maskPixels.empty()) {
     if (!maskPixels.shape().isEqual(mapShape.shape())) {
@@ -210,8 +210,8 @@ void ImageUtilities::writeImage(const TiledShape& mapShape, const CoordinateSyst
   delete newImage;
 }
 
-void ImageUtilities::getUnitAndDoppler(std::string& xUnit, std::string& doppler, const unsigned int axis,
-                                       const CoordinateSystem& csys) {
+void ImageUtilities::getUnitAndDoppler(std::string& xUnit, std::string& doppler,
+                                       const unsigned int axis, const CoordinateSystem& csys) {
   xUnit = csys.worldAxisUnits()[axis];
   doppler = "";
   int specCoordIndex = csys.findCoordinate(Coordinate::SPECTRAL);

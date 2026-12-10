@@ -31,7 +31,6 @@
 #include <casacore/tables/DataMan/DataManagerColumn.h>
 #include <casacore/tables/DataMan/TSMOption.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/IO/ByteIO.h>
 
 #include <iosfwd>

@@ -43,7 +43,6 @@
 #include <casacore/ms/MSOper/MSValidIds.h>
 #include <casacore/tables/Tables/TableRow.h>
 #include <casacore/casa/Quanta/Unit.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <map>
 #include <string>
 

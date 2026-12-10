@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/images/Regions/WCRegion.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/lattices/LRegions/RegionType.h>
 #include <casacore/lattices/LRegions/LCExtension.h>
 #include <casacore/lattices/LRegions/LCBox.h>
@@ -311,8 +312,8 @@ void WCRegion::checkAxes(const IPosition& pixelAxes, const CoordinateSystem& cSy
   for (unsigned int i = 0; i < pixelAxes.size(); i++) {
     worldAxes[i] = cSys.pixelAxisToWorldAxis(pixelAxes[i]);
     if (worldAxes[i] == -1) {
-      throw(AipsError("WCRegion::" + std::string(__FUNCTION__) + "from " + std::string(type()) +
-                      ": pixelAxes[" + ValueToString(i) + "]=" + ValueToString(pixelAxes[i]) +
+      throw(AipsError("WCRegion::" + std::string(__FUNCTION__) + "from " + type() + ": pixelAxes[" +
+                      ValueToString(i) + "]=" + ValueToString(pixelAxes[i]) +
                       " has no corresponding world axis"));
     }
     std::string unit = quantityUnits[i];
@@ -322,10 +323,10 @@ void WCRegion::checkAxes(const IPosition& pixelAxes, const CoordinateSystem& cSy
     }
     if (unit != "pix" && unit != "frac") {
       if (Unit(unit) != Unit(units(worldAxes[i]))) {
-        throw(AipsError("WCRegion::" + std::string(__FUNCTION__) + "from " + std::string(type()) +
+        throw(AipsError("WCRegion::" + std::string(__FUNCTION__) + "from " + type() +
                         ": units of quantity[" + ValueToString(i) + "]=" + unit +
                         " are inconsistent with units of coordinate system" + "units (" +
-                        std::string(units(worldAxes[i])) + ")"));
+                        units(worldAxes[i]) + ")"));
       }
     }
   }

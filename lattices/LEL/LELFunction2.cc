@@ -452,7 +452,7 @@ bool LELFunctionFloat::prepareScalarExpr() {
   return false;
 }
 
-std::string LELFunctionFloat::className() const { return std::string("LELFunctionFloat"); }
+std::string LELFunctionFloat::className() const { return "LELFunctionFloat"; }
 
 bool LELFunctionFloat::lock(FileLocker::LockType type, unsigned int nattempts) {
   for (unsigned int i = 0; i < arg_p.nelements(); i++) {
@@ -998,7 +998,7 @@ bool LELFunctionDouble::prepareScalarExpr() {
   return false;
 }
 
-std::string LELFunctionDouble::className() const { return std::string("LELFunctionDouble"); }
+std::string LELFunctionDouble::className() const { return "LELFunctionDouble"; }
 
 bool LELFunctionDouble::lock(FileLocker::LockType type, unsigned int nattempts) {
   for (unsigned int i = 0; i < arg_p.nelements(); i++) {
@@ -1251,7 +1251,7 @@ bool LELFunctionComplex::prepareScalarExpr() {
   return false;
 }
 
-std::string LELFunctionComplex::className() const { return std::string("LELFunctionComplex"); }
+std::string LELFunctionComplex::className() const { return "LELFunctionComplex"; }
 
 bool LELFunctionComplex::lock(FileLocker::LockType type, unsigned int nattempts) {
   for (unsigned int i = 0; i < arg_p.nelements(); i++) {
@@ -1503,7 +1503,7 @@ bool LELFunctionDComplex::prepareScalarExpr() {
   return false;
 }
 
-std::string LELFunctionDComplex::className() const { return std::string("LELFunctionDComplex"); }
+std::string LELFunctionDComplex::className() const { return "LELFunctionDComplex"; }
 
 bool LELFunctionDComplex::lock(FileLocker::LockType type, unsigned int nattempts) {
   for (unsigned int i = 0; i < arg_p.nelements(); i++) {
@@ -1901,7 +1901,7 @@ bool LELFunctionBool::prepareScalarExpr() {
   return false;
 }
 
-std::string LELFunctionBool::className() const { return std::string("LELFunctionBool"); }
+std::string LELFunctionBool::className() const { return "LELFunctionBool"; }
 
 bool LELFunctionBool::lock(FileLocker::LockType type, unsigned int nattempts) {
   for (unsigned int i = 0; i < arg_p.nelements(); i++) {

@@ -32,7 +32,7 @@
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/StorageOption.h>
 #include <casacore/casa/Utilities/Compare.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/IO/FileLocker.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <memory>
@@ -233,8 +233,9 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   // </dl>
   // <group>
   virtual void copy(const std::string& newName, int tableOption) const;
-  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo, const StorageOption&,
-                        int tableOption, bool valueCopy, int endianFormat, bool noRows) const;
+  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo,
+                        const StorageOption&, int tableOption, bool valueCopy, int endianFormat,
+                        bool noRows) const;
   // </group>
 
   // Get the table type.
@@ -468,7 +469,7 @@ class BaseTable : public std::enable_shared_from_this<BaseTable> {
   rownr_t nrrow_p;                        // # #rows in this table
   rownr_t nrrowToAdd_p;                   // # #rows to be added
   std::shared_ptr<TableDesc> tdescPtr_p;  // # Pointer to table description
-  std::string name_p;                          // # table name
+  std::string name_p;                     // # table name
   int option_p;                           // # Table constructor option
   bool noWrite_p;                         // # false = do not write the table
   bool delete_p;                          // # true = delete when destructed

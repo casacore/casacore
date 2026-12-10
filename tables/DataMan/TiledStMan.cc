@@ -38,7 +38,7 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Utilities/DataType.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Utilities/BinarySearch.h>
 #include <casacore/casa/Utilities/GenSort.h>
 #include <casacore/casa/IO/AipsIO.h>
@@ -367,7 +367,7 @@ TSMCube* TiledStMan::makeTSMCube(TSMFile* file, const IPosition& cubeShape,
 
 TSMCube* TiledStMan::getTSMCube(unsigned int hypercube) {
   if (hypercube >= nhypercubes() || cubeSet_p[hypercube] == nullptr) {
-    throw(AipsError("TiledStMan::getTSMCube - hypercube nr " + std::string(std::to_string(hypercube)) +
+    throw(AipsError("TiledStMan::getTSMCube - hypercube nr " + std::to_string(hypercube) +
                     " does not exist in " + hypercolumnName_p));
   }
   return cubeSet_p[hypercube];
@@ -727,8 +727,8 @@ void TiledStMan::initCoordinates(TSMCube* hypercube) {
   }
 }
 
-unsigned int TiledStMan::getBindings(const Vector<std::string>& columnNames, Block<TSMColumn*>& colSet,
-                                     bool mustExist) const {
+unsigned int TiledStMan::getBindings(const Vector<std::string>& columnNames,
+                                     Block<TSMColumn*>& colSet, bool mustExist) const {
   colSet = static_cast<TSMColumn*>(nullptr);
   unsigned int nrfound = 0;
   unsigned int j;

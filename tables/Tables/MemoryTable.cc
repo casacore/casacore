@@ -31,7 +31,7 @@
 #include <casacore/tables/DataMan/MemoryStMan.h>
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/OS/HostInfo.h>
 
 #include <string>
@@ -177,8 +177,8 @@ void MemoryTable::addColumn(const ColumnDesc& columnDesc, bool) {
   cold.dataManagerGroup() = "MSMTAB";
   colSetPtr_p->addColumn(cold, false, TSMOption(TSMOption::Cache, 0, 0), tab);
 }
-void MemoryTable::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
-                            bool) {
+void MemoryTable::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager,
+                            bool byName, bool) {
   Table tab(this);
   if (byName) {
     colSetPtr_p->addColumn(columnDesc, dataManager, byName, false,

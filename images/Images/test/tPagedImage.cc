@@ -236,18 +236,19 @@ int main() {
     {
       PagedImage<float> pIm(std::string("tPagedImage_tmp.img5"));
       //
-      AlwaysAssert(imagePixelType(std::string("tPagedImage_tmp.img5")) == TpFloat,  // Global function
-                   AipsError);
-      AlwaysAssert(pIm.name(true) == std::string("tPagedImage_tmp.img5"), AipsError);
+      AlwaysAssert(
+          imagePixelType(std::string("tPagedImage_tmp.img5")) == TpFloat,  // Global function
+          AipsError);
+      AlwaysAssert(pIm.name(true) == "tPagedImage_tmp.img5", AipsError);
       cout << "Absolute name = " << pIm.name(false) << endl;
       AlwaysAssert(pIm.isPaged(), AipsError);
       AlwaysAssert(pIm.isWritable(), AipsError);
       AlwaysAssert(pIm.ok(), AipsError);
       //
       pIm.rename(std::string("tPagedImage_tmp.img6"));
-      AlwaysAssert(pIm.name(true) == std::string("tPagedImage_tmp.img6"), AipsError);
+      AlwaysAssert(pIm.name(true) == "tPagedImage_tmp.img6", AipsError);
       pIm.rename(std::string("tPagedImage_tmp.img5"));
-      AlwaysAssert(pIm.name(true) == std::string("tPagedImage_tmp.img5"), AipsError);
+      AlwaysAssert(pIm.name(true) == "tPagedImage_tmp.img5", AipsError);
       //
       AlwaysAssert(pIm.rowNumber() == 0, AipsError);
       AlwaysAssert(pIm.shape() == shape, AipsError);
@@ -467,7 +468,7 @@ int main() {
       pIm.set(1.0);
       //
       Table t = pIm.table();
-      AlwaysAssert(removeDir(t.tableName()) == std::string("tPagedImage_tmp.img11"), AipsError);
+      AlwaysAssert(removeDir(t.tableName()) == "tPagedImage_tmp.img11", AipsError);
     }
     //
     // Do some iterating to test the makeIter function (indirectly)

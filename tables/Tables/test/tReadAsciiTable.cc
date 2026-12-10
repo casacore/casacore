@@ -52,8 +52,8 @@ void aa(const std::string& dir);
 void ab(const std::string& dir);
 void a1(const std::string& dir, const std::string& commentMarker, int firstLine, int lastLine);
 void a2(const std::string& dir, const std::string& commentMarker, int firstLine, int lastLine);
-void b(const std::string& dir, const std::string& suffix, char separator, const std::string& commentMarker,
-       int firstLine, int lastLine);
+void b(const std::string& dir, const std::string& suffix, char separator,
+       const std::string& commentMarker, int firstLine, int lastLine);
 void b1(const std::string& dir);
 void b2(const std::string& dir);
 void b3(const std::string& dir, const IPosition& autoShape);
@@ -231,8 +231,8 @@ void a2(const std::string& dir, const std::string& commentMarker, int firstLine,
   }
 }
 
-void b(const std::string& dir, const std::string& suffix, char separator, const std::string& commentMarker,
-       int firstLine, int lastLine) {
+void b(const std::string& dir, const std::string& suffix, char separator,
+       const std::string& commentMarker, int firstLine, int lastLine) {
   cout << ">>>" << endl;
   std::string formStr =
       readAsciiTable(dir + "tReadAsciiTable.in_tkh" + suffix,
@@ -303,8 +303,8 @@ void b(const std::string& dir, const std::string& suffix, char separator, const 
 
 void b1(const std::string& dir) {
   cout << ">>>" << endl;
-  std::string formStr = readAsciiTable(dir + "tReadAsciiTable.in_tkh", "", "tReadAsciiTable_tmp.data_tk",
-                                  false, ' ', " #");
+  std::string formStr = readAsciiTable(dir + "tReadAsciiTable.in_tkh", "",
+                                       "tReadAsciiTable_tmp.data_tk", false, ' ', " #");
   cout << "<<<" << endl;
   cout << "Input format: [" << formStr << ']' << endl;
   cout << endl;
@@ -365,8 +365,8 @@ void b1(const std::string& dir) {
 
 void b2(const std::string& dir) {
   cout << ">>>" << endl;
-  std::string formStr = readAsciiTable(dir + "tReadAsciiTable.in_tkh", "", "tReadAsciiTable_tmp.data_tk",
-                                  true, ' ', " #");
+  std::string formStr = readAsciiTable(dir + "tReadAsciiTable.in_tkh", "",
+                                       "tReadAsciiTable_tmp.data_tk", true, ' ', " #");
   cout << "<<<" << endl;
   cout << "Input format: [" << formStr << ']' << endl;
   cout << endl;
@@ -414,8 +414,9 @@ void b2(const std::string& dir) {
 
 void b3(const std::string& dir, const IPosition& autoShape) {
   cout << ">>>" << endl;
-  std::string formStr = readAsciiTable(dir + "tReadAsciiTable.in_tkh", "", "tReadAsciiTable_tmp.data_tk",
-                                  true, ' ', " #", 1, -1, autoShape);
+  std::string formStr =
+      readAsciiTable(dir + "tReadAsciiTable.in_tkh", "", "tReadAsciiTable_tmp.data_tk", true, ' ',
+                     " #", 1, -1, autoShape);
   cout << "<<<" << endl;
   cout << "Input format: [" << formStr << ']' << endl;
   cout << "shape=" << autoShape << endl;

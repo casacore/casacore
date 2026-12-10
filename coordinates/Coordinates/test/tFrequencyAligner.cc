@@ -268,7 +268,8 @@ int main() {
 }
 
 SpectralCoordinate makeLinearCoordinate(MFrequency::Types type, double& f0, double& finc,
-                                        double& refchan, double& restFreq, const std::string& unit) {
+                                        double& refchan, double& restFreq,
+                                        const std::string& unit) {
   refchan = 10.5;
   finc = 4e6;
   f0 = 1.4e9;

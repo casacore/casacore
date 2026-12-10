@@ -28,7 +28,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -161,7 +160,8 @@ class Projection {
   Projection(Projection::Type which = CAR);
 
   // Construct a projection from FITS CTYPE keywords
-  Projection(const std::string &ctypeLin, const std::string &ctypeLat, const Vector<double> &parameters);
+  Projection(const std::string &ctypeLin, const std::string &ctypeLat,
+             const Vector<double> &parameters);
 
   // Construct a projection which needs parameters. The parameter vector must be
   // the length of the required number of parameters.

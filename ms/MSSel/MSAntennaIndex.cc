@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MSSel/MSAntennaIndex.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSSelectionTools.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/ms/MSSel/MSAntennaParse.h>
@@ -77,7 +78,8 @@ Vector<int> MSAntennaIndex::matchId(const Vector<int>& sourceId) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSAntennaIndex::matchAntennaRegexOrPattern(const std::string& pattern, const bool regex) {
+Vector<int> MSAntennaIndex::matchAntennaRegexOrPattern(const std::string& pattern,
+                                                       const bool regex) {
   // Match a regular expression or pattern to a set of antenna id's
   // Input:
   //    pattern            const String&            Pattern/regular expression
@@ -174,7 +176,8 @@ Vector<int> MSAntennaIndex::matchAntennaName(const Vector<std::string>& names) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSAntennaIndex::matchStationRegexOrPattern(const std::string& pattern, const bool regex) {
+Vector<int> MSAntennaIndex::matchStationRegexOrPattern(const std::string& pattern,
+                                                       const bool regex) {
   // Match a regular expression or pattern to a set of antenna id's
   // Input:
   //    pattern            const String&            Pattern/regular expression
@@ -273,7 +276,8 @@ Vector<int> MSAntennaIndex::matchStationName(const Vector<std::string>& names) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSAntennaIndex::matchAntennaNameAndStation(const std::string& name, const std::string& station) {
+Vector<int> MSAntennaIndex::matchAntennaNameAndStation(const std::string& name,
+                                                       const std::string& station) {
   // Match a antenna and station name pair to a set of antenna id's
   // Input:
   //    name                         const String&  Antenna name to match

@@ -59,7 +59,8 @@ bool foundError = false;
     }                                                               \
   }
 
-void check(const TableExprNode& expr, const vector<Record>& recs, bool expVal, const std::string& str) {
+void check(const TableExprNode& expr, const vector<Record>& recs, bool expVal,
+           const std::string& str) {
   cout << "Test " << str << endl;
   // Get the aggregation node.
   TableExprAggrNode& aggr =
@@ -77,7 +78,8 @@ void check(const TableExprNode& expr, const vector<Record>& recs, bool expVal, c
   }
 }
 
-void check(const TableExprNode& expr, const vector<Record>& recs, int expVal, const std::string& str) {
+void check(const TableExprNode& expr, const vector<Record>& recs, int expVal,
+           const std::string& str) {
   cout << "Test " << str << endl;
   // Get the aggregation node.
   TableExprAggrNode& aggr =

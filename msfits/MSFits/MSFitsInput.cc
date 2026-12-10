@@ -25,6 +25,7 @@
 //
 
 #include <casacore/msfits/MSFits/MSFitsInput.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
@@ -123,7 +124,8 @@ static int getIndex(Vector<std::string>& map, const std::string& key, unsigned i
 }
 
 // Like getIndex, but only checks for containment, not exact identity
-static int getIndexContains(Vector<std::string>& map, const std::string& key, unsigned int which = 0) {
+static int getIndexContains(Vector<std::string>& map, const std::string& key,
+                            unsigned int which = 0) {
   unsigned int count = 0;
   const unsigned int nMap = map.nelements();
   for (unsigned int i = 0; i < nMap; i++) {
@@ -223,7 +225,8 @@ void MSPrimaryTableHolder::detach() {
 }
 
 //------------------------------------------------------------
-MSFitsInput::MSFitsInput(const std::string& msFile, const std::string& fitsFile, const bool useNewStyle)
+MSFitsInput::MSFitsInput(const std::string& msFile, const std::string& fitsFile,
+                         const bool useNewStyle)
     : _infile(nullptr),
       _msc(nullptr),
       _uniqueAnts(),
@@ -744,7 +747,7 @@ void MSFitsInput::getPrimaryGroupAxisInfo() {
                                           deltaFrequency, frequencies, _freqsys, velPref, _restfreq,
                                           _log, header);
     // Override freqsys_p from FITSSpectralUtil, if SPECSYS keyword present
-    if (header.isDefined(std::string("specsys"))) {
+    if (header.isDefined("specsys")) {
       std::string fframe;
       header.get("specsys", fframe);
       MFrequency::getType(_freqsys, fframe);
@@ -756,8 +759,8 @@ void MSFitsInput::getPrimaryGroupAxisInfo() {
     //  and if that back calculation takes us out of the TOPO
     //  Otherwise, we assume that the header and FQ frequencies are
     //  SPECSYS (or TOPO) and are correct.
-    _useAltrval = (!header.isDefined(std::string("specsys")) && header.isDefined(std::string("altrval")) &&
-                   header.isDefined(std::string("restfreq")) && _freqsys != MFrequency::TOPO);
+    _useAltrval = (!header.isDefined("specsys") && header.isDefined("altrval") &&
+                   header.isDefined("restfreq") && _freqsys != MFrequency::TOPO);
     _refFreq = referenceFrequency;
     _chanFreq = frequencies;
   }
@@ -2339,7 +2342,7 @@ void MSFitsInput::fillFieldTable(BinaryTable& bt, int nField) {
     msField.code().put(fld, code(inRow));
     std::string theFldName;
     if (multiqual)
-      theFldName = std::string(name(inRow)) + "_" + std::to_string(qual(inRow));
+      theFldName = name(inRow) + "_" + std::to_string(qual(inRow));
     else
       theFldName = name(inRow);
     msField.name().put(fld, theFldName);
@@ -3639,7 +3642,7 @@ void MSFitsInput::fillFieldTable(BinaryTable& bt) {
     msField.code().put(fld, code(inRow));
     std::string theFldName;
     if (multiqual)
-      theFldName = std::string(name(inRow)) + "_" + std::to_string(qual(inRow));
+      theFldName = name(inRow) + "_" + std::to_string(qual(inRow));
     else
       theFldName = name(inRow);
     msField.name().put(fld, theFldName);

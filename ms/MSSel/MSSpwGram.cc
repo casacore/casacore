@@ -95,8 +95,9 @@ int msSpwGramParseCommand(const MeasurementSet* ms, const std::string& command) 
   }
 }
 
-int baseMSSpwGramParseCommand(MSSpwParse* parser, const std::string& command, Vector<int>& selectedIDs,
-                              Matrix<int>& selectedChans, Vector<int>& selectedDDIDs) {
+int baseMSSpwGramParseCommand(MSSpwParse* parser, const std::string& command,
+                              Vector<int>& selectedIDs, Matrix<int>& selectedChans,
+                              Vector<int>& selectedDDIDs) {
   try {
     int ret;
     MSSpwGramrestart(MSSpwGramin);
@@ -128,8 +129,8 @@ int msSpwGramParseCommand(const MSSpectralWindow& spwSubTable, const MSDataDescr
   return baseMSSpwGramParseCommand(&thisParser, command, selectedIDs, selectedChans, selectedDDIDs);
 }
 
-int msSpwGramParseCommand(const MeasurementSet* ms, const std::string& command, Vector<int>& selectedIDs,
-                          Matrix<int>& selectedChans) {
+int msSpwGramParseCommand(const MeasurementSet* ms, const std::string& command,
+                          Vector<int>& selectedIDs, Matrix<int>& selectedChans) {
   try {
     int ret;
     MSSpwGramrestart(MSSpwGramin);

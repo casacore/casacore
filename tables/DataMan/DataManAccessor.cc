@@ -29,7 +29,6 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

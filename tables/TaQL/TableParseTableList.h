@@ -58,8 +58,8 @@ class TableParsePair {
 
   // Associate the table and the shorthand.
   // The full name and the table number (from $i) can also be given.
-  TableParsePair(const Table& table, int tabnr, const std::string& name, const std::string& shorthand,
-                 int joinIndex = -1);
+  TableParsePair(const Table& table, int tabnr, const std::string& name,
+                 const std::string& shorthand, int joinIndex = -1);
 
   // Test if shorthand matches. If also matches if the given shorthand is empty.
   bool test(const std::string& str) const { return (str.empty() || shorthand_p == str); }
@@ -136,8 +136,9 @@ class TableParseTableList {
   // <br>- As a temporary table (from a nested query) given in ttab.
   // <br>- As the shorthand name of another table which will be looked up in
   //       the stack of query objects.
-  Table addTable(int tabnr, const std::string& name, const Table& ttab, const std::string& shorthand,
-                 bool addToFromList, const std::vector<const Table*>& tempTables,
+  Table addTable(int tabnr, const std::string& name, const Table& ttab,
+                 const std::string& shorthand, bool addToFromList,
+                 const std::vector<const Table*>& tempTables,
                  const std::vector<TableParseQuery*>& stack, int joinsIndex = -1);
 
   // Replace the first Table object in the FROM list with the given one.

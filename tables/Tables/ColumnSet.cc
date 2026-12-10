@@ -264,8 +264,7 @@ void ColumnSet::removeRow(rownr_t rownr) {
   }
   if (rownr >= nrrow_p) {
     throw(TableInvOper("removeRow: rownr " + std::to_string(rownr) + " too high in table " +
-                       std::string(baseTablePtr_p->tableName()) +
-                       " (#rows=" + std::to_string(nrrow_p) + ")"));
+                       baseTablePtr_p->tableName() + " (#rows=" + std::to_string(nrrow_p) + ")"));
   }
   for (unsigned int i = 0; i < blockDataMan_p.nelements(); i++) {
     BLOCKDATAMANVAL(i)->removeRow64(rownr);
@@ -565,8 +564,8 @@ void ColumnSet::checkDataManagerNames(const std::string& tableName) const {
     checkDataManagerName(BLOCKDATAMANVAL(i)->dataManagerName(), i + 1, tableName);
   }
 }
-bool ColumnSet::checkDataManagerName(const std::string& name, unsigned int from, const std::string& tableName,
-                                     bool doTthrow) const {
+bool ColumnSet::checkDataManagerName(const std::string& name, unsigned int from,
+                                     const std::string& tableName, bool doTthrow) const {
   // Loop through all data managers.
   // A name can appear only once (except a blank name).
   if (!name.empty()) {

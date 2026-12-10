@@ -165,7 +165,8 @@ int64_t RecordGram::expr2Int(const std::string& expr, const Record& vars) {
   return int64_t(expr2Double(expr, vars) + 0.0001);
 }
 
-double RecordGram::expr2Double(const std::string& expr, const Record& vars, const std::string& unit) {
+double RecordGram::expr2Double(const std::string& expr, const Record& vars,
+                               const std::string& unit) {
   std::string ex = expr;
   if (!unit.empty()) {
     // Convert to the given unit (e.g., 1.3 GHz to Hz).

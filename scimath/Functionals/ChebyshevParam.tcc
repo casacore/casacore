@@ -223,7 +223,7 @@ bool ChebyshevParamModeImpl<T>::hasMode() const {
 template <class T>
 void ChebyshevParamModeImpl<T>::setMode(const RecordInterface &in) {
   // interval of interest
-  if (in.isDefined(std::string("interval"))) {
+  if (in.isDefined("interval")) {
     RecordFieldId fld("interval");
     if (in.type(in.idToNumber(fld)) == TpArrayDouble ||
         in.type(in.idToNumber(fld)) == TpArrayComplex ||
@@ -239,7 +239,7 @@ void ChebyshevParamModeImpl<T>::setMode(const RecordInterface &in) {
   }
 
   // default value
-  if (in.isDefined(std::string("default"))) {
+  if (in.isDefined("default")) {
     RecordFieldId fld("default");
     if (in.type(in.idToNumber(fld)) == TpDouble || in.type(in.idToNumber(fld)) == TpComplex ||
         in.type(in.idToNumber(fld)) == TpDComplex || in.type(in.idToNumber(fld)) == TpFloat ||
@@ -251,7 +251,7 @@ void ChebyshevParamModeImpl<T>::setMode(const RecordInterface &in) {
   }
 
   // out-of-interval mode
-  if (in.isDefined(std::string("intervalMode"))) {
+  if (in.isDefined("intervalMode")) {
     RecordFieldId fld("intervalMode");
     if (in.type(in.idToNumber(fld)) == TpString) {
       std::string mode;
@@ -260,7 +260,7 @@ void ChebyshevParamModeImpl<T>::setMode(const RecordInterface &in) {
       if (mode.length() > 0 && match < modes_s.nelements())
         setOutOfIntervalMode(static_cast<ChebyshevEnums::OutOfIntervalMode>(match));
       else
-        throw AipsError(std::string("Unrecognized intervalMode: ") + mode);
+        throw AipsError("Unrecognized intervalMode: " + mode);
     }
   }
 }
@@ -281,7 +281,7 @@ void ChebyshevParamModeImpl<T>::getMode(RecordInterface &out) const {
 template <class T>
 void ChebyshevParamModeImpl<AutoDiff<T>>::setMode(const RecordInterface &in) {
   // interval of interest
-  if (in.isDefined(std::string("interval"))) {
+  if (in.isDefined("interval")) {
     RecordFieldId fld("interval");
     if (in.type(in.idToNumber(fld)) == TpArrayDouble ||
         in.type(in.idToNumber(fld)) == TpArrayComplex ||
@@ -297,7 +297,7 @@ void ChebyshevParamModeImpl<AutoDiff<T>>::setMode(const RecordInterface &in) {
   }
 
   // default value
-  if (in.isDefined(std::string("default"))) {
+  if (in.isDefined("default")) {
     RecordFieldId fld("default");
     if (in.type(in.idToNumber(fld)) == TpDouble || in.type(in.idToNumber(fld)) == TpComplex ||
         in.type(in.idToNumber(fld)) == TpDComplex || in.type(in.idToNumber(fld)) == TpFloat ||
@@ -309,7 +309,7 @@ void ChebyshevParamModeImpl<AutoDiff<T>>::setMode(const RecordInterface &in) {
   }
 
   // out-of-interval mode
-  if (in.isDefined(std::string("intervalMode"))) {
+  if (in.isDefined("intervalMode")) {
     RecordFieldId fld("intervalMode");
     if (in.type(in.idToNumber(fld)) == TpString) {
       std::string mode;
@@ -318,7 +318,7 @@ void ChebyshevParamModeImpl<AutoDiff<T>>::setMode(const RecordInterface &in) {
       if (mode.length() > 0 && match < this->modes_s.nelements())
         this->setOutOfIntervalMode(static_cast<ChebyshevEnums::OutOfIntervalMode>(match));
       else
-        throw AipsError(std::string("Unrecognized intervalMode: ") + mode);
+        throw AipsError("Unrecognized intervalMode: " + mode);
     }
   }
 }
@@ -339,7 +339,7 @@ void ChebyshevParamModeImpl<AutoDiff<T>>::getMode(RecordInterface &out) const {
 template <class T>
 void ChebyshevParamModeImpl<AutoDiffA<T>>::setMode(const RecordInterface &in) {
   // interval of interest
-  if (in.isDefined(std::string("interval"))) {
+  if (in.isDefined("interval")) {
     RecordFieldId fld("interval");
     if (in.type(in.idToNumber(fld)) == TpArrayDouble ||
         in.type(in.idToNumber(fld)) == TpArrayComplex ||
@@ -355,7 +355,7 @@ void ChebyshevParamModeImpl<AutoDiffA<T>>::setMode(const RecordInterface &in) {
   }
 
   // default value
-  if (in.isDefined(std::string("default"))) {
+  if (in.isDefined("default")) {
     RecordFieldId fld("default");
     if (in.type(in.idToNumber(fld)) == TpDouble || in.type(in.idToNumber(fld)) == TpComplex ||
         in.type(in.idToNumber(fld)) == TpDComplex || in.type(in.idToNumber(fld)) == TpFloat ||
@@ -367,7 +367,7 @@ void ChebyshevParamModeImpl<AutoDiffA<T>>::setMode(const RecordInterface &in) {
   }
 
   // out-of-interval mode
-  if (in.isDefined(std::string("intervalMode"))) {
+  if (in.isDefined("intervalMode")) {
     RecordFieldId fld("intervalMode");
     if (in.type(in.idToNumber(fld)) == TpString) {
       std::string mode;
@@ -376,7 +376,7 @@ void ChebyshevParamModeImpl<AutoDiffA<T>>::setMode(const RecordInterface &in) {
       if (mode.length() > 0 && match < this->modes_s.nelements())
         this->setOutOfIntervalMode(static_cast<ChebyshevEnums::OutOfIntervalMode>(match));
       else
-        throw AipsError(std::string("Unrecognized intervalMode: ") + mode);
+        throw AipsError("Unrecognized intervalMode: " + mode);
     }
   }
 }

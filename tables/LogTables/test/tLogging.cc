@@ -296,8 +296,10 @@ void testLogSink() {
 
   Table logTable(tableNames[0]);
   Table logTable2(tableNames[1]);
-  ScalarColumn<std::string> messageColumn(logTable, TableLogSink::columnName(TableLogSink::MESSAGE));
-  ScalarColumn<std::string> messageColumn2(logTable2, TableLogSink::columnName(TableLogSink::MESSAGE));
+  ScalarColumn<std::string> messageColumn(logTable,
+                                          TableLogSink::columnName(TableLogSink::MESSAGE));
+  ScalarColumn<std::string> messageColumn2(logTable2,
+                                           TableLogSink::columnName(TableLogSink::MESSAGE));
   AlwaysAssertExit(messageColumn(0) == "test");
   // LogSink(const LogSink &other);
   LogSink sink4(sink3);

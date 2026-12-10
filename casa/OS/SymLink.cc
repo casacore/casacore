@@ -27,8 +27,8 @@
 #include <casacore/casa/OS/RegularFile.h>
 #include <casacore/casa/Exceptions.h>
 
-#include <unistd.h>                // needed for unlink
-#include <errno.h>                 // needed for errno
+#include <unistd.h>  // needed for unlink
+#include <errno.h>   // needed for errno
 #include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 

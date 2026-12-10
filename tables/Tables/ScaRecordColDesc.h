@@ -130,8 +130,8 @@ class ScalarRecordColumnDesc : public BaseColumnDesc {
   // Construct the column with the given name, comment, and
   // default data manager type and group.
   // A blank data manager group defaults to the data manager type.
-  ScalarRecordColumnDesc(const std::string& name, const std::string& comment, const std::string& dataManName,
-                         const std::string& dataManGroup);
+  ScalarRecordColumnDesc(const std::string& name, const std::string& comment,
+                         const std::string& dataManName, const std::string& dataManGroup);
 
   // Copy constructor (copy semantics);
   ScalarRecordColumnDesc(const ScalarRecordColumnDesc&);

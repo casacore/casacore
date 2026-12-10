@@ -340,8 +340,8 @@ void TableParseUpdate::updateColumn(TableColumn& col, ArrayColumn<bool>& maskCol
     case TableExprNodeRep::NTString:
       switch (col.columnDesc().dataType()) {
         case TpString:
-          updateValue<std::string, std::string>(row, rowid, isScalarCol, node_p, mask.array(), col, slicerPtr,
-                                      maskCol);
+          updateValue<std::string, std::string>(row, rowid, isScalarCol, node_p, mask.array(), col,
+                                                slicerPtr, maskCol);
           break;
         default:
           throw TableInvExpr("Column " + columnName_p +

@@ -159,7 +159,8 @@ class SSMBase : public DataManager {
   explicit SSMBase(int aBucketSize = 0, unsigned int aCacheSize = 1);
 
   // Create a Standard storage manager with the given name.
-  explicit SSMBase(const std::string& aDataManName, int aBucketSize = 0, unsigned int aCacheSize = 1);
+  explicit SSMBase(const std::string& aDataManName, int aBucketSize = 0,
+                   unsigned int aCacheSize = 1);
 
   // Create a Standard storage manager with the given name.
   // The specifications are part of the record (as created by dataManagerSpec).

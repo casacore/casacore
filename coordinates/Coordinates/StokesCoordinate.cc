@@ -87,7 +87,7 @@ StokesCoordinate::~StokesCoordinate() {}
 
 Coordinate::Type StokesCoordinate::type() const { return Coordinate::STOKES; }
 
-std::string StokesCoordinate::showType() const { return std::string("Stokes"); }
+std::string StokesCoordinate::showType() const { return "Stokes"; }
 
 unsigned int StokesCoordinate::nPixelAxes() const { return 1; }
 
@@ -423,7 +423,7 @@ StokesCoordinate *StokesCoordinate::restore(const RecordInterface &container,
 Coordinate *StokesCoordinate::clone() const { return new StokesCoordinate(*this); }
 
 std::string StokesCoordinate::format(std::string &units, Coordinate::formatType, double worldValue,
-                                unsigned int worldAxis, bool, bool, int, bool) const
+                                     unsigned int worldAxis, bool, bool, int, bool) const
 //
 // world  abs=rel for Stokes
 //

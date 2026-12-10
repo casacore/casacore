@@ -29,7 +29,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
 #include <casacore/measures/TableMeasures/ScalarQuantColumn.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

@@ -108,10 +108,10 @@ class TableMeasType {
   void toRecord(RecordInterface& rec);
 
  private:
-  int itsNtypes;                // # number of refcodes/strings
-  const std::string* itsStypes;      // # refcode strings
-  const unsigned int* itsTyps;  // # refcodes
-  MeasureHolder itsMeasHolder;  // # Holds the measure
+  int itsNtypes;                 // # number of refcodes/strings
+  const std::string* itsStypes;  // # refcode strings
+  const unsigned int* itsTyps;   // # refcodes
+  MeasureHolder itsMeasHolder;   // # Holds the measure
 };
 
 }  // namespace casacore

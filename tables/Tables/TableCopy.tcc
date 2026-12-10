@@ -40,9 +40,9 @@
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <typename T>
-void TableCopy::cloneColumnTyped(const Table& fromTable, const std::string& fromColumn, Table& toTable,
-                                 const std::string& newColumn, const std::string& dataManagerName,
-                                 const Record& newdmInfo) {
+void TableCopy::cloneColumnTyped(const Table& fromTable, const std::string& fromColumn,
+                                 Table& toTable, const std::string& newColumn,
+                                 const std::string& dataManagerName, const Record& newdmInfo) {
   // Get existing column description.
   ColumnDesc cd(fromTable.tableDesc()[fromColumn]);
   if (cd.isScalar()) {

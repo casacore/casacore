@@ -436,7 +436,8 @@ IPosition FlagCatColumn::shape(rownr_t) {
   throw DataManError("LofarStMan: no data in column FLAG_CATEGORY");
 }
 
-LofarStMan::LofarStMan(const std::string& dataManName) : DataManager(), itsDataManName(dataManName) {}
+LofarStMan::LofarStMan(const std::string& dataManName)
+    : DataManager(), itsDataManName(dataManName) {}
 
 LofarStMan::LofarStMan(const std::string& dataManName, const Record&)
     : DataManager(), itsDataManName(dataManName) {}
@@ -458,7 +459,8 @@ std::string LofarStMan::dataManagerName() const { return itsDataManName; }
 
 Record LofarStMan::dataManagerSpec() const { return Record(); }
 
-DataManagerColumn* LofarStMan::makeScalarColumn(const std::string& name, int dtype, const std::string&) {
+DataManagerColumn* LofarStMan::makeScalarColumn(const std::string& name, int dtype,
+                                                const std::string&) {
   LofarColumn* col;
   if (name == "TIME" || name == "TIME_CENTROID") {
     col = new TimeColumn(this, dtype);
@@ -482,7 +484,8 @@ DataManagerColumn* LofarStMan::makeDirArrColumn(const std::string& name, int dat
   return makeIndArrColumn(name, dataType, dataTypeId);
 }
 
-DataManagerColumn* LofarStMan::makeIndArrColumn(const std::string& name, int dtype, const std::string&) {
+DataManagerColumn* LofarStMan::makeIndArrColumn(const std::string& name, int dtype,
+                                                const std::string&) {
   LofarColumn* col;
   if (name == "UVW") {
     col = new UvwColumn(this, dtype);

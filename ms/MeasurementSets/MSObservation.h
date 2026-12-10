@@ -88,7 +88,8 @@ class MSObservation : public MSObservationEnums, public MSTable<MSObservationEnu
   // </thrown>
   // <group name=tableLikeConstructors>
   MSObservation(const std::string &tableName, TableOption = Table::Old);
-  MSObservation(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
+  MSObservation(const std::string &tableName, const std::string &tableDescName,
+                TableOption = Table::Old);
   MSObservation(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSObservation(const Table &table);
   MSObservation(const MSObservation &other);

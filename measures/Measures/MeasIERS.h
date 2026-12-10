@@ -188,8 +188,8 @@ class MeasIERS {
   // </thrown>
   static bool getTable(Table &table, TableRecord &kws, ROTableRow &row,
                        RORecordFieldPtr<double> rfp[], std::string &vs, double &dt, int N,
-                       const std::string rfn[], const std::string &name, const std::string &rc, const std::string &dir,
-                       const Table *tabin = nullptr);
+                       const std::string rfn[], const std::string &name, const std::string &rc,
+                       const std::string &dir, const Table *tabin = nullptr);
 
   // Find and open table tab, using the rc variable, the dir and the name.
   // reqcols gives the names (in order) of the columns which must be present.
@@ -205,8 +205,9 @@ class MeasIERS {
   // </thrown>
   static bool getTable(Table &table, TableRecord &kws, ROTableRow &row,
                        Vector<RORecordFieldPtr<double>> &rfp, std::string &vs, double &dt,
-                       const Vector<std::string> &reqcols, Vector<std::string> &optcols, const std::string &name,
-                       const std::string &rc, const std::string &dir, const Table *tabin = nullptr);
+                       const Vector<std::string> &reqcols, Vector<std::string> &optcols,
+                       const std::string &name, const std::string &rc, const std::string &dir,
+                       const Table *tabin = nullptr);
 
   // A helper function for getTable() which is conceivably usable outside it,
   // for finding a table in the same way, but not requiring it to fit the IERS

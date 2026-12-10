@@ -150,7 +150,8 @@ class PagedImage : public ImageInterface<T> {
   PagedImage(const TiledShape& mapShape, const CoordinateSystem& coordinateInfo,
              const std::string& nameOfNewFile, TableLock::LockOption, unsigned int rowNumber = 0);
   PagedImage(const TiledShape& mapShape, const CoordinateSystem& coordinateInfo,
-             const std::string& nameOfNewFile, const TableLock& lockOptions, unsigned int rowNumber = 0);
+             const std::string& nameOfNewFile, const TableLock& lockOptions,
+             unsigned int rowNumber = 0);
   // </group>
 
   // Reconstruct an image from a pre-existing file.
@@ -167,8 +168,8 @@ class PagedImage : public ImageInterface<T> {
   // <group>
   PagedImage(const std::string& filename, TableLock::LockOption, MaskSpecifier = MaskSpecifier(),
              unsigned int rowNumber = 0);
-  PagedImage(const std::string& filename, const TableLock& lockOptions, MaskSpecifier = MaskSpecifier(),
-             unsigned int rowNumber = 0);
+  PagedImage(const std::string& filename, const TableLock& lockOptions,
+             MaskSpecifier = MaskSpecifier(), unsigned int rowNumber = 0);
   // </group>
 
   // Copy constructor (reference semantics).
@@ -398,8 +399,8 @@ class PagedImage : public ImageInterface<T> {
   void makePagedImage(const TiledShape& mapShape, const CoordinateSystem& coordinateInfo,
                       const std::string& nameOfNewFile, const TableLock& lockOptions,
                       unsigned int rowNumber);
-  void makePagedImage(const std::string& filename, const TableLock& lockOptions, const MaskSpecifier&,
-                      unsigned int rowNumber);
+  void makePagedImage(const std::string& filename, const TableLock& lockOptions,
+                      const MaskSpecifier&, unsigned int rowNumber);
 
   const Table& table() const { return const_cast<PagedImage<T>*>(this)->table(); }
 

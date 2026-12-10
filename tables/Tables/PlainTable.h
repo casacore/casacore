@@ -104,9 +104,9 @@ class PlainTable : public BaseTable {
   // Construct the object for an existing table.
   // It opens the table file, reads the table control information
   // and creates and initializes the required storage managers.
-  PlainTable(AipsIO&, unsigned int version, const std::string& name, const std::string& type, rownr_t nrrow,
-             int option, const TableLock& lockOptions, const TSMOption& tsmOption, bool addToCache,
-             unsigned int locknr);
+  PlainTable(AipsIO&, unsigned int version, const std::string& name, const std::string& type,
+             rownr_t nrrow, int option, const TableLock& lockOptions, const TSMOption& tsmOption,
+             bool addToCache, unsigned int locknr);
 
   // The destructor flushes (i.e. writes) the table if it is opened
   // for output and not marked for delete.

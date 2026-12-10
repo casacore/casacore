@@ -112,7 +112,8 @@ class MSField : public MSFieldEnums, public MSTable<MSFieldEnums> {
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSField referenceCopy(const std::string &newTableName, const Block<std::string> &writableColumns) const;
+  MSField referenceCopy(const std::string &newTableName,
+                        const Block<std::string> &writableColumns) const;
 
   // Add an ephemeris table (there can be many) to the Field table.
   // The table is copied from inputEphemTableName and named

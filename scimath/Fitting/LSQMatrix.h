@@ -205,12 +205,12 @@ class LSQMatrix : public RecordTransformable {
   // false returned if unexpectedly no data available for non-zero length
   // (put), or a field has zero length vector(get).
   // <group>
-  static bool putCArray(std::string &error, RecordInterface &out, const std::string &fname, unsigned int len,
-                        const double *const in);
+  static bool putCArray(std::string &error, RecordInterface &out, const std::string &fname,
+                        unsigned int len, const double *const in);
   static bool getCArray(std::string &error, const RecordInterface &in, const std::string &fname,
                         unsigned int len, double *&out);
-  static bool putCArray(std::string &error, RecordInterface &out, const std::string &fname, unsigned int len,
-                        const unsigned int *const in);
+  static bool putCArray(std::string &error, RecordInterface &out, const std::string &fname,
+                        unsigned int len, const unsigned int *const in);
   static bool getCArray(std::string &error, const RecordInterface &in, const std::string &fname,
                         unsigned int len, unsigned int *&out);
   // </group>

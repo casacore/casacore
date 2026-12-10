@@ -31,9 +31,9 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-std::string StreamLogSink::localId() { return std::string("StreamLogSink"); }
+std::string StreamLogSink::localId() { return "StreamLogSink"; }
 
-std::string StreamLogSink::id() const { return std::string("StreamLogSink"); }
+std::string StreamLogSink::id() const { return "StreamLogSink"; }
 
 StreamLogSink::StreamLogSink(ostream *theStream, bool del)
     : stream_p(theStream), deleteStream(del) {

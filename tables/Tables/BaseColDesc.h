@@ -30,7 +30,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Arrays/IPosition.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iosfwd.h>
 
 #include <string>
@@ -107,10 +106,10 @@ class BaseColumnDesc {
 
  public:
   // Construct the column base object.
-  BaseColumnDesc(const std::string& name, const std::string& comment, const std::string& dataManagerType,
-                 const std::string& dataManagerGroup, DataType, const std::string& dataTypeId, int options,
-                 unsigned int ndim, const IPosition& shape, bool isScalar, bool isArray,
-                 bool isTable);
+  BaseColumnDesc(const std::string& name, const std::string& comment,
+                 const std::string& dataManagerType, const std::string& dataManagerGroup, DataType,
+                 const std::string& dataTypeId, int options, unsigned int ndim,
+                 const IPosition& shape, bool isScalar, bool isArray, bool isTable);
 
   // Copy constructor (copy semantics).
   BaseColumnDesc(const BaseColumnDesc&);
@@ -222,20 +221,20 @@ class BaseColumnDesc {
   // </group>
 
  protected:
-  std::string colName_p;          // # column name
-  std::string comment_p;          // # comment
-  std::string dataManType_p;      // # default data manager type
-  std::string dataManGroup_p;     // # data manager group
-  DataType dtype_p;          // # datatype
-  std::string dtypeId_p;          // # datatype id for TpOther
-  int option_p;              // # column options
-  int nrdim_p;               // # #dimensions (<0 = unknown)
-  IPosition shape_p;         // # table array shape
-  unsigned int maxLength_p;  // # maximum value length (for strings)
-  TableRecord* keySetPtr_p;  // # set of keywords
-  bool isScalar_p;           // # true = column contains scalars
-  bool isArray_p;            // # true = column contains arrays
-  bool isTable_p;            // # true = column contains tables
+  std::string colName_p;       // # column name
+  std::string comment_p;       // # comment
+  std::string dataManType_p;   // # default data manager type
+  std::string dataManGroup_p;  // # data manager group
+  DataType dtype_p;            // # datatype
+  std::string dtypeId_p;       // # datatype id for TpOther
+  int option_p;                // # column options
+  int nrdim_p;                 // # #dimensions (<0 = unknown)
+  IPosition shape_p;           // # table array shape
+  unsigned int maxLength_p;    // # maximum value length (for strings)
+  TableRecord* keySetPtr_p;    // # set of keywords
+  bool isScalar_p;             // # true = column contains scalars
+  bool isArray_p;              // # true = column contains arrays
+  bool isTable_p;              // # true = column contains tables
 
   // Assignment (copy semantics).
   BaseColumnDesc& operator=(const BaseColumnDesc&);

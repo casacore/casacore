@@ -54,7 +54,7 @@ std::string constructMessage(const int pos, const std::string& command) {
   if ((pos > 0) && (pos < (int)command.length()) && (command[pos - 1] == '-'))
     newMesg << std::endl
             << "[TIP: Did you know we use \"~\" as the range operator (for a good reason)?]";
-  return std::string(newMesg.str().c_str());
+  return newMesg.str().c_str();
 }
 //
 //------------------------Time selection expression parser exceptions----------------
@@ -67,7 +67,8 @@ MSSelectionNullExpr::MSSelectionNullExpr(const std::string& str, Category c)
     : MSSelectionError(str, c) {}
 MSSelectionNullExpr::~MSSelectionNullExpr() noexcept {}
 
-MSSelectionNullTEN::MSSelectionNullTEN(const std::string& str, Category c) : MSSelectionError(str, c) {}
+MSSelectionNullTEN::MSSelectionNullTEN(const std::string& str, Category c)
+    : MSSelectionError(str, c) {}
 MSSelectionNullTEN::~MSSelectionNullTEN() noexcept {}
 //
 //------------------------Time selection expression parser exceptions----------------
@@ -178,7 +179,8 @@ MSSelectionObservationError::MSSelectionObservationError(const std::string& str,
     : MSSelectionError(str, c) {}
 MSSelectionObservationError::~MSSelectionObservationError() noexcept {}
 
-MSSelectionObservationParseError::MSSelectionObservationParseError(const std::string& str, Category c)
+MSSelectionObservationParseError::MSSelectionObservationParseError(const std::string& str,
+                                                                   Category c)
     : MSSelectionObservationError(str, c) {}
 MSSelectionObservationParseError::~MSSelectionObservationParseError() noexcept {}
 

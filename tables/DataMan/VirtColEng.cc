@@ -61,7 +61,8 @@ DataManagerColumn* VirtualColumnEngine::makeIndArrColumn(const std::string& colu
 
 // # Creating a direct array is by default the same as creating
 // # an indirect array.
-DataManagerColumn* VirtualColumnEngine::makeDirArrColumn(const std::string& columnName, int dataType,
+DataManagerColumn* VirtualColumnEngine::makeDirArrColumn(const std::string& columnName,
+                                                         int dataType,
                                                          const std::string& dataTypeId) {
   return makeIndArrColumn(columnName, dataType, dataTypeId);
 }

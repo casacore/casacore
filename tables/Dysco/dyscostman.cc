@@ -297,8 +297,7 @@ casacore::DataManagerColumn *DyscoStMan::makeScalarColumn(const std::string & /*
   throw DyscoStManError(s.str());
 }
 
-casacore::DataManagerColumn *DyscoStMan::makeDirArrColumn(const std::string &name,
-                                                          int dataType,
+casacore::DataManagerColumn *DyscoStMan::makeDirArrColumn(const std::string &name, int dataType,
                                                           const std::string & /*dataTypeID*/) {
   std::unique_ptr<DyscoStManColumn> col;
 

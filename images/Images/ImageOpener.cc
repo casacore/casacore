@@ -92,7 +92,7 @@ ImageOpener::ImageTypes ImageOpener::imageType(const std::string& name) {
       }
     }
     if (i > 0 && base.substr(i + 1) == "image") {
-      std::string descName = std::string(file.path().dirName()) + '/' + base.substr(0, i) + ".descr";
+      std::string descName = file.path().dirName() + '/' + base.substr(0, i) + ".descr";
       if (File(descName).isRegular()) {
         return GIPSY;
       }

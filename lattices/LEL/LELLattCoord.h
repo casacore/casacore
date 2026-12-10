@@ -29,7 +29,6 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/lattices/LEL/LELLattCoordBase.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

@@ -29,7 +29,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/fits/FITS/FITSTable.h>
 #include <casacore/casa/OS/Time.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 
 #include <string>
@@ -67,7 +66,8 @@ class FITSMultiTable : public FITSTabular {
   // description, the second argument is a function to generate the
   // FITSTabular  If not specified, a generic FITSTable is assumed.
   // The returned pointer IS controlled by this object.
-  FITSMultiTable(const Vector<std::string> &fileNames, FITSTabular *(*tabMaker)(const std::string &) = 0);
+  FITSMultiTable(const Vector<std::string> &fileNames,
+                 FITSTabular *(*tabMaker)(const std::string &) = 0);
   ~FITSMultiTable();
 
   virtual bool isValid() const;
@@ -103,9 +103,10 @@ class FITSMultiTable : public FITSTabular {
   // If verboseStatus is true, some status messages appear on cout.
   // If verboseErrors is true improperly named files names (not matching the above
   // pattern) are named on cerrt.
-  static Vector<std::string> filesInTimeRange(const std::string &directoryName, const Time &startTime,
-                                         const Time &endTime, bool verboseErrors = false,
-                                         bool verboseStatus = false);
+  static Vector<std::string> filesInTimeRange(const std::string &directoryName,
+                                              const Time &startTime, const Time &endTime,
+                                              bool verboseErrors = false,
+                                              bool verboseStatus = false);
   // return the time as found in the given string using the form given above
   // There are no sanity checks in this subroutine
   static Time timeFromFile(const std::string &fileName);

@@ -153,14 +153,16 @@ class HDF5Record {
   // Write an array of strings as attribute.
   // HDF5 cannot handle empty strings, so for empty strings a special
   // value is written.
-  static void writeArrString(hid_t parentHid, const std::string& name, const Array<std::string>& value);
+  static void writeArrString(hid_t parentHid, const std::string& name,
+                             const Array<std::string>& value);
 
   // Write a field containing an empty array.
   static void writeEmptyArray(hid_t groupHid, const std::string& name, int rank, DataType dtype);
 
   // Write a field containing a fixed length scalar value.
   template <typename T>
-  static void writeSca(hid_t parentHid, const std::string& name, const RecordInterface& rec, int i) {
+  static void writeSca(hid_t parentHid, const std::string& name, const RecordInterface& rec,
+                       int i) {
     T value;
     rec.get(i, value);
     HDF5DataType dtype((T*)nullptr);
@@ -169,7 +171,8 @@ class HDF5Record {
 
   // Write a field containing an array of fixed length elements.
   template <typename T>
-  static void writeArr(hid_t parentHid, const std::string& name, const RecordInterface& rec, int i) {
+  static void writeArr(hid_t parentHid, const std::string& name, const RecordInterface& rec,
+                       int i) {
     Array<T> value;
     rec.get(i, value);
     HDF5DataType dtype((T*)nullptr);

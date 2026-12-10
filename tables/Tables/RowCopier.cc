@@ -30,7 +30,7 @@
 #include <casacore/tables/Tables/Table.h>
 
 #include <casacore/casa/Arrays/IPosition.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/Vector.h>
 
 #include <string>

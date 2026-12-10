@@ -388,7 +388,8 @@ class StManColumn : public StManColumnBase {
   virtual void putScalarColumnCellsComplexV(const RefRows& rownrs, const Vector<Complex>* dataPtr);
   virtual void putScalarColumnCellsDComplexV(const RefRows& rownrs,
                                              const Vector<DComplex>* dataPtr);
-  virtual void putScalarColumnCellsStringV(const RefRows& rownrs, const Vector<std::string>* dataPtr);
+  virtual void putScalarColumnCellsStringV(const RefRows& rownrs,
+                                           const Vector<std::string>* dataPtr);
   // </group>
 
   // Get the array value in the given row.
@@ -548,7 +549,8 @@ class StManColumn : public StManColumnBase {
                                 const Array<Complex>* dataPtr);
   virtual void putSliceDComplexV(unsigned int rownr, const Slicer& ns,
                                  const Array<DComplex>* dataPtr);
-  virtual void putSliceStringV(unsigned int rownr, const Slicer& ns, const Array<std::string>* dataPtr);
+  virtual void putSliceStringV(unsigned int rownr, const Slicer& ns,
+                               const Array<std::string>* dataPtr);
   // </group>
 
   // Get the array values in the entire column.

@@ -28,7 +28,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/scimath/Functionals/Function.h>
 #include <casacore/scimath/Mathematics/AutoDiff.h>
 

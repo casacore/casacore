@@ -87,7 +87,7 @@ fnumwithunits:   FNUMBER
 		 }
                | FNUMBER UNIT
                  {
-		   MSUvDistGramlexGlobalUnits = std::string($2);
+		   MSUvDistGramlexGlobalUnits = $2;
 		   $$ = $1;
 		 }
                ;

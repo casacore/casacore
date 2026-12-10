@@ -216,7 +216,7 @@ std::string FITSImage::get_fitsname(const std::string& fullname) {
 
 //
 unsigned int FITSImage::get_hdunum(const std::string& fullname) {
-  std::string extname = std::string("");
+  std::string extname = "";
 
   std::string fullname_l;
   std::string fitsname;
@@ -239,7 +239,8 @@ unsigned int FITSImage::get_hdunum(const std::string& fullname) {
   // specification in the full name
   if (fitsname != fullname_l) {
     // isolate the extension specification
-    extstring = std::string(fullname_l, fitsname.length() + 1, fullname_length - fitsname.length() - 2);
+    extstring =
+        std::string(fullname_l, fitsname.length() + 1, fullname_length - fitsname.length() - 2);
 
     // check for the comma
     comma_pos = extstring.rfind(",", extstring.length());

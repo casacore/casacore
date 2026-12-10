@@ -208,7 +208,7 @@ class MSCalEngine {
   vector<vector<int>> itsMount;              // # 1=alt-az  0=else
   vector<vector<MDirection>> itsFieldDir;    // # J2000 field directions
   bool itsReadFieldDir;                      // # false: explicit directions
-  std::string itsDirColName;                      // # FIELD DIR column to read
+  std::string itsDirColName;                 // # FIELD DIR column to read
   vector<vector<MBaseline>> itsAntMB;        // # J2000 MBaseline per antenna
   vector<vector<Vector<double>>> itsAntUvw;  // # J2000 UVW per antenna
   vector<Block<bool>> itsUvwFilled;          // # is UVW filled for antenna i?

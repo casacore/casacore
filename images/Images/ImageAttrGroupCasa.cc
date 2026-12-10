@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/images/Images/ImageAttrGroupCasa.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/tables/Tables/TableRow.h>
 #include <casacore/tables/Tables/TableColumn.h>

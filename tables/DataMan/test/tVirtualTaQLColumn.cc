@@ -222,8 +222,8 @@ void check(const Table& tab, bool showname) {
     snprintf(str, sizeof(str), "V%i_", i);
     if (abval != i || acval != i + 1 || int(adval) != i + 2 || aeval != i + 3 || afval != str ||
         agval != DComplex(i + 2) || acalccval != 10 ||
-        static_cast<std::string&>(acalcafval) != (afval + "1234").substr(0, 4) ||
-        acalcval != abval + 10 || acalc3val != abval * acval) {
+        acalcafval != (afval + "1234").substr(0, 4) || acalcval != abval + 10 ||
+        acalc3val != abval * acval) {
       cout << "error in row " << i << ": " << abval << ", " << acval << ", " << adval << ", "
            << aeval << ", " << afval << ", " << agval << ", " << acalcval << ", " << acalc3val
            << endl;

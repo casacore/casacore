@@ -25,6 +25,7 @@
 // #
 
 #include <casacore/casa/aips.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Arrays/ArrayLogical.h>

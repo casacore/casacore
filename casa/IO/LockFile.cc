@@ -69,8 +69,9 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-LockFile::LockFile(const std::string& fileName, double inspectInterval, bool create, bool setRequestFlag,
-                   bool mustExist, unsigned int seqnr, bool permLocking, bool noLocking)
+LockFile::LockFile(const std::string& fileName, double inspectInterval, bool create,
+                   bool setRequestFlag, bool mustExist, unsigned int seqnr, bool permLocking,
+                   bool noLocking)
     : itsWritable(true),
       itsAddToList(setRequestFlag),
       itsInterval(inspectInterval),

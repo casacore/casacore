@@ -53,9 +53,9 @@ class MSFitsOutputAstron {
   // <br>If asMultiSource=True a multi-source UVFits file is written.
   // <br>If combineSpw=True, all spectral-windows of a frequency group
   // are combined.
-  static bool writeFitsFile(const std::string& fitsfile, const MeasurementSet& ms, const std::string& column,
-                            int startchan = -1, int nchan = -1, int stepchan = -1,
-                            bool writeSysCal = false, bool asMultiSource = false,
+  static bool writeFitsFile(const std::string& fitsfile, const MeasurementSet& ms,
+                            const std::string& column, int startchan = -1, int nchan = -1,
+                            int stepchan = -1, bool writeSysCal = false, bool asMultiSource = false,
                             bool combineSpw = false, bool writeStation = false,
                             double sensitivity = 1.0);
 

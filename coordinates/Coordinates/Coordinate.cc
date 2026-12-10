@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/coordinates/Coordinates/Coordinate.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/casa/Arrays/Vector.h>
@@ -290,8 +291,8 @@ void Coordinate::getPrecision(int& precision, Coordinate::formatType& format, bo
 }
 
 std::string Coordinate::format(std::string& units, Coordinate::formatType format, double worldValue,
-                          unsigned int worldAxis, bool isAbsolute, bool showAsAbsolute,
-                          int precision, bool usePrecForMixed) const
+                               unsigned int worldAxis, bool isAbsolute, bool showAsAbsolute,
+                               int precision, bool usePrecForMixed) const
 //
 // isAbsolute
 //    T means the worldValue is given as absolute
@@ -407,8 +408,8 @@ std::string Coordinate::format(std::string& units, Coordinate::formatType format
 }
 
 std::string Coordinate::formatQuantity(std::string& units, Coordinate::formatType format2,
-                                  const Quantum<double>& worldValue, unsigned int worldAxis,
-                                  bool isAbsolute, bool showAsAbsolute, int precision) {
+                                       const Quantum<double>& worldValue, unsigned int worldAxis,
+                                       bool isAbsolute, bool showAsAbsolute, int precision) {
   DebugAssert(worldAxis < nWorldAxes(), AipsError);
 
   // Use derived class formatter
@@ -419,7 +420,8 @@ std::string Coordinate::formatQuantity(std::string& units, Coordinate::formatTyp
 
 // after = factor * before
 bool Coordinate::find_scale_factor(std::string& error, Vector<double>& factor,
-                                   const Vector<std::string>& units, const Vector<std::string>& oldUnits) {
+                                   const Vector<std::string>& units,
+                                   const Vector<std::string>& oldUnits) {
   factor.resize(units.nelements());
   bool ok = (units.nelements() == oldUnits.nelements());
   if (!ok) {
@@ -453,30 +455,29 @@ std::string Coordinate::typeToString(Coordinate::Type type) {
   // Coordinate::showType() but then I need an object
   //
   if (type == Coordinate::LINEAR) {
-    return std::string("Linear");
+    return "Linear";
   } else if (type == Coordinate::DIRECTION) {
-    return std::string("Direction");
+    return "Direction";
   } else if (type == Coordinate::SPECTRAL) {
-    return std::string("Spectral");
+    return "Spectral";
   } else if (type == Coordinate::STOKES) {
-    return std::string("Stokes");
+    return "Stokes";
   } else if (type == Coordinate::QUALITY) {
-    return std::string("Quality");
+    return "Quality";
   } else if (type == Coordinate::TABULAR) {
-    return std::string("Tabular");
+    return "Tabular";
   } else if (type == Coordinate::COORDSYS) {
-    return std::string("System");
+    return "System";
   } else {
-    return std::string("Unknown - function Coordinate::typeToString needs development");
+    return "Unknown - function Coordinate::typeToString needs development";
   }
-  return std::string("");
+  return "";
 }
 
 void Coordinate::set_error(const std::string& errorMsg) const { error_p = errorMsg; }
 
 Coordinate* Coordinate::makeFourierCoordinate(const Vector<bool>&, const Vector<int>&) const {
-  std::string tmp =
-      std::string("Coordinates of type ") + showType() + std::string(" cannot be Fourier Transformed");
+  std::string tmp = "Coordinates of type " + showType() + " cannot be Fourier Transformed";
   throw AipsError(tmp);
 }
 
@@ -496,33 +497,33 @@ void Coordinate::fourierUnits(std::string& nameOut, std::string& unitOut, std::s
   //
   if (type == Coordinate::DIRECTION) {
     if (unitIn2 == rad) {
-      unitInCanon = std::string("rad");
+      unitInCanon = "rad";
       if (axis == 0) {
-        nameOut = std::string("UU");
+        nameOut = "UU";
       } else if (axis == 1) {
-        nameOut = std::string("VV");
+        nameOut = "VV";
       } else {
         throw(AipsError("Illegal DirectionCoordinate axis"));
       }
-      unitOut = std::string("lambda");
+      unitOut = "lambda";
     } else {
-      nameOut = std::string("Inverse(") + nameIn + std::string(")");
-      unitOut = std::string("1/") + unitIn;
+      nameOut = "Inverse(" + nameIn + ")";
+      unitOut = "1/" + unitIn;
       unitInCanon = unitIn;
     }
   } else if (type == Coordinate::LINEAR || type == Coordinate::SPECTRAL ||
              type == Coordinate::TABULAR) {
     if (unitIn2 == freq) {
-      nameOut = std::string("Time");
-      unitOut = std::string("s");
+      nameOut = "Time";
+      unitOut = "s";
       unitInCanon = "Hz";
     } else if (unitIn2 == time) {
-      nameOut = std::string("Frequency");
-      unitOut = std::string("Hz");
+      nameOut = "Frequency";
+      unitOut = "Hz";
       unitInCanon = "s";
     } else {
-      nameOut = std::string("Inverse(") + nameIn + std::string(")");
-      unitOut = std::string("1/") + unitIn;
+      nameOut = "Inverse(" + nameIn + ")";
+      unitOut = "1/" + unitIn;
       unitInCanon = unitIn;
     }
   } else if (type == Coordinate::STOKES) {
@@ -532,8 +533,8 @@ void Coordinate::fourierUnits(std::string& nameOut, std::string& unitOut, std::s
   } else if (type == Coordinate::COORDSYS) {
     throw(AipsError("Cannot provide Fourier coordinate name for CoordinateSystem coordinate"));
   } else {
-    nameOut = std::string("Inverse(") + nameIn + std::string(")");
-    unitOut = std::string("1/") + unitIn;
+    nameOut = "Inverse(" + nameIn + ")";
+    unitOut = "1/" + unitIn;
     unitInCanon = unitIn;
   }
 }

@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/coordinates/Coordinates/SpectralCoordinate.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/coordinates/Coordinates/TabularCoordinate.h>
 #include <casacore/coordinates/Coordinates/LinearXform.h>
 #include <casacore/coordinates/Coordinates/LinearCoordinate.h>
@@ -260,8 +261,9 @@ SpectralCoordinate::SpectralCoordinate(MFrequency::Types freqType, MDoppler::Typ
 }
 
 SpectralCoordinate::SpectralCoordinate(MFrequency::Types freqType,
-                                       const Vector<double>& wavelengths, const std::string& waveUnit,
-                                       double restFrequency, bool inAir)
+                                       const Vector<double>& wavelengths,
+                                       const std::string& waveUnit, double restFrequency,
+                                       bool inAir)
     : Coordinate(),
       type_p(freqType),
       conversionType_p(type_p),
@@ -381,7 +383,7 @@ SpectralCoordinate::~SpectralCoordinate() {
 
 Coordinate::Type SpectralCoordinate::type() const { return Coordinate::SPECTRAL; }
 
-std::string SpectralCoordinate::showType() const { return std::string("Spectral"); }
+std::string SpectralCoordinate::showType() const { return "Spectral"; }
 
 unsigned int SpectralCoordinate::nPixelAxes() const { return 1; }
 
@@ -693,22 +695,22 @@ bool SpectralCoordinate::specTypetoString(std::string& stypeString, const SpecTy
 
   switch (specType) {
     case FREQ:
-      stypeString = std::string("frequency");
+      stypeString = "frequency";
       break;
     case VRAD:
-      stypeString = std::string("radio velocity");
+      stypeString = "radio velocity";
       break;
     case VOPT:
-      stypeString = std::string("optical velocity");
+      stypeString = "optical velocity";
       break;
     case BETA:
-      stypeString = std::string("true");
+      stypeString = "true";
       break;
     case WAVE:
-      stypeString = std::string("wavelength");
+      stypeString = "wavelength";
       break;
     case AWAV:
-      stypeString = std::string("air wavelength");
+      stypeString = "air wavelength";
       break;
     default:
       rvalue = false;
@@ -1506,7 +1508,7 @@ void SpectralCoordinate::restoreVelocity(SpectralCoordinate*& pSpectral,
   // velType was added after the initial deployment so its optional
 
   MDoppler::Types velType = MDoppler::RADIO;  // Must match what's defined
-  std::string velUnit("km/s");                     // in  Constructors
+  std::string velUnit("km/s");                // in  Constructors
   if (subrec.isDefined("velType")) {          // optional
     velType = static_cast<MDoppler::Types>(subrec.asInt("velType"));
   } else if (subrec.isDefined("prefVelType")) {  // name changed
@@ -1896,9 +1898,10 @@ bool SpectralCoordinate::setFormatUnit(const std::string& unit) {
   return true;
 }
 
-std::string SpectralCoordinate::format(std::string& units, Coordinate::formatType format, double worldValue,
-                                  unsigned int worldAxis, bool isAbsolute, bool showAsAbsolute,
-                                  int precision, bool usePrecForMixed) const {
+std::string SpectralCoordinate::format(std::string& units, Coordinate::formatType format,
+                                       double worldValue, unsigned int worldAxis, bool isAbsolute,
+                                       bool showAsAbsolute, int precision,
+                                       bool usePrecForMixed) const {
   AlwaysAssert(worldAxis < nWorldAxes(), AipsError);
 
   // Check format
@@ -2065,7 +2068,7 @@ std::string SpectralCoordinate::formatRestFrequencies() const {
   std::string unit = worldAxisUnits()(0);
   const unsigned int n = rfs.nelements();
   //
-  if (n == 0) return std::string("");
+  if (n == 0) return "";
 
   // It should never be that the active rest frequency is zero
   // but there is more than one.  Zero is often used when making
@@ -2094,8 +2097,8 @@ std::string SpectralCoordinate::formatRestFrequencies() const {
   return oss.str();
 }
 
-void SpectralCoordinate::makeWCS(::wcsprm& wcs, const std::string& ctype, double refPix, double refVal,
-                                 double inc, double pc, double restFreq) {
+void SpectralCoordinate::makeWCS(::wcsprm& wcs, const std::string& ctype, double refPix,
+                                 double refVal, double inc, double pc, double restFreq) {
   wcs.flag = -1;
   init_wcs(wcs, 1);
 

@@ -27,6 +27,7 @@
 #define SCIMATH_STATISTICSUTILITIES_TCC
 
 #include <casacore/scimath/StatsFramework/StatisticsUtilities.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/OS/OMP.h>
 #include <casacore/casa/Utilities/GenSort.h>

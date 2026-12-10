@@ -504,8 +504,8 @@ class DirectionCoordinate : public Coordinate {
   virtual void getPrecision(int& precision, Coordinate::formatType& format, bool showAsAbsolute,
                             int defPrecScientific, int defPrecFixed, int defPrecTime) const;
   virtual std::string format(std::string& units, Coordinate::formatType format, double worldValue,
-                        unsigned int axis, bool isAbsolute, bool showAsAbsolute, int precision = -1,
-                        bool usePrecForMixed = false) const;
+                             unsigned int axis, bool isAbsolute, bool showAsAbsolute,
+                             int precision = -1, bool usePrecForMixed = false) const;
   //</group>
 
   // Fix cylindrical coordinates to put the longitude in [-180,180] range.
@@ -530,7 +530,8 @@ class DirectionCoordinate : public Coordinate {
 
   // Recover the DirectionCoordinate from a record.
   // A null pointer means that the restoration did not succeed.
-  static DirectionCoordinate* restore(const RecordInterface& container, const std::string& fieldName);
+  static DirectionCoordinate* restore(const RecordInterface& container,
+                                      const std::string& fieldName);
 
   // Make a copy of the DirectionCoordinate using new. The caller
   // is responsible for calling delete.
@@ -614,11 +615,11 @@ class DirectionCoordinate : public Coordinate {
   void checkFormat(Coordinate::formatType& format, bool absolute) const;
 
   // Format a latitude.
-  std::string formatLatitude(std::string& units, MVAngle& mVA, bool absolute, Coordinate::formatType form,
-                        int prec) const;
+  std::string formatLatitude(std::string& units, MVAngle& mVA, bool absolute,
+                             Coordinate::formatType form, int prec) const;
   // Format a longitude.
-  std::string formatLongitude(std::string& units, MVAngle& mVA, MDirection::GlobalTypes gtype, bool absolute,
-                         Coordinate::formatType form, int prec) const;
+  std::string formatLongitude(std::string& units, MVAngle& mVA, MDirection::GlobalTypes gtype,
+                              bool absolute, Coordinate::formatType form, int prec) const;
 
   // Mixed pixel/world coordinate conversion.  Vector in must
   // be length nWorldAxes (2).  Specify whether longitude

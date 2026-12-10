@@ -54,7 +54,8 @@ bool AipsrcValue<T>::find(T &value, const std::string &keyword, const T &deflt) 
 }
 
 template <class T>
-bool AipsrcValue<T>::find(T &value, const std::string &keyword, const Unit &defun, const Unit &resun) {
+bool AipsrcValue<T>::find(T &value, const std::string &keyword, const Unit &defun,
+                          const Unit &resun) {
   std::string res;
   bool x = Aipsrc::find(res, keyword, 0);
   if (x) {
@@ -68,8 +69,8 @@ bool AipsrcValue<T>::find(T &value, const std::string &keyword, const Unit &defu
 }
 
 template <class T>
-bool AipsrcValue<T>::find(T &value, const std::string &keyword, const Unit &defun, const Unit &resun,
-                          const T &deflt) {
+bool AipsrcValue<T>::find(T &value, const std::string &keyword, const Unit &defun,
+                          const Unit &resun, const T &deflt) {
   return (find(value, keyword, defun, resun) ? true : (value = deflt, false));
 }
 

@@ -37,7 +37,6 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/casa/HDF5/HDF5File.h>
 #include <casacore/casa/OS/File.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>

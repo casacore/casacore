@@ -157,7 +157,9 @@ class TableMeasDescBase {
 
   // Returns the reference code for this object given a string.  Throws
   // an exception if the refString is invalid for this object.
-  unsigned int refCode(const std::string& refString) const { return itsMeasType.refCode(refString); }
+  unsigned int refCode(const std::string& refString) const {
+    return itsMeasType.refCode(refString);
+  }
 
   // Translates the refCode for the descriptors measure type.
   const std::string& refType(unsigned int refCode) const { return itsMeasType.refType(refCode); }

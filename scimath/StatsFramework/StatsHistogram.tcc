@@ -27,6 +27,7 @@
 #define SCIMATH_STATSHISTOGRAM_TCC
 
 #include <casacore/scimath/StatsFramework/StatsHistogram.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <algorithm>
 #include <iterator>

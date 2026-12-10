@@ -161,7 +161,8 @@ class MSRange {
 
   // get the range of a ScalarColumn<Int>, correct for 1-based
   // indexing if oneBased is true, and add to out record.
-  void scalarRange(Record& out, const std::string& item, const ScalarColumn<int>& id, bool oneBased);
+  void scalarRange(Record& out, const std::string& item, const ScalarColumn<int>& id,
+                   bool oneBased);
 
   // get the range of a ScalarColumn<Int>
   Vector<int> scalarRange(const ScalarColumn<int>& id);

@@ -37,7 +37,7 @@
 #include <sys/types.h>
 #include <unistd.h>
 #include <fcntl.h>
-#include <errno.h>                 // needed for errno
+#include <errno.h>  // needed for errno
 #include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 

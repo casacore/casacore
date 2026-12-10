@@ -57,8 +57,7 @@ class DyscoStMan : public casacore::DataManager {
    * column.
    * @param name Storage manager name.
    */
-  DyscoStMan(unsigned dataBitRate, unsigned weightBitRate,
-             const std::string &name = "DyscoStMan");
+  DyscoStMan(unsigned dataBitRate, unsigned weightBitRate, const std::string &name = "DyscoStMan");
 
   /**
    * Initialize the storage manager to use a Gaussian distribution for the
@@ -209,8 +208,7 @@ class DyscoStMan : public casacore::DataManager {
    * casacore::Record& spec).
    * @returns A DyscoStMan with given specs.
    */
-  static casacore::DataManager *makeObject(const std::string &name,
-                                           const casacore::Record &spec) {
+  static casacore::DataManager *makeObject(const std::string &name, const casacore::Record &spec) {
     return new DyscoStMan(name, spec);
   }
 
@@ -332,18 +330,15 @@ class DyscoStMan : public casacore::DataManager {
   // The caller will NOT delete the newly created object.
   // Create a scalar column.
   virtual casacore::DataManagerColumn *makeScalarColumn(
-      const std::string &name, int dataType,
-      const std::string &dataTypeID) final override;
+      const std::string &name, int dataType, const std::string &dataTypeID) final override;
 
   // Create a direct array column.
   virtual casacore::DataManagerColumn *makeDirArrColumn(
-      const std::string &name, int dataType,
-      const std::string &dataTypeID) final override;
+      const std::string &name, int dataType, const std::string &dataTypeID) final override;
 
   // Create an indirect array column.
   virtual casacore::DataManagerColumn *makeIndArrColumn(
-      const std::string &name, int dataType,
-      const std::string &dataTypeID) final override;
+      const std::string &name, int dataType, const std::string &dataTypeID) final override;
 
   virtual casacore::rownr_t resync64(casacore::rownr_t nRow) final override;
 

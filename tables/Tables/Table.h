@@ -240,13 +240,14 @@ class Table {
   // of 5 seconds. Otherwise DefaultLocking keeps the locking options
   // of the already open table.
   // <group>
-  explicit Table(const std::string& tableName, TableOption = Table::Old, const TSMOption& = TSMOption());
+  explicit Table(const std::string& tableName, TableOption = Table::Old,
+                 const TSMOption& = TSMOption());
   Table(const std::string& tableName, const TableLock& lockOptions, TableOption = Table::Old,
         const TSMOption& = TSMOption());
   Table(const std::string& tableName, const std::string& tableDescName, TableOption = Table::Old,
         const TSMOption& = TSMOption());
-  Table(const std::string& tableName, const std::string& tableDescName, const TableLock& lockOptions,
-        TableOption = Table::Old, const TSMOption& = TSMOption());
+  Table(const std::string& tableName, const std::string& tableDescName,
+        const TableLock& lockOptions, TableOption = Table::Old, const TSMOption& = TSMOption());
   // </group>
 
   // Make a new empty table (plain (scratch) or memory type).
@@ -324,9 +325,11 @@ class Table {
   // of 5 seconds. Otherwise DefaultLocking keeps the locking options
   // of the already open table.
   // <group>
-  explicit Table(const Block<Table>& tables, const Block<std::string>& subTables = Block<std::string>(),
+  explicit Table(const Block<Table>& tables,
+                 const Block<std::string>& subTables = Block<std::string>(),
                  const std::string& subDirName = std::string());
-  explicit Table(const Block<std::string>& tableNames, const Block<std::string>& subTables = Block<std::string>(),
+  explicit Table(const Block<std::string>& tableNames,
+                 const Block<std::string>& subTables = Block<std::string>(),
                  TableOption = Table::Old, const TSMOption& = TSMOption(),
                  const std::string& subDirName = std::string());
   Table(const Block<std::string>& tableNames, const Block<std::string>& subTables,
@@ -437,7 +440,7 @@ class Table {
   // FileLocker::Write and on option (TableLock::AutoLocking,
   // TableLock::ReadLocking, or TableLock::PermanentLocking).
   static Vector<std::string> getLockedTables(FileLocker::LockType = FileLocker::Read,
-                                        int lockOption = -1);
+                                             int lockOption = -1);
 
   // Determine if column or keyword table data have changed
   // (or is being changed) since the last time this function was called.
@@ -805,7 +808,8 @@ class Table {
   Table sort(const std::string& columnName, int = Sort::Ascending, int = Sort::ParSort) const;
   // Sort on multiple columns. The principal column has to be the
   // first element in the Block of column names.
-  Table sort(const Block<std::string>& columnNames, int = Sort::Ascending, int = Sort::ParSort) const;
+  Table sort(const Block<std::string>& columnNames, int = Sort::Ascending,
+             int = Sort::ParSort) const;
   // Sort on multiple columns. The principal column has to be the
   // first element in the Block of column names.
   // The order can be given per column.
@@ -979,7 +983,8 @@ class Table {
   static bool canDeleteTable(const std::string& tableName, bool checkSubTables = false)
       __attribute__((deprecated("Now use TableUtil::canDeleteTable")));
   // # [[deprecated ("Now use TableUtil::canDeleteTable")]]
-  static bool canDeleteTable(std::string& message, const std::string& tableName, bool checkSubTables = false)
+  static bool canDeleteTable(std::string& message, const std::string& tableName,
+                             bool checkSubTables = false)
       __attribute__((deprecated("Now use TableUtil::canDeleteTable")));
   // # [[deprecated ("Now use TableUtil::deleteTable")]]
   static void deleteTable(const std::string& tableName, bool checkSubTables = false)
@@ -1016,8 +1021,8 @@ class Table {
   Table(const std::shared_ptr<BaseTable>&);
 
   // Open an existing table.
-  void open(const std::string& name, const std::string& type, int tableOption, const TableLock& lockOptions,
-            const TSMOption& tsmOpt);
+  void open(const std::string& name, const std::string& type, int tableOption,
+            const TableLock& lockOptions, const TSMOption& tsmOpt);
 
  private:
   // Construct a BaseTable object from the table file.
@@ -1140,8 +1145,8 @@ inline void Table::removeRow(const RowNumbers& rownrs) { baseTabPtr_p->removeRow
 inline void Table::addColumn(const ColumnDesc& columnDesc, bool addToParent) {
   baseTabPtr_p->addColumn(columnDesc, addToParent);
 }
-inline void Table::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
-                             bool addToParent) {
+inline void Table::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager,
+                             bool byName, bool addToParent) {
   baseTabPtr_p->addColumn(columnDesc, dataManager, byName, addToParent);
 }
 inline void Table::addColumn(const ColumnDesc& columnDesc, const DataManager& dataManager,

@@ -282,8 +282,8 @@ class ScaledArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType> 
   void scaleColumnOnPut(const Array<VirtualType>& array, Array<StoredType>& stored);
 
   // # Now define the data members.
-  std::string scaleName_p;                         // # name of scale column
-  std::string offsetName_p;                        // # name of offset column
+  std::string scaleName_p;                    // # name of scale column
+  std::string offsetName_p;                   // # name of offset column
   VirtualType scale_p;                        // # scale factor
   VirtualType offset_p;                       // # offset value
   bool fixedScale_p;                          // # scale is a fixed column

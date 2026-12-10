@@ -28,7 +28,7 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/tables/TaQL/ExprAggrNode.h>
 #include <vector>
 #include <string>
@@ -561,7 +561,8 @@ class TableExprGroupFuncDate : public TableExprGroupFuncBase {
 // </synopsis>
 class TableExprGroupFuncString : public TableExprGroupFuncBase {
  public:
-  explicit TableExprGroupFuncString(TableExprNodeRep* node, const std::string& initValue = std::string())
+  explicit TableExprGroupFuncString(TableExprNodeRep* node,
+                                    const std::string& initValue = std::string())
       : TableExprGroupFuncBase(node), itsValue(initValue) {}
   virtual ~TableExprGroupFuncString();
   virtual std::string getString(const vector<TableExprId>&);

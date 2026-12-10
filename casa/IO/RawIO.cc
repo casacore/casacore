@@ -99,7 +99,9 @@ size_t RawIO::write(size_t nvalues, const Complex* value) { return TypeIO::write
 
 size_t RawIO::write(size_t nvalues, const DComplex* value) { return TypeIO::write(nvalues, value); }
 
-size_t RawIO::write(size_t nvalues, const std::string* value) { return TypeIO::write(nvalues, value); }
+size_t RawIO::write(size_t nvalues, const std::string* value) {
+  return TypeIO::write(nvalues, value);
+}
 
 size_t RawIO::read(size_t nvalues, bool* value) { return TypeIO::read(nvalues, value); }
 

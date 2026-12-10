@@ -27,7 +27,6 @@
 #define MEASURES_QUALITY_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 
 #include <string>

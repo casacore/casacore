@@ -25,6 +25,7 @@
 
 // we NEED to include aips(env).h before using any AIPS_xyz defines
 #include <casacore/casa/OS/Directory.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #if defined(AIPS_SOLARIS) || defined(AIPS_OSF)
 #if defined(AIPS_OSF)
@@ -61,9 +62,9 @@ extern "C" {  // missing in system include file
 #include <casacore/casa/Utilities/Assert.h>
 
 #include <casacore/casa/stdexcept.h>
-#include <unistd.h>                // needed for rmdir, unlink
-#include <sys/stat.h>              // needed for mkdir
-#include <errno.h>                 // needed for errno
+#include <unistd.h>    // needed for rmdir, unlink
+#include <sys/stat.h>  // needed for mkdir
+#include <errno.h>     // needed for errno
 #include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 
@@ -350,7 +351,8 @@ void Directory::move(const Path& target, bool overwrite) {
 //     return find (Regex (Regex::fromString (fileName)), followSymLinks);
 // }
 
-Vector<std::string> Directory::find(const Regex& regexp, bool followSymLinks, bool recursive) const {
+Vector<std::string> Directory::find(const Regex& regexp, bool followSymLinks,
+                                    bool recursive) const {
   DirectoryIterator iter(*this);
   Vector<std::string> myentries(10);
   unsigned int count = 0;
@@ -412,7 +414,7 @@ Vector<std::string> Directory::shellExpand(const Vector<std::string>& files, boo
     try {
       exp = Regex::fromPattern(path.baseName());
     } catch (invalid_argument& x) {
-      std::string msg = std::string("Error parsing file pattern ") + files(i);
+      std::string msg = "Error parsing file pattern " + files(i);
       throw(AipsError(msg));
     }
 

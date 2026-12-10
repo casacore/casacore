@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/DataMan/TSMOption.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/System/AipsrcValue.h>
 
 #include <string>

@@ -30,9 +30,9 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
-#include <fcntl.h>                 // needed for creat
-#include <unistd.h>                // needed for unlink, etc.
-#include <errno.h>                 // needed for errno
+#include <fcntl.h>   // needed for creat
+#include <unistd.h>  // needed for unlink, etc.
+#include <errno.h>   // needed for errno
 #include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 #include <casacore/casa/stdlib.h>  // needed for system

@@ -51,7 +51,8 @@
 
 #include <string>
 // # This function simulates the same function in DOImage2.cc.
-std::string substituteOID(Block<LatticeExprNode>& nodes, std::string& exprName, const std::string& expr) {
+std::string substituteOID(Block<LatticeExprNode>& nodes, std::string& exprName,
+                          const std::string& expr) {
   nodes.resize(0, false, true);
   exprName = expr;
   return expr;

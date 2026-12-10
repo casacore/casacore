@@ -31,7 +31,6 @@
 #include <casacore/tables/Tables/TableLockData.h>
 #include <casacore/tables/Tables/BaseTable.h>
 #include <casacore/tables/Tables/StorageOption.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
 #include <map>
@@ -279,8 +278,8 @@ class ColumnSet {
   // Start checking at the given index in the array.
   // It returns false if the name has already been used.
   // By default an exception is thrown if the name has already been used.
-  bool checkDataManagerName(const std::string& name, unsigned int from, const std::string& tableName,
-                            bool doTthrow = true) const;
+  bool checkDataManagerName(const std::string& name, unsigned int from,
+                            const std::string& tableName, bool doTthrow = true) const;
 
   // Do the actual addition of a column.
   void doAddColumn(const ColumnDesc& columnDesc, DataManager* dataManPtr);
@@ -304,9 +303,9 @@ class ColumnSet {
   std::shared_ptr<MultiFileBase> multiFile_p;
   rownr_t nrrow_p;  // # #rows
   BaseTable* baseTablePtr_p;
-  TableLockData* lockPtr_p;          // # lock object
+  TableLockData* lockPtr_p;               // # lock object
   std::map<std::string, void*> colMap_p;  // # list of PlainColumns
-  unsigned int seqCount_p;           // # sequence number count
+  unsigned int seqCount_p;                // # sequence number count
   // #                                           (used for unique seqnr)
   Block<void*> blockDataMan_p;   // # list of data managers
   Block<bool> dataManChanged_p;  // # data has changed

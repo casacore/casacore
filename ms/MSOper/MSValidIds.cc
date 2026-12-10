@@ -31,7 +31,6 @@
 #include <casacore/ms/MeasurementSets/MSColumns.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 

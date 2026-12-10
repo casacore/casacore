@@ -44,7 +44,6 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
 #include <casacore/tables/Tables/TableRecord.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

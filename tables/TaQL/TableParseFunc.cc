@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/TableParseFunc.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/TableParseQuery.h>
 #include <casacore/tables/TaQL/TaQLJoin.h>
 #include <casacore/tables/TaQL/ExprConeNode.h>

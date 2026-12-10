@@ -99,8 +99,9 @@ class TableIterProxy {
   // It can only be used for numerical columns (not complex).
   // However, if for a string column the interbval is set to non-zero, it
   // means that case-insensitive comparison will be used.
-  TableIterProxy(const TableProxy& tab, const Vector<std::string>& columns, const std::string& order,
-                 const std::string& sortType, const Vector<double>& intervals = Vector<double>());
+  TableIterProxy(const TableProxy& tab, const Vector<std::string>& columns,
+                 const std::string& order, const std::string& sortType,
+                 const Vector<double>& intervals = Vector<double>());
 
   // Copy constructor (copy semantics).
   TableIterProxy(const TableIterProxy&);
@@ -129,8 +130,9 @@ class TableIterProxy {
 
  private:
   // Make an iterator where iteration intervals may have been given.
-  void makeStepIter(const Table& tab, const Block<std::string>& columns, const Vector<double>& iterSteps,
-                    TableIterator::Order order, TableIterator::Option sortType);
+  void makeStepIter(const Table& tab, const Block<std::string>& columns,
+                    const Vector<double>& iterSteps, TableIterator::Order order,
+                    TableIterator::Option sortType);
 
   // # Data members
   TableIterator iter_p;

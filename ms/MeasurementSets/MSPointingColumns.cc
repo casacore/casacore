@@ -29,7 +29,6 @@
 #include <casacore/tables/Tables/ColDescSet.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/TableRecord.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

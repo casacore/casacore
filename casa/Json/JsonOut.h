@@ -28,7 +28,6 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/vector.h>
@@ -125,8 +124,8 @@ class JsonOut {
   // It is possible to define the comment delimiters
   // (e.g., / * and * /  or  // and empty).
   // If commentStart is empty, possible comments are ignored.
-  void start(const std::string& commentStart = std::string(), const std::string& commentEnd = std::string(),
-             const std::string& indent = "  ");
+  void start(const std::string& commentStart = std::string(),
+             const std::string& commentEnd = std::string(), const std::string& indent = "  ");
 
   // End a structure by clearing the indentation and writing a }.
   // It checks if inside a JSON structure.

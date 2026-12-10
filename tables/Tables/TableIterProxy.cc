@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/Tables/TableIterProxy.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableProxy.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
 #include <casacore/tables/Tables/TableError.h>

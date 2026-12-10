@@ -62,8 +62,8 @@ PGPlotter::~PGPlotter() {
   // Nothing
 }
 
-PGPlotter PGPlotter::create(const std::string &device, unsigned int mincolors, unsigned int maxcolors,
-                            unsigned int sizex, unsigned int sizey) {
+PGPlotter PGPlotter::create(const std::string &device, unsigned int mincolors,
+                            unsigned int maxcolors, unsigned int sizex, unsigned int sizey) {
   if (creator_p == nullptr) {
     return PGPlotterNull::createPlotter(device, mincolors, maxcolors, sizex, sizey);
   }
@@ -117,8 +117,8 @@ void PGPlotter::bbuf() {
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-void PGPlotter::box(const std::string &xopt, float xtick, int nxsub, const std::string &yopt, float ytick,
-                    int nysub) {
+void PGPlotter::box(const std::string &xopt, float xtick, int nxsub, const std::string &yopt,
+                    float ytick, int nysub) {
   ok();
   worker_p->box(xopt, xtick, nxsub, yopt, ytick, nysub);
   if (!worker_p->isAttached()) worker_p = nullptr;
@@ -192,7 +192,8 @@ void PGPlotter::move(float x, float y) {
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-void PGPlotter::mtxt(const std::string &side, float disp, float coord, float fjust, const std::string &text) {
+void PGPlotter::mtxt(const std::string &side, float disp, float coord, float fjust,
+                     const std::string &text) {
   ok();
   worker_p->mtxt(side, disp, coord, fjust, text);
   if (!worker_p->isAttached()) worker_p = nullptr;
@@ -328,8 +329,8 @@ void PGPlotter::swin(float x1, float x2, float y1, float y2) {
   if (!worker_p->isAttached()) worker_p = nullptr;
 }
 
-void PGPlotter::tbox(const std::string &xopt, float xtick, int nxsub, const std::string &yopt, float ytick,
-                     int nysub) {
+void PGPlotter::tbox(const std::string &xopt, float xtick, int nxsub, const std::string &yopt,
+                     float ytick, int nysub) {
   ok();
   worker_p->tbox(xopt, xtick, nxsub, yopt, ytick, nysub);
   if (!worker_p->isAttached()) worker_p = nullptr;
@@ -371,8 +372,8 @@ void PGPlotter::ok() const {
   }
 }
 
-void PGPlotter::conl(const Matrix<float> &a, float c, const Vector<float> &tr, const std::string &label,
-                     int intval, int minint) {
+void PGPlotter::conl(const Matrix<float> &a, float c, const Vector<float> &tr,
+                     const std::string &label, int intval, int minint) {
   ok();
   worker_p->conl(a, c, tr, label, intval, minint);
   if (!worker_p->isAttached()) worker_p = nullptr;

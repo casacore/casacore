@@ -117,7 +117,8 @@ class MSTileLayout {
 
   // same as above, but pick standard nIfr (number of interferometers)
   // for named array and default nInt.
-  static IPosition tileShape(const IPosition& dataShape, int observationType, const std::string& array);
+  static IPosition tileShape(const IPosition& dataShape, int observationType,
+                             const std::string& array);
 };
 
 }  // namespace casacore

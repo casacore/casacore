@@ -94,7 +94,7 @@ MFrequency::Types MFrequency::castType(unsigned int tp) {
 
 const std::string &MFrequency::showType(MFrequency::Types tp) {
   static const std::string tname[MFrequency::N_Types] = {"REST", "LSRK",    "LSRD",   "BARY", "GEO",
-                                                    "TOPO", "GALACTO", "LGROUP", "CMB"};
+                                                         "TOPO", "GALACTO", "LGROUP", "CMB"};
   static const std::string ename[MFrequency::N_Other - MFrequency::EXTRA] = {"Undefined"};
 
   MFrequency::checkMyTypes();
@@ -110,7 +110,7 @@ const std::string *MFrequency::allMyTypes(int &nall, int &nextra, const unsigned
   static const int N_name = 10;
   static const int N_extra = 1;
   static const std::string tname[N_name] = {"REST", "LSRK",    "LSRD",   "BARY", "GEO",
-                                       "TOPO", "GALACTO", "LGROUP", "CMB",  "Undefined"};
+                                            "TOPO", "GALACTO", "LGROUP", "CMB",  "Undefined"};
 
   static const unsigned int oname[N_name] = {
       MFrequency::REST, MFrequency::LSRK,     MFrequency::LSRD,    MFrequency::BARY,

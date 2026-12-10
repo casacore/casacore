@@ -28,7 +28,6 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/measures/Measures/MeasureHolder.h>
 
 #include <string>
@@ -191,7 +190,7 @@ class TableMeasOffsetDesc {
  private:
   TableMeasDescBase* itsTMDesc;  // # Stores variable offset if applicable
   MeasureHolder itsMeasure;      // # The offset if non-variable.
-  std::string itsVarColName;          // # "" if offset non-variable.
+  std::string itsVarColName;     // # "" if offset non-variable.
   bool itsVarPerArr;             // # Is variable per array element.
 
   // Constructor which uses the measInfo TableRecord.

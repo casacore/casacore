@@ -34,14 +34,13 @@
 #include <casacore/casa/Arrays/Slicer.h>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/BasicMath/Math.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-CompressComplex::CompressComplex(const std::string& virtualColumnName, const std::string& storedColumnName,
-                                 float scale, float offset)
+CompressComplex::CompressComplex(const std::string& virtualColumnName,
+                                 const std::string& storedColumnName, float scale, float offset)
     : BaseMappedArrayEngine<Complex, int>(virtualColumnName, storedColumnName),
       scale_p(scale),
       offset_p(offset),
@@ -50,9 +49,10 @@ CompressComplex::CompressComplex(const std::string& virtualColumnName, const std
       scaleColumn_p(nullptr),
       offsetColumn_p(nullptr) {}
 
-CompressComplex::CompressComplex(const std::string& virtualColumnName, const std::string& storedColumnName,
-                                 const std::string& scaleColumnName, const std::string& offsetColumnName,
-                                 bool autoScale)
+CompressComplex::CompressComplex(const std::string& virtualColumnName,
+                                 const std::string& storedColumnName,
+                                 const std::string& scaleColumnName,
+                                 const std::string& offsetColumnName, bool autoScale)
     : BaseMappedArrayEngine<Complex, int>(virtualColumnName, storedColumnName),
       scaleName_p(scaleColumnName),
       offsetName_p(offsetColumnName),
@@ -549,7 +549,8 @@ CompressComplexSD::CompressComplexSD(const std::string& virtualColumnName,
     : CompressComplex(virtualColumnName, storedColumnName, scale, offset) {}
 
 CompressComplexSD::CompressComplexSD(const std::string& virtualColumnName,
-                                     const std::string& storedColumnName, const std::string& scaleColumnName,
+                                     const std::string& storedColumnName,
+                                     const std::string& scaleColumnName,
                                      const std::string& offsetColumnName, bool autoScale)
     : CompressComplex(virtualColumnName, storedColumnName, scaleColumnName, offsetColumnName,
                       autoScale) {}

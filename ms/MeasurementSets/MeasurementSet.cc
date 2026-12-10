@@ -47,7 +47,6 @@
 #include <casacore/tables/DataMan/ForwardCol.h>
 #include <casacore/tables/DataMan/IncrementalStMan.h>
 #include <casacore/tables/DataMan/StandardStMan.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/System/AipsrcValue.h>
@@ -518,7 +517,9 @@ MSTableMaps MeasurementSet::initMaps() {
     addColumnToDesc(maps, PredefinedColumns(i));
   }
   // Add the column keyword for the FLAG_CATEGORY column
-  requiredTD.rwColumnDesc("FLAG_CATEGORY").rwKeywordSet().define("CATEGORY", Vector<std::string>(0));
+  requiredTD.rwColumnDesc("FLAG_CATEGORY")
+      .rwKeywordSet()
+      .define("CATEGORY", Vector<std::string>(0));
 
   return maps;
 }
@@ -724,7 +725,8 @@ void MeasurementSet::clearSubtables() {
 }
 
 template <typename Subtable>
-void MeasurementSet::openSubtable(Subtable& subtable, const std::string& subtableName, bool useLock) {
+void MeasurementSet::openSubtable(Subtable& subtable, const std::string& subtableName,
+                                  bool useLock) {
   if (subtable.isNull() && this->keywordSet().isDefined(subtableName)) {
     // Only open a subtable if it does not already exist in this object and if
     // the subtable is defined in the on-disk MeasurementSet
@@ -934,8 +936,9 @@ void MeasurementSet::checkVersion() {
   }
 }
 
-Record MeasurementSet::msseltoindex(const std::string& spw, const std::string& field, const std::string& baseline,
-                                    const std::string& time, const std::string& scan, const std::string& uvrange,
+Record MeasurementSet::msseltoindex(const std::string& spw, const std::string& field,
+                                    const std::string& baseline, const std::string& time,
+                                    const std::string& scan, const std::string& uvrange,
                                     const std::string& observation, const std::string& poln,
                                     const std::string& taql) {
   Record retval;

@@ -26,11 +26,10 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/LargeIOFuncDef.h>
 #include <casacore/casa/IO/RegularFileIO.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <fcntl.h>
-#include <errno.h>                 // needed for errno
+#include <errno.h>  // needed for errno
 #include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 

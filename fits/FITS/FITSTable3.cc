@@ -26,7 +26,6 @@
 #include <casacore/fits/FITS/FITSTable.h>
 #include <casacore/fits/FITS/FITSFieldCopier.h>
 #include <casacore/casa/Containers/RecordField.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/fits/FITS/fitsio.h>

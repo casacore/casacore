@@ -26,6 +26,7 @@
 // #      Author: jjacobs
 
 #include <casacore/casa/Exceptions/CasaErrorTools.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <map>
 #include <string>
 
@@ -83,7 +84,8 @@ std::string CasaErrorTools::generateStackTrace() {
   std::string stackTrace;
   stackTrace += "\n||> Stack trace (use c++filt to demangle):\n";
   for (int i = 0; i < nLevels; i++) {
-    stackTrace += trace[i] + std::string("\n");
+    stackTrace += trace[i];
+    stackTrace += '\n';
   }
 
   // Free up the array returned by backtrace_symbols.  The
@@ -129,7 +131,8 @@ std::string CasaErrorTools::replaceStackAddresses(const std::string &stackTrace)
       size_t leftSquare = line.find("[");
       size_t rightSquare = line.find("]");
 
-      if (leftSquare == std::string::npos || rightSquare == std::string::npos || rightSquare <= leftSquare) {
+      if (leftSquare == std::string::npos || rightSquare == std::string::npos ||
+          rightSquare <= leftSquare) {
         throw true;
       }
 

@@ -28,7 +28,6 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSTimeDefinitions.h>
 #include <casacore/ms/MSSel/MSTimeParse.h>  // routines used by bison actions
 #include <casacore/ms/MSSel/MSSelectableMainColumn.h>

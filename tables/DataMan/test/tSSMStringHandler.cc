@@ -36,7 +36,6 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/IO/ArrayIO.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/sstream.h>
 
 #include <casacore/casa/namespace.h>

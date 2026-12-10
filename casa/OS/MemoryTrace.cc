@@ -28,7 +28,6 @@
 
 #include <casacore/casa/OS/MemoryTrace.h>
 #include <casacore/casa/OS/EnvVar.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 #ifdef AIPS_LINUX_DEPR
 #include <malloc.h>

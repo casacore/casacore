@@ -32,7 +32,7 @@
 #include <casacore/tables/Tables/ConcatRows.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/tables/Tables/Table.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/Vector.h>
 #include <map>
 #include <string>
@@ -123,7 +123,8 @@ class ConcatTable : public BaseTable {
   // be moved to that subdirectory when the concatenated table is written
   // (by writeConcatTable).
   // <group>
-  ConcatTable(const Block<Table>& tables, const Block<std::string>& subTables, const std::string& subDirName);
+  ConcatTable(const Block<Table>& tables, const Block<std::string>& subTables,
+              const std::string& subDirName);
   ConcatTable(const Block<std::string>& tableNames, const Block<std::string>& subTables,
               const std::string& subDirName, int option, const TableLock& lockOptions,
               const TSMOption& tsmOption);
@@ -131,8 +132,8 @@ class ConcatTable : public BaseTable {
 
   // Create a concat table out of a file (written by writeConcatTable).
   // The referenced tables will also be opened (if not stored in the cache).
-  ConcatTable(AipsIO&, const std::string& name, rownr_t nrrow, int option, const TableLock& lockOptions,
-              const TSMOption& tsmOption);
+  ConcatTable(AipsIO&, const std::string& name, rownr_t nrrow, int option,
+              const TableLock& lockOptions, const TSMOption& tsmOption);
 
   // The destructor flushes (i.e. writes) the table if it is opened
   // for output and not marked for delete.
@@ -220,8 +221,9 @@ class ConcatTable : public BaseTable {
 
   // Copy the table and all its subtables.
   // It copies the contents of each row to get a real copy.
-  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo, const StorageOption&,
-                        int tableOption, bool, int endianFormat, bool noRows) const;
+  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo,
+                        const StorageOption&, int tableOption, bool, int endianFormat,
+                        bool noRows) const;
 
   // It returns the type of the parent table.
   virtual int tableType() const;
@@ -334,7 +336,7 @@ class ConcatTable : public BaseTable {
   // # Data members
   Block<std::string> subTableNames_p;
   std::string subDirName_p;
-  Block<Table> tables_p;                     // # Tables forming the concat
+  Block<Table> tables_p;                          // # Tables forming the concat
   std::map<std::string, ConcatColumn*> colMap_p;  // # map name to column
   TableRecord keywordSet_p;
   bool changed_p;  // # true = changed since last write

@@ -157,9 +157,10 @@ void PlainTable::PlainTableCommon(SetupNewTable& newtab, rownr_t nrrow, bool ini
   }
 }
 
-PlainTable::PlainTable(AipsIO&, unsigned int version, const std::string& tabname, const std::string& type,
-                       rownr_t nrrow, int opt, const TableLock& lockOptions,
-                       const TSMOption& tsmOption, bool addToCache, unsigned int locknr)
+PlainTable::PlainTable(AipsIO&, unsigned int version, const std::string& tabname,
+                       const std::string& type, rownr_t nrrow, int opt,
+                       const TableLock& lockOptions, const TSMOption& tsmOption, bool addToCache,
+                       unsigned int locknr)
     : BaseTable(tabname, opt, nrrow),
       tableChanged_p(false),
       addToCache_p(addToCache),
@@ -618,8 +619,8 @@ void PlainTable::addColumn(const ColumnDesc& columnDesc, bool) {
   colSetPtr_p->addColumn(columnDesc, bigEndian_p, tsmOption_p, tab);
   tableChanged_p = true;
 }
-void PlainTable::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
-                           bool) {
+void PlainTable::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager,
+                           bool byName, bool) {
   checkWritable("addColumn");
   Table tab(this);
   colSetPtr_p->addColumn(columnDesc, dataManager, byName, bigEndian_p, tsmOption_p, tab);
@@ -705,7 +706,8 @@ void PlainTable::setEndian(int endianFormat) {
 
 void PlainTable::checkWritable(const char* func) const {
   if (!isWritable()) {
-    throw(TableInvOper("Table::" + std::string(func) + "; table " + tableName() + " is not writable"));
+    throw(TableInvOper("Table::" + std::string(func) + "; table " + tableName() +
+                       " is not writable"));
   }
 }
 

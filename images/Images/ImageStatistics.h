@@ -28,7 +28,7 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <sstream>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/lattices/LatticeMath/LatticeStatistics.h>

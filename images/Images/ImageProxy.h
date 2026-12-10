@@ -84,7 +84,8 @@ class ImageProxy {
 
   // Construct from a string that contains an image name or image expression.
   // It is opened using ImageOpener.
-  ImageProxy(const std::string& name, const std::string& mask, const std::vector<ImageProxy>& images);
+  ImageProxy(const std::string& name, const std::string& mask,
+             const std::vector<ImageProxy>& images);
 
   // Construct from the concatenation of the image objects along the axis.
   // The axis must be given as a Fortran-array axis.
@@ -99,8 +100,9 @@ class ImageProxy {
   // If the coordinates record is empty, default coordinates are used.
   // A mask is created if the mask name or mask value is not empty.
   ImageProxy(const ValueHolder& values, const ValueHolder& mask, const Record& coordinates,
-             const std::string& imageName = std::string(), bool overwrite = true, bool asHDF5 = false,
-             const std::string& maskName = std::string(), const IPosition& tileShape = IPosition());
+             const std::string& imageName = std::string(), bool overwrite = true,
+             bool asHDF5 = false, const std::string& maskName = std::string(),
+             const IPosition& tileShape = IPosition());
 
   // Construct from a shape.
   // If the name is empty it is created as a temporary image, otherwise
@@ -108,9 +110,9 @@ class ImageProxy {
   // If the coordinates record is empty, default coordinates are used.
   // A mask is created if the mask name is not empty.
   ImageProxy(const IPosition& shape, const ValueHolder& value, const Record& coordinates,
-             const std::string& imageName = std::string(), bool overwrite = true, bool asHDF5 = false,
-             const std::string& maskName = std::string(), const IPosition& tileShape = IPosition(),
-             int dummy = 0);
+             const std::string& imageName = std::string(), bool overwrite = true,
+             bool asHDF5 = false, const std::string& maskName = std::string(),
+             const IPosition& tileShape = IPosition(), int dummy = 0);
 
   // Construct from an existing image object.
   ImageProxy(const std::shared_ptr<LatticeBase>&);
@@ -203,7 +205,8 @@ class ImageProxy {
   unsigned int attrNrows(const std::string& groupName) const;
 
   // Get the value of an attribute in a group row.
-  ValueHolder getAttr(const std::string& groupName, const std::string& attrName, unsigned int rownr) const;
+  ValueHolder getAttr(const std::string& groupName, const std::string& attrName,
+                      unsigned int rownr) const;
 
   // Get all attributes in a group row.
   Record getAttrRow(const std::string& groupName, unsigned int rownr) const;
@@ -277,19 +280,20 @@ class ImageProxy {
   // and max=abs(val).
   // Robust statistics (Median, MedAbsDevMed, and Quartile) can be returned
   // too.
-  Record statistics(const Vector<int>& axes, const std::string& mask, const ValueHolder& minMaxValues,
-                    bool exclude = false, bool robust = false) const;
+  Record statistics(const Vector<int>& axes, const std::string& mask,
+                    const ValueHolder& minMaxValues, bool exclude = false,
+                    bool robust = false) const;
 
   // Regrid the image on the given axes to the given coordinate system.
   // The output is stored in the given file; it no file name is given a
   // temporary image is made.
   // If the output shape is empty, the old shape is used.
   // <src>replicate=True</src> means replication rather than regridding.
-  ImageProxy regrid(const Vector<int>& axes = Vector<int>(), const std::string& outfile = std::string(),
-                    bool overwriteOutFile = true, const IPosition& outShape = IPosition(),
-                    const Record& coordSys = Record(), const std::string& method = "linear",
-                    int decimate = 10, bool replicate = false, bool doRefChange = true,
-                    bool forceRegrid = false);
+  ImageProxy regrid(const Vector<int>& axes = Vector<int>(),
+                    const std::string& outfile = std::string(), bool overwriteOutFile = true,
+                    const IPosition& outShape = IPosition(), const Record& coordSys = Record(),
+                    const std::string& method = "linear", int decimate = 10, bool replicate = false,
+                    bool doRefChange = true, bool forceRegrid = false);
 
   // Check and adjust blc, trc, or inc using the shape.
   // <group>
@@ -372,8 +376,9 @@ class ImageProxy {
   // A new tile shape can be given.
   // If the image is masked, the mask can be copied as well.
   template <typename T>
-  void saveImage(const std::string& fileName, bool hdf5, bool copyMask, const std::string& newMaskName,
-                 const IPosition& newTileShape, const ImageInterface<T>& image) const;
+  void saveImage(const std::string& fileName, bool hdf5, bool copyMask,
+                 const std::string& newMaskName, const IPosition& newTileShape,
+                 const ImageInterface<T>& image) const;
 
   // Form a tiled shape from the current shape and a possible new tile shape.
   TiledShape makeTiledShape(const IPosition& newTileShape, const IPosition& shape,
@@ -381,8 +386,9 @@ class ImageProxy {
 
   // Calculate the statistics.
   template <typename T>
-  Record makeStatistics(const ImageInterface<T>& image, const Vector<int>& axes, const std::string& mask,
-                        const ValueHolder& minMaxValues, bool exclude, bool robust) const;
+  Record makeStatistics(const ImageInterface<T>& image, const Vector<int>& axes,
+                        const std::string& mask, const ValueHolder& minMaxValues, bool exclude,
+                        bool robust) const;
 
   // Do the actual regridding.
   template <typename T>

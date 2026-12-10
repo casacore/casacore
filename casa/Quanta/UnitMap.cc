@@ -124,8 +124,8 @@ void UnitMap::removeUser(const UnitName& name) { UnitMap::removeUser(name.getNam
 
 const std::string& UnitMap::getStringFITS(unsigned int which) {
   static const std::string FITSstring[N_FITS] = {"beam", "d",  "deg", "deg", "Hz", "Jy",    "K",
-                                            "K",    "km", "m",   "m",   "Pa", "pixel", "s",
-                                            "s",    "s",  "V",   "a",   "a"};
+                                                 "K",    "km", "m",   "m",   "Pa", "pixel", "s",
+                                                 "s",    "s",  "V",   "a",   "a"};
   return FITSstring[which];
 }
 
@@ -196,7 +196,7 @@ Unit UnitMap::fromFITS(const Unit& un) {
   const UnitName* nam;
   while (!mus.eos()) {
     if (mus.testChar(sepa))
-      y += std::string(1, mus.getChar());
+      y += mus.getChar();
     else {
       z = mus.getAlpha();
       for (unsigned int i = 0; i < N_FITS; i++) {
@@ -220,7 +220,7 @@ Unit UnitMap::toFITS(const Unit& un) {
   const UnitName* nam;
   while (!mus.eos()) {
     if (mus.testChar(sepa))
-      y += std::string(1, mus.getChar());
+      y += mus.getChar();
     else {
       z = mus.getAlpha();
       for (int i = N_FITS - 1; i >= 0; i--) {

@@ -27,7 +27,6 @@
 #define CASA_TIME_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iosfwd.h>
 
 #include <string>

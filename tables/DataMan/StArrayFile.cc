@@ -33,7 +33,6 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/ValType.h>
 #include <casacore/casa/OS/Path.h>
 #include <casacore/tables/DataMan/DataManError.h>
@@ -43,8 +42,8 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-StManArrayFile::StManArrayFile(const std::string& fname, ByteIO::OpenOption fop, unsigned int version,
-                               bool bigEndian, unsigned int bufferSize,
+StManArrayFile::StManArrayFile(const std::string& fname, ByteIO::OpenOption fop,
+                               unsigned int version, bool bigEndian, unsigned int bufferSize,
                                const std::shared_ptr<MultiFileBase>& mfile)
     : leng_p(16), version_p(version), hasPut_p(false) {
   // The maximum version is 1.

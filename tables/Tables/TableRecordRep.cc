@@ -219,7 +219,8 @@ void TableRecordRep::copy_other(const TableRecordRep& other) {
   }
 }
 
-void* TableRecordRep::get_pointer(int whichField, DataType type, const std::string& recordType) const {
+void* TableRecordRep::get_pointer(int whichField, DataType type,
+                                  const std::string& recordType) const {
   if (recordType != "TableRecord") {
     throw(AipsError("TableRecordRep::get_pointer - field " + desc_p.name(whichField) +
                     " is not of type TableRecord"));
@@ -290,7 +291,8 @@ void TableRecordRep::merge(const TableRecordRep& other, RecordInterface::Duplica
   }
 }
 
-void TableRecordRep::renameTables(const std::string& newParentName, const std::string& oldParentName) {
+void TableRecordRep::renameTables(const std::string& newParentName,
+                                  const std::string& oldParentName) {
   for (unsigned int i = 0; i < nused_p; i++) {
     if (desc_p.type(i) == TpTable) {
       static_cast<TableKeyword*>(data_p[i])->renameTable(newParentName, oldParentName);

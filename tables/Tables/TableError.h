@@ -158,7 +158,8 @@ class TableInvOpt : public TableError {
   // This constructor generates a message that an invalid option
   // has been given. The class name is either Table or TableDesc.
   // The given message will be appended to the total message.
-  TableInvOpt(const std::string& className, const std::string& message, Category c = INVALID_ARGUMENT);
+  TableInvOpt(const std::string& className, const std::string& message,
+              Category c = INVALID_ARGUMENT);
   ~TableInvOpt() noexcept;
 };
 
@@ -441,7 +442,8 @@ class TableInvExpr : public TableError {
   TableInvExpr(const std::string& message, Category c = INVALID_ARGUMENT);
   // This constructor generates a message containing the name of
   // the offending column. It appends the given message.
-  TableInvExpr(const std::string& columnName, const std::string& message, Category c = INVALID_ARGUMENT);
+  TableInvExpr(const std::string& columnName, const std::string& message,
+               Category c = INVALID_ARGUMENT);
   ~TableInvExpr() noexcept;
 };
 
@@ -478,8 +480,8 @@ class TableVectorNonConform : public TableError {
 class TableParseError : public TableError {
  public:
   // This constructor generates a message containing the table command.
-  TableParseError(const std::string& commandString, int pos = -1, const std::string& token = std::string(),
-                  Category c = INVALID_ARGUMENT);
+  TableParseError(const std::string& commandString, int pos = -1,
+                  const std::string& token = std::string(), Category c = INVALID_ARGUMENT);
   ~TableParseError() noexcept;
   // Get error position or token.
   int pos() const { return itsPos; }

@@ -83,12 +83,10 @@
   {
     if ((list.nelements() == 0) || force)
       {
-	std::string errorMesg;
 	ostringstream Mesg;
 	Mesg << "Field Expression: " << msg.str().c_str();
 	
-	errorMesg = std::string(Mesg.str().c_str());
-	throw(MSSelectionFieldParseError(errorMesg));
+	throw(MSSelectionFieldParseError(Mesg.str()));
       }
   }
 %}

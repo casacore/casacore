@@ -231,7 +231,7 @@ bool LELBinaryBool::prepareScalarExpr() {
   return (nrinv == 2);
 }
 
-std::string LELBinaryBool::className() const { return std::string("LELBinaryBool"); }
+std::string LELBinaryBool::className() const { return "LELBinaryBool"; }
 
 bool LELBinaryBool::lock(FileLocker::LockType type, unsigned int nattempts) {
   if (!pLeftExpr_p->lock(type, nattempts)) {

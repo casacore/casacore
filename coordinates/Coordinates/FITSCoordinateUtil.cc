@@ -382,9 +382,9 @@ bool FITSCoordinateUtil::generateFITSKeywords(
     LogIO&, bool& isNCP, double& longPole, double& latPole, Vector<double>& crval,
     Vector<double>& crpix, Vector<double>& cdelt,
     // Vector<Double>& crota,
-    Vector<double>& pvi_ma, Vector<std::string>& ctype, Vector<std::string>& cunit, Matrix<double>& pc,
-    const CoordinateSystem& cSys, int skyCoord, int longAxis, int latAxis, int specAxis,
-    int stokesAxis, bool, double offset, const std::string&) const {
+    Vector<double>& pvi_ma, Vector<std::string>& ctype, Vector<std::string>& cunit,
+    Matrix<double>& pc, const CoordinateSystem& cSys, int skyCoord, int longAxis, int latAxis,
+    int specAxis, int stokesAxis, bool, double offset, const std::string&) const {
   const int n = cSys.nWorldAxes();
   crval = cSys.referenceValue();
   crpix = cSys.referencePixel() + offset;
@@ -458,8 +458,9 @@ bool FITSCoordinateUtil::generateFITSKeywords(
 }
 
 bool FITSCoordinateUtil::fromFITSHeader(int& stokesFITSValue, CoordinateSystem& cSys,
-                                        RecordInterface& recHeader, const Vector<std::string>& header,
-                                        const IPosition& shape, unsigned int which) const
+                                        RecordInterface& recHeader,
+                                        const Vector<std::string>& header, const IPosition& shape,
+                                        unsigned int which) const
 
 {
   // this method takes header converts it into cSys and puts the remainer into recHeader
@@ -619,7 +620,7 @@ bool FITSCoordinateUtil::fromFITSHeader(int& stokesFITSValue, CoordinateSystem& 
   // So make a new string and add them to it.
   std::string newHdr;
   if (saveCards.size() > 0) {
-    newHdr = std::string(pChar2);
+    newHdr = pChar2;
     for (unsigned int i = 0; i < saveCards.size(); ++i) {
       newHdr.append(saveCards[i]);
     }
@@ -651,11 +652,11 @@ bool FITSCoordinateUtil::fromFITSHeader(int& stokesFITSValue, CoordinateSystem& 
 
   //
   Vector<std::string> wcsNames(NWCSFIX);
-  wcsNames(DATFIX) = std::string("datfix");
-  wcsNames(UNITFIX) = std::string("unitfix");
-  wcsNames(CELFIX) = std::string("celfix");
-  wcsNames(SPCFIX) = std::string("spcfix");
-  wcsNames(CYLFIX) = std::string("cylfix");
+  wcsNames(DATFIX) = "datfix";
+  wcsNames(UNITFIX) = "unitfix";
+  wcsNames(CELFIX) = "celfix";
+  wcsNames(SPCFIX) = "spcfix";
+  wcsNames(CYLFIX) = "cylfix";
   //
   int stat[NWCSFIX];
   ctrl = 7;  // Do all unsafe unit corrections
@@ -1199,8 +1200,8 @@ bool FITSCoordinateUtil::addSpectralCoordinate(CoordinateSystem& cSys, int& spec
   return ok;
 }
 
-bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& type, std::string& errMsg,
-                                                const ::wcsprm& wcs) const {
+bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& type,
+                                                std::string& errMsg, const ::wcsprm& wcs) const {
   // Extract Equinox keyword
 
   //
@@ -1224,7 +1225,7 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
     std::string tt(wcs.radesys);
     size_t i1 = tt.find_first_of(kExtendedWhiteSpaceCharacters);
     if (i1 == std::string::npos) i1 = tt.length();
-    raDecSys = std::string(tt.substr(0, i1));
+    raDecSys = tt.substr(0, i1);
   }
 
   // Extract CTYPEs (must exist)
@@ -1262,7 +1263,7 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
     type = MDirection::SUPERGAL;
     return true;
   } else if (cLon == "HLON" && cLat == "HLAT") {
-    errMsg = std::string("Helioecliptic Coordinates are not supported");
+    errMsg = "Helioecliptic Coordinates are not supported";
     return false;
   } else {
     std::string cLon2(cTypeLon.substr(1, 3));
@@ -1278,7 +1279,7 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
   // Since we have successfully constructed a celestial wcsprm object
   // we can assume the CTYPEs are correct
 
-  if (raDecSys == std::string("ICRS")) {
+  if (raDecSys == "ICRS") {
     if (!eqIsDefined || eqIs2000) {
       type = MDirection::ICRS;
       return true;
@@ -1287,7 +1288,7 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
       errMsg = oss2.str();
       return false;
     }
-  } else if (raDecSys == std::string("FK5")) {
+  } else if (raDecSys == "FK5") {
     if (!eqIsDefined || eqIs2000) {  // equinox always Julian for FK5
       type = MDirection::J2000;      // Needs
       return true;
@@ -1296,7 +1297,7 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
       errMsg = oss2.str();
       return false;
     }
-  } else if (raDecSys == std::string("FK4")) {
+  } else if (raDecSys == "FK4") {
     if (!eqIsDefined || eqIs1950) {  // equinox always Besellian for FK4
       type = MDirection::B1950;
       return true;
@@ -1308,7 +1309,7 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
       errMsg = oss2.str();
       return false;
     }
-  } else if (raDecSys == std::string("FK4-NO-E")) {
+  } else if (raDecSys == "FK4-NO-E") {
     if (!eqIsDefined || eqIs1950) {  // equinox always Besellian
       type = MDirection::B1950;
       return true;
@@ -1320,9 +1321,9 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
       errMsg = oss2.str();
       return false;
     }
-  } else if (raDecSys == std::string("GAPPT")) {
+  } else if (raDecSys == "GAPPT") {
     type = MDirection::APP;
-    errMsg = std::string("Direction system GAPPT is not supported");
+    errMsg = "Direction system GAPPT is not supported";
     return false;
   } else {
     if (sysIsDefined) {
@@ -1349,12 +1350,12 @@ bool FITSCoordinateUtil::directionSystemFromWCS(LogIO& os, MDirection::Types& ty
     }
   }
   //
-  errMsg = std::string("FITSCoordinateUtil::directionSystemFromWCS - logic error");
+  errMsg = "FITSCoordinateUtil::directionSystemFromWCS - logic error";
   return false;
 }
 
-bool FITSCoordinateUtil::frequencySystemFromWCS(LogIO& os, MFrequency::Types& type, std::string& errMsg,
-                                                const ::wcsprm& wcs) const
+bool FITSCoordinateUtil::frequencySystemFromWCS(LogIO& os, MFrequency::Types& type,
+                                                std::string& errMsg, const ::wcsprm& wcs) const
 //
 // After running it through the wcsFixItUp function, I can assume that
 // wcs.specsys will always be filled in and that CTYPE will be adjusted
@@ -1458,7 +1459,7 @@ bool FITSCoordinateUtil::frequencySystemFromWCS(LogIO& os, MFrequency::Types& ty
     return false;
   }
   //
-  errMsg = std::string("FITSCoordinateUtil::frequencySystemFromWCS - logic error");
+  errMsg = "FITSCoordinateUtil::frequencySystemFromWCS - logic error";
   return false;
 }
 
@@ -1597,8 +1598,8 @@ ObsInfo FITSCoordinateUtil::getObsInfo(LogIO& os, RecordInterface& header,
 }
 
 Vector<std::string> FITSCoordinateUtil::cTypeFromDirection(bool& isNCP, const Projection& proj,
-                                                      const Vector<std::string>& axisNames,
-                                                      double refLat, bool printError) {
+                                                           const Vector<std::string>& axisNames,
+                                                           double refLat, bool printError) {
   //
   // RefLat in radians
   //
@@ -1611,8 +1612,8 @@ Vector<std::string> FITSCoordinateUtil::cTypeFromDirection(bool& isNCP, const Pr
 }
 
 Vector<std::string> FITSCoordinateUtil::cTypeFromDirection(const Projection& proj,
-                                                      const Vector<std::string>& axisNames,
-                                                      bool printError) {
+                                                           const Vector<std::string>& axisNames,
+                                                           bool printError) {
   LogIO os(LogOrigin("FITSCoordinateUtil", "cTypeFromDirection", WHERE));
   Vector<std::string> ctype(2);
 

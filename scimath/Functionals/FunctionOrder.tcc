@@ -210,12 +210,12 @@ ostream &FunctionOrder<T>::print(ostream &os) const {
 
 template <class T>
 bool FunctionOrder<T>::fromRecord(std::string &, const RecordInterface &in) {
-  if (in.isDefined(std::string("ord"))) in.get(RecordFieldId("ord"), int_p);
-  if (in.isDefined(std::string("par"))) in.get(RecordFieldId("par"), double_p);
-  if (in.isDefined(std::string("str"))) in.get(RecordFieldId("str"), string_p);
-  if (in.isDefined(std::string("sca"))) in.get(RecordFieldId("sca"), scale_p);
-  if (in.isDefined(std::string("cen"))) in.get(RecordFieldId("cen"), center_p);
-  if (in.isDefined(std::string("wid"))) in.get(RecordFieldId("wid"), width_p);
+  if (in.isDefined("ord")) in.get(RecordFieldId("ord"), int_p);
+  if (in.isDefined("par")) in.get(RecordFieldId("par"), double_p);
+  if (in.isDefined("str")) in.get(RecordFieldId("str"), string_p);
+  if (in.isDefined("sca")) in.get(RecordFieldId("sca"), scale_p);
+  if (in.isDefined("cen")) in.get(RecordFieldId("cen"), center_p);
+  if (in.isDefined("wid")) in.get(RecordFieldId("wid"), width_p);
   return true;
 }
 

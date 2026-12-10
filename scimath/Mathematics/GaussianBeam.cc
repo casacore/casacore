@@ -231,7 +231,8 @@ Vector<Quantity> GaussianBeam::toVector(const bool unwrap) const {
   return beam;
 }
 
-void GaussianBeam::convert(const std::string& majUnit, const std::string& minUnit, const std::string& paUnit) {
+void GaussianBeam::convert(const std::string& majUnit, const std::string& minUnit,
+                           const std::string& paUnit) {
   _major.convert(majUnit);
   _minor.convert(minUnit);
   _pa.convert(paUnit);

@@ -40,7 +40,6 @@
 #include <casacore/casa/Quanta/MVFrequency.h>
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/casa/Quanta/Unit.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -295,7 +294,8 @@ void SpectralCoordinate::makeVelocityMachine(const std::string& velUnit, MDopple
                                            MDoppler::Ref(velType), Unit(velUnit));
 }
 
-void SpectralCoordinate::updateVelocityMachine(const std::string& velUnit, MDoppler::Types velType) {
+void SpectralCoordinate::updateVelocityMachine(const std::string& velUnit,
+                                               MDoppler::Types velType) {
   if (pVelocityMachine_p->getDopplerUnits().getName() != velUnit) {
     pVelocityMachine_p->set(Unit(velUnit));
   }

@@ -28,7 +28,6 @@
 #include <casacore/casa/Utilities/DefaultValue.h>
 
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 
 #include <casacore/casa/iostream.h>
@@ -56,7 +55,7 @@ int main() {
     // test specializations
     std::string foo3;
     defaultValue(foo3);
-    AlwaysAssert(foo3 == std::string("defaultval"), AipsError);
+    AlwaysAssert(foo3 == "defaultval", AipsError);
 
   } catch (std::exception& x) {
     cout << "\nCaught an exception: " << x.what() << endl;

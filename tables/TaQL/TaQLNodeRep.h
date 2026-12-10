@@ -30,7 +30,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/TaQL/TaQLNodeResult.h>
 #include <casacore/tables/TaQL/TaQLStyle.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <iosfwd>
 #include <string>
 

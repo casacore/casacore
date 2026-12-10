@@ -97,7 +97,7 @@
 
   int MSAntennaGramlex (YYSTYPE*);
   bool MSAntennaGramNegate=false;
-  void reportError(char *token,std::string source=std::string(""))
+  void reportError(char *token,std::string source = {})
   {
     LogIO logIO;
     ostringstream Mesg,tok;
@@ -441,13 +441,13 @@ antatstation: antcomp AT stationcomp
 blregexlist: BLREGEX
               {
                 $$ = new std::vector<std::string>();
-                $$->push_back (std::string($1));
+                $$->emplace_back($1);
                 free ($1);
 	      }
            | blregexlist COMMA BLREGEX
               {
 		$$ = $1;
-		$$->push_back (std::string($3));
+		$$->emplace_back($3);
 		free ($3);
 	      }
 

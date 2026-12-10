@@ -30,7 +30,6 @@
 #include <memory>
 #include <string>
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/casa/Arrays/Cube.h>
@@ -112,8 +111,8 @@ class NewMSSimulator {
   void initAnt(const std::string& telname, const Vector<double>& x, const Vector<double>& y,
                const Vector<double>& z, const Vector<double>& dishDiameter,
                const Vector<double>& offset, const Vector<std::string>& mount,
-               const Vector<std::string>& name, const Vector<std::string>& padname, const std::string& coordsystem,
-               const MPosition& mRefLocation);
+               const Vector<std::string>& name, const Vector<std::string>& padname,
+               const std::string& coordsystem, const MPosition& mRefLocation);
   // get the info back
   bool getAnt(std::string& telescope, int& nAnt, Matrix<double>* antXYZ, Vector<double>& antDiam,
               Vector<double>& offset, Vector<std::string>& mount, Vector<std::string>& name,
@@ -152,8 +151,9 @@ class NewMSSimulator {
 
   void settimes(const Quantity& qIntegrationTime, const bool useHourAngles, const MEpoch& mRefTime);
 
-  void observe(const std::string& sourceName, const std::string& spWindowName, const Quantity& qStartTime,
-               const Quantity& qStopTime, const bool add_observation = true,
+  void observe(const std::string& sourceName, const std::string& spWindowName,
+               const Quantity& qStartTime, const Quantity& qStopTime,
+               const bool add_observation = true,
                // # from int ASDM2MSFiller::addUniqueState(
                // # defaults for ALMA as known on 20100831
                const bool state_sig = true, const bool state_ref = true,

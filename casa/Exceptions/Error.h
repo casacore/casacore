@@ -27,7 +27,7 @@
 #define CASA_ERROR_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <sstream>
 #include <exception>
 #include <string>
 #include <sys/types.h>
@@ -205,8 +205,8 @@ class AipsError : public std::exception {
   // </group>
 
   // Repackage an exception.
-  static AipsError repackageAipsError(AipsError &error, const std::string &message, const char *file,
-                                      int line, const char *func);
+  static AipsError repackageAipsError(AipsError &error, const std::string &message,
+                                      const char *file, int line, const char *func);
 
   // Throw if the condition is true.
   static void throwIf(bool condition, const std::string &message, const char *file, int line,

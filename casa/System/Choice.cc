@@ -50,7 +50,7 @@ Choice::ChoiceFunc* Choice::setChoiceFunc(Choice::ChoiceFunc* func) {
 }
 
 std::string Choice::ostreamChoice(std::ostream& os, const std::string& descriptiveText,
-                             const Vector<std::string>& choices) {
+                                  const Vector<std::string>& choices) {
   if (choices.nelements() == 0) {
     return "";
   }

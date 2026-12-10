@@ -31,7 +31,6 @@
 #include <casacore/casa/HDF5/HDF5Object.h>
 #include <casacore/casa/HDF5/HDF5HidMeta.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <vector>
 #include <string>

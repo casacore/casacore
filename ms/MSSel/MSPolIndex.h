@@ -32,7 +32,6 @@
 #include <casacore/ms/MeasurementSets/MSPolColumns.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/Matrix.h>
-#include <casacore/casa/BasicSL/String.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 

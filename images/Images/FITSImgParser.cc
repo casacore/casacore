@@ -126,15 +126,15 @@ unsigned int FITSImgParser::get_firstdata_index(void) {
   return numhdu_p;
 }
 
-std::string FITSImgParser::get_extlist_string(const std::string &delimiter, const std::string &qualmarker,
-                                         const std::string &fitsmarker, const bool &listall) {
+std::string FITSImgParser::get_extlist_string(const std::string &delimiter,
+                                              const std::string &qualmarker,
+                                              const std::string &fitsmarker, const bool &listall) {
   std::string bigString = "";
 
   // add the quality image sets
   if (listall) {
     for (unsigned int index = 0; index < qualimglist_p.size(); index++) {
-      bigString += qualmarker + fitsname(true) + std::string("[") + qualimglist_p(index) + std::string("]") +
-                   delimiter;
+      bigString += qualmarker + fitsname(true) + "[" + qualimglist_p(index) + "]" + delimiter;
     }
   }
 
@@ -243,8 +243,8 @@ bool FITSImgParser::get_quality_data(const std::string &extexpr, int &data_HDU, 
   // give some defaults for
   // return values that may
   // not be set
-  error_type = std::string("");
-  mask_type = std::string("");
+  error_type = "";
+  mask_type = "";
   mask_value = 0;
 
   // extract the list of extensions from the
@@ -586,7 +586,7 @@ std::string FITSImgParser::get_errorext(const int &ext_index) {
     std::ostringstream os;
     os << ext_index;
     throw(AipsError("FITSImgParser::get_errorext - Can not access extension: " + os.str() +
-                    " in image: " + std::string(fitsname(true))));
+                    " in image: " + fitsname(true)));
   }
 
   // extract the keyword "ERRDATA"
@@ -618,7 +618,7 @@ std::string FITSImgParser::get_maskext(const int &ext_index) {
     std::ostringstream os;
     os << ext_index;
     throw(AipsError("FITSImgParser::get_maskext - Can not access extension: " + os.str() +
-                    " in image: " + std::string(fitsname(true))));
+                    " in image: " + fitsname(true)));
   }
 
   // extract the keyword "QUALDATA"
@@ -645,12 +645,12 @@ bool FITSImgParser::confirm_fix_keywords(const int &ext_index) {
   FitsKeyword *actkeyw;
 
   Vector<std::string> key_words(3), key_values(3);
-  key_words(0) = std::string("HDUCLASS");
-  key_words(1) = std::string("HDUDOC");
-  key_words(2) = std::string("HDUCLAS1");
-  key_values(0) = std::string("ESO");
-  key_values(1) = std::string("DICD");
-  key_values(2) = std::string("IMAGE");
+  key_words(0) = "HDUCLASS";
+  key_words(1) = "HDUDOC";
+  key_words(2) = "HDUCLAS1";
+  key_values(0) = "ESO";
+  key_values(1) = "DICD";
+  key_values(2) = "IMAGE";
   // key_words(3) = String("HDUVERS");  key_values(3) = String("DICD version 6");
 
   for (unsigned int index = 0; index < key_words.size(); index++) {
@@ -680,7 +680,7 @@ bool FITSImgParser::index_is_HDUtype(const int &ext_index, const std::string &hd
     std::ostringstream os;
     os << ext_index;
     throw(AipsError("FITSImgParser::index_is_HDUtype - Can not access extension: " + os.str() +
-                    " in image: " + std::string(fitsname(true))));
+                    " in image: " + fitsname(true)));
   }
 
   // verify the mandatory, fixed keywords
@@ -718,10 +718,10 @@ bool FITSImgParser::find_qualimgs(void) {
       // of the error extension
       if (errext.size() > 0) {
         int err_index = find_extension(errext);
-        if (err_index < 0) errext = std::string("");
+        if (err_index < 0) errext = "";
       }
 
-      maskext = std::string("");
+      maskext = "";
       /* Loading a mask does not yet work,
        * hence the identification makes no sense
       // search the corresponding mask extension
@@ -739,8 +739,8 @@ bool FITSImgParser::find_qualimgs(void) {
       if (errext.size() > 0 || maskext.size() > 0) {
         // compose the string representation
         std::string qualimgstr(extensions_p[index].get_extname());
-        if (errext.size() > 0) qualimgstr += std::string(",") + errext;
-        if (maskext.size() > 0) qualimgstr += std::string(",") + maskext;
+        if (errext.size() > 0) qualimgstr += "," + errext;
+        if (maskext.size() > 0) qualimgstr += "," + maskext;
 
         // extend the list and append the string representation
         qualimglist_p.resize(qualimglist_p.size() + 1, true);
@@ -751,8 +751,8 @@ bool FITSImgParser::find_qualimgs(void) {
   return true;
 }
 
-FITSExtInfo::FITSExtInfo(const std::string &name, const unsigned int &extindex, const std::string &extname,
-                         const int &extversion, const bool &hasdata)
+FITSExtInfo::FITSExtInfo(const std::string &name, const unsigned int &extindex,
+                         const std::string &extname, const int &extversion, const bool &hasdata)
     : name_p(name),
       extindex_p(extindex),
       extname_p(extname),
@@ -806,7 +806,7 @@ bool FITSExtInfo::operator==(const FITSExtInfo &extinfo) {
 }
 
 std::string FITSExtInfo::get_extexpr(void) {
-  std::string extexpr = std::string(name_p) + "[" + ValueToString(extindex_p);
+  std::string extexpr = name_p + "[" + ValueToString(extindex_p);
 
   if (extname_p.length() > 0) {
     extexpr += ':' + extname_p;

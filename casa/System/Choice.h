@@ -29,7 +29,6 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <iostream>
 #include <string>
 
@@ -54,7 +53,8 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 class Choice {
  public:
   // Define the signature of the choice function.
-  typedef std::string ChoiceFunc(const std::string& descriptiveText, const Vector<std::string>& choices);
+  typedef std::string ChoiceFunc(const std::string& descriptiveText,
+                                 const Vector<std::string>& choices);
 
   // Get a choice from the user.
   // The choice function to be used can be set using setChoiceFunc.
@@ -69,7 +69,8 @@ class Choice {
   static ChoiceFunc* setChoiceFunc(ChoiceFunc* func);
 
   // A choice function asking on stderr.
-  static std::string stderrChoice(const std::string& descriptiveText, const Vector<std::string>& choices) {
+  static std::string stderrChoice(const std::string& descriptiveText,
+                                  const Vector<std::string>& choices) {
     return ostreamChoice(std::cerr, descriptiveText, choices);
   }
 
@@ -77,14 +78,15 @@ class Choice {
   // It outputs the descriptiveText followed by a blank, the options (enclosed
   // in parentheses) and a colon.
   // The default option is shown in square brackets.
-  static std::string stdoutChoice(const std::string& descriptiveText, const Vector<std::string>& choices) {
+  static std::string stdoutChoice(const std::string& descriptiveText,
+                                  const Vector<std::string>& choices) {
     return ostreamChoice(std::cout, descriptiveText, choices);
   }
 
  private:
   // Ask on an ostream.
   static std::string ostreamChoice(std::ostream&, const std::string& descriptiveText,
-                              const Vector<std::string>& choices);
+                                   const Vector<std::string>& choices);
 
   // # Pointer to the choice function.
   static ChoiceFunc* theirChoiceFunc;

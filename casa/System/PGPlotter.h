@@ -34,7 +34,6 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-
 // <summary>
 // Standard plotting object for application programmers.
 // </summary>
@@ -165,13 +164,13 @@ class PGPlotter : public PGPlotterInterface {
   virtual void ask(bool flag);
   virtual void bbuf();
   virtual void bin(const Vector<float> &x, const Vector<float> &data, bool center);
-  virtual void box(const std::string &xopt, float xtick, int nxsub, const std::string &yopt, float ytick,
-                   int nysub);
+  virtual void box(const std::string &xopt, float xtick, int nxsub, const std::string &yopt,
+                   float ytick, int nysub);
   virtual void circ(float xcent, float ycent, float radius);
   virtual void conb(const Matrix<float> &a, const Vector<float> &c, const Vector<float> &tr,
                     float blank);
-  virtual void conl(const Matrix<float> &a, float c, const Vector<float> &tr, const std::string &label,
-                    int intval, int minint);
+  virtual void conl(const Matrix<float> &a, float c, const Vector<float> &tr,
+                    const std::string &label, int intval, int minint);
   virtual void cons(const Matrix<float> &a, const Vector<float> &c, const Vector<float> &tr);
   virtual void cont(const Matrix<float> &a, const Vector<float> &c, bool nc,
                     const Vector<float> &tr);
@@ -198,7 +197,8 @@ class PGPlotter : public PGPlotterInterface {
   virtual Vector<float> len(int units, const std::string &string);
   virtual void line(const Vector<float> &xpts, const Vector<float> &ypts);
   virtual void move(float x, float y);
-  virtual void mtxt(const std::string &side, float disp, float coord, float fjust, const std::string &text);
+  virtual void mtxt(const std::string &side, float disp, float coord, float fjust,
+                    const std::string &text);
   virtual std::string numb(int mm, int pp, int form);
   virtual void page();
   virtual void panl(int ix, int iy);
@@ -250,8 +250,8 @@ class PGPlotter : public PGPlotterInterface {
   virtual void subp(int nxsub, int nysub);
   virtual void svp(float xleft, float xright, float ybot, float ytop);
   virtual void swin(float x1, float x2, float y1, float y2);
-  virtual void tbox(const std::string &xopt, float xtick, int nxsub, const std::string &yopt, float ytick,
-                    int nysub);
+  virtual void tbox(const std::string &xopt, float xtick, int nxsub, const std::string &yopt,
+                    float ytick, int nysub);
   virtual void text(float x, float y, const std::string &text);
   virtual void unsa();
   virtual void updt();

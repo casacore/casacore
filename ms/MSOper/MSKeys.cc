@@ -25,7 +25,8 @@
 
 #include <casacore/ms/MSOper/MSKeys.h>
 
-#include <casacore/casa/BasicSL/String.h>
+#include <ostream>
+#include <string>
 
 namespace casacore {
 

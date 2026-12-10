@@ -124,11 +124,11 @@ const std::string &MEarthMagnetic::showType(unsigned int tp) {
 const std::string *MEarthMagnetic::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 24;
   static const int N_extra = 0;
-  static const std::string tname[N_name] = {"J2000",  "JMEAN",    "JTRUE",     "APP",       "B1950",
-                                       "BMEAN",  "BTRUE",    "GALACTIC",  "HADEC",     "AZEL",
-                                       "AZELSW", "AZELNE",   "AZELGEO",   "AZELSWGEO", "AZELNEGEO",
-                                       "JNAT",   "ECLIPTIC", "MECLIPTIC", "TECLIPTIC", "SUPERGAL",
-                                       "ITRF",   "TOPO",     "ICRS",      "IGRF"};
+  static const std::string tname[N_name] = {
+      "J2000",     "JMEAN",     "JTRUE",     "APP",  "B1950",    "BMEAN",
+      "BTRUE",     "GALACTIC",  "HADEC",     "AZEL", "AZELSW",   "AZELNE",
+      "AZELGEO",   "AZELSWGEO", "AZELNEGEO", "JNAT", "ECLIPTIC", "MECLIPTIC",
+      "TECLIPTIC", "SUPERGAL",  "ITRF",      "TOPO", "ICRS",     "IGRF"};
 
   static const unsigned int oname[N_name] = {
       MEarthMagnetic::J2000,     MEarthMagnetic::JMEAN,     MEarthMagnetic::JTRUE,
@@ -147,7 +147,8 @@ const std::string *MEarthMagnetic::allMyTypes(int &nall, int &nextra, const unsi
   return tname;
 }
 
-const std::string *MEarthMagnetic::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *MEarthMagnetic::allTypes(int &nall, int &nextra,
+                                            const unsigned int *&typ) const {
   return MEarthMagnetic::allMyTypes(nall, nextra, typ);
 }
 

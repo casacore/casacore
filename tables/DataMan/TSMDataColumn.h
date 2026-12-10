@@ -32,7 +32,6 @@
 #include <casacore/tables/DataMan/TSMCube.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/Arrays/IPosition.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/OS/Conversion.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN

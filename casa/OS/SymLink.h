@@ -185,7 +185,9 @@ inline void SymLink::create(const std::string& target, bool overwrite) {
 inline void SymLink::copy(const std::string& target, bool overwrite) const {
   copy(Path(target), overwrite);
 }
-inline void SymLink::move(const std::string& target, bool overwrite) { move(Path(target), overwrite); }
+inline void SymLink::move(const std::string& target, bool overwrite) {
+  move(Path(target), overwrite);
+}
 
 }  // namespace casacore
 

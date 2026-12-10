@@ -95,7 +95,8 @@ class TableCopy {
   // It has the same keywords and columns as the input one.
   // By default, the new table has the same nr of rows as the input table.
   // If <src>noRows=True</src> is given, it does not contain any row.
-  static Table makeEmptyMemoryTable(const std::string& newName, const Table& tab, bool noRows = false);
+  static Table makeEmptyMemoryTable(const std::string& newName, const Table& tab,
+                                    bool noRows = false);
 
   // Copy rows from the input to the output.
   // By default all rows will be copied starting at row 0 of the output.
@@ -127,8 +128,9 @@ class TableCopy {
   // in the table with the given name.
   // Subtables of which the keyword name matches an omit value are skipped.
   // Optionally the row contents are not copied.
-  static void copySubTables(TableRecord& outKeys, const TableRecord& inKeys, const std::string& outName,
-                            Table::TableType outType, const Table& in, bool noRows = false,
+  static void copySubTables(TableRecord& outKeys, const TableRecord& inKeys,
+                            const std::string& outName, Table::TableType outType, const Table& in,
+                            bool noRows = false,
                             const Block<std::string>& omit = Block<std::string>());
 
   // Clone a column in the from table to a new column in the to table.
@@ -136,13 +138,15 @@ class TableCopy {
   // If newdmInfo is empty, the same data manager type as the source column is used.
   // It has to have a unique data manager name. If not given, it is the new column name.
   static void cloneColumn(const Table& fromTable, const std::string& fromColumn, Table& toTable,
-                          const std::string& newColumn, const std::string& dataManagerName = std::string(),
+                          const std::string& newColumn,
+                          const std::string& dataManagerName = std::string(),
                           const Record& newdmInfo = Record());
 
   // Cloning as above, but the data type is set to the template parameter.
   template <typename T>
-  static void cloneColumnTyped(const Table& fromTable, const std::string& fromColumn, Table& toTable,
-                               const std::string& newColumn, const std::string& dataManagerName = std::string(),
+  static void cloneColumnTyped(const Table& fromTable, const std::string& fromColumn,
+                               Table& toTable, const std::string& newColumn,
+                               const std::string& dataManagerName = std::string(),
                                const Record& newdmInfo = Record());
 
   // Copy the data from one column to another.

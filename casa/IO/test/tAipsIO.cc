@@ -30,7 +30,6 @@
 #include <casacore/casa/IO/RawIO.h>
 #include <casacore/casa/IO/MultiFile.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>
 

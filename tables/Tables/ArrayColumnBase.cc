@@ -244,8 +244,7 @@ void ArrayColumnBase::setShape(rownr_t rownr, const IPosition& shape) {
   } else {
     if (!shape.isEqual(baseColPtr_p->shape(rownr))) {
       throw TableInvOper("ArrayColumn::setShape; shape cannot be changed for row " +
-                         std::to_string(rownr) + " in column " +
-                         std::string(baseColPtr_p->columnDesc().name()));
+                         std::to_string(rownr) + " in column " + baseColPtr_p->columnDesc().name());
     }
   }
 }
@@ -260,8 +259,7 @@ void ArrayColumnBase::setShape(rownr_t rownr, const IPosition& shape, const IPos
   } else {
     if (!shape.isEqual(baseColPtr_p->shape(rownr))) {
       throw TableInvOper("ArrayColumn::setShape; shape cannot be changed for row " +
-                         std::to_string(rownr) + " column " +
-                         std::string(baseColPtr_p->columnDesc().name()));
+                         std::to_string(rownr) + " column " + baseColPtr_p->columnDesc().name());
     }
   }
 }
@@ -316,8 +314,8 @@ void ArrayColumnBase::acbPutColumn(const ArrayBase& arr) {
   unsigned int last = shp.nelements() - 1;
   if (shp[last] != int(nrrow)) {
     throw TableArrayConformanceError(
-        "ArrayColumn::putColumn - column " + std::string(baseColPtr_p->columnDesc().name()) +
-        " has " + std::to_string(nrrow) + ", array has " + std::to_string(shp[last]) + " rows");
+        "ArrayColumn::putColumn - column " + baseColPtr_p->columnDesc().name() + " has " +
+        std::to_string(nrrow) + ", array has " + std::to_string(shp[last]) + " rows");
   }
   // # Remove #rows from shape to get the shape of each cell.
   shp.resize(last);
@@ -341,10 +339,9 @@ void ArrayColumnBase::acbPutColumn(const Slicer& arraySection, const ArrayBase& 
   IPosition arrshp = arr.shape();
   unsigned int last = arrshp.nelements() - 1;
   if (arrshp(last) != int(nrrow)) {
-    throw TableArrayConformanceError("ArrayColumn::putColumn(slicer) - column " +
-                                     std::string(baseColPtr_p->columnDesc().name()) + " has " +
-                                     std::to_string(nrrow) + ", but array has " +
-                                     std::to_string(arrshp[last]) + " rows");
+    throw TableArrayConformanceError(
+        "ArrayColumn::putColumn(slicer) - column " + baseColPtr_p->columnDesc().name() + " has " +
+        std::to_string(nrrow) + ", but array has " + std::to_string(arrshp[last]) + " rows");
   }
   // # If the array is fixed shape, check if the shape matches.
   if ((columnDesc().options() & ColumnDesc::FixedShape) == ColumnDesc::FixedShape) {

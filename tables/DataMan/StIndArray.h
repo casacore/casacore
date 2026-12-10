@@ -273,7 +273,8 @@ class StIndArray {
   }
   static void getVecStringV(StManArrayFile& ios, int64_t fileOffset, uint64_t arrayStart,
                             uint64_t length, uint64_t increment, uint64_t valueIndex, void* value) {
-    GetVectorGeneric<std::string>(ios, fileOffset, arrayStart, length, increment, valueIndex, value);
+    GetVectorGeneric<std::string>(ios, fileOffset, arrayStart, length, increment, valueIndex,
+                                  value);
   }
   template <typename T>
   static void GetVectorGeneric(StManArrayFile& ios, int64_t fileOffset, uint64_t start,
@@ -365,7 +366,8 @@ class StIndArray {
   static void putVecStringV(StManArrayFile& ios, int64_t fileOffset, uint64_t arrayStart,
                             uint64_t length, uint64_t increment, uint64_t valueIndex,
                             const void* value) {
-    PutVectorGeneric<std::string>(ios, fileOffset, arrayStart, length, increment, valueIndex, value);
+    PutVectorGeneric<std::string>(ios, fileOffset, arrayStart, length, increment, valueIndex,
+                                  value);
   }
   template <typename T>
   static void PutVectorGeneric(StManArrayFile& ios, int64_t fileOffset, uint64_t start,

@@ -30,7 +30,6 @@
 #include <casacore/fits/FITS/hdu.h>
 #include <casacore/casa/Containers/RecordField.h>
 #include <casacore/casa/Arrays/Array.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/fits/FITS/FITSKeywordUtil.h>
 
 #include <string>

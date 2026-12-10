@@ -146,7 +146,8 @@ class TableRecordRep : public RecordRep {
   // Add a field with the given name and value to the record.
   // The data type of the field is determined by the data type of the value.
   // <group>
-  void addField(const std::string& name, const TableRecord& value, RecordInterface::RecordType type);
+  void addField(const std::string& name, const TableRecord& value,
+                RecordInterface::RecordType type);
   void addField(const std::string& name, const Table& value, RecordInterface::RecordType type);
   // </group>
 

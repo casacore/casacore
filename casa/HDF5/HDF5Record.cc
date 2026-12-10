@@ -94,7 +94,8 @@ Record HDF5Record::doReadRecord(hid_t groupHid) {
   return rec;
 }
 
-void HDF5Record::readScalar(hid_t attrId, hid_t dtid, const std::string& name, RecordInterface& rec) {
+void HDF5Record::readScalar(hid_t attrId, hid_t dtid, const std::string& name,
+                            RecordInterface& rec) {
   // Handle a scalar field.
   int sz = H5Tget_size(dtid);
   switch (H5Tget_class(dtid)) {
@@ -149,8 +150,8 @@ void HDF5Record::readScalar(hid_t attrId, hid_t dtid, const std::string& name, R
   }
 }
 
-void HDF5Record::readArray(hid_t attrId, hid_t dtid, const IPosition& shape, const std::string& name,
-                           RecordInterface& rec) {
+void HDF5Record::readArray(hid_t attrId, hid_t dtid, const IPosition& shape,
+                           const std::string& name, RecordInterface& rec) {
   int sz = H5Tget_size(dtid);
   // Handle an array field.
   switch (H5Tget_class(dtid)) {
@@ -250,7 +251,8 @@ void HDF5Record::read(hid_t attrId, void* value, const HDF5DataType& dtype) {
   AlwaysAssert(H5Aread(attrId, dtype.getHidMem(), value) >= 0, AipsError);
 }
 
-void HDF5Record::readScaString(hid_t attrId, int sz, const std::string& name, RecordInterface& rec) {
+void HDF5Record::readScaString(hid_t attrId, int sz, const std::string& name,
+                               RecordInterface& rec) {
   std::string value;
   if (sz > 0) {
     value.resize(sz);
@@ -417,7 +419,8 @@ void HDF5Record::writeArray(hid_t groupHid, const std::string& name, const void*
   AlwaysAssert(H5Awrite(id, dtype.getHidMem(), value) >= 0, AipsError);
 }
 
-void HDF5Record::writeEmptyArray(hid_t groupHid, const std::string& name, int rank, DataType dtype) {
+void HDF5Record::writeEmptyArray(hid_t groupHid, const std::string& name, int rank,
+                                 DataType dtype) {
   int values[3];
   values[0] = 1;
   values[1] = rank;
@@ -426,7 +429,8 @@ void HDF5Record::writeEmptyArray(hid_t groupHid, const std::string& name, int ra
   writeScalar(groupHid, name, values, dtid);
 }
 
-void HDF5Record::writeArrString(hid_t groupHid, const std::string& name, const Array<std::string>& value) {
+void HDF5Record::writeArrString(hid_t groupHid, const std::string& name,
+                                const Array<std::string>& value) {
   if (value.nelements() == 0) {
     writeEmptyArray(groupHid, name, value.ndim(), TpString);
     return;
@@ -442,8 +446,8 @@ void HDF5Record::writeArrString(hid_t groupHid, const std::string& name, const A
   IPosition shape = value.shape();
   if (shape[0] > 4000) {
     LogIO os;
-    os << "HDF5Record: Cut off size of attribute " + std::string(name) + " from " +
-              std::to_string(shape[0]) + " to 4000 values"
+    os << "HDF5Record: Cut off size of attribute " + name + " from " + std::to_string(shape[0]) +
+              " to 4000 values"
        << LogIO::NORMAL << LogIO::POST;
     shape[0] = 4000;
   }
@@ -508,14 +512,18 @@ void HDF5Record::writeScalar(hid_t, const std::string&, const void*, const HDF5D
   HDF5Object::throwNoHDF5();
 }
 
-void HDF5Record::writeScaString(hid_t, const std::string&, const std::string&) { HDF5Object::throwNoHDF5(); }
+void HDF5Record::writeScaString(hid_t, const std::string&, const std::string&) {
+  HDF5Object::throwNoHDF5();
+}
 
 void HDF5Record::writeArray(hid_t, const std::string&, const void*, const IPosition&,
                             const HDF5DataType&) {
   HDF5Object::throwNoHDF5();
 }
 
-void HDF5Record::writeEmptyArray(hid_t, const std::string&, int, DataType) { HDF5Object::throwNoHDF5(); }
+void HDF5Record::writeEmptyArray(hid_t, const std::string&, int, DataType) {
+  HDF5Object::throwNoHDF5();
+}
 
 void HDF5Record::writeArrString(hid_t, const std::string&, const Array<std::string>&) {
   HDF5Object::throwNoHDF5();

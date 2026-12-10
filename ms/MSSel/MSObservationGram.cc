@@ -70,7 +70,8 @@ static int posMSObservationGram = 0;
 
 // # Parse the command.
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-TableExprNode baseMSObservationGramParseCommand(MSObservationParse* parser, const std::string& command,
+TableExprNode baseMSObservationGramParseCommand(MSObservationParse* parser,
+                                                const std::string& command,
                                                 Vector<int>& selectedIDs) {
   try {
     MSObservationGramrestart(MSObservationGramin);
@@ -94,8 +95,8 @@ TableExprNode baseMSObservationGramParseCommand(MSObservationParse* parser, cons
 }
 TableExprNode msObservationGramParseCommand(const MeasurementSet* ms,
                                             const MSObservation& obsSubTable,
-                                            const TableExprNode& colAsTEN, const std::string& command,
-                                            Vector<int>& selectedIDs) {
+                                            const TableExprNode& colAsTEN,
+                                            const std::string& command, Vector<int>& selectedIDs) {
   TableExprNode ret;
   MSObservationParse* thisParser = new MSObservationParse(ms, obsSubTable, colAsTEN);
   try {

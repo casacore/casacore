@@ -181,7 +181,8 @@ bool ImageInterface<T>::hasRegion(const std::string& name, RegionHandler::GroupT
   return regHandPtr_p->hasRegion(name, type);
 }
 template <class T>
-ImageRegion* ImageInterface<T>::getImageRegionPtr(const std::string& name, RegionHandler::GroupType type,
+ImageRegion* ImageInterface<T>::getImageRegionPtr(const std::string& name,
+                                                  RegionHandler::GroupType type,
                                                   bool throwIfUnknown) const {
   return regHandPtr_p->getRegion(name, type, throwIfUnknown);
 }
@@ -225,7 +226,7 @@ ImageRegion ImageInterface<T>::getRegion(const std::string& regionName,
 
 template <class T>
 std::string ImageInterface<T>::makeUniqueRegionName(const std::string& rootName,
-                                               unsigned int startNumber) const {
+                                                    unsigned int startNumber) const {
   return regHandPtr_p->makeUniqueRegionName(rootName, startNumber);
 }
 

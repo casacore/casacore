@@ -32,7 +32,6 @@
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/ms/MeasurementSets/MSStateColumns.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

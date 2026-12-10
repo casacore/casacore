@@ -32,7 +32,6 @@
 #include <casacore/casa/HDF5/HDF5HidMeta.h>
 #include <casacore/casa/HDF5/HDF5DataType.h>
 #include <casacore/casa/Arrays/Slicer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 
 #include <string>
@@ -95,26 +94,26 @@ class HDF5DataSet : public HDF5Object {
   // Create an HDF5 data set in the given hid (file or group).
   // It gets the given name, shape (also tile shape), and data type.
   // <group>
-  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape, const IPosition& tileShape,
-              const bool*);
-  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape, const IPosition& tileShape,
-              const unsigned char*);
-  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape, const IPosition& tileShape,
-              const short*);
-  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape, const IPosition& tileShape,
-              const int*);
-  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape, const IPosition& tileShape,
-              const int64_t*);
-  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape, const IPosition& tileShape,
-              const float*);
-  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape, const IPosition& tileShape,
-              const double*);
-  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape, const IPosition& tileShape,
-              const Complex*);
-  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape, const IPosition& tileShape,
-              const DComplex*);
-  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape, const IPosition& tileShape,
-              const HDF5DataType&);
+  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape,
+              const IPosition& tileShape, const bool*);
+  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape,
+              const IPosition& tileShape, const unsigned char*);
+  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape,
+              const IPosition& tileShape, const short*);
+  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape,
+              const IPosition& tileShape, const int*);
+  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape,
+              const IPosition& tileShape, const int64_t*);
+  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape,
+              const IPosition& tileShape, const float*);
+  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape,
+              const IPosition& tileShape, const double*);
+  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape,
+              const IPosition& tileShape, const Complex*);
+  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape,
+              const IPosition& tileShape, const DComplex*);
+  HDF5DataSet(const HDF5Object&, const std::string&, const IPosition& shape,
+              const IPosition& tileShape, const HDF5DataType&);
   // </group>
 
   // Open an existing HDF5 data set in the given hid (file or group).
@@ -175,7 +174,8 @@ class HDF5DataSet : public HDF5Object {
 
  protected:
   // Create the data set.
-  void create(const HDF5Object&, const std::string&, const IPosition& shape, const IPosition& tileShape);
+  void create(const HDF5Object&, const std::string&, const IPosition& shape,
+              const IPosition& tileShape);
 
   // Open the data set and check if the external data type matches.
   void open(const HDF5Object&, const std::string&);

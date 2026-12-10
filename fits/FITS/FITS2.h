@@ -35,7 +35,6 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-
 //<summary> helper function for ReadFITS and WriteFITS</summary>
 // <reviewed reviewer="UNKNOWN" date="before2004/08/25" tests="" demos="">
 // </reviewed>

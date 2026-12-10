@@ -58,8 +58,9 @@ casacore::DataManagerColumn *StokesIStMan::makeScalarColumn(const std::string & 
   throw std::runtime_error(s.str());
 }
 
-casacore::DataManagerColumn *StokesIStMan::makeDirArrColumn(
-    const std::string & /*name*/, int dataType, const std::string & /*dataTypeID*/) {
+casacore::DataManagerColumn *StokesIStMan::makeDirArrColumn(const std::string & /*name*/,
+                                                            int dataType,
+                                                            const std::string & /*dataTypeID*/) {
   if (dataType == casacore::TpFloat || dataType == casacore::TpComplex ||
       dataType == casacore::TpBool)
     return columns_
@@ -70,8 +71,9 @@ casacore::DataManagerColumn *StokesIStMan::makeDirArrColumn(
     throw std::runtime_error("Trying to create a Stokes I column with wrong type");
 }
 
-casacore::DataManagerColumn *StokesIStMan::makeIndArrColumn(
-    const std::string & /*name*/, int /*dataType*/, const std::string & /*dataTypeID*/) {
+casacore::DataManagerColumn *StokesIStMan::makeIndArrColumn(const std::string & /*name*/,
+                                                            int /*dataType*/,
+                                                            const std::string & /*dataTypeID*/) {
   throw std::runtime_error(
       "makeIndArrColumn() called on StokesIStMan. StokesIStMan can only create "
       "direct columns!\nUse casacore::ColumnDesc::Direct as option in the "

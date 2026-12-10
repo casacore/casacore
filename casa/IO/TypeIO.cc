@@ -25,7 +25,6 @@
 
 #include <casacore/casa/IO/TypeIO.h>
 #include <casacore/casa/OS/Conversion.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/BasicSL/Complex.h>
 
 #include <string>

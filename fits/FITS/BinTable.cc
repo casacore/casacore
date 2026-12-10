@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/fits/FITS/BinTable.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/fits/FITS/hdu.h>
 #include <casacore/tables/Tables/Table.h>
@@ -183,7 +184,7 @@ BinaryTable::BinaryTable(FitsInput &fitsin, FITSErrorHandler errhandler, bool us
       // if it is indexed, add the index to the keyword
       if (kw->isindexed()) {
         snprintf(index, sizeof(index), "%i", kw->index());
-        kwname = kwname + std::string(index);
+        kwname = kwname + index;
       }
       //		first check if this keyword exists in kwSet
       if (kwSet.isDefined(kwname)) {

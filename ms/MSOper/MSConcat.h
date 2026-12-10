@@ -86,7 +86,7 @@ class MSConcat : public MSColumns {
                                                      // # 1 : don't concatenate the MAIN table
                                                      // # 2 : don't concatenate the POINTING table
                                                      // # 3 : neither concat MAIN nor POINTING table
-                   const std::string& destMSName = "");   // # support for virtual concat
+                   const std::string& destMSName = "");  // # support for virtual concat
 
   void setTolerance(Quantum<double>& freqTol, Quantum<double>& dirTol);
   void setWeightScale(const float weightScale);

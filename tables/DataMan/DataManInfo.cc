@@ -31,8 +31,9 @@
 #include <casacore/tables/DataMan/DataManager.h>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <map>
+#include <ostream>
 #include <set>
 #include <string>
 
@@ -387,7 +388,8 @@ void DataManInfo::makeUniqueNames(Record& dminfo) {
   }
 }
 
-std::string DataManInfo::uniqueName(const Record& dminfo, const std::string& name, int excludeField) {
+std::string DataManInfo::uniqueName(const Record& dminfo, const std::string& name,
+                                    int excludeField) {
   std::string newName = name;
   unsigned int suffix = 0;
   bool unique = false;
@@ -398,7 +400,7 @@ std::string DataManInfo::uniqueName(const Record& dminfo, const std::string& nam
         const Record& dm = dminfo.subRecord(i);
         if (dm.isDefined("NAME") && dm.asString("NAME") == newName) {
           // Not unique, so add increased suffix and try again.
-          newName = std::string(name) + '_' + std::to_string(++suffix);
+          newName = name + '_' + std::to_string(++suffix);
           unique = false;
           break;
         }
@@ -428,8 +430,9 @@ void DataManInfo::adaptNames(Record& dminfo, const Table& tab) {
   }
 }
 
-Vector<std::string> DataManInfo::removeDminfoColumns(Record& dminfo, const Vector<std::string>& columns,
-                                                const std::string& keepType) {
+Vector<std::string> DataManInfo::removeDminfoColumns(Record& dminfo,
+                                                     const Vector<std::string>& columns,
+                                                     const std::string& keepType) {
   Record newdm;
   // Find the given columns and remove them.
   // Keep track which columns are removed.
@@ -473,8 +476,9 @@ Vector<std::string> DataManInfo::removeDminfoColumns(Record& dminfo, const Vecto
   return remCols;
 }
 
-void DataManInfo::setTiledStMan(Record& dminfo, const Vector<std::string>& columns, const std::string& dmType,
-                                const std::string& dmName, const IPosition& defaultTileShape) {
+void DataManInfo::setTiledStMan(Record& dminfo, const Vector<std::string>& columns,
+                                const std::string& dmType, const std::string& dmName,
+                                const IPosition& defaultTileShape) {
   // Remove the columns.
   Vector<std::string> remCols(removeDminfoColumns(dminfo, columns, "Tiled"));
   // Add removed columns with a TiledStMan.

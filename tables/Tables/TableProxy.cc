@@ -100,8 +100,8 @@ TableProxy::TableProxy(const std::string& tableName, const Record& lockOptions,
 }
 
 TableProxy::TableProxy(const Vector<std::string>& tableNames,
-                       const Vector<std::string>& concatenateSubTableNames, const Record& lockOptions,
-                       int option) {
+                       const Vector<std::string>& concatenateSubTableNames,
+                       const Record& lockOptions, int option) {
   // Open the tables here (and not by Table ctor) to make it
   // possible to use the :: syntax for subtables.
   TableLock lockOpt = makeLockOptions(lockOptions);
@@ -143,10 +143,11 @@ TableProxy::TableProxy(const std::string& command, const std::vector<TableProxy>
   }
 }
 
-TableProxy::TableProxy(const std::string& fileName, const std::string& headerName, const std::string& tableName,
-                       bool autoHeader, const IPosition& autoShape, const std::string& separator,
-                       const std::string& commentMarker, int64_t firstLine, int64_t lastLine,
-                       const Vector<std::string>& columnNames, const Vector<std::string>& dataTypes) {
+TableProxy::TableProxy(const std::string& fileName, const std::string& headerName,
+                       const std::string& tableName, bool autoHeader, const IPosition& autoShape,
+                       const std::string& separator, const std::string& commentMarker,
+                       int64_t firstLine, int64_t lastLine, const Vector<std::string>& columnNames,
+                       const Vector<std::string>& dataTypes) {
   if (separator.length() != 1) {
     throw AipsError("tablefromascii : separator must be 1 char");
   }
@@ -234,8 +235,8 @@ Record TableProxy::lockOptions() {
 bool TableProxy::isMultiUsed(bool checkSubTables) { return table_p.isMultiUsed(checkSubTables); }
 
 std::string TableProxy::toAscii(const std::string& asciiFile, const std::string& headerFile,
-                           const Vector<std::string>& columns, const std::string& sep,
-                           const Vector<int>& precision, bool useBrackets) {
+                                const Vector<std::string>& columns, const std::string& sep,
+                                const Vector<int>& precision, bool useBrackets) {
   // Possible warning message.
   std::string message;
   // Determine separator
@@ -407,8 +408,8 @@ bool TableProxy::getColInfo(const std::string& colName, bool useBrackets, std::s
   return good;
 }
 
-void TableProxy::printValueHolder(const ValueHolder& vh, ostream& os, const std::string& sep, int prec,
-                                  bool useBrackets) const {
+void TableProxy::printValueHolder(const ValueHolder& vh, ostream& os, const std::string& sep,
+                                  int prec, bool useBrackets) const {
   int defPrec = 18;
   switch (vh.dataType()) {
     case TpBool:
@@ -574,7 +575,9 @@ void TableProxy::printArray(const Array<T>& arr, ostream& os, const std::string&
   }
 }
 
-void TableProxy::rename(const std::string& newTableName) { table_p.rename(newTableName, Table::New); }
+void TableProxy::rename(const std::string& newTableName) {
+  table_p.rename(newTableName, Table::New);
+}
 
 TableProxy TableProxy::copy(const std::string& newTableName, bool toMemory, bool deepCopy,
                             bool valueCopy, const std::string& endianFormat, const Record& dminfo,
@@ -853,7 +856,7 @@ std::string TableProxy::getAsciiFormat() const { return asciiFormat_p; }
 Record TableProxy::getCalcResult() const { return calcResult_p; }
 
 std::string TableProxy::showStructure(bool showDataMan, bool showColumns, bool showSubTables,
-                                 bool sortColumns) const {
+                                      bool sortColumns) const {
   ostringstream ostr;
   table_p.showStructure(ostr, showDataMan, showColumns, showSubTables, sortColumns);
   return ostr.str();
@@ -947,8 +950,9 @@ void TableProxy::getCellVH(const std::string& columnName, int64_t row, const Val
   getValueFromTable(columnName, row, nrow, 1, true, vh);
 }
 
-ValueHolder TableProxy::getCellSlice(const std::string& columnName, int64_t row, const Vector<int>& blc,
-                                     const Vector<int>& trc, const Vector<int>& inc) {
+ValueHolder TableProxy::getCellSlice(const std::string& columnName, int64_t row,
+                                     const Vector<int>& blc, const Vector<int>& trc,
+                                     const Vector<int>& inc) {
   return getCellSliceIP(columnName, row, blc, trc, inc);
 }
 
@@ -958,8 +962,9 @@ void TableProxy::getCellSliceVH(const std::string& columnName, int64_t row, cons
   return getCellSliceVHIP(columnName, row, blc, trc, inc, vh);
 }
 
-ValueHolder TableProxy::getCellSliceIP(const std::string& columnName, int64_t row, const IPosition& blc,
-                                       const IPosition& trc, const IPosition& inc) {
+ValueHolder TableProxy::getCellSliceIP(const std::string& columnName, int64_t row,
+                                       const IPosition& blc, const IPosition& trc,
+                                       const IPosition& inc) {
   Slicer slicer;
   int64_t nrow = getRowsSliceCheck(slicer, columnName, row, 1, 1, blc, trc, inc, "getCellSlice");
   return getValueSliceFromTable(columnName, slicer, row, nrow, 1, true);
@@ -985,7 +990,8 @@ void TableProxy::getColumnVH(const std::string& columnName, int64_t row, int64_t
   return getValueFromTable(columnName, row, nrows, incr, false, vh);
 }
 
-Record TableProxy::getVarColumn(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr) {
+Record TableProxy::getVarColumn(const std::string& columnName, int64_t row, int64_t nrow,
+                                int64_t incr) {
   int64_t nrows = getRowsCheck(columnName, row, nrow, incr, "getVarColumn");
   TableColumn tabcol(table_p, columnName);
   Record rec;
@@ -1019,8 +1025,8 @@ ValueHolder TableProxy::getColumnSliceIP(const std::string& columnName, const IP
   return getValueSliceFromTable(columnName, slicer, row, nrows, incr, false);
 }
 
-void TableProxy::getColumnSliceVH(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
-                                  const Vector<int>& blc, const Vector<int>& trc,
+void TableProxy::getColumnSliceVH(const std::string& columnName, int64_t row, int64_t nrow,
+                                  int64_t incr, const Vector<int>& blc, const Vector<int>& trc,
                                   const Vector<int>& inc, const ValueHolder& vh) {
   getColumnSliceVHIP(columnName, blc, trc, inc, row, nrow, incr, vh);
 }
@@ -1043,8 +1049,8 @@ void TableProxy::putColumn(const std::string& columnName, int64_t row, int64_t n
   putValueInTable(columnName, row, nrow, incr, false, value);
 }
 
-void TableProxy::putVarColumn(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
-                              const Record& values) {
+void TableProxy::putVarColumn(const std::string& columnName, int64_t row, int64_t nrow,
+                              int64_t incr, const Record& values) {
   // Synchronize table to get up-to-date #rows.
   // Check that the row number is within the table bounds.
   syncTable(table_p);
@@ -1060,8 +1066,8 @@ void TableProxy::putVarColumn(const std::string& columnName, int64_t row, int64_
   }
 }
 
-void TableProxy::putColumnSlice(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
-                                const Vector<int>& blc, const Vector<int>& trc,
+void TableProxy::putColumnSlice(const std::string& columnName, int64_t row, int64_t nrow,
+                                int64_t incr, const Vector<int>& blc, const Vector<int>& trc,
                                 const Vector<int>& inc, const ValueHolder& value) {
   putColumnSliceIP(columnName, value, blc, trc, inc, row, nrow, incr);
 }
@@ -1105,8 +1111,9 @@ void TableProxy::putCellSlice(const std::string& columnName, int64_t row, const 
   putCellSliceIP(columnName, row, value, blc, trc, inc);
 }
 
-void TableProxy::putCellSliceIP(const std::string& columnName, int64_t row, const ValueHolder& value,
-                                const IPosition& blc, const IPosition& trc, const IPosition& inc) {
+void TableProxy::putCellSliceIP(const std::string& columnName, int64_t row,
+                                const ValueHolder& value, const IPosition& blc,
+                                const IPosition& trc, const IPosition& inc) {
   IPosition cblc, ctrc;
   cblc = blc;
   ctrc = trc;
@@ -1126,7 +1133,7 @@ void TableProxy::putCellSliceIP(const std::string& columnName, int64_t row, cons
 }
 
 Vector<std::string> TableProxy::getColumnShapeString(const std::string& columnName, int64_t rownr,
-                                                int64_t nrow, int64_t incr, bool cOrder) {
+                                                     int64_t nrow, int64_t incr, bool cOrder) {
   // If needed synchronize table to get up-to-date number of rows.
   syncTable(table_p);
   // Check that the row number is within the table bounds.
@@ -1202,8 +1209,8 @@ Record TableProxy::getKeywordSet(const std::string& columnName) {
   return keySet->toRecord();
 }
 
-void TableProxy::putKeyword(const std::string& columnName, const std::string& keywordName, int keywordIndex,
-                            bool makeSubRecord, const ValueHolder& value) {
+void TableProxy::putKeyword(const std::string& columnName, const std::string& keywordName,
+                            int keywordIndex, bool makeSubRecord, const ValueHolder& value) {
   TableRecord* keySet;
   if (columnName.empty()) {
     keySet = &(table_p.rwKeywordSet());
@@ -1249,8 +1256,8 @@ void TableProxy::removeKeyword(const std::string& columnName, const std::string&
   keySet->removeField(fieldid);
 }
 
-Vector<std::string> TableProxy::getFieldNames(const std::string& columnName, const std::string& keywordName,
-                                         int keywordIndex) {
+Vector<std::string> TableProxy::getFieldNames(const std::string& columnName,
+                                              const std::string& keywordName, int keywordIndex) {
   const TableRecord* keySet;
   if (columnName.empty()) {
     keySet = &(table_p.keywordSet());
@@ -1528,10 +1535,11 @@ bool TableProxy::makeTableDesc(const Record& gdesc, TableDesc& tabdesc, std::str
   return true;
 }
 
-bool TableProxy::addArrayColumnDesc(TableDesc& tabdesc, const std::string& valtype, const std::string& name,
-                                    const std::string& comment, const std::string& dmtype,
-                                    const std::string& dmgrp, int option, int ndim,
-                                    const Vector<int64_t>& shape, bool cOrder, std::string& message) {
+bool TableProxy::addArrayColumnDesc(TableDesc& tabdesc, const std::string& valtype,
+                                    const std::string& name, const std::string& comment,
+                                    const std::string& dmtype, const std::string& dmgrp, int option,
+                                    int ndim, const Vector<int64_t>& shape, bool cOrder,
+                                    std::string& message) {
   if (ndim <= 0 && shape.nelements() > 0) {
     message = "arrayColumnDesc: shape should not be given when ndim <= 0";
     return false;
@@ -1711,8 +1719,8 @@ Record TableProxy::recordHCDesc(const TableDesc& tableDesc) {
   return rec;
 }
 
-int64_t TableProxy::getRowsCheck(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
-                                 const std::string& caller) {
+int64_t TableProxy::getRowsCheck(const std::string& columnName, int64_t row, int64_t nrow,
+                                 int64_t incr, const std::string& caller) {
   // Synchronize table to get up-to-date #rows.
   // Check that the row number is within the table bounds.
   syncTable(table_p);
@@ -1736,15 +1744,15 @@ int64_t TableProxy::getRowsSliceCheck(Slicer& slicer, const std::string& columnN
   return getRowsCheck(columnName, row, nrow, incr, caller);
 }
 
-int64_t TableProxy::checkRowColumn(Table& table, const std::string& colName, int64_t rownr, int64_t nrow,
-                                   int64_t incr, const std::string& caller) {
+int64_t TableProxy::checkRowColumn(Table& table, const std::string& colName, int64_t rownr,
+                                   int64_t nrow, int64_t incr, const std::string& caller) {
   // Check that the row number is within the table bounds.
   // However, accept a row number equal to nrow when no rows are needed.
   int64_t tabnrow = table.nrow();
   if (rownr < 0 || rownr > tabnrow || (rownr == tabnrow && nrow > 0)) {
     throw TableError("TableProxy::" + caller + ": no such row");
   } else if (incr <= 0) {
-    throw TableError(std::string(caller) + ": rowincr<=0");
+    throw TableError(caller + ": rowincr<=0");
   } else {
     if (!colName.empty() && !table.tableDesc().isColumn(colName)) {
       throw TableError("TableProxy::" + caller + ": column " + colName + " does not exist");
@@ -2015,8 +2023,8 @@ ValueHolder TableProxy::getValueFromTable(const std::string& colName, int64_t ro
   throw TableError("TableProxy::getCell/Column: Unknown array type");
 }
 
-void TableProxy::getValueFromTable(const std::string& colName, int64_t rownr, int64_t nrow, int64_t incr,
-                                   bool isCell, const ValueHolder& vh) {
+void TableProxy::getValueFromTable(const std::string& colName, int64_t rownr, int64_t nrow,
+                                   int64_t incr, bool isCell, const ValueHolder& vh) {
   const ColumnDesc& cdesc = table_p.tableDesc().columnDesc(colName);
   bool isScalar = cdesc.isScalar();
   DataType dtype = cdesc.dataType();
@@ -2148,8 +2156,7 @@ ValueHolder TableProxy::getValueSliceFromTable(const std::string& colName, const
   // Check that the column is an array.
   const ColumnDesc& cdesc = table_p.tableDesc().columnDesc(colName);
   if (!cdesc.isArray()) {
-    throw TableError("TableProxy::getColumnSlice: column " + std::string(colName) +
-                     " is not an array column");
+    throw TableError("TableProxy::getColumnSlice: column " + colName + " is not an array column");
   }
   // Exit immediately if no rows have to be done.
   if (nrow == 0) {
@@ -2258,14 +2265,13 @@ ValueHolder TableProxy::getValueSliceFromTable(const std::string& colName, const
   throw TableError("TableProxy::getColumnSlice: Unknown array type");
 }
 
-void TableProxy::getValueSliceFromTable(const std::string& colName, const Slicer& slicer, int64_t rownr,
-                                        int64_t nrow, int64_t incr, bool isCell,
+void TableProxy::getValueSliceFromTable(const std::string& colName, const Slicer& slicer,
+                                        int64_t rownr, int64_t nrow, int64_t incr, bool isCell,
                                         const ValueHolder& vh) {
   // Check that the column is an array.
   const ColumnDesc& cdesc = table_p.tableDesc().columnDesc(colName);
   if (!cdesc.isArray()) {
-    throw TableError("TableProxy::getColumnSlice: column " + std::string(colName) +
-                     " is not an array column");
+    throw TableError("TableProxy::getColumnSlice: column " + colName + " is not an array column");
   }
   if (nrow == 0) {
     return;
@@ -2362,8 +2368,8 @@ void TableProxy::getValueSliceFromTable(const std::string& colName, const Slicer
   }
 }
 
-void TableProxy::putValueInTable(const std::string& colName, int64_t rownr, int64_t nrow, int64_t incr,
-                                 bool isCell, const ValueHolder& value) {
+void TableProxy::putValueInTable(const std::string& colName, int64_t rownr, int64_t nrow,
+                                 int64_t incr, bool isCell, const ValueHolder& value) {
   // Exit immediately if no rows have to be done.
   if (nrow == 0) {
     return;
@@ -2588,8 +2594,8 @@ void TableProxy::putValueInTable(const std::string& colName, int64_t rownr, int6
   }
 }
 
-void TableProxy::putValueSliceInTable(const std::string& colName, const Slicer& slicer, int64_t rownr,
-                                      int64_t nrow, int64_t incr, bool isCell,
+void TableProxy::putValueSliceInTable(const std::string& colName, const Slicer& slicer,
+                                      int64_t rownr, int64_t nrow, int64_t incr, bool isCell,
                                       const ValueHolder& value) {
   // Exit immediately if no rows have to be done.
   if (nrow == 0) {
@@ -2705,7 +2711,8 @@ void TableProxy::findKeyId(RecordFieldId& fieldid, const TableRecord*& keySet,
 }
 
 void TableProxy::findKeyId(RecordFieldId& fieldid, TableRecord*& keySet, const std::string& keyname,
-                           const std::string& column, bool mustExist, bool change, bool makeSubRecord) {
+                           const std::string& column, bool mustExist, bool change,
+                           bool makeSubRecord) {
   if (keyname.empty()) {
     throw TableError("Empty keyword name given");
   }

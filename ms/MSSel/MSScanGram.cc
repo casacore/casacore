@@ -148,8 +148,8 @@ int msScanGramInput(char* buf, int max_size) {
 }
 
 void MSScanGramerror(const char*) {
-  throw(MSSelectionScanError("Scan Expression: Parse error at or near '" + std::string(MSScanGramtext) +
-                             "'"));
+  throw(MSSelectionScanError("Scan Expression: Parse error at or near '" +
+                             std::string(MSScanGramtext) + "'"));
 }
 
 // String msScanGramRemoveEscapes (const String& in)

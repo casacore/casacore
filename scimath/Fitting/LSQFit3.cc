@@ -102,7 +102,7 @@ bool LSQFit::fromRecord(std::string &error, const RecordInterface &in) {
     std::string rrecid;
     in.get(RecordFieldId(recid), rrecid);
     if (rrecid != ident()) {
-      error += std::string("Unknown record identity ") + rrecid + " for fitting record";
+      error += "Unknown record identity " + rrecid + " for fitting record";
       return false;
     }
     int rnun;
@@ -143,7 +143,7 @@ bool LSQFit::fromRecord(std::string &error, const RecordInterface &in) {
       }
     }
   } else {
-    error += std::string("Incorrect fields for fitting record");
+    error += "Incorrect fields for fitting record";
     return false;
   }
 

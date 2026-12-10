@@ -84,16 +84,16 @@ std::string RegionManager::absreltype(const int absrelval) {
   *itsLog << LogOrigin("RegionManager", "absreltype");
 
   if (absrelval == RegionType::Abs)
-    return std::string("abs");
+    return "abs";
   else if (absrelval == RegionType::RelRef)
-    return std::string("relref");
+    return "relref";
   else if (absrelval == RegionType::RelCen)
-    return std::string("relcen");
+    return "relcen";
   //    else if(absrelval == RegionType::RelDir)
   // return String("reldir");
 
   *itsLog << LogIO::WARN << "absrelvalue " << absrelval << " is not valid" << LogIO::POST;
-  return std::string("Unknown");
+  return "Unknown";
 }
 
 void RegionManager::setcoordsys(const CoordinateSystem& csys) {
@@ -636,7 +636,7 @@ bool RegionManager::writeImageFile(const std::string& file, const std::string& r
   } catch (...) {
     throw(AipsError(
         std::string("Could not create the region file.\n Please check pathname and directory \n") +
-        std::string(" permissions and be sure the file \n does not already exist.")));
+        " permissions and be sure the file \n does not already exist."));
   }
 
   delete imageReg;
@@ -644,7 +644,7 @@ bool RegionManager::writeImageFile(const std::string& file, const std::string& r
 }
 
 std::string RegionManager::imageRegionToTable(const std::string& tabName, const ImageRegion& imreg,
-                                         const std::string& regName, bool asmask) {
+                                              const std::string& regName, bool asmask) {
   tab_p = Table(tabName, Table::Update);
   RegionHandlerTable regtab(getTable, this);
   std::string newName = regName;
@@ -676,13 +676,13 @@ std::string RegionManager::imageRegionToTable(const std::string& tabName, const 
   if (retval)
     return newName;
   else
-    return std::string("");
+    return "";
 }
 std::string RegionManager::recordToTable(const std::string& tabName, const RecordInterface& rec,
-                                    const std::string& regName, bool asmask) {
+                                         const std::string& regName, bool asmask) {
   if (!Table::isWritable(tabName)) {
     *itsLog << LogIO::WARN << tabName << " is not valid or writeable table" << LogIO::POST;
-    return std::string("");
+    return "";
   }
   TableRecord lerec(rec);
   ImageRegion* imreg = ImageRegion::fromRecord(lerec, "");

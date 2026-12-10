@@ -33,7 +33,6 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/Arrays/IPosition.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/IO/ByteIO.h>
 
@@ -253,11 +252,14 @@ class StManAipsIO : public MSMBase {
   // Create a column in the storage manager on behalf of a table column.
   // <group>
   // Create a scalar column.
-  DataManagerColumn* makeScalarColumn(const std::string& name, int dataType, const std::string& dataTypeID);
+  DataManagerColumn* makeScalarColumn(const std::string& name, int dataType,
+                                      const std::string& dataTypeID);
   // Create a direct array column.
-  DataManagerColumn* makeDirArrColumn(const std::string& name, int dataType, const std::string& dataTypeID);
+  DataManagerColumn* makeDirArrColumn(const std::string& name, int dataType,
+                                      const std::string& dataTypeID);
   // Create an indirect array column.
-  DataManagerColumn* makeIndArrColumn(const std::string& name, int dataType, const std::string& dataTypeID);
+  DataManagerColumn* makeIndArrColumn(const std::string& name, int dataType,
+                                      const std::string& dataTypeID);
   // </group>
 
   // Unique nr for column in this storage manager.

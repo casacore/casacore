@@ -72,7 +72,9 @@ RegionHandlerMemory* RegionHandlerMemory::clone() const { return new RegionHandl
 
 bool RegionHandlerMemory::canDefineRegion() const { return true; }
 
-void RegionHandlerMemory::setDefaultMask(const std::string& regionName) { itsDefaultName = regionName; }
+void RegionHandlerMemory::setDefaultMask(const std::string& regionName) {
+  itsDefaultName = regionName;
+}
 
 std::string RegionHandlerMemory::getDefaultMask() const { return itsDefaultName; }
 
@@ -224,8 +226,8 @@ ImageRegion* RegionHandlerMemory::findRegion(const std::string& name, RegionHand
   return nullptr;
 }
 
-int RegionHandlerMemory::findRegionGroup(const std::string& regionName, RegionHandler::GroupType type,
-                                         bool throwIfUnknown) const {
+int RegionHandlerMemory::findRegionGroup(const std::string& regionName,
+                                         RegionHandler::GroupType type, bool throwIfUnknown) const {
   // Check if the region is defined in "regions" or "masks".
   // If so, return its number.
   if (type != RegionHandler::Masks) {

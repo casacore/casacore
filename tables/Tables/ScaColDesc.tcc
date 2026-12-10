@@ -54,8 +54,8 @@ ScalarColumnDesc<T>::ScalarColumnDesc(const std::string& name, const std::string
 
 template <class T>
 ScalarColumnDesc<T>::ScalarColumnDesc(const std::string& name, const std::string& comment,
-                                      const std::string& dataManName, const std::string& dataManGroup,
-                                      int opt)
+                                      const std::string& dataManName,
+                                      const std::string& dataManGroup, int opt)
     : BaseColumnDesc(name, comment, dataManName, dataManGroup, ValType::getType(&defaultVal_p),
                      valDataTypeId(&defaultVal_p), opt, 0, IPosition(), true, false, false) {
   defaultVal_p = T();
@@ -63,8 +63,8 @@ ScalarColumnDesc<T>::ScalarColumnDesc(const std::string& name, const std::string
 
 template <class T>
 ScalarColumnDesc<T>::ScalarColumnDesc(const std::string& name, const std::string& comment,
-                                      const std::string& dataManName, const std::string& dataManGroup,
-                                      const T& defaultVal, int opt)
+                                      const std::string& dataManName,
+                                      const std::string& dataManGroup, const T& defaultVal, int opt)
     : BaseColumnDesc(name, comment, dataManName, dataManGroup, ValType::getType(&defaultVal_p),
                      valDataTypeId(&defaultVal_p), opt, 0, IPosition(), true, false, false),
       defaultVal_p(defaultVal) {}

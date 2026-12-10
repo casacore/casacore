@@ -33,7 +33,6 @@
 
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/ms/MSSel/MSSelectableTable.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

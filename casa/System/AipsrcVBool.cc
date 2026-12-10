@@ -26,6 +26,7 @@
 // # Includes
 
 #include <casacore/casa/System/AipsrcVector.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Arrays/Vector.h>

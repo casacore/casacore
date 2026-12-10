@@ -131,8 +131,10 @@ void doStringContSet() {
   std::vector<std::string> end({"a5"});
   {
     // Test closed-closed intervals
-    TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>, std::less_equal<std::string>> set(
-        TableExprNodeSet(), st, end, std::less_equal<std::string>(), std::less_equal<std::string>(), "CC");
+    TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>,
+                               std::less_equal<std::string>>
+        set(TableExprNodeSet(), st, end, std::less_equal<std::string>(),
+            std::less_equal<std::string>(), "CC");
     set.show(cout, 2);
     // Vectors of test values and expected index.
     Vector<std::string> vec({"a0", "a1", "a3", "a5", "a6"});
@@ -141,8 +143,9 @@ void doStringContSet() {
   }
   {
     // Test closed-open intervals
-    TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>, std::less<std::string>> set(
-        TableExprNodeSet(), st, end, std::less_equal<std::string>(), std::less<std::string>(), "CO");
+    TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>, std::less<std::string>>
+        set(TableExprNodeSet(), st, end, std::less_equal<std::string>(), std::less<std::string>(),
+            "CO");
     set.show(cout, 2);
     // Vectors of test values and expected index.
     Vector<std::string> vec({"a0", "a1", "a3", "a5", "a6"});
@@ -151,8 +154,9 @@ void doStringContSet() {
   }
   {
     // Test open-closed intervals
-    TableExprNodeSetOptContSet<std::string, std::less<std::string>, std::less_equal<std::string>> set(
-        TableExprNodeSet(), st, end, std::less<std::string>(), std::less_equal<std::string>(), "OC");
+    TableExprNodeSetOptContSet<std::string, std::less<std::string>, std::less_equal<std::string>>
+        set(TableExprNodeSet(), st, end, std::less<std::string>(), std::less_equal<std::string>(),
+            "OC");
     set.show(cout, 2);
     // Vectors of test values and expected index.
     Vector<std::string> vec({"a0", "a1", "a3", "a5", "a6"});

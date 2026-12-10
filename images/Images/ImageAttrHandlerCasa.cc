@@ -41,8 +41,8 @@ ImageAttrHandlerCasa::ImageAttrHandlerCasa() : itsCanAdd(false) {}
 ImageAttrHandlerCasa::~ImageAttrHandlerCasa() {}
 
 void ImageAttrHandlerCasa::flush() {
-  for (map<std::string, ImageAttrGroupCasa>::iterator it = itsGroupMap.begin(); it != itsGroupMap.end();
-       ++it) {
+  for (map<std::string, ImageAttrGroupCasa>::iterator it = itsGroupMap.begin();
+       it != itsGroupMap.end(); ++it) {
     it->second.flush();
   }
 }

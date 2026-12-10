@@ -39,7 +39,6 @@
 #include <casacore/lattices/Lattices/MaskedLattice.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/BasicMath/Math.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/OS/Timer.h>
 

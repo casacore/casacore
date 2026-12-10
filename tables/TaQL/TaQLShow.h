@@ -71,7 +71,8 @@ class TaQLShow {
   static std::string getInfo(const Vector<std::string>& parts, const TaQLStyle& style);
   static std::string showTable(const Vector<std::string>& parts);
   static std::string showCommand(const std::string& cmd);
-  static std::string showFuncs(const std::string& type, const Vector<std::string>& parts, const TaQLStyle& style);
+  static std::string showFuncs(const std::string& type, const Vector<std::string>& parts,
+                               const TaQLStyle& style);
   static void showUnitKind(std::ostream& os, const UnitVal& kind,
                            const std::map<std::string, UnitName>& units);
   static std::string showUnits(const std::string& type);

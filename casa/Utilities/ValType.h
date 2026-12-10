@@ -29,13 +29,13 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/DataType.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/Utilities/Compare.h>
 #include <casacore/casa/OS/Conversion.h>
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/iosfwd.h>
 #include <memory>
+#include <ostream>
 #include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -480,7 +480,9 @@ inline int ValType::isDefined(const Complex* value, const Complex* undef) {
 inline int ValType::isDefined(const DComplex* value, const DComplex* undef) {
   return *value != *undef;
 }
-inline int ValType::isDefined(const std::string* value, const std::string* undef) { return *value != *undef; }
+inline int ValType::isDefined(const std::string* value, const std::string* undef) {
+  return *value != *undef;
+}
 inline int ValType::isDefined(const void*, const void*) { return 1; }
 
 }  // namespace casacore

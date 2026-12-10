@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/meas/MeasUDF/DirectionEngine.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/meas/MeasUDF/EpochEngine.h>
 #include <casacore/meas/MeasUDF/PositionEngine.h>
 #include <casacore/tables/TaQL/ExprUnitNode.h>

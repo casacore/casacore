@@ -30,7 +30,6 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/IO/AipsIO.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/stdio.h>  // for snprintf
 
 #include <string>

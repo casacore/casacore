@@ -51,10 +51,11 @@
 #include <string>
 bool allNear(const Array<float> &data, const Array<bool> &dataMask, const Array<float> &fits,
              const Array<bool> &fitsMask, float tol = 1.0e-5);
-bool checkRecFieldString(std::string &error, const RecordInterface &theRec, const std::string &theField,
-                         const std::string &theValue);
+bool checkRecFieldString(std::string &error, const RecordInterface &theRec,
+                         const std::string &theField, const std::string &theValue);
 bool testQualFITSInfo(const TableRecord &dataInfo, const TableRecord &errorInfo,
-                      const std::string &sciHDU, const std::string &errHDU, const std::string &errType);
+                      const std::string &sciHDU, const std::string &errHDU,
+                      const std::string &errType);
 bool testQualImg(FITSQualityImage &fQualImg, const std::string &in, const unsigned int &hdu_sci,
                  const unsigned int &hdu_err, const bool &print, const int &size);
 
@@ -116,7 +117,7 @@ int main(int argc, const char *argv[]) {
       // get the default values for data-info and error-info
       if (!FITSQualityImage::qualFITSInfo(error, dataInfo, errorInfo, miscInfo)) {
         std::string msg =
-            std::string("General problem to define the miscInfo for the data and error extension!");
+            "General problem to define the miscInfo for the data and error extension!";
         throw(AipsError(msg));
       }
 
@@ -170,8 +171,8 @@ int main(int argc, const char *argv[]) {
     {
       // check the file names
       if (fitsQI_II.name(false) != pII.absoluteName()) {
-        std::string msg =
-            std::string("The names differ: " + fitsQI_II.name(false) + " <<>> " + pII.absoluteName());
+        std::string msg = std::string("The names differ: " + fitsQI_II.name(false) + " <<>> " +
+                                      pII.absoluteName());
         throw(AipsError(msg));
       }
     }
@@ -220,21 +221,21 @@ bool allNear(const Array<float> &data, const Array<bool> &dataMask, const Array<
   return true;
 }
 
-bool checkRecFieldString(std::string &error, const RecordInterface &theRec, const std::string &theField,
-                         const std::string &theValue) {
+bool checkRecFieldString(std::string &error, const RecordInterface &theRec,
+                         const std::string &theField, const std::string &theValue) {
   std::string tmpString;
 
   // check the existence of the desired field in the record
   if (!(theRec.fieldNumber(theField) > -1 &&
         theRec.type(theRec.fieldNumber(theField) == TpString))) {
-    error = std::string("Field " + theField + " does not exits!");
+    error = ("Field " + theField + " does not exits!");
     return false;
   }
 
   // check the value of the field
   theRec.get(std::string(theField), tmpString);
   if (tmpString.compare(theValue)) {
-    error = std::string("Field " + theField + " has NOT the value: " + theValue + " but: " + tmpString);
+    error = ("Field " + theField + " has NOT the value: " + theValue + " but: " + tmpString);
     return false;
   }
 
@@ -242,7 +243,8 @@ bool checkRecFieldString(std::string &error, const RecordInterface &theRec, cons
 }
 
 bool testQualFITSInfo(const TableRecord &dataInfo, const TableRecord &errorInfo,
-                      const std::string &sciHDU, const std::string &errHDU, const std::string &errType) {
+                      const std::string &sciHDU, const std::string &errHDU,
+                      const std::string &errType) {
   std::string error;
 
   // check the data-info for "HDUCLASS"
@@ -256,7 +258,8 @@ bool testQualFITSInfo(const TableRecord &dataInfo, const TableRecord &errorInfo,
   }
 
   // check the data-info for "HDUVERS"
-  if (!checkRecFieldString(error, dataInfo, std::string("hduvers"), std::string("DICD version 6"))) {
+  if (!checkRecFieldString(error, dataInfo, std::string("hduvers"),
+                           std::string("DICD version 6"))) {
     throw(AipsError(error));
   }
 
@@ -271,7 +274,8 @@ bool testQualFITSInfo(const TableRecord &dataInfo, const TableRecord &errorInfo,
   }
 
   // check the data-info for "HDUTYPE"
-  if (!checkRecFieldString(error, dataInfo, std::string("hduclas2"), Quality::name(Quality::DATA))) {
+  if (!checkRecFieldString(error, dataInfo, std::string("hduclas2"),
+                           Quality::name(Quality::DATA))) {
     throw(AipsError(error));
   }
 
@@ -286,7 +290,8 @@ bool testQualFITSInfo(const TableRecord &dataInfo, const TableRecord &errorInfo,
   }
 
   // check the error-info for "HDUTYPE"
-  if (!checkRecFieldString(error, errorInfo, std::string("hduclas2"), Quality::name(Quality::ERROR))) {
+  if (!checkRecFieldString(error, errorInfo, std::string("hduclas2"),
+                           Quality::name(Quality::ERROR))) {
     throw(AipsError(error));
   }
 
@@ -319,77 +324,77 @@ bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned
     CoordinateSystem cSys = fitsQI.coordinates();
     int qCoord = cSys.findCoordinate(Coordinate::QUALITY);
     if (qCoord < 0) {
-      std::string msg = std::string("The image does not contain a quality coordinate axis!");
+      std::string msg = "The image does not contain a quality coordinate axis!";
       throw(AipsError(msg));
     }
   }
   {
     // check the image type
     if (fitsQI.imageType() != "FITSQualityImage") {
-      std::string msg = std::string("The image has wrong type!");
+      std::string msg = "The image has wrong type!";
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object is masked
     if (!fitsQI.isMasked()) {
-      std::string msg = std::string("The object MUST be masked!");
+      std::string msg = "The object MUST be masked!";
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object has a pixel mask
     if (!fitsQI.hasPixelMask()) {
-      std::string msg = std::string("The object MUST have a pixel mask!");
+      std::string msg = "The object MUST have a pixel mask!";
       throw(AipsError(msg));
     }
   }
   {
     // make sure the region pointer returned is 0
     if (fitsQI.getRegionPtr() != nullptr) {
-      std::string msg = std::string("The object MUST return a 0 as region pointer!");
+      std::string msg = "The object MUST return a 0 as region pointer!";
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object is persistent
     if (!fitsQI.isPersistent()) {
-      std::string msg = std::string("The object MUST be persistent!");
+      std::string msg = "The object MUST be persistent!";
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object is paged
     if (!fitsQI.isPaged()) {
-      std::string msg = std::string("The object MUST be aged!");
+      std::string msg = "The object MUST be aged!";
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object is not writable
     if (fitsQI.isWritable()) {
-      std::string msg = std::string("The object MUST NOT be writable!");
+      std::string msg = "The object MUST NOT be writable!";
       throw(AipsError(msg));
     }
   }
   {
     // make sure the object is OK
     if (!fitsQI.ok()) {
-      std::string msg = std::string("The object MUST be OK!");
+      std::string msg = "The object MUST be OK!";
       throw(AipsError(msg));
     }
   }
   {
     // make sure there is the right science HDU
     if (fitsQI.whichDataHDU() != hdu_sci) {
-      std::string msg = std::string("The object has the wrong science HDU number!");
+      std::string msg = "The object has the wrong science HDU number!";
       throw(AipsError(msg));
     }
   }
   {
     // make sure there is the right error HDU
     if (fitsQI.whichErrorHDU() != hdu_err) {
-      std::string msg = std::string("The object has the wrong error HDU number!");
+      std::string msg = "The object has the wrong error HDU number!";
       throw(AipsError(msg));
     }
   }
@@ -399,7 +404,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned
 
     // make sure there is the right science HDU
     if (fromQI->whichHDU() != hdu_sci) {
-      std::string msg = std::string("The data in the object has the wrong HDU number!");
+      std::string msg = "The data in the object has the wrong HDU number!";
       throw(AipsError(msg));
     }
   }
@@ -409,7 +414,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned
 
     // make sure there is the right science HDU
     if (fromQI->whichHDU() != hdu_err) {
-      std::string msg = std::string("The error in the object has the wrong HDU number!");
+      std::string msg = "The error in the object has the wrong HDU number!";
       throw(AipsError(msg));
     }
   }
@@ -425,7 +430,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned
     // make sure the quality image and the
     // extension image have the same units
     if (fitsQI.units() != fitsDataImg.units()) {
-      std::string msg = std::string("Quality image and it data extension must have identical units!");
+      std::string msg = "Quality image and it data extension must have identical units!";
       throw(AipsError(msg));
     }
   }
@@ -492,7 +497,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned
       printArray(tmpMask, size, "tmpMask: ");
     }
     if (!allNear(tmpData, tmpMask, fitsDData, fitsDMask)) {
-      std::string msg = std::string("The data arrays are not the same!");
+      std::string msg = "The data arrays are not the same!";
       throw(AipsError(msg));
     }
 
@@ -507,7 +512,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned
       printArray(tmpMask, size, "tmpMask: ");
     }
     if (!allNear(tmpData, tmpMask, fitsEData, fitsEMask)) {
-      std::string msg = std::string("The error arrays are not the same!");
+      std::string msg = "The error arrays are not the same!";
       throw(AipsError(msg));
     }
   }
@@ -567,7 +572,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned
       printArray(tmpMask, size, "tmpMaskII: ");
     }
     if (!allNear(tmpData, tmpMask, fitsDData, fitsDMask)) {
-      std::string msg = std::string("The data II arrays are not the same!");
+      std::string msg = "The data II arrays are not the same!";
       throw(AipsError(msg));
     }
   }
@@ -628,7 +633,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned
       printArray(tmpMask, size, "tmpMaskIII: ");
     }
     if (!allNear(tmpData, tmpMask, fitsEData, fitsEMask)) {
-      std::string msg = std::string("The error III arrays are not the same!");
+      std::string msg = "The error III arrays are not the same!";
       throw(AipsError(msg));
     }
   }
@@ -664,7 +669,7 @@ bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned
       printArray(mmMaskII, size, "Mask assig.= ");
     }
     if (!allNear(mmData, mmMask, mmDataII, mmMaskII)) {
-      std::string msg = std::string("The assigned image has different values than the original!");
+      std::string msg = "The assigned image has different values than the original!";
       throw(AipsError(msg));
     }
   }
@@ -686,12 +691,12 @@ bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned
     }
 
     if (!allNear(fOrigArray, fOrigMask, fCloneArray, fCloneMask)) {
-      std::string msg = std::string("The cloned image has different values than the original!");
+      std::string msg = "The cloned image has different values than the original!";
       throw(AipsError(msg));
     }
 
     if (!fCloneCS.near(fOrigCS)) {
-      std::string msg = std::string("The cloned image has different coord-sys than the original!");
+      std::string msg = "The cloned image has different coord-sys than the original!";
       throw(AipsError(msg));
     }
 
@@ -702,21 +707,21 @@ bool testQualImg(FITSQualityImage &fitsQI, const std::string &in, const unsigned
     // check the pixel mask
     Lattice<bool> &theMask = fitsQI.pixelMask();
     if (theMask.shape() != fitsQI.shape()) {
-      std::string msg = std::string("The mask shape must be identical to the shape of the data!");
+      std::string msg = "The mask shape must be identical to the shape of the data!";
       throw(AipsError(msg));
     }
   }
   {
     FITSImage *fData = fitsQI.fitsData();
     if (fData->shape() != fitsDataImg.shape()) {
-      std::string msg = std::string("The FITS data image shapes must be identical!");
+      std::string msg = "The FITS data image shapes must be identical!";
       throw(AipsError(msg));
     }
   }
   {
     FITSErrorImage *fError = fitsQI.fitsError();
     if (fError->shape() != fitsErrorImg.shape()) {
-      std::string msg = std::string("The FITS error image shapes must be identical!");
+      std::string msg = "The FITS error image shapes must be identical!";
       throw(AipsError(msg));
     }
   }

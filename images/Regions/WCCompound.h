@@ -124,7 +124,8 @@ class WCCompound : public WCRegion {
   TableRecord makeRecord(const std::string& tableName) const;
 
   // Retrieve the contributing objects from the record.
-  static void unmakeRecord(Block<const WCRegion*>&, const TableRecord&, const std::string& tableName);
+  static void unmakeRecord(Block<const WCRegion*>&, const TableRecord&,
+                           const std::string& tableName);
 
  private:
   // Check if the ImageRegion's contain WCRegion's and extract them.

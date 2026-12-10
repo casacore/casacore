@@ -30,7 +30,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/OS/File.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 
 #include <string>
 
@@ -145,7 +145,8 @@ class RegularFile : public File {
   // </note>
   // <group>
   void copy(const Path& target, bool overwrite = true, bool setUserWritePermission = true) const;
-  void copy(const std::string& target, bool overwrite = true, bool setUserWritePermission = true) const;
+  void copy(const std::string& target, bool overwrite = true,
+            bool setUserWritePermission = true) const;
   // </group>
 
   // Copy the file manually in case the cp command cannot be used.

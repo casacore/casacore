@@ -28,7 +28,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/fits/FITS/fits.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/Arrays/Vector.h>
@@ -94,8 +93,8 @@ class MSFitsIDI {
 
  protected:
   // Initialization (called by all constructors)
-  void init(const std::string& dataSource, const FITS::FitsDevice& deviceType, const std::string& msOut,
-            const bool& overWrite, const int& obsType);
+  void init(const std::string& dataSource, const FITS::FitsDevice& deviceType,
+            const std::string& msOut, const bool& overWrite, const int& obsType);
 
   // Read and process a FITS-IDI file
   void readFITSFile(bool& atEnd);

@@ -50,7 +50,6 @@
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/Slicer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Quanta/UnitMap.h>
 

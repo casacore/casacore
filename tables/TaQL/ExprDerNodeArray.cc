@@ -171,7 +171,9 @@ TableExprNodeArrayConstString::TableExprNodeArrayConstString(const Array<std::st
 TableExprNodeArrayConstString::TableExprNodeArrayConstString(const MArray<std::string>& val)
     : TableExprNodeArray(NTString, OtLiteral, val.shape()), value_p(val) {}
 TableExprNodeArrayConstString::~TableExprNodeArrayConstString() {}
-MArray<std::string> TableExprNodeArrayConstString::getArrayString(const TableExprId&) { return value_p; }
+MArray<std::string> TableExprNodeArrayConstString::getArrayString(const TableExprId&) {
+  return value_p;
+}
 
 TableExprNodeArrayConstDate::TableExprNodeArrayConstDate(const Array<MVTime>& val)
     : TableExprNodeArray(NTDate, OtLiteral, val.shape()), value_p(val) {}

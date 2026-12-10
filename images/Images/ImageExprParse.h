@@ -30,7 +30,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/lattices/LEL/LatticeExpr.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/stdvector.h>
 #include <casacore/casa/HDF5/HDF5File.h>
@@ -209,7 +208,8 @@ class ImageExprParse {
   // <br> If a directory name is given, it is used instead of the working
   // directory for relative file names.
   // <group>
-  static LatticeExprNode command(const std::string& str, const std::string& dirName = std::string());
+  static LatticeExprNode command(const std::string& str,
+                                 const std::string& dirName = std::string());
   static LatticeExprNode command(const std::string& str, const Block<LatticeExprNode>& tempLattices,
                                  const Block<const ImageRegion*>& tempRegions,
                                  const std::string& dirName = std::string());
@@ -310,13 +310,13 @@ class ImageExprParse {
   static int theirLevel;
 
   DataType itsType;
-  bool itsBval;       // # boolean literal
-  int itsIval;        // # integer literal
-  float itsFval;      // # Float literal
-  double itsDval;     // # Double literal
-  Complex itsCval;    // # Complex literal
-  DComplex itsDCval;  // # DComplex literal
-  std::string itsSval;     // # lattice name; function name
+  bool itsBval;         // # boolean literal
+  int itsIval;          // # integer literal
+  float itsFval;        // # Float literal
+  double itsDval;       // # Double literal
+  Complex itsCval;      // # Complex literal
+  DComplex itsDCval;    // # DComplex literal
+  std::string itsSval;  // # lattice name; function name
 };
 
 }  // namespace casacore

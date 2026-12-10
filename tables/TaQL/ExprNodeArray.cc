@@ -321,7 +321,8 @@ MArray<DComplex> TableExprNodeArray::getSliceDComplex(const TableExprId& id, con
   slicer.inferShapeFromSource(arr.array().shape(), start, end, incr);
   return arr(start, end, incr);
 }
-MArray<std::string> TableExprNodeArray::getSliceString(const TableExprId& id, const Slicer& slicer) {
+MArray<std::string> TableExprNodeArray::getSliceString(const TableExprId& id,
+                                                       const Slicer& slicer) {
   MArray<std::string> arr = getArrayString(id);
   if (arr.isNull()) {
     return arr;
@@ -882,7 +883,8 @@ void TableExprNodeArrayColumnString::applySelection(const Vector<rownr_t>& rownr
   col_p = ArrayColumn<std::string>(tabCol_p);
 }
 
-std::string TableExprNodeArrayColumnString::getElemString(const TableExprId& id, const Slicer& index) {
+std::string TableExprNodeArrayColumnString::getElemString(const TableExprId& id,
+                                                          const Slicer& index) {
   Array<std::string> arr = col_p.getSlice(id.rownr(), index);
   return *arr.data();
 }
@@ -893,14 +895,14 @@ MArray<std::string> TableExprNodeArrayColumnString::getArrayString(const TableEx
   return MArray<std::string>();
 }
 MArray<std::string> TableExprNodeArrayColumnString::getSliceString(const TableExprId& id,
-                                                              const Slicer& index) {
+                                                                   const Slicer& index) {
   if (tabCol_p.isDefined(id.rownr())) {
     return MArray<std::string>(col_p.getSlice(id.rownr(), index));
   }
   return MArray<std::string>();
 }
-Array<std::string> TableExprNodeArrayColumnString::getElemColumnString(const Vector<rownr_t>& rownrs,
-                                                                  const Slicer& index) {
+Array<std::string> TableExprNodeArrayColumnString::getElemColumnString(
+    const Vector<rownr_t>& rownrs, const Slicer& index) {
   return col_p.getColumnCells(rownrs, index);
 }
 

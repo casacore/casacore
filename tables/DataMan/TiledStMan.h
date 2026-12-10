@@ -33,7 +33,6 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/OS/Conversion.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -334,11 +333,14 @@ class TiledStMan : public DataManager {
   // Create a column in the storage manager on behalf of a table column.
   // <group>
   // Create a scalar column.
-  DataManagerColumn* makeScalarColumn(const std::string& name, int dataType, const std::string& dataTypeID);
+  DataManagerColumn* makeScalarColumn(const std::string& name, int dataType,
+                                      const std::string& dataTypeID);
   // Create a direct array column.
-  DataManagerColumn* makeDirArrColumn(const std::string& name, int dataType, const std::string& dataTypeID);
+  DataManagerColumn* makeDirArrColumn(const std::string& name, int dataType,
+                                      const std::string& dataTypeID);
   // Create an indirect array column.
-  DataManagerColumn* makeIndArrColumn(const std::string& name, int dataType, const std::string& dataTypeID);
+  DataManagerColumn* makeIndArrColumn(const std::string& name, int dataType,
+                                      const std::string& dataTypeID);
   // </group>
 
   // The TiledStMan wants to do reallocateColumn.

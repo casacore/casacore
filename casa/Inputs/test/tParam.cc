@@ -26,7 +26,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Inputs/Param.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/iostream.h>
 
@@ -63,7 +62,7 @@ int main() {
     //</group>
 
     // get a String parameter value; prompt if switch is TRUE
-    AlwaysAssertExit(std::string("value") == deflt.getString());
+    AlwaysAssertExit("value" == deflt.getString());
 
     // set new parameter value; return FALSE if invalid value
     AlwaysAssertExit(deflt.put("5.0"));
@@ -92,25 +91,25 @@ int main() {
     AlwaysAssertExit(deflt.getBool());
 
     // get parameter value as a string
-    AlwaysAssertExit(std::string("True") == deflt.get());
+    AlwaysAssertExit("True" == deflt.get());
 
     // get parameter help string
-    AlwaysAssertExit(std::string("help") == deflt.getHelp());
+    AlwaysAssertExit("help" == deflt.getHelp());
 
     // get parameter name
-    AlwaysAssertExit(std::string("key") == deflt.getKey());
+    AlwaysAssertExit("key" == deflt.getKey());
 
     // get the string `key = value' for the parameter
-    AlwaysAssertExit(std::string("key=True") == deflt.keyVal());
+    AlwaysAssertExit("key=True" == deflt.keyVal());
 
     // get the type of a parameter
-    AlwaysAssertExit(std::string("type") == deflt.getType());
+    AlwaysAssertExit("type" == deflt.getType());
 
     // get the valid range of a parameter
-    AlwaysAssertExit(std::string("range") == deflt.getRange());
+    AlwaysAssertExit("range" == deflt.getRange());
 
     // get the units of a parameter
-    AlwaysAssertExit(std::string("unit") == deflt.getUnit());
+    AlwaysAssertExit("unit" == deflt.getUnit());
 
     // set a parameter as a system parameter
     deflt.setSystem(true);

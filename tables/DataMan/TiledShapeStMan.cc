@@ -30,7 +30,6 @@
 #include <casacore/tables/Tables/ColumnDesc.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/IPosition.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/BinarySearch.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Containers/BlockIO.h>
@@ -48,8 +47,8 @@ static Record emptyRecord;
 
 TiledShapeStMan::TiledShapeStMan() : TiledStMan(), nrUsedRowMap_p(0), lastHC_p(-1) {}
 
-TiledShapeStMan::TiledShapeStMan(const std::string& hypercolumnName, const IPosition& defaultTileShape,
-                                 uint64_t maximumCacheSize)
+TiledShapeStMan::TiledShapeStMan(const std::string& hypercolumnName,
+                                 const IPosition& defaultTileShape, uint64_t maximumCacheSize)
     : TiledStMan(hypercolumnName, maximumCacheSize),
       defaultTileShape_p(defaultTileShape),
       nrUsedRowMap_p(0),

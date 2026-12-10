@@ -96,8 +96,8 @@ static const std::array<unsigned int, 256>& CRCTable() {
   problem because data blocks will be removed very seldomly.
  */
 
-MultiFile::MultiFile(const std::string& name, ByteIO::OpenOption option, int blockSize, bool useODirect,
-                     bool useCRC)
+MultiFile::MultiFile(const std::string& name, ByteIO::OpenOption option, int blockSize,
+                     bool useODirect, bool useCRC)
     : MultiFileBase(name, blockSize, useODirect),
       itsNrContUsed{0, 0},
       itsHdrContInx(0),  // Start using the first continuation block
@@ -119,7 +119,8 @@ MultiFile::MultiFile(const std::string& name, const std::shared_ptr<MultiFileBas
 }
 
 std::shared_ptr<MultiFileBase> MultiFile::makeNested(const std::shared_ptr<MultiFileBase>& parent,
-                                                     const std::string& name, ByteIO::OpenOption option,
+                                                     const std::string& name,
+                                                     ByteIO::OpenOption option,
                                                      int blockSize) const {
   return std::make_shared<MultiFile>(name, parent, option, blockSize);
 }

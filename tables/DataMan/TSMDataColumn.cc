@@ -34,7 +34,6 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Utilities/ValType.h>
 #include <casacore/casa/OS/HostInfo.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/string.h>
 #include <casacore/casa/iostream.h>
 
@@ -140,7 +139,7 @@ IPosition TSMDataColumn::shape(rownr_t rownr) {
   TSMCube* hypercube = stmanPtr_p->getHypercube(rownr);
   IPosition cubeShape = hypercube->cubeShape();
   if (cubeShape.nelements() == 0) {
-    throw(DataManInvOper("TSM: no array in row " + std::string(std::to_string(rownr)) + " of column " +
+    throw(DataManInvOper("TSM: no array in row " + std::to_string(rownr) + " of column " +
                          columnName() + " in " + stmanPtr_p->fileName()));
   }
   IPosition shape(stmanPtr_p->nrCoordVector());

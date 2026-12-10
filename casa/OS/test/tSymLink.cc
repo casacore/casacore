@@ -26,7 +26,6 @@
 #include <casacore/casa/OS/SymLink.h>
 #include <casacore/casa/OS/RegularFile.h>
 #include <casacore/casa/OS/File.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions.h>
 #include <casacore/casa/iostream.h>

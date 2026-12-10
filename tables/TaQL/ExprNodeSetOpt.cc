@@ -70,7 +70,8 @@ MArray<bool> TableExprNodeSetOptBase::contains(const TableExprId&, const MArray<
   result.putStorage(out, deleteOut);
   return MArray<bool>(result, value.mask());
 }
-MArray<bool> TableExprNodeSetOptBase::contains(const TableExprId&, const MArray<std::string>& value) {
+MArray<bool> TableExprNodeSetOptBase::contains(const TableExprId&,
+                                               const MArray<std::string>& value) {
   Array<bool> result(value.shape());
   bool deleteIn, deleteOut;
   const std::string* in = value.array().getStorage(deleteIn);
@@ -325,9 +326,13 @@ template class TableExprNodeSetOptContSet<double, std::less_equal<double>, std::
 template class TableExprNodeSetOptContSet<double, std::less_equal<double>, std::less<double>>;
 template class TableExprNodeSetOptContSet<double, std::less<double>, std::less_equal<double>>;
 template class TableExprNodeSetOptContSet<double, std::less<double>, std::less<double>>;
-template class TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>, std::less_equal<std::string>>;
-template class TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>, std::less<std::string>>;
-template class TableExprNodeSetOptContSet<std::string, std::less<std::string>, std::less_equal<std::string>>;
-template class TableExprNodeSetOptContSet<std::string, std::less<std::string>, std::less<std::string>>;
+template class TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>,
+                                          std::less_equal<std::string>>;
+template class TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>,
+                                          std::less<std::string>>;
+template class TableExprNodeSetOptContSet<std::string, std::less<std::string>,
+                                          std::less_equal<std::string>>;
+template class TableExprNodeSetOptContSet<std::string, std::less<std::string>,
+                                          std::less<std::string>>;
 
 }  // namespace casacore

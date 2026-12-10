@@ -26,7 +26,6 @@
 #include <casacore/casa/IO/FiledesIO.h>
 #include <casacore/casa/IO/LargeIOFuncDef.h>
 #include <casacore/casa/OS/Timer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>
@@ -36,6 +35,7 @@
 #include <errno.h>
 #include <cstring>  //# needed for memcpy
 #include <string>
+#include <string_view>
 
 #include <casacore/casa/namespace.h>
 
@@ -43,9 +43,9 @@ int main(int argc, const char* argv[]) {
   try {
     int mode = 0;
     if (argc > 1) {
-      if (std::string(argv[1]) == std::string("w")) {
+      if (std::string_view(argv[1]) == "w") {
         mode = 1;
-      } else if (std::string(argv[1]) == std::string("r")) {
+      } else if (std::string_view(argv[1]) == "r") {
         mode = -1;
       }
     }

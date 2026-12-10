@@ -25,7 +25,6 @@
 
 // # Includes
 #include <casacore/measures/Measures/MCBase.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iomanip.h>
 
@@ -117,7 +116,7 @@ bool MCBase::findState(unsigned int &len, unsigned int *state, unsigned int *mcn
 }
 
 std::string MCBase::showState(unsigned int *state, const unsigned int ntyp, const unsigned int,
-                         const unsigned int list[][3]) {
+                              const unsigned int list[][3]) {
   ostringstream oss;
   oss << "   |";
   for (unsigned int i = 0; i < ntyp; i++) oss << setw(3) << i;

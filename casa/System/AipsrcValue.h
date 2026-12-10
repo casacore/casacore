@@ -27,7 +27,7 @@
 #define CASA_AIPSRCVALUE_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/System/Aipsrc.h>
 
 #include <mutex>
@@ -213,8 +213,8 @@ class AipsrcValue : public Aipsrc {
 };
 
 template <>
-bool AipsrcValue<std::string>::find(std::string &value, const std::string &keyword, const Unit &defun,
-                               const Unit &resun);
+bool AipsrcValue<std::string>::find(std::string &value, const std::string &keyword,
+                                    const Unit &defun, const Unit &resun);
 
 // <summary> Specialization of AipsrcValue for Bool </summary>
 

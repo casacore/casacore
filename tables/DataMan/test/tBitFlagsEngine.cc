@@ -85,7 +85,8 @@ void createTable() {
   Vector<std::string> writeMask(2);
   writeMask[0] = "bit01";
   writeMask[1] = "bit12";
-  BitFlagsEngine<int> engine1("virtualcol1", "storedcol1", Vector<std::string>(1, "bit23"), writeMask);
+  BitFlagsEngine<int> engine1("virtualcol1", "storedcol1", Vector<std::string>(1, "bit23"),
+                              writeMask);
   BitFlagsEngine<short> engine2("virtualcol2", "storedcol2");
   BitFlagsEngine<unsigned char> engine3("virtualcol3", "storedcol3");
   newtab.bindColumn("virtualcol1", engine1);

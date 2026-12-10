@@ -24,10 +24,11 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/OS/DirectoryIterator.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/Exceptions/Error.h>
 
-#include <errno.h>                 // needed for errno
+#include <errno.h>  // needed for errno
 #include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 

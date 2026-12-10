@@ -30,7 +30,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/RegularFileIO.h>
 #include <casacore/casa/IO/TypeIO.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/BasicSL/Complex.h>
 
 #include <memory>

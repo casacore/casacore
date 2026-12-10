@@ -33,7 +33,6 @@
 #include <casacore/lattices/LRegions/LCBox.h>
 #include <casacore/lattices/LRegions/RegionType.h>
 #include <casacore/tables/Tables/TableRecord.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 
 #include <casacore/casa/iostream.h>

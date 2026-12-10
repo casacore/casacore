@@ -39,9 +39,9 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-std::string TableLogSink::localId() { return std::string("TableLogSink"); }
+std::string TableLogSink::localId() { return "TableLogSink"; }
 
-std::string TableLogSink::id() const { return std::string("TableLogSink"); }
+std::string TableLogSink::id() const { return "TableLogSink"; }
 
 TableLogSink::TableLogSink(LogMessage::Priority filter, const std::string& fileName)
     : LogSinkInterface(LogFilter(filter)) {
@@ -67,7 +67,7 @@ void TableLogSink::init(const std::string& fileName) {
     log_table_p = Table(fileName, Table::Update);
     logMessage.priority(LogMessage::DEBUGGING)
         .line(__LINE__)
-        .message(std::string("Opening existing file ") + fileName);
+        .message("Opening existing file " + fileName);
     LogSink::postGlobally(logMessage);
   } else if (Table::isReadable(fileName)) {
     // We can read it, but not write it!
@@ -97,7 +97,7 @@ TableLogSink::TableLogSink(const std::string& fileName) : LogSinkInterface() {
     log_table_p = Table(fileName);
     logMessage.priority(LogMessage::DEBUGGING)
         .line(__LINE__)
-        .message(std::string("Opening readonly ") + fileName);
+        .message("Opening readonly " + fileName);
     LogSink::postGlobally(logMessage);
   }
   attachCols();
@@ -230,8 +230,9 @@ TableDesc TableLogSink::logTableDescription() {
 
 void TableLogSink::flush(bool) { log_table_p.flush(); }
 
-void TableLogSink::writeLocally(double mtime, const std::string& mmessage, const std::string& mpriority,
-                                const std::string& mlocation, const std::string& mobjectID) {
+void TableLogSink::writeLocally(double mtime, const std::string& mmessage,
+                                const std::string& mpriority, const std::string& mlocation,
+                                const std::string& mobjectID) {
   unsigned int offset = table().nrow();
   // cout << "writing " << mmessage << " at row " << offset << endl;
   table().addRow(1);

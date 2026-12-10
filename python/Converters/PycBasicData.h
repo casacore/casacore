@@ -30,7 +30,7 @@
 #include <boost/python.hpp>
 #include <boost/python/object.hpp>
 #include <casacore/python/Converters/PycArray.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <cassert>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Utilities/Assert.h>

@@ -41,7 +41,6 @@
 #include <casacore/casa/Utilities/Sequence.h>
 #include <casacore/casa/Utilities/Sort.h>
 #include <casacore/casa/Utilities/SortError.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/ValType.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN

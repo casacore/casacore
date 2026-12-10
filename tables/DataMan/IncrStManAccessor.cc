@@ -28,7 +28,6 @@
 #include <casacore/tables/DataMan/ISMBase.h>
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/DataMan/DataManError.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

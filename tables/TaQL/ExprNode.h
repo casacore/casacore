@@ -457,8 +457,8 @@ class TableExprNode {
   // Handle all field names except the last one. ALl of them must
   // be records. The last record is returned.
   // fullName is filled with the full keyword name separated by dots.
-  static TableRecord* findLastKeyRec(const TableRecord& keyset, const Vector<std::string>& fieldNames,
-                                     std::string& fullName);
+  static TableRecord* findLastKeyRec(const TableRecord& keyset,
+                                     const Vector<std::string>& fieldNames, std::string& fullName);
 
   // Throw invalid data type exception.
   static void throwInvDT(const std::string& message);

@@ -28,6 +28,7 @@
 
 // # Includes
 #include <casacore/casa/Utilities/Template.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/ostream.h>
 #include <casacore/casa/fstream.h>
@@ -117,57 +118,57 @@ const Regex Template::PATcanon[Ncanon] = {std::string("[[:space:]]"),  // 00
                                           std::string("  *"),  // 50
                                           std::string(">const")};
 const std::string Template::REPcanon[Ncanon] = {" ",  // 00
-                                           " = ",
-                                           " ",
-                                           "",
-                                           "",
-                                           "(",
-                                           ",",
-                                           ", ",
-                                           " &",
-                                           "* *",
-                                           " **",  // 10
-                                           "(*)",
-                                           "(",
-                                           "* const",
-                                           " operator",
-                                           " operator&&(",
-                                           "<",
-                                           "<",
-                                           ">",
-                                           "> >",
-                                           "> >",  // 20
-                                           "operator>>(",
-                                           " template <> ",
-                                           " template <",
-                                           "> class ",
-                                           "uShort",
-                                           "uShort",
-                                           "Short",
-                                           "Short",
-                                           "uLong",
-                                           "uLong",  // 30
-                                           "Long",
-                                           "Long",
-                                           "uChar",
-                                           "Char",
-                                           "uShort",
-                                           "uShort",
-                                           "Short",
-                                           "Short",
-                                           "Short",
-                                           "uLong",  // 40
-                                           "uLong",
-                                           "Long",
-                                           "Long",
-                                           "Long",
-                                           "Double",
-                                           "lDouble",
-                                           "uInt",
-                                           "Int",
-                                           "",
-                                           " ",  // 50
-                                           "> const"};
+                                                " = ",
+                                                " ",
+                                                "",
+                                                "",
+                                                "(",
+                                                ",",
+                                                ", ",
+                                                " &",
+                                                "* *",
+                                                " **",  // 10
+                                                "(*)",
+                                                "(",
+                                                "* const",
+                                                " operator",
+                                                " operator&&(",
+                                                "<",
+                                                "<",
+                                                ">",
+                                                "> >",
+                                                "> >",  // 20
+                                                "operator>>(",
+                                                " template <> ",
+                                                " template <",
+                                                "> class ",
+                                                "uShort",
+                                                "uShort",
+                                                "Short",
+                                                "Short",
+                                                "uLong",
+                                                "uLong",  // 30
+                                                "Long",
+                                                "Long",
+                                                "uChar",
+                                                "Char",
+                                                "uShort",
+                                                "uShort",
+                                                "Short",
+                                                "Short",
+                                                "Short",
+                                                "uLong",  // 40
+                                                "uLong",
+                                                "Long",
+                                                "Long",
+                                                "Long",
+                                                "Double",
+                                                "lDouble",
+                                                "uInt",
+                                                "Int",
+                                                "",
+                                                " ",  // 50
+                                                "> const"};
 
 const Regex Template::PATcanon20[Ncanon2] = {std::string("[^[:alnum:]_]char[^[:alnum:]_]"),  // 00
                                              std::string("[^[:alnum:]_]short[^[:alnum:]_]"),
@@ -193,32 +194,34 @@ const Regex Template::PATcanon21[Ncanon2] = {
     std::string("<DComplex >"),  std::string("bool"),           std::string("std::Complex"),
     std::string("std::DComplex")};
 const std::string Template::REPcanon2[Ncanon2] = {"Char",  // 00
-                                             "Short",
-                                             "uInt",
-                                             "Int",
-                                             "Int",
-                                             "Long",
-                                             "Float",
-                                             "Double",
-                                             "Complex",
-                                             "DComplex",
-                                             "<Complex>",  // 10
-                                             "<DComplex>",
-                                             "Bool",
-                                             "std::complex<Float>",
-                                             "std::complex<Double>"};
+                                                  "Short",
+                                                  "uInt",
+                                                  "Int",
+                                                  "Int",
+                                                  "Long",
+                                                  "Float",
+                                                  "Double",
+                                                  "Complex",
+                                                  "DComplex",
+                                                  "<Complex>",  // 10
+                                                  "<DComplex>",
+                                                  "Bool",
+                                                  "std::complex<Float>",
+                                                  "std::complex<Double>"};
 
 // Make canonical numbers of 4 digits minimum
 const Regex Template::PATnmin[Nnmin] = {std::string("^[^[:digit:]]"),  // 00
-                                        std::string("^[[:digit:]] "), std::string("^[[:digit:]][[:digit:]] "),
+                                        std::string("^[[:digit:]] "),
+                                        std::string("^[[:digit:]][[:digit:]] "),
                                         std::string("^[[:digit:]][[:digit:]][[:digit:]] ")};
 const std::string Template::REPnmin[Nnmin] = {"0000 ",  // 00
-                                         "000", "00", "0"};
+                                              "000", "00", "0"};
 
 // Make canonical numbers of 4 digits maximum
 const Regex Template::PATnmax[Nnmax] = {
     std::string("^[[:digit:]][[:digit:]][[:digit:]][[:digit:]][[:digit:]]+ ")};
-const Regex Template::REPnmax[Nnmax] = {std::string("[[:digit:]][[:digit:]][[:digit:]][[:digit:]] ")};
+const Regex Template::REPnmax[Nnmax] = {
+    std::string("[[:digit:]][[:digit:]][[:digit:]][[:digit:]] ")};
 
 // Patterns to split off number and name
 const Regex Template::splitnum = std::string("^[[:digit:]]+ ");
@@ -238,9 +241,10 @@ const Regex Template::snamespaceRE("^#namespace");
 
 // Replacement patterns for ifs in saved line
 const std::string Template::PATinif[Ninif] = {std::string("& &"),  // 00
-                                         std::string("= ="), std::string("<"), std::string("< ="), std::string(">")};
+                                              std::string("= ="), std::string("<"),
+                                              std::string("< ="), std::string(">")};
 const std::string Template::REPinif[Ninif] = {"&&",  // 00
-                                         "==", " < ", "<=", " >"};
+                                              "==", " < ", "<=", " >"};
 
 // Tests for finding real templates for duplicate tests
 const Regex Template::classprelude("^.*template[[:space:]]*class[[:space:]]*");
@@ -308,28 +312,28 @@ const Regex Template::PATtypedef1[Ntypedef] = {std::string("FitsLong"),  // 00
                                                std::string("MeasurementSet"),
                                                std::string("Quantum<Double>")};
 std::string Template::REPtypedef[Ntypedef] = {"Long",  // 00
-                                         "lDouble",
-                                         "Long",
-                                         "DataStatusStructure",
-                                         "LogicalRecordStructure",
-                                         "TapeHeader",
-                                         "DoubleConvolver",
-                                         "FloatConvolver",
-                                         "AipsrcBool",
-                                         "AipsrcDouble",
-                                         "AipsrcInt",  // 10
-                                         "AipsrcVBool",
-                                         "AipsrcVDouble",
-                                         "AipsrcVInt",
-                                         "AipsrcVString",
-                                         "Bool",
-                                         "LogicalArray",
-                                         "MaskedArrayLogical",
-                                         "LogicalCube",
-                                         "LogicalMatrix",
-                                         "LogicalVector",  // 20
-                                         "MS",
-                                         "Quantity"};
+                                              "lDouble",
+                                              "Long",
+                                              "DataStatusStructure",
+                                              "LogicalRecordStructure",
+                                              "TapeHeader",
+                                              "DoubleConvolver",
+                                              "FloatConvolver",
+                                              "AipsrcBool",
+                                              "AipsrcDouble",
+                                              "AipsrcInt",  // 10
+                                              "AipsrcVBool",
+                                              "AipsrcVDouble",
+                                              "AipsrcVInt",
+                                              "AipsrcVString",
+                                              "Bool",
+                                              "LogicalArray",
+                                              "MaskedArrayLogical",
+                                              "LogicalCube",
+                                              "LogicalMatrix",
+                                              "LogicalVector",  // 20
+                                              "MS",
+                                              "Quantity"};
 
 // Name of repository files
 const std::string Template::reposName = "/_ReposFiller/templates";
@@ -437,9 +441,9 @@ void Template::read(const std::string &filename) {
   // Save filename in list
   tdflist_p.resize(tdflist_p.nelements() + 1);
   tdflist_p[tdflist_p.nelements() - 1] = filename;
-  std::string extracted;     // a single input line
-  std::string combine;       // a full combined line
-  unsigned int c1 = 0;  // the input line count
+  std::string extracted;  // a single input line
+  std::string combine;    // a full combined line
+  unsigned int c1 = 0;    // the input line count
   bool ok(true);
   while (ok && (((extracted = ""), (ok = getline(file, extracted))) || !combine.empty())) {
     c1++;  // Count input lines
@@ -695,8 +699,8 @@ void Template::writeOut(ostream &os, const bool warn) {
 
   // Local data
   std::string spf[Nsplit];  // Fields in full line
-  int c1 = 0;          // Output line count
-  bool cwarn = false;  // Do not give a compressed warning
+  int c1 = 0;               // Output line count
+  bool cwarn = false;       // Do not give a compressed warning
   // Write initial comments
   for (unsigned int j = 0; j < ccount_p; j++) {  // initial comments
     if (comptr_p[j] < 0) {

@@ -18,8 +18,7 @@ static casacore::DataManager *Make(const std::string &name, const casacore::Reco
 }
 }  // namespace
 
-SiscoStMan::SiscoStMan(const std::string & /*name*/, const casacore::Record &spec)
-    : DataManager() {
+SiscoStMan::SiscoStMan(const std::string & /*name*/, const casacore::Record &spec) : DataManager() {
   const std::string kDeflateLevelKey = "deflate_level";
   const std::string kPredictLevelKey = "predict_level";
   const std::string kStokesIKey = "stokes_i";
@@ -84,8 +83,7 @@ casacore::DataManagerColumn *SiscoStMan::makeScalarColumn(const std::string & /*
   throw std::runtime_error(s.str());
 }
 
-casacore::DataManagerColumn *SiscoStMan::makeDirArrColumn(const std::string &name,
-                                                          int dataType,
+casacore::DataManagerColumn *SiscoStMan::makeDirArrColumn(const std::string &name, int dataType,
                                                           const std::string &dataTypeID) {
   return makeIndArrColumn(name, dataType, dataTypeID);
 }

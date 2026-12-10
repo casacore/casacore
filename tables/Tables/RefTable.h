@@ -29,7 +29,7 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/BaseTable.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/Vector.h>
 #include <map>
 #include <string>
@@ -130,8 +130,8 @@ class RefTable : public BaseTable {
 
   // Create a reference table out of a file (written by writeRefTable).
   // The referenced table will also be created (if not stored in the cache).
-  RefTable(AipsIO&, const std::string& name, rownr_t nrrow, int option, const TableLock& lockOptions,
-           const TSMOption& tsmOption);
+  RefTable(AipsIO&, const std::string& name, rownr_t nrrow, int option,
+           const TableLock& lockOptions, const TSMOption& tsmOption);
 
   // The destructor flushes (i.e. writes) the table if it is opened
   // for output and not marked for delete.
@@ -213,8 +213,9 @@ class RefTable : public BaseTable {
 
   // Copy the table and all its subtables.
   // It copies the contents of each row to get a real copy.
-  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo, const StorageOption&,
-                        int tableOption, bool, int endianFormat, bool noRows) const;
+  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo,
+                        const StorageOption&, int tableOption, bool, int endianFormat,
+                        bool noRows) const;
 
   // It returns the type of the parent table.
   virtual int tableType() const;
@@ -321,12 +322,12 @@ class RefTable : public BaseTable {
   void refNot(rownr_t nr1, const rownr_t* rows1, rownr_t nrmain);
 
  private:
-  std::shared_ptr<BaseTable> baseTabPtr_p;  // # pointer to parent table
-  bool rowOrd_p;                            // # true = table is in row order
-  Vector<rownr_t> rowStorage_p;             // # row numbers in parent table
-  std::map<std::string, std::string> nameMap_p;       // # map to column name in parent
+  std::shared_ptr<BaseTable> baseTabPtr_p;       // # pointer to parent table
+  bool rowOrd_p;                                 // # true = table is in row order
+  Vector<rownr_t> rowStorage_p;                  // # row numbers in parent table
+  std::map<std::string, std::string> nameMap_p;  // # map to column name in parent
   std::map<std::string, RefColumn*> colMap_p;    // # map name to column
-  bool changed_p;                           // # true = changed since last write
+  bool changed_p;                                // # true = changed since last write
 
   // Get the names of the tables this table consists of.
   virtual void getPartNames(Block<std::string>& names, bool recursive) const;

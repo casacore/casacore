@@ -183,8 +183,7 @@ template <class U>
 bool FunctionHolder<T>::getRecord(std::string &error, Function<U> *&fn, const RecordInterface &in) {
   try {
     if (!getType(error, fn, in)) return false;
-    if ((nf_p == COMBINE || nf_p == COMPOUND) && in.isDefined(std::string("nfunc")) &&
-        in.isDefined(std::string("funcs")) &&
+    if ((nf_p == COMBINE || nf_p == COMPOUND) && in.isDefined("nfunc") && in.isDefined("funcs") &&
         in.type(in.idToNumber(RecordFieldId("funcs"))) == TpRecord) {
       int nfunc;
       in.get(RecordFieldId("nfunc"), nfunc);
@@ -207,12 +206,12 @@ bool FunctionHolder<T>::getRecord(std::string &error, Function<U> *&fn, const Re
         fnc = nullptr;
       }
     }
-    if (in.isDefined(std::string("params"))) {
+    if (in.isDefined("params")) {
       Vector<T> params;
       in.get(RecordFieldId("params"), params);
       setParameters(fn, params);
     }
-    if (in.isDefined(std::string("masks"))) {
+    if (in.isDefined("masks")) {
       Vector<bool> masks;
       in.get(RecordFieldId("masks"), masks);
       for (unsigned int i = 0; i < fn->nparameters(); ++i) fn->mask(i) = masks[i];
@@ -221,10 +220,10 @@ bool FunctionHolder<T>::getRecord(std::string &error, Function<U> *&fn, const Re
   } catch (const AipsError &x) {
     error = x.what();
   }
-  error = std::string(
-      "Illegal Function record in "
-      "FunctionHolder<T>::fromRecord\n" +
-      error);
+  error =
+      ("Illegal Function record in "
+       "FunctionHolder<T>::fromRecord\n" +
+       error);
   return false;
 }
 
@@ -285,7 +284,7 @@ bool FunctionHolder<T>::toRecord(std::string &error, RecordInterface &out) const
     }
     return true;
   }
-  error += std::string("No Function specified in FunctionHolder::toRecord\n");
+  error += "No Function specified in FunctionHolder::toRecord\n";
   return false;
 }
 
@@ -335,7 +334,7 @@ bool FunctionHolder<T>::putType(std::string &error, RecordInterface &out) const 
     nf_p = COMPILED;
     text_p = dynamic_cast<const CompiledFunction<T> *>(hold_p.get())->getText();
   } else {
-    error += std::string("Unknown functional in FunctionHolder::putType()\n");
+    error += "Unknown functional in FunctionHolder::putType()\n";
     return false;
   }
   out.define(RecordFieldId("type"), nf_p);
@@ -348,13 +347,12 @@ template <class T>
 template <class U>
 bool FunctionHolder<T>::getType(std::string &error, Function<U> *&fn, const RecordInterface &in) {
   in.get(RecordFieldId("order"), order_p);
-  if (in.isDefined(std::string("progtext")) &&
-      in.type(in.idToNumber(RecordFieldId("progtext"))) == TpString) {
+  if (in.isDefined("progtext") && in.type(in.idToNumber(RecordFieldId("progtext"))) == TpString) {
     in.get(RecordFieldId("progtext"), text_p);
   }
 
   // mode can hold function-specific configuration data
-  if (in.isDefined(std::string("mode")) && in.type(in.idToNumber(RecordFieldId("mode"))) == TpRecord) {
+  if (in.isDefined("mode") && in.type(in.idToNumber(RecordFieldId("mode"))) == TpRecord) {
     mode_p.reset(new Record(in.asRecord(RecordFieldId("mode"))));
   }
 
@@ -455,7 +453,7 @@ bool FunctionHolder<T>::getType(std::string &error, Function<U> *&fn) {
     case COMPILED:
       fn = (new CompiledFunction<U>);
       if (!dynamic_cast<CompiledFunction<U> *>(fn)->setFunction(text_p)) {
-        error += std::string("Illegal compiled expression:\n") +
+        error += "Illegal compiled expression:\n" +
                  dynamic_cast<CompiledFunction<U> *>(fn)->errorMessage() + "\n";
         return false;
       }

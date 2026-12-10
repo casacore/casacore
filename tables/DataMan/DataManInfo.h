@@ -31,7 +31,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -94,7 +93,8 @@ class DataManInfo {
   // It is possible to specify the new data manager type to use.
   // This is needed for special storage managers like LofarStMan.
   // If replaceMSM is set, MemoryStMan is also replaced.
-  static Record adjustStMan(const Record& dminfo, const std::string& dmType, bool replaceMSM = true);
+  static Record adjustStMan(const Record& dminfo, const std::string& dmType,
+                            bool replaceMSM = true);
 
   // Ensure all data manager names in <src>dminfo</src> are unique by
   // adding a unique suffix as needed (using function <src>uniqueName</src>).
@@ -130,8 +130,9 @@ class DataManInfo {
   // The columns are combined in a single storage manager, so the function
   // has to be called multiple times if, say, one per column is needed.
   // The columns already having a tiled storage manager are not changed.
-  static void setTiledStMan(Record& dminfo, const Vector<std::string>& columns, const std::string& dmType,
-                            const std::string& dmName, const IPosition& defaultTileShape);
+  static void setTiledStMan(Record& dminfo, const Vector<std::string>& columns,
+                            const std::string& dmType, const std::string& dmName,
+                            const IPosition& defaultTileShape);
 
   // Remove the given columns from the dminfo record and return a vector
   // containing the names of the columns actually removed.
@@ -139,7 +140,7 @@ class DataManInfo {
   // removed. Matching means that the beginning of the data manager name
   // has to match, so "Tiled" matches all tiled storagemanagers.
   static Vector<std::string> removeDminfoColumns(Record& dminfo, const Vector<std::string>& columns,
-                                            const std::string& keepType = std::string());
+                                                 const std::string& keepType = std::string());
 
   // Adjust the data manager types and groups and the
   // hypercolumn definitions to the actual data manager info.

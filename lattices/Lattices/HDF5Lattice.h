@@ -33,7 +33,6 @@
 #include <casacore/casa/HDF5/HDF5File.h>
 #include <casacore/casa/HDF5/HDF5Group.h>
 #include <casacore/casa/HDF5/HDF5DataSet.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -124,8 +123,8 @@ class HDF5Lattice : public Lattice<T> {
   // out of scope or is deleted.
   // Optionally the name of an HDF5 group can be given to create the array in.
   // The group is created if not existing yet.
-  HDF5Lattice(const TiledShape& shape, const std::string& filename, const std::string& arrayName = "array",
-              const std::string& groupName = std::string());
+  HDF5Lattice(const TiledShape& shape, const std::string& filename,
+              const std::string& arrayName = "array", const std::string& groupName = std::string());
 
   // Construct a temporary HDF5Lattice with the specified shape.
   // A scratch file is created in the current working directory to hold
@@ -244,7 +243,8 @@ class HDF5Lattice : public Lattice<T> {
 
  private:
   // Make the Array in the HDF5 file and group.
-  void makeArray(const TiledShape& shape, const std::string& arrayName, const std::string& groupName);
+  void makeArray(const TiledShape& shape, const std::string& arrayName,
+                 const std::string& groupName);
   // Open the Array in the HDF5 file and group.
   void openArray(const std::string& arrayName, const std::string& groupName);
   // Check if the file is writable.

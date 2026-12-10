@@ -717,7 +717,7 @@ bool MeasMath::getInfo(FrameInfo i, bool ret) {
       }
     } else {
       if (ret) return false;
-      throw(AipsError(std::string("Missing information in Frame ") + "specified for conversion"));
+      throw(AipsError("Missing information in Frame specified for conversion"));
     }
     infoOK_p[i] = true;
   }

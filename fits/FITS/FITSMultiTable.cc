@@ -143,9 +143,9 @@ void timeRangeStatusMsg(unsigned int count) {
   cout << "Found " << count << " files in specified time range." << endl;
 }
 
-Vector<std::string> FITSMultiTable::filesInTimeRange(const std::string &directoryName, const Time &startTime,
-                                                const Time &endTime, bool verboseErrors,
-                                                bool verboseStatus) {
+Vector<std::string> FITSMultiTable::filesInTimeRange(const std::string &directoryName,
+                                                     const Time &startTime, const Time &endTime,
+                                                     bool verboseErrors, bool verboseStatus) {
   Time t1(startTime), t2(endTime);  // Should not be necessary
   double timeRange = t2 - t1;
   // If the screwed up start and end, work anyway
@@ -177,7 +177,7 @@ Vector<std::string> FITSMultiTable::filesInTimeRange(const std::string &director
   }
   Vector<std::string> files(allfiles(Slice(0, count)));
   Vector<double> startTimes(allStartTimes(Slice(0, count)));
-  GenSort<std::string>::sort(files);       // Sorted in ascending order
+  GenSort<std::string>::sort(files);  // Sorted in ascending order
   GenSort<double>::sort(startTimes);  // should sort exactly the same as files
                                       // It would be nice if only a single sort were needed
 

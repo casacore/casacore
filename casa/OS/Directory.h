@@ -168,7 +168,8 @@ class Directory : public File {
   // </note>
   // <group>
   void copy(const Path& target, bool overwrite = true, bool setUserWritePermission = true) const;
-  void copy(const std::string& target, bool overwrite = true, bool setUserWritePermission = true) const;
+  void copy(const std::string& target, bool overwrite = true,
+            bool setUserWritePermission = true) const;
   // </group>
 
   // Copy a directory recursively in a manual way.
@@ -204,7 +205,7 @@ class Directory : public File {
   // symbolic links are not followed by default, but this behavior
   // can be over-ridden.
   Vector<std::string> find(const Regex& regexp, bool followSymLinks = false,
-                      bool recursive = true) const;
+                           bool recursive = true) const;
 
   // For each element of <src>files</src>, find all file names matching
   // it using shell file-expansion rules.  Return the list of all matched files
@@ -234,7 +235,9 @@ inline void Directory::copy(const std::string& target, bool overwrite,
                             bool setUserWritePermission) const {
   copy(Path(target), overwrite, setUserWritePermission);
 }
-inline void Directory::move(const std::string& target, bool overwrite) { move(Path(target), overwrite); }
+inline void Directory::move(const std::string& target, bool overwrite) {
+  move(Path(target), overwrite);
+}
 inline unsigned int Directory::freeSpaceInMB() const {
   return static_cast<unsigned int>(0.5 + freeSpace() / (1024 * 1024));
 }

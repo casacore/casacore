@@ -84,11 +84,11 @@ corrstatement: SQUOTE stdstokes SQUOTE {
              ;
 
 stdstokes: CORRTYPE {
-                std::string identifier = std::string($1);
+                std::string identifier = $1;
                 $$ = MSCorrParse().selectCorrType(identifier);
               }
           | stdstokes COMMA CORRTYPE {
-                std::string identifier = std::string($3);
+                std::string identifier = $3;
                 $$ = MSCorrParse().selectCorrType(identifier);
               }
          ;

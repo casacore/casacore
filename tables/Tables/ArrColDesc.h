@@ -62,9 +62,10 @@ class ColumnSet;
 class ArrayColumnDescBase : public BaseColumnDesc {
  public:
   // Construct with given parameters.
-  ArrayColumnDescBase(const std::string& name, const std::string& comment, const std::string& dataManagerType,
-                      const std::string& dataManagerGroup, DataType, const std::string& dataTypeId,
-                      int options, unsigned int ndim, const IPosition& shape);
+  ArrayColumnDescBase(const std::string& name, const std::string& comment,
+                      const std::string& dataManagerType, const std::string& dataManagerGroup,
+                      DataType, const std::string& dataTypeId, int options, unsigned int ndim,
+                      const IPosition& shape);
 
   // Copy constructor (copy semantics);
   ArrayColumnDescBase(const ArrayColumnDescBase&);
@@ -248,7 +249,8 @@ class ArrayColumnDesc : public ArrayColumnDescBase {
   // be defined when creating the table (rows). Ndim>0 means that
   // the arrays in this column must have the given dimensionality.
   // The possible options are defined in ColumnDesc.h.
-  ArrayColumnDesc(const std::string& name, const std::string& comment, int ndim = -1, int options = 0);
+  ArrayColumnDesc(const std::string& name, const std::string& comment, int ndim = -1,
+                  int options = 0);
 
   // Construct the column with the given name, dimensionality, comment,
   // and default data manager type and group.
@@ -257,8 +259,9 @@ class ArrayColumnDesc : public ArrayColumnDescBase {
   // be defined when creating the table (rows). Ndim>0 means that
   // the arrays in this column must have the given dimensionality.
   // The possible options are defined in ColumnDesc.h.
-  ArrayColumnDesc(const std::string& name, const std::string& comment, const std::string& dataManName,
-                  const std::string& dataManGroup, int ndim = -1, int options = 0);
+  ArrayColumnDesc(const std::string& name, const std::string& comment,
+                  const std::string& dataManName, const std::string& dataManGroup, int ndim = -1,
+                  int options = 0);
 
   // Construct the column with the given name and shape.
   // The data manager type defaults to the StandardStman storage manager.
@@ -285,9 +288,9 @@ class ArrayColumnDesc : public ArrayColumnDescBase {
   // shape of other arrays can only be set per row.
   // If both ndim and shape are given as > 0, ndim should match the length
   // of shape.
-  ArrayColumnDesc(const std::string& name, const std::string& comment, const std::string& dataManName,
-                  const std::string& dataManGroup, const IPosition& shape, int options = 0,
-                  int ndim = -1);
+  ArrayColumnDesc(const std::string& name, const std::string& comment,
+                  const std::string& dataManName, const std::string& dataManGroup,
+                  const IPosition& shape, int options = 0, int ndim = -1);
 
   // Copy constructor (copy semantics);
   ArrayColumnDesc(const ArrayColumnDesc<T>&);

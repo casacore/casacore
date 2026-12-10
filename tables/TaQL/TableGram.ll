@@ -661,7 +661,7 @@ PATTREX   {OPERREX}{WHITE}({PATTEX}|{DISTEX})
             tableGramPosition() += yyleng;
             double v = tableGramParseTime (TableGramtext);
             lvalp->val = new TaQLConstNode(
-                new TaQLConstNodeRep (v, std::string("rad")));
+                new TaQLConstNodeRep (v, "rad"));
             TaQLNode::theirNodesCreated.push_back (lvalp->val);
             return LITERAL;
           }
@@ -671,7 +671,7 @@ PATTREX   {OPERREX}{WHITE}({PATTEX}|{DISTEX})
             char unit[32];
             sscanf (TableGramtext, "%lf%31s", &v, unit);
             lvalp->val = new TaQLConstNode(
-                new TaQLConstNodeRep (v, std::string(unit)));
+                new TaQLConstNodeRep (v, unit));
             TaQLNode::theirNodesCreated.push_back (lvalp->val);
             return LITERAL;
           }

@@ -92,7 +92,7 @@ MRadialVelocity::Types MRadialVelocity::castType(unsigned int tp) {
 
 const std::string &MRadialVelocity::showType(MRadialVelocity::Types tp) {
   static const std::string tname[MRadialVelocity::N_Types] = {"LSRK", "LSRD",    "BARY",   "GEO",
-                                                         "TOPO", "GALACTO", "LGROUP", "CMB"};
+                                                              "TOPO", "GALACTO", "LGROUP", "CMB"};
 
   MRadialVelocity::checkMyTypes();
   return tname[tp];
@@ -106,7 +106,7 @@ const std::string *MRadialVelocity::allMyTypes(int &nall, int &nextra, const uns
   static const int N_name = 8;
   static const int N_extra = 0;
   static const std::string tname[N_name] = {"LSRK", "LSRD",    "BARY",   "GEO",
-                                       "TOPO", "GALACTO", "LGROUP", "CMB"};
+                                            "TOPO", "GALACTO", "LGROUP", "CMB"};
 
   static const unsigned int oname[N_name] = {MRadialVelocity::LSRK,   MRadialVelocity::LSRD,
                                              MRadialVelocity::BARY,   MRadialVelocity::GEO,
@@ -120,7 +120,8 @@ const std::string *MRadialVelocity::allMyTypes(int &nall, int &nextra, const uns
   return tname;
 }
 
-const std::string *MRadialVelocity::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *MRadialVelocity::allTypes(int &nall, int &nextra,
+                                             const unsigned int *&typ) const {
   return MRadialVelocity::allMyTypes(nall, nextra, typ);
 }
 
@@ -193,7 +194,9 @@ const std::string &MRadialVelocity::getDefaultType() const {
   return MRadialVelocity::showType(MRadialVelocity::DEFAULT);
 }
 
-std::string MRadialVelocity::getRefString() const { return MRadialVelocity::showType(ref.getType()); }
+std::string MRadialVelocity::getRefString() const {
+  return MRadialVelocity::showType(ref.getType());
+}
 
 Quantity MRadialVelocity::get(const Unit &un) const { return data.get(un); }
 

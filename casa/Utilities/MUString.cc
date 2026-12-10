@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/casa/Utilities/MUString.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/Arrays/Vector.h>

@@ -33,7 +33,6 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/Record.h>
 
 #include <string>
@@ -102,8 +101,8 @@ class TableParseProject {
 
   // Add a column to the list of column names.
   void handleColumn(int stringType, const std::string& name, const TableExprNode& expr,
-                    const std::string& newName, const std::string& newNameMask, const std::string& newDtype,
-                    TableParseQuery&);
+                    const std::string& newName, const std::string& newNameMask,
+                    const std::string& newDtype, TableParseQuery&);
 
   // Handle the selection of a wildcarded column name.
   void handleWildColumn(int stringType, const std::string& name);
@@ -114,8 +113,8 @@ class TableParseProject {
   Table handleColumnFinish(bool distinct, bool hasResultSet, TableParseQuery&);
 
   // Keep the column specification in a create table command.
-  void handleColSpec(const std::string& columnName, const std::string& likeColName, const std::string& dataType,
-                     const Record& spec, bool isCOrder);
+  void handleColSpec(const std::string& columnName, const std::string& likeColName,
+                     const std::string& dataType, const Record& spec, bool isCOrder);
 
   // Add columns to the table of ALTER TABLE.
   // The column descriptions have already been added to tableDesc_p.
@@ -163,10 +162,11 @@ class TableParseProject {
 
   // Add the description of a column to the table description.
   // ndim < 0 means a scalar column.
-  void addColumnDesc(TableDesc& td, DataType dtype, const std::string& colName, int options, int ndim,
-                     const IPosition& shape, const std::string& dmType, const std::string& dmGroup,
-                     const std::string& comment, const TableRecord& keywordSet,
-                     const Vector<std::string>& unitName, const Record& attributes);
+  void addColumnDesc(TableDesc& td, DataType dtype, const std::string& colName, int options,
+                     int ndim, const IPosition& shape, const std::string& dmType,
+                     const std::string& dmGroup, const std::string& comment,
+                     const TableRecord& keywordSet, const Vector<std::string>& unitName,
+                     const Record& attributes);
 
   // Find the ColumnDesc and data manager info of another column (a LIKE column).
   // The LIKE column name can be qualified to use another table.

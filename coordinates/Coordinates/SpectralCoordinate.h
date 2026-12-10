@@ -511,8 +511,9 @@ class SpectralCoordinate : public Coordinate {
   // If <src>unit</src> is empty, the unit given by <src>setFormatUnit</src>
   // is used.  If this is turn empty, then native units are used.
   virtual std::string format(std::string& unit, Coordinate::formatType format, double worldValue,
-                        unsigned int worldAxis, bool isAbsolute = true, bool showAsAbsolute = true,
-                        int precision = -1, bool usePrecForFixed = false) const;
+                             unsigned int worldAxis, bool isAbsolute = true,
+                             bool showAsAbsolute = true, int precision = -1,
+                             bool usePrecForFixed = false) const;
 
   // Set the default formatter unit (which is initialized to empty).  Must
   // be consistent with Hz or km/s.
@@ -552,7 +553,8 @@ class SpectralCoordinate : public Coordinate {
 
   // Recover the SpectralCoordinate from a record.
   // A null pointer means that the restoration did not succeed.
-  static SpectralCoordinate* restore(const RecordInterface& container, const std::string& fieldName);
+  static SpectralCoordinate* restore(const RecordInterface& container,
+                                     const std::string& fieldName);
 
   // Convert from String to spectral type and vice versa.
   static bool specTypetoString(std::string& stypeString, const SpecType& specType);
@@ -584,14 +586,14 @@ class SpectralCoordinate : public Coordinate {
   VelocityMachine*
       pVelocityMachine_p;     // The velocity machine does all conversions between world & velocity.
   MDoppler::Types velType_p;  // Velocity Doppler
-  std::string velUnit_p;           // Velocity unit
+  std::string velUnit_p;      // Velocity unit
                               //
-  std::string waveUnit_p;          // Wavelength unit for conversions between world & wavelength
+  std::string waveUnit_p;     // Wavelength unit for conversions between world & wavelength
   SpectralCoordinate::SpecType nativeType_p;  // The native spectral type
                                               //
   Unit unit_p;                                // World axis unit
-  std::string axisName_p;                          // The axis name
-  std::string formatUnit_p;                        // The default unit for the format function
+  std::string axisName_p;                     // The axis name
+  std::string formatUnit_p;                   // The default unit for the format function
                                               //
   MDirection direction_p;                     // These are a part of the frame set for
   MPosition position_p;                       // the reference conversions machines
@@ -623,12 +625,12 @@ class SpectralCoordinate : public Coordinate {
                              const MDirection& direction);
 
   // Create velocity<->frequency machine
-  void makeVelocityMachine(const std::string& velUnit, MDoppler::Types velType, const Unit& freqUnit,
-                           MFrequency::Types freqType, double restFreq);
+  void makeVelocityMachine(const std::string& velUnit, MDoppler::Types velType,
+                           const Unit& freqUnit, MFrequency::Types freqType, double restFreq);
 
   // Make spectral wcs structure (items in Hz)
-  static void makeWCS(wcsprm& wcs, const std::string& ctype, double refPix, double refVal, double inc,
-                      double pc, double restFreq);
+  static void makeWCS(wcsprm& wcs, const std::string& ctype, double refPix, double refVal,
+                      double inc, double pc, double restFreq);
 
   // Record restoration handling
   // <group>
@@ -653,8 +655,8 @@ class SpectralCoordinate : public Coordinate {
   // Update Velocity Machine
   void updateVelocityMachine(const std::string& velUnit, MDoppler::Types velType);
   // Restore wcs stuff from Record
-  static bool wcsRestore(double& crval, double& crpix, double& cdelt, double& pc, std::string& ctype,
-                         const RecordInterface& rec);
+  static bool wcsRestore(double& crval, double& crpix, double& cdelt, double& pc,
+                         std::string& ctype, const RecordInterface& rec);
 
   // Save wcs stuff into Record
   bool wcsSave(RecordInterface& rec, const wcsprm& wcs, const std::string& fieldName) const;

@@ -254,7 +254,8 @@ void ImageUtilities::openImage(ImageInterface<T>*& pImage, const std::string& fi
 }
 
 template <typename T>
-void ImageUtilities::openImage(std::unique_ptr<ImageInterface<T>>& image, const std::string& fileName) {
+void ImageUtilities::openImage(std::unique_ptr<ImageInterface<T>>& image,
+                               const std::string& fileName) {
   ImageInterface<T>* p = nullptr;
   ImageUtilities::openImage(p, fileName);
   image.reset(p);

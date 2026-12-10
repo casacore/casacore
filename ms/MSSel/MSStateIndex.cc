@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MSSel/MSStateIndex.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/casa/Arrays/MaskedArray.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
@@ -53,14 +54,16 @@ Vector<int> MSStateIndex::matchStateRegexOrPattern(const std::string& pattern, c
   return IDs;
 }
 //-------------------------------------------------------------------------
-int MSStateIndex::matchAnyRegex(const Vector<std::string>& strList, const Regex& regex, const int pos) {
+int MSStateIndex::matchAnyRegex(const Vector<std::string>& strList, const Regex& regex,
+                                const int pos) {
   int ret = 0;
   for (unsigned int i = 0; i < strList.nelements(); i++)
     if ((ret = RegexMatches(strList[i], regex, pos)) > 0) break;
   return ret;
 }
 //-------------------------------------------------------------------------
-Vector<int> MSStateIndex::matchStateObsModeRegexOrPattern(const std::string& pattern, const bool regex) {
+Vector<int> MSStateIndex::matchStateObsModeRegexOrPattern(const std::string& pattern,
+                                                          const bool regex) {
   // Match a state name to a set of state id's
   // Input:
   //    name             const String&            State name to match

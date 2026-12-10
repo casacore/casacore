@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSPointing.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -51,7 +50,8 @@ MSPointing::MSPointing(const std::string &tableName, TableOption option)
                   "table is not a valid MSPointing"));
 }
 
-MSPointing::MSPointing(const std::string &tableName, const std::string &tableDescName, TableOption option)
+MSPointing::MSPointing(const std::string &tableName, const std::string &tableDescName,
+                       TableOption option)
     : MSTable<MSPointingEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))

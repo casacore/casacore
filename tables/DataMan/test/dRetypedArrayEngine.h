@@ -27,7 +27,6 @@
 #define TABLES_DRETYPEDARRAYENGINE_H
 
 // # Includes
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/tables/DataMan/RetypedArraySetGet.h>

@@ -216,8 +216,8 @@ class WCRegion {
   void checkAxes(const IPosition& pixelAxes, const CoordinateSystem& cSys,
                  const Vector<std::string>& quantityUnits) const;
 
-  static void convertPixel(double& pixel, const double& value, const std::string& unit, const int absRel,
-                           const double refPix, const int shape);
+  static void convertPixel(double& pixel, const double& value, const std::string& unit,
+                           const int absRel, const double refPix, const int shape);
 
  private:
   std::string itsComment;

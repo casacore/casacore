@@ -67,8 +67,8 @@ TableInvOpt::TableInvOpt(const std::string& cl, const std::string& str, Category
     : TableError("Invalid " + cl + " option: " + str, c) {}
 TableInvOpt::~TableInvOpt() noexcept {}
 
-TableInvType::TableInvType(const std::string& tableName, const std::string& tpin, const std::string& tpfil,
-                           Category c)
+TableInvType::TableInvType(const std::string& tableName, const std::string& tpin,
+                           const std::string& tpfil, Category c)
     : TableError(
           "Table file " + tableName + " is incorrect: Expected type " + tpin + ", found " + tpfil,
           c) {}
@@ -100,8 +100,8 @@ TableArrayConformanceError::TableArrayConformanceError(const std::string& s, Cat
     : TableError(s + ": Table array conformance error", c) {}
 TableArrayConformanceError::TableArrayConformanceError(const std::string& s, const IPosition& shape,
                                                        const IPosition& exp, Category c)
-    : TableError(std::string(s) + ": Table array conformance error (shape=" + shape.toString() +
-                     ", expected " + exp.toString() + ')',
+    : TableError(s + ": Table array conformance error (shape=" + shape.toString() + ", expected " +
+                     exp.toString() + ')',
                  c) {}
 TableArrayConformanceError::~TableArrayConformanceError() noexcept {}
 
@@ -128,14 +128,13 @@ TableVectorNonConform::TableVectorNonConform(Category c)
     : TableError("Shapes of table vectors are not conformant", c) {}
 TableVectorNonConform::~TableVectorNonConform() noexcept {}
 
-TableParseError::TableParseError(const std::string& s, int pos, const std::string& token, Category c)
+TableParseError::TableParseError(const std::string& s, int pos, const std::string& token,
+                                 Category c)
     : TableError("Error in TaQL command: " + s, c), itsPos(pos), itsToken(token) {}
 TableParseError::~TableParseError() noexcept {}
 
 TableGramError::TableGramError(int pos, const std::string& token, Category c)
-    : TableError("parse error at or near position " + std::to_string(pos) + " '" +
-                     std::string(token) + "'",
-                 c),
+    : TableError("parse error at or near position " + std::to_string(pos) + " '" + token + "'", c),
       itsPos(pos),
       itsToken(token) {}
 TableGramError::~TableGramError() noexcept {}

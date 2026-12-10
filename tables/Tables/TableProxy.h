@@ -108,8 +108,9 @@ class TableProxy {
   TableProxy(const std::string& tableName, const Record& lockOptions, int option);
 
   // Create a table with given name and description, etc.
-  TableProxy(const std::string& tableName, const Record& lockOptions, const std::string& endianFormat,
-             const std::string& memType, int64_t nrow, const Record& tableDesc, const Record& dmInfo);
+  TableProxy(const std::string& tableName, const Record& lockOptions,
+             const std::string& endianFormat, const std::string& memType, int64_t nrow,
+             const Record& tableDesc, const Record& dmInfo);
 
   // Create a table object to concatenate a number of similar tables.
   // The keyword set of the first table is take as the keyword set of the
@@ -120,10 +121,12 @@ class TableProxy {
   // Hence some dummy arguments are added.
   //</note>
   // <group>
-  TableProxy(const Vector<std::string>& tableNames, const Vector<std::string>& concatenateSubTableNames,
-             const Record& lockOptions, int option);
-  TableProxy(const std::vector<TableProxy>& tables, const Vector<std::string>& concatenateSubTableNames,
-             int dummy1 = 0, int dummy2 = 0, int dummy3 = 0);
+  TableProxy(const Vector<std::string>& tableNames,
+             const Vector<std::string>& concatenateSubTableNames, const Record& lockOptions,
+             int option);
+  TableProxy(const std::vector<TableProxy>& tables,
+             const Vector<std::string>& concatenateSubTableNames, int dummy1 = 0, int dummy2 = 0,
+             int dummy3 = 0);
   // </group>
 
   // Create a table object from a table command (as defined in TableGram).
@@ -140,10 +143,10 @@ class TableProxy {
   // It fills a string containing the names and types
   // of the columns (in the form COL1=R, COL2=D, ...).
   // The string can be obtained using getAsciiFormat.
-  TableProxy(const std::string& fileName, const std::string& headerName, const std::string& tableName,
-             bool autoHeader, const IPosition& autoShape, const std::string& separator,
-             const std::string& commentMarker, int64_t firstLine, int64_t lastLine,
-             const Vector<std::string>& columnNames = Vector<std::string>(),
+  TableProxy(const std::string& fileName, const std::string& headerName,
+             const std::string& tableName, bool autoHeader, const IPosition& autoShape,
+             const std::string& separator, const std::string& commentMarker, int64_t firstLine,
+             int64_t lastLine, const Vector<std::string>& columnNames = Vector<std::string>(),
              const Vector<std::string>& dataTypes = Vector<std::string>());
 
   // Copy constructor.
@@ -216,16 +219,18 @@ class TableProxy {
   // shape [4,64] is given in the header like D4,64. If the column is variable
   // shaped, the shape of the first cell is used and a warning message is
   // returned.
-  std::string toAscii(const std::string& asciiFile, const std::string& headerFile, const Vector<std::string>& columns,
-                 const std::string& sep, const Vector<int>& precision, bool useBrackets);
+  std::string toAscii(const std::string& asciiFile, const std::string& headerFile,
+                      const Vector<std::string>& columns, const std::string& sep,
+                      const Vector<int>& precision, bool useBrackets);
 
   // Rename the table
   void rename(const std::string& newTableName);
 
   // Copy the table (possibly a deep copy).
   // If noRows=True, an empty table is created.
-  TableProxy copy(const std::string& newTableName, bool toMemoryTable, bool deepCopy, bool valueCopy,
-                  const std::string& endianFormat, const Record& dminfo, bool noRows);
+  TableProxy copy(const std::string& newTableName, bool toMemoryTable, bool deepCopy,
+                  bool valueCopy, const std::string& endianFormat, const Record& dminfo,
+                  bool noRows);
 
   // Copy rows from one table to another.
   // If startOut<0, it is set to the end of the output table.
@@ -284,8 +289,9 @@ class TableProxy {
   ValueHolder getColumnSlice(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
                              const Vector<int>& blc, const Vector<int>& trc,
                              const Vector<int>& inc);
-  ValueHolder getColumnSliceIP(const std::string& columnName, const IPosition& blc, const IPosition& trc,
-                               const IPosition& inc, int64_t row, int64_t nrow, int64_t incr);
+  ValueHolder getColumnSliceIP(const std::string& columnName, const IPosition& blc,
+                               const IPosition& trc, const IPosition& inc, int64_t row,
+                               int64_t nrow, int64_t incr);
   void getColumnSliceVH(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
                         const Vector<int>& blc, const Vector<int>& trc, const Vector<int>& inc,
                         const ValueHolder& vh);
@@ -351,13 +357,14 @@ class TableProxy {
   // Get the shape of one or more cells in a column as a vector of Strings
   // containing the shapes as [a,b,c].
   // If the shape is fixed, a single String is returned.
-  Vector<std::string> getColumnShapeString(const std::string& columnName, int64_t rownr, int64_t nrow,
-                                      int64_t incr, bool cOrder = false);
+  Vector<std::string> getColumnShapeString(const std::string& columnName, int64_t rownr,
+                                           int64_t nrow, int64_t incr, bool cOrder = false);
 
   // Get a table or column keyword value in the table.
   // If the columnName is empty, a given keyword is a table keyword.
   // The keyword can be given as a name or a 0-based index.
-  ValueHolder getKeyword(const std::string& columnName, const std::string& keywordName, int keywordIndex);
+  ValueHolder getKeyword(const std::string& columnName, const std::string& keywordName,
+                         int keywordIndex);
 
   // Get the table or column keyword values in the table.
   // If the columnName is empty, the table keyword values are returned.
@@ -380,7 +387,8 @@ class TableProxy {
 
   // Remove a table or column keyword from the table.
   // If the column name is empty, a table keyword is removed.
-  void removeKeyword(const std::string& columnName, const std::string& keywordName, int keywordIndex);
+  void removeKeyword(const std::string& columnName, const std::string& keywordName,
+                     int keywordIndex);
 
   // Get the names of all field in a record in the table.
   // If the column name is empty, the table keywords are used.
@@ -388,7 +396,7 @@ class TableProxy {
   // Otherwise the names of all fields in the keyword value are returned.
   // In that case the value has to be a record.
   Vector<std::string> getFieldNames(const std::string& columnName, const std::string& keywordName,
-                               int keywordIndex);
+                                    int keywordIndex);
 
   // Get table name.
   std::string tableName();
@@ -460,8 +468,8 @@ class TableProxy {
   Record getCalcResult() const;
 
   // Show the structure of a table.
-  std::string showStructure(bool showDataMan = true, bool showColumns = true, bool showSubTables = false,
-                       bool sortColumns = false) const;
+  std::string showStructure(bool showDataMan = true, bool showColumns = true,
+                            bool showSubTables = false, bool sortColumns = false) const;
 
   // Return the table object.
   // <group>
@@ -506,9 +514,9 @@ class TableProxy {
   // It is used by the function makeDesc.
   static bool addArrayColumnDesc(TableDesc& tableDesc, const std::string& valueType,
                                  const std::string& columnName, const std::string& comment,
-                                 const std::string& dataManagerType, const std::string& dataManagerGroup,
-                                 int options, int ndim, const Vector<int64_t>& shape, bool cOrder,
-                                 std::string& message);
+                                 const std::string& dataManagerType,
+                                 const std::string& dataManagerGroup, int options, int ndim,
+                                 const Vector<int64_t>& shape, bool cOrder, std::string& message);
 
   // Make a record containing the column description.
   static Record recordColumnDesc(const ColumnDesc&, bool cOrder);
@@ -551,7 +559,8 @@ class TableProxy {
 
  protected:
   // Get the column info for toAscii.
-  bool getColInfo(const std::string& colName, bool useBrackets, std::string& type, std::string& message);
+  bool getColInfo(const std::string& colName, bool useBrackets, std::string& type,
+                  std::string& message);
 
   // Print the data in a table cell for toAscii.
   // <group>
@@ -564,7 +573,9 @@ class TableProxy {
   void printArrayValue(ostream& os, int64_t v, const std::string&) const { os << v; }
   void printArrayValue(ostream& os, double v, const std::string&) const { os << v; }
   void printArrayValue(ostream& os, const DComplex& v, const std::string&) const { os << v; }
-  void printArrayValue(ostream& os, const std::string& v, const std::string&) const { os << '"' << v << '"'; }
+  void printArrayValue(ostream& os, const std::string& v, const std::string&) const {
+    os << '"' << v << '"';
+  }
   // </group>
 
   // Sync table to get correct nr of rows and check the row number.
@@ -575,8 +586,8 @@ class TableProxy {
   // Sync table to get correct nr of rows and check the row number.
   // Fill the slicer with the possibly expanded blc,trc,inc.
   // It returns the nr of table rows.
-  int64_t getRowsSliceCheck(Slicer& slicer, const std::string& columnName, int64_t row, int64_t nrow,
-                            int64_t incr, const IPosition& blc, const IPosition& trc,
+  int64_t getRowsSliceCheck(Slicer& slicer, const std::string& columnName, int64_t row,
+                            int64_t nrow, int64_t incr, const IPosition& blc, const IPosition& trc,
                             const IPosition& inc, const std::string& caller);
 
   // Check if the column name and row numbers are valid.
@@ -589,15 +600,15 @@ class TableProxy {
 
   // Get values from the column.
   // Nrow<0 means till the end of the column.
-  ValueHolder getValueFromTable(const std::string& colName, int64_t rownr, int64_t nrow, int64_t incr,
-                                bool isCell);
+  ValueHolder getValueFromTable(const std::string& colName, int64_t rownr, int64_t nrow,
+                                int64_t incr, bool isCell);
   void getValueFromTable(const std::string& colName, int64_t rownr, int64_t nrow, int64_t incr,
                          bool isCell, const ValueHolder& vh);
 
   // Get value slices from the column.
   // Nrow<0 means till the end of the column.
-  ValueHolder getValueSliceFromTable(const std::string& colName, const Slicer& slicer, int64_t rownr,
-                                     int64_t nrow, int64_t incr, bool isCell);
+  ValueHolder getValueSliceFromTable(const std::string& colName, const Slicer& slicer,
+                                     int64_t rownr, int64_t nrow, int64_t incr, bool isCell);
   void getValueSliceFromTable(const std::string& colName, const Slicer& slicer, int64_t rownr,
                               int64_t nrow, int64_t incr, bool isCell, const ValueHolder& vh);
 

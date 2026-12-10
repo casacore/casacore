@@ -26,7 +26,6 @@
 #include <casacore/ms/MeasurementSets/MSTileLayout.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/BasicMath/Math.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 

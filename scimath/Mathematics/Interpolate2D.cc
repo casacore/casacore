@@ -314,18 +314,18 @@ Interpolate2D::Method Interpolate2D::stringToMethod(const std::string &method) {
   ToUpperCaseInPlace(typeU);
   std::string tmp = std::string(typeU.substr(0, 1));
   Interpolate2D::Method method2;
-  if (tmp == std::string("N")) {
+  if (tmp == "N") {
     method2 = Interpolate2D::NEAREST;
-  } else if (tmp == std::string("L")) {
+  } else if (tmp == "L") {
     std::string tmp2 = std::string(typeU.substr(1, 1));
-    if (tmp2 == std::string("A")) {
+    if (tmp2 == "A") {
       method2 = Interpolate2D::LANCZOS;
     } else {
       method2 = Interpolate2D::LINEAR;
     }
-  } else if (tmp == std::string("C")) {
+  } else if (tmp == "C") {
     method2 = Interpolate2D::CUBIC;
-  } else if (tmp == std::string("Z")) {
+  } else if (tmp == "Z") {
     method2 = Interpolate2D::LANCZOS;
   } else {
     throw AipsError("Unknown interpolation method " + method);

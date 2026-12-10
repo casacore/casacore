@@ -38,7 +38,7 @@ using namespace casacore;
 int main() {
   try {
     std::string* parts = new std::string[2];
-    split(EnvironmentVariable::get("CASAPATH"), parts, 2, std::string(" "));
+    split(EnvironmentVariable::get("CASAPATH"), parts, 2, " ");
     std::string datadir = parts[0] + "/data/";
     delete[] parts;
     std::string msname = datadir + "regression/unittest/uvfits/uvfits_test.ms";

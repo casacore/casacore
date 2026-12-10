@@ -34,7 +34,6 @@
 #include <casacore/lattices/Lattices/TiledShape.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 
 #include <string>
@@ -246,7 +245,7 @@ class MIRIADImage : public ImageInterface<float> {
 
  private:
   std::string name_p;  // filename, as given
-  int tno_p;      // miriad file handle
+  int tno_p;           // miriad file handle
   MaskSpecifier maskSpec_p;
   Unit unit_p;
   Record rec_p;

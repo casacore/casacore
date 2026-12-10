@@ -30,7 +30,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/StorageOption.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <map>
 #include <string>
 
@@ -90,8 +89,8 @@ class SetupNewTableRep {
  public:
   // Create a new table using the table description with the given name.
   // The description will be read from a file.
-  SetupNewTableRep(const std::string& tableName, const std::string& tableDescName, Table::TableOption,
-                   const StorageOption&);
+  SetupNewTableRep(const std::string& tableName, const std::string& tableDescName,
+                   Table::TableOption, const StorageOption&);
 
   // Create a new table using the given table description.
   SetupNewTableRep(const std::string& tableName, const TableDesc&, Table::TableOption,

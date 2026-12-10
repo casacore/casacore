@@ -29,7 +29,6 @@
 // # Includes
 #include <casacore/scimath/Functionals/Function.h>
 #include <casacore/casa/Containers/RecordInterface.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <string>
@@ -84,12 +83,12 @@ bool Function<T, U>::hasMode() const {
 
 template <class T, class U>
 Function<typename FunctionTraits<T>::DiffType> *Function<T, U>::cloneAD() const {
-  throw(AipsError(std::string("Function `") + name() + "' has no cloneAD() method"));
+  throw(AipsError("Function `" + name() + "' has no cloneAD() method"));
 }
 
 template <class T, class U>
 Function<typename FunctionTraits<T>::BaseType> *Function<T, U>::cloneNonAD() const {
-  throw(AipsError(std::string("Function `") + name() + "' has no cloneNonAD() method"));
+  throw(AipsError("Function `" + name() + "' has no cloneNonAD() method"));
 }
 
 }  // namespace casacore

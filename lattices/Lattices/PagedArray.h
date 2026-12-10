@@ -33,7 +33,6 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/DataMan/TiledStManAccessor.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -398,7 +397,8 @@ class PagedArray : public Lattice<T> {
 
   // Construct a new PagedArray, with the specified shape, in the specified
   // row and column of the supplied Table.
-  PagedArray(const TiledShape& shape, Table& file, const std::string& columnName, unsigned int rowNum);
+  PagedArray(const TiledShape& shape, Table& file, const std::string& columnName,
+             unsigned int rowNum);
 
   // Reconstruct from a pre-existing PagedArray in the default row and
   // column of the supplied Table with the supplied filename.

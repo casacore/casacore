@@ -27,7 +27,6 @@
 #define MS_MSSELECTION_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/measures/Measures/MEpoch.h>
 #include <casacore/measures/Measures/MRadialVelocity.h>
@@ -524,11 +523,13 @@ class MSSelection {
   // <linkto class="MSSelectableTable">MSSelectableTable</linkto>
   // object and calls the reset() method below that works with
   // MSSelectableTable.
-  void reset(const MeasurementSet& ms, const MSSMode& mode = PARSE_NOW, const std::string& timeExpr = "",
-             const std::string& antennaExpr = "", const std::string& fieldExpr = "",
-             const std::string& spwExpr = "", const std::string& uvDistExpr = "", const std::string& taqlExpr = "",
-             const std::string& polnExpr = "", const std::string& scanExpr = "", const std::string& arrayExpr = "",
-             const std::string& stateExpr = "", const std::string& observationExpr = "");
+  void reset(const MeasurementSet& ms, const MSSMode& mode = PARSE_NOW,
+             const std::string& timeExpr = "", const std::string& antennaExpr = "",
+             const std::string& fieldExpr = "", const std::string& spwExpr = "",
+             const std::string& uvDistExpr = "", const std::string& taqlExpr = "",
+             const std::string& polnExpr = "", const std::string& scanExpr = "",
+             const std::string& arrayExpr = "", const std::string& stateExpr = "",
+             const std::string& observationExpr = "");
 
   // Add feedExpr; keep old signature for backwards compatibility
   void reset2(const MeasurementSet& ms, const MSSMode& mode = PARSE_NOW,
@@ -547,8 +548,9 @@ class MSSelection {
              const std::string& timeExpr = "", const std::string& antennaExpr = "",
              const std::string& fieldExpr = "", const std::string& spwExpr = "",
              const std::string& uvDistExpr = "", const std::string& taqlExpr = "",
-             const std::string& polnExpr = "", const std::string& scanExpr = "", const std::string& arrayExpr = "",
-             const std::string& stateExpr = "", const std::string& observationExpr = "");
+             const std::string& polnExpr = "", const std::string& scanExpr = "",
+             const std::string& arrayExpr = "", const std::string& stateExpr = "",
+             const std::string& observationExpr = "");
 
   // Add feedExpr; keep old signature for backwards compatibility
   void reset2(MSSelectableTable& msLike, const MSSMode& mode = PARSE_NOW,

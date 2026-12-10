@@ -765,8 +765,8 @@ class MSMetaData {
   mutable vector<std::set<int>> _spwToFieldIDsMap, _obsToArraysMap;
   mutable vector<std::set<ScanKey>> _spwToScansMap, _ddidToScansMap, _fieldToScansMap;
 
-  mutable vector<std::string> _fieldNames, _antennaNames, _observatoryNames, _stationNames, _observers,
-      _projects, _sourceNames, _fieldCodes;
+  mutable vector<std::string> _fieldNames, _antennaNames, _observatoryNames, _stationNames,
+      _observers, _projects, _sourceNames, _fieldCodes;
   mutable vector<vector<std::string>> _schedules;
   mutable vector<vector<int>> _corrTypes;
   mutable vector<Array<int>> _corrProds;
@@ -848,11 +848,12 @@ class MSMetaData {
   static void _getScalarIntColumn(Vector<int>& v, TableProxy& table, const std::string& colname,
                                   rownr_t beginRow, rownr_t nrows);
 
-  static void _getScalarDoubleColumn(Vector<double>& v, TableProxy& table, const std::string& colname,
-                                     rownr_t beginRow, rownr_t nrows);
+  static void _getScalarDoubleColumn(Vector<double>& v, TableProxy& table,
+                                     const std::string& colname, rownr_t beginRow, rownr_t nrows);
 
   static void _getScalarQuantDoubleColumn(Quantum<Vector<double>>& v, TableProxy& table,
-                                          const std::string& colname, rownr_t beginRow, rownr_t nrows);
+                                          const std::string& colname, rownr_t beginRow,
+                                          rownr_t nrows);
 
   void _mergeScanProps(
       std::shared_ptr<std::map<ScanKey, MSMetaData::ScanProperties>>& scanProps,
@@ -886,7 +887,8 @@ class MSMetaData {
   std::shared_ptr<const std::map<SubScanKey, SubScanProperties>> _generateSubScanPropsIfWanted()
       const;
 
-  vector<std::string> _getAntennaNames(std::map<std::string, std::set<unsigned int>>& namesToIDsMap) const;
+  vector<std::string> _getAntennaNames(
+      std::map<std::string, std::set<unsigned int>>& namesToIDsMap) const;
 
   vector<MPosition> _getAntennaPositions() const;
 

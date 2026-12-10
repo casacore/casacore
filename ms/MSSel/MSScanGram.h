@@ -28,7 +28,6 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSScanParse.h>  // routines used by bison actions
 
 #include <string>
@@ -75,7 +74,8 @@ TableExprNode baseMSScanGramParseCommand(MSScanParse* parser, const std::string&
 TableExprNode msScanGramParseCommand(const MeasurementSet* ms, const std::string& command,
                                      Vector<int>& idList, int maxScans = 1000);
 TableExprNode msScanGramParseCommand(const MeasurementSet* ms, const TableExprNode& colAsTEN,
-                                     const std::string& command, Vector<int>& selectedIDs, int maxScans);
+                                     const std::string& command, Vector<int>& selectedIDs,
+                                     int maxScans);
 
 // The yyerror function for the parser.
 // It throws an exception with the current token.

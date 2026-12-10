@@ -44,7 +44,7 @@ class UnrecognizedFunctionError : public FunctionFactoryError {
   // create an exception indicating that the a function of the given name
   // is not recognized
   UnrecognizedFunctionError(const std::string& name, Category c = INVALID_ARGUMENT)
-      : FunctionFactoryError(std::string("Unrecognized function: ") + name, c), fname(name) {}
+      : FunctionFactoryError("Unrecognized function: " + name, c), fname(name) {}
   virtual ~UnrecognizedFunctionError() noexcept;
 
   const std::string& getName() { return fname; }
@@ -73,7 +73,7 @@ class InvalidSerializationError : public FunctionFactoryError {
 class FieldNotFoundError : public InvalidSerializationError {
  public:
   FieldNotFoundError(const std::string& field, Category c = GENERAL)
-      : InvalidSerializationError(std::string("No ") + field + " defined", c), fname(field) {}
+      : InvalidSerializationError("No " + field + " defined", c), fname(field) {}
   virtual ~FieldNotFoundError() noexcept;
 
  private:

@@ -29,7 +29,6 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/ms/MSSel/MSObservationParse.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -72,12 +71,13 @@ class TableExprNode;
 // Declare the bison parser (is implemented by bison command).
 TableExprNode msObservationGramParseCommand(const MeasurementSet* ms,
                                             const MSObservation& obsSubTable,
-                                            const TableExprNode& colAsTEN, const std::string& command,
-                                            Vector<int>& idList);
+                                            const TableExprNode& colAsTEN,
+                                            const std::string& command, Vector<int>& idList);
 
 TableExprNode baseMSObservationGramParseCommand(MSObservationParse* parser,
                                                 const TableExprNode& colAsTEN,
-                                                const std::string& command, Vector<int>& selectedIDs);
+                                                const std::string& command,
+                                                Vector<int>& selectedIDs);
 // The yyerror function for the parser.
 // It throws an exception with the current token.
 void MSObservationGramerror(const char*);

@@ -28,7 +28,6 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 
 // # Define hid_t and hsize_t if not defined (thus if HDF5 disabled).
 // # They should be the same as used by HDF5.

@@ -147,18 +147,20 @@ class SubTableDesc : public BaseColumnDesc {
   // table gets created, the description will be read and must exist.
   // This means that the table description is not frozen; the most
   // recent description will be used when creating the column.
-  SubTableDesc(const std::string& columnName, const std::string& comment, const std::string& tableDescName,
-               int options = 0);
+  SubTableDesc(const std::string& columnName, const std::string& comment,
+               const std::string& tableDescName, int options = 0);
 
   // Construct from the given table description, which will be copied
   // and frozen.
-  SubTableDesc(const std::string& columnName, const std::string& comment, const TableDesc&, int options = 0);
+  SubTableDesc(const std::string& columnName, const std::string& comment, const TableDesc&,
+               int options = 0);
 
   // Construct from the given table description, which will be used
   // directly. The description gets frozen when the column is written.
   // Care should be taken, because the given table description must
   // not be deleted before the column description gets destructed.
-  SubTableDesc(const std::string& columnName, const std::string& comment, TableDesc*, int options = 0);
+  SubTableDesc(const std::string& columnName, const std::string& comment, TableDesc*,
+               int options = 0);
 
   // Copy constructor (copy semantics).
   SubTableDesc(const SubTableDesc&);
@@ -198,11 +200,11 @@ class SubTableDesc : public BaseColumnDesc {
   virtual void getDesc(AipsIO&);
 
  private:
-  TableDesc* tabDescPtr_p;  // # pointer to Table Description
-  std::string tabDescTyp_p;      // # type of table description
-  bool byName_p;            // # true = TableDesc name is given
-  bool allocSelf_p;         // # true = allocated tdptr itself
-  bool shallowCopy_p;       // # true = make shallow copy
+  TableDesc* tabDescPtr_p;   // # pointer to Table Description
+  std::string tabDescTyp_p;  // # type of table description
+  bool byName_p;             // # true = TableDesc name is given
+  bool allocSelf_p;          // # true = allocated tdptr itself
+  bool shallowCopy_p;        // # true = make shallow copy
   // #                                         (is only set when !allocSelf)
 
   // Read table description (if passed by name).

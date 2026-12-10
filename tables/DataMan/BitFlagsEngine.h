@@ -49,7 +49,8 @@ class BFEngineMask {
 
   // Form the read mask from the specification.
   // If keywords are given, the mask is formed from them.
-  void fromRecord(const RecordInterface& spec, const TableColumn& column, const std::string& prefix);
+  void fromRecord(const RecordInterface& spec, const TableColumn& column,
+                  const std::string& prefix);
 
   // Store the info in a Record.
   void toRecord(RecordInterface& spec, const std::string& prefix) const;

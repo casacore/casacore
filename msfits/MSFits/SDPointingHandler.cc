@@ -34,7 +34,7 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/measures/Measures/Stokes.h>
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/measures/Measures/MeasRef.h>

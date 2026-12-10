@@ -27,7 +27,6 @@
 #define CASA_JSONPARSER_H
 
 // # Includes
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <string>

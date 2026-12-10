@@ -144,7 +144,7 @@ int main() {
     {
       HDF5Image<float> pIm(std::string("tHDF5Image_tmp.img1"));
       AlwaysAssert(hdf5imagePixelType(std::string("tHDF5Image_tmp.img1")) == TpFloat, AipsError);
-      AlwaysAssert(pIm.name(true) == std::string("tHDF5Image_tmp.img1"), AipsError);
+      AlwaysAssert(pIm.name(true) == "tHDF5Image_tmp.img1", AipsError);
       cout << "Absolute name = " << pIm.name(false) << endl;
       AlwaysAssert(pIm.isPaged(), AipsError);
       AlwaysAssert(pIm.isWritable(), AipsError);

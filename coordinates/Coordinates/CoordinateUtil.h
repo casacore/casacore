@@ -234,7 +234,8 @@ class CoordinateUtil {
   // code was moved from ImageUtilities which makes heavy use
   // of CoordUtil methods (which aren't available to CoordinateSystem)
   static unsigned int addAxes(CoordinateSystem& csys, bool direction, bool spectral,
-                              const std::string& stokes, bool linear, bool tabular, bool silent = false);
+                              const std::string& stokes, bool linear, bool tabular,
+                              bool silent = false);
 
   // Return a 2-dimensional coordinate system with RA/DEC axes only.
   static CoordinateSystem defaultCoords2D();
@@ -419,15 +420,15 @@ class CoordinateUtil {
   // Unit must be consistent with Hz or m/s and the doppler a valid MDoppler string.
   // For no change, leave either String empty.
   // Returns false if invalid inputs (and CS not changed) and an error message.
-  static bool setSpectralState(std::string& errorMsg, CoordinateSystem& cSys, const std::string& unit,
-                               const std::string& spcquant);
+  static bool setSpectralState(std::string& errorMsg, CoordinateSystem& cSys,
+                               const std::string& unit, const std::string& spcquant);
 
   // Set velocity state of SpectralCoordinate in CoordinateSystem.
   // Unit must be consistent m/s and the doppler a valid MDoppler string.
   // For no change, leave either String empty.
   // Returns false if invalid inputs (and CS not changed) and an error message.
-  static bool setVelocityState(std::string& errorMsg, CoordinateSystem& cSys, const std::string& unit,
-                               const std::string& spcquant);
+  static bool setVelocityState(std::string& errorMsg, CoordinateSystem& cSys,
+                               const std::string& unit, const std::string& spcquant);
 
   // #/// Kept setRestFrequency for CASA-4.2
   // Does the CoordinateSystem hold just the sky?
@@ -439,8 +440,8 @@ class CoordinateUtil {
   // Set rest frequency of SpectralCoordinate in CoordinateSystem.
   // Unit must be consistent with Hz or m.
   // Returns false if invalid inputs (and CS not changed) and an error message.
-  static bool setRestFrequency(std::string& errorMsg, CoordinateSystem& cSys, const std::string& unit,
-                               const double& value);
+  static bool setRestFrequency(std::string& errorMsg, CoordinateSystem& cSys,
+                               const std::string& unit, const double& value);
 
   // #/// Kept setSpectralConversion for old casarest
   // Set Spectral conversion layer of SpectralCoordinate in CoordinateSystem
@@ -453,16 +454,16 @@ class CoordinateUtil {
   // Set default format unit and doppler velocity state of SpectralCoordinate in CoordinateSystem.
   // Unit can be consistent with Hz or m/s
   // Returns false if invalid inputs (and CS not changed) and an error message.
-  static bool setSpectralFormatting(std::string& errorMsg, CoordinateSystem& cSys, const std::string& unit,
-                                    const std::string& spcquant);
+  static bool setSpectralFormatting(std::string& errorMsg, CoordinateSystem& cSys,
+                                    const std::string& unit, const std::string& spcquant);
 
   // Convert an absolute pixel coordinate to world and format with
   // default Coordinate formatting
   // <group>
   static std::string formatCoordinate(const IPosition& pixel, const CoordinateSystem& cSys,
-                                 int precision = -1);
+                                      int precision = -1);
   static std::string formatCoordinate(const Vector<double>& pixel, const CoordinateSystem& cSys,
-                                 int precision = -1);
+                                      int precision = -1);
   // </group>
 
   // Generate axis label String from coordinate. Specify coordinate axis,
@@ -470,7 +471,7 @@ class CoordinateUtil {
   // relative.   For spectral coordinates, doVel says if you want to
   // use the velocity information contained in it to generate the label
   static std::string axisLabel(const Coordinate& coord, unsigned int axisInCoordinate = 0,
-                          bool doWorld = true, bool doAbs = true, bool doVel = false);
+                               bool doWorld = true, bool doAbs = true, bool doVel = false);
 
   // <group name=Coordinate comparison>
   // Check how the coordinates of this and that compare.
@@ -499,7 +500,8 @@ class CoordinateUtil {
   // is outside of [-180,180] range.  If it returns false, it failed and an error
   // message is returned as well.  This function should be called on any
   // CS made from an imported image like FITS
-  static bool cylindricalFix(CoordinateSystem& cSys, std::string& errorMessage, const IPosition& shape);
+  static bool cylindricalFix(CoordinateSystem& cSys, std::string& errorMessage,
+                             const IPosition& shape);
 
   // Apply the binning factors to the CS and create a new one reflecting the binning
   // You can optionally throw an exception if factors is non-unit for any Stokes axis

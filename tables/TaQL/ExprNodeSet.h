@@ -195,7 +195,9 @@ class TableExprNodeSet : public TableExprNodeRep {
 
   // Useful to make overloading clearer (mainly for test programs).
   bool contains(const TableExprId& id, int value) { return contains(id, int64_t(value)); }
-  bool contains(const TableExprId& id, const char* value) { return contains(id, std::string(value)); }
+  bool contains(const TableExprId& id, const char* value) {
+    return contains(id, std::string(value));
+  }
 
   // Let a set node convert itself to the given unit.
   void adaptSetUnits(const Unit&) override;

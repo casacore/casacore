@@ -28,7 +28,7 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/Vector.h>
 #include <wcslib/wcs.h>
 
@@ -416,12 +416,13 @@ class Coordinate {
   virtual void getPrecision(int& precision, Coordinate::formatType& format, bool showAsAbsolute,
                             int defPrecScientific, int defPrecFixed, int defPrecTime) const;
   virtual std::string format(std::string& units, Coordinate::formatType format, double worldValue,
-                        unsigned int axis, bool isAbsolute = true, bool showAsAbsolute = true,
-                        int precision = -1, bool usePrecForMixed = false) const;
+                             unsigned int axis, bool isAbsolute = true, bool showAsAbsolute = true,
+                             int precision = -1, bool usePrecForMixed = false) const;
 
   std::string formatQuantity(std::string& units, Coordinate::formatType format,
-                        const Quantum<double>& worldValue, unsigned int axis,
-                        bool isAbsolute = true, bool showAsAbsolute = true, int precision = -1);
+                             const Quantum<double>& worldValue, unsigned int axis,
+                             bool isAbsolute = true, bool showAsAbsolute = true,
+                             int precision = -1);
   //</group>
 
   // Used for persistence. Derived classes will have similar static
@@ -473,14 +474,15 @@ class Coordinate {
   void set_error(const std::string& errorMsg) const;
 
   //
-  bool find_scale_factor(std::string& error, Vector<double>& factor, const Vector<std::string>& units,
-                         const Vector<std::string>& oldUnits);
+  bool find_scale_factor(std::string& error, Vector<double>& factor,
+                         const Vector<std::string>& units, const Vector<std::string>& oldUnits);
 
   // Tries to find a canonical unit for input unit (e.g.  GHz -> Hz), and
   // tells you the output name and unit for the Fourier coordinate
   // pairing with the canonical unit
-  void fourierUnits(std::string& nameOut, std::string& unitOut, std::string& unitInCanon, Coordinate::Type type,
-                    int axis, const std::string& unitIn, const std::string& nameIn) const;
+  void fourierUnits(std::string& nameOut, std::string& unitOut, std::string& unitInCanon,
+                    Coordinate::Type type, int axis, const std::string& unitIn,
+                    const std::string& nameIn) const;
 
   // Functions to interconvert pixel<->world via wcs.  These functions are called
   // explicitly by the to{world,Pixel} functions in the appropriate wcs-based derived

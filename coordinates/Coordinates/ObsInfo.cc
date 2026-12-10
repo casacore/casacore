@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/coordinates/Coordinates/ObsInfo.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/measures/Measures/MeasureHolder.h>
 #include <casacore/measures/Measures/MeasTable.h>
@@ -426,7 +427,7 @@ bool ObsInfo::fromFITS(Vector<std::string> &error, const RecordInterface &rec) {
   }
   //
   if (!done) {
-    field = std::string("instrume");
+    field = "instrume";
     if (rec.isDefined(field)) {
       Record subRec = rec.asRecord(field);
       if (subRec.dataType(std::string("value")) != TpString) {
@@ -440,7 +441,7 @@ bool ObsInfo::fromFITS(Vector<std::string> &error, const RecordInterface &rec) {
 
   // Item 1
 
-  field = std::string("observer");
+  field = "observer";
   if (rec.isDefined(field)) {
     Record subRec = rec.asRecord(field);
     if (subRec.dataType("value") != TpString) {

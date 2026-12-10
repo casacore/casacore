@@ -59,7 +59,8 @@ DataManagerColumn* VACEngine<T>::makeDirArrColumn(const std::string& columnName,
 }
 
 template <class T>
-DataManagerColumn* VACEngine<T>::makeIndArrColumn(const std::string& columnName, int, const std::string&) {
+DataManagerColumn* VACEngine<T>::makeIndArrColumn(const std::string& columnName, int,
+                                                  const std::string&) {
   if (sourceName_p.empty()) {
     sourceName_p = columnName;
   } else {

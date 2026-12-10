@@ -31,7 +31,6 @@
 // # Includes
 #include <casacore/casa/OS/DynLib.h>
 #include <casacore/casa/OS/EnvVar.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/casa/Utilities/Assert.h>

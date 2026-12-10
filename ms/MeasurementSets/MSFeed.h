@@ -112,7 +112,8 @@ class MSFeed : public MSFeedEnums, public MSTable<MSFeedEnums> {
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSFeed referenceCopy(const std::string &newTableName, const Block<std::string> &writableColumns) const;
+  MSFeed referenceCopy(const std::string &newTableName,
+                       const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/TableParseQuery.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/TableParseFunc.h>
 #include <casacore/tables/TaQL/TableParseUtil.h>
 #include <casacore/tables/TaQL/TaQLNode.h>
@@ -120,7 +121,8 @@ TableExprNode TableParseQuery::handleSlice(const TableExprNode& array,
 }
 
 // # Parse the name of a function.
-TableExprNode TableParseQuery::handleFunc(const std::string& name, const TableExprNodeSet& arguments,
+TableExprNode TableParseQuery::handleFunc(const std::string& name,
+                                          const TableExprNodeSet& arguments,
                                           const TaQLStyle& style) {
   // # No functions have to be ignored.
   Vector<int> ignoreFuncs;
@@ -142,9 +144,9 @@ TableExprNode TableParseQuery::handleFunc(const std::string& name, const TableEx
 // # Only take the part beyond the period.
 // # Extend the block each time. Since there are only a few column names,
 // # this will not be too expensive.
-void TableParseQuery::handleColumn(int stringType, const std::string& name, const TableExprNode& expr,
-                                   const std::string& newName, const std::string& newNameMask,
-                                   const std::string& newDtype) {
+void TableParseQuery::handleColumn(int stringType, const std::string& name,
+                                   const TableExprNode& expr, const std::string& newName,
+                                   const std::string& newNameMask, const std::string& newDtype) {
   tableProject_p.handleColumn(stringType, name, expr, newName, newNameMask, newDtype, *this);
 }
 
@@ -184,8 +186,8 @@ Table TableParseQuery::createTable(const TableDesc& td, int64_t nrow, const Reco
   return tab;
 }
 
-Table TableParseQuery::createSubTable(const std::string& subtableName, const TableDesc& td, int64_t nrow,
-                                      const Record& dmInfo,
+Table TableParseQuery::createSubTable(const std::string& subtableName, const TableDesc& td,
+                                      int64_t nrow, const Record& dmInfo,
                                       const std::vector<const Table*>& tempTables,
                                       const std::vector<TableParseQuery*>& stack) {
   Table parent(TableParseUtil::openParentTable(resultName_p, subtableName, tempTables, stack));
@@ -265,7 +267,8 @@ ValueHolder TableParseQuery::getRecFld(const std::string& name) {
   return keyset.asValueHolder(fieldnr);
 }
 
-TableRecord& TableParseQuery::findKeyword(const std::string& name, std::string& keyName, bool update) {
+TableRecord& TableParseQuery::findKeyword(const std::string& name, std::string& keyName,
+                                          bool update) {
   // # Split the name into optional shorthand, column, and keyword.
   std::string shand, columnName;
   Vector<std::string> fieldNames;
@@ -1251,7 +1254,8 @@ void TableParseQuery::execute(bool showTimings, bool setInGiving, bool mustSelec
   table_p = resultTable;
 }
 
-std::string TableParseQuery::getTableStructure(const Vector<std::string>& parts, const TaQLStyle& style) {
+std::string TableParseQuery::getTableStructure(const Vector<std::string>& parts,
+                                               const TaQLStyle& style) {
   bool showdm = false;
   bool showcol = true;
   bool showsub = false;

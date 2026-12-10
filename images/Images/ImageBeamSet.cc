@@ -23,6 +23,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/images/Images/ImageBeamSet.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Containers/Record.h>
@@ -118,11 +119,11 @@ bool ImageBeamSet::operator!=(const ImageBeamSet& other) const { return !(*this 
 
 const GaussianBeam& ImageBeamSet::getBeam() const {
   if (size() > 1) {
-    throw AipsError(std::string(className()) + "::" + __FUNCTION__ +
+    throw AipsError(className() + "::" + __FUNCTION__ +
                     ": This object contains multiple beams, "
                     "not a single beam");
   } else if (empty()) {
-    throw AipsError(std::string(className()) + "::" + __FUNCTION__ + ": This object is empty.");
+    throw AipsError(className() + "::" + __FUNCTION__ + ": This object is empty.");
   }
   return _beams(0, 0);
 }

@@ -220,7 +220,8 @@ void RecordInterface::define(const RecordFieldId& id, const Array<DComplex>& val
                              bool fixedShape) {
   defineField(id, TpArrayDComplex, value.shape(), fixedShape, &value);
 }
-void RecordInterface::define(const RecordFieldId& id, const Array<std::string>& value, bool fixedShape) {
+void RecordInterface::define(const RecordFieldId& id, const Array<std::string>& value,
+                             bool fixedShape) {
   defineField(id, TpArrayString, value.shape(), fixedShape, &value);
 }
 
@@ -240,7 +241,9 @@ void RecordInterface::get(const RecordFieldId& id, Complex& value) const { value
 void RecordInterface::get(const RecordFieldId& id, DComplex& value) const {
   value = asDComplex(id);
 }
-void RecordInterface::get(const RecordFieldId& id, std::string& value) const { value = asString(id); }
+void RecordInterface::get(const RecordFieldId& id, std::string& value) const {
+  value = asString(id);
+}
 void RecordInterface::get(const RecordFieldId& id, Array<bool>& value) const {
   Array<bool> array = toArrayBool(id);
   value.resize(array.shape());

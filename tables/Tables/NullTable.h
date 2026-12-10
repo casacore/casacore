@@ -93,8 +93,8 @@ class NullTable : public BaseTable {
   virtual void resync() override;
   virtual unsigned int getModifyCounter() const override;
   virtual bool isWritable() const override;
-  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo, const StorageOption&,
-                        int tableOption, bool valueCopy, int endianFormat,
+  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo,
+                        const StorageOption&, int tableOption, bool valueCopy, int endianFormat,
                         bool noRows) const override;
   virtual TableDesc actualTableDesc() const override;
   virtual Record dataManagerInfo() const override;

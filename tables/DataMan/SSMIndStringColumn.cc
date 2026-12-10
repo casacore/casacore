@@ -63,9 +63,9 @@ IPosition SSMIndStringColumn::shape(rownr_t aRowNr) {
   if (buf[2] > 0) {
     itsSSMPtr->getStringHandler()->getShape(aShape, buf[0], buf[1], buf[2]);
   } else {
-    throw DataManInvOper("SSMIndStringColumn::getShape: no array in row " +
-                         std::string(std::to_string(aRowNr)) + " in column " + columnName() +
-                         " of table " + itsSSMPtr->table().tableName());
+    throw DataManInvOper("SSMIndStringColumn::getShape: no array in row " + std::to_string(aRowNr) +
+                         " in column " + columnName() + " of table " +
+                         itsSSMPtr->table().tableName());
   }
   return aShape;
 }
@@ -92,8 +92,8 @@ void SSMIndStringColumn::getArrayV(rownr_t aRowNr, ArrayBase& aDataPtr) {
     getRowValue(buf, aRowNr);
     if (buf[2] == 0) {
       throw DataManInvOper("SSMIndStringColumn::getArrayStringV: no array in row " +
-                           std::string(std::to_string(aRowNr)) + " in column " + columnName() +
-                           " of table " + itsSSMPtr->table().tableName());
+                           std::to_string(aRowNr) + " in column " + columnName() + " of table " +
+                           itsSSMPtr->table().tableName());
     }
     itsSSMPtr->getStringHandler()->get(static_cast<Array<std::string>&>(aDataPtr), buf[0], buf[1],
                                        buf[2], true);

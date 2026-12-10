@@ -117,8 +117,8 @@ class ImageAttrHandlerCasa : public ImageAttrHandler {
   virtual void closeGroup(const std::string& groupName);
 
  private:
-  bool itsCanAdd;                                    // # can groups be added?
-  Table itsImageTable;                               // # Table object of image
+  bool itsCanAdd;                                         // # can groups be added?
+  Table itsImageTable;                                    // # Table object of image
   std::map<std::string, ImageAttrGroupCasa> itsGroupMap;  // # attribute groups
 };
 

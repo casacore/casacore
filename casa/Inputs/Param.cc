@@ -39,8 +39,8 @@ Param::Param()  // default constructor; doesn't do anything
 {}
 
 // standard constructors
-Param::Param(const std::string& a_key, const std::string& a_value, const std::string& a_help, const std::string& a_type,
-             const std::string& a_range, const std::string& a_unit)
+Param::Param(const std::string& a_key, const std::string& a_value, const std::string& a_help,
+             const std::string& a_type, const std::string& a_range, const std::string& a_unit)
     : key(a_key),
       value(a_value),
       help(a_help),

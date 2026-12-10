@@ -268,7 +268,7 @@ std::string File::accessTimeString() const {
   // is returned as a string.
   struct fileSTAT buf;
   getstat(&buf);
-  return std::string(asctime(localtime(&buf.st_atime)));
+  return asctime(localtime(&buf.st_atime));
 }
 
 unsigned int File::modifyTime() const {
@@ -284,7 +284,7 @@ std::string File::modifyTimeString() const {
   // is returned as a string.
   struct fileSTAT buf;
   getstat(&buf);
-  return std::string(asctime(localtime(&buf.st_mtime)));
+  return asctime(localtime(&buf.st_mtime));
 }
 
 File::FileWriteStatus File::getWriteStatus() const {
@@ -307,7 +307,7 @@ std::string File::statusChangeTimeString() const {
   // is return from buf as a string.
   struct fileSTAT buf;
   getstat(&buf);
-  return std::string(asctime(localtime(&buf.st_ctime)));
+  return asctime(localtime(&buf.st_ctime));
 }
 
 void File::removeSymLinks() {

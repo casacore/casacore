@@ -252,8 +252,8 @@ class ColumnsIndex {
   // columns and the sort step will not be done.
   // The default compare function is provided by this class. It simply
   // compares each field in the key.
-  ColumnsIndex(const Table&, const Vector<std::string>& columnNames, Compare* compareFunction = nullptr,
-               bool noSort = false);
+  ColumnsIndex(const Table&, const Vector<std::string>& columnNames,
+               Compare* compareFunction = nullptr, bool noSort = false);
 
   // Copy constructor (copy semantics).
   ColumnsIndex(const ColumnsIndex& that);

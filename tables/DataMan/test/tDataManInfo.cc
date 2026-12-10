@@ -56,7 +56,8 @@ void testDM() {
   Vector<std::string> remCols1 =
       DataManInfo::removeDminfoColumns(dminfo, Vector<std::string>(1, "col1"), "Standard");
   cout << dminfo << remCols1 << endl;
-  Vector<std::string> remCols2 = DataManInfo::removeDminfoColumns(dminfo, Vector<std::string>(1, "col1"));
+  Vector<std::string> remCols2 =
+      DataManInfo::removeDminfoColumns(dminfo, Vector<std::string>(1, "col1"));
   cout << dminfo << remCols2 << endl;
   DataManInfo::setTiledStMan(dminfo, Vector<std::string>(1, "col3"), "TiledShapeStMan", "TSMData",
                              IPosition(3, 3, 4, 5));

@@ -39,7 +39,8 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-Vector<int> LatticeStatsBase::toStatisticTypes(const std::string& statsU, const std::regex& delimiter) {
+Vector<int> LatticeStatsBase::toStatisticTypes(const std::string& statsU,
+                                               const std::regex& delimiter) {
   Vector<std::string> statsStrings = stringToVector(statsU, delimiter);
   return LatticeStatsBase::toStatisticTypes(statsStrings);
 }

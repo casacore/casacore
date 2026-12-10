@@ -26,6 +26,7 @@
 #ifndef COORDINATES_COORDINATESYSTEM_H
 #define COORDINATES_COORDINATESYSTEM_H
 
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/coordinates/Coordinates/Coordinate.h>
@@ -554,13 +555,13 @@ class CoordinateSystem : public Coordinate {
   // first to set up the world ranges.
   // <group>
   bool convert(Vector<double>& coordOut, const Vector<double>& coordin, const Vector<bool>& absIn,
-               const Vector<std::string>& unitsIn, MDoppler::Types dopplerIn, const Vector<bool>& absOut,
-               const Vector<std::string>& unitsOut, MDoppler::Types dopplerOut, double pixInOffset = 0.0,
-               double pixOutOffset = 0.0);
+               const Vector<std::string>& unitsIn, MDoppler::Types dopplerIn,
+               const Vector<bool>& absOut, const Vector<std::string>& unitsOut,
+               MDoppler::Types dopplerOut, double pixInOffset = 0.0, double pixOutOffset = 0.0);
   bool convert(Matrix<double>& coordOut, const Matrix<double>& coordIn, const Vector<bool>& absIn,
-               const Vector<std::string>& unitsIn, MDoppler::Types dopplerIn, const Vector<bool>& absOut,
-               const Vector<std::string>& unitsOut, MDoppler::Types dopplerOut, double pixInOffset = 0.0,
-               double pixOutOffset = 0.0);
+               const Vector<std::string>& unitsIn, MDoppler::Types dopplerIn,
+               const Vector<bool>& absOut, const Vector<std::string>& unitsOut,
+               MDoppler::Types dopplerOut, double pixInOffset = 0.0, double pixOutOffset = 0.0);
   // </group>
 
   // Return the requested attribute.
@@ -624,8 +625,9 @@ class CoordinateSystem : public Coordinate {
   // refer to the other derived Coordinate classes for specifics on the
   // formatting.
   virtual std::string format(std::string& units, Coordinate::formatType format, double worldValue,
-                        unsigned int worldAxis, bool isAbsolute = true, bool showAsAbsolute = true,
-                        int precision = -1, bool usePrecForMixed = false) const;
+                             unsigned int worldAxis, bool isAbsolute = true,
+                             bool showAsAbsolute = true, int precision = -1,
+                             bool usePrecForMixed = false) const;
 
   // Miscellaneous information related to an observation, for example the
   // observation date.
@@ -711,7 +713,7 @@ class CoordinateSystem : public Coordinate {
   // are written locally only to the sink, and then returned by the return value
   // vector.
   Vector<std::string> list(LogIO& os, MDoppler::Types doppler, const IPosition& latticeShape,
-                      const IPosition& tileShape, bool postLocally = false) const;
+                           const IPosition& tileShape, bool postLocally = false) const;
 
   // Does this coordinate system have a spectral axis?
   bool hasSpectralAxis() const;

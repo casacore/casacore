@@ -117,10 +117,12 @@ MSSelection::MSSelection()
 //----------------------------------------------------------------------------
 
 MSSelection::MSSelection(const MeasurementSet& ms, const MSSMode& mode, const std::string& timeExpr,
-                         const std::string& antennaExpr, const std::string& fieldExpr, const std::string& spwExpr,
-                         const std::string& uvDistExpr, const std::string& taqlExpr, const std::string& polnExpr,
-                         const std::string& scanExpr, const std::string& arrayExpr, const std::string& stateExpr,
-                         const std::string& observationExpr, const std::string& feedExpr)
+                         const std::string& antennaExpr, const std::string& fieldExpr,
+                         const std::string& spwExpr, const std::string& uvDistExpr,
+                         const std::string& taqlExpr, const std::string& polnExpr,
+                         const std::string& scanExpr, const std::string& arrayExpr,
+                         const std::string& stateExpr, const std::string& observationExpr,
+                         const std::string& feedExpr)
     : fullTEN_p(),
       ms_p(&ms),
       antennaExpr_p(""),
@@ -171,18 +173,21 @@ MSSelection::MSSelection(const MeasurementSet& ms, const MSSMode& mode, const st
 //----------------------------------------------------------------------------
 
 void MSSelection::reset(MSSelectableTable& msLike, const MSSMode& mode, const std::string& timeExpr,
-                        const std::string& antennaExpr, const std::string& fieldExpr, const std::string& spwExpr,
-                        const std::string& uvDistExpr, const std::string& taqlExpr, const std::string& polnExpr,
-                        const std::string& scanExpr, const std::string& arrayExpr, const std::string& stateExpr,
-                        const std::string& observationExpr) {
+                        const std::string& antennaExpr, const std::string& fieldExpr,
+                        const std::string& spwExpr, const std::string& uvDistExpr,
+                        const std::string& taqlExpr, const std::string& polnExpr,
+                        const std::string& scanExpr, const std::string& arrayExpr,
+                        const std::string& stateExpr, const std::string& observationExpr) {
   reset2(msLike, mode, timeExpr, antennaExpr, fieldExpr, spwExpr, uvDistExpr, taqlExpr, polnExpr,
          scanExpr, arrayExpr, stateExpr, observationExpr, "");
 }
 
-void MSSelection::reset2(MSSelectableTable& msLike, const MSSMode& mode, const std::string& timeExpr,
-                         const std::string& antennaExpr, const std::string& fieldExpr, const std::string& spwExpr,
-                         const std::string& uvDistExpr, const std::string& taqlExpr, const std::string& polnExpr,
-                         const std::string& scanExpr, const std::string& arrayExpr, const std::string& stateExpr,
+void MSSelection::reset2(MSSelectableTable& msLike, const MSSMode& mode,
+                         const std::string& timeExpr, const std::string& antennaExpr,
+                         const std::string& fieldExpr, const std::string& spwExpr,
+                         const std::string& uvDistExpr, const std::string& taqlExpr,
+                         const std::string& polnExpr, const std::string& scanExpr,
+                         const std::string& arrayExpr, const std::string& stateExpr,
                          const std::string& observationExpr, const std::string& feedExpr) {
   ms_p = msLike.asMS();
   isMS_p = msLike.isMS();
@@ -211,19 +216,22 @@ void MSSelection::reset2(MSSelectableTable& msLike, const MSSMode& mode, const s
 }
 
 void MSSelection::reset(const MeasurementSet& ms, const MSSMode& mode, const std::string& timeExpr,
-                        const std::string& antennaExpr, const std::string& fieldExpr, const std::string& spwExpr,
-                        const std::string& uvDistExpr, const std::string& taqlExpr, const std::string& polnExpr,
-                        const std::string& scanExpr, const std::string& arrayExpr, const std::string& stateExpr,
-                        const std::string& observationExpr) {
+                        const std::string& antennaExpr, const std::string& fieldExpr,
+                        const std::string& spwExpr, const std::string& uvDistExpr,
+                        const std::string& taqlExpr, const std::string& polnExpr,
+                        const std::string& scanExpr, const std::string& arrayExpr,
+                        const std::string& stateExpr, const std::string& observationExpr) {
   reset2(ms, mode, timeExpr, antennaExpr, fieldExpr, spwExpr, uvDistExpr, taqlExpr, polnExpr,
          scanExpr, arrayExpr, stateExpr, observationExpr, "");
 }
 
 void MSSelection::reset2(const MeasurementSet& ms, const MSSMode& mode, const std::string& timeExpr,
-                         const std::string& antennaExpr, const std::string& fieldExpr, const std::string& spwExpr,
-                         const std::string& uvDistExpr, const std::string& taqlExpr, const std::string& polnExpr,
-                         const std::string& scanExpr, const std::string& arrayExpr, const std::string& stateExpr,
-                         const std::string& observationExpr, const std::string& feedExpr) {
+                         const std::string& antennaExpr, const std::string& fieldExpr,
+                         const std::string& spwExpr, const std::string& uvDistExpr,
+                         const std::string& taqlExpr, const std::string& polnExpr,
+                         const std::string& scanExpr, const std::string& arrayExpr,
+                         const std::string& stateExpr, const std::string& observationExpr,
+                         const std::string& feedExpr) {
   //
   // Do not initialize the private string variables directly. Instead
   // using the setExpr* methods to do that keeps that state of the
@@ -451,7 +459,7 @@ const MeasurementSet* MSSelection::getMS(MSSelectableTable* msLike) {
   if (msLike->isMS() && (ms == NULL))
     throw(
         MSSelectionError(std::string("MSSelection::toTableExprNode(MSSelectableTable*): "
-                                "MS pointer from MS-Like object is null")));
+                                     "MS pointer from MS-Like object is null")));
 
   if (!msLike->isMS() &&
       (
@@ -660,8 +668,7 @@ TableExprNode MSSelection::toTableExprNode(MSSelectableTable* msLike) {
               msStateGramParseCommand(ms, stateExpr_p, stateObsModeIDs_p) == 0) {
             node = *(msStateGramParseNode());
             if (stateObsModeIDs_p.nelements() == 0)
-              throw(MSSelectionStateError(std::string("No match found for state expression: ") +
-                                          stateExpr_p));
+              throw(MSSelectionStateError("No match found for state expression: " + stateExpr_p));
           }
           break;
         }
@@ -1289,7 +1296,7 @@ Matrix<double> MSSelection::getChanFreqList(const MeasurementSet* ms, const bool
   if (msSpwSubTable.nrow() <= (unsigned int)max(chanList_l.column(0)))
     throw(MSSelectionError(
         std::string("MSS::getChanFreqList:: Internal error:  Selected list of SPW IDs > "
-               "no. of rows in the SPECTRAL_WINDOW sub-table.")));
+                    "no. of rows in the SPECTRAL_WINDOW sub-table.")));
   int spwID;
   for (unsigned int i = 0; i < chanList_l.shape()(0); i++) {
     spwID = chanList_l(i, 0);  // First column has the SPW ID

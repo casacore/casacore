@@ -31,7 +31,7 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
 #include <string>
@@ -225,7 +225,8 @@ class ROTableRow {
   // Create the record, column, and field objects for the given columns.
   // The writable flag determines if writable or readonly
   // TableColumn objects will be created.
-  void create(const Table& table, const Vector<std::string>& columnNames, bool exclude, bool writable);
+  void create(const Table& table, const Vector<std::string>& columnNames, bool exclude,
+              bool writable);
 
   // Put the values found in the internal TableRecord at the given row.
   // This is a helper function for class TableRow.
@@ -267,7 +268,8 @@ class ROTableRow {
   void init();
 
   // Make a RecordDesc from the table with some excluded column names.
-  void makeDescExclude(RecordDesc& description, const Vector<std::string>& columnNames, bool writable);
+  void makeDescExclude(RecordDesc& description, const Vector<std::string>& columnNames,
+                       bool writable);
 
   // Add a column to the record.
   // When skipOther is true, columns with a non-standard data type

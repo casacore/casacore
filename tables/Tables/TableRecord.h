@@ -510,7 +510,8 @@ inline void TableRecord::closeTables() const { ref().closeTables(); }
 
 inline void TableRecord::flushTables(bool fsync) const { ref().flushTables(fsync); }
 
-inline void TableRecord::renameTables(const std::string& newParentName, const std::string& oldParentName) {
+inline void TableRecord::renameTables(const std::string& newParentName,
+                                      const std::string& oldParentName) {
   rwRef().renameTables(newParentName, oldParentName);
 }
 

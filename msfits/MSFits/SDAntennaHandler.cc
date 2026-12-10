@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/msfits/MSFits/SDAntennaHandler.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/tables/Tables/ColumnsIndex.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>

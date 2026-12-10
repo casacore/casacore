@@ -88,7 +88,8 @@ class MSPolarization : public MSPolarizationEnums, public MSTable<MSPolarization
   // </thrown>
   // <group name=tableLikeConstructors>
   MSPolarization(const std::string &tableName, TableOption = Table::Old);
-  MSPolarization(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
+  MSPolarization(const std::string &tableName, const std::string &tableDescName,
+                 TableOption = Table::Old);
   MSPolarization(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSPolarization(const Table &table);
   MSPolarization(const MSPolarization &other);

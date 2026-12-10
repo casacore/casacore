@@ -161,8 +161,8 @@ class MCBase {
   static void makeState(unsigned int *state, const unsigned int ntyp, const unsigned int nrout,
                         const unsigned int list[][3]);
   // Return a fromatted String with matrix information (based on < 100 types)
-  static std::string showState(unsigned int *state, const unsigned int ntyp, const unsigned int nrout,
-                          const unsigned int list[][3]);
+  static std::string showState(unsigned int *state, const unsigned int ntyp,
+                               const unsigned int nrout, const unsigned int list[][3]);
 
  private:
   // Routine to find the shortest route between two points

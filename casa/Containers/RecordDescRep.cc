@@ -222,7 +222,8 @@ unsigned int RecordDescRep::addRecord(const std::string& fieldName, const Record
   return n_p;
 }
 
-unsigned int RecordDescRep::addTable(const std::string& fieldName, const std::string& tableDescName) {
+unsigned int RecordDescRep::addTable(const std::string& fieldName,
+                                     const std::string& tableDescName) {
   addFieldName(fieldName, TpTable);
   tableDescNames_p[n_p - 1] = tableDescName;
   return n_p;
@@ -269,7 +270,8 @@ unsigned int RecordDescRep::mergeField(const RecordDescRep& other, int whichFiel
   return nfields();
 }
 
-void RecordDescRep::addRepField(const RecordDescRep& other, const std::string& newName, int whichField) {
+void RecordDescRep::addRepField(const RecordDescRep& other, const std::string& newName,
+                                int whichField) {
   if (other.isScalar(whichField)) {
     addField(newName, other.type(whichField));
   } else if (other.isArray(whichField)) {

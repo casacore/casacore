@@ -29,7 +29,7 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/casa/OS/Conversion.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/Array.h>
 
 #include <string>
@@ -147,7 +147,8 @@ class SSMStringHandler {
   // shape will be put first.
   // <group>
   void put(int& bucketNr, int& offset, int& length, const std::string& string);
-  void put(int& bucketNr, int& offset, int& length, const Array<std::string>& string, bool handleShape);
+  void put(int& bucketNr, int& offset, int& length, const Array<std::string>& string,
+           bool handleShape);
   // </group>
 
   // Put a single string or an array of strings into a bucket.
@@ -218,8 +219,8 @@ class SSMStringHandler {
   // <group>
   void replace(int bucketNr, int offset, int length, const std::string& string);
   void replace(int bucketNr, int offset, int length, int totalLength, const IPosition& aShape);
-  void replace(int bucketNr, int offset, int length, int totalLength, const Array<std::string>& string,
-               bool handleShape);
+  void replace(int bucketNr, int offset, int length, int totalLength,
+               const Array<std::string>& string, bool handleShape);
   void replaceData(int& offset, int length, const char* data);
   // </group>
 

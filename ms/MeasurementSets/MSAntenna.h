@@ -88,7 +88,8 @@ class MSAntenna : public MSAntennaEnums, public MSTable<MSAntennaEnums> {
   // </thrown>
   // <group name=tableLikeConstructors>
   MSAntenna(const std::string &tableName, TableOption = Table::Old);
-  MSAntenna(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
+  MSAntenna(const std::string &tableName, const std::string &tableDescName,
+            TableOption = Table::Old);
   MSAntenna(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSAntenna(const Table &table);
   MSAntenna(const MSAntenna &other);
@@ -112,7 +113,8 @@ class MSAntenna : public MSAntennaEnums, public MSTable<MSAntennaEnums> {
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSAntenna referenceCopy(const std::string &newTableName, const Block<std::string> &writableColumns) const;
+  MSAntenna referenceCopy(const std::string &newTableName,
+                          const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

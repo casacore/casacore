@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/System/ObjectID.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/OS/HostInfo.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Utilities/Assert.h>
@@ -128,7 +129,7 @@ bool ObjectID::fromString(std::string &error, const std::string &in) {
   std::string parsed[8];  // keyword=value for each String
   int found = split(in, parsed, sizeof(parsed) / sizeof(std::string), Regex("[ \t,]+"));
   if (found <= 0) {
-    error = std::string("Could not parse string: ") + in;
+    error = "Could not parse string: " + in;
     return false;
   }
 
@@ -149,7 +150,7 @@ bool ObjectID::fromString(std::string &error, const std::string &in) {
     if (key == "sequence") {
       if (foundSeq || !toInt(seq, error, val)) {
         ok = false;
-        error = std::string("Error parsing 'sequence': ") + error;
+        error = "Error parsing 'sequence': " + error;
       } else {
         foundSeq = true;
       }
@@ -159,19 +160,19 @@ bool ObjectID::fromString(std::string &error, const std::string &in) {
         foundHost = true;
       } else {
         ok = false;
-        error = std::string("Illegal host field in: ") + in;
+        error = "Illegal host field in: " + in;
       }
     } else if (key == "pid") {
       if (foundPid || !toInt(pid, error, val)) {
         ok = false;
-        error = std::string("Error parsing 'pid': ") + error;
+        error = "Error parsing 'pid': " + error;
       } else {
         foundPid = true;
       }
     } else if (key == "time") {
       if (foundTime || !toInt(time, error, val)) {
         ok = false;
-        error = std::string("Error parsing 'time': ") + error;
+        error = "Error parsing 'time': " + error;
       } else {
         foundTime = true;
       }

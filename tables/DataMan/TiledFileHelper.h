@@ -71,8 +71,8 @@ class TiledFileHelper : public TiledStMan {
  public:
   // Create a TiledFileHelper object.
   // Tell if the data is stored in big or little endian canonical format.
-  TiledFileHelper(const std::string& fileName, const IPosition& shape, DataType dtype, const TSMOption&,
-                  bool writable, bool bigEndian);
+  TiledFileHelper(const std::string& fileName, const IPosition& shape, DataType dtype,
+                  const TSMOption&, bool writable, bool bigEndian);
 
   ~TiledFileHelper();
 

@@ -45,7 +45,7 @@
 #include <casacore/casa/Quanta/Euler.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/LinearSearch.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/BasicMath/Math.h>
 
 #include <wcslib/wcsfix.h>
@@ -221,7 +221,7 @@ DirectionCoordinate::~DirectionCoordinate() {
 
 Coordinate::Type DirectionCoordinate::type() const { return Coordinate::DIRECTION; }
 
-std::string DirectionCoordinate::showType() const { return std::string("Direction"); }
+std::string DirectionCoordinate::showType() const { return "Direction"; }
 
 unsigned int DirectionCoordinate::nPixelAxes() const { return 2; }
 
@@ -815,9 +815,9 @@ void DirectionCoordinate::getPrecision(int& precision, Coordinate::formatType& f
   }
 }
 
-std::string DirectionCoordinate::format(std::string& units, Coordinate::formatType format, double worldValue,
-                                   unsigned int worldAxis, bool isAbsolute, bool showAsAbsolute,
-                                   int precision, bool) const {
+std::string DirectionCoordinate::format(std::string& units, Coordinate::formatType format,
+                                        double worldValue, unsigned int worldAxis, bool isAbsolute,
+                                        bool showAsAbsolute, int precision, bool) const {
   DebugAssert(worldAxis < nWorldAxes(), AipsError);
   DebugAssert(nWorldAxes() == 2, AipsError);
 
@@ -891,14 +891,14 @@ std::string DirectionCoordinate::format(std::string& units, Coordinate::formatTy
 
   // Only return actual units if not TIME formatting
 
-  if (form == Coordinate::TIME) units = std::string("");
+  if (form == Coordinate::TIME) units = "";
   //
   return string;
 }
 
 std::string DirectionCoordinate::formatLongitude(std::string& units, MVAngle& mVA,
-                                            MDirection::GlobalTypes gtype, bool absolute,
-                                            Coordinate::formatType form, int prec) const {
+                                                 MDirection::GlobalTypes gtype, bool absolute,
+                                                 Coordinate::formatType form, int prec) const {
   ostringstream oss;
   MVAngle mVA2(mVA);
 
@@ -996,7 +996,7 @@ std::string DirectionCoordinate::formatLongitude(std::string& units, MVAngle& mV
 }
 
 std::string DirectionCoordinate::formatLatitude(std::string& units, MVAngle& mVA, bool absolute,
-                                           Coordinate::formatType form, int prec) const {
+                                                Coordinate::formatType form, int prec) const {
   ostringstream oss;
   MVAngle mVA2(mVA);
 
@@ -1578,7 +1578,7 @@ bool DirectionCoordinate::cylindricalFix(int shapeLong, int shapeLat)
        << LogIO::POST;
   } else {
     set_error(std::string("DirectionCoordinate::cylindricalFix - ") +
-              std::string("Could not convert CYL header to [-180,180] longitude range"));
+              "Could not convert CYL header to [-180,180] longitude range");
     return false;
   }
   //

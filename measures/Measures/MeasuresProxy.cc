@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/measures/Measures/MeasuresProxy.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/measures/Measures.h>
 #include <casacore/measures/Measures/MCEpoch.h>
 #include <casacore/measures/Measures/MCPosition.h>
@@ -109,7 +110,7 @@ bool MeasuresProxy::makeMeasure(std::string &error, MeasureHolder &out, const Me
   MeasureHolder mo;
   if (off.nfields() > 0) {
     if (!mo.fromRecord(error, off)) {
-      error += std::string("Non-measure type offset in measure conversion\n");
+      error += "Non-measure type offset in measure conversion\n";
       return false;
     }
     mo.asMeasure().getRefPtr()->set(frame_p);
@@ -586,7 +587,7 @@ std::string MeasuresProxy::vec2str(const Vector<std::string> &lst) {
     bool deleteIt;
     std::string *storage = const_cast<std::string *>(lst.getStorage(deleteIt));
     const std::string *cstorage = storage;
-    out = join(storage, lst.nelements(), std::string(" "));
+    out = join(storage, lst.nelements(), " ");
     lst.freeStorage(cstorage, deleteIt);
   }
   return out;

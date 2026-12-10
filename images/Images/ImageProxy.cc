@@ -79,7 +79,8 @@ ImageProxy::ImageProxy(LatticeBase* lattice)
   setup(lattice);
 }
 
-ImageProxy::ImageProxy(const std::string& name, const std::string& mask, const vector<ImageProxy>& images)
+ImageProxy::ImageProxy(const std::string& name, const std::string& mask,
+                       const vector<ImageProxy>& images)
     : itsImageFloat(nullptr),
       itsImageDouble(nullptr),
       itsImageComplex(nullptr),
@@ -136,8 +137,8 @@ ImageProxy::ImageProxy(const ValueHolder& values, const ValueHolder& mask,
 }
 
 ImageProxy::ImageProxy(const IPosition& shape, const ValueHolder& value, const Record& coordinates,
-                       const std::string& fileName, bool overwrite, bool asHDF5, const std::string& maskName,
-                       const IPosition& tileShape, int)
+                       const std::string& fileName, bool overwrite, bool asHDF5,
+                       const std::string& maskName, const IPosition& tileShape, int)
     : itsImageFloat(nullptr),
       itsImageDouble(nullptr),
       itsImageComplex(nullptr),
@@ -575,19 +576,21 @@ Record ImageProxy::getAttrRow(const std::string& groupName, unsigned int rownr) 
   return itsAttrHandler->openGroup(groupName).getDataRow(rownr);
 }
 
-Vector<std::string> ImageProxy::getAttrUnit(const std::string& groupName, const std::string& attrName) const {
+Vector<std::string> ImageProxy::getAttrUnit(const std::string& groupName,
+                                            const std::string& attrName) const {
   checkNull();
   return itsAttrHandler->openGroup(groupName).getUnit(attrName);
 }
 
-Vector<std::string> ImageProxy::getAttrMeas(const std::string& groupName, const std::string& attrName) const {
+Vector<std::string> ImageProxy::getAttrMeas(const std::string& groupName,
+                                            const std::string& attrName) const {
   checkNull();
   return itsAttrHandler->openGroup(groupName).getMeasInfo(attrName);
 }
 
-void ImageProxy::putAttr(const std::string& groupName, const std::string& attrName, unsigned int rownr,
-                         const ValueHolder& value, const Vector<std::string>& units,
-                         const Vector<std::string>& measInfo) {
+void ImageProxy::putAttr(const std::string& groupName, const std::string& attrName,
+                         unsigned int rownr, const ValueHolder& value,
+                         const Vector<std::string>& units, const Vector<std::string>& measInfo) {
   checkNull();
   itsAttrHandler->openGroup(groupName).putData(attrName, rownr, value, units, measInfo);
 }
@@ -1080,8 +1083,9 @@ Record ImageProxy::makeStatistics(const ImageInterface<T>& image, const Vector<i
 }
 
 ImageProxy ImageProxy::regrid(const Vector<int>& axes, const std::string& outFile, bool overwrite,
-                              const IPosition& shape, const Record& coordSys, const std::string& method,
-                              int decimate, bool replicate, bool doRefChange, bool forceRegrid) {
+                              const IPosition& shape, const Record& coordSys,
+                              const std::string& method, int decimate, bool replicate,
+                              bool doRefChange, bool forceRegrid) {
   if (!overwrite) {
     File file(outFile);
     if (file.exists()) {

@@ -25,7 +25,6 @@
 
 #include <casacore/casa/OS/RegularFile.h>
 #include <casacore/casa/OS/File.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions.h>
 #include <casacore/casa/iostream.h>
@@ -53,10 +52,10 @@ void doIt(bool doExcp) {
   File isLink1("tRegularFile_tmp/isLink1");  // symlink to isLink
 
   // Test the constructors.
-  RegularFile risFile(Path("tRegularFile_tmp/isFile"));  // reg.file
+  RegularFile risFile(Path("tRegularFile_tmp/isFile"));       // reg.file
   RegularFile raName(std::string("tRegularFile_tmp/aName"));  // creatable
-  RegularFile risLink1(isLink1);                         // resolves
-  RegularFile rFile5(risLink1);                          // copy ctor
+  RegularFile risLink1(isLink1);                              // resolves
+  RegularFile rFile5(risLink1);                               // copy ctor
   AlwaysAssertExit(rFile5.path().originalName() == "tRegularFile_tmp/isLink1");
   if (doExcp) {
     try {

@@ -26,6 +26,7 @@
 // # Includes
 
 #include <casacore/fits/FITS/FITSTable.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/fits/FITS/SDFITSTable.h>
 #include <casacore/casa/Inputs/Input.h>
 #include <casacore/casa/Exceptions/Error.h>

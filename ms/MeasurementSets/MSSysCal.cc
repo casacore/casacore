@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSSysCal.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -52,7 +51,8 @@ MSSysCal::MSSysCal(const std::string &tableName, TableOption option)
                   "table is not a valid MSSysCal"));
 }
 
-MSSysCal::MSSysCal(const std::string &tableName, const std::string &tableDescName, TableOption option)
+MSSysCal::MSSysCal(const std::string &tableName, const std::string &tableDescName,
+                   TableOption option)
     : MSTable<MSSysCalEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))

@@ -35,62 +35,64 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const IPosition& shape,
-                         const IPosition& tileShape, const bool* type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const IPosition& shape, const IPosition& tileShape, const bool* type)
     : itsDataType(type) {
   create(parentHid, name, shape, tileShape);
 }
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const IPosition& shape,
-                         const IPosition& tileShape, const unsigned char* type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const IPosition& shape, const IPosition& tileShape,
+                         const unsigned char* type)
     : itsDataType(type) {
   create(parentHid, name, shape, tileShape);
 }
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const IPosition& shape,
-                         const IPosition& tileShape, const short* type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const IPosition& shape, const IPosition& tileShape, const short* type)
     : itsDataType(type) {
   create(parentHid, name, shape, tileShape);
 }
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const IPosition& shape,
-                         const IPosition& tileShape, const int* type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const IPosition& shape, const IPosition& tileShape, const int* type)
     : itsDataType(type) {
   create(parentHid, name, shape, tileShape);
 }
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const IPosition& shape,
-                         const IPosition& tileShape, const int64_t* type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const IPosition& shape, const IPosition& tileShape, const int64_t* type)
     : itsDataType(type) {
   create(parentHid, name, shape, tileShape);
 }
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const IPosition& shape,
-                         const IPosition& tileShape, const float* type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const IPosition& shape, const IPosition& tileShape, const float* type)
     : itsDataType(type) {
   create(parentHid, name, shape, tileShape);
 }
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const IPosition& shape,
-                         const IPosition& tileShape, const double* type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const IPosition& shape, const IPosition& tileShape, const double* type)
     : itsDataType(type) {
   create(parentHid, name, shape, tileShape);
 }
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const IPosition& shape,
-                         const IPosition& tileShape, const Complex* type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const IPosition& shape, const IPosition& tileShape, const Complex* type)
     : itsDataType(type) {
   create(parentHid, name, shape, tileShape);
 }
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const IPosition& shape,
-                         const IPosition& tileShape, const DComplex* type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const IPosition& shape, const IPosition& tileShape, const DComplex* type)
     : itsDataType(type) {
   create(parentHid, name, shape, tileShape);
 }
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const IPosition& shape,
-                         const IPosition& tileShape, const HDF5DataType& type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const IPosition& shape, const IPosition& tileShape,
+                         const HDF5DataType& type)
     : itsDataType(type) {
   create(parentHid, name, shape, tileShape);
 }
@@ -100,7 +102,8 @@ HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, c
   open(parentHid, name);
 }
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const unsigned char* type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const unsigned char* type)
     : itsDataType(type) {
   open(parentHid, name);
 }
@@ -140,7 +143,8 @@ HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, c
   open(parentHid, name);
 }
 
-HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name, const HDF5DataType& type)
+HDF5DataSet::HDF5DataSet(const HDF5Object& parentHid, const std::string& name,
+                         const HDF5DataType& type)
     : itsDataType(type) {
   open(parentHid, name);
 }
@@ -149,8 +153,8 @@ HDF5DataSet::~HDF5DataSet() { close(); }
 
 #ifdef HAVE_HDF5
 
-void HDF5DataSet::create(const HDF5Object& parentHid, const std::string& name, const IPosition& shape,
-                         const IPosition& tileShape) {
+void HDF5DataSet::create(const HDF5Object& parentHid, const std::string& name,
+                         const IPosition& shape, const IPosition& tileShape) {
   itsParent = &parentHid;
   setName(name);
   // Get the array shape and tile shape. Adjust as needed.
@@ -299,7 +303,7 @@ void HDF5DataSet::get(const Slicer& section, ArrayBase& arr, bool resize) {
       arr.resize(shp);
     } else {
       throw HDF5Error("Shape of slicer " + shp.toString() + " and array " + arr.shape().toString() +
-                      " mismatch in get of dataset " + std::string(getName()));
+                      " mismatch in get of dataset " + getName());
     }
   }
   bool deleteIt;
@@ -335,7 +339,7 @@ void HDF5DataSet::put(const Slicer& section, const ArrayBase& arr) {
   const IPosition& shp = section.length();
   if (!shp.isEqual(arr.shape())) {
     throw HDF5Error("Shape of slicer " + shp.toString() + " and array " + arr.shape().toString() +
-                    " mismatch in put of dataset " + std::string(getName()));
+                    " mismatch in put of dataset " + getName());
   }
   bool deleteIt;
   const void* buf = arr.getVStorage(deleteIt);
@@ -391,7 +395,8 @@ void HDF5DataSet::extend(const IPosition& shape) {
 
 #else
 
-void HDF5DataSet::create(const HDF5Object&, const std::string&, const IPosition&, const IPosition&) {
+void HDF5DataSet::create(const HDF5Object&, const std::string&, const IPosition&,
+                         const IPosition&) {
   HDF5Object::throwNoHDF5();
 }
 

@@ -93,8 +93,8 @@ class MSUvDistParse : public MSParse {
 
   //    ~MSUvDistParse() {if (node_p) delete node_p;node_p=0x0;}
 
-  const TableExprNode* selectUVRange(const double& startUV, const double& endUV, const std::string& unit,
-                                     bool doSlow = false);
+  const TableExprNode* selectUVRange(const double& startUV, const double& endUV,
+                                     const std::string& unit, bool doSlow = false);
 
   Vector<bool> selectedUnits() { return meterUnits_p; }
   Matrix<double> selectedUV() { return selectedUV_p; }

@@ -26,6 +26,7 @@
 // # Includes
 
 #include <casacore/casa/System/AipsrcVector.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Arrays/Vector.h>
@@ -54,11 +55,12 @@ bool AipsrcVector<std::string>::find(Vector<std::string> &value, const std::stri
 }
 
 bool AipsrcVector<std::string>::find(Vector<std::string> &value, const std::string &keyword,
-                                const Vector<std::string> &deflt) {
+                                     const Vector<std::string> &deflt) {
   return (find(value, keyword) ? true : (value = deflt, false));
 }
 
-unsigned int AipsrcVector<std::string>::registerRC(const std::string &keyword, const Vector<std::string> &deflt) {
+unsigned int AipsrcVector<std::string>::registerRC(const std::string &keyword,
+                                                   const Vector<std::string> &deflt) {
   std::lock_guard<std::mutex> lock(theirMutex);
   const unsigned int n = Aipsrc::registerRC(keyword, ntlst);
   if (n > tlst.size()) tlst.resize(n);

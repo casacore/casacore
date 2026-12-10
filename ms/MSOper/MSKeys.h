@@ -32,7 +32,6 @@
 
 namespace casacore {
 
-
 // A sub scan is a unique combination of observation ID, array ID, scan number,
 // and field ID. Negative values are allowed to indicate all values of the particular
 // ID are desired.

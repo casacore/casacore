@@ -31,7 +31,7 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-std::string LogSinkInterface::localId() { return std::string("LogSinkInterface"); }
+std::string LogSinkInterface::localId() { return "LogSinkInterface"; }
 
 LogSinkInterface::LogSinkInterface() : filter_p(new LogFilter()) {
   // Nothing
@@ -99,8 +99,8 @@ void LogSinkInterface::cerrToo(bool) {
   // Defult implementation is to do nothing.
 }
 
-void LogSinkInterface::writeLocally(double, const std::string &, const std::string &, const std::string &,
-                                    const std::string &) {}
+void LogSinkInterface::writeLocally(double, const std::string &, const std::string &,
+                                    const std::string &, const std::string &) {}
 
 void LogSinkInterface::clearLocally() {}
 

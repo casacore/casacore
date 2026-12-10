@@ -29,7 +29,6 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Arrays/Array.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <string>
 
@@ -118,7 +117,7 @@ IPosition TSMCoordColumn::shape(rownr_t rownr) {
     return IPosition(1, cubeShape(axisNr_p));
   }
   if (!hypercube->valueRecord().isDefined(columnName())) {
-    throw(DataManInvOper("TSMCoord: no array in row " + std::string(std::to_string(rownr)) +
+    throw(DataManInvOper("TSMCoord: no array in row " + std::to_string(rownr) +
                          " of coordinate column " + columnName()));
   }
   return hypercube->valueRecord().shape(columnName());

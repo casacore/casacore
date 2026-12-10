@@ -75,7 +75,7 @@ bool NewFile::valueOK(const std::string &value, std::string &error) const {
   //
   File thefile(value);
   if (thefile.exists()) {
-    std::string text = std::string("File '") + value + "' already exists. Remove it?";
+    std::string text = "File '" + value + "' already exists. Remove it?";
     Vector<std::string> choices(2);
     choices(0) = "no";
     choices(1) = "yes";
@@ -101,7 +101,7 @@ bool NewFile::valueOK(const std::string &value, std::string &error) const {
                 removed = true;
               } catch (std::exception &xxx) {
                 removed = false;
-                extra_error = std::string("Error deleting table ") + value + ":" + xxx.what();
+                extra_error = "Error deleting table " + value + ":" + xxx.what();
               }
             }
           }
@@ -116,21 +116,21 @@ bool NewFile::valueOK(const std::string &value, std::string &error) const {
       }
       if (!removed) {
         retval = false;
-        error = std::string("Could not remove file ") + value;
+        error = "Could not remove file " + value;
         if (extra_error != "") {
-          error += std::string("(") + extra_error + ")";
+          error += "(" + extra_error + ")";
         }
         error += ".";
       } else {
         retval = true;
-        msg.message(std::string("Removed file ") + value + " at users request")
+        msg.message("Removed file " + value + " at users request")
             .line(__LINE__)
             .priority(LogMessage::NORMAL);
         LogSink::postGlobally(msg);
       }
     } else {
       retval = false;
-      error = std::string("File ") + value + " exists, and the user does not want to remove it.";
+      error = "File " + value + " exists, and the user does not want to remove it.";
     }
   } else {
     retval = true;

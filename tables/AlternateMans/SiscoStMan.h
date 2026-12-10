@@ -60,8 +60,7 @@ class SiscoStMan final : public casacore::DataManager {
    * casacore::Record& spec).
    * @returns A SiscoStMan with given specs.
    */
-  static casacore::DataManager *makeObject(const std::string &name,
-                                           const casacore::Record &spec) {
+  static casacore::DataManager *makeObject(const std::string &name, const casacore::Record &spec) {
     return new SiscoStMan(name, spec);
   }
 

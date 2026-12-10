@@ -36,7 +36,8 @@
 using namespace casacore;
 using namespace std;
 
-void select(const std::string& msin, const std::string& out, const std::string& baseline, bool deep) {
+void select(const std::string& msin, const std::string& out, const std::string& baseline,
+            bool deep) {
   MeasurementSet ms(msin);
   MSSelection select;
   // Set given selection strings.

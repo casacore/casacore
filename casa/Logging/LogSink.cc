@@ -42,9 +42,9 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 std::shared_ptr<LogSink::LsiIntermediate> LogSink::global_sink_p;
 std::once_flag LogSink::theirCallOnceFlag;
 
-std::string LogSink::localId() { return std::string("LogSink"); }
+std::string LogSink::localId() { return "LogSink"; }
 
-std::string LogSink::id() const { return std::string("LogSink"); }
+std::string LogSink::id() const { return "LogSink"; }
 
 LogSink::LogSink(LogMessage::Priority filter, bool nullSink)
     : LogSinkInterface(LogFilter(filter)), useGlobalSink_p(true) {

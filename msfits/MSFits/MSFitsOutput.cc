@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/msfits/MSFits/MSFitsOutput.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/msfits/MSFits/MSFitsOutputAstron.h>
 #include <casacore/ms/MeasurementSets/MSColumns.h>
 #include <casacore/ms/MSOper/MSMetaData.h>
@@ -71,7 +72,8 @@
 
 namespace casacore {
 
-MSFitsOutput::MSFitsOutput(const std::string& fitsfile, const MeasurementSet& ms, const std::string& column)
+MSFitsOutput::MSFitsOutput(const std::string& fitsfile, const MeasurementSet& ms,
+                           const std::string& column)
     : _fitsfile(fitsfile),
       _column(column),
       _ms(ms),
@@ -331,7 +333,8 @@ static void defineRandomParam(Record& ek, int n, const std::string& name) {
   ek.define(pzero, 0.0);
 }
 
-static void defineRandomParam(Record& ek, int n, const std::string& name, const std::string& comment) {
+static void defineRandomParam(Record& ek, int n, const std::string& name,
+                              const std::string& comment) {
   std::string ptype = "ptype" + std::to_string(n);
   defineRandomParam(ek, n, name);
   ek.setComment(ptype, comment);
@@ -1363,8 +1366,8 @@ bool MSFitsOutput::_writeFQ(std::shared_ptr<FitsOutput> output, const Measuremen
   {
     MSObservation obsTable(ms.observation());
     if (obsTable.nrow() > 0) {
-      ScalarColumn<std::string> inarrayname(obsTable,
-                                       MSObservation::columnName(MSObservation::TELESCOPE_NAME));
+      ScalarColumn<std::string> inarrayname(
+          obsTable, MSObservation::columnName(MSObservation::TELESCOPE_NAME));
       telescopeName = inarrayname(0);
     }
   }
@@ -1492,7 +1495,7 @@ bool MSFitsOutput::_writeAN(std::shared_ptr<FitsOutput> output, const Measuremen
   LogIO os(LogOrigin("MSFitsOutput", "writeAN"));
   MSObservation obsTable(ms.observation());
   ScalarColumn<std::string> inarrayname(obsTable,
-                                   MSObservation::columnName(MSObservation::TELESCOPE_NAME));
+                                        MSObservation::columnName(MSObservation::TELESCOPE_NAME));
 
   const unsigned int narray = obsTable.nrow();
   if (narray == 0) {

@@ -87,7 +87,7 @@ const std::string& TableMeasType::refType(unsigned int refCode) const {
   }
   if (i >= itsNtypes) {
     throw(AipsError("TableMeasDescBase::refType - refCode " + std::to_string(refCode) +
-                    " unknown for measure" + std::string(type())));
+                    " unknown for measure" + type()));
   }
   return itsStypes[i];
 }

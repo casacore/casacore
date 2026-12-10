@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/TableParse.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableProxy.h>
 #include <casacore/tables/Tables/TableRecord.h>
@@ -136,7 +137,8 @@ struct Options {
 //  possible quotes are removed from option values.
 //  The TableMap holds a map of name to temporary table.
 //  It returns false if exit (or quit) is given.
-bool executeArgs(const vector<std::string> args, bool topLevel, TableMap& tableMap, Options& options);
+bool executeArgs(const vector<std::string> args, bool topLevel, TableMap& tableMap,
+                 Options& options);
 
 void removeCR(std::string& line) {
   // Remove possible carriage-return (in DOS files).
@@ -162,8 +164,7 @@ unsigned int skipQuoted(const std::string& str, unsigned int st, unsigned int en
     if (str[st] == ch) return st + 1;
     if (str[st] == '\\') st++;  // skip escaped char
   }
-  throw AipsError("Unbalanced quoted string at position " + std::to_string(st) + " in " +
-                  std::string(str));
+  throw AipsError("Unbalanced quoted string at position " + std::to_string(st) + " in " + str);
 }
 
 // Split a line using ; as delimiter.
@@ -234,8 +235,7 @@ vector<std::string> splitWS(const std::string& str) {
     part += str[i];
   }
   if (qpos >= 0) {
-    throw AipsError("Unbalanced quoted string at position " + std::to_string(qpos) + " in " +
-                    std::string(str));
+    throw AipsError("Unbalanced quoted string at position " + std::to_string(qpos) + " in " + str);
   }
   if (part.size() > 0) {
     parts.push_back(part);  // last part
@@ -249,7 +249,7 @@ vector<std::string> splitWS(const std::string& str) {
 bool readLine(std::string& line, const std::string& prompt) {
   char* str = readline(prompt.c_str());
   if (!str) return false;
-  line = std::string(str);
+  line = str;
   removeCR(line);
   free(str);
   return true;
@@ -901,7 +901,8 @@ void showTableMap(const TableMap& tables, ostream& os) {
 }
 
 // Substitute possible table variables given like $var.
-std::string substituteName(const std::string& name, const TableMap& tableMap, vector<const Table*>& tabs) {
+std::string substituteName(const std::string& name, const TableMap& tableMap,
+                           vector<const Table*>& tabs) {
   TableMap::const_iterator fnd = tableMap.find(name);
   if (fnd == tableMap.end()) {
     return name;  // not found
@@ -1121,7 +1122,8 @@ std::string removeQuotes(const std::string& s, bool removeQuote) {
 
 // Parse the given options and set flags accordingly.
 // Stop at first non-option (indicated by st).
-bool parseArgs(const vector<std::string>& args, unsigned int& st, Options& options, bool removeQuote) {
+bool parseArgs(const vector<std::string>& args, unsigned int& st, Options& options,
+               bool removeQuote) {
   options.fname = std::string();
   for (st = 0; st < args.size(); ++st) {
     std::string arg(args[st]);
@@ -1243,7 +1245,8 @@ bool parseArgs(const vector<std::string>& args, unsigned int& st, Options& optio
 
 // Execute a given command.
 // Ask for commands if interactive and empty command.
-bool executeArgs(const vector<std::string> args, bool topLevel, TableMap& tableMap, Options& options) {
+bool executeArgs(const vector<std::string> args, bool topLevel, TableMap& tableMap,
+                 Options& options) {
   // Parse the options as given.
   Options localOptions(options);
   unsigned int st = 0;
@@ -1258,7 +1261,7 @@ bool executeArgs(const vector<std::string> args, bool topLevel, TableMap& tableM
     // easier. Thus combine it all.
     std::string command(args[st]);
     while (++st < args.size()) {
-      command += ' ' + std::string(args[st]);
+      command += ' ' + args[st];
     }
     // Execute the given command.
     return execCommand(command, tableMap, localOptions);

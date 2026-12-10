@@ -30,7 +30,7 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <unistd.h>
 #include <fcntl.h>
-#include <errno.h>                 // needed for errno
+#include <errno.h>  // needed for errno
 #include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 
@@ -106,8 +106,7 @@ int64_t FiledesIO::read(int64_t size, void* buf, bool throwException) {
                       " - error returned by system call: " + strerror(error));
     } else if (bytesRead < size) {
       throw AipsError("FiledesIO::read - incorrect number of bytes (" + std::to_string(bytesRead) +
-                      " out of " + std::to_string(size) + ") read for file " +
-                      std::string(itsFileName));
+                      " out of " + std::to_string(size) + ") read for file " + itsFileName);
     }
   }
   return bytesRead;
@@ -129,8 +128,7 @@ int64_t FiledesIO::pread(int64_t size, int64_t offset, void* buf, bool throwExce
                       " - error returned by system call: " + strerror(error));
     } else if (bytesRead < size) {
       throw AipsError("FiledesIO::pread - incorrect number of bytes (" + std::to_string(bytesRead) +
-                      " out of " + std::to_string(size) + ") read for file " +
-                      std::string(itsFileName));
+                      " out of " + std::to_string(size) + ") read for file " + itsFileName);
     }
   }
   return bytesRead;
@@ -195,7 +193,8 @@ int FiledesIO::open(const char* name, bool writable, bool throwExcp) {
   }
   int error = errno;
   if (throwExcp && fd == -1) {
-    throw AipsError("FiledesIO: file " + std::string(name) + " could not be opened: " + strerror(error));
+    throw AipsError("FiledesIO: file " + std::string(name) +
+                    " could not be opened: " + strerror(error));
   }
   return fd;
 }

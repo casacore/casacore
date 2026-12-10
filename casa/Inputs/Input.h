@@ -219,11 +219,12 @@ class Input {
   void create(const std::string& key);
   void create(const std::string& key, const std::string& value);
   void create(const std::string& key, const std::string& value, const std::string& help);
-  void create(const std::string& key, const std::string& value, const std::string& help, const std::string& type);
-  void create(const std::string& key, const std::string& value, const std::string& help, const std::string& type,
-              const std::string& range);
-  void create(const std::string& key, const std::string& value, const std::string& help, const std::string& type,
-              const std::string& range, const std::string& unit);
+  void create(const std::string& key, const std::string& value, const std::string& help,
+              const std::string& type);
+  void create(const std::string& key, const std::string& value, const std::string& help,
+              const std::string& type, const std::string& range);
+  void create(const std::string& key, const std::string& value, const std::string& help,
+              const std::string& type, const std::string& range, const std::string& unit);
   // </group>
 
   // Disable the creation of parameters. Highly recommended, but
@@ -303,8 +304,8 @@ class Input {
   void envCreate(const char* env, const std::string& key, const std::string& def);
 
   // The actual creation of a new (system/program) parameter
-  void createPar(int, const std::string&, const std::string&, const std::string&, const std::string&, const std::string&,
-                 const std::string&);
+  void createPar(int, const std::string&, const std::string&, const std::string&,
+                 const std::string&, const std::string&, const std::string&);
 
   // output to stdout a listing of all "key=value" pairs.
   void keys();

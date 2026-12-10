@@ -35,7 +35,6 @@
 #include <casacore/tables/Tables/ColumnsIndex.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/BasicMath/Math.h>
 
 #include <string>

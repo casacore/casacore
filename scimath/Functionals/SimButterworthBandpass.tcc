@@ -113,7 +113,7 @@ void SimButterworthBandpass<T>::setMode(const RecordInterface &in) {
   unsigned int order = 0;
 
   // min order
-  if (in.isDefined(std::string("minOrder"))) {
+  if (in.isDefined("minOrder")) {
     RecordFieldId fld("minOrder");
     if (in.type(in.idToNumber(fld)) == TpInt) {
       int tmp;
@@ -126,7 +126,7 @@ void SimButterworthBandpass<T>::setMode(const RecordInterface &in) {
   }
 
   // max order
-  if (in.isDefined(std::string("maxOrder"))) {
+  if (in.isDefined("maxOrder")) {
     RecordFieldId fld("maxOrder");
     if (in.type(in.idToNumber(fld)) == TpInt) {
       int tmp;

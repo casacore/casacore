@@ -28,7 +28,7 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/System/Aipsrc.h>
 
 #include <mutex>
@@ -100,9 +100,10 @@ class AipsrcVector : public Aipsrc {
   // will be converted to the resun Unit. If no match found, the default
   // value is returned (see example above).
   // <group>
-  static bool find(Vector<T> &value, const std::string &keyword, const Unit &defun, const Unit &resun);
-  static bool find(Vector<T> &value, const std::string &keyword, const Unit &defun, const Unit &resun,
-                   const Vector<T> &deflt);
+  static bool find(Vector<T> &value, const std::string &keyword, const Unit &defun,
+                   const Unit &resun);
+  static bool find(Vector<T> &value, const std::string &keyword, const Unit &defun,
+                   const Unit &resun, const Vector<T> &deflt);
   // </group>
   // Functions to register keywords for later use in get() and set(). The
   // returned value is the index for get() and set().
@@ -149,7 +150,8 @@ template <>
 class AipsrcVector_String<std::string> : public Aipsrc {
  public:
   static bool find(Vector<std::string> &value, const std::string &keyword);
-  static bool find(Vector<std::string> &value, const std::string &keyword, const Vector<std::string> &deflt);
+  static bool find(Vector<std::string> &value, const std::string &keyword,
+                   const Vector<std::string> &deflt);
   static unsigned int registerRC(const std::string &keyword, const Vector<std::string> &deflt);
   static const Vector<std::string> get(unsigned int keyword);
   static void set(unsigned int keyword, const Vector<std::string> &deflt);

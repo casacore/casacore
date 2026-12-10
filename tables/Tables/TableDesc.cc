@@ -58,13 +58,14 @@ TableDesc::TableDesc(const std::string& nam, const std::string& version, TDOptio
   init(TabPath());  // use default search path
 }
 
-TableDesc::TableDesc(const std::string& nam, const std::string& version, const TabPath& tdpath, TDOption opt)
+TableDesc::TableDesc(const std::string& nam, const std::string& version, const TabPath& tdpath,
+                     TDOption opt)
     : name_p(nam), vers_p(version), option_p(opt) {
   init(tdpath);  // use given search path
 }
 
-TableDesc::TableDesc(const TableDesc& td, const std::string& nam, const std::string& version, TDOption opt,
-                     bool copyColumns)
+TableDesc::TableDesc(const TableDesc& td, const std::string& nam, const std::string& version,
+                     TDOption opt, bool copyColumns)
     : name_p(nam), vers_p(version), option_p(opt) {
   copy(td, TabPath(), copyColumns);  // use default search path
 }
@@ -491,7 +492,8 @@ Vector<std::string> TableDesc::hypercolumnNames() const {
   return result;
 }
 
-unsigned int TableDesc::hypercolumnDesc(const std::string& name, Vector<std::string>& dataColumnNames,
+unsigned int TableDesc::hypercolumnDesc(const std::string& name,
+                                        Vector<std::string>& dataColumnNames,
                                         Vector<std::string>& coordColumnNames,
                                         Vector<std::string>& idColumnNames) const {
   const TableRecord& set = privKey_p->subRecord(theHyperPrefix + name);
@@ -505,8 +507,9 @@ unsigned int TableDesc::hypercolumnDesc(const std::string& name, Vector<std::str
   return set.asuInt("ndim");
 }
 
-void TableDesc::adjustHypercolumns(const std::map<std::string, std::string>& old2new, bool keepUnknownData,
-                                   bool keepUnknownCoord, bool keepUnknownId) {
+void TableDesc::adjustHypercolumns(const std::map<std::string, std::string>& old2new,
+                                   bool keepUnknownData, bool keepUnknownCoord,
+                                   bool keepUnknownId) {
   Vector<std::string> hcNames = hypercolumnNames();
   Vector<std::string> dataNames, coordNames, idNames;
   for (unsigned int i = 0; i < hcNames.nelements(); i++) {
@@ -585,7 +588,8 @@ void TableDesc::removeHypercolumnDesc(const std::string& hypercolumnName) {
   privKey_p->removeField(theHyperPrefix + hypercolumnName);
 }
 
-void TableDesc::renameHypercolumn(const std::string& newHypercolumnName, const std::string& hypercolumnName) {
+void TableDesc::renameHypercolumn(const std::string& newHypercolumnName,
+                                  const std::string& hypercolumnName) {
   if (!isHypercolumn(hypercolumnName)) {
     throw TableError("Hypercolumn " + hypercolumnName + " does not exist, thus cannot be renamed");
   }

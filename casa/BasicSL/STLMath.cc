@@ -26,7 +26,7 @@
 // # Includes
 #include <casacore/casa/BasicSL/STLMath.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 

@@ -24,8 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/scimath/Functionals/FunctionOrder.h>
-
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Utilities/Assert.h>
 

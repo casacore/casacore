@@ -71,8 +71,8 @@ ArrayNDimError::ArrayNDimError(int ndim1, int ndim2, const char *m)
       r2(ndim2) {}
 
 ArrayNDimError::ArrayNDimError(int ndim1, int ndim2, const std::string &m)
-    : ArrayConformanceError(m + std::string(" -- ndim ") + std::to_string(ndim1) +
-                            " differs from " + std::to_string(ndim2)),
+    : ArrayConformanceError(m + " -- ndim " + std::to_string(ndim1) + " differs from " +
+                            std::to_string(ndim2)),
       r1(ndim1),
       r2(ndim2) {}
 

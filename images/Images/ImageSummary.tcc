@@ -200,7 +200,7 @@ std::string ImageSummary<T>::name() const {
   const bool stripPath = true;
   std::string name = pImage_p->name(stripPath);
   if (name.length() == 0) {
-    name = std::string("Temporary_image");
+    name = "Temporary_image";
   }
   return name;
 }
@@ -253,7 +253,8 @@ bool ImageSummary<T>::restFrequency(std::string& restFreqString, Quantum<double>
 }
 
 template <class T>
-bool ImageSummary<T>::frequencySystem(std::string& freqTypeString, MFrequency::Types& freqType) const {
+bool ImageSummary<T>::frequencySystem(std::string& freqTypeString,
+                                      MFrequency::Types& freqType) const {
   bool ok;
   int spectralAxis = CoordinateUtil::findSpectralAxis(cSys_p);
   if (spectralAxis >= 0) {
@@ -271,7 +272,8 @@ bool ImageSummary<T>::frequencySystem(std::string& freqTypeString, MFrequency::T
 }
 
 template <class T>
-bool ImageSummary<T>::directionSystem(std::string& dirTypeString, MDirection::Types& dirType) const {
+bool ImageSummary<T>::directionSystem(std::string& dirTypeString,
+                                      MDirection::Types& dirType) const {
   bool ok;
   Vector<int> pixelAxes, worldAxes;
   int coordinate;
@@ -318,7 +320,7 @@ std::string ImageSummary<T>::imageType() const {
 
 template <class T>
 Vector<std::string> ImageSummary<T>::list(LogIO& os, const MDoppler::Types velocityType,
-                                     bool postLocally, const bool verbose) {
+                                          bool postLocally, const bool verbose) {
   os << LogIO::NORMAL << endl;
   MEpoch epoch;
   obsDate(epoch);
@@ -370,7 +372,8 @@ Vector<std::string> ImageSummary<T>::list(LogIO& os, const MDoppler::Types veloc
   // List CoordinateSystem.  The messages that were posted locally will
   // be still be stored in the sink and this function will fish them out.
 
-  const Vector<std::string>& messages = cSys_p.list(os, velocityType, shape(), tileShape(), postLocally);
+  const Vector<std::string>& messages =
+      cSys_p.list(os, velocityType, shape(), tileShape(), postLocally);
   return messages;
 }
 
@@ -388,9 +391,9 @@ std::string ImageSummary<T>::makeMasksString() const {
   const unsigned int nMasks = masks.nelements();
   if (nMasks == 0) {
     if (hasAMask()) {
-      return std::string("Parent is masked");
+      return "Parent is masked";
     } else {
-      return std::string("None");
+      return "None";
     }
   }
   //
@@ -421,7 +424,7 @@ template <class T>
 std::string ImageSummary<T>::makeRegionsString() const {
   const Vector<std::string> regions = regionNames();
   const unsigned int nRegions = regions.nelements();
-  if (nRegions == 0) return std::string("None");
+  if (nRegions == 0) return "None";
   //
   ostringstream oss;
   unsigned int j = 0;

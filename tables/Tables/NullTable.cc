@@ -110,13 +110,17 @@ void NullTable::addColumn(const TableDesc&, const DataManager&, bool) {
   throw makeError("addColumn");
 }
 
-bool NullTable::canRemoveColumn(const Vector<std::string>&) const { throw makeError("canRemoveColumn"); }
+bool NullTable::canRemoveColumn(const Vector<std::string>&) const {
+  throw makeError("canRemoveColumn");
+}
 
 void NullTable::removeColumn(const Vector<std::string>&) { throw makeError("removeColumn"); }
 
 bool NullTable::canRenameColumn(const std::string&) const { throw makeError("canRenameColumn"); }
 
-void NullTable::renameColumn(const std::string&, const std::string&) { throw makeError("renameColumn"); }
+void NullTable::renameColumn(const std::string&, const std::string&) {
+  throw makeError("renameColumn");
+}
 
 void NullTable::renameHypercolumn(const std::string&, const std::string&) {
   throw makeError("renameHypercolumn");

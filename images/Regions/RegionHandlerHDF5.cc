@@ -28,7 +28,6 @@
 #include <casacore/lattices/LRegions/LCHDF5Mask.h>
 #include <casacore/casa/HDF5/HDF5Record.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 

@@ -56,7 +56,7 @@ bool AipsIOReaderWriter::read(Record& region) {
     region.define("comment", comment);
     delete leImgReg;
   } catch (...) {
-    setError(std::string("An error has occurred while reading file ") + *pFilename_p, true);
+    setError("An error has occurred while reading file " + *pFilename_p, true);
     return false;
   }
 
@@ -90,7 +90,7 @@ bool AipsIOReaderWriter::read(ImageRegion*& region) {
     region = ImageRegion::fromRecord(leTblRec, pFilename_p->c_str());
     // delete leTblRec;
   } catch (...) {
-    setError(std::string("An error has occurred while reading file ") + *pFilename_p, true);
+    setError("An error has occurred while reading file " + *pFilename_p, true);
     return false;
   }
 
@@ -103,7 +103,7 @@ bool AipsIOReaderWriter::write(const Record& region) const {
     AipsIO os(pFilename_p->c_str(), ByteIO::NewNoReplace);
     os << region;
   } catch (...) {
-    setError(std::string("An error has occurred while writing file ") + *pFilename_p, true);
+    setError("An error has occurred while writing file " + *pFilename_p, true);
     return false;
   }
 
@@ -118,7 +118,7 @@ bool AipsIOReaderWriter::write(const ImageRegion& region) const {
     leRecord->assign(region.toRecord(*pRegionName_p));
     write(*leRecord);
   } catch (...) {
-    setError(std::string("An error has occurred while writing file ") + *pFilename_p, true);
+    setError("An error has occurred while writing file " + *pFilename_p, true);
     return false;
   }
 
@@ -126,8 +126,9 @@ bool AipsIOReaderWriter::write(const ImageRegion& region) const {
 }
 
 void AipsIOReaderWriter::setOptions(const Record*) {
-  setError(std::string("AipsIO region files do not contain any display options, no options to set."),
-           false);
+  setError(
+      std::string("AipsIO region files do not contain any display options, no options to set."),
+      false);
 
   return;
 }

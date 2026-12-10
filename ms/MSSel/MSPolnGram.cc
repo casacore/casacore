@@ -58,8 +58,9 @@ static int posMSPolnGram = 0;
 //
 //------------------------------------------------------------------------------
 //
-int msPolnGramParseCommand(const MeasurementSet* ms, const std::string& command, TableExprNode& node,
-                           Vector<int>& selectedDDIDs, std::map<int, Vector<int>>& selectedPolnMap,
+int msPolnGramParseCommand(const MeasurementSet* ms, const std::string& command,
+                           TableExprNode& node, Vector<int>& selectedDDIDs,
+                           std::map<int, Vector<int>>& selectedPolnMap,
                            std::map<int, Vector<Vector<int>>>& selectedSetupMap) {
   try {
     int ret;

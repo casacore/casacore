@@ -42,15 +42,15 @@ int main() {
   Aipsrc::find(aipsrcValue, aipsrcKeyword);
   cout << aipsrcKeyword << " " << aipsrcValue << endl;
 
-  aipsrcKeyword = std::string("bogus.wes.key");
+  aipsrcKeyword = "bogus.wes.key";
   Aipsrc::find(aipsrcValue, aipsrcKeyword);
   cout << aipsrcKeyword << " " << aipsrcValue << endl;
 
-  aipsrcKeyword = std::string("printer.ps.paper");
+  aipsrcKeyword = "printer.ps.paper";
   Aipsrc::find(aipsrcValue, aipsrcKeyword);
   cout << aipsrcKeyword << " " << aipsrcValue << endl;
 
-  aipsrcKeyword = std::string("dummy.abc");
+  aipsrcKeyword = "dummy.abc";
   Aipsrc::find(aipsrcValue, aipsrcKeyword);
   cout << "*" << aipsrcKeyword << "*" << aipsrcValue << "*" << endl;
 

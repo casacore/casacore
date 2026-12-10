@@ -27,6 +27,7 @@
 #define SCIMATH_STATISTICSALGORITHMFACTORY_TCC
 
 #include <casacore/scimath/StatsFramework/StatisticsAlgorithmFactory.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/scimath/StatsFramework/BiweightStatistics.h>
 #include <casacore/scimath/StatsFramework/ChauvenetCriterionStatistics.h>

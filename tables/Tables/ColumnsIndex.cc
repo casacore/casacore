@@ -40,8 +40,8 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-ColumnsIndex::ColumnsIndex(const Table& table, const std::string& columnName, Compare* compareFunction,
-                           bool noSort)
+ColumnsIndex::ColumnsIndex(const Table& table, const std::string& columnName,
+                           Compare* compareFunction, bool noSort)
     : itsLowerKeyPtr(nullptr), itsUpperKeyPtr(nullptr) {
   Vector<std::string> columnNames(1);
   columnNames(0) = columnName;
