@@ -54,7 +54,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // <group name=typeid>
 
 template <class T>
-requires requires{ T::dataTypeId(); }
+  requires requires { T::dataTypeId(); }
 inline String valDataTypeId(const T*) {
   return T::dataTypeId();
 }
