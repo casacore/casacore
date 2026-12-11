@@ -583,7 +583,7 @@ std::string MeasuresProxy::vec2str(const Vector<std::string> &lst) {
   std::string out;
   if (lst.nelements() > 0) {
     // Note in next one the const throw away, since join does not accept
-    // const String src[]
+    // const std::string src[]
     bool deleteIt;
     std::string *storage = const_cast<std::string *>(lst.getStorage(deleteIt));
     const std::string *cstorage = storage;
@@ -776,12 +776,12 @@ Record MeasuresProxy::expand(const Record &mhrec) {
     if (runMethod) {
       if (pcomet_p) {
         if (pcomet_p->getType() == MDirection::TOPO) {
-          returnval() = String("TOPO");
+          returnval() = std::string("TOPO");
         } else {
-          returnval() = String("APP");
+          returnval() = std::string("APP");
         }
       } else {
-        returnval() = String("none");
+        returnval() = std::string("none");
       }
     }
   }
