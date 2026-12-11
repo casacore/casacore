@@ -547,23 +547,6 @@ BOOST_AUTO_TEST_CASE(life_cycle_1) {
   BOOST_CHECK_EQUAL(LifecycleChecker::ctor_count, LifecycleChecker::dtor_count);
 }
 
-// This test-case is no longer valid: deallocation of an array that's
-// allocated with new[] is not supported in Array2.
-/*
-BOOST_AUTO_TEST_CASE( life_cycle_2 )
-{
-  IPosition const shape(2, 2, 3);
-  LifecycleChecker::clear();
-  LifecycleChecker *ptr = new LifecycleChecker[shape.product()];
-  {
-    Array<LifecycleChecker> a;
-    a.takeStorage(shape, ptr, TAKE_OVER);
-    a.resize(IPosition(2, 3, 3), true);
-  }
-  BOOST_CHECK_EQUAL(LifecycleChecker::ctor_count, LifecycleChecker::dtor_count);
-}
-*/
-
 BOOST_AUTO_TEST_CASE(life_cycle_3) {
   IPosition const shape(2, 2, 3);
   LifecycleChecker::clear();
@@ -586,19 +569,6 @@ BOOST_AUTO_TEST_CASE(life_cycle_4) {
   delete[] ptr;
   BOOST_CHECK_EQUAL(LifecycleChecker::ctor_count, LifecycleChecker::dtor_count);
 }
-
-/*
-BOOST_AUTO_TEST_CASE( life_cycle_5 )
-{
-  IPosition const shape(2, 2, 3);
-  LifecycleChecker::clear();
-  LifecycleChecker *ptr = new LifecycleChecker[shape.product()];
-  {
-      Array<LifecycleChecker> a(shape, ptr, TAKE_OVER);
-  }
-  BOOST_CHECK_EQUAL(LifecycleChecker::ctor_count, LifecycleChecker::dtor_count);
-}
-*/
 
 BOOST_AUTO_TEST_CASE(life_cycle_6) {
   IPosition const shape(2, 2, 3);
@@ -709,19 +679,6 @@ BOOST_AUTO_TEST_CASE(life_cycle_12) {
   BOOST_CHECK_EQUAL(LifecycleChecker::ctor_count, LifecycleChecker::dtor_count);
 }
 
-/*
-BOOST_AUTO_TEST_CASE( life_cycle_13 )
-{
-  IPosition const shape(2, 2, 3);
-  LifecycleChecker::clear();
-  {
-    // no longer supported in Array2
-    // Array<LifecycleChecker> a(shape, ArrayInitPolicies::NO_INIT);
-  }
-  BOOST_CHECK(LifecycleChecker::ctor_count == 0);
-  BOOST_CHECK(LifecycleChecker::dtor_count == (size_t)shape.product());
-}*/
-
 BOOST_AUTO_TEST_CASE(life_cycle_14) {
   IPosition const shape(2, 2, 3);
   LifecycleChecker::clear();
@@ -731,20 +688,6 @@ BOOST_AUTO_TEST_CASE(life_cycle_14) {
   BOOST_CHECK_EQUAL(LifecycleChecker::ctor_count, (size_t)shape.product());
   BOOST_CHECK_EQUAL(LifecycleChecker::dtor_count, (size_t)shape.product());
 }
-
-/*
-BOOST_AUTO_TEST_CASE( life_cycle_15 )
-{
-  IPosition const shape(2, 2, 3);
-  {
-    Array<LifecycleChecker> a;
-    LifecycleChecker::clear();
-    // no longer supported in Array2
-    // a.resize(shape, false, ArrayInitPolicies::NO_INIT);
-  }
-  BOOST_CHECK(LifecycleChecker::ctor_count == 0);
-  BOOST_CHECK(LifecycleChecker::dtor_count == (size_t )shape.product());
-}*/
 
 BOOST_AUTO_TEST_CASE(life_cycle_16) {
   IPosition const shape(2, 2, 3);
@@ -830,30 +773,6 @@ BOOST_AUTO_TEST_CASE(array_reference) {
   // Eventually should carry on with all member functions. Still,
   // The test coverage isn't terrible.
 }
-
-/*
-BOOST_AUTO_TEST_CASE( pointer_array )
-{
-  // Tests of the pointer->Array functions
-  std::vector<int> ip(100);
-  IPosition shape(2, 5, 20);
-  Array<int> ai(shape, ip.data(), SHARE); // sharing no longer possible in Array2
-  indgen(ai);
-  for (int i=0; i < 100; i++) {
-    BOOST_CHECK(ip[i] == i);
-  }
-  Array<int> ai2(shape, ip.data(), COPY);
-  BOOST_CHECK(allEQ(ai2, ai));
-  ai2 = 11;
-  BOOST_CHECK(ip[0] == 0 && ip[99] == 99 &&
-        ai(IPosition(2,4,19)) == 99 && allEQ(ai2, 11));
-  Vector<int> vi(IPosition(1, 100), ip.data(), SHARE);
-  Matrix<int> mi(IPosition(2, 10, 10), ip.data(), SHARE);
-  Cube<int> ci(IPosition(3, 4, 5, 5), ip.data(), SHARE);
-  vi(99) = 66;
-  BOOST_CHECK(vi(99) == 66 && mi(9,9) == 66 && ci(3,4,4) == 66 &&
-        ai(IPosition(2,4,19)) == 66);
-}*/
 
 BOOST_AUTO_TEST_CASE(non_degenerate1) {
   // Test the nonDegenerate() function
@@ -961,6 +880,25 @@ BOOST_AUTO_TEST_CASE(assign_empty) {
   zeroArr = Array<int>();
   BOOST_CHECK_EQUAL(zeroArr.shape().size(), 0);
   BOOST_CHECK(zeroArr.shape() == IPosition());
+}
+
+BOOST_AUTO_TEST_CASE(take_noncopy_storage) {
+  Array<std::unique_ptr<int>> up_array(IPosition{2});
+  std::vector<std::unique_ptr<int>> vector(3);
+  const IPosition new_shape{3};
+  BOOST_CHECK_THROW(up_array.takeStorage(new_shape, vector.data(), COPY), std::runtime_error);
+
+  up_array.takeStorage(new_shape, vector.data(), SHARE);
+  BOOST_CHECK(up_array.data() == vector.data());
+}
+
+BOOST_AUTO_TEST_CASE(taking_string_array_storage_wont_move) {
+  Array<std::string> str_array(IPosition{2});
+  std::vector<std::string> vector{"A", "B", "C"};
+  const IPosition new_shape{3};
+  str_array.takeStorage(new_shape, vector.data(), COPY);
+  BOOST_CHECK_EQUAL(str_array(IPosition{0}), "A");
+  BOOST_CHECK_EQUAL(vector[0], "A");
 }
 
 BOOST_AUTO_TEST_SUITE_END()

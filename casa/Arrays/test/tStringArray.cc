@@ -53,4 +53,19 @@ BOOST_AUTO_TEST_CASE(vector_string) {
   BOOST_CHECK_EQUAL(vs(4), "Fudge");
 }
 
+BOOST_AUTO_TEST_CASE(copy_string_storage) {
+  static const std::string source[] = {"first", "second"};
+  const IPosition shape(1, 2);
+  Vector<std::string> values(shape, source);
+  BOOST_CHECK_EQUAL(values[0], "first");
+  BOOST_CHECK_EQUAL(values[1], "second");
+
+  std::string replacement[] = {"third", "fourth"};
+  values.takeStorage(shape, replacement, COPY);
+  BOOST_CHECK_EQUAL(values[0], "third");
+  BOOST_CHECK_EQUAL(values[1], "fourth");
+  BOOST_CHECK_EQUAL(replacement[0], "third");
+  BOOST_CHECK_EQUAL(replacement[1], "fourth");
+}
+
 BOOST_AUTO_TEST_SUITE_END()
