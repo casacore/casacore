@@ -892,4 +892,13 @@ BOOST_AUTO_TEST_CASE(take_noncopy_storage) {
   BOOST_CHECK(up_array.data() == vector.data());
 }
 
+BOOST_AUTO_TEST_CASE(taking_string_array_storage_wont_move) {
+  Array<std::string> str_array(IPosition{2});
+  std::vector<std::string> vector{"A", "B", "C"};
+  const IPosition new_shape{3};
+  str_array.takeStorage(new_shape, vector.data(), COPY);
+  BOOST_CHECK_EQUAL(str_array(IPosition{0}), "A");
+  BOOST_CHECK_EQUAL(vector[0], "A");
+}
+
 BOOST_AUTO_TEST_SUITE_END()
