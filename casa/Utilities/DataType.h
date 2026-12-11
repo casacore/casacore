@@ -29,6 +29,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/BasicSL/Complex.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/iosfwd.h>
 
