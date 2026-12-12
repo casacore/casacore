@@ -31,6 +31,7 @@
 #include <algorithm>
 #include <iterator>
 #include <iomanip>
+#include <sstream>
 
 namespace casacore {
 
@@ -106,7 +107,7 @@ unsigned int StatsHistogram<AccumType>::getIndex(AccumType value) const {
       maxIdx = testIdx - 1;
     }
   }
-  ostringstream os;
+  std::ostringstream os;
   os << std::setprecision(20) << "Logic Error: Unable to locate bin "
      << "containing value " << value << endl;
   os << "Histogram spec " << *this << endl;
