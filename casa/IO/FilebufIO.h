@@ -29,9 +29,9 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/ByteIO.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -140,7 +140,7 @@ class FilebufIO : public ByteIO {
   bool isSeekable() const override;
 
   // Get the file name of the file attached.
-  String fileName() const override;
+  std::string fileName() const override;
 
   // Get the buffer size.
   unsigned int bufferSize() const { return itsBuffer.size(); }

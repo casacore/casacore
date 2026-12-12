@@ -55,7 +55,6 @@
 #include <casacore/casa/Arrays/VectorIter.h>
 
 #include <casacore/casa/Utilities/GenSort.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/Fallible.h>
 
@@ -67,6 +66,8 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/scimath/Mathematics/MatrixMathLA.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -690,11 +691,11 @@ int MultiTermLatticeCleaner<T>::setupBlobs() {
       LatticeFFT::cfft2d(*vecScalesFT_p[scale], true);
       if (0)  //(adbg)
       {
-        String llab("blob_" + String::toString((int)scaleSizes_p(scale)) + ".im");
+        std::string llab("blob_" + std::to_string((int)scaleSizes_p(scale)) + ".im");
         gip = IPosition(4, nx_p, ny_p, 1, 1);
         TempLattice<float> store(gip, memoryMB_p);
         store.copyData(LatticeExpr<float>(real(*vecScalesFT_p[scale])));
-        String fllab("blobft_" + String::toString((int)scaleSizes_p(scale)) + ".im");
+        std::string fllab("blobft_" + std::to_string((int)scaleSizes_p(scale)) + ".im");
       }
     }
     donePSP_p = true;

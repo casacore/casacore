@@ -26,6 +26,8 @@
 #include <casacore/lattices/Lattices/LatticeLocker.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LatticeLocker::LatticeLocker(LatticeBase& lattice, FileLocker::LockType type,
@@ -36,7 +38,7 @@ LatticeLocker::LatticeLocker(LatticeBase& lattice, FileLocker::LockType type,
   }
   itsHadReadLock = itsLatticePtr->hasLock(FileLocker::Read);
   if (!itsLatticePtr->lock(type, nattempts)) {
-    String str = "write";
+    std::string str = "write";
     if (type == FileLocker::Read) {
       str = "read";
     }

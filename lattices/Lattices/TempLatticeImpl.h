@@ -32,6 +32,7 @@
 #include <casacore/lattices/Lattices/TiledShape.h>
 #include <casacore/tables/Tables/Table.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -247,7 +248,7 @@ class TempLatticeImpl {
 
   mutable Table itsTable;
   mutable std::shared_ptr<Lattice<T>> itsLatticePtr;
-  String itsTableName;
+  std::string itsTableName;
   mutable bool itsIsClosed;
 };
 

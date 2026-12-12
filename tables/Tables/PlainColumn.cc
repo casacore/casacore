@@ -34,6 +34,8 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 PlainColumn::PlainColumn(const BaseColumnDesc* cdp, ColumnSet* csp)
@@ -109,20 +111,20 @@ void PlainColumn::getFile(AipsIO& ios, const ColumnSet& colset, const TableAttr&
   getFileDerived(ios, colset);
 }
 
-void PlainColumn::checkValueLength(const String* value) const {
+void PlainColumn::checkValueLength(const std::string* value) const {
   unsigned int maxlen = colDescPtr_p->maxLength();
   if (maxlen > 0 && value->length() > maxlen) {
     throw(TableError("ScalarColumn::put: string value '" + *value + "' exceeds maximum length"));
   }
 }
-void PlainColumn::checkValueLength(const Array<String>* value) const {
+void PlainColumn::checkValueLength(const Array<std::string>* value) const {
   unsigned int maxlen = colDescPtr_p->maxLength();
   if (maxlen == 0) {
     return;
   }
-  ReadOnlyArrayIterator<String> iter(*value, 1);
+  ReadOnlyArrayIterator<std::string> iter(*value, 1);
   while (!iter.pastEnd()) {
-    Vector<String> vec(iter.array());
+    Vector<std::string> vec(iter.array());
     for (size_t i = 0; i < vec.nelements(); i++) {
       if (vec(i).length() > maxlen) {
         throw(TableError("Scalar/ArrayColumn::put: string value '" + vec(i) +

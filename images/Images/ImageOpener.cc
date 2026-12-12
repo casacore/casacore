@@ -46,6 +46,8 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Regex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Initialize registry.
@@ -55,7 +57,7 @@ void ImageOpener::registerOpenImageFunction(ImageTypes type, OpenImageFunction* 
   theirOpenFuncMap[type] = func;
 }
 
-ImageOpener::ImageTypes ImageOpener::imageType(const String& name) {
+ImageOpener::ImageTypes ImageOpener::imageType(const std::string& name) {
   File file(name);
   if (file.isDirectory()) {
     if (File(name + "/imageconcat.json").isRegular()) {
@@ -82,7 +84,7 @@ ImageOpener::ImageTypes ImageOpener::imageType(const String& name) {
     }
   } else if (file.isRegular()) {
     // Find file type.
-    String base = file.path().baseName();
+    std::string base = file.path().baseName();
     int i;
     for (i = base.length() - 1; i > 0; i--) {
       if (base[i] == '.') {
@@ -90,7 +92,7 @@ ImageOpener::ImageTypes ImageOpener::imageType(const String& name) {
       }
     }
     if (i > 0 && base.substr(i + 1) == "image") {
-      String descName = std::string(file.path().dirName()) + '/' + base.substr(0, i) + ".descr";
+      std::string descName = file.path().dirName() + '/' + base.substr(0, i) + ".descr";
       if (File(descName).isRegular()) {
         return GIPSY;
       }
@@ -99,7 +101,7 @@ ImageOpener::ImageTypes ImageOpener::imageType(const String& name) {
     char buf[2880];
     int nread = fio.read(2880, buf, false);
     if (nread == 2880) {
-      String str(buf, 80);
+      std::string str(buf, 80);
       if (RegexMatches(str, Regex("^SIMPLE *= *T.*"))) {
         return FITS;
       }
@@ -111,9 +113,9 @@ ImageOpener::ImageTypes ImageOpener::imageType(const String& name) {
   return UNKNOWN;
 }
 
-LatticeBase* ImageOpener::openPagedImage(const String& fileName, const MaskSpecifier& spec) {
+LatticeBase* ImageOpener::openPagedImage(const std::string& fileName, const MaskSpecifier& spec) {
   Table table(fileName);
-  String type = table.tableInfo().type();
+  std::string type = table.tableInfo().type();
   if (type != TableInfo::type(TableInfo::PAGEDIMAGE)) {
     return nullptr;
   }
@@ -121,7 +123,7 @@ LatticeBase* ImageOpener::openPagedImage(const String& fileName, const MaskSpeci
     return nullptr;
   }
   DataType dtype = TpOther;
-  String colName;
+  std::string colName;
   ColumnDesc cdesc = table.tableDesc()[0];
   if (cdesc.isArray()) {
     dtype = cdesc.dataType();
@@ -141,7 +143,7 @@ LatticeBase* ImageOpener::openPagedImage(const String& fileName, const MaskSpeci
   }
 }
 
-LatticeBase* ImageOpener::openHDF5Image(const String& fileName, const MaskSpecifier& spec) {
+LatticeBase* ImageOpener::openHDF5Image(const std::string& fileName, const MaskSpecifier& spec) {
   if (!HDF5File::isHDF5(fileName)) {
     return nullptr;
   }
@@ -164,11 +166,11 @@ LatticeBase* ImageOpener::openHDF5Image(const String& fileName, const MaskSpecif
   }
 }
 
-LatticeBase* ImageOpener::openImageConcat(const String& fileName) {
+LatticeBase* ImageOpener::openImageConcat(const std::string& fileName) {
   // Note that combined with ImageConcat constructor this is the
   // opposite of ImageConcat::save.
   JsonKVMap jmap = JsonParser::parseFile(fileName + "/imageconcat.json");
-  String dtype = jmap.get("DataType").getString();
+  std::string dtype = jmap.get("DataType").getString();
   ToLowerCaseInPlace(dtype);
   LatticeBase* img = nullptr;
   if (dtype == "float") {
@@ -183,21 +185,21 @@ LatticeBase* ImageOpener::openImageConcat(const String& fileName) {
   return img;
 }
 
-LatticeBase* ImageOpener::openImageExpr(const String& fileName) {
+LatticeBase* ImageOpener::openImageExpr(const std::string& fileName) {
   // This is the opposite of ImageExpr::save.
   JsonKVMap jmap = JsonParser::parseFile(fileName + "/imageexpr.json");
-  String expr = jmap.get("ImageExpr").getString();
+  std::string expr = jmap.get("ImageExpr").getString();
   LatticeBase* img = openExpr(expr, Block<LatticeExprNode>(), fileName, jmap);
   return img;
 }
 
-LatticeBase* ImageOpener::openExpr(const String& expr, const Block<LatticeExprNode>& nodes,
-                                   const String& fileName) {
+LatticeBase* ImageOpener::openExpr(const std::string& expr, const Block<LatticeExprNode>& nodes,
+                                   const std::string& fileName) {
   return openExpr(expr, nodes, fileName, JsonKVMap());
 }
 
-LatticeBase* ImageOpener::openExpr(const String& expr, const Block<LatticeExprNode>& nodes,
-                                   const String& fileName, const JsonKVMap& jmap) {
+LatticeBase* ImageOpener::openExpr(const std::string& expr, const Block<LatticeExprNode>& nodes,
+                                   const std::string& fileName, const JsonKVMap& jmap) {
   LatticeBase* lattice = nullptr;
   Block<const ImageRegion*> regions;
   LatticeExprNode node = ImageExprParse::command(expr, nodes, regions);
@@ -220,7 +222,7 @@ LatticeBase* ImageOpener::openExpr(const String& expr, const Block<LatticeExprNo
   return lattice;
 }
 
-LatticeBase* ImageOpener::openImage(const String& fileName, const MaskSpecifier& spec) {
+LatticeBase* ImageOpener::openImage(const std::string& fileName, const MaskSpecifier& spec) {
   if (fileName.empty()) {
     return nullptr;
   }

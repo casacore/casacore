@@ -32,6 +32,8 @@
 #include <casacore/tables/DataMan/VirtArrCol.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // # Forward Declarations
 class DummyVirtualEngine;
 namespace casacore {
@@ -280,7 +282,7 @@ class DummyVirtualEngine : public VirtualColumnEngine {
 
   // Return the type name of the engine.
   // (i.e. its class name DummyVirtualEngine).
-  String dataManagerType() const;
+  std::string dataManagerType() const;
 
   // Register the class name and the static makeObject "constructor".
   // This will make the engine known to the table system.
@@ -298,11 +300,12 @@ class DummyVirtualEngine : public VirtualColumnEngine {
   // # Usually you do not need to implement them.
 
   // Create the column object for the scalar column in this engine.
-  DataManagerColumn* makeScalarColumn(const String& columnName, int dataType, const String&);
+  DataManagerColumn* makeScalarColumn(const std::string& columnName, int dataType,
+                                      const std::string&);
 
   // Create the column object for the indirect array column in this engine.
-  DataManagerColumn* makeIndArrColumn(const String& columnName, int dataType,
-                                      const String& dataTypeId);
+  DataManagerColumn* makeIndArrColumn(const std::string& columnName, int dataType,
+                                      const std::string& dataTypeId);
 
   // Flush the engine.
   // It will write a few things into the AipsIO object.
@@ -334,7 +337,7 @@ class DummyVirtualEngine : public VirtualColumnEngine {
   // If the engine is commonly used, its registration can be added
   // into the registerAllCtor function in DataManReg.cc.
   // This function gets automatically invoked by the table system.
-  static DataManager* makeObject(const String& dataManagerName, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerName, const Record& spec);
 };
 
 #endif

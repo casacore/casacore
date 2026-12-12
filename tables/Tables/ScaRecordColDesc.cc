@@ -29,19 +29,21 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-ScalarRecordColumnDesc::ScalarRecordColumnDesc(const String& name)
+ScalarRecordColumnDesc::ScalarRecordColumnDesc(const std::string& name)
     : BaseColumnDesc(name, "", "", "", TpRecord, "TableRecord", 0, 0, IPosition(), true, false,
                      false) {}
 
-ScalarRecordColumnDesc::ScalarRecordColumnDesc(const String& name, const String& comment)
+ScalarRecordColumnDesc::ScalarRecordColumnDesc(const std::string& name, const std::string& comment)
     : BaseColumnDesc(name, comment, "", "", TpRecord, "TableRecord", 0, 0, IPosition(), true, false,
                      false) {}
 
-ScalarRecordColumnDesc::ScalarRecordColumnDesc(const String& name, const String& comment,
-                                               const String& dataManName,
-                                               const String& dataManGroup)
+ScalarRecordColumnDesc::ScalarRecordColumnDesc(const std::string& name, const std::string& comment,
+                                               const std::string& dataManName,
+                                               const std::string& dataManGroup)
     : BaseColumnDesc(name, comment, dataManName, dataManGroup, TpRecord, "TableRecord", 0, 0,
                      IPosition(), true, false, false) {}
 
@@ -49,7 +51,7 @@ ScalarRecordColumnDesc::ScalarRecordColumnDesc(const ScalarRecordColumnDesc& tha
     : BaseColumnDesc(that) {}
 
 // Make a new object.
-BaseColumnDesc* ScalarRecordColumnDesc::makeDesc(const String&) {
+BaseColumnDesc* ScalarRecordColumnDesc::makeDesc(const std::string&) {
   return new ScalarRecordColumnDesc("");
 }
 
@@ -64,7 +66,7 @@ ScalarRecordColumnDesc& ScalarRecordColumnDesc::operator=(const ScalarRecordColu
 BaseColumnDesc* ScalarRecordColumnDesc::clone() const { return new ScalarRecordColumnDesc(*this); }
 
 // Return the class name.
-String ScalarRecordColumnDesc::className() const { return "ScalarRecordColumnDesc"; }
+std::string ScalarRecordColumnDesc::className() const { return "ScalarRecordColumnDesc"; }
 
 // Put the object.
 // The data is read by the ctor taking AipsIO.

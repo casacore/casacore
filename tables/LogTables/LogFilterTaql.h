@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Logging/LogFilterInterface.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -87,7 +89,7 @@ class LogFilterTaql : public LogFilterInterface {
   // The field names that can be used in the expression are:
   // TIME, PRIORITY, MESSAGE, LOCATION, OBJECT_ID.
   // All fields are strings, expect for TIME which is a double (MJD in sec.).
-  explicit LogFilterTaql(const String& expr);
+  explicit LogFilterTaql(const std::string& expr);
 
   // Copy <src>other</src> to <src>this</src>.
   // <group>

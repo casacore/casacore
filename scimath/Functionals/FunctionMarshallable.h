@@ -31,6 +31,8 @@
 #include <casacore/scimath/Functionals/FunctionFactoryErrors.h>
 #include <casacore/scimath/Functionals/SerialHelper.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -83,7 +85,7 @@ class FunctionMarshallable {
  public:
   // create a FunctionMarshallable.  <em>functype</em> is the name that
   // store() will load into the Record's <tt>functype</tt> field.
-  FunctionMarshallable(const String& functype) : ftype(functype) {}
+  FunctionMarshallable(const std::string& functype) : ftype(functype) {}
   FunctionMarshallable(const FunctionMarshallable& other) : ftype() { ftype = other.ftype; }
   virtual ~FunctionMarshallable() {}
 
@@ -100,7 +102,7 @@ class FunctionMarshallable {
 
   // return the name representing the Function type that will be placed
   // in the <tt>functype</tt> field of Record passed to store().
-  const String& getFuncType() const { return ftype; }
+  const std::string& getFuncType() const { return ftype; }
 
   // load functype field into the given Record
   void loadFuncType(Record& gr) const { gr.define(SerialHelper::FUNCTYPE.c_str(), ftype.c_str()); }
@@ -108,7 +110,7 @@ class FunctionMarshallable {
  private:
   FunctionMarshallable() : ftype() {}
 
-  String ftype;
+  std::string ftype;
 };
 
 }  // namespace casacore

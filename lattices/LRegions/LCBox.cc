@@ -32,6 +32,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCBox::LCBox() {}
@@ -149,11 +151,11 @@ LCRegion* LCBox::doTranslate(const Vector<float>& translateVector,
   return new LCBox(blc, trc, newLatticeShape);
 }
 
-String LCBox::className() { return "LCBox"; }
+std::string LCBox::className() { return "LCBox"; }
 
-String LCBox::type() const { return className(); }
+std::string LCBox::type() const { return className(); }
 
-TableRecord LCBox::toRecord(const String&) const {
+TableRecord LCBox::toRecord(const std::string&) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   // Write 1-relative.
@@ -164,7 +166,7 @@ TableRecord LCBox::toRecord(const String&) const {
   return rec;
 }
 
-LCBox* LCBox::fromRecord(const TableRecord& rec, const String&) {
+LCBox* LCBox::fromRecord(const TableRecord& rec, const std::string&) {
   // If 1-relative, subtract 1 from blc and trc.
   bool oneRel = rec.asBool("oneRel");
   float off = (oneRel ? 1 : 0);

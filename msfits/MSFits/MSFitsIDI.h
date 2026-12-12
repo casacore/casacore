@@ -28,10 +28,11 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/fits/FITS/fits.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/Arrays/Vector.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -74,11 +75,11 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 class MSFitsIDI {
  public:
   // Construct from a tape device name and MS output file name
-  MSFitsIDI(const Path& tapeDevice, const String& msOut, const bool& overWrite,
+  MSFitsIDI(const Path& tapeDevice, const std::string& msOut, const bool& overWrite,
             const int& obsType = 0);
 
   // Construct from an input file name and an MS output file name
-  MSFitsIDI(const String& inFile, const String& msOut, const bool& overWrite,
+  MSFitsIDI(const std::string& inFile, const std::string& msOut, const bool& overWrite,
             const int& obsType = 0);
 
   // Destructor
@@ -92,19 +93,19 @@ class MSFitsIDI {
 
  protected:
   // Initialization (called by all constructors)
-  void init(const String& dataSource, const FITS::FitsDevice& deviceType, const String& msOut,
-            const bool& overWrite, const int& obsType);
+  void init(const std::string& dataSource, const FITS::FitsDevice& deviceType,
+            const std::string& msOut, const bool& overWrite, const int& obsType);
 
   // Read and process a FITS-IDI file
   void readFITSFile(bool& atEnd);
 
  private:
   // Data source and device type
-  String itsDataSource;
+  std::string itsDataSource;
   FITS::FitsDevice itsDeviceType;
 
   // MS, status and write options
-  String itsMSOut;
+  std::string itsMSOut;
   bool itsMSExists;
   int itsObsType;  // 0=standard, 1=fastmosaic, requiring small tiles in the measurement set
 

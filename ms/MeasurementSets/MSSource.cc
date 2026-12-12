@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSSource.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -36,11 +35,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSSource::MSSource() : hasBeenDestroyed_p(true) {}
 
-MSSource::MSSource(const String &tableName, TableOption option)
+MSSource::MSSource(const std::string &tableName, TableOption option)
     : MSTable<MSSourceEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -49,7 +50,8 @@ MSSource::MSSource(const String &tableName, TableOption option)
                   "table is not a valid MSSource"));
 }
 
-MSSource::MSSource(const String &tableName, const String &tableDescName, TableOption option)
+MSSource::MSSource(const std::string &tableName, const std::string &tableDescName,
+                   TableOption option)
     : MSTable<MSSourceEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -176,8 +178,8 @@ MSTableMaps MSSource::initMaps() {
   return maps;
 }
 
-MSSource MSSource::referenceCopy(const String &newTableName,
-                                 const Block<String> &writableColumns) const {
+MSSource MSSource::referenceCopy(const std::string &newTableName,
+                                 const Block<std::string> &writableColumns) const {
   return MSSource(MSTable<MSSourceEnums>::referenceCopy(newTableName, writableColumns));
 }
 

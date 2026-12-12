@@ -36,6 +36,8 @@
 #include <casacore/images/Images/ImageInfo.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -137,7 +139,7 @@ class ImageSummary {
   IPosition tileShape() const;
 
   // Retrieve axis names in pixel or world axis order.
-  Vector<String> axisNames(bool pixelOrder = true) const;
+  Vector<std::string> axisNames(bool pixelOrder = true) const;
 
   // Retrieve reference pixels (0 or 1 rel)
   Vector<double> referencePixels(bool oneRel = true) const;
@@ -149,46 +151,46 @@ class ImageSummary {
   Vector<double> axisIncrements(bool pixelOrder = true) const;
 
   // Retrieve axis units in pixel or world axis order.
-  Vector<String> axisUnits(bool pixelOrder = true) const;
+  Vector<std::string> axisUnits(bool pixelOrder = true) const;
 
   // Retrieve image units
   Unit units() const;
 
   // Retrieve image name.  Any prepended path is stripped off.
-  String name() const;
+  std::string name() const;
 
   // Retrieve observer name
-  String observer() const;
+  std::string observer() const;
 
   // Return epoch of observation as MEpoch or formatted string
-  String obsDate(MEpoch& date) const;
+  std::string obsDate(MEpoch& date) const;
 
   // Return telescope
-  String telescope() const;
+  std::string telescope() const;
 
   // Return rest frequency.  Returns false if none.
-  bool restFrequency(String& restFreqString, Quantum<double>& restFreq) const;
+  bool restFrequency(std::string& restFreqString, Quantum<double>& restFreq) const;
 
   // Return frequency system.  Returns false if none.
-  bool frequencySystem(String& freqTypeString, MFrequency::Types& freqType) const;
+  bool frequencySystem(std::string& freqTypeString, MFrequency::Types& freqType) const;
 
   // Return direction system.  Returns false if none.
-  bool directionSystem(String& dirTypeString, MDirection::Types& dirType) const;
+  bool directionSystem(std::string& dirTypeString, MDirection::Types& dirType) const;
 
   // Retrieve whether image has mask or not
   bool hasAMask() const;
 
   // Retrieve mask names
-  Vector<String> maskNames() const;
+  Vector<std::string> maskNames() const;
 
   // Retrieve region names
-  Vector<String> regionNames() const;
+  Vector<std::string> regionNames() const;
 
   // Retrieve default mask name.  Empty if none
-  String defaultMaskName() const;
+  std::string defaultMaskName() const;
 
   // Retrieve image type
-  String imageType() const;
+  std::string imageType() const;
 
   // List all header information.  By default, the reference
   // values and pixel increments are converted to a "nice" unit before
@@ -196,8 +198,8 @@ class ImageSummary {
   // For spectral axes, both frequency and velocity information is listed. You
   // can specify what velocity definition you want with <src>velocityType</src>
   // If postLocally is true, the formatted strings are returned in the return value
-  Vector<String> list(LogIO& os, const MDoppler::Types velocityType = MDoppler::RADIO,
-                      bool postLocally = false, const bool verbose = false);
+  Vector<std::string> list(LogIO& os, const MDoppler::Types velocityType = MDoppler::RADIO,
+                           bool postLocally = false, const bool verbose = false);
 
   // Set a new image
   bool setNewImage(const ImageInterface<T>& image);
@@ -208,8 +210,8 @@ class ImageSummary {
   ImageInfo imageInfo_p;
   const ImageInterface<T>* pImage_p;
 
-  String makeMasksString() const;
-  String makeRegionsString() const;
+  std::string makeMasksString() const;
+  std::string makeRegionsString() const;
 };
 
 }  // namespace casacore

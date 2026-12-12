@@ -43,12 +43,13 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/LinearSearch.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/measures/Measures/Stokes.h>
 
 #include <casacore/casa/iomanip.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -76,23 +77,23 @@ WCBox::WCBox(const Vector<Quantum<double>>& blc, const Vector<Quantum<double>>& 
   AlwaysAssert(itsCSys.nWorldAxes() > 0, AipsError);
   AlwaysAssert(itsCSys.nPixelAxes() > 0, AipsError);
   //
-  String msg;
+  std::string msg;
   if (itsBlc.nelements() != itsTrc.nelements()) {
-    msg = String("WCBox - you gave more values for the blc than the trc");
+    msg = "WCBox - you gave more values for the blc than the trc";
     throw(AipsError(msg));
   }
   if (itsAbsRel.nelements() != 0 && itsAbsRel.nelements() != itsBlc.nelements()) {
-    msg = String("WCBox - you must specify as many values for absRel as blc/trc");
+    msg = "WCBox - you must specify as many values for absRel as blc/trc";
     throw(AipsError(msg));
   }
   if (itsBlc.nelements() > itsCSys.nPixelAxes()) {
-    msg = String("WCBox - you gave more values for the blc than ") +
-          String("there are axes in the CoordinateSystem");
+    msg = std::string("WCBox - you gave more values for the blc than ") +
+          "there are axes in the CoordinateSystem";
     throw(AipsError(msg));
   }
   if (itsTrc.nelements() > itsCSys.nPixelAxes()) {
-    msg = String("WCBox - you gave more values for the trc than ") +
-          String("there are axes in the CoordinateSystem");
+    msg = std::string("WCBox - you gave more values for the trc than ") +
+          "there are axes in the CoordinateSystem";
     throw(AipsError(msg));
   }
 
@@ -139,22 +140,22 @@ WCBox::WCBox(const Vector<Quantum<double>>& blc, const Vector<Quantum<double>>& 
   AlwaysAssert(itsCSys.nWorldAxes() > 0, AipsError);
   AlwaysAssert(itsCSys.nPixelAxes() > 0, AipsError);
   //
-  String msg;
+  std::string msg;
   if (itsBlc.nelements() != itsTrc.nelements()) {
-    msg = String("WCBox - you must specify as many blc as trc values");
+    msg = "WCBox - you must specify as many blc as trc values";
     throw(AipsError(msg));
   }
   if (itsBlc.nelements() != itsPixelAxes.nelements()) {
-    msg = String("WCBox - you must specify as many blc/trc values as pixel axes");
+    msg = "WCBox - you must specify as many blc/trc values as pixel axes";
     throw(AipsError(msg));
   }
   if (itsAbsRel.nelements() != 0 && itsAbsRel.nelements() != itsBlc.nelements()) {
-    msg = String("WCBox - you must specify as many values for absRel as blc/trc");
+    msg = "WCBox - you must specify as many values for absRel as blc/trc";
     throw(AipsError(msg));
   }
   if (itsPixelAxes.nelements() > itsCSys.nPixelAxes()) {
-    msg = String("WCBox - you gave more pixel axes than ") +
-          String("there are axes in the CoordinateSystem");
+    msg = std::string("WCBox - you gave more pixel axes than ") +
+          "there are axes in the CoordinateSystem";
     throw(AipsError(msg));
   }
 
@@ -188,7 +189,7 @@ WCBox::WCBox(const LCRegion& region, const CoordinateSystem& cSys)
     : itsCSys(cSys), itsNull(false) {
   AlwaysAssert(itsCSys.nWorldAxes() > 0, AipsError);
   AlwaysAssert(itsCSys.nPixelAxes() > 0, AipsError);
-  String msg;
+  std::string msg;
 
   // Get bounding box
 
@@ -196,8 +197,8 @@ WCBox::WCBox(const LCRegion& region, const CoordinateSystem& cSys)
   IPosition start = boundingBox.start();
   IPosition end = boundingBox.end();
   if (start.nelements() != itsCSys.nPixelAxes() || end.nelements() != itsCSys.nPixelAxes()) {
-    msg = String("WCBox - the dimensions of the LCRegion bounding box must ") +
-          String("be the same as the number of pixel axes in the CoordinateSystem");
+    msg = std::string("WCBox - the dimensions of the LCRegion bounding box must ") +
+          "be the same as the number of pixel axes in the CoordinateSystem";
     throw(AipsError(msg));
   }
   unitInit();
@@ -347,7 +348,7 @@ WCBox WCBox::splitBox(const IPosition& axes) const {
   return WCBox(blc, trc, pixelAxes, itsCSys, absRel);
 }
 
-TableRecord WCBox::toRecord(const String&) const
+TableRecord WCBox::toRecord(const std::string&) const
 //
 // Don't bother "itsNull" as if its null, an exception will
 // be generated anyway when trying to reconstruct from
@@ -372,7 +373,7 @@ TableRecord WCBox::toRecord(const String&) const
   if (nAxes > 0) pixelAxes = (itsPixelAxes + 1).asVector();
   rec.define("pixelAxes", pixelAxes);
   //
-  String error;
+  std::string error;
   TableRecord recBlc, recTrc, recT;
   Quantum<double> tmpQ;
   double tmpD;
@@ -415,7 +416,7 @@ TableRecord WCBox::toRecord(const String&) const
   return rec;
 }
 
-WCBox* WCBox::fromRecord(const TableRecord& rec, const String&) {
+WCBox* WCBox::fromRecord(const TableRecord& rec, const std::string&) {
   // Get coordinate system
 
   CoordinateSystem* pCSys = CoordinateSystem::restore(rec, "coordinates");
@@ -446,7 +447,7 @@ WCBox* WCBox::fromRecord(const TableRecord& rec, const String&) {
 
   // Get the blc and trc quantity vectors
 
-  String error;
+  std::string error;
   Vector<Quantum<double>> blc, trc;
   double tmpD;
   QuantumHolder h;
@@ -531,9 +532,9 @@ LCRegion* WCBox::doToLCRegion(const CoordinateSystem& cSys, const IPosition& lat
   // World coordinate vectors
 
   Vector<double> wBlc(cSysTmp.referenceValue().copy());
-  Vector<String> blcUnits(cSysTmp.worldAxisUnits().copy());
+  Vector<std::string> blcUnits(cSysTmp.worldAxisUnits().copy());
   Vector<double> wTrc(cSysTmp.referenceValue().copy());
-  Vector<String> trcUnits(cSysTmp.worldAxisUnits().copy());
+  Vector<std::string> trcUnits(cSysTmp.worldAxisUnits().copy());
 
   // Reorder world coordinates for output CS and set units.
   // "funny" values and units (default, pix, frac) are handled later and are
@@ -610,9 +611,9 @@ LCRegion* WCBox::doToLCRegion(const CoordinateSystem& cSys, const IPosition& lat
   return new LCBox(outBlc, outTrc, outShape);
 }
 
-String WCBox::className() { return "WCBox"; }
+std::string WCBox::className() { return "WCBox"; }
 
-String WCBox::type() const { return className(); }
+std::string WCBox::type() const { return className(); }
 
 // Private functions
 
@@ -628,7 +629,7 @@ void WCBox::checkUnits(const IPosition& pixelAxes, const Vector<Quantum<double>>
     throw(AipsError("WCBox::checkUnits - internal error"));
   }
   //
-  Vector<String> units = cSys.worldAxisUnits();
+  Vector<std::string> units = cSys.worldAxisUnits();
   Quantum<double> tmp;
 
   // Check units
@@ -640,9 +641,9 @@ void WCBox::checkUnits(const IPosition& pixelAxes, const Vector<Quantum<double>>
       if (tmp.getUnit() != "pix" && tmp.getUnit() != "default" && tmp.getUnit() != "def" &&
           tmp.getUnit() != "frac") {
         if (tmp.getFullUnit() != Unit(units(worldAxis))) {
-          String msg = String("WCBox::checkUnits - units of box blc (") + tmp.getUnit() +
-                       String(") inconsistent with units of Coordinate System (") +
-                       units(worldAxis) + String(")");
+          std::string msg = "WCBox::checkUnits - units of box blc (" + tmp.getUnit() +
+                            ") inconsistent with units of Coordinate System (" + units(worldAxis) +
+                            ")";
           throw(AipsError(msg));
         }
       }

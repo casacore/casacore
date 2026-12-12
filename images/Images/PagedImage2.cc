@@ -30,9 +30,11 @@
 #include <casacore/tables/Tables/ColumnDesc.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-DataType imagePixelType(const String& fileName) {
+DataType imagePixelType(const std::string& fileName) {
   DataType retval = TpOther;
   if (Table::isReadable(fileName)) {
     try {

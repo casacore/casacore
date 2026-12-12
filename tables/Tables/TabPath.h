@@ -28,8 +28,9 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/Block.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -62,20 +63,20 @@ class TabPath {
   TabPath();
 
   // Create a table file search path with given path name.
-  TabPath(const String&);
+  TabPath(const std::string&);
 
   // Remove a table file search path.
   ~TabPath();
 
   // Find a file in one of the directories.
-  bool found(const String&, String&) const;
+  bool found(const std::string&, std::string&) const;
 
   // Get the directory name.
-  const String& dir(unsigned int dirnr) const;
+  const std::string& dir(unsigned int dirnr) const;
 
  private:
-  Block<String> tabDir_p;  // file directories
-  unsigned int nrDir_p;    // # directories
+  Block<std::string> tabDir_p;  // file directories
+  unsigned int nrDir_p;         // # directories
 };
 
 }  // namespace casacore

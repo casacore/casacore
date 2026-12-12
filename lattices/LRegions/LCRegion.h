@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/Slicer.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -108,15 +110,15 @@ class LCRegion : public Lattice<bool> {
 
   // Handle renaming the region by renaming possible tables.
   // The default implementation does nothing.
-  virtual void handleRename(const String& newName, bool overwrite);
+  virtual void handleRename(const std::string& newName, bool overwrite);
 
   // Region type.  Returns className() of derived class.
-  virtual String type() const = 0;
+  virtual std::string type() const = 0;
 
   // Get or set the comment.
   // <group>
-  const String& comment() const;
-  void setComment(const String& comment);
+  const std::string& comment() const;
+  void setComment(const std::string& comment);
   // </group>
 
   // Does the region have a mask?
@@ -150,10 +152,10 @@ class LCRegion : public Lattice<bool> {
   // The record can be used to make the object persistent.
   // The <src>tableName</src> argument can be used by derived
   // classes (e.g. LCPagedMask) to put very large objects.
-  virtual TableRecord toRecord(const String& tableName) const = 0;
+  virtual TableRecord toRecord(const std::string& tableName) const = 0;
 
   // Convert correct object from a record.
-  static LCRegion* fromRecord(const TableRecord&, const String& tableName);
+  static LCRegion* fromRecord(const TableRecord&, const std::string& tableName);
 
   // Return the dimensionality of the region.
   virtual unsigned int ndim() const;
@@ -199,12 +201,12 @@ class LCRegion : public Lattice<bool> {
                                 const IPosition& newLatticeShape) const = 0;
 
   // Define the type and class name in the record.
-  void defineRecordFields(RecordInterface& record, const String& className) const;
+  void defineRecordFields(RecordInterface& record, const std::string& className) const;
 
  private:
   IPosition itsShape;
   Slicer itsBoundingBox;
-  String itsComment;
+  std::string itsComment;
 };
 
 inline const Slicer& LCRegion::boundingBox() const { return itsBoundingBox; }
@@ -215,8 +217,8 @@ inline LCRegion* LCRegion::translate(const IPosition& translateVector) const {
 inline LCRegion* LCRegion::translate(const Vector<float>& translateVector) const {
   return translate(translateVector, itsShape);
 }
-inline const String& LCRegion::comment() const { return itsComment; }
-inline void LCRegion::setComment(const String& comment) { itsComment = comment; }
+inline const std::string& LCRegion::comment() const { return itsComment; }
+inline void LCRegion::setComment(const std::string& comment) { itsComment = comment; }
 
 }  // namespace casacore
 

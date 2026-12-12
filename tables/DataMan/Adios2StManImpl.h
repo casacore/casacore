@@ -30,6 +30,7 @@
 #define ADIOS2STMANIMPL_H
 
 #include <adios2.h>
+#include <string>
 
 #include "Adios2StMan.h"
 
@@ -50,30 +51,30 @@ class Adios2StMan::impl {
   void checkMPI() const;
 #endif
   DataManager *clone() const;
-  String dataManagerType() const;
-  String dataManagerName() const;
-  void setDataManagerName(const String &aName);
+  std::string dataManagerType() const;
+  std::string dataManagerName() const;
+  void setDataManagerName(const std::string &aName);
   void create64(rownr_t aNrRows);
   rownr_t open64(rownr_t aRowNr, AipsIO &ios);
   rownr_t resync64(rownr_t aRowNr);
   bool flush(AipsIO &ios, bool doFsync);
-  DataManagerColumn *makeColumnCommon(const String &aName, int aDataType,
-                                      const String &aDataTypeID);
-  DataManagerColumn *makeScalarColumn(const String &aName, int aDataType,
-                                      const String &aDataTypeID);
-  DataManagerColumn *makeDirArrColumn(const String &aName, int aDataType,
-                                      const String &aDataTypeID);
-  DataManagerColumn *makeIndArrColumn(const String &aName, int aDataType,
-                                      const String &aDataTypeID);
+  DataManagerColumn *makeColumnCommon(const std::string &aName, int aDataType,
+                                      const std::string &aDataTypeID);
+  DataManagerColumn *makeScalarColumn(const std::string &aName, int aDataType,
+                                      const std::string &aDataTypeID);
+  DataManagerColumn *makeDirArrColumn(const std::string &aName, int aDataType,
+                                      const std::string &aDataTypeID);
+  DataManagerColumn *makeIndArrColumn(const std::string &aName, int aDataType,
+                                      const std::string &aDataTypeID);
   void deleteManager();
   void addRow64(rownr_t aNrRows);
-  static DataManager *makeObject(const String &aDataManType, const Record &spec);
+  static DataManager *makeObject(const std::string &aDataManType, const Record &spec);
   Record dataManagerSpec() const;
   rownr_t getNrRows();
 
  private:
   Adios2StMan &parent;
-  String itsDataManName = "Adios2StMan";
+  std::string itsDataManName = "Adios2StMan";
   rownr_t itsRows{0};
   Block<Adios2StManColumn *> itsColumnPtrBlk;
 
@@ -112,7 +113,7 @@ class Adios2StMan::impl {
 
   void configureAdios();
   unsigned int ncolumn() const { return parent.ncolumn(); }
-  String fileName() const { return parent.fileName(); }
+  std::string fileName() const { return parent.fileName(); }
 };
 
 }  // namespace casacore

@@ -26,12 +26,12 @@
 #include <casacore/casa/OS/SymLink.h>
 #include <casacore/casa/OS/RegularFile.h>
 #include <casacore/casa/OS/File.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions.h>
 #include <casacore/casa/iostream.h>
 
 #include <unistd.h>
+#include <string>
 #include <sys/types.h>
 
 #include <casacore/casa/namespace.h>
@@ -97,7 +97,7 @@ void doIt(bool doExcp) {
 
   // Get the value of $HOME. If it is a symlink, follow it.
   File homeFile("$HOME");
-  String homeName;
+  std::string homeName;
   if (homeFile.isSymLink()) {
     homeName = SymLink(homeFile).followSymLink().originalName();
   } else {

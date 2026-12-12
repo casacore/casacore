@@ -38,13 +38,15 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for class TableExprNode.
 // </summary>
 
 bool foundError = false;
 
-void checkScaBool(const String& str, TableExprId& exprid, const TableExprNode& expr,
+void checkScaBool(const std::string& str, TableExprId& exprid, const TableExprNode& expr,
                   const bool& value) {
   cout << "checkScaBool " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpBool);
@@ -56,7 +58,7 @@ void checkScaBool(const String& str, TableExprId& exprid, const TableExprNode& e
   }
 }
 
-void checkScaInt(const String& str, TableExprId& exprid, const TableExprNode& expr,
+void checkScaInt(const std::string& str, TableExprId& exprid, const TableExprNode& expr,
                  const int& value) {
   cout << "checkScaInt " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpInt64);
@@ -68,7 +70,7 @@ void checkScaInt(const String& str, TableExprId& exprid, const TableExprNode& ex
   }
 }
 
-void checkScaDouble(const String& str, TableExprId& exprid, const TableExprNode& expr,
+void checkScaDouble(const std::string& str, TableExprId& exprid, const TableExprNode& expr,
                     const double& value) {
   cout << "checkScaDouble " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpDouble);
@@ -80,7 +82,7 @@ void checkScaDouble(const String& str, TableExprId& exprid, const TableExprNode&
   }
 }
 
-void checkScaDComplex(const String& str, TableExprId& exprid, const TableExprNode& expr,
+void checkScaDComplex(const std::string& str, TableExprId& exprid, const TableExprNode& expr,
                       const DComplex& value) {
   cout << "checkScaDComplex " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpDComplex);
@@ -92,11 +94,11 @@ void checkScaDComplex(const String& str, TableExprId& exprid, const TableExprNod
   }
 }
 
-void checkScaString(const String& str, TableExprId& exprid, const TableExprNode& expr,
-                    const String& value) {
+void checkScaString(const std::string& str, TableExprId& exprid, const TableExprNode& expr,
+                    const std::string& value) {
   cout << "checkScaString " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpString);
-  String val;
+  std::string val;
   expr.get(exprid, val);
   if (val != value) {
     foundError = true;
@@ -104,7 +106,7 @@ void checkScaString(const String& str, TableExprId& exprid, const TableExprNode&
   }
 }
 
-void checkScaDate(const String& str, TableExprId& exprid, const TableExprNode& expr,
+void checkScaDate(const std::string& str, TableExprId& exprid, const TableExprNode& expr,
                   const MVTime& value) {
   cout << "checkScaDate " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpQuantity);
@@ -116,7 +118,7 @@ void checkScaDate(const String& str, TableExprId& exprid, const TableExprNode& e
   }
 }
 
-void checkArrBool(const String& str, TableExprId& exprid, const TableExprNode& expr,
+void checkArrBool(const std::string& str, TableExprId& exprid, const TableExprNode& expr,
                   const Array<bool>& value) {
   cout << "checkArrBool " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpBool);
@@ -128,7 +130,7 @@ void checkArrBool(const String& str, TableExprId& exprid, const TableExprNode& e
   }
 }
 
-void checkArrInt(const String& str, TableExprId& exprid, const TableExprNode& expr,
+void checkArrInt(const std::string& str, TableExprId& exprid, const TableExprNode& expr,
                  const Array<int>& value) {
   cout << "checkArrInt " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpInt64);
@@ -142,7 +144,7 @@ void checkArrInt(const String& str, TableExprId& exprid, const TableExprNode& ex
   }
 }
 
-void checkArrDouble(const String& str, TableExprId& exprid, const TableExprNode& expr,
+void checkArrDouble(const std::string& str, TableExprId& exprid, const TableExprNode& expr,
                     const Array<double>& value) {
   cout << "checkArrDouble " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpDouble);
@@ -154,7 +156,7 @@ void checkArrDouble(const String& str, TableExprId& exprid, const TableExprNode&
   }
 }
 
-void checkArrDComplex(const String& str, TableExprId& exprid, const TableExprNode& expr,
+void checkArrDComplex(const std::string& str, TableExprId& exprid, const TableExprNode& expr,
                       const Array<DComplex>& value) {
   cout << "checkArrDComplex " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpDComplex);
@@ -166,11 +168,11 @@ void checkArrDComplex(const String& str, TableExprId& exprid, const TableExprNod
   }
 }
 
-void checkArrString(const String& str, TableExprId& exprid, const TableExprNode& expr,
-                    const Array<String>& value) {
+void checkArrString(const std::string& str, TableExprId& exprid, const TableExprNode& expr,
+                    const Array<std::string>& value) {
   cout << "checkArrString " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpString);
-  MArray<String> val;
+  MArray<std::string> val;
   expr.get(exprid, val);
   if (!allEQ(val.array(), value)) {
     foundError = true;
@@ -259,10 +261,10 @@ void doIt() {
   indgen(arrz1, DComplex(-222, -333), DComplex(20, 30));
   Matrix<DComplex> arrz2(shp);
   indgen(arrz2, DComplex(300, 400), DComplex(2, 2));
-  Vector<String> arrs1 = stringToVector("a1, a12, a123, a1234");
+  Vector<std::string> arrs1 = stringToVector("a1, a12, a123, a1234");
   AlwaysAssertExit(arrs1.size() == 4);
-  Vector<String> arrs2 = stringToVector("s1, s12, s123, s1234");
-  Matrix<String> mats1(shp);
+  Vector<std::string> arrs2 = stringToVector("s1, s12, s123, s1234");
+  Matrix<std::string> mats1(shp);
   for (int i = 0; i < shp[1]; ++i) {
     mats1[i] = arrs1;
   }
@@ -297,8 +299,8 @@ void doIt() {
   Array<DComplex> sz2arr(shp);
   sz1arr = sz1;
   sz2arr = sz2;
-  String ss1("ss1");
-  String ss2("ss2");
+  std::string ss1("ss1");
+  std::string ss2("ss2");
   // Define all kind of fields in a record.
   // These fields are used for the selection.
   Record rec;
@@ -538,11 +540,11 @@ void doIt() {
   checkScaBool("<= ss-ss", exprid, ess1 <= ess2, ss1 <= ss2);
   checkScaBool("!= ss-ss", exprid, ess1 != ess2, ss1 != ss2);
   checkArrBool("== as-as", exprid, earrs1 == earrs2, arrs1 == arrs2);
-  checkArrBool("== as-ss", exprid, earrs1 == "s12", arrs1 == String("s12"));
+  checkArrBool("== as-ss", exprid, earrs1 == "s12", arrs1 == std::string("s12"));
   checkArrBool("== ss-as", exprid, ess1 == earrs2, ss1 == arrs2);
   checkArrBool("> as-as", exprid, earrs1 > earrs2, arrs1 > arrs2);
   checkArrBool("> as-ss", exprid, earrs1 > ess2, arrs1 > ss2);
-  checkArrBool("> ss-as", exprid, "s123" > earrs2, String("s123") > arrs2);
+  checkArrBool("> ss-as", exprid, "s123" > earrs2, std::string("s123") > arrs2);
   checkArrBool(">= as-as", exprid, earrs1 >= earrs2, arrs1 >= arrs2);
   checkArrBool(">= as-ss", exprid, earrs1 >= ess2, arrs1 >= ss2);
   checkArrBool(">= ss-as", exprid, ess1 >= earrs2, ss1 >= arrs2);
@@ -967,9 +969,9 @@ void doIt() {
   checkScaString("substr(ss,-4,10)", exprid, substr(TableExprNode("abcdef"), -4, 10), "cdef");
   checkScaString("substr(ss,3,2)", exprid, substr(TableExprNode("abcdef"), 3, 2), "de");
   checkArrString("substr(trim(as),-10,2)", exprid, substr(trim(earrs1), -10, 2),
-                 Vector<String>(arrs1.size(), "a1"));
+                 Vector<std::string>(arrs1.size(), "a1"));
   checkArrString("substr(as,-100,-1)", exprid, substr(earrs1, -100, -1),
-                 Vector<String>(arrs1.size(), ""));
+                 Vector<std::string>(arrs1.size(), ""));
   checkScaString("replace(ss,ss1)", exprid, replace(TableExprNode("abcdef"), "ab"), "cdef");
   checkScaString("replace(ss,ss2)", exprid, replace(TableExprNode("abcdefab"), "ab"), "cdef");
   checkScaString("replace(ss,ss2,ss)", exprid, replace(TableExprNode("abcdefab"), "ab", "xyz"),
@@ -981,7 +983,7 @@ void doIt() {
   checkScaString("replace(ss,rg1,ss)", exprid,
                  replace(TableExprNode("abcdefab"), Regex("a.$"), "xaz"), "abcdefxaz");
   checkArrString("replace(as,Regex(.*)", exprid, replace(earrs1, Regex(".*")),
-                 Vector<String>(arrs1.size(), ""));
+                 Vector<std::string>(arrs1.size(), ""));
   checkScaBool("ss==regex", exprid, ess1 == regex(TableExprNode("s.*")), true);
   checkScaBool("ss==regex", exprid, ess1 == regex(TableExprNode("as.*")), false);
   checkScaBool("ss==patt", exprid, ess1 == pattern(TableExprNode("s*")), true);

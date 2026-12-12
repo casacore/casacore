@@ -33,6 +33,8 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Utilities/DataType.h>
 
+#include <string>
+
 namespace casacore {
 
 // The TableUtil namespace contains several convenience functions operating
@@ -73,9 +75,9 @@ namespace TableUtil {
 // </srcblock>
 // </example>
 // <group>
-Table openTable(const String& tableName, Table::TableOption = Table::Old,
+Table openTable(const std::string& tableName, Table::TableOption = Table::Old,
                 const TSMOption& = TSMOption());
-Table openTable(const String& tableName, const TableLock& lockOptions,
+Table openTable(const std::string& tableName, const TableLock& lockOptions,
                 Table::TableOption = Table::Old, const TSMOption& = TSMOption());
 // </group>
 
@@ -94,12 +96,12 @@ Table openTable(const String& tableName, const TableLock& lockOptions,
 // Table tab(Table::createTable ("sel.ms::ANT", someDesc, TableOption::New));
 // </srcblock>
 // </example>
-Table createTable(const String& tableName, const TableDesc&, Table::TableOption,
+Table createTable(const std::string& tableName, const TableDesc&, Table::TableOption,
                   Table::TableType = Table::Plain, const StorageOption& = StorageOption(),
                   const Record& dmInfo = Record(), const TableLock& lockOptions = TableLock(),
                   rownr_t nrrow = 0, bool initialize = false,
                   Table::EndianFormat = Table::AipsrcEndian, const TSMOption& = TSMOption());
-Table createSubTable(Table& parent, const String& subtableName, const TableDesc& desc,
+Table createSubTable(Table& parent, const std::string& subtableName, const TableDesc& desc,
                      Table::TableOption, const StorageOption& = StorageOption(),
                      const Record& dmInfo = Record(), const TableLock& lockOptions = TableLock(),
                      rownr_t nrrow = 0, bool initialize = false,
@@ -117,10 +119,10 @@ Table createSubTable(Table& parent, const String& subtableName, const TableDesc&
 // <br> <src>canDeleteSubTable</src> can be used to check a subtable of the
 // given parent.
 // <group>
-bool canDeleteTable(const String& tableName, bool checkSubTables = false);
-bool canDeleteTable(String& message, const String& tableName, bool checkSubTables = false,
+bool canDeleteTable(const std::string& tableName, bool checkSubTables = false);
+bool canDeleteTable(std::string& message, const std::string& tableName, bool checkSubTables = false,
                     bool splitColons = true);
-bool canDeleteSubTable(String& message, const Table& parent, const String& subtableName,
+bool canDeleteSubTable(std::string& message, const Table& parent, const std::string& subtableName,
                        bool checkSubTables = false);
 // </group>
 
@@ -132,8 +134,8 @@ bool canDeleteSubTable(String& message, const Table& parent, const String& subta
 // a subtable is used in another process.
 // <br> <src>deleteSubTable</src> can be used to delete a subtable of the
 // given parent.
-void deleteTable(const String& tableName, bool checkSubTables = false);
-void deleteSubTable(Table& parent, const String& subtableName, bool checkSubTables = false);
+void deleteTable(const std::string& tableName, bool checkSubTables = false);
+void deleteSubTable(Table& parent, const std::string& subtableName, bool checkSubTables = false);
 
 // Return the layout of a table (i.e. description and #rows).
 // This function has the advantage that only the minimal amount of
@@ -142,16 +144,16 @@ void deleteSubTable(Table& parent, const String& subtableName, bool checkSubTabl
 // <br> The number of rows is returned. The description of the table
 // is stored in desc (its contents will be overwritten).
 // <br> An exception is thrown if the table does not exist.
-rownr_t getLayout(TableDesc& desc, const String& tableName);
+rownr_t getLayout(TableDesc& desc, const std::string& tableName);
 
 // Get the table info of the table with the given name.
 // An empty object is returned if the table is unknown.
 // The table name can be a subtable using ::.
-TableInfo tableInfo(const String& tableName);
+TableInfo tableInfo(const std::string& tableName);
 
 // Get the full name (absolute path) of the given table name, which can
 // be a subtable specification using ::.
-String getFullName(const String& tableName);
+std::string getFullName(const std::string& tableName);
 
 // Find the parent table of the last subtable in a table name containing
 // :: to indicate subtables.
@@ -159,10 +161,10 @@ String getFullName(const String& tableName);
 // the last subtable. An empty Table is returned if the table name does
 // not contain subtable names.
 // In case of an error, an exception is thrown.
-std::pair<Table, String> findParentTable(const String& fullName,
-                                         const TableLock& lockOptions = TableLock(),
-                                         Table::TableOption option = Table::Old,
-                                         const TSMOption& tsmOption = TSMOption());
+std::pair<Table, std::string> findParentTable(const std::string& fullName,
+                                              const TableLock& lockOptions = TableLock(),
+                                              Table::TableOption option = Table::Old,
+                                              const TSMOption& tsmOption = TSMOption());
 
 }  // namespace TableUtil
 }  // namespace casacore

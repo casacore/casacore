@@ -41,9 +41,11 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/BasicSL/STLIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-RefTable::RefTable(AipsIO& ios, const String& name, rownr_t nrrow, int opt,
+RefTable::RefTable(AipsIO& ios, const std::string& name, rownr_t nrrow, int opt,
                    const TableLock& lockOptions, const TSMOption& tsmOption)
     : BaseTable(name, opt, nrrow),
       rowStorage_p(0),  // initially empty vector of rownrs
@@ -67,7 +69,7 @@ RefTable::RefTable(BaseTable* btp, bool order, rownr_t nrall)
   AlwaysAssert(rowStorage_p.contiguousStorage(), AipsError);
   // # Copy the table description and create the columns.
   tdescPtr_p = std::make_shared<TableDesc>(btp->tableDesc(), TableDesc::Scratch);
-  setup(btp, Vector<String>());
+  setup(btp, Vector<std::string>());
   // # Get root table (will be parent if btp is an reference table).
   TableTrace::traceRefTable(baseTabPtr_p->tableName(), 's');
 }
@@ -80,7 +82,7 @@ RefTable::RefTable(BaseTable* btp, const Vector<rownr_t>& rownrs)
       changed_p(true) {
   // # Copy the table description and create the columns.
   tdescPtr_p = std::make_shared<TableDesc>(btp->tableDesc(), TableDesc::Scratch);
-  setup(btp, Vector<String>());
+  setup(btp, Vector<std::string>());
   rowStorage_p = rownrs;
   AlwaysAssert(rowStorage_p.contiguousStorage(), AipsError);
   const rownr_t* rows = rowStorage_p.data();
@@ -104,7 +106,7 @@ RefTable::RefTable(BaseTable* btp, const Vector<bool>& mask)
       changed_p(true) {
   // # Copy the table description and create the columns.
   tdescPtr_p = std::make_shared<TableDesc>(btp->tableDesc(), TableDesc::Scratch);
-  setup(btp, Vector<String>());
+  setup(btp, Vector<std::string>());
   // # Store the rownr if the mask is set.
   rownr_t nr = std::min<rownr_t>(mask.nelements(), btp->nrow());
   for (rownr_t i = 0; i < nr; i++) {
@@ -117,7 +119,7 @@ RefTable::RefTable(BaseTable* btp, const Vector<bool>& mask)
   TableTrace::traceRefTable(baseTabPtr_p->tableName(), 's');
 }
 
-RefTable::RefTable(BaseTable* btp, const Vector<String>& columnNames)
+RefTable::RefTable(BaseTable* btp, const Vector<std::string>& columnNames)
     : BaseTable("", Table::Scratch, btp->nrow()),
       baseTabPtr_p(btp->root()->shared_from_this()),
       rowOrd_p(btp->rowOrder()),
@@ -153,7 +155,7 @@ RefTable::~RefTable() {
   }
 }
 
-void RefTable::getPartNames(Block<String>& names, bool recursive) const {
+void RefTable::getPartNames(Block<std::string>& names, bool recursive) const {
   if (recursive) {
     baseTabPtr_p->getPartNames(names, recursive);
   } else {
@@ -240,7 +242,7 @@ void RefTable::writeRefTable(bool) {
     ios << Path::stripDirectory(baseTabPtr_p->tableName(), tableName());
     ios << nameMap_p;
     // Write the column names in order of appearance.
-    Vector<String> names(tdescPtr_p->ncolumn());
+    Vector<std::string> names(tdescPtr_p->ncolumn());
     for (unsigned int i = 0; i < names.nelements(); i++) {
       names(i) = tdescPtr_p->columnDesc(i).name();
     }
@@ -283,7 +285,7 @@ void RefTable::writeRefTable(bool) {
 void RefTable::getRef(AipsIO& ios, int opt, const TableLock& lockOptions,
                       const TSMOption& tsmOption) {
   // # Open the file, read name and type of root and read object data.
-  String rootName;
+  std::string rootName;
   rownr_t rootNrow, nrrow;
   int version = ios.getstart("RefTable");
   if (version > 3) {
@@ -293,7 +295,7 @@ void RefTable::getRef(AipsIO& ios, int opt, const TableLock& lockOptions,
   ios >> rootName;
   rootName = Path::addDirectory(rootName, tableName());
   ios >> nameMap_p;
-  Vector<String> names;
+  Vector<std::string> names;
   if (version > 1) {
     ios >> names;
   }
@@ -357,12 +359,12 @@ void RefTable::getRef(AipsIO& ios, int opt, const TableLock& lockOptions,
 
 // # Read description and #rows.
 void RefTable::getLayout(TableDesc& desc, AipsIO& ios) {
-  String rootName;
-  std::map<String, String> nameMap;
+  std::string rootName;
+  std::map<std::string, std::string> nameMap;
   int version = ios.getstart("RefTable");
   ios >> rootName;
   ios >> nameMap;
-  Vector<String> names;
+  Vector<std::string> names;
   if (version > 1) {
     ios >> names;
   }
@@ -373,7 +375,7 @@ void RefTable::getLayout(TableDesc& desc, AipsIO& ios) {
 }
 
 void RefTable::makeDesc(TableDesc& desc, const TableDesc& rootDesc,
-                        std::map<String, String>& nameMap, Vector<String>& names) {
+                        std::map<std::string, std::string>& nameMap, Vector<std::string>& names) {
   // # The names block contains the column names in order of appearance.
   // # For older versions it can be empty. If so, fill it with the
   // # names from the map.
@@ -389,10 +391,10 @@ void RefTable::makeDesc(TableDesc& desc, const TableDesc& rootDesc,
   // # Remember these columns, so they are removed later from the map.
   // # The nameMap maps column names in this table to the names in the
   // # root table, so a rename is needed if names are different.
-  std::map<String, void*> unknownCol;
+  std::map<std::string, void*> unknownCol;
   for (unsigned int i = 0; i < names.nelements(); i++) {
-    const String& name = names(i);
-    const String mapVal = nameMap.at(name);
+    const std::string& name = names(i);
+    const std::string mapVal = nameMap.at(name);
     if (rootDesc.isColumn(mapVal)) {
       desc.addColumn(rootDesc.columnDesc(mapVal));
       if (name != mapVal) {
@@ -411,7 +413,7 @@ void RefTable::makeDesc(TableDesc& desc, const TableDesc& rootDesc,
 // # Build the name map from the description.
 // # Old and new name are (initially) equal.
 // # Make RefColumn objects and initialize TableInfo.
-void RefTable::setup(BaseTable* btp, const Vector<String>& columnNames) {
+void RefTable::setup(BaseTable* btp, const Vector<std::string>& columnNames) {
   RefTable* rtp = dynamic_cast<RefTable*>(btp);
   if (rtp != nullptr) {
     // The table is already a RefTable, so copy its nameMap.
@@ -421,7 +423,7 @@ void RefTable::setup(BaseTable* btp, const Vector<String>& columnNames) {
       // Some columns are selected, so copy those only.
       // Make the map const, so operator() throws an exception
       // if the key does not exist.
-      const std::map<String, String>& nm = rtp->nameMap_p;
+      const std::map<std::string, std::string>& nm = rtp->nameMap_p;
       for (unsigned int i = 0; i < columnNames.nelements(); i++) {
         nameMap_p.insert(std::make_pair(columnNames[i], nm.at(columnNames[i])));
       }
@@ -504,12 +506,12 @@ void RefTable::setNrrow(rownr_t nrrow) {
 // # Test if the parent table is writable.
 bool RefTable::isWritable() const { return baseTabPtr_p->isWritable(); }
 
-void RefTable::copyRefTable(const String& newName, int tableOption) {
+void RefTable::copyRefTable(const std::string& newName, int tableOption) {
   prepareCopyRename(newName, tableOption);
   // Save state, write, and restore state.
   bool changed = changed_p;
   int option = option_p;
-  String name = name_p;
+  std::string name = name_p;
   changed_p = true;
   option_p = tableOption;
   name_p = newName;
@@ -520,7 +522,7 @@ void RefTable::copyRefTable(const String& newName, int tableOption) {
   madeDir_p = false;
 }
 
-void RefTable::copy(const String& newName, int tableOption) const {
+void RefTable::copy(const std::string& newName, int tableOption) const {
   // If a memory table, make a deep copy.
   if (tableType() == Table::Memory) {
     deepCopy(newName, Record(), StorageOption(), tableOption, true, Table::AipsrcEndian, false);
@@ -532,7 +534,7 @@ void RefTable::copy(const String& newName, int tableOption) const {
   }
 }
 
-void RefTable::deepCopy(const String& newName, const Record& dataManagerInfo,
+void RefTable::deepCopy(const std::string& newName, const Record& dataManagerInfo,
                         const StorageOption& stopt, int tableOption, bool, int endianFormat,
                         bool noRows) const {
   trueDeepCopy(newName, dataManagerInfo, stopt, tableOption, endianFormat, noRows);
@@ -550,15 +552,15 @@ TableDesc RefTable::actualTableDesc() const {
   // Copy the relevant columns and rename (because reftable
   // can have renamed columns).
   for (unsigned int i = 0; i < refDesc.ncolumn(); i++) {
-    const String& newName = refDesc.columnDesc(i).name();
-    const String& oldName = nameMap_p.at(newName);
+    const std::string& newName = refDesc.columnDesc(i).name();
+    const std::string& oldName = nameMap_p.at(newName);
     ColumnDesc cdesc = rootDesc.columnDesc(oldName);
     cdesc.setName(newName);
     actualDesc.addColumn(cdesc);
   }
   // Invert the map to get map of old to new name
   // and use it to adjust the possible hypercolumn definitions.
-  std::map<String, String> nmap;
+  std::map<std::string, std::string> nmap;
   for (const auto& x : nameMap_p) {
     nmap.insert(std::make_pair(x.second, x.first));
   }
@@ -571,7 +573,7 @@ Record RefTable::dataManagerInfo() const {
   // We only have to have this info for the columns in this table.
   Record dmi = baseTabPtr_p->dataManagerInfo();
   // Invert the map to get map of old to new name.
-  std::map<String, String> nmap;
+  std::map<std::string, std::string> nmap;
   for (const auto& x : nameMap_p) {
     nmap.insert(std::make_pair(x.second, x.first));
   }
@@ -582,11 +584,11 @@ Record RefTable::dataManagerInfo() const {
   for (unsigned int i = dmi.nfields(); i > 0;) {
     i--;
     Record& rec = dmi.rwSubRecord(i);
-    Vector<String> vec(rec.asArrayString("COLUMNS"));
-    Vector<String> newVec(vec.nelements());
+    Vector<std::string> vec(rec.asArrayString("COLUMNS"));
+    Vector<std::string> newVec(vec.nelements());
     unsigned int nc = 0;
     for (unsigned int j = 0; j < vec.nelements(); j++) {
-      std::map<String, String>::iterator iter = nmap.find(vec(j));
+      std::map<std::string, std::string>::iterator iter = nmap.find(vec(j));
       if (iter != nmap.end()) {
         newVec(nc++) = iter->second;
       }
@@ -613,7 +615,7 @@ TableRecord& RefTable::keywordSet() { return baseTabPtr_p->keywordSet(); }
 // # Get the keyword set.
 TableRecord& RefTable::rwKeywordSet() { return baseTabPtr_p->rwKeywordSet(); }
 
-BaseColumn* RefTable::getColumn(const String& columnName) const {
+BaseColumn* RefTable::getColumn(const std::string& columnName) const {
   tdescPtr_p->columnDesc(columnName);  // check if column exists
   return colMap_p.at(columnName);
 }
@@ -621,7 +623,7 @@ BaseColumn* RefTable::getColumn(const String& columnName) const {
 // # the columns in the description is important. So first get the column
 // # name and use that as key.
 BaseColumn* RefTable::getColumn(unsigned int columnIndex) const {
-  const String& name = tdescPtr_p->columnDesc(columnIndex).name();
+  const std::string& name = tdescPtr_p->columnDesc(columnIndex).name();
   return colMap_p.at(name);
 }
 
@@ -649,7 +651,7 @@ Vector<rownr_t> RefTable::rowNumbers() const {
   return vec(Slice(0, nrrow_p));
 }
 
-bool RefTable::checkAddColumn(const String& name, bool addToParent) {
+bool RefTable::checkAddColumn(const std::string& name, bool addToParent) {
   if (!isWritable()) {
     throw TableInvOper("Table::addColumn; table is not writable");
   }
@@ -673,7 +675,7 @@ void RefTable::addColumn(const ColumnDesc& columnDesc, bool addToParent) {
   }
   addRefCol(columnDesc);
 }
-void RefTable::addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
+void RefTable::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
                          bool addToParent) {
   if (checkAddColumn(columnDesc.name(), addToParent)) {
     baseTabPtr_p->addColumn(columnDesc, dataManager, byName, addToParent);
@@ -706,10 +708,10 @@ void RefTable::addColumn(const TableDesc& tableDesc, const DataManager& dataMana
 
 // # Rows and columns can be removed and renamed.
 bool RefTable::canRemoveRow() const { return true; }
-bool RefTable::canRemoveColumn(const Vector<String>& columnNames) const {
+bool RefTable::canRemoveColumn(const Vector<std::string>& columnNames) const {
   return checkRemoveColumn(columnNames, false);
 }
-bool RefTable::canRenameColumn(const String& columnName) const {
+bool RefTable::canRenameColumn(const std::string& columnName) const {
   return tdescPtr_p->isColumn(columnName);
 }
 
@@ -730,10 +732,10 @@ void RefTable::removeAllRow() {
   changed_p = true;
 }
 
-void RefTable::removeColumn(const Vector<String>& columnNames) {
+void RefTable::removeColumn(const Vector<std::string>& columnNames) {
   checkRemoveColumn(columnNames, true);
   for (unsigned int i = 0; i < columnNames.nelements(); i++) {
-    const String& name = columnNames(i);
+    const std::string& name = columnNames(i);
     tdescPtr_p->removeColumn(name);
     nameMap_p.erase(name);
     delete colMap_p.at(name);
@@ -742,24 +744,24 @@ void RefTable::removeColumn(const Vector<String>& columnNames) {
   changed_p = true;
 }
 
-void RefTable::renameColumn(const String& newName, const String& oldName) {
+void RefTable::renameColumn(const std::string& newName, const std::string& oldName) {
   tdescPtr_p->renameColumn(newName, oldName);
   RefColumn* colval = colMap_p.at(oldName);
   colMap_p.erase(oldName);
   colMap_p.insert(std::make_pair(newName, colval));
-  const String nmval = nameMap_p.at(oldName);
+  const std::string nmval = nameMap_p.at(oldName);
   nameMap_p.erase(oldName);
   nameMap_p.insert(std::make_pair(newName, nmval));
   changed_p = true;
 }
 
-void RefTable::renameHypercolumn(const String& newName, const String& oldName) {
+void RefTable::renameHypercolumn(const std::string& newName, const std::string& oldName) {
   tdescPtr_p->renameHypercolumn(newName, oldName);
   changed_p = true;
 }
 
-DataManager* RefTable::findDataManager(const String& name, bool byColumn) const {
-  String origName(name);
+DataManager* RefTable::findDataManager(const std::string& name, bool byColumn) const {
+  std::string origName(name);
   if (byColumn) {
     // A column can be renamed, so use the original name.
     origName = nameMap_p.at(name);

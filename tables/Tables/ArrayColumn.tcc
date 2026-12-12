@@ -34,10 +34,11 @@
 #include <casacore/casa/Arrays/ArrayIter.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/Slicer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/ValTypeId.h>
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Utilities/Assert.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -45,7 +46,7 @@ template <class T>
 ArrayColumn<T>::ArrayColumn() : ArrayColumnBase() {}
 
 template <class T>
-ArrayColumn<T>::ArrayColumn(const Table& tab, const String& columnName)
+ArrayColumn<T>::ArrayColumn(const Table& tab, const std::string& columnName)
     : ArrayColumnBase(tab, columnName) {
   checkDataType();
 }

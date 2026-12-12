@@ -34,35 +34,37 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
-ScalarColumnDesc<T>::ScalarColumnDesc(const String& name, int opt)
+ScalarColumnDesc<T>::ScalarColumnDesc(const std::string& name, int opt)
     : BaseColumnDesc(name, "", "", "", ValType::getType(&defaultVal_p),
                      valDataTypeId(&defaultVal_p), opt, 0, IPosition(), true, false, false) {
   defaultVal_p = T();
 }
 
 template <class T>
-ScalarColumnDesc<T>::ScalarColumnDesc(const String& name, const String& comment, int opt)
+ScalarColumnDesc<T>::ScalarColumnDesc(const std::string& name, const std::string& comment, int opt)
     : BaseColumnDesc(name, comment, "", "", ValType::getType(&defaultVal_p),
                      valDataTypeId(&defaultVal_p), opt, 0, IPosition(), true, false, false) {
   defaultVal_p = T();
 }
 
 template <class T>
-ScalarColumnDesc<T>::ScalarColumnDesc(const String& name, const String& comment,
-                                      const String& dataManName, const String& dataManGroup,
-                                      int opt)
+ScalarColumnDesc<T>::ScalarColumnDesc(const std::string& name, const std::string& comment,
+                                      const std::string& dataManName,
+                                      const std::string& dataManGroup, int opt)
     : BaseColumnDesc(name, comment, dataManName, dataManGroup, ValType::getType(&defaultVal_p),
                      valDataTypeId(&defaultVal_p), opt, 0, IPosition(), true, false, false) {
   defaultVal_p = T();
 }
 
 template <class T>
-ScalarColumnDesc<T>::ScalarColumnDesc(const String& name, const String& comment,
-                                      const String& dataManName, const String& dataManGroup,
-                                      const T& defaultVal, int opt)
+ScalarColumnDesc<T>::ScalarColumnDesc(const std::string& name, const std::string& comment,
+                                      const std::string& dataManName,
+                                      const std::string& dataManGroup, const T& defaultVal, int opt)
     : BaseColumnDesc(name, comment, dataManName, dataManGroup, ValType::getType(&defaultVal_p),
                      valDataTypeId(&defaultVal_p), opt, 0, IPosition(), true, false, false),
       defaultVal_p(defaultVal) {}
@@ -73,8 +75,8 @@ ScalarColumnDesc<T>::ScalarColumnDesc(const ScalarColumnDesc<T>& that)
 
 // Make a new object.
 template <class T>
-BaseColumnDesc* ScalarColumnDesc<T>::makeDesc(const String&) {
-  return new ScalarColumnDesc<T>(String());
+BaseColumnDesc* ScalarColumnDesc<T>::makeDesc(const std::string&) {
+  return new ScalarColumnDesc<T>(std::string());
 }
 
 template <class T>
@@ -96,7 +98,7 @@ BaseColumnDesc* ScalarColumnDesc<T>::clone() const {
 
 // Return the class name.
 template <class T>
-String ScalarColumnDesc<T>::className() const {
+std::string ScalarColumnDesc<T>::className() const {
   return "ScalarColumnDesc<" + dataTypeId();
 }
 

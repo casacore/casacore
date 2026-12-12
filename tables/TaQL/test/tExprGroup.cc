@@ -37,6 +37,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for class TableExprAggrNode.
 // </summary>
@@ -57,7 +59,8 @@ bool foundError = false;
     }                                                               \
   }
 
-void check(const TableExprNode& expr, const vector<Record>& recs, bool expVal, const String& str) {
+void check(const TableExprNode& expr, const vector<Record>& recs, bool expVal,
+           const std::string& str) {
   cout << "Test " << str << endl;
   // Get the aggregation node.
   TableExprAggrNode& aggr =
@@ -75,7 +78,8 @@ void check(const TableExprNode& expr, const vector<Record>& recs, bool expVal, c
   }
 }
 
-void check(const TableExprNode& expr, const vector<Record>& recs, int expVal, const String& str) {
+void check(const TableExprNode& expr, const vector<Record>& recs, int expVal,
+           const std::string& str) {
   cout << "Test " << str << endl;
   // Get the aggregation node.
   TableExprAggrNode& aggr =
@@ -94,7 +98,7 @@ void check(const TableExprNode& expr, const vector<Record>& recs, int expVal, co
 }
 
 void check(const TableExprNode& expr, const vector<Record>& recs, double expVal,
-           const String& str) {
+           const std::string& str) {
   cout << "Test " << str << endl;
   // Get the aggregation node.
   TableExprAggrNode& aggr =
@@ -113,7 +117,7 @@ void check(const TableExprNode& expr, const vector<Record>& recs, double expVal,
 }
 
 void check(const TableExprNode& expr, const vector<Record>& recs, const DComplex& expVal,
-           const String& str) {
+           const std::string& str) {
   cout << "Test " << str << endl;
   // Get the aggregation node.
   TableExprAggrNode& aggr =
@@ -132,7 +136,7 @@ void check(const TableExprNode& expr, const vector<Record>& recs, const DComplex
 }
 
 void checkLazy(const TableExprNode& expr, const vector<Record>& recs, double expVal,
-               const String& str) {
+               const std::string& str) {
   cout << "Test lazy " << str << endl;
   // Get the aggregation node.
   TableExprAggrNode& aggr =

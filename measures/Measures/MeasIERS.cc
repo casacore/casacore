@@ -40,6 +40,7 @@
 #include <casacore/casa/System/AppState.h>
 
 #include <atomic>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -57,7 +58,7 @@ unsigned int MeasIERS::notable_reg = 0;
 unsigned int MeasIERS::forcepredict_reg = 0;
 double MeasIERS::dateNow = 0.0;
 Vector<double> MeasIERS::ldat[MeasIERS::N_Files][MeasIERS::N_Types];
-const String MeasIERS::tp[MeasIERS::N_Files] = {"IERSeop97", "IERSpredict"};
+const std::string MeasIERS::tp[MeasIERS::N_Files] = {"IERSeop97", "IERSpredict"};
 unsigned int MeasIERS::sizeNote = 0;
 unsigned int MeasIERS::nNote = 0;
 MeasIERS::CLOSEFUN *MeasIERS::toclose = nullptr;
@@ -143,17 +144,17 @@ bool MeasIERS::get(double &returnValue, MeasIERS::Files file, MeasIERS::Types ty
 }
 
 void MeasIERS::initMeas() {
-  static const String names[MeasIERS::N_Types] = {"MJD",  "x",     "y",    "dUT1", "LOD",
-                                                  "dPsi", "dEps",  "Dx",   "Dy",   "DdUT1",
-                                                  "DLOD", "DdPsi", "DdEps"};
-  static const String tplc[N_Files] = {"measures.ierseop97.directory",
-                                       "measures.ierspredict.directory"};
+  static const std::string names[MeasIERS::N_Types] = {"MJD",  "x",     "y",    "dUT1", "LOD",
+                                                       "dPsi", "dEps",  "Dx",   "Dy",   "DdUT1",
+                                                       "DLOD", "DdPsi", "DdEps"};
+  static const std::string tplc[N_Files] = {"measures.ierseop97.directory",
+                                            "measures.ierspredict.directory"};
 
-  predicttime_reg = AipsrcValue<double>::registerRC(String("measures.measiers.d_predicttime"),
+  predicttime_reg = AipsrcValue<double>::registerRC(std::string("measures.measiers.d_predicttime"),
                                                     Unit("d"), Unit("d"), MeasIERS::INTV);
-  notable_reg = AipsrcValue<bool>::registerRC(String("measures.measiers.b_notable"), false);
+  notable_reg = AipsrcValue<bool>::registerRC(std::string("measures.measiers.b_notable"), false);
   forcepredict_reg =
-      AipsrcValue<bool>::registerRC(String("measures.measiers.b_forcepredict"), false);
+      AipsrcValue<bool>::registerRC(std::string("measures.measiers.b_forcepredict"), false);
   dateNow = Time().modifiedJulianDay();
 
   TableRecord kws;
@@ -161,7 +162,7 @@ void MeasIERS::initMeas() {
   TableRow row;
   RORecordFieldPtr<double> rfp[N_Types];
   double dt;
-  String vs;
+  std::string vs;
   for (int which = 0; which < N_Files; ++which) {
     if (!MeasIERS::getTable(tab, kws, row, rfp, vs, dt, N_Types, names, tp[which], tplc[which],
                             "geodetic")) {
@@ -229,20 +230,20 @@ void MeasIERS::closeTables() {
 
 // Table handling
 bool MeasIERS::getTable(Table &table, TableRecord &kws, ROTableRow &row,
-                        RORecordFieldPtr<double> rfp[], String &vs, double &dt, int N,
-                        const String rfn[], const String &name, const String &rc, const String &dir,
-                        const Table *tabin) {
+                        RORecordFieldPtr<double> rfp[], std::string &vs, double &dt, int N,
+                        const std::string rfn[], const std::string &name, const std::string &rc,
+                        const std::string &dir, const Table *tabin) {
   Table tab;
   bool ok = findTab(tab, tabin, rc, dir, name);
 
   if (!ok) return false;  // findTab logs its own errors.
 
   LogIO os(LogOrigin("MeasIERS",
-                     String("getTable(Table &, TableRecord &, "
-                            "ROTableRow &, RORecordFieldPtr<Double> *, "
-                            "String &vs, Double &dt, "
-                            "Int N, const String *, const String &, "
-                            "const String &, const String &)"),
+                     std::string("getTable(Table &, TableRecord &, "
+                                 "ROTableRow &, RORecordFieldPtr<Double> *, "
+                                 "String &vs, Double &dt, "
+                                 "Int N, const String *, const String &, "
+                                 "const String &, const String &)"),
                      WHERE));
 
   TableRecord ks(tab.keywordSet());
@@ -272,9 +273,10 @@ bool MeasIERS::getTable(Table &table, TableRecord &kws, ROTableRow &row,
 }
 
 bool MeasIERS::getTable(Table &table, TableRecord &kws, ROTableRow &row,
-                        Vector<RORecordFieldPtr<double>> &rfp, String &vs, double &dt,
-                        const Vector<String> &reqcols, Vector<String> &optcols, const String &name,
-                        const String &rc, const String &dir, const Table *tabin) {
+                        Vector<RORecordFieldPtr<double>> &rfp, std::string &vs, double &dt,
+                        const Vector<std::string> &reqcols, Vector<std::string> &optcols,
+                        const std::string &name, const std::string &rc, const std::string &dir,
+                        const Table *tabin) {
   Table tab;
   bool ok = findTab(tab, tabin, rc, dir, name);
 
@@ -303,7 +305,7 @@ bool MeasIERS::getTable(Table &table, TableRecord &kws, ROTableRow &row,
   }
 
   // Now look for optional columns.
-  Vector<String> foundoptcols;
+  Vector<std::string> foundoptcols;
   unsigned int noptcolsfound = 0;
   for (unsigned int i = 0; i < optcols.nelements(); ++i) {
     if (rw.record().isDefined(optcols[i])) {
@@ -329,19 +331,19 @@ bool MeasIERS::getTable(Table &table, TableRecord &kws, ROTableRow &row,
 }
 
 // Helper function for getTable().
-bool MeasIERS::findTab(Table &tab, const Table *tabin, const String &rc, const String &dir,
-                       const String &name) {
+bool MeasIERS::findTab(Table &tab, const Table *tabin, const std::string &rc,
+                       const std::string &dir, const std::string &name) {
   bool ok = true;
   LogIO os(LogOrigin("MeasIERS", "findTab", WHERE));
 
   if (!tabin) {  // No table object given: search name
-    String ldir;
+    std::string ldir;
     std::vector<std::string> searched_dirs;
 
     if (name[0] == '/') {  // Absolute path given.
       ldir = "";
     } else {
-      const String path[2] = {"/ephemerides/", "/geodetic/"};
+      const std::string path[2] = {"/ephemerides/", "/geodetic/"};
 
       bool found = false;
       const std::string &measures_data = AppStateSource::fetch().measuresDir();
@@ -356,16 +358,15 @@ bool MeasIERS::findTab(Table &tab, const Table *tabin, const String &rc, const S
           }
         }
         if (found == false) {
-          throw(AipsError(
-              std::string("Measures directory specified which does not contain the IERS data: ") +
-              measures_data));
+          throw(AipsError("Measures directory specified which does not contain the IERS data: " +
+                          measures_data));
         }
       }
 
       if (found == false) {
         const std::list<std::string> &state_path = AppStateSource::fetch().dataPath();
         if (state_path.size() > 0) {
-          String mdir;
+          std::string mdir;
           for (std::list<std::string>::const_iterator it = state_path.begin();
                !found && it != state_path.end(); ++it) {
             for (int i = 0; i < 2; i++) {
@@ -383,13 +384,13 @@ bool MeasIERS::findTab(Table &tab, const Table *tabin, const String &rc, const S
             ldir += '/';
             searched_dirs.push_back(ldir);
           } else {
-            String udir;
+            std::string udir;
 
             if (!dir.empty()) {
               udir = dir + '/';
             }
 
-            String mdir;
+            std::string mdir;
             if (Aipsrc::find(mdir, "measures.directory")) {
               TrimInPlace(mdir);
               Path mpath = Path(mdir);
@@ -405,7 +406,7 @@ bool MeasIERS::findTab(Table &tab, const Table *tabin, const String &rc, const S
               }
             }
             if (!found) {
-              String casadata = String(CASADATA);
+              std::string casadata = std::string(CASADATA);
               ReplaceAllInPlace(casadata, "%CASAROOT%", Aipsrc::aipsRoot());
               ReplaceAllInPlace(casadata, "%CASAHOME%", Aipsrc::aipsHome());
               Path cdatapath(casadata);
@@ -440,7 +441,8 @@ bool MeasIERS::findTab(Table &tab, const Table *tabin, const String &rc, const S
 }
 
 // Helper function for getTable().
-bool MeasIERS::handle_keywords(double &dt, String &vs, const TableRecord &ks, const Table &tab) {
+bool MeasIERS::handle_keywords(double &dt, std::string &vs, const TableRecord &ks,
+                               const Table &tab) {
   LogIO os(LogOrigin("MeasIERS", "handle_keywords", WHERE));
   bool ok = true;
 

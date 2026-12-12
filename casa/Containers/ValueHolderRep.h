@@ -31,6 +31,7 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <iosfwd>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -73,7 +74,7 @@ class ValueHolderRep {
   explicit ValueHolderRep(const Complex& value);
   explicit ValueHolderRep(const DComplex& value);
   explicit ValueHolderRep(const char* value);
-  explicit ValueHolderRep(const String& value);
+  explicit ValueHolderRep(const std::string& value);
   explicit ValueHolderRep(const Array<bool>& value);
   explicit ValueHolderRep(const Array<unsigned char>& value);
   explicit ValueHolderRep(const Array<short>& value);
@@ -85,7 +86,7 @@ class ValueHolderRep {
   explicit ValueHolderRep(const Array<double>& value);
   explicit ValueHolderRep(const Array<Complex>& value);
   explicit ValueHolderRep(const Array<DComplex>& value);
-  explicit ValueHolderRep(const Array<String>& value);
+  explicit ValueHolderRep(const Array<std::string>& value);
   explicit ValueHolderRep(const Record& value);
   // </group>
 
@@ -120,7 +121,7 @@ class ValueHolderRep {
   double asDouble() const;
   Complex asComplex() const;
   DComplex asDComplex() const;
-  const String& asString() const;
+  const std::string& asString() const;
   const Array<bool> asArrayBool() const;
   const Array<unsigned char> asArrayuChar() const;
   const Array<short> asArrayShort() const;
@@ -132,7 +133,7 @@ class ValueHolderRep {
   const Array<double> asArrayDouble() const;
   const Array<Complex> asArrayComplex() const;
   const Array<DComplex> asArrayDComplex() const;
-  const Array<String> asArrayString() const;
+  const Array<std::string> asArrayString() const;
   const Record& asRecord() const;
   // </group>
 

@@ -32,6 +32,8 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/System/AipsrcValue.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -120,7 +122,7 @@ void EarthField::copy(const EarthField &other) {
 
 void EarthField::initializeRcValue() {
   // Get the interpolation interval
-  interval_reg_p = AipsrcValue<double>::registerRC(String("measures.earthfield.d_interval"),
+  interval_reg_p = AipsrcValue<double>::registerRC(std::string("measures.earthfield.d_interval"),
                                                    Unit("km"), Unit("m"), EarthField::INTV);
 }
 

@@ -36,6 +36,8 @@
 #include <casacore/casa/OS/CanonicalConversion.h>
 #include <casacore/casa/OS/LECanonicalConversion.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ISMColumn::ISMColumn(ISMBase* parent, int dataType, unsigned int colnr)
@@ -91,7 +93,7 @@ void ISMColumn::clear() {
       delete[] (DComplex*)lastValue_p;
       break;
     case TpString:
-      delete[] (String*)lastValue_p;
+      delete[] (std::string*)lastValue_p;
       break;
     default:
       AlwaysAssert(0, AipsError);
@@ -204,9 +206,9 @@ void ISMColumn::getDComplex(rownr_t rownr, DComplex* value) {
   getValue(rownr, lastValue_p, true);
   *value = *(DComplex*)lastValue_p;
 }
-void ISMColumn::getString(rownr_t rownr, String* value) {
+void ISMColumn::getString(rownr_t rownr, std::string* value) {
   getValue(rownr, lastValue_p, true);
-  *value = *(String*)lastValue_p;
+  *value = *(std::string*)lastValue_p;
 }
 
 void ISMColumn::getScalarColumnV(ArrayBase& dataPtr) {
@@ -245,7 +247,7 @@ void ISMColumn::getScalarColumnV(ArrayBase& dataPtr) {
       getScaCol(static_cast<Vector<DComplex>&>(dataPtr));
       break;
     case TpString:
-      getScaCol(static_cast<Vector<String>&>(dataPtr));
+      getScaCol(static_cast<Vector<std::string>&>(dataPtr));
       break;
     default:
       AlwaysAssert(0, AipsError);
@@ -288,7 +290,7 @@ void ISMColumn::getScalarColumnCellsV(const RefRows& rows, ArrayBase& dataPtr) {
       getScaColCells(rows, static_cast<Vector<DComplex>&>(dataPtr));
       break;
     case TpString:
-      getScaColCells(rows, static_cast<Vector<String>&>(dataPtr));
+      getScaColCells(rows, static_cast<Vector<std::string>&>(dataPtr));
       break;
     default:
       AlwaysAssert(0, AipsError);
@@ -328,7 +330,7 @@ void ISMColumn::putfloat(rownr_t rownr, const float* value) { putValue(rownr, va
 void ISMColumn::putdouble(rownr_t rownr, const double* value) { putValue(rownr, value); }
 void ISMColumn::putComplex(rownr_t rownr, const Complex* value) { putValue(rownr, value); }
 void ISMColumn::putDComplex(rownr_t rownr, const DComplex* value) { putValue(rownr, value); }
-void ISMColumn::putString(rownr_t rownr, const String* value) { putValue(rownr, value); }
+void ISMColumn::putString(rownr_t rownr, const std::string* value) { putValue(rownr, value); }
 
 void ISMColumn::putScalarColumnV(const ArrayBase& dataPtr) {
   switch (dtype()) {
@@ -366,7 +368,7 @@ void ISMColumn::putScalarColumnV(const ArrayBase& dataPtr) {
       putScaCol(static_cast<const Vector<DComplex>&>(dataPtr));
       break;
     case TpString:
-      putScaCol(static_cast<const Vector<String>&>(dataPtr));
+      putScaCol(static_cast<const Vector<std::string>&>(dataPtr));
       break;
     default:
       AlwaysAssert(0, AipsError);
@@ -376,7 +378,7 @@ void ISMColumn::putScalarColumnV(const ArrayBase& dataPtr) {
 void ISMColumn::getArrayV(rownr_t rownr, ArrayBase& value) {
   getValue(rownr, lastValue_p, false);
   if (dtype() == TpString) {
-    value.assignBase(Array<String>(shape_p, (String*)lastValue_p, SHARE));
+    value.assignBase(Array<std::string>(shape_p, (std::string*)lastValue_p, SHARE));
   } else {
     bool deleteIt;
     void* vptr = value.getVStorage(deleteIt);
@@ -851,10 +853,10 @@ void ISMColumn::init() {
         readFunc_p = readStringLE;
         writeFunc_p = writeStringLE;
       }
-      compareFunc_p = ObjCompare<String>::compare;
-      lastValue_p = new String[nrelem_p];
-      String undef;
-      objset((String*)lastValue_p, undef, nrelem_p);
+      compareFunc_p = ObjCompare<std::string>::compare;
+      lastValue_p = new std::string[nrelem_p];
+      std::string undef;
+      objset((std::string*)lastValue_p, undef, nrelem_p);
     } break;
     default:
       AlwaysAssert(0, AipsError);
@@ -922,7 +924,7 @@ size_t ISMColumn::fromString(void* out, const void* in, size_t n,
     leng = writeLeng(buf, &leng, 1);
   }
   for (size_t i = 0; i < n; i++) {
-    const String& str = ((const String*)in)[i];
+    const std::string& str = ((const std::string*)in)[i];
     strleng = str.length();
     leng += writeLeng(buf + leng, &strleng, 1);
     memcpy(buf + leng, str.c_str(), strleng);
@@ -941,7 +943,7 @@ size_t ISMColumn::toString(void* out, const void* in, size_t n,
     if (n > 1) {
       leng += readLeng(&strleng, buf + leng, 1);
     }
-    String& str = static_cast<String*>(out)[i];
+    std::string& str = static_cast<std::string*>(out)[i];
     str.resize(strleng);    // resize storage which adds trailing 0
     char* var = &(str[0]);  // get actual string
     memcpy(var, buf + leng, strleng);

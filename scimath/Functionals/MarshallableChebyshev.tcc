@@ -31,17 +31,19 @@
 #include <casacore/scimath/Functionals/MarshallableChebyshev.h>
 #include <casacore/casa/Arrays/Array.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
-const String MarshallableChebyshev<T>::modenames[] = {"default", "zeroth", "extrapolate", "cyclic",
-                                                      "edge"};
+const std::string MarshallableChebyshev<T>::modenames[] = {"default", "zeroth", "extrapolate",
+                                                           "cyclic", "edge"};
 
 template <class T>
-const String MarshallableChebyshev<T>::FUNCTYPE("chebyshev");
+const std::string MarshallableChebyshev<T>::FUNCTYPE("chebyshev");
 
 template <class T>
-const String MarshallableChebyshev<T>::FUNCFIELDS[] = {"coeffs", "mode", "def", "interval"};
+const std::string MarshallableChebyshev<T>::FUNCFIELDS[] = {"coeffs", "mode", "def", "interval"};
 
 template <class T>
 void MarshallableChebyshev<T>::store(Record& out) const {
@@ -69,14 +71,14 @@ MarshallableChebyshev<T>::MarshallableChebyshev(const Record& gr) throw(InvalidS
     this->setCoefficients(coeffs);
   }
   if (input.exists(FUNCFIELDS[MODE])) {
-    String modename;
+    std::string modename;
     unsigned int i = 0;
     input.get(modename, FUNCFIELDS[MODE]);
     for (i = 0; i < ChebyshevEnums::NOutOfIntervalModes; i++) {
       if (modename == modenames[i]) break;
     }
     if (i == ChebyshevEnums::NOutOfIntervalModes)
-      throw InvalidSerializationError(String("Unrecognized mode: ") + modename);
+      throw InvalidSerializationError(std::string("Unrecognized mode: ") + modename);
     this->setOutOfIntervalMode(static_cast<ChebyshevEnums::OutOfIntervalMode>(i));
   }
   if (input.exists(FUNCFIELDS[DEF])) {

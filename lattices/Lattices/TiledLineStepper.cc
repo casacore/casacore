@@ -30,6 +30,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TiledLineStepper::TiledLineStepper(const IPosition& latticeShape, const IPosition& tileShape,
@@ -409,7 +411,7 @@ bool TiledLineStepper::ok() const {
     if (itsTileShape(i) > int(itsTiler.shape(i)) || itsTileShape(i) <= 0) {
       str << "tiler cursor shape " << itsTileShape << " is too big or small for lattice shape "
           << itsTiler.shape();
-      throw AipsError(String(str.str()));
+      throw AipsError(std::string(str.str()));
       return false;
     }
   }
@@ -417,7 +419,7 @@ bool TiledLineStepper::ok() const {
   if (itsTilerCursorPos.nelements() != tilerDim) {
     str << "tiler cursor position " << itsTilerCursorPos
         << " has wrong number of dimensions (ie. not " << tilerDim << ')';
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
 
@@ -427,7 +429,7 @@ bool TiledLineStepper::ok() const {
     str << "tiler cursor beginning " << itsTilerCursorPos << " or end "
         << itsTilerCursorPos + itsTileShape - 1 << " is entirely outside the lattice shape "
         << itsTiler.shape();
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
 
@@ -436,7 +438,7 @@ bool TiledLineStepper::ok() const {
   if (itsCursorShape.nelements() != latticeDim) {
     str << "cursor shape " << itsCursorShape << " has wrong number of dimensions (ie. not "
         << latticeDim << ')';
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   for (unsigned int i = 0; i < latticeDim; i++) {
@@ -445,7 +447,7 @@ bool TiledLineStepper::ok() const {
     if (itsCursorShape(i) > int(itsIndexer.shape(i)) || itsCursorShape(i) <= 0) {
       str << "cursor shape " << itsCursorShape << " is too big or small for lattice shape "
           << itsIndexer.shape();
-      throw AipsError(String(str.str()));
+      throw AipsError(std::string(str.str()));
       return false;
     }
   }
@@ -453,7 +455,7 @@ bool TiledLineStepper::ok() const {
   if (itsIndexerCursorPos.nelements() != latticeDim) {
     str << "cursor position " << itsIndexerCursorPos << " has wrong number of dimensions (ie. not "
         << latticeDim << ')';
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
 
@@ -463,7 +465,7 @@ bool TiledLineStepper::ok() const {
     str << "cursor beginning " << itsIndexerCursorPos << " or end "
         << itsIndexerCursorPos + itsCursorShape - 1 << " is entirely outside the lattice shape "
         << itsIndexer.shape();
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
 
@@ -471,7 +473,7 @@ bool TiledLineStepper::ok() const {
   if (itsAxisPath.nelements() != latticeDim) {
     str << "axis path " << itsAxisPath << " has wrong number of dimensions (ie. not " << latticeDim
         << ')';
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   // each itsAxisPath value must be a lattice axis number, 0..n-1
@@ -479,7 +481,7 @@ bool TiledLineStepper::ok() const {
     if (itsAxisPath(n) >= int(latticeDim)) {
       str << "axis path " << itsAxisPath << " has elements bigger than the lattice dim -1 (ie. "
           << latticeDim - 1 << ')';
-      throw AipsError(String(str.str()));
+      throw AipsError(std::string(str.str()));
       return false;
     }
   }
@@ -489,7 +491,7 @@ bool TiledLineStepper::ok() const {
     for (unsigned int j = k + 1; j < latticeDim; j++) {
       if (itsAxisPath(k) == itsAxisPath(j)) {
         str << "axis path " << itsAxisPath << " does not have unique elements";
-        throw AipsError(String(str.str()));
+        throw AipsError(std::string(str.str()));
         return false;
       }
     }
@@ -497,18 +499,18 @@ bool TiledLineStepper::ok() const {
   // Check the LatticeIndexers are OK
   if (itsIndexer.ok() == false) {
     str << "LatticeIndexer thinks things are bad";
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   if (itsTiler.ok() == false) {
     str << "itsTiler thinks things are bad";
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   // Check the LatticeIndexer is OK
   if (itsIndexer.ok() == false) {
     str << "itsIndexer thinks things are bad";
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   // Otherwise it has passed all the tests

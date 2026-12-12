@@ -53,11 +53,13 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Utilities/ValType.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 
 #include <casacore/casa/iomanip.h>
 #include <casacore/casa/stdlib.h>
 #include <casacore/casa/sstream.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -724,7 +726,7 @@ bool LatticeHistograms<T>::displayOneHistogram(const T& linearSum, const T& line
   DataType type = whatType<T>();
   float nchar = 0.5;
   if (type == TpComplex) nchar = 1.5;
-  String coords = writeCoordinates(histPos);
+  std::string coords = writeCoordinates(histPos);
   if (!writeDispAxesValues(coords, plotter, nchar)) return false;
 
   if (haveLogger_p && doList_p) {
@@ -1047,7 +1049,7 @@ bool LatticeHistograms<T>::setInclude(Vector<T>& range, bool& noInclude, const V
 }
 
 template <class T>
-String LatticeHistograms<T>::writeCoordinates(const IPosition& histPos) const
+std::string LatticeHistograms<T>::writeCoordinates(const IPosition& histPos) const
 //
 // Write pixel coordinates relative to parent lattice
 //
@@ -1064,7 +1066,7 @@ String LatticeHistograms<T>::writeCoordinates(const IPosition& histPos) const
 }
 
 template <class T>
-bool LatticeHistograms<T>::writeDispAxesValues(const String& coords, PGPlotter& plotter,
+bool LatticeHistograms<T>::writeDispAxesValues(const std::string& coords, PGPlotter& plotter,
                                                float nchar) const {
   // Fill the string stream with the name and value of each display axis
 

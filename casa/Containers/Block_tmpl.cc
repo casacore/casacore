@@ -26,6 +26,8 @@
 // # Includes
 #include <casacore/casa/Containers/Block.h>
 
+#include <string>
+
 // # Instantiate extern templates for often used types.
 namespace casacore {
 template class Block<bool>;
@@ -39,6 +41,6 @@ template class Block<float>;
 template class Block<double>;
 template class Block<Complex>;
 template class Block<DComplex>;
-template class Block<String>;
+template class Block<std::string>;
 template class Block<void*>;
 }  // namespace casacore

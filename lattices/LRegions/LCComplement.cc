@@ -28,6 +28,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCComplement::LCComplement() {}
@@ -61,18 +63,18 @@ LCRegion* LCComplement::doTranslate(const Vector<float>& translateVector,
   return new LCComplement(true, regions);
 }
 
-String LCComplement::className() { return "LCComplement"; }
+std::string LCComplement::className() { return "LCComplement"; }
 
-String LCComplement::type() const { return className(); }
+std::string LCComplement::type() const { return className(); }
 
-TableRecord LCComplement::toRecord(const String& tableName) const {
+TableRecord LCComplement::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("regions", makeRecord(tableName));
   return rec;
 }
 
-LCComplement* LCComplement::fromRecord(const TableRecord& rec, const String& tableName) {
+LCComplement* LCComplement::fromRecord(const TableRecord& rec, const std::string& tableName) {
   Block<const LCRegion*> regions;
   unmakeRecord(regions, rec.asRecord("regions"), tableName);
   return new LCComplement(true, regions);

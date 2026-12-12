@@ -34,9 +34,10 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/ArrayUtil.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/ArrColDesc.h>
 #include <casacore/tables/Tables/ArrayColumn.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -52,7 +53,7 @@ MSCorrParse::MSCorrParse(const MeasurementSet* ms) : MSParse(ms, "Corr") {
 }
 
 // MS selection
-const TableExprNode* MSCorrParse::selectCorrType(const String& corrType) {
+const TableExprNode* MSCorrParse::selectCorrType(const std::string& corrType) {
   MeasurementSet selms = Table(ms()->tableName(), Table::Update);
   if (!selms.isWritable()) {
     cout << "Table is not writable " << std::endl;
@@ -65,7 +66,7 @@ const TableExprNode* MSCorrParse::selectCorrType(const String& corrType) {
 
   ArrayColumn<Complex> data(selms, MS::columnName(MS::DATA));
   TableDesc tdSel;
-  String colSel = "SELECTED_DATA";
+  std::string colSel = "SELECTED_DATA";
 
   if (selms.tableDesc().isColumn("SELECTED_DATA")) {
     selms.removeColumn("SELECTED_DATA");
@@ -110,7 +111,7 @@ const TableExprNode* MSCorrParse::selectCorrType(const String& corrType) {
 
   // To tableExprNode
   MSDataDescIndex msDDI(selms.dataDescription());
-  String colName = MS::columnName(MS::DATA_DESC_ID);
+  std::string colName = MS::columnName(MS::DATA_DESC_ID);
   MSPolarizationIndex msPI(selms.polarization());
 
   TableExprNode condition = selms.col(colName).in(msDDI.matchPolId(msPI.matchCorrType(corrtype)));

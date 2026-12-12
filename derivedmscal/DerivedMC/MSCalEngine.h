@@ -39,6 +39,8 @@
 #include <casacore/casa/vector.h>
 #include <casacore/casa/stdmap.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -131,7 +133,7 @@ class MSCalEngine {
   void setDirection(const MDirection&);
 
   // Set the direction column name to use in the FIELD table.
-  void setDirColName(const String& colName);
+  void setDirColName(const std::string& colName);
 
   // Get the hourangle for the given row.
   double getHA(int antnr, rownr_t rownr);
@@ -184,7 +186,7 @@ class MSCalEngine {
   void fillFieldDir(int calDescId, int calInx);
 
   // Get a calibration MS subtable for the given id.
-  Table getSubTable(int calDescId, const String& subTabName, bool mustExist = true);
+  Table getSubTable(int calDescId, const std::string& subTabName, bool mustExist = true);
 
   // # Declare member variables.
   Table itsTable;      // # MS or CalTable to use
@@ -206,7 +208,7 @@ class MSCalEngine {
   vector<vector<int>> itsMount;              // # 1=alt-az  0=else
   vector<vector<MDirection>> itsFieldDir;    // # J2000 field directions
   bool itsReadFieldDir;                      // # false: explicit directions
-  String itsDirColName;                      // # FIELD DIR column to read
+  std::string itsDirColName;                 // # FIELD DIR column to read
   vector<vector<MBaseline>> itsAntMB;        // # J2000 MBaseline per antenna
   vector<vector<Vector<double>>> itsAntUvw;  // # J2000 UVW per antenna
   vector<Block<bool>> itsUvwFilled;          // # is UVW filled for antenna i?

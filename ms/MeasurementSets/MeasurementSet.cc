@@ -47,12 +47,12 @@
 #include <casacore/tables/DataMan/ForwardCol.h>
 #include <casacore/tables/DataMan/IncrementalStMan.h>
 #include <casacore/tables/DataMan/StandardStMan.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/System/AipsrcValue.h>
 #include <stdarg.h>
 #include <algorithm>
+#include <string>
 
 #define MrsDebugLog(level, message)    \
   {                                    \
@@ -67,7 +67,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MeasurementSet::MeasurementSet() : doNotLockSubtables_p(false), hasBeenDestroyed_p(true) {}
 
-MeasurementSet::MeasurementSet(const String& tableName, TableOption option)
+MeasurementSet::MeasurementSet(const std::string& tableName, TableOption option)
     : MSTable<MSMainEnums>(tableName, option),
       doNotLockSubtables_p(false),
       hasBeenDestroyed_p(false) {
@@ -92,12 +92,12 @@ void MeasurementSet::addCat() {
                     "please open MS table R/W to have it added"));
     } else {
       ArrayColumn<bool> fc(*this, columnName(FLAG_CATEGORY));
-      fc.rwKeywordSet().define("CATEGORY", Vector<String>(0));
+      fc.rwKeywordSet().define("CATEGORY", Vector<std::string>(0));
     }
   }
 }
 
-MeasurementSet::MeasurementSet(const String& tableName, const TableLock& lockOptions,
+MeasurementSet::MeasurementSet(const std::string& tableName, const TableLock& lockOptions,
                                bool doNotLockSubtables, TableOption option)
     : MSTable<MSMainEnums>(tableName, lockOptions, option),
       doNotLockSubtables_p(doNotLockSubtables),
@@ -113,7 +113,7 @@ MeasurementSet::MeasurementSet(const String& tableName, const TableLock& lockOpt
   initRefs();
 }
 
-MeasurementSet::MeasurementSet(const String& tableName, const TableLock& lockOptions,
+MeasurementSet::MeasurementSet(const std::string& tableName, const TableLock& lockOptions,
                                TableOption option)
     : MSTable<MSMainEnums>(tableName, lockOptions, option),
       doNotLockSubtables_p(false),
@@ -129,7 +129,7 @@ MeasurementSet::MeasurementSet(const String& tableName, const TableLock& lockOpt
   initRefs();
 }
 
-MeasurementSet::MeasurementSet(const String& tableName, const String& tableDescName,
+MeasurementSet::MeasurementSet(const std::string& tableName, const std::string& tableDescName,
                                TableOption option)
     : MSTable<MSMainEnums>(tableName, tableDescName, option),
       doNotLockSubtables_p(false),
@@ -145,7 +145,7 @@ MeasurementSet::MeasurementSet(const String& tableName, const String& tableDescN
   initRefs();
 }
 
-MeasurementSet::MeasurementSet(const String& tableName, const String& tableDescName,
+MeasurementSet::MeasurementSet(const std::string& tableName, const std::string& tableDescName,
                                const TableLock& lockOptions, TableOption option)
     : MSTable<MSMainEnums>(tableName, tableDescName, lockOptions, option),
       doNotLockSubtables_p(false),
@@ -517,17 +517,19 @@ MSTableMaps MeasurementSet::initMaps() {
     addColumnToDesc(maps, PredefinedColumns(i));
   }
   // Add the column keyword for the FLAG_CATEGORY column
-  requiredTD.rwColumnDesc("FLAG_CATEGORY").rwKeywordSet().define("CATEGORY", Vector<String>(0));
+  requiredTD.rwColumnDesc("FLAG_CATEGORY")
+      .rwKeywordSet()
+      .define("CATEGORY", Vector<std::string>(0));
 
   return maps;
 }
 
-MeasurementSet MeasurementSet::referenceCopy(const String& newTableName,
-                                             const Block<String>& writableColumns) const {
+MeasurementSet MeasurementSet::referenceCopy(const std::string& newTableName,
+                                             const Block<std::string>& writableColumns) const {
   return MeasurementSet(MSTable<MSMainEnums>::referenceCopy(newTableName, writableColumns));
 }
 
-bool MeasurementSet::isEligibleForMemoryResidency(const String& subtableName) const {
+bool MeasurementSet::isEligibleForMemoryResidency(const std::string& subtableName) const {
   // Convert the name to an Id
 
   MrsEligibility::SubtableId subtableId = keywordType(subtableName);
@@ -541,7 +543,7 @@ bool MeasurementSet::isEligibleForMemoryResidency(const String& subtableName) co
 }
 
 template <typename Subtable>
-void MeasurementSet::openMrSubtable(Subtable& subtable, const String& subtableName) {
+void MeasurementSet::openMrSubtable(Subtable& subtable, const std::string& subtableName) {
   if (this->keywordSet().isDefined(subtableName) &&  // exists in this MS
       isEligibleForMemoryResidency(subtableName) &&  // is permitted to be MR
       subtable.tableType() != Table::Memory) {       // is not already MR
@@ -553,7 +555,7 @@ void MeasurementSet::openMrSubtable(Subtable& subtable, const String& subtableNa
     // memory resident copy.  The caller will alreayd have checked to enusre that the
     // MS is not writable and that the memory-resident subtable feature is enabled.
 
-    String mrSubtableName = subtable.tableName();  // + "_MR";
+    std::string mrSubtableName = subtable.tableName();  // + "_MR";
     Subtable memoryResident(subtable.copyToMemoryTable(mrSubtableName));
 
     // Replace the existing subtable with the memory resident one.
@@ -599,103 +601,103 @@ void MeasurementSet::setMemoryResidentSubtables(const MrsEligibility& mrsEligibi
   }
 }
 
-String MeasurementSet::antennaTableName() const {
+std::string MeasurementSet::antennaTableName() const {
   if (antenna_p.isNull()) {
     return tableName() + "/ANTENNA";
   }
   return antenna_p.tableName();
 }
-String MeasurementSet::dataDescriptionTableName() const {
+std::string MeasurementSet::dataDescriptionTableName() const {
   if (dataDesc_p.isNull()) {
     return tableName() + "/DATA_DESCRIPTION";
   }
   return dataDesc_p.tableName();
 }
-String MeasurementSet::dopplerTableName() const {
+std::string MeasurementSet::dopplerTableName() const {
   if (doppler_p.isNull()) {
     return tableName() + "/DOPPLER";
   }
   return doppler_p.tableName();
 }
-String MeasurementSet::feedTableName() const {
+std::string MeasurementSet::feedTableName() const {
   if (feed_p.isNull()) {
     return tableName() + "/FEED";
   }
   return feed_p.tableName();
 }
-String MeasurementSet::fieldTableName() const {
+std::string MeasurementSet::fieldTableName() const {
   if (field_p.isNull()) {
     return tableName() + "/FIELD";
   }
   return field_p.tableName();
 }
-String MeasurementSet::flagCmdTableName() const {
+std::string MeasurementSet::flagCmdTableName() const {
   if (flagCmd_p.isNull()) {
     return tableName() + "/FLAG_CMD";
   }
   return flagCmd_p.tableName();
 }
-String MeasurementSet::freqOffsetTableName() const {
+std::string MeasurementSet::freqOffsetTableName() const {
   if (freqOffset_p.isNull()) {
     return tableName() + "/FREQ_OFFSET";
   }
   return freqOffset_p.tableName();
 }
-String MeasurementSet::historyTableName() const {
+std::string MeasurementSet::historyTableName() const {
   if (history_p.isNull()) {
     return tableName() + "/HISTORY";
   }
   return history_p.tableName();
 }
-String MeasurementSet::observationTableName() const {
+std::string MeasurementSet::observationTableName() const {
   if (observation_p.isNull()) {
     return tableName() + "/OBSERVATION";
   }
   return observation_p.tableName();
 }
-String MeasurementSet::pointingTableName() const {
+std::string MeasurementSet::pointingTableName() const {
   if (pointing_p.isNull()) {
     return tableName() + "/POINTING";
   }
   return pointing_p.tableName();
 }
-String MeasurementSet::polarizationTableName() const {
+std::string MeasurementSet::polarizationTableName() const {
   if (polarization_p.isNull()) {
     return tableName() + "/POLARIZATION";
   }
   return polarization_p.tableName();
 }
-String MeasurementSet::processorTableName() const {
+std::string MeasurementSet::processorTableName() const {
   if (processor_p.isNull()) {
     return tableName() + "/PROCESSOR";
   }
   return processor_p.tableName();
 }
-String MeasurementSet::sourceTableName() const {
+std::string MeasurementSet::sourceTableName() const {
   if (source_p.isNull()) {
     return tableName() + "/SOURCE";
   }
   return source_p.tableName();
 }
-String MeasurementSet::spectralWindowTableName() const {
+std::string MeasurementSet::spectralWindowTableName() const {
   if (spectralWindow_p.isNull()) {
     return tableName() + "/SPECTRAL_WINDOW";
   }
   return spectralWindow_p.tableName();
 }
-String MeasurementSet::stateTableName() const {
+std::string MeasurementSet::stateTableName() const {
   if (state_p.isNull()) {
     return tableName() + "/STATE";
   }
   return state_p.tableName();
 }
-String MeasurementSet::sysCalTableName() const {
+std::string MeasurementSet::sysCalTableName() const {
   if (sysCal_p.isNull()) {
     return tableName() + "/SYSCAL";
   }
   return sysCal_p.tableName();
 }
-String MeasurementSet::weatherTableName() const {
+std::string MeasurementSet::weatherTableName() const {
   if (weather_p.isNull()) {
     return tableName() + "/WEATHER";
   }
@@ -723,7 +725,8 @@ void MeasurementSet::clearSubtables() {
 }
 
 template <typename Subtable>
-void MeasurementSet::openSubtable(Subtable& subtable, const String& subtableName, bool useLock) {
+void MeasurementSet::openSubtable(Subtable& subtable, const std::string& subtableName,
+                                  bool useLock) {
   if (subtable.isNull() && this->keywordSet().isDefined(subtableName)) {
     // Only open a subtable if it does not already exist in this object and if
     // the subtable is defined in the on-disk MeasurementSet
@@ -749,9 +752,9 @@ void MeasurementSet::initRefs(bool clear) {
   if (!isNull()) {
     // write the table info if needed
     if (this->tableInfo().type() == "") {
-      String reqdType = this->tableInfo().type(TableInfo::MEASUREMENTSET);
+      std::string reqdType = this->tableInfo().type(TableInfo::MEASUREMENTSET);
       this->tableInfo().setType(reqdType);
-      String reqdSubType = this->tableInfo().subType(TableInfo::MEASUREMENTSET);
+      std::string reqdSubType = this->tableInfo().subType(TableInfo::MEASUREMENTSET);
       this->tableInfo().setSubType(reqdSubType);
       this->tableInfo().readmeAddLine(
           "This is a MeasurementSet Table"
@@ -933,10 +936,11 @@ void MeasurementSet::checkVersion() {
   }
 }
 
-Record MeasurementSet::msseltoindex(const String& spw, const String& field, const String& baseline,
-                                    const String& time, const String& scan, const String& uvrange,
-                                    const String& observation, const String& poln,
-                                    const String& taql) {
+Record MeasurementSet::msseltoindex(const std::string& spw, const std::string& field,
+                                    const std::string& baseline, const std::string& time,
+                                    const std::string& scan, const std::string& uvrange,
+                                    const std::string& observation, const std::string& poln,
+                                    const std::string& taql) {
   Record retval;
   MSSelection thisSelection;
   thisSelection.setSpwExpr(spw);

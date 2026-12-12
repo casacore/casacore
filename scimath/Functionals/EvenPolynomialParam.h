@@ -32,6 +32,8 @@
 #include <casacore/scimath/Functionals/Function1D.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>  Parameter handling for even polynomials
@@ -123,8 +125,8 @@ class EvenPolynomialParam : public Function1D<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("evenpolynomial");
+  virtual const std::string &name() const {
+    static std::string x("evenpolynomial");
     return x;
   }
 

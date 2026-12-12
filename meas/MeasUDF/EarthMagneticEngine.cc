@@ -29,6 +29,8 @@
 #include <casacore/meas/MeasUDF/DirectionEngine.h>
 #include <casacore/tables/TaQL/ExprUnitNode.h>
 
+#include <string>
+
 namespace casacore {
 
 EarthMagneticEngine::EarthMagneticEngine()
@@ -99,9 +101,9 @@ void EarthMagneticEngine::handleHeight(TENShPtr& operand) {
   itsIsConst = operand->isConstant();
 }
 
-String EarthMagneticEngine::stripMeasType(const String& typex) {
+std::string EarthMagneticEngine::stripMeasType(const std::string& typex) {
   itsValueType = 0;
-  String type(typex);
+  std::string type(typex);
   unsigned lens = type.size();
   const char* suffices[] = {"XYZ", "AL", "ANG", "ANGLES", "LEN", "LENGTH"};
   const char* units[] = {"nT", "", "rad", "rad", "nT", "nT"};

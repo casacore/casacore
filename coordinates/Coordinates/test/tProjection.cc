@@ -31,6 +31,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main() {
   try {
     // Test parameter setting and recovery
@@ -77,9 +79,9 @@ int main() {
       // Test second FITS constructor
 
       {
-        String p(proj.name());
-        String ctypeLong("RA---");
-        String ctypeLat("DEC--");
+        std::string p(proj.name());
+        std::string ctypeLong("RA---");
+        std::string ctypeLat("DEC--");
         //
         Projection proj2(ctypeLong.append(p), ctypeLat.append(p), pars);
       }

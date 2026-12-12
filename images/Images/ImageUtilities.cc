@@ -54,9 +54,11 @@
 #include <casacore/casa/Utilities/LinearSearch.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-bool ImageUtilities::pixToWorld(Vector<String>& sWorld, const CoordinateSystem& cSysIn,
+bool ImageUtilities::pixToWorld(Vector<std::string>& sWorld, const CoordinateSystem& cSysIn,
                                 const int& pixelAxis, const Vector<int>& cursorAxes,
                                 const IPosition& blc, const IPosition& trc,
                                 const Vector<double>& pixels, const int& prec,
@@ -118,7 +120,7 @@ bool ImageUtilities::pixToWorld(Vector<String>& sWorld, const CoordinateSystem& 
 
   // Convert to world and format
 
-  String formatUnits;
+  std::string formatUnits;
   const unsigned int n1 = pixels.nelements();
   sWorld.resize(n1);
 
@@ -137,7 +139,7 @@ bool ImageUtilities::pixToWorld(Vector<String>& sWorld, const CoordinateSystem& 
   return true;
 }
 
-String ImageUtilities::shortAxisName(const String& axisName)
+std::string ImageUtilities::shortAxisName(const std::string& axisName)
 //
 // Look for "Right Ascension", "Declination", "Velocity",
 // and "Frequency" in an axis string name and return "RA",
@@ -147,7 +149,7 @@ String ImageUtilities::shortAxisName(const String& axisName)
 // classes to return long, short and FITS names
 //
 {
-  String temp = axisName;
+  std::string temp = axisName;
   ToUpperCaseInPlace(temp);
   if (StringContains(temp, "RIGHT ASCENSION")) {
     temp = "RA";
@@ -187,8 +189,8 @@ GaussianBeam ImageUtilities::makeFakeBeam(LogIO& logIO, const CoordinateSystem& 
 }
 
 void ImageUtilities::writeImage(const TiledShape& mapShape, const CoordinateSystem& coordinateInfo,
-                                const String& imageName, const Array<float>& pixels, LogIO& log,
-                                const Array<bool>& maskPixels) {
+                                const std::string& imageName, const Array<float>& pixels,
+                                LogIO& log, const Array<bool>& maskPixels) {
   // using pattern from ImageProxy
   if (!maskPixels.empty()) {
     if (!maskPixels.shape().isEqual(mapShape.shape())) {
@@ -208,8 +210,8 @@ void ImageUtilities::writeImage(const TiledShape& mapShape, const CoordinateSyst
   delete newImage;
 }
 
-void ImageUtilities::getUnitAndDoppler(String& xUnit, String& doppler, const unsigned int axis,
-                                       const CoordinateSystem& csys) {
+void ImageUtilities::getUnitAndDoppler(std::string& xUnit, std::string& doppler,
+                                       const unsigned int axis, const CoordinateSystem& csys) {
   xUnit = csys.worldAxisUnits()[axis];
   doppler = "";
   int specCoordIndex = csys.findCoordinate(Coordinate::SPECTRAL);
@@ -222,11 +224,11 @@ void ImageUtilities::getUnitAndDoppler(String& xUnit, String& doppler, const uns
 }
 
 void ImageUtilities::copyAttributes(ImageAttrHandler& out, ImageAttrHandler& in) {
-  Vector<String> groupNames = in.groupNames();
+  Vector<std::string> groupNames = in.groupNames();
   for (unsigned int i = 0; i < groupNames.size(); ++i) {
     ImageAttrGroup& inGroup = in.openGroup(groupNames[i]);
     ImageAttrGroup& outGroup = out.createGroup(groupNames[i]);
-    Vector<String> attrNames = inGroup.attrNames();
+    Vector<std::string> attrNames = inGroup.attrNames();
     for (unsigned int rownr = 0; rownr < inGroup.nrows(); ++rownr) {
       for (unsigned int j = 0; j < attrNames.size(); ++j) {
         outGroup.putData(attrNames[j], rownr, inGroup.getData(attrNames[j], rownr),

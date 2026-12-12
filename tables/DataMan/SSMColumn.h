@@ -34,6 +34,8 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/OS/Conversion.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -146,7 +148,7 @@ class SSMColumn : public StManColumnBase {
   virtual void getdouble(rownr_t aRowNr, double* aDataPtr);
   virtual void getComplex(rownr_t aRowNr, Complex* aDataPtr);
   virtual void getDComplex(rownr_t aRowNr, DComplex* aDataPtr);
-  virtual void getString(rownr_t aRowNr, String* aDataPtr);
+  virtual void getString(rownr_t aRowNr, std::string* aDataPtr);
   // </group>
 
   // Put the scalar value in the given row.
@@ -163,7 +165,7 @@ class SSMColumn : public StManColumnBase {
   virtual void putdouble(rownr_t aRowNr, const double* aDataPtr);
   virtual void putComplex(rownr_t aRowNr, const Complex* aDataPtr);
   virtual void putDComplex(rownr_t aRowNr, const DComplex* aDataPtr);
-  virtual void putString(rownr_t aRowNr, const String* aDataPtr);
+  virtual void putString(rownr_t aRowNr, const std::string* aDataPtr);
   // </group>
 
   // Get the scalar values of the entire column.
@@ -216,7 +218,7 @@ class SSMColumn : public StManColumnBase {
   // Put the given string for the row into the correct data bucket.
   // The argument <src>aValue></src> must be 3 Ints (for bucketnr, offset,
   // and length). Only the length is actually used.
-  void putValueShortString(rownr_t aRowNr, const void* aValue, const String& string);
+  void putValueShortString(rownr_t aRowNr, const void* aValue, const std::string& string);
 
   // Get the values for the entire column.
   // The data from all buckets is copied to the array.

@@ -40,6 +40,8 @@
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {
 
 DerivedMSCal::DerivedMSCal() {}
@@ -56,11 +58,12 @@ DerivedMSCal::~DerivedMSCal() {
 
 DataManager* DerivedMSCal::clone() const { return new DerivedMSCal(*this); }
 
-String DerivedMSCal::dataManagerType() const { return "DerivedMSCal"; }
+std::string DerivedMSCal::dataManagerType() const { return "DerivedMSCal"; }
 
 Record DerivedMSCal::dataManagerSpec() const { return Record(); }
 
-DataManagerColumn* DerivedMSCal::makeScalarColumn(const String& name, int, const String&) {
+DataManagerColumn* DerivedMSCal::makeScalarColumn(const std::string& name, int,
+                                                  const std::string&) {
   DataManagerColumn* col;
   if (name == "HA") {
     col = new HourangleColumn(&itsEngine, -1);  // array center position
@@ -85,7 +88,8 @@ DataManagerColumn* DerivedMSCal::makeScalarColumn(const String& name, int, const
   return col;
 }
 
-DataManagerColumn* DerivedMSCal::makeIndArrColumn(const String& name, int, const String&) {
+DataManagerColumn* DerivedMSCal::makeIndArrColumn(const std::string& name, int,
+                                                  const std::string&) {
   DataManagerColumn* col;
   if (name == "HADEC") {
     col = new HaDecColumn(&itsEngine, -1);
@@ -112,7 +116,7 @@ DataManagerColumn* DerivedMSCal::makeIndArrColumn(const String& name, int, const
 
 void DerivedMSCal::prepare() { itsEngine.setTable(table()); }
 
-DataManager* DerivedMSCal::makeObject(const String&, const Record& spec) {
+DataManager* DerivedMSCal::makeObject(const std::string&, const Record& spec) {
   // This function is called when reading a table back.
   return new DerivedMSCal(spec);
 }

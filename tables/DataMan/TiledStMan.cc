@@ -38,13 +38,15 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Utilities/DataType.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Utilities/BinarySearch.h>
 #include <casacore/casa/Utilities/GenSort.h>
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/OS/DOos.h>
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/tables/DataMan/DataManError.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -58,7 +60,7 @@ TiledStMan::TiledStMan()
       nrCoordVector_p(0),
       dataChanged_p(false) {}
 
-TiledStMan::TiledStMan(const String& hypercolumnName, unsigned int maximumCacheSize)
+TiledStMan::TiledStMan(const std::string& hypercolumnName, unsigned int maximumCacheSize)
     : DataManager(),
       hypercolumnName_p(hypercolumnName),
       nrrow_p(0),
@@ -264,9 +266,9 @@ IPosition TiledStMan::makeTileShape(const IPosition& hypercubeShape, const Vecto
   return bestShape;
 }
 
-String TiledStMan::dataManagerName() const { return hypercolumnName_p; }
+std::string TiledStMan::dataManagerName() const { return hypercolumnName_p; }
 
-void TiledStMan::setDataManagerName(const String& newHypercolumnName) {
+void TiledStMan::setDataManagerName(const std::string& newHypercolumnName) {
   hypercolumnName_p = newHypercolumnName;
 }
 
@@ -365,7 +367,7 @@ TSMCube* TiledStMan::makeTSMCube(TSMFile* file, const IPosition& cubeShape,
 
 TSMCube* TiledStMan::getTSMCube(unsigned int hypercube) {
   if (hypercube >= nhypercubes() || cubeSet_p[hypercube] == nullptr) {
-    throw(AipsError("TiledStMan::getTSMCube - hypercube nr " + String(std::to_string(hypercube)) +
+    throw(AipsError("TiledStMan::getTSMCube - hypercube nr " + std::to_string(hypercube) +
                     " does not exist in " + hypercolumnName_p));
   }
   return cubeSet_p[hypercube];
@@ -472,16 +474,16 @@ void TiledStMan::writeTile(char* external, const Block<unsigned int>& externalOf
   }
 }
 
-DataManagerColumn* TiledStMan::makeScalarColumn(const String& columnName, int dataType,
-                                                const String& dataTypeId) {
+DataManagerColumn* TiledStMan::makeScalarColumn(const std::string& columnName, int dataType,
+                                                const std::string& dataTypeId) {
   return makeIndArrColumn(columnName, dataType, dataTypeId);
 }
-DataManagerColumn* TiledStMan::makeDirArrColumn(const String& columnName, int dataType,
-                                                const String& dataTypeId) {
+DataManagerColumn* TiledStMan::makeDirArrColumn(const std::string& columnName, int dataType,
+                                                const std::string& dataTypeId) {
   return makeIndArrColumn(columnName, dataType, dataTypeId);
 }
-DataManagerColumn* TiledStMan::makeIndArrColumn(const String& columnName, int dataType,
-                                                const String&) {
+DataManagerColumn* TiledStMan::makeIndArrColumn(const std::string& columnName, int dataType,
+                                                const std::string&) {
   // # Check if data type is not TpOther.
   throwDataTypeOther(columnName, dataType);
   // # Extend colSet_p block if needed.
@@ -493,7 +495,7 @@ DataManagerColumn* TiledStMan::makeIndArrColumn(const String& columnName, int da
   return colp;
 }
 
-int TiledStMan::coordinateDataType(const String& columnName) const {
+int TiledStMan::coordinateDataType(const std::string& columnName) const {
   for (unsigned int i = 0; i < coordColSet_p.nelements(); i++) {
     if (coordColSet_p[i] != nullptr) {
       if (columnName == coordColSet_p[i]->columnName()) {
@@ -558,9 +560,9 @@ DataManagerColumn* TiledStMan::reallocateColumn(DataManagerColumn* column) {
 void TiledStMan::setup(int extraNdim) {
   unsigned int i;
   // Get the description of the hypercolumn.
-  Vector<String> dataNames;
-  Vector<String> coordNames;
-  Vector<String> idNames;
+  Vector<std::string> dataNames;
+  Vector<std::string> coordNames;
+  Vector<std::string> idNames;
   const TableDesc& tableDesc = getDesc();
   if (extraNdim < 0 || tableDesc.isHypercolumn(hypercolumnName_p)) {
     // If defined as a hypercolumn get the columns in it.
@@ -651,7 +653,7 @@ void TiledStMan::setup(int extraNdim) {
 
 const TableDesc& TiledStMan::getDesc() const { return table().tableDesc(); }
 
-void TiledStMan::setupCheck(const TableDesc&, const Vector<String>&) const {}
+void TiledStMan::setupCheck(const TableDesc&, const Vector<std::string>&) const {}
 
 void TiledStMan::checkCubeShape(const TSMCube* hypercube, const IPosition& cubeShape) const {
   // Check if the dimensionalities are correct.
@@ -725,8 +727,8 @@ void TiledStMan::initCoordinates(TSMCube* hypercube) {
   }
 }
 
-unsigned int TiledStMan::getBindings(const Vector<String>& columnNames, Block<TSMColumn*>& colSet,
-                                     bool mustExist) const {
+unsigned int TiledStMan::getBindings(const Vector<std::string>& columnNames,
+                                     Block<TSMColumn*>& colSet, bool mustExist) const {
   colSet = static_cast<TSMColumn*>(nullptr);
   unsigned int nrfound = 0;
   unsigned int j;
@@ -808,7 +810,7 @@ void TiledStMan::checkValues(const Block<TSMColumn*>& colSet, const Record& valu
   // Check if all values are given and if their data types match.
   for (unsigned int i = 0; i < colSet.nelements(); i++) {
     if (colSet[i] != nullptr) {
-      const String& name = colSet[i]->columnName();
+      const std::string& name = colSet[i]->columnName();
       if (!values.isDefined(name)) {
         throw(TSMError("No value given for column " + name));
       }
@@ -825,7 +827,7 @@ void TiledStMan::checkCoordinates(const Block<TSMColumn*>& coordColSet, const IP
   // i.e. if the coordinates shapes match the hypercube shape.
   for (unsigned int i = 0; i < coordColSet.nelements(); i++) {
     if (coordColSet[i] != nullptr) {
-      const String& name = coordColSet[i]->columnName();
+      const std::string& name = coordColSet[i]->columnName();
       if (values.isDefined(name)) {
         int dataType = arrayDataType(coordColSet[i]->dataType());
         if (values.dataType(name) != dataType) {

@@ -30,12 +30,12 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class Table;
-class String;
 class ColumnHolder;  // # Only in the .cc file
 
 // <summary>
@@ -124,7 +124,7 @@ class ColumnHolder;  // # Only in the .cc file
 // <srcblock>
 //  // construct a vector of the input column names to copy and the
 //  // associated output column names
-//  Vector<String> inColNames(2), outColNames(2);
+//  Vector<std::string> inColNames(2), outColNames(2);
 //  inColNames(0) = "HSource"; outColNames(0) = "RA (1950)"
 //  inColNames(1) = "VSource"; outColNames(1) = "DEC (1950)"
 //
@@ -168,8 +168,8 @@ class RowCopier {
   // <thrown>
   //  <li> TableError
   // </thrown>
-  RowCopier(Table &out, const Table &in, const Vector<String> &outNames,
-            const Vector<String> &inNames);
+  RowCopier(Table &out, const Table &in, const Vector<std::string> &outNames,
+            const Vector<std::string> &inNames);
 
   ~RowCopier();
 

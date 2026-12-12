@@ -28,8 +28,9 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSFieldParse.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -73,8 +74,8 @@ class TableExprNode;
 // command,Vector<Int>&); TableExprNode msFieldGramParseCommand (const MeasurementSet *ms, const
 // String& command,Vector<Int>&);
 TableExprNode msFieldGramParseCommand(const MSField& fieldSubTable, const TableExprNode& colAsTEN,
-                                      const String& command, Vector<int>&);
-TableExprNode baseMSFieldGramParseCommand(MSFieldParse* parser, const String& command,
+                                      const std::string& command, Vector<int>&);
+TableExprNode baseMSFieldGramParseCommand(MSFieldParse* parser, const std::string& command,
                                           Vector<int>&);
 
 // The yyerror function for the parser.

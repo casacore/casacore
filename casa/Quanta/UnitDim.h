@@ -30,10 +30,11 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class UnitVal;
 class UnitMap;
 
@@ -142,10 +143,10 @@ class UnitDim {
   UnitDim pow(int p);
 
   // Get the tag for specified dimension
-  static const String &dimName(unsigned int which);
+  static const std::string &dimName(unsigned int which);
 
   // Get the full name for the specified dimension
-  static const String &dimFull(unsigned int which);
+  static const std::string &dimFull(unsigned int which);
 
   // # Data Members
   //  1-byte vector to contain the dimensions of the defining SI units

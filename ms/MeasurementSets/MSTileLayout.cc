@@ -26,7 +26,8 @@
 #include <casacore/ms/MeasurementSets/MSTileLayout.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/BasicMath/Math.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -79,7 +80,7 @@ IPosition MSTileLayout::tileShape(const IPosition& dataShape, int observationTyp
 }
 
 IPosition MSTileLayout::tileShape(const IPosition& dataShape, int observationType,
-                                  const String& array) {
+                                  const std::string& array) {
   int nIfr = 200;
   if (array == "ATCA") nIfr = 15;
   if (array == "VLA") nIfr = 351;

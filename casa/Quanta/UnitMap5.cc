@@ -27,46 +27,48 @@
 
 #include <casacore/casa/Quanta/UnitMap.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Initialise the maps
 void UnitMap::initUMCust1(UMaps& maps) {
-  map<String, UnitName>& mapCust = maps.mapCust;
-  mapCust.insert(map<String, UnitName>::value_type(
+  map<std::string, UnitName>& mapCust = maps.mapCust;
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "sq_deg", UnitName("sq_deg", UnitVal(C::square_degree, "sr", &maps), "square degree")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "sq_arcmin", UnitName("sq_arcmin", UnitVal(C::square_arcmin, "sr", &maps), "square arcmin")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "sq_arcsec", UnitName("sq_arcsec", UnitVal(C::square_arcsec, "sr", &maps), "square arcsec")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "deg_2", UnitName("deg_2", UnitVal(C::square_degree, "sr", &maps), "square degree")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "arcmin_2", UnitName("arcmin_2", UnitVal(C::square_arcmin, "sr", &maps), "square arcmin")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "arcsec_2", UnitName("arcsec_2", UnitVal(C::square_arcsec, "sr", &maps), "square arcsec")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "'", UnitName("'", UnitVal(C::arcmin, "rad", &maps), "arcmin")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "''", UnitName("''", UnitVal(C::arcsec, "rad", &maps), "arcsec")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "\"", UnitName("\"", UnitVal(C::arcsec, "rad", &maps), "arcsec")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "'_2", UnitName("'_2", UnitVal(C::square_arcmin, "sr", &maps), "square arcmin")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "''_2", UnitName("''_2", UnitVal(C::square_arcsec, "sr", &maps), "square arcsec")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "\"_2", UnitName("\"_2", UnitVal(C::square_arcsec, "sr", &maps), "square arcsec")));
   mapCust.insert(
-      map<String, UnitName>::value_type(":", UnitName(":", UnitVal(1., "h", &maps), "hour")));
-  mapCust.insert(
-      map<String, UnitName>::value_type("::", UnitName("::", UnitVal(1., "min", &maps), "minute")));
-  mapCust.insert(
-      map<String, UnitName>::value_type(":::", UnitName(":::", UnitVal(1., "s", &maps), "second")));
-  mapCust.insert(map<String, UnitName>::value_type(
+      map<std::string, UnitName>::value_type(":", UnitName(":", UnitVal(1., "h", &maps), "hour")));
+  mapCust.insert(map<std::string, UnitName>::value_type(
+      "::", UnitName("::", UnitVal(1., "min", &maps), "minute")));
+  mapCust.insert(map<std::string, UnitName>::value_type(
+      ":::", UnitName(":::", UnitVal(1., "s", &maps), "second")));
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "FU", UnitName("FU", UnitVal(1., "Jy", &maps), "flux unit")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "fu", UnitName("fu", UnitVal(1., "FU", &maps), "flux unit")));
-  mapCust.insert(map<String, UnitName>::value_type(
+  mapCust.insert(map<std::string, UnitName>::value_type(
       "WU", UnitName("WU", UnitVal(5., "mJy", &maps), "WSRT flux unit")));
 }
 

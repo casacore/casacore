@@ -43,6 +43,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 #ifdef PABLO_IO
 #include "IOTrace.h"
 #include "PabloTrace.h"
@@ -67,7 +69,7 @@ void closePablo();
 void makeCube(const char* argv[]);
 void getCube(bool trav, bool ask);
 void traverse(const IPosition& cubeShape, const IPosition& tileShape);
-IPosition getVec(unsigned int nrdim, const String& prompt);
+IPosition getVec(unsigned int nrdim, const std::string& prompt);
 
 int main(int argc, const char* argv[]) {
   // Get the command line arguments as cube shape, tile shape.
@@ -100,7 +102,7 @@ int main(int argc, const char* argv[]) {
     openPablo(argv);
 #endif
     makeCube(argv);
-    getCube((argc > 4 && String(argv[4]) != "0"), (argc > 5));
+    getCube((argc > 4 && std::string(argv[4]) != "0"), (argc > 5));
 #ifdef PABLO_IO
     closePablo();
 #endif
@@ -133,12 +135,12 @@ void openPablo(char** argv) {
   Path myname(argv[0]);
   int tracenode(0);
   if (EnvironmentVariable::isDefined("PABLOSTATS")) {
-    String pablostats(EnvironmentVariable::get("PABLOSTATS"));
-    Regex lookfor(String("\:") + myname.baseName() + String("\:"));
-    if (pablostats.contains(lookfor) || pablostats == String("all")) {
+    std::string pablostats(EnvironmentVariable::get("PABLOSTATS"));
+    Regex lookfor(std::string("\:") + myname.baseName() + std::string("\:"));
+    if (pablostats.contains(lookfor) || pablostats == std::string("all")) {
       cout << "Writing output Pablo file" << endl;
-      String pablostatsdir("/var/tmp");
-      if (gevs.isSet(String("PABLOSTATSDIR"))) {
+      std::string pablostatsdir("/var/tmp");
+      if (gevs.isSet(std::string("PABLOSTATSDIR"))) {
         pablostatsdir = gevs.value("PABLOSTATSDIR");
       }
       oss << pablostatsdir << "/" << myname.baseName() << "_node" << tracenode << ".PabloIO";
@@ -161,8 +163,8 @@ void closePablo() {
 void makeCube(const char* argv[]) {
   // Convert the command line arguments to shapes.
   unsigned int i, maxCacheSize;
-  Vector<String> cubeV(stringToVector(argv[1]));
-  Vector<String> tileV(stringToVector(argv[2]));
+  Vector<std::string> cubeV(stringToVector(argv[1]));
+  Vector<std::string> tileV(stringToVector(argv[2]));
   istringstream istr1(argv[3]);
   istr1 >> maxCacheSize;
   unsigned int nrdim = cubeV.nelements();
@@ -351,15 +353,15 @@ void getCube(bool trav, bool ask) {
   }
 }
 
-IPosition getVec(unsigned int nrdim, const String& prompt) {
+IPosition getVec(unsigned int nrdim, const std::string& prompt) {
   while (true) {
     cout << prompt;
-    String str;
+    std::string str;
     cin >> str;
     if (str == "end") {
       return IPosition();
     }
-    Vector<String> vec = stringToVector(str);
+    Vector<std::string> vec = stringToVector(str);
     if (vec.nelements() > nrdim) {
       cout << "value can contain max. " << nrdim << " values" << endl;
     } else {

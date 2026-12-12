@@ -28,9 +28,12 @@
 
 // # Includes
 #include <casacore/casa/Exceptions/Error.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/BasicSL/Constants.h>
 #include <casacore/measures/Measures/MeasBase.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -91,12 +94,12 @@ void MeasBase<Mv, Mr>::clear() {
 }
 
 template <class Mv, class Mr>
-bool MeasBase<Mv, Mr>::areYou(const String &tp) const {
+bool MeasBase<Mv, Mr>::areYou(const std::string &tp) const {
   return (capitalize(tp) == tellMe());
 }
 
 template <class Mv, class Mr>
-void MeasBase<Mv, Mr>::assured(const String &tp) const {
+void MeasBase<Mv, Mr>::assured(const std::string &tp) const {
   if (capitalize(tp) != tellMe()) {
     throw(AipsError("Illegal Measure type in context: " + tellMe()));
   }

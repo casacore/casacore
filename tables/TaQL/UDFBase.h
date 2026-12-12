@@ -35,6 +35,8 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/stdmap.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -233,7 +235,7 @@ class UDFBase {
  public:
   // The signature of a global or static member function creating an object
   // of the UDF.
-  typedef UDFBase* MakeUDFObject(const String& functionName);
+  typedef UDFBase* MakeUDFObject(const std::string& functionName);
 
   // Only default constructor is needed.
   UDFBase();
@@ -248,19 +250,19 @@ class UDFBase {
   virtual int64_t getInt(const TableExprId& id);
   virtual double getDouble(const TableExprId& id);
   virtual DComplex getDComplex(const TableExprId& id);
-  virtual String getString(const TableExprId& id);
+  virtual std::string getString(const TableExprId& id);
   virtual TaqlRegex getRegex(const TableExprId& id);
   virtual MVTime getDate(const TableExprId& id);
   virtual MArray<bool> getArrayBool(const TableExprId& id);
   virtual MArray<int64_t> getArrayInt(const TableExprId& id);
   virtual MArray<double> getArrayDouble(const TableExprId& id);
   virtual MArray<DComplex> getArrayDComplex(const TableExprId& id);
-  virtual MArray<String> getArrayString(const TableExprId& id);
+  virtual MArray<std::string> getArrayString(const TableExprId& id);
   virtual MArray<MVTime> getArrayDate(const TableExprId& id);
   // </group>
 
   // Get the unit.
-  const String& getUnit() const { return itsUnit; }
+  const std::string& getUnit() const { return itsUnit; }
 
   // Get the attributes.
   const Record& getAttributes() const { return itsAttributes; }
@@ -293,7 +295,7 @@ class UDFBase {
   // Set the unit of the result.
   // If this function is not called by the setup function of the derived
   // class, the result has no unit.
-  void setUnit(const String& unit);
+  void setUnit(const std::string& unit);
 
   // Set the attributes of the result.
   // If this function is not called by the setup function of the derived
@@ -317,7 +319,7 @@ class UDFBase {
   // Register the name and construction function of a UDF (thread-safe).
   // An exception is thrown if this name already exists with a different
   // construction function.
-  static void registerUDF(const String& name, MakeUDFObject* func);
+  static void registerUDF(const std::string& name, MakeUDFObject* func);
 
   // Initialize the function object.
   void init(const std::vector<TENShPtr>& arg, const TableExprInfo& tableInfo, const TaQLStyle&);
@@ -348,7 +350,7 @@ class UDFBase {
   // Create a UDF object (thread-safe).
   // It looks in the map with fixed function names. If unknown,
   // it looks if a wildcarded function name is supported (for PyTaQL).
-  static UDFBase* createUDF(const String& name, const TaQLStyle& style);
+  static UDFBase* createUDF(const std::string& name, const TaQLStyle& style);
 
  private:
   // # Data members.
@@ -356,7 +358,7 @@ class UDFBase {
   TableExprNodeRep::NodeDataType itsDataType;
   int itsNDim;
   IPosition itsShape;
-  String itsUnit;
+  std::string itsUnit;
   Record itsAttributes;
   bool itsIsConstant;
   bool itsIsAggregate;
@@ -366,7 +368,7 @@ class UDFBase {
   // #    Function name * means that the library can contain any function,
   // #    which is intended for python functions (through PyTaQL).
   // # 2. The loaded libraries are kept in the map (with 0 funcptr).
-  static map<String, MakeUDFObject*> theirRegistry;
+  static map<std::string, MakeUDFObject*> theirRegistry;
   static std::recursive_mutex theirMutex;
 };
 

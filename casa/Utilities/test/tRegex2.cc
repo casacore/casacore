@@ -33,6 +33,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // # Forward Declarations
 
 void a();
@@ -56,9 +58,9 @@ int main() {
 
 // Make sure the return value for a non-match is the same
 // for 32 and 64 bit machines.
-String::size_type doMatch(const Regex& exp, const char* str, unsigned int pos) {
-  String::size_type k = exp.match(str, pos);
-  if (k == String::npos) {
+std::string::size_type doMatch(const Regex& exp, const char* str, unsigned int pos) {
+  std::string::size_type k = exp.match(str, pos);
+  if (k == std::string::npos) {
     return 4294967295u;
   }
   return k;

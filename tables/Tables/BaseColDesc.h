@@ -30,8 +30,9 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Arrays/IPosition.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iosfwd.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -105,10 +106,10 @@ class BaseColumnDesc {
 
  public:
   // Construct the column base object.
-  BaseColumnDesc(const String& name, const String& comment, const String& dataManagerType,
-                 const String& dataManagerGroup, DataType, const String& dataTypeId, int options,
-                 unsigned int ndim, const IPosition& shape, bool isScalar, bool isArray,
-                 bool isTable);
+  BaseColumnDesc(const std::string& name, const std::string& comment,
+                 const std::string& dataManagerType, const std::string& dataManagerGroup, DataType,
+                 const std::string& dataTypeId, int options, unsigned int ndim,
+                 const IPosition& shape, bool isScalar, bool isArray, bool isTable);
 
   // Copy constructor (copy semantics).
   BaseColumnDesc(const BaseColumnDesc&);
@@ -125,38 +126,38 @@ class BaseColumnDesc {
   virtual void show(ostream& os) const = 0;
 
   // Get the name of the column.
-  const String& name() const { return colName_p; }
+  const std::string& name() const { return colName_p; }
 
   // Get the data type of the column.
   DataType dataType() const { return dtype_p; }
 
   // Get the type id for non-standard data types (i.e. for TpOther).
   // For standard data types the returned string is empty.
-  const String& dataTypeId() const { return dtypeId_p; }
+  const std::string& dataTypeId() const { return dtypeId_p; }
 
   // Get the type name of the default data manager.
-  const String& dataManagerType() const { return dataManType_p; }
+  const std::string& dataManagerType() const { return dataManType_p; }
 
   // Get the type name of the default data manager.
   // (allowing it to be changed)
-  String& dataManagerType() { return dataManType_p; }
+  std::string& dataManagerType() { return dataManType_p; }
 
   // Get the data manager group.
-  const String& dataManagerGroup() const { return dataManGroup_p; }
+  const std::string& dataManagerGroup() const { return dataManGroup_p; }
 
   // Get the data manager group.
   // (allowing it to be changed)
-  String& dataManagerGroup() { return dataManGroup_p; }
+  std::string& dataManagerGroup() { return dataManGroup_p; }
 
   // Set the data manager type and group to the default.
   // If <src>always==true</src> they are always set, otherwise only if empty.
   void setDefaultDataManager(bool always);
 
   // Get comment string.
-  const String& comment() const { return comment_p; }
+  const std::string& comment() const { return comment_p; }
 
   // Get comment string (allowing it to be changed).
-  String& comment() { return comment_p; }
+  std::string& comment() { return comment_p; }
 
   // Get the options.
   int options() const { return option_p; }
@@ -220,20 +221,20 @@ class BaseColumnDesc {
   // </group>
 
  protected:
-  String colName_p;          // # column name
-  String comment_p;          // # comment
-  String dataManType_p;      // # default data manager type
-  String dataManGroup_p;     // # data manager group
-  DataType dtype_p;          // # datatype
-  String dtypeId_p;          // # datatype id for TpOther
-  int option_p;              // # column options
-  int nrdim_p;               // # #dimensions (<0 = unknown)
-  IPosition shape_p;         // # table array shape
-  unsigned int maxLength_p;  // # maximum value length (for strings)
-  TableRecord* keySetPtr_p;  // # set of keywords
-  bool isScalar_p;           // # true = column contains scalars
-  bool isArray_p;            // # true = column contains arrays
-  bool isTable_p;            // # true = column contains tables
+  std::string colName_p;       // # column name
+  std::string comment_p;       // # comment
+  std::string dataManType_p;   // # default data manager type
+  std::string dataManGroup_p;  // # data manager group
+  DataType dtype_p;            // # datatype
+  std::string dtypeId_p;       // # datatype id for TpOther
+  int option_p;                // # column options
+  int nrdim_p;                 // # #dimensions (<0 = unknown)
+  IPosition shape_p;           // # table array shape
+  unsigned int maxLength_p;    // # maximum value length (for strings)
+  TableRecord* keySetPtr_p;    // # set of keywords
+  bool isScalar_p;             // # true = column contains scalars
+  bool isArray_p;              // # true = column contains arrays
+  bool isTable_p;              // # true = column contains tables
 
   // Assignment (copy semantics).
   BaseColumnDesc& operator=(const BaseColumnDesc&);
@@ -269,7 +270,7 @@ class BaseColumnDesc {
   // to check if the used columns exist.
   // <group>
   virtual void checkAdd(const ColumnDescSet& cds) const;
-  virtual void checkRename(const ColumnDescSet& cds, const String& newName) const;
+  virtual void checkRename(const ColumnDescSet& cds, const std::string& newName) const;
   // </group>
 
   // Take action after a column has been handled by ColumnDescSet.
@@ -277,23 +278,23 @@ class BaseColumnDesc {
   // to update the virtual column list.
   // <group>
   virtual void handleAdd(ColumnDescSet& cds);
-  virtual void handleRename(ColumnDescSet& cds, const String& oldName);
+  virtual void handleRename(ColumnDescSet& cds, const std::string& oldName);
   virtual void handleRemove(ColumnDescSet& cds);
   // </group>
 
   // This function allows each column to act upon a rename of another column.
   // If the old name is used internally, the column can update itself.
-  virtual void renameAction(const String& newName, const String& oldName);
+  virtual void renameAction(const std::string& newName, const std::string& oldName);
 
  public:
   // Clone a column description (creating a new column description object).
   virtual BaseColumnDesc* clone() const = 0;
 
   // Get the underlying class name.
-  virtual String className() const = 0;
+  virtual std::string className() const = 0;
 
   // Set the name of the column (for a rename).
-  void setName(const String& name) { colName_p = name; }
+  void setName(const std::string& name) { colName_p = name; }
 };
 
 }  // namespace casacore

@@ -30,6 +30,8 @@
 #include <casacore/ms/MeasurementSets/MSTable.h>
 #include <casacore/ms/MeasurementSets/MSDataDescEnums.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -85,8 +87,9 @@ class MSDataDescription : public MSDataDescriptionEnums, public MSTable<MSDataDe
   //   <li> AipsError
   // </thrown>
   // <group name=tableLikeConstructors>
-  MSDataDescription(const String &tableName, TableOption = Table::Old);
-  MSDataDescription(const String &tableName, const String &tableDescName, TableOption = Table::Old);
+  MSDataDescription(const std::string &tableName, TableOption = Table::Old);
+  MSDataDescription(const std::string &tableName, const std::string &tableDescName,
+                    TableOption = Table::Old);
   MSDataDescription(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSDataDescription(const Table &table);
   MSDataDescription(const MSDataDescription &other);
@@ -110,8 +113,8 @@ class MSDataDescription : public MSDataDescriptionEnums, public MSTable<MSDataDe
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSDataDescription referenceCopy(const String &newTableName,
-                                  const Block<String> &writableColumns) const;
+  MSDataDescription referenceCopy(const std::string &newTableName,
+                                  const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

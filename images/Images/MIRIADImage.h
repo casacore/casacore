@@ -34,8 +34,9 @@
 #include <casacore/lattices/Lattices/TiledShape.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -94,10 +95,10 @@ class FitsInput;
 class MIRIADImage : public ImageInterface<float> {
  public:
   // Construct a MIRIADImage from the disk MIRIAD dataset name and apply mask.
-  explicit MIRIADImage(const String& name);
+  explicit MIRIADImage(const std::string& name);
 
   // Construct a MIRIADImage from the disk MIRIAD file name and apply mask or not.
-  MIRIADImage(const String& name, const MaskSpecifier&);
+  MIRIADImage(const std::string& name, const MaskSpecifier&);
 
   // Copy constructor (reference semantics)
   MIRIADImage(const MIRIADImage& other);
@@ -109,7 +110,7 @@ class MIRIADImage : public ImageInterface<float> {
   MIRIADImage& operator=(const MIRIADImage& other);
 
   // Function to open a MIRIAD image.
-  static LatticeBase* openMIRIADImage(const String& name, const MaskSpecifier&);
+  static LatticeBase* openMIRIADImage(const std::string& name, const MaskSpecifier&);
 
   // Register the open function.
   static void registerOpenFunction();
@@ -120,7 +121,7 @@ class MIRIADImage : public ImageInterface<float> {
   virtual ImageInterface<float>* cloneII() const;
 
   // Get the image type (returns MIRIADImage).
-  virtual String imageType() const;
+  virtual std::string imageType() const;
 
   // Function which changes the shape of the MIRIADImage.
   // Throws an exception as MIRIADImage is not writable.
@@ -192,7 +193,7 @@ class MIRIADImage : public ImageInterface<float> {
   virtual bool isWritable() const;
 
   // Returns the name of the disk file.
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // return the shape of the MIRIADImage
   virtual IPosition shape() const;
@@ -243,8 +244,8 @@ class MIRIADImage : public ImageInterface<float> {
   virtual void showCacheStatistics(ostream& os) const;
 
  private:
-  String name_p;  // filename, as given
-  int tno_p;      // miriad file handle
+  std::string name_p;  // filename, as given
+  int tno_p;           // miriad file handle
   MaskSpecifier maskSpec_p;
   Unit unit_p;
   Record rec_p;
@@ -273,7 +274,7 @@ class MIRIADImage : public ImageInterface<float> {
   // Fish things out of the MIRIAD file
   void getImageAttributes(CoordinateSystem& cSys, IPosition& shape, ImageInfo& info,
                           Unit& brightnessUnit, Record& miscInfo, bool& hasBlanks,
-                          const String& name);
+                          const std::string& name);
 
   // <group>
   void crackHeader(CoordinateSystem& cSys, IPosition& shape, ImageInfo& imageInfo,

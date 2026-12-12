@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/TableParse.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableProxy.h>
 #include <casacore/tables/Tables/TableRecord.h>
@@ -49,6 +50,7 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/iomanip.h>
 #include <unistd.h>
+#include <string>
 
 #ifdef HAVE_READLINE
 #include <readline/readline.h>
@@ -85,7 +87,7 @@ using namespace std;
 // # The tableMap (mapping of name to Table object) is global, thus can be used at any level.
 
 // Define the type for the map of name to (resulttable,command).
-typedef map<String, pair<Table, String>> TableMap;
+typedef map<std::string, pair<Table, std::string>> TableMap;
 
 // Define Deleter objects for a shared_ptr<ostream>
 // cout and cerr should not be deleted.
@@ -108,10 +110,10 @@ struct Options {
   bool printCommand;
   bool printNRows;
   rownr_t maxNRows;
-  String separator;
-  String fname;
-  String style;
-  String outName;
+  std::string separator;
+  std::string fname;
+  std::string style;
+  std::string outName;
   std::shared_ptr<ostream> stream;
 
   Options()
@@ -135,34 +137,34 @@ struct Options {
 //  possible quotes are removed from option values.
 //  The TableMap holds a map of name to temporary table.
 //  It returns false if exit (or quit) is given.
-bool executeArgs(const vector<String> args, bool topLevel, TableMap& tableMap, Options& options);
+bool executeArgs(const vector<std::string> args, bool topLevel, TableMap& tableMap,
+                 Options& options);
 
-void removeCR(String& line) {
+void removeCR(std::string& line) {
   // Remove possible carriage-return (in DOS files).
   if (line.size() > 0 && line[line.size() - 1] == '\r') {
     line = line.substr(0, line.size() - 1);
   }
 }
 
-unsigned int lskipws(const String& value, unsigned int st, unsigned int end) {
+unsigned int lskipws(const std::string& value, unsigned int st, unsigned int end) {
   for (; st < end && isspace(value[st]); ++st);
   return st;
 }
 
-unsigned int rskipws(const String& value, unsigned int st, unsigned int end) {
+unsigned int rskipws(const std::string& value, unsigned int st, unsigned int end) {
   for (; end > st && isspace(value[end - 1]); --end);
   return end;
 }
 
-unsigned int skipQuoted(const String& str, unsigned int st, unsigned int end) {
+unsigned int skipQuoted(const std::string& str, unsigned int st, unsigned int end) {
   // Skip until the matching end quote is found.
   char ch = str[st++];
   for (; st < end; ++st) {
     if (str[st] == ch) return st + 1;
     if (str[st] == '\\') st++;  // skip escaped char
   }
-  throw AipsError("Unbalanced quoted string at position " + std::to_string(st) + " in " +
-                  std::string(str));
+  throw AipsError("Unbalanced quoted string at position " + std::to_string(st) + " in " + str);
 }
 
 // Split a line using ; as delimiter.
@@ -171,8 +173,8 @@ unsigned int skipQuoted(const String& str, unsigned int st, unsigned int end) {
 // An empty string is added where a delimiter is used.
 // In this way it is clear if the first part of the next line
 // has to be added to the last part of this line.
-vector<String> splitLine(const String& line) {
-  vector<String> parts;
+vector<std::string> splitLine(const std::string& line) {
+  vector<std::string> parts;
   // Skip leading and trailing whitespace.
   unsigned int st = lskipws(line, 0, line.size());
   if (!line.empty() && line[st] != '#') {  // skip if only comment
@@ -188,7 +190,7 @@ vector<String> splitLine(const String& line) {
         unsigned int endcmd = rskipws(line, stcmd, st);
         if (stcmd < endcmd) {
           parts.push_back(line.substr(stcmd, endcmd - stcmd));
-          parts.push_back(String());
+          parts.push_back(std::string());
         }
         st = lskipws(line, st + 1, end);
         stcmd = st;
@@ -208,9 +210,9 @@ vector<String> splitLine(const String& line) {
 }
 
 // Split a line on whitespace (except in quoted parts).
-vector<String> splitWS(const String& str) {
-  vector<String> parts;
-  String part;
+vector<std::string> splitWS(const std::string& str) {
+  vector<std::string> parts;
+  std::string part;
   int qpos = -1;
   for (unsigned int i = 0; i < str.size(); ++i) {
     if (qpos < 0) {
@@ -222,7 +224,7 @@ vector<String> splitWS(const String& str) {
         // Split at whitespace. Only store if not empty.
         if (part.size() > 0) {
           parts.push_back(part);
-          part = String();
+          part = std::string();
         }
         continue;
       }
@@ -233,8 +235,7 @@ vector<String> splitWS(const String& str) {
     part += str[i];
   }
   if (qpos >= 0) {
-    throw AipsError("Unbalanced quoted string at position " + std::to_string(qpos) + " in " +
-                    std::string(str));
+    throw AipsError("Unbalanced quoted string at position " + std::to_string(qpos) + " in " + str);
   }
   if (part.size() > 0) {
     parts.push_back(part);  // last part
@@ -245,16 +246,16 @@ vector<String> splitWS(const String& str) {
 // Read a line, if possible using the readline library to make command
 // editing and history possible.
 #ifdef HAVE_READLINE
-bool readLine(String& line, const String& prompt) {
+bool readLine(std::string& line, const std::string& prompt) {
   char* str = readline(prompt.c_str());
   if (!str) return false;
-  line = String(str);
+  line = str;
   removeCR(line);
   free(str);
   return true;
 }
 #else
-bool readLine(String& line, const String& prompt) {
+bool readLine(std::string& line, const std::string& prompt) {
   if (!prompt.empty()) cerr << prompt;
   getline(cin, line);
   removeCR(line);
@@ -263,7 +264,7 @@ bool readLine(String& line, const String& prompt) {
 #endif
 
 // Read a line until a non-empty line or ^D or quit is read.
-bool readLineSkip(String& line, const String& prompt) {
+bool readLineSkip(std::string& line, const std::string& prompt) {
   bool fnd = false;
   while (!fnd && readLine(line, prompt)) {
     fnd = !line.empty();
@@ -284,11 +285,11 @@ void showTime(const MVTime& time, ostream& os) {
   }
 }
 
-void showTime(double time, const String& unit, ostream& os) {
+void showTime(double time, const std::string& unit, ostream& os) {
   showTime(MVTime(Quantity(time, unit)), os);
 }
 
-void showTime(const Array<double>& times, const String& unit, ostream& os) {
+void showTime(const Array<double>& times, const std::string& unit, ostream& os) {
   Quantity q(0., unit);
   bool firstTime = true;
   cout << '[';
@@ -306,7 +307,7 @@ void showTime(const Array<double>& times, const String& unit, ostream& os) {
 }
 
 // Show values representing MPositions.
-void showPos(const Array<double>& pos, const Vector<String>& units, ostream& os) {
+void showPos(const Array<double>& pos, const Vector<std::string>& units, ostream& os) {
   AlwaysAssert(pos.size() % units.size() == 0, AipsError);
   Vector<Quantity> q(units.size());
   for (unsigned int i = 0; i < units.size(); ++i) {
@@ -336,7 +337,7 @@ void showPos(const Array<double>& pos, const Vector<String>& units, ostream& os)
 }
 
 // Show values representing MDirections.
-void showDir(const Array<double>& dir, const Vector<String>& units, ostream& os) {
+void showDir(const Array<double>& dir, const Vector<std::string>& units, ostream& os) {
   AlwaysAssert(dir.size() % units.size() == 0, AipsError);
   Vector<Quantity> q(units.size());
   for (unsigned int i = 0; i < units.size(); ++i) {
@@ -360,21 +361,21 @@ void showDir(const Array<double>& dir, const Vector<String>& units, ostream& os)
       if (i == 0) {
         ostringstream ostr;
         angle.print(ostr, MVAngle::Format(MVAngle::TIME, 9));
-        String str(ostr.str());
-        String::size_type pos = str.find(':');
-        if (pos != String::npos) str[pos] = 'h';
+        std::string str(ostr.str());
+        std::string::size_type pos = str.find(':');
+        if (pos != std::string::npos) str[pos] = 'h';
         pos = str.find(':');
-        if (pos != String::npos) str[pos] = 'm';
+        if (pos != std::string::npos) str[pos] = 'm';
         os << str;
       } else {
         os << ", ";
         ostringstream ostr;
         angle.print(ostr, MVAngle::Format(MVAngle::ANGLE, 9));
-        String str(ostr.str());
-        String::size_type pos = str.find('.');
-        if (pos != String::npos) str[pos] = 'd';
+        std::string str(ostr.str());
+        std::string::size_type pos = str.find('.');
+        if (pos != std::string::npos) str[pos] = 'd';
         pos = str.find('.');
-        if (pos != String::npos) str[pos] = 'm';
+        if (pos != std::string::npos) str[pos] = 'm';
         os << str;
       }
       iter++;
@@ -418,14 +419,14 @@ void showArray(const Array<MVTime>& arr, ostream& os) {
 
 // Show the required columns of the table.
 // First test if they exist and contain scalars or arrays.
-void showTable(const Table& tab, const Vector<String>& colnam, bool printMeasure,
-               const String& separator, ostream& os) {
+void showTable(const Table& tab, const Vector<std::string>& colnam, bool printMeasure,
+               const std::string& separator, ostream& os) {
   unsigned int nrcol = 0;
   Block<TableColumn*> tableColumns(colnam.nelements());
-  Block<Vector<String>> timeUnit(colnam.nelements());
-  Block<Vector<String>> posUnit(colnam.nelements());
-  Block<Vector<String>> dirUnit(colnam.nelements());
-  Block<String> colUnits(colnam.nelements());
+  Block<Vector<std::string>> timeUnit(colnam.nelements());
+  Block<Vector<std::string>> posUnit(colnam.nelements());
+  Block<Vector<std::string>> dirUnit(colnam.nelements());
+  Block<std::string> colUnits(colnam.nelements());
   bool hasUnits = false;
   for (unsigned int i = 0; i < colnam.nelements(); i++) {
     if (!tab.tableDesc().isColumn(colnam(i))) {
@@ -440,7 +441,7 @@ void showTable(const Table& tab, const Vector<String>& colnam, bool printMeasure
       } else {
         // Get possible units.
         const TableRecord& keys = tableColumns[nrcol]->keywordSet();
-        Vector<String> units;
+        Vector<std::string> units;
         if (keys.isDefined("QuantumUnits")) {
           units = keys.asArrayString("QuantumUnits");
           if (!units.empty()) {
@@ -453,7 +454,7 @@ void showTable(const Table& tab, const Vector<String>& colnam, bool printMeasure
           if (keys.isDefined("MEASINFO")) {
             const TableRecord& meas = keys.subRecord("MEASINFO");
             if (meas.isDefined("type")) {
-              String type = meas.asString("type");
+              std::string type = meas.asString("type");
               if (type == "epoch") {
                 timeUnit[nrcol] = units;
               } else if (type == "position") {
@@ -638,7 +639,7 @@ void showParseError(const TableParseError& x) {
   // # Background color codes:
   // # 40=black 41=red 42=green 43=yellow 44=blue 45=magenta 46=cyan 47=white
   // cerr has fd 2 (per C++ standard)
-  const String& msg(x.what());
+  const std::string& msg(x.what());
   if (isatty(2) && x.pos() >= 0) {
     // Cater for leading part of the message.
     int errLen = x.token().size();
@@ -658,7 +659,7 @@ void showParseError(const TableParseError& x) {
 }
 
 // Execute a TaQL command.
-Table taqlCommand(const Options& options, const String& varName, const String& command,
+Table taqlCommand(const Options& options, const std::string& varName, const std::string& command,
                   const vector<const Table*>& tempTables) {
   // If no command is given, assume it is SELECT.
   // Only show results for SELECT, COUNT and CALC.
@@ -672,13 +673,13 @@ Table taqlCommand(const Options& options, const String& varName, const String& c
   bool printHeader = options.printHeader;
   rownr_t maxNRows = options.maxNRows;
   ostream& os = *(options.stream);
-  String::size_type spos = command.find_first_not_of(' ');
-  if (spos != String::npos) {
-    String::size_type epos = command.find(' ', spos);
-    if (epos == String::npos) {
+  std::string::size_type spos = command.find_first_not_of(' ');
+  if (spos != std::string::npos) {
+    std::string::size_type epos = command.find(' ', spos);
+    if (epos == std::string::npos) {
       epos = command.size();
     }
-    String s = command.substr(spos, epos - spos);
+    std::string s = command.substr(spos, epos - spos);
     ToLowerCaseInPlace(s);
     showHelp = (s == "show" || s == "help");
     addComm = !(s == "with" || s == "select" || s == "update" || s == "insert" || s == "calc" ||
@@ -686,7 +687,7 @@ Table taqlCommand(const Options& options, const String& varName, const String& c
                 s == "drop" || s == "droptable" || s == "alter" || s == "altertable" ||
                 s == "using" || s == "usingstyle" || s == "time" || showHelp);
   }
-  String strc(command);
+  std::string strc(command);
   if (addComm) {
     strc = "SELECT " + command;
     printSelect = true;
@@ -694,13 +695,13 @@ Table taqlCommand(const Options& options, const String& varName, const String& c
     printCommand = false;
     printNRows = false;
   }
-  String style(options.style);
+  std::string style(options.style);
   if (style.empty()) {
     style = "glish";
   }
   strc = "using style " + style + ' ' + strc;
-  Vector<String> colNames;
-  String cmd;
+  Vector<std::string> colNames;
+  std::string cmd;
   TaQLResult result = tableCommand(strc, tempTables, colNames, cmd);
   ToLowerCaseInPlace(cmd);
   // Show result of COUNT as well.
@@ -838,7 +839,7 @@ void showOptions(const Options& options) {
   cerr << endl;
 }
 
-void showTableInfo(const String& name, const Table& tab, const String& command, int level,
+void showTableInfo(const std::string& name, const Table& tab, const std::string& command, int level,
                    ostream& os) {
   TableDesc tdesc(tab.actualTableDesc());
   os << "  " << name << " resulted from:";
@@ -851,7 +852,7 @@ void showTableInfo(const String& name, const Table& tab, const String& command, 
     os << "  " << tab.nrow() << " rows, " << tdesc.ncolumn() << " columns" << endl;
   }
   if (level > 0) {
-    Vector<String> colNames = tdesc.columnNames();
+    Vector<std::string> colNames = tdesc.columnNames();
     os << "    " << colNames << endl;
     if (level > 1) {
       genSort(colNames);
@@ -900,7 +901,8 @@ void showTableMap(const TableMap& tables, ostream& os) {
 }
 
 // Substitute possible table variables given like $var.
-String substituteName(const String& name, const TableMap& tableMap, vector<const Table*>& tabs) {
+std::string substituteName(const std::string& name, const TableMap& tableMap,
+                           vector<const Table*>& tabs) {
   TableMap::const_iterator fnd = tableMap.find(name);
   if (fnd == tableMap.end()) {
     return name;  // not found
@@ -909,15 +911,15 @@ String substituteName(const String& name, const TableMap& tableMap, vector<const
   return std::to_string(tabs.size());  // return seqnr as string
 }
 
-vector<const Table*> replaceVars(String& str, const TableMap& tableMap) {
+vector<const Table*> replaceVars(std::string& str, const TableMap& tableMap) {
   vector<const Table*> tabs;
   // Initialize some variables.
   bool backslash = false;
   bool dollar = false;
   bool squote = false;
   bool dquote = false;
-  String name;
-  String out;
+  std::string name;
+  std::string out;
   out.reserve(str.size());
   // Loop through the entire string.
   for (unsigned int i = 0; i < str.size(); ++i) {
@@ -948,7 +950,7 @@ vector<const Table*> replaceVars(String& str, const TableMap& tableMap) {
       // that is not preceeded by a backslash.
       if (tmp == '$' && !backslash) {
         dollar = true;
-        name = String();
+        name = std::string();
       }
     }
     // Set a switch if we have a backslash (not preceeded by a backslash).
@@ -966,12 +968,12 @@ vector<const Table*> replaceVars(String& str, const TableMap& tableMap) {
   return tabs;
 }
 
-bool execCommand(const String& command, TableMap& tableMap, const Options& options) {
+bool execCommand(const std::string& command, TableMap& tableMap, const Options& options) {
   const Regex variable_assignment_regex("^[a-zA-Z_][a-zA-Z0-9_]*[ \t]*=");
   const Regex assignment_regex("[ \t]*=");
   try {
     ostream& os = *(options.stream);
-    String strc(command);
+    std::string strc(command);
     if (strc == "h") {
       showHelp();
     } else if (strc == "v") {
@@ -983,9 +985,9 @@ bool execCommand(const String& command, TableMap& tableMap, const Options& optio
     } else if (strc == "exit" || strc == "quit" || strc == "q") {
       return false;
     } else {
-      String varName;
-      String::size_type assLen = variable_assignment_regex.match(strc.c_str(), strc.size());
-      if (assLen != String::npos) {
+      std::string varName;
+      std::string::size_type assLen = variable_assignment_regex.match(strc.c_str(), strc.size());
+      if (assLen != std::string::npos) {
         // Assignment to variable; get its name and remove from command.
         varName = strc.substr(0, assLen);
         strc = strc.substr(assLen);
@@ -1012,7 +1014,7 @@ bool execCommand(const String& command, TableMap& tableMap, const Options& optio
           --sz;
         }
         int level = strc.size() - sz;
-        String name = strc.substr(0, sz);
+        std::string name = strc.substr(0, sz);
         RTrimInPlace(name, " \t");
         TableMap::const_iterator it = tableMap.find(name);
         if (it != tableMap.end()) {
@@ -1041,17 +1043,17 @@ void execFileCommands(TableMap& tableMap, const Options& options) {
   // Reads all commands from the file and split them at ;.
   // A command can be continued on the next line.
   // An error in a command file is severe, so it exits on error.
-  vector<String> commands;
+  vector<std::string> commands;
   bool appendLast = false;
   std::ifstream ifs(options.fname.c_str());
   if (!ifs.good()) {
     throw AipsError("Cannot open file " + options.fname);
   }
-  String line;
+  std::string line;
   getline(ifs, line);
   while (ifs.good()) {
     removeCR(line);
-    vector<String> parts = splitLine(line);
+    vector<std::string> parts = splitLine(line);
     for (size_t i = 0; i < parts.size(); ++i) {
       if (!parts[i].empty()) {
         if (appendLast) {
@@ -1079,8 +1081,8 @@ void execFileCommands(TableMap& tableMap, const Options& options) {
 void askCommands(TableMap& tableMap, Options& options) {
   // Read back history if available.
 #ifdef HAVE_READLINE
-  String histFile;
-  String homeDir = EnvironmentVariable::get("HOME");
+  std::string histFile;
+  std::string homeDir = EnvironmentVariable::get("HOME");
   if (!homeDir.empty()) {
     histFile = homeDir + "/.taql_history";
     read_history(histFile.c_str());
@@ -1089,7 +1091,7 @@ void askCommands(TableMap& tableMap, Options& options) {
   while (true) {
     // Catch errors, so the user can retry.
     try {
-      String str;
+      std::string str;
       // Read and execute until ^D or quit is given.
       if (!(readLineSkip(str, "TaQL> ") && executeArgs(splitWS(str), false, tableMap, options))) {
         cerr << endl;
@@ -1109,7 +1111,7 @@ void askCommands(TableMap& tableMap, Options& options) {
 // Remove quotes if necessary.
 // Note that it should not be done for options given in a shell command,
 // but has to be done for options given at the TaQL prompt.
-String removeQuotes(const String& s, bool removeQuote) {
+std::string removeQuotes(const std::string& s, bool removeQuote) {
   if (removeQuote && s.size() >= 2) {
     if ((s[0] == '"' || s[0] == '\'') && s[0] == s[s.size() - 1]) {
       return s.substr(1, s.size() - 2);
@@ -1120,17 +1122,18 @@ String removeQuotes(const String& s, bool removeQuote) {
 
 // Parse the given options and set flags accordingly.
 // Stop at first non-option (indicated by st).
-bool parseArgs(const vector<String>& args, unsigned int& st, Options& options, bool removeQuote) {
-  options.fname = String();
+bool parseArgs(const vector<std::string>& args, unsigned int& st, Options& options,
+               bool removeQuote) {
+  options.fname = std::string();
   for (st = 0; st < args.size(); ++st) {
-    String arg(args[st]);
+    std::string arg(args[st]);
     if (arg == "-s" || arg == "--style") {
-      options.style = String();
+      options.style = std::string();
       if (st + 1 < args.size()) {
         options.style = removeQuotes(args[st + 1], removeQuote);
         if (options.style.size() > 0 && options.style[0] == '-') {
           // no style value, thus ignore.
-          options.style = String();
+          options.style = std::string();
         } else {
           // use style value.
           st++;
@@ -1161,8 +1164,8 @@ bool parseArgs(const vector<String>& args, unsigned int& st, Options& options, b
     } else if (arg == "-o") {
       if (st < args.size() - 1) {
         st++;
-        String fname = removeQuotes(args[st], removeQuote);
-        String outname(fname);
+        std::string fname = removeQuotes(args[st], removeQuote);
+        std::string outname(fname);
         ToLowerCaseInPlace(outname);
         if (outname == "stdout") {
           options.stream = std::shared_ptr<ostream>(&cout, Deleter(false));
@@ -1242,7 +1245,8 @@ bool parseArgs(const vector<String>& args, unsigned int& st, Options& options, b
 
 // Execute a given command.
 // Ask for commands if interactive and empty command.
-bool executeArgs(const vector<String> args, bool topLevel, TableMap& tableMap, Options& options) {
+bool executeArgs(const vector<std::string> args, bool topLevel, TableMap& tableMap,
+                 Options& options) {
   // Parse the options as given.
   Options localOptions(options);
   unsigned int st = 0;
@@ -1255,9 +1259,9 @@ bool executeArgs(const vector<String> args, bool topLevel, TableMap& tableMap, O
   } else if (st < args.size()) {
     // A command can be given as multiple parameters to make tab-completion
     // easier. Thus combine it all.
-    String command(args[st]);
+    std::string command(args[st]);
     while (++st < args.size()) {
-      command += ' ' + String(args[st]);
+      command += ' ' + args[st];
     }
     // Execute the given command.
     return execCommand(command, tableMap, localOptions);
@@ -1277,7 +1281,7 @@ int main(int argc, const char* argv[]) {
     // Set default state options.
     TableMap tableMap;
     Options options;
-    vector<String> args;
+    vector<std::string> args;
     for (int i = 1; i < argc; ++i) {
       args.push_back(argv[i]);
     }

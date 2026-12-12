@@ -24,15 +24,17 @@
 // #
 
 #include <casacore/scimath/StatsFramework/StatisticsData.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/BasicMath/Math.h>
 
 #include <algorithm>
+#include <string>
 
 namespace casacore {
 
-String StatisticsData::toString(STATS stat) {
+std::string StatisticsData::toString(STATS stat) {
   switch (stat) {
     case MAX:
       return "max";

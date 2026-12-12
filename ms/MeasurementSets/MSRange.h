@@ -30,6 +30,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/ms/MSSel/MSSelectionKeywords.h>
+
+#include <string>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -66,7 +68,7 @@ class MSSelector;
 //
 // <example> <srcblock>
 // MSRange myRange(myMS);
-// Vector<String> items(3);
+// Vector<std::string> items(3);
 // // fill in some fields
 // items(0)="field_id";
 // items(1)="time";
@@ -138,7 +140,7 @@ class MSRange {
   // See the enum description in MSSelector for the list of supported items.
   // Use the data flags if useFlags is true.
   // Correct for one-based indexing if oneBased is true.
-  Record range(const Vector<String>& items, bool useFlags = true, bool OneBased = false);
+  Record range(const Vector<std::string>& items, bool useFlags = true, bool OneBased = false);
 
   // Same as previous function, with Vector of MSS::Field keys instead
   // of Strings
@@ -159,7 +161,8 @@ class MSRange {
 
   // get the range of a ScalarColumn<Int>, correct for 1-based
   // indexing if oneBased is true, and add to out record.
-  void scalarRange(Record& out, const String& item, const ScalarColumn<int>& id, bool oneBased);
+  void scalarRange(Record& out, const std::string& item, const ScalarColumn<int>& id,
+                   bool oneBased);
 
   // get the range of a ScalarColumn<Int>
   Vector<int> scalarRange(const ScalarColumn<int>& id);

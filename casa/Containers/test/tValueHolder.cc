@@ -30,6 +30,8 @@
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
 
+#include <string>
+
 using namespace casacore;
 
 void doBool(bool v) {
@@ -196,7 +198,7 @@ void doDComplex(const DComplex& v) {
   cout << vh << ' ' << vhc << endl;
 }
 
-void doString(const String& v) {
+void doString(const std::string& v) {
   ValueHolder vh1(v);
   AlwaysAssertExit(!vh1.isNull());
   AlwaysAssertExit(vh1.dataType() == TpString);
@@ -205,7 +207,7 @@ void doString(const String& v) {
   AlwaysAssertExit(!vh2.isNull());
   AlwaysAssertExit(vh2.dataType() == TpString);
   AlwaysAssertExit(vh2.asString() == v);
-  Vector<String> vec = vh1.asArrayString();
+  Vector<std::string> vec = vh1.asArrayString();
   AlwaysAssertExit(vec.size() == 1 && vec.data()[0] == v);
   Record rec;
   vh1.toRecord(rec, "a");
@@ -214,7 +216,7 @@ void doString(const String& v) {
   vhc = ValueHolder::fromRecord(rec, "a");
   AlwaysAssertExit(!vhc.isNull());
   AlwaysAssertExit(vhc.dataType() == TpString);
-  String vc;
+  std::string vc;
   vhc.getValue(vc);
   AlwaysAssertExit(vc == v);
   ValueHolder vh3("123");
@@ -244,7 +246,7 @@ void doArrayDComplex(const Array<DComplex>& v) {
   cout << vh << ' ' << vhc << endl;
 }
 
-void doArrayString(const Array<String>& v) {
+void doArrayString(const Array<std::string>& v) {
   ValueHolder vh1(v);
   AlwaysAssertExit(!vh1.isNull());
   AlwaysAssertExit(vh1.dataType() == TpArrayString);
@@ -256,7 +258,7 @@ void doArrayString(const Array<String>& v) {
   vhc = ValueHolder::fromRecord(rec, "a");
   AlwaysAssertExit(!vhc.isNull());
   AlwaysAssertExit(vhc.dataType() == TpArrayString);
-  Array<String> vc;
+  Array<std::string> vc;
   vhc.getValue(vc);
   AlwaysAssertExit(allEQ(vc, v));
   cout << vh1 << ' ' << vhc << endl;
@@ -279,7 +281,7 @@ int main() {
     doPos(int64_t(40), int64_t(0), TpInt64);
     doPos(float(4.1), float(0), TpFloat);
     doPos(double(4.7), double(0), TpDouble);
-    doString(String());
+    doString(std::string());
     doString("");
     doString("astring");
     doComplex(Complex(3.1, -1.5));
@@ -290,7 +292,7 @@ int main() {
     dcomplexs(IPosition(2, 0, 1)) = DComplex(-11.311, 21.422);
     doArrayDComplex(dcomplexs);
 
-    Array<String> strings(IPosition(2, 1, 1));
+    Array<std::string> strings(IPosition(2, 1, 1));
     strings = "abc";
     doArrayString(strings);
   } catch (std::exception& x) {

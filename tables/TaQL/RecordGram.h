@@ -28,13 +28,13 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/TableGram.h>
 #include <casacore/tables/TaQL/TaQLStyle.h>
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Arrays/Array.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -77,7 +77,7 @@ class Table;
 // <group name=RecordGramFunctions>
 
 // Declare the bison parser (is implemented by bison command).
-int recordGramParseCommand(const String& command);
+int recordGramParseCommand(const std::string& command);
 
 // The yyerror function for the parser.
 // It throws an exception with the current token.
@@ -91,10 +91,14 @@ int& recordGramPosition();
 int recordGramInput(char* buf, int max_size);
 
 // A function to remove escaped characters.
-inline String recordGramRemoveEscapes(const String& in) { return tableGramRemoveEscapes(in); }
+inline std::string recordGramRemoveEscapes(const std::string& in) {
+  return tableGramRemoveEscapes(in);
+}
 
 // A function to remove quotes from a quoted string.
-inline String recordGramRemoveQuotes(const String& in) { return tableGramRemoveQuotes(in); }
+inline std::string recordGramRemoveQuotes(const std::string& in) {
+  return tableGramRemoveQuotes(in);
+}
 
 // </group>
 
@@ -115,11 +119,11 @@ inline String recordGramRemoveQuotes(const String& in) { return tableGramRemoveQ
 
 class RecordGramVal {
  public:
-  int type;        // # i=Int, f=Double, c=DComplex, s=String r=Regex
-  String str;      // # string literal; table name; field name; unit
-  bool bval;       // # bool literal
-  int64_t ival;    // # integer literal
-  double dval[2];  // # Double/DComplex literal
+  int type;         // # i=Int, f=Double, c=DComplex, s=String r=Regex
+  std::string str;  // # string literal; table name; field name; unit
+  bool bval;        // # bool literal
+  int64_t ival;     // # integer literal
+  double dval[2];   // # Double/DComplex literal
 };
 
 // <summary>
@@ -172,13 +176,13 @@ class RecordGram {
   // the expression.
   // # The record will be put into the static variable to be used by
   // # the other functions.
-  static TableExprNode parse(const RecordInterface& record, const String& expression);
+  static TableExprNode parse(const RecordInterface& record, const std::string& expression);
 
   // Convert an expression string to an expression tree.
   // The expression will operate on the given table.
   // # The record will be put into the static variable to be used by
   // # the other functions.
-  static TableExprNode parse(const Table& table, const String& expression);
+  static TableExprNode parse(const Table& table, const std::string& expression);
 
   // Evaluate an expression to the given type.
   // The expression can contain variables; their names and values must be
@@ -187,20 +191,21 @@ class RecordGram {
   // If the expression is a scalar value, the expr2Array functions will
   // return an array with length 1.
   // <group>
-  static bool expr2Bool(const String& expr, const Record& vars = Record());
-  static int64_t expr2Int(const String& expr, const Record& vars = Record());
-  static double expr2Double(const String& expr, const Record& vars = Record(),
-                            const String& unit = String());
-  static DComplex expr2Complex(const String& expr, const Record& vars = Record());
-  static String expr2String(const String& expr, const Record& vars = Record());
-  static MVTime expr2Date(const String& expr, const Record& vars = Record());
-  static Array<bool> expr2ArrayBool(const String& expr, const Record& vars = Record());
-  static Array<int64_t> expr2ArrayInt(const String& expr, const Record& vars = Record());
-  static Array<double> expr2ArrayDouble(const String& expr, const Record& vars = Record(),
-                                        const String& unit = String());
-  static Array<DComplex> expr2ArrayComplex(const String& expr, const Record& vars = Record());
-  static Array<String> expr2ArrayString(const String& expr, const Record& vars = Record());
-  static Array<MVTime> expr2ArrayDate(const String& expr, const Record& vars = Record());
+  static bool expr2Bool(const std::string& expr, const Record& vars = Record());
+  static int64_t expr2Int(const std::string& expr, const Record& vars = Record());
+  static double expr2Double(const std::string& expr, const Record& vars = Record(),
+                            const std::string& unit = std::string());
+  static DComplex expr2Complex(const std::string& expr, const Record& vars = Record());
+  static std::string expr2String(const std::string& expr, const Record& vars = Record());
+  static MVTime expr2Date(const std::string& expr, const Record& vars = Record());
+  static Array<bool> expr2ArrayBool(const std::string& expr, const Record& vars = Record());
+  static Array<int64_t> expr2ArrayInt(const std::string& expr, const Record& vars = Record());
+  static Array<double> expr2ArrayDouble(const std::string& expr, const Record& vars = Record(),
+                                        const std::string& unit = std::string());
+  static Array<DComplex> expr2ArrayComplex(const std::string& expr, const Record& vars = Record());
+  static Array<std::string> expr2ArrayString(const std::string& expr,
+                                             const Record& vars = Record());
+  static Array<MVTime> expr2ArrayDate(const std::string& expr, const Record& vars = Record());
   // </group>
 
   // Create a TableExprNode from a literal.
@@ -208,14 +213,14 @@ class RecordGram {
 
   // Find the field name and create a TableExprNode from it.
   // To be called only by the yy parser (under theirMutex).
-  static TableExprNode handleField(const String& name);
+  static TableExprNode handleField(const std::string& name);
 
   // Handle a function.
   // To be called only by the yy parser (under theirMutex).
-  static TableExprNode handleFunc(const String& name, const TableExprNodeSet& arguments);
+  static TableExprNode handleFunc(const std::string& name, const TableExprNodeSet& arguments);
 
   // Handle a regex.
-  static TableExprNode handleRegex(const TableExprNode& left, const String& regex);
+  static TableExprNode handleRegex(const TableExprNode& left, const std::string& regex);
 
   // Set the final node pointer.
   static void setNodePtr(TableExprNode* nodePtr) { theirNodePtr = nodePtr; }
@@ -244,7 +249,7 @@ class RecordGram {
   static void deleteTokenStorage();
 
   // Do the conversion of an expression string to an expression tree.
-  static TableExprNode doParse(const String& expression);
+  static TableExprNode doParse(const std::string& expression);
 
   // Add a token to the list of tokens to be deleted.
   static void addToken(void* ptr, Token type) { theirTokens[ptr] = type; }

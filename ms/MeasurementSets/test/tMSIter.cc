@@ -40,6 +40,7 @@
 #include <casacore/casa/IO/ArrayIO.h>
 #include <iostream>
 #include <sstream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -214,7 +215,7 @@ void iter2MSMemory(double binwidth) {
 void iterMSGenericSortFuncAlwaysTrue() {
   MeasurementSet ms("tMSIter_tmp.ms");
   std::shared_ptr<BaseCompare> alwaysTrue(new CompareAlwaysTrue());
-  std::vector<std::pair<String, std::shared_ptr<BaseCompare>>> sortCols;
+  std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>> sortCols;
   sortCols.push_back(std::make_pair("ANTENNA1", alwaysTrue));
   MSIter msIter(ms, sortCols);
   size_t niter = 0;
@@ -253,7 +254,7 @@ class CompareAntennaGrouping : public BaseCompare {
 void iterMSGenericSortFuncAntennaGrouping() {
   MeasurementSet ms("tMSIter_tmp.ms");
   std::shared_ptr<BaseCompare> antennaCluster(new CompareAntennaGrouping());
-  std::vector<std::pair<String, std::shared_ptr<BaseCompare>>> sortCols;
+  std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>> sortCols;
   sortCols.push_back(std::make_pair("ANTENNA1", antennaCluster));
   MSIter msIter(ms, sortCols);
   size_t nAnt01 = 0;
@@ -315,7 +316,7 @@ void createMSSeveralDDFeedField(int nAnt, int nTime, int nDD, int nField, double
     dir.data()[1] = 1.5;
     fieldcols.delayDir().put(iField, dir);
     fieldcols.phaseDir().put(iField, dir);
-    fieldcols.name().put(iField, std::string("TESTFIELD") + std::to_string(iField));
+    fieldcols.name().put(iField, "TESTFIELD" + std::to_string(iField));
     fieldcols.sourceId().put(iField, 0);
   }
 
@@ -398,7 +399,7 @@ void iterMSCachedDDFeedInfo() {
     std::unique_ptr<MSIter> msIter;
     if (useGenericSortCons) {
       // Use constructor with generic sorting definitions
-      std::vector<std::pair<String, std::shared_ptr<BaseCompare>>> sortCols;
+      std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>> sortCols;
       sortCols.push_back(std::make_pair("DATA_DESC_ID", nullptr));
       msIter.reset(new MSIter(ms, sortCols));
     } else {
@@ -449,7 +450,7 @@ void iterMSCachedDDFeedInfo() {
       for (size_t ddrow = 0; ddrow < msIter->table().nrow(); ddrow++) {
         AlwaysAssertExit(msIter->colDataDescriptionIds()(ddrow) == expectedDDId);
       }
-      Unit Hz(String("Hz"));
+      Unit Hz(std::string("Hz"));
       AlwaysAssertExit(msIter->frequency0().get(Hz).getValue() == expectedFreqs[0]);
 
       // Check that the Feed related metadata is what we expect
@@ -499,7 +500,7 @@ void iterMSCachedDDFeedInfo() {
     std::unique_ptr<MSIter> msIter;
     if (useGenericSortCons) {
       // Use constructor with generic sorting definitions
-      std::vector<std::pair<String, std::shared_ptr<BaseCompare>>> sortCols;
+      std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>> sortCols;
       sortCols.push_back(std::make_pair("DATA_DESC_ID", nullptr));
       sortCols.push_back(std::make_pair("ANTENNA1", nullptr));
       msIter.reset(new MSIter(ms, sortCols));
@@ -560,7 +561,7 @@ void iterMSCachedDDFeedInfo() {
       for (size_t ddrow = 0; ddrow < msIter->table().nrow(); ddrow++) {
         AlwaysAssertExit(msIter->colDataDescriptionIds()(ddrow) == expectedDDId);
       }
-      Unit Hz(String("Hz"));
+      Unit Hz(std::string("Hz"));
       AlwaysAssertExit(msIter->frequency0().get(Hz).getValue() == expectedFreqs[0]);
 
       // Check that the Feed related metadata is what we expect
@@ -619,7 +620,7 @@ void iterMSCachedDDFeedInfo() {
     std::unique_ptr<MSIter> msIter;
     if (useGenericSortCons) {
       // Use constructor with generic sorting definitions
-      std::vector<std::pair<String, std::shared_ptr<BaseCompare>>> sortCols;
+      std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>> sortCols;
       sortCols.push_back(std::make_pair("TIME", nullptr));
       msIter.reset(new MSIter(ms, sortCols));
     } else {
@@ -677,7 +678,7 @@ void iterMSCachedDDFeedInfo() {
             // Every 15 rows (number of baselines) a new DDId appears
             AlwaysAssertExit(msIter->colDataDescriptionIds()(ddrow) == (int)(ddrow / 15));
           }
-          Unit Hz(String("Hz"));
+          Unit Hz(std::string("Hz"));
           // Frequency also refers to the first SPW
           AlwaysAssertExit(msIter->frequency0().get(Hz).getValue() == expectedFreqs[0]);
 
@@ -738,7 +739,7 @@ void iterMSCachedFieldInfo() {
     std::unique_ptr<MSIter> msIter;
     if (useGenericSortCons) {
       // Use constructor with generic sorting definitions
-      std::vector<std::pair<String, std::shared_ptr<BaseCompare>>> sortCols;
+      std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>> sortCols;
       sortCols.push_back(std::make_pair("FIELD_ID", nullptr));
       msIter.reset(new MSIter(ms, sortCols));
     } else {
@@ -783,7 +784,7 @@ void iterMSCachedFieldInfo() {
     std::unique_ptr<MSIter> msIter;
     if (useGenericSortCons) {
       // Use constructor with generic sorting definitions
-      std::vector<std::pair<String, std::shared_ptr<BaseCompare>>> sortCols;
+      std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>> sortCols;
       sortCols.push_back(std::make_pair("FIELD_ID", nullptr));
       sortCols.push_back(std::make_pair("ANTENNA1", nullptr));
       msIter.reset(new MSIter(ms, sortCols));
@@ -839,7 +840,7 @@ void iterMSCachedFieldInfo() {
     std::unique_ptr<MSIter> msIter;
     if (useGenericSortCons) {
       // Use constructor with generic sorting definitions
-      std::vector<std::pair<String, std::shared_ptr<BaseCompare>>> sortCols;
+      std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>> sortCols;
       sortCols.push_back(std::make_pair("TIME", nullptr));
       msIter.reset(new MSIter(ms, sortCols));
     } else {

@@ -30,10 +30,11 @@
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 void putData(MSDataDescColumns& cols) {
   // test the spectralWindowId functions.
   cols.spectralWindowId().put(0, 0);
@@ -62,7 +63,7 @@ void getData(const MSDataDescColumns& cols) {
 
 int main() {
   try {
-    const String filename = "tMSDataDescColumns_tmp.table";
+    const std::string filename = "tMSDataDescColumns_tmp.table";
     {  // Check the RW class
       SetupNewTable setup(filename, MSDataDescription::requiredTableDesc(), Table::New);
       MSDataDescription table(setup, 5);

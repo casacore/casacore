@@ -26,6 +26,8 @@
 #include <casacore/python/Converters/PycImport.h>
 #include <casacore/casa/OS/Path.h>
 
+#include <string>
+
 #if PY_MAJOR_VERSION >= 3
 #define IS_PY3K
 #endif
@@ -33,7 +35,7 @@
 namespace casacore {
 namespace python {
 
-boost::python::object PycImport(const String& moduleName, const String& className) {
+boost::python::object PycImport(const std::string& moduleName, const std::string& className) {
   try {
     // Initialize the Python interpreter.
     // Note: a second call is a no-op.

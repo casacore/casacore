@@ -26,7 +26,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/casa/iostream.h>
 
@@ -35,6 +34,8 @@
 #include <casacore/ms/MeasurementSets/MSAntennaColumns.h>
 #include <casacore/ms/MSSel/MSSelection.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
+
+#include <string>
 
 using namespace casacore;
 
@@ -71,7 +72,7 @@ void makeMS() {
   }
 }
 
-void doSel(const MeasurementSet& ms, const String& command, bool showBL = false) {
+void doSel(const MeasurementSet& ms, const std::string& command, bool showBL = false) {
   cout << command << std::endl;
   Vector<int> selectedAnts1;
   Vector<int> selectedAnts2;

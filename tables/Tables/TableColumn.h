@@ -30,8 +30,9 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/BaseColumn.h>
 #include <casacore/tables/Tables/BaseTable.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/IPosition.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -105,7 +106,7 @@ class TableColumn {
   TableColumn();
 
   // Construct the object for a column in the table using its name.
-  TableColumn(const Table&, const String& columnName);
+  TableColumn(const Table&, const std::string& columnName);
 
   // Construct the object for a column in the table using its index.
   // This allows to loop through all columns in a table as:
@@ -141,7 +142,7 @@ class TableColumn {
   // This is in fact only a shorthand for
   // <<br><src> reference (TableColumn (table, columnName)); </src>
   // <group>
-  void attach(const Table& table, const String& columnName) {
+  void attach(const Table& table, const std::string& columnName) {
     reference(TableColumn(table, columnName));
   }
   void attach(const Table& table, unsigned int columnIndex) {
@@ -277,7 +278,7 @@ class TableColumn {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, value);
   }
-  void getScalar(rownr_t rownr, String& value) const {
+  void getScalar(rownr_t rownr, std::string& value) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, value);
   }
@@ -297,7 +298,7 @@ class TableColumn {
   double asdouble(rownr_t rownr) const;
   Complex asComplex(rownr_t rownr) const;
   DComplex asDComplex(rownr_t rownr) const;
-  String asString(rownr_t rownr) const;
+  std::string asString(rownr_t rownr) const;
   // </group>
 
   // Get the value of a scalar in the given row.
@@ -305,55 +306,55 @@ class TableColumn {
   // Data type promotion is possible for the standard data types.
   // The functions are primarily meant for ScalarColumn<T>.
   // <group>
-  void getScalarValue(rownr_t rownr, bool* value, const String&) const {
+  void getScalarValue(rownr_t rownr, bool* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, unsigned char* value, const String&) const {
+  void getScalarValue(rownr_t rownr, unsigned char* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, short* value, const String&) const {
+  void getScalarValue(rownr_t rownr, short* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, unsigned short* value, const String&) const {
+  void getScalarValue(rownr_t rownr, unsigned short* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, int* value, const String&) const {
+  void getScalarValue(rownr_t rownr, int* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, unsigned int* value, const String&) const {
+  void getScalarValue(rownr_t rownr, unsigned int* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, int64_t* value, const String&) const {
+  void getScalarValue(rownr_t rownr, int64_t* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, float* value, const String&) const {
+  void getScalarValue(rownr_t rownr, float* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, double* value, const String&) const {
+  void getScalarValue(rownr_t rownr, double* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, Complex* value, const String&) const {
+  void getScalarValue(rownr_t rownr, Complex* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, DComplex* value, const String&) const {
+  void getScalarValue(rownr_t rownr, DComplex* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, String* value, const String&) const {
+  void getScalarValue(rownr_t rownr, std::string* value, const std::string&) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, *value);
   }
-  void getScalarValue(rownr_t rownr, void* value, const String& dataTypeId) const {
+  void getScalarValue(rownr_t rownr, void* value, const std::string& dataTypeId) const {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->getScalar(rownr, value, dataTypeId);
   }
@@ -432,11 +433,11 @@ class TableColumn {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->putScalar(rownr, value);
   }
-  void putScalar(rownr_t rownr, const String& value) {
+  void putScalar(rownr_t rownr, const std::string& value) {
     TABLECOLUMNCHECKROW(rownr);
     baseColPtr_p->putScalar(rownr, value);
   }
-  void putScalar(rownr_t rownr, const char* value) { putScalar(rownr, String(value)); }
+  void putScalar(rownr_t rownr, const char* value) { putScalar(rownr, std::string(value)); }
   // </group>
 
   // Check if the row number is valid.

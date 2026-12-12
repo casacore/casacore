@@ -29,11 +29,11 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <time.h>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 
 // <summary>
 // Visual indication of a tasks progress.
@@ -109,11 +109,11 @@ class ProgressMeter {
   // a couple of hundred times since the eye can't distinguish differences
   // in the progress bar position at that level. If updateEvery is <=0, it
   // is set to 1 for you.
-  ProgressMeter(double min, double max, const String &title, const String &subtitle,
-                const String &minlabel, const String &maxlabel, bool estimateTime = true,
+  ProgressMeter(double min, double max, const std::string &title, const std::string &subtitle,
+                const std::string &minlabel, const std::string &maxlabel, bool estimateTime = true,
                 int updateEvery = 1);
 
-  ProgressMeter(double min, double max, const String &title);
+  ProgressMeter(double min, double max, const std::string &title);
   // The destruction of the meter will cause an update to be sent with the
   // maximum value. This will usually cause the GUI window to be removed
   // from the screen. Thus the progress meter should generally live as long
@@ -144,8 +144,8 @@ class ProgressMeter {
 
   // These are set by ObjectController for executables that have the tasking
   // system in them, otherwise they are null and this class just does no-ops.
-  static int (*creation_function_p)(double, double, const String &, const String &, const String &,
-                                    const String &, bool);
+  static int (*creation_function_p)(double, double, const std::string &, const std::string &,
+                                    const std::string &, const std::string &, bool);
   static void (*update_function_p)(int, double);
   static void (*show_function_p)(int, double);
   static void (*busy_function_p)(int);

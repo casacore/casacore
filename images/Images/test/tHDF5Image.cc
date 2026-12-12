@@ -52,11 +52,13 @@
 #include <casacore/casa/stdlib.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 using namespace casacore;
 
 // Remove the dirname from the file name in an error message.
-String removeDir(const String& msg) {
-  String s = msg;
+std::string removeDir(const std::string& msg) {
+  std::string s = msg;
   RegexReplaceAll(s, Regex("/.*/t"), "t");
   return s;
 }
@@ -89,7 +91,7 @@ int main() {
     // Test copy constructor.  This is by reference so test that
     // this is so
     {
-      HDF5Image<float> pIm(String("tHDF5Image_tmp.img1"));
+      HDF5Image<float> pIm(std::string("tHDF5Image_tmp.img1"));
       HDF5Image<float> pIm2(pIm);
       pIm.putAt(float(1.0), IPosition(2, 0, 0));
       AlwaysAssert((pIm(IPosition(2, 0, 0)) == float(1.0)), AipsError);
@@ -102,7 +104,7 @@ int main() {
     // Test assignment.  This is by reference so test that
     // this is so
     {
-      HDF5Image<float> pIm(String("tHDF5Image_tmp.img1"));
+      HDF5Image<float> pIm(std::string("tHDF5Image_tmp.img1"));
       HDF5Image<float> pIm2(pIm);
       pIm2 = pIm;
       pIm.putAt(float(1.0), IPosition(2, 0, 0));
@@ -116,7 +118,7 @@ int main() {
     // Test clones.  There is not much we can do to make sure they are ok !
     // They are by reference too.
     {
-      HDF5Image<float> pIm(String("tHDF5Image_tmp.img1"));
+      HDF5Image<float> pIm(std::string("tHDF5Image_tmp.img1"));
       pIm.putAt(float(1.0), IPosition(2, 0, 0));
       AlwaysAssert((pIm(IPosition(2, 0, 0)) == float(1.0)), AipsError);
       Lattice<float>* lat = pIm.clone();
@@ -127,7 +129,7 @@ int main() {
       delete lat;
     }
     {
-      HDF5Image<float> pIm(String("tHDF5Image_tmp.img1"));
+      HDF5Image<float> pIm(std::string("tHDF5Image_tmp.img1"));
       pIm.putAt(float(1.0), IPosition(2, 0, 0));
       AlwaysAssert((pIm.getAt(IPosition(2, 0, 0)) == float(1.0)), AipsError);
       Lattice<float>* ii = pIm.cloneII();
@@ -140,9 +142,9 @@ int main() {
 
     // Test some miscellaneous little things
     {
-      HDF5Image<float> pIm(String("tHDF5Image_tmp.img1"));
-      AlwaysAssert(hdf5imagePixelType(String("tHDF5Image_tmp.img1")) == TpFloat, AipsError);
-      AlwaysAssert(pIm.name(true) == String("tHDF5Image_tmp.img1"), AipsError);
+      HDF5Image<float> pIm(std::string("tHDF5Image_tmp.img1"));
+      AlwaysAssert(hdf5imagePixelType(std::string("tHDF5Image_tmp.img1")) == TpFloat, AipsError);
+      AlwaysAssert(pIm.name(true) == "tHDF5Image_tmp.img1", AipsError);
       cout << "Absolute name = " << pIm.name(false) << endl;
       AlwaysAssert(pIm.isPaged(), AipsError);
       AlwaysAssert(pIm.isWritable(), AipsError);
@@ -169,7 +171,7 @@ int main() {
       AlwaysAssert(rec2.asDouble("y") == double(2.0), AipsError);
 
       CoordinateSystem cSys2 = pIm.coordinates();
-      Vector<String> axisUnits = cSys2.worldAxisUnits();
+      Vector<std::string> axisUnits = cSys2.worldAxisUnits();
       axisUnits(0) = "deg";
       axisUnits(1) = "deg";
       cSys2.setWorldAxisUnits(axisUnits);

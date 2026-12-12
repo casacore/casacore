@@ -28,6 +28,8 @@
 #include <casacore/lattices/LRegions/LCIntersection.h>
 #include <casacore/tables/Tables/TableRecord.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 WCIntersection::WCIntersection(const ImageRegion& region1, const ImageRegion& region2)
@@ -71,18 +73,18 @@ LCRegion* WCIntersection::doToLCRegion(const CoordinateSystem& cSys, const IPosi
   return new LCIntersection(true, regions);
 }
 
-String WCIntersection::className() { return "WCIntersection"; }
+std::string WCIntersection::className() { return "WCIntersection"; }
 
-String WCIntersection::type() const { return className(); }
+std::string WCIntersection::type() const { return className(); }
 
-TableRecord WCIntersection::toRecord(const String& tableName) const {
+TableRecord WCIntersection::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("regions", makeRecord(tableName));
   return rec;
 }
 
-WCIntersection* WCIntersection::fromRecord(const TableRecord& rec, const String& tableName) {
+WCIntersection* WCIntersection::fromRecord(const TableRecord& rec, const std::string& tableName) {
   Block<const WCRegion*> regions;
   unmakeRecord(regions, rec.asRecord("regions"), tableName);
   return new WCIntersection(true, regions);

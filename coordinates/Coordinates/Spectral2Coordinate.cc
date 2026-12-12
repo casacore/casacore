@@ -40,7 +40,8 @@
 #include <casacore/casa/Quanta/MVFrequency.h>
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/casa/Quanta/Unit.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -285,7 +286,7 @@ bool SpectralCoordinate::velocityToFrequency(Vector<double>& frequency,
   }
 }
 
-void SpectralCoordinate::makeVelocityMachine(const String& velUnit, MDoppler::Types velType,
+void SpectralCoordinate::makeVelocityMachine(const std::string& velUnit, MDoppler::Types velType,
                                              const Unit& freqUnit, MFrequency::Types freqType,
                                              double restFreq) {
   Quantum<double> rF(restFreq, freqUnit);
@@ -293,7 +294,8 @@ void SpectralCoordinate::makeVelocityMachine(const String& velUnit, MDoppler::Ty
                                            MDoppler::Ref(velType), Unit(velUnit));
 }
 
-void SpectralCoordinate::updateVelocityMachine(const String& velUnit, MDoppler::Types velType) {
+void SpectralCoordinate::updateVelocityMachine(const std::string& velUnit,
+                                               MDoppler::Types velType) {
   if (pVelocityMachine_p->getDopplerUnits().getName() != velUnit) {
     pVelocityMachine_p->set(Unit(velUnit));
   }
@@ -342,7 +344,7 @@ int SpectralCoordinate::makeConversionMachines(MFrequency::Types type,
   } else {
     // Set up units so we can just use doubles in conversions
 
-    String unit = worldAxisUnits()(0);
+    std::string unit = worldAxisUnits()(0);
     pConversionMachineTo_p->set(Unit(unit));
     pConversionMachineFrom_p->set(Unit(unit));
   }

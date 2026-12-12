@@ -26,6 +26,8 @@
 // # Includes
 #include <casacore/measures/Measures/MCDoppler.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Statics
@@ -124,7 +126,7 @@ void MCDoppler::doConvert(MVDoppler &in, MRBase &inref, MRBase &outref, const MC
   }  // for
 }
 
-String MCDoppler::showState() {
+std::string MCDoppler::showState() {
   std::call_once(theirInitOnceFlag, doFillState);
   return MCBase::showState(MCDoppler::FromTo_p[0], MDoppler::N_Types, MCDoppler::N_Routes,
                            MCDoppler::ToRef_p);

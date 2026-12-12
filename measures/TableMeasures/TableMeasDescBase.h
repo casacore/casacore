@@ -34,10 +34,11 @@
 #include <casacore/casa/Quanta/Unit.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class Table;
 class TableDesc;
 class TableRecord;
@@ -119,7 +120,7 @@ class TableMeasDescBase {
   void writeIfOld(const Table&);
 
   // Get the name of the underlying column.
-  const String& columnName() const { return itsValue.columnName(); }
+  const std::string& columnName() const { return itsValue.columnName(); }
 
   // Return the reference code.
   unsigned int getRefCode() const { return itsRef.getRefCode(); }
@@ -129,14 +130,14 @@ class TableMeasDescBase {
 
   // Returns the name of the ref code column when the ref code is variable.
   // The null string is returned if the ref code is not variable.
-  const String& refColumnName() const { return itsRef.columnName(); }
+  const std::string& refColumnName() const { return itsRef.columnName(); }
 
   // Returns a reference to its measure reference descriptor.
   const TableMeasRefDesc& getRefDesc() const { return itsRef; }
 
   // Get the name of the offset column. Empty string is returned if no
   // offset.
-  const String& offsetColumnName() const { return itsRef.offsetColumnName(); }
+  const std::string& offsetColumnName() const { return itsRef.offsetColumnName(); }
 
   // Returns true if an offset has been defined.
   bool hasOffset() const { return itsRef.hasOffset(); }
@@ -152,14 +153,16 @@ class TableMeasDescBase {
   const Measure& getOffset() const { return itsRef.getOffset(); }
 
   // Returns the descriptors measure type as a String.
-  const String& type() const { return itsMeasType.type(); }
+  const std::string& type() const { return itsMeasType.type(); }
 
   // Returns the reference code for this object given a string.  Throws
   // an exception if the refString is invalid for this object.
-  unsigned int refCode(const String& refString) const { return itsMeasType.refCode(refString); }
+  unsigned int refCode(const std::string& refString) const {
+    return itsMeasType.refCode(refString);
+  }
 
   // Translates the refCode for the descriptors measure type.
-  const String& refType(unsigned int refCode) const { return itsMeasType.refType(refCode); }
+  const std::string& refType(unsigned int refCode) const { return itsMeasType.refType(refCode); }
 
   // Return the Units of the Measure values
   const Vector<Unit>& getUnits() const { return itsUnits; }
@@ -174,7 +177,7 @@ class TableMeasDescBase {
   // </group>
 
   // Reconstructs the object for the given table and column name.
-  static TableMeasDescBase* reconstruct(const Table& tab, const String& columnName);
+  static TableMeasDescBase* reconstruct(const Table& tab, const std::string& columnName);
 
   // Does this column contain table measures?
   static bool hasMeasures(const TableColumn& column);

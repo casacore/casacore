@@ -28,6 +28,8 @@
 #include <casacore/lattices/LRegions/LCDifference.h>
 #include <casacore/tables/Tables/TableRecord.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 WCDifference::WCDifference(const ImageRegion& region1, const ImageRegion& region2)
@@ -61,18 +63,18 @@ LCRegion* WCDifference::doToLCRegion(const CoordinateSystem& cSys, const IPositi
   return new LCDifference(true, regions);
 }
 
-String WCDifference::className() { return "WCDifference"; }
+std::string WCDifference::className() { return "WCDifference"; }
 
-String WCDifference::type() const { return className(); }
+std::string WCDifference::type() const { return className(); }
 
-TableRecord WCDifference::toRecord(const String& tableName) const {
+TableRecord WCDifference::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("regions", makeRecord(tableName));
   return rec;
 }
 
-WCDifference* WCDifference::fromRecord(const TableRecord& rec, const String& tableName) {
+WCDifference* WCDifference::fromRecord(const TableRecord& rec, const std::string& tableName) {
   Block<const WCRegion*> regions;
   unmakeRecord(regions, rec.asRecord("regions"), tableName);
   return new WCDifference(true, regions);

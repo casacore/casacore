@@ -27,6 +27,7 @@
 #include <casacore/tables/TaQL/TableParseGroupby.h>
 #include <casacore/tables/Tables/TableError.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -147,9 +148,9 @@ std::shared_ptr<ArrayBase> TableParseSortKey::addSortValues(Sort& sort, Sort::Or
       sort.sortKey(array->data(), TpDComplex, 0, order);
     } break;
     case TpString: {
-      auto array = std::make_shared<Array<String>>(node_p.getColumnString(rownrs));
+      auto array = std::make_shared<Array<std::string>>(node_p.getColumnString(rownrs));
       if (!array->contiguousStorage()) {
-        array = std::make_shared<Array<String>>(array->copy());
+        array = std::make_shared<Array<std::string>>(array->copy());
       }
       arrPtr = array;
       sort.sortKey(array->data(), TpString, 0, order);

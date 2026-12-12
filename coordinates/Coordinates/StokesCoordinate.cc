@@ -36,6 +36,8 @@
 
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 StokesCoordinate::StokesCoordinate(const Vector<int> &whichStokes)
@@ -85,7 +87,7 @@ StokesCoordinate::~StokesCoordinate() {}
 
 Coordinate::Type StokesCoordinate::type() const { return Coordinate::STOKES; }
 
-String StokesCoordinate::showType() const { return String("Stokes"); }
+std::string StokesCoordinate::showType() const { return "Stokes"; }
 
 unsigned int StokesCoordinate::nPixelAxes() const { return 1; }
 
@@ -148,9 +150,9 @@ Vector<int> StokesCoordinate::stokes() const {
   return Vector<int>(values_p.begin(), values_p.end());
 }
 
-Vector<String> StokesCoordinate::stokesStrings() const {
+Vector<std::string> StokesCoordinate::stokesStrings() const {
   unsigned int n = values_p.size();
-  Vector<String> ret(n);
+  Vector<std::string> ret(n);
   for (unsigned int i = 0; i < n; i++) {
     ret[i] = Stokes::name(Stokes::type(values_p[i]));
   }
@@ -186,14 +188,14 @@ void StokesCoordinate::setStokes(const Vector<int> &whichStokes) {
   cdelt_p = 1.0;
 }
 
-Vector<String> StokesCoordinate::worldAxisNames() const {
-  Vector<String> names(1);
+Vector<std::string> StokesCoordinate::worldAxisNames() const {
+  Vector<std::string> names(1);
   names = name_p;
   return names;
 }
 
-Vector<String> StokesCoordinate::worldAxisUnits() const {
-  Vector<String> units(1);
+Vector<std::string> StokesCoordinate::worldAxisUnits() const {
+  Vector<std::string> units(1);
   units = unit_p;
   return units;
 }
@@ -222,7 +224,7 @@ Vector<double> StokesCoordinate::referenceValue() const {
   return crval;
 }
 
-bool StokesCoordinate::setWorldAxisNames(const Vector<String> &names) {
+bool StokesCoordinate::setWorldAxisNames(const Vector<std::string> &names) {
   bool ok = names.nelements() == 1;
   if (!ok) {
     set_error("names vector must be of length 1");
@@ -232,7 +234,7 @@ bool StokesCoordinate::setWorldAxisNames(const Vector<String> &names) {
   return ok;
 }
 
-bool StokesCoordinate::setWorldAxisUnits(const Vector<String> &) { return true; }
+bool StokesCoordinate::setWorldAxisUnits(const Vector<std::string> &) { return true; }
 
 bool StokesCoordinate::setReferencePixel(const Vector<double> &) { return true; }
 
@@ -322,7 +324,7 @@ bool StokesCoordinate::doNearPixel(const Coordinate &other, const Vector<bool> &
   return true;
 }
 
-bool StokesCoordinate::save(RecordInterface &container, const String &fieldName) const
+bool StokesCoordinate::save(RecordInterface &container, const std::string &fieldName) const
 
 {
   bool ok = !container.isDefined(fieldName);
@@ -330,7 +332,7 @@ bool StokesCoordinate::save(RecordInterface &container, const String &fieldName)
     Record subrec;
     subrec.define("axes", worldAxisNames());
     //
-    Vector<String> stokes(nValues_p);
+    Vector<std::string> stokes(nValues_p);
     for (int i = 0; i < nValues_p; i++) {
       stokes(i) = Stokes::name(Stokes::type(values_p[i]));
     }
@@ -355,7 +357,7 @@ bool StokesCoordinate::save(RecordInterface &container, const String &fieldName)
 }
 
 StokesCoordinate *StokesCoordinate::restore(const RecordInterface &container,
-                                            const String &fieldName) {
+                                            const std::string &fieldName) {
   if (!container.isDefined(fieldName)) {
     return nullptr;
   }
@@ -365,13 +367,13 @@ StokesCoordinate *StokesCoordinate::restore(const RecordInterface &container,
   if (!subrec.isDefined("axes")) {
     return nullptr;
   }
-  Vector<String> axes;
+  Vector<std::string> axes;
   subrec.get("axes", axes);
   //
   if (!subrec.isDefined("stokes")) {
     return nullptr;
   }
-  Vector<String> stokes;
+  Vector<std::string> stokes;
   subrec.get("stokes", stokes);
   Vector<int> istokes(stokes.nelements());
   for (unsigned int i = 0; i < istokes.nelements(); i++) {
@@ -420,8 +422,8 @@ StokesCoordinate *StokesCoordinate::restore(const RecordInterface &container,
 
 Coordinate *StokesCoordinate::clone() const { return new StokesCoordinate(*this); }
 
-String StokesCoordinate::format(String &units, Coordinate::formatType, double worldValue,
-                                unsigned int worldAxis, bool, bool, int, bool) const
+std::string StokesCoordinate::format(std::string &units, Coordinate::formatType, double worldValue,
+                                     unsigned int worldAxis, bool, bool, int, bool) const
 //
 // world  abs=rel for Stokes
 //
@@ -443,7 +445,7 @@ void StokesCoordinate::makePixelRelative(Vector<double> &pixel) const
   } else {
     ostringstream os;
     os << "Absolute pixel " << index << " is out of range [0.." << nValues_p - 1 << "]";
-    String s(os.str());
+    std::string s(os.str());
     throw(AipsError(s));
   }
 }
@@ -460,7 +462,7 @@ void StokesCoordinate::makePixelAbsolute(Vector<double> &pixel) const
   if (index < 0 || index >= nValues_p) {
     ostringstream os;
     os << "Absolute pixel " << index << " is out of range [0.." << nValues_p - 1 << "]";
-    String s(os.str());
+    std::string s(os.str());
     throw(AipsError(s));
   }
 }
@@ -502,7 +504,7 @@ bool StokesCoordinate::toPixel(double &pixel, const double world) const {
   if (!found) {
     ostringstream os;
     Stokes::StokesTypes t0 = toWorld(world);
-    String t = Stokes::name(t0);
+    std::string t = Stokes::name(t0);
     os << "Stokes value " << t << " is not contained in this StokesCoordinate";
     set_error(os.str());
     return false;

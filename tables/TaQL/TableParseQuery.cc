@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/TableParseQuery.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/TableParseFunc.h>
 #include <casacore/tables/TaQL/TableParseUtil.h>
 #include <casacore/tables/TaQL/TaQLNode.h>
@@ -59,6 +60,7 @@
 #include <casacore/casa/OS/Timer.h>
 #include <casacore/casa/ostream.h>
 #include <algorithm>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -99,7 +101,7 @@ void TableParseQuery::replaceTable(const Table& table) {
 // # Lookup a field name in the table for which the shorthand is given.
 // # If no shorthand is given, use the first table.
 // # The shorthand and name are separated by a period.
-TableExprNode TableParseQuery::handleKeyCol(const String& name, bool tryProj) {
+TableExprNode TableParseQuery::handleKeyCol(const std::string& name, bool tryProj) {
   return tableProject_p.handleKeyCol(name, tryProj, *this);
 }
 
@@ -119,7 +121,8 @@ TableExprNode TableParseQuery::handleSlice(const TableExprNode& array,
 }
 
 // # Parse the name of a function.
-TableExprNode TableParseQuery::handleFunc(const String& name, const TableExprNodeSet& arguments,
+TableExprNode TableParseQuery::handleFunc(const std::string& name,
+                                          const TableExprNodeSet& arguments,
                                           const TaQLStyle& style) {
   // # No functions have to be ignored.
   Vector<int> ignoreFuncs;
@@ -141,9 +144,9 @@ TableExprNode TableParseQuery::handleFunc(const String& name, const TableExprNod
 // # Only take the part beyond the period.
 // # Extend the block each time. Since there are only a few column names,
 // # this will not be too expensive.
-void TableParseQuery::handleColumn(int stringType, const String& name, const TableExprNode& expr,
-                                   const String& newName, const String& newNameMask,
-                                   const String& newDtype) {
+void TableParseQuery::handleColumn(int stringType, const std::string& name,
+                                   const TableExprNode& expr, const std::string& newName,
+                                   const std::string& newNameMask, const std::string& newDtype) {
   tableProject_p.handleColumn(stringType, name, expr, newName, newNameMask, newDtype, *this);
 }
 
@@ -159,7 +162,7 @@ Table TableParseQuery::createTable(const TableDesc& td, int64_t nrow, const Reco
                                    const std::vector<TableParseQuery*>& stack) {
   // If the table name contains ::, a subtable has to be created.
   // Split the name at the last ::.
-  Vector<String> parts = stringToVector(resultName_p, std::regex("::"));
+  Vector<std::string> parts = stringToVector(resultName_p, std::regex("::"));
   if (parts.size() > 1) {
     return createSubTable(parts[parts.size() - 1], td, nrow, dmInfo, tempTables, stack);
   }
@@ -183,8 +186,8 @@ Table TableParseQuery::createTable(const TableDesc& td, int64_t nrow, const Reco
   return tab;
 }
 
-Table TableParseQuery::createSubTable(const String& subtableName, const TableDesc& td, int64_t nrow,
-                                      const Record& dmInfo,
+Table TableParseQuery::createSubTable(const std::string& subtableName, const TableDesc& td,
+                                      int64_t nrow, const Record& dmInfo,
                                       const std::vector<const Table*>& tempTables,
                                       const std::vector<TableParseQuery*>& stack) {
   Table parent(TableParseUtil::openParentTable(resultName_p, subtableName, tempTables, stack));
@@ -194,8 +197,8 @@ Table TableParseQuery::createSubTable(const String& subtableName, const TableDes
 }
 
 // # Add a column specification.
-void TableParseQuery::handleColSpec(const String& colName, const String& likeColName,
-                                    const String& dtstr, const Record& spec, bool isCOrder) {
+void TableParseQuery::handleColSpec(const std::string& colName, const std::string& likeColName,
+                                    const std::string& dtstr, const Record& spec, bool isCOrder) {
   tableProject_p.handleColSpec(colName, likeColName, dtstr, spec, isCOrder);
 }
 
@@ -210,11 +213,11 @@ void TableParseQuery::handleDropTab(const std::vector<const Table*>& tempTables,
   // Delete all tables. It has already been checked they exist.
   for (TableParsePair& tab : tableList_p.fromTablesNC()) {
     // Split the name on :: to see if a subtable has to be deleted.
-    Vector<String> parts = stringToVector(tab.name(), std::regex("::"));
+    Vector<std::string> parts = stringToVector(tab.name(), std::regex("::"));
     if (parts.size() > 1) {
       // There is a subtable, so delete the keyword in its parent.
       // First get the size of the parent name.
-      const String& subName(parts[parts.size() - 1]);
+      const std::string& subName(parts[parts.size() - 1]);
       size_t sz = tab.name().size() - subName.size() - 2;
       Table parent(TableParseUtil::getTable(tab.tabnr(), tab.name().substr(0, sz), Table(),
                                             tempTables, stack));
@@ -254,8 +257,8 @@ void TableParseQuery::initDescriptions(const TableDesc& desc, const Record& dmin
   tableProject_p.initDescriptions(desc, dminfo);
 }
 
-ValueHolder TableParseQuery::getRecFld(const String& name) {
-  String keyName;
+ValueHolder TableParseQuery::getRecFld(const std::string& name) {
+  std::string keyName;
   const TableRecord& keyset = findKeyword(name, keyName, false);
   int fieldnr = keyset.fieldNumber(keyName);
   if (fieldnr < 0) {
@@ -264,17 +267,18 @@ ValueHolder TableParseQuery::getRecFld(const String& name) {
   return keyset.asValueHolder(fieldnr);
 }
 
-TableRecord& TableParseQuery::findKeyword(const String& name, String& keyName, bool update) {
+TableRecord& TableParseQuery::findKeyword(const std::string& name, std::string& keyName,
+                                          bool update) {
   // # Split the name into optional shorthand, column, and keyword.
-  String shand, columnName;
-  Vector<String> fieldNames;
+  std::string shand, columnName;
+  Vector<std::string> fieldNames;
   TableParseUtil::splitName(shand, columnName, fieldNames, name, true, true, false);
   Table tab = tableList_p.findTable(shand, false).table();
   if (tab.isNull()) {
     throw(TableInvExpr("Shorthand " + shand + " not defined in FROM clause"));
   }
   TableRecord* rec;
-  String fullName;
+  std::string fullName;
   if (columnName.empty()) {
     if (update) {
       rec = TableExprNode::findLastKeyRec(tab.rwKeywordSet(), fieldNames, fullName);
@@ -294,9 +298,9 @@ TableRecord& TableParseQuery::findKeyword(const String& name, String& keyName, b
   return *rec;
 }
 
-void TableParseQuery::handleSetKey(const String& name, const String& dtype,
+void TableParseQuery::handleSetKey(const std::string& name, const std::string& dtype,
                                    const ValueHolder& value) {
-  String keyName;
+  std::string keyName;
   TableRecord& keyset = findKeyword(name, keyName);
   if (value.dataType() == TpString || value.dataType() == TpRecord) {
     keyset.defineFromValueHolder(keyName, value);
@@ -315,14 +319,14 @@ void TableParseQuery::handleCopyCol(bool showTimings) {
   }
 }
 
-void TableParseQuery::handleRenameKey(const String& oldName, const String& newName) {
-  String keyName;
+void TableParseQuery::handleRenameKey(const std::string& oldName, const std::string& newName) {
+  std::string keyName;
   TableRecord& keyset = findKeyword(oldName, keyName);
   keyset.renameField(newName, keyName);
 }
 
-void TableParseQuery::handleRemoveKey(const String& name) {
-  String keyName;
+void TableParseQuery::handleRemoveKey(const std::string& name) {
+  std::string keyName;
   TableRecord& keyset = findKeyword(name, keyName);
   keyset.removeField(keyName);
 }
@@ -437,7 +441,7 @@ void TableParseQuery::handleTableNoFrom() {
   // Add a temp table with no columns and some rows to the FROM list.
   Table tab(Table::Memory);
   tab.addRow(nrow);
-  tableList_p.addTable(-1, String(), tab, String(), true, std::vector<const Table*>(),
+  tableList_p.addTable(-1, std::string(), tab, std::string(), true, std::vector<const Table*>(),
                        std::vector<TableParseQuery*>());
 }
 
@@ -474,7 +478,7 @@ void TableParseQuery::handleInsert() {
   }
   // Check if #columns and values match.
   // Copy the names to the update objects.
-  const Block<String>& colNames = tableProject_p.getColumnNames();
+  const Block<std::string>& colNames = tableProject_p.getColumnNames();
   if (update_p.size() != colNames.size()) {
     throw TableInvExpr(
         "Error in INSERT command; nr of columns (=" + std::to_string(colNames.size()) +
@@ -513,7 +517,7 @@ void TableParseQuery::doUpdate(bool showTimings, const Table& origTable, Table& 
     TableParseUpdate& key = *(update_p[i]);
     key.check(origTable, updTable);
     // Correct, so attach the TableColumn objects.
-    const String& colNameMask = key.columnNameMask();
+    const std::string& colNameMask = key.columnNameMask();
     if (!colNameMask.empty()) {
       maskCols[i].attach(updTable, colNameMask);
     }
@@ -593,13 +597,13 @@ Table TableParseQuery::doInsert(bool showTimings, Table& table) {
     tableProject_p.setStoredColumns();
   }
   // Get the source columns.
-  Block<String> sourceNames;
+  Block<std::string> sourceNames;
   sourceNames = insSel_p->getColumnNames();
   if (sourceNames.size() == 0) {
     sourceNames = TableParseUtil::getStoredColumns(sel);
   }
   // Check if the number of columns match.
-  const Block<String>& colNames = tableProject_p.getColumnNames();
+  const Block<std::string>& colNames = tableProject_p.getColumnNames();
   if (sourceNames.size() != colNames.size()) {
     throw TableInvExpr(
         "Error in INSERT command; nr of columns (=" + std::to_string(colNames.size()) +
@@ -622,8 +626,8 @@ Table TableParseQuery::doInsert(bool showTimings, Table& table) {
   Vector<rownr_t> rownrs(sel.nrow());
   indgen(rownrs, rownr);  // fill with rownr, rownr+1, etc.
   Table tab = table(rownrs);
-  TableRow rowto(tab, Vector<String>(colNames.begin(), colNames.end()));
-  ROTableRow rowfrom(sel, Vector<String>(sourceNames.begin(), sourceNames.end()));
+  TableRow rowto(tab, Vector<std::string>(colNames.begin(), colNames.end()));
+  ROTableRow rowfrom(sel, Vector<std::string>(sourceNames.begin(), sourceNames.end()));
   for (rownr_t i = 0; i < sel.nrow(); i++) {
     rowto.put(i, rowfrom.get(i), false);
   }
@@ -664,8 +668,8 @@ Table TableParseQuery::doCount(bool showTimings, const Table& table) {
   tab.addColumn(countDesc);
   ScalarColumn<int64_t> countCol(tab, "_COUNT_");
   // Iterate for all columns through the input table.
-  Vector<String> colNames = intab.tableDesc().columnNames();
-  Block<String> bcolNames(colNames.size());
+  Vector<std::string> colNames = intab.tableDesc().columnNames();
+  Block<std::string> bcolNames(colNames.size());
   std::copy(colNames.begin(), colNames.end(), bcolNames.begin());
   TableIterator iter(intab, bcolNames);
   while (!iter.pastEnd()) {
@@ -838,9 +842,9 @@ Table TableParseQuery::doFinish(bool showTimings, Table& table,
   Table result(table);
   // If the table name contains ::, a subtable has to be created.
   // Split the name at the last ::.
-  Vector<String> parts = stringToVector(resultName_p, std::regex("::"));
+  Vector<std::string> parts = stringToVector(resultName_p, std::regex("::"));
   Table parent;
-  String fullName(resultName_p);
+  std::string fullName(resultName_p);
   if (parts.size() > 1) {
     parent =
         TableParseUtil::openParentTable(resultName_p, parts[parts.size() - 1], tempTables, stack);
@@ -898,10 +902,10 @@ Table TableParseQuery::doDistinct(bool showTimings, const Table& table) {
 }
 
 // # Keep the name of the resulting table.
-void TableParseQuery::handleGiving(const String& name, const Record& rec) {
+void TableParseQuery::handleGiving(const std::string& name, const Record& rec) {
   resultName_p = name;
   for (unsigned int i = 0; i < rec.nfields(); ++i) {
-    String fldName = rec.name(i);
+    std::string fldName = rec.name(i);
     ToLowerCaseInPlace(fldName);
     bool done = false;
     if (rec.dataType(i) == TpBool) {
@@ -935,7 +939,7 @@ void TableParseQuery::handleGiving(const String& name, const Record& rec) {
       bool ok = false;
       if (rec.dataType(i) == TpString) {
         ok = true;
-        String str = rec.asString(i);
+        std::string str = rec.asString(i);
         ToLowerCaseInPlace(str);
         if (str == "plain") {
           resultType_p = 3;
@@ -956,7 +960,7 @@ void TableParseQuery::handleGiving(const String& name, const Record& rec) {
       bool ok = false;
       if (rec.dataType(i) == TpString) {
         ok = true;
-        String str = rec.asString(i);
+        std::string str = rec.asString(i);
         ToLowerCaseInPlace(str);
         if (str == "big") {
           endianFormat_p = Table::BigEndian;
@@ -979,7 +983,7 @@ void TableParseQuery::handleGiving(const String& name, const Record& rec) {
       bool ok = false;
       if (rec.dataType(i) == TpString) {
         ok = true;
-        String str = rec.asString(i);
+        std::string str = rec.asString(i);
         ToLowerCaseInPlace(str);
         if (str == "multifile") {
           storageOption_p.setOption(StorageOption::MultiFile);
@@ -1250,7 +1254,8 @@ void TableParseQuery::execute(bool showTimings, bool setInGiving, bool mustSelec
   table_p = resultTable;
 }
 
-String TableParseQuery::getTableStructure(const Vector<String>& parts, const TaQLStyle& style) {
+std::string TableParseQuery::getTableStructure(const Vector<std::string>& parts,
+                                               const TaQLStyle& style) {
   bool showdm = false;
   bool showcol = true;
   bool showsub = false;
@@ -1258,7 +1263,7 @@ String TableParseQuery::getTableStructure(const Vector<String>& parts, const TaQ
   bool tabkey = false;
   bool colkey = false;
   for (unsigned int i = 2; i < parts.size(); ++i) {
-    String opt(parts[i]);
+    std::string opt(parts[i]);
     ToLowerCaseInPlace(opt);
     bool fop = true;
     if (opt.size() > 2 && opt.substr(0, 2) == "no") {

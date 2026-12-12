@@ -32,6 +32,8 @@
 #include <casacore/tables/Tables/TableProxy.h>
 #include <casacore/casa/HDF5/HDF5Group.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -61,7 +63,7 @@ class ImageAttrGroupHDF5 : public ImageAttrGroup {
 
   // Construct the object for an attribute group in the image.
   // If present, it reads all attributes.
-  ImageAttrGroupHDF5(const HDF5Group& image, const String& attrGroupName, bool writable);
+  ImageAttrGroupHDF5(const HDF5Group& image, const std::string& attrGroupName, bool writable);
 
   virtual ~ImageAttrGroupHDF5();
 
@@ -69,43 +71,43 @@ class ImageAttrGroupHDF5 : public ImageAttrGroup {
   bool isNull() const { return itsRecord.empty(); }
 
   // Flush the attibrutes if needed.
-  void flush(HDF5Group& image, const String& attrGroupName);
+  void flush(HDF5Group& image, const std::string& attrGroupName);
 
   // Get the number of rows in the group.
   virtual unsigned int nrows() const;
 
   // Test if an attribute exists.
-  virtual bool hasAttr(const String& attrName) const;
+  virtual bool hasAttr(const std::string& attrName) const;
 
   // Get all attribute names.
-  virtual Vector<String> attrNames() const;
+  virtual Vector<std::string> attrNames() const;
 
   // Get the datatype of a attribute.
   // It returns TpOther if the attribute is not defined.
-  virtual DataType dataType(const String& attrName) const;
+  virtual DataType dataType(const std::string& attrName) const;
 
   // Get the data of the given attribute in the given row.
-  virtual ValueHolder getData(const String& attrName, unsigned int rownr);
+  virtual ValueHolder getData(const std::string& attrName, unsigned int rownr);
 
   // Get the data of all attributes in a rows.
   virtual Record getDataRow(unsigned int rownr);
 
   // Get the possible units of the values (stored as attrName_UNIT).
   // An empty vector is returned if the attribute has no units.
-  virtual Vector<String> getUnit(const String& attrName);
+  virtual Vector<std::string> getUnit(const std::string& attrName);
 
   // Get the possible measure info as type,Ref (stored as attrName_MEASINFO).
   // An empty vector is returned if the attribute has no MEASINFO.
-  virtual Vector<String> getMeasInfo(const String& attrName);
+  virtual Vector<std::string> getMeasInfo(const std::string& attrName);
 
   // Put the data of the given attribute.
   // If the table does not contain data yet, it will be sized to the size
   // of the vector. Otherwise the vector size has to match the table size.
   // <br>If not empty, the units and MEASINFO will be put as column keywords.
   // The MEASINFO vector must be given as type,Ref.
-  virtual void putData(const String& attrName, unsigned int rownr, const ValueHolder& data,
-                       const Vector<String>& units = Vector<String>(),
-                       const Vector<String>& measInfo = Vector<String>());
+  virtual void putData(const std::string& attrName, unsigned int rownr, const ValueHolder& data,
+                       const Vector<std::string>& units = Vector<std::string>(),
+                       const Vector<std::string>& measInfo = Vector<std::string>());
 
  private:
   // Check the rownr and add a row if needed.

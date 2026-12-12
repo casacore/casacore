@@ -28,6 +28,8 @@
 #include <casacore/casa/Utilities/MUString.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constants
@@ -40,14 +42,14 @@ Measure::~Measure() {}
 // # Operators
 
 // # Member functions
-unsigned int Measure::giveMe(const String &in, int N_name, const String tname[]) {
+unsigned int Measure::giveMe(const std::string &in, int N_name, const std::string tname[]) {
   return MUString::minimaxNC(in, N_name, tname);
 }
 
-const String *Measure::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *Measure::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
   static const int N_name = 0;
   static const int N_extra = 0;
-  static const String *tname = nullptr;
+  static const std::string *tname = nullptr;
   static const unsigned int *oname = nullptr;
 
   nall = N_name;

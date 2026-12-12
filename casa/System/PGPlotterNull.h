@@ -30,9 +30,9 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/System/PGPlotter.h>
 
-namespace casacore {  // # NAMESPACE CASACORE - BEGIN
+#include <string>
 
-class String;
+namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
 // Plot to a PGPLOT device "local" to this process.
@@ -93,14 +93,14 @@ class PGPlotterNull : public PGPlotterInterface {
   //   <li> An <linkto class="AipsError">AipsError</linkto> will be thrown
   //        if the underlying PGPLOT open fails for some reason.
   // </thrown>
-  PGPlotterNull(const String &device);
+  PGPlotterNull(const std::string &device);
   // The destructor closes the pgplot device.
   virtual ~PGPlotterNull();
 
   // The create function to create a PGPlotter object using a PGPlotterNull.
   // It only uses the device argument.
-  static PGPlotter createPlotter(const String &device, unsigned int, unsigned int, unsigned int,
-                                 unsigned int);
+  static PGPlotter createPlotter(const std::string &device, unsigned int, unsigned int,
+                                 unsigned int, unsigned int);
 
   // This is an emulated standard PGPLOT command. It returns a record
   // containing the fields:
@@ -121,13 +121,13 @@ class PGPlotterNull : public PGPlotterInterface {
   virtual void ask(bool flag);
   virtual void bbuf();
   virtual void bin(const Vector<float> &x, const Vector<float> &data, bool center);
-  virtual void box(const String &xopt, float xtick, int nxsub, const String &yopt, float ytick,
-                   int nysub);
+  virtual void box(const std::string &xopt, float xtick, int nxsub, const std::string &yopt,
+                   float ytick, int nysub);
   virtual void circ(float xcent, float ycent, float radius);
   virtual void conb(const Matrix<float> &a, const Vector<float> &c, const Vector<float> &tr,
                     float blank);
-  virtual void conl(const Matrix<float> &a, float c, const Vector<float> &tr, const String &label,
-                    int intval, int minint);
+  virtual void conl(const Matrix<float> &a, float c, const Vector<float> &tr,
+                    const std::string &label, int intval, int minint);
   virtual void cons(const Matrix<float> &a, const Vector<float> &c, const Vector<float> &tr);
   virtual void cont(const Matrix<float> &a, const Vector<float> &c, bool nc,
                     const Vector<float> &tr);
@@ -149,13 +149,14 @@ class PGPlotterNull : public PGPlotterInterface {
   virtual void hist(const Vector<float> &data, float datmin, float datmax, int nbin, int pcflag);
   virtual void iden();
   virtual void imag(const Matrix<float> &a, float a1, float a2, const Vector<float> &tr);
-  virtual void lab(const String &xlbl, const String &ylbl, const String &toplbl);
+  virtual void lab(const std::string &xlbl, const std::string &ylbl, const std::string &toplbl);
   virtual void ldev();
-  virtual Vector<float> len(int units, const String &string);
+  virtual Vector<float> len(int units, const std::string &string);
   virtual void line(const Vector<float> &xpts, const Vector<float> &ypts);
   virtual void move(float x, float y);
-  virtual void mtxt(const String &side, float disp, float coord, float fjust, const String &text);
-  virtual String numb(int mm, int pp, int form);
+  virtual void mtxt(const std::string &side, float disp, float coord, float fjust,
+                    const std::string &text);
+  virtual std::string numb(int mm, int pp, int form);
   virtual void page();
   virtual void panl(int ix, int iy);
   virtual void pap(float width, float aspect);
@@ -163,7 +164,7 @@ class PGPlotterNull : public PGPlotterInterface {
   virtual void pnts(const Vector<float> &x, const Vector<float> &y, const Vector<int> symbol);
   virtual void poly(const Vector<float> &xpts, const Vector<float> &ypts);
   virtual void pt(const Vector<float> &xpts, const Vector<float> &ypts, int symbol);
-  virtual void ptxt(float x, float y, float angle, float fjust, const String &text);
+  virtual void ptxt(float x, float y, float angle, float fjust, const std::string &text);
   virtual Vector<float> qah();
   virtual int qcf();
   virtual float qch();
@@ -175,13 +176,13 @@ class PGPlotterNull : public PGPlotterInterface {
   virtual int qfs();
   virtual Vector<float> qhs();
   virtual int qid();
-  virtual String qinf(const String &item);
+  virtual std::string qinf(const std::string &item);
   virtual int qitf();
   virtual int qls();
   virtual int qlw();
   virtual Vector<float> qpos();
   virtual int qtbg();
-  virtual Vector<float> qtxt(float x, float y, float angle, float fjust, const String &text);
+  virtual Vector<float> qtxt(float x, float y, float angle, float fjust, const std::string &text);
   virtual Vector<float> qvp(int units);
   virtual Vector<float> qvsz(int units);
   virtual Vector<float> qwin();
@@ -195,7 +196,7 @@ class PGPlotterNull : public PGPlotterInterface {
   virtual void sci(int ci);
   virtual void scir(int icilo, int icihi);
   virtual void scr(int ci, float cr, float cg, float cb);
-  virtual void scrn(int ci, const String &name);
+  virtual void scrn(int ci, const std::string &name);
   virtual void sfs(int fs);
   virtual void shls(int ci, float ch, float cl, float cs);
   virtual void shs(float angle, float sepn, float phase);
@@ -206,17 +207,17 @@ class PGPlotterNull : public PGPlotterInterface {
   virtual void subp(int nxsub, int nysub);
   virtual void svp(float xleft, float xright, float ybot, float ytop);
   virtual void swin(float x1, float x2, float y1, float y2);
-  virtual void tbox(const String &xopt, float xtick, int nxsub, const String &yopt, float ytick,
-                    int nysub);
-  virtual void text(float x, float y, const String &text);
+  virtual void tbox(const std::string &xopt, float xtick, int nxsub, const std::string &yopt,
+                    float ytick, int nysub);
+  virtual void text(float x, float y, const std::string &text);
   virtual void unsa();
   virtual void updt();
   virtual void vect(const Matrix<float> &a, const Matrix<float> &b, float c, int nc,
                     const Vector<float> &tr, float blank);
   virtual void vsiz(float xleft, float xright, float ybot, float ytop);
   virtual void vstd();
-  virtual void wedg(const String &side, float disp, float width, float fg, float bg,
-                    const String &label);
+  virtual void wedg(const std::string &side, float disp, float width, float fg, float bg,
+                    const std::string &label);
   virtual void wnad(float x1, float x2, float y1, float y2);
   // </group>
 

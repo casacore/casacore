@@ -33,7 +33,8 @@
 
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/ms/MSSel/MSSelectableTable.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -106,15 +107,15 @@ class MSParse {
   MSParse& operator=(const MSParse&);
 
   // Associate the ms and the shorthand.
-  MSParse(const MeasurementSet* ms, const String& shorthand);
+  MSParse(const MeasurementSet* ms, const std::string& shorthand);
   // Associate the ms and the shorthand.
-  MSParse(const MSSelectableTable* ms, const String& shorthand);
+  MSParse(const MSSelectableTable* ms, const std::string& shorthand);
 
   // Test if shorthand matches.
-  bool test(const String& shortHand) const;
+  bool test(const std::string& shortHand) const;
 
   // Get the shorthand.
-  String& shorthand();
+  std::string& shorthand();
 
   // Get ms object.
   MeasurementSet* ms();
@@ -128,7 +129,7 @@ class MSParse {
   void addCondition(TableExprNode& target, TableExprNode& source);
 
  private:
-  String shorthand_p;
+  std::string shorthand_p;
   // The following exists for the period we make the transition from
   // using MS to using MSSelectableTable.  Till then, both interfaces
   // have to be supported.

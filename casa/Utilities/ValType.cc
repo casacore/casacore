@@ -28,6 +28,7 @@
 #include <casacore/casa/OS/LECanonicalConversion.h>
 #include <casacore/casa/BasicSL/Constants.h>
 #include <limits.h>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -48,10 +49,10 @@ const float ValType::undeffloat = -FLT_MIN;
 const Complex ValType::undefcomplex(-FLT_MIN, -FLT_MIN);
 const double ValType::undefdouble = -DBL_MIN;
 const DComplex ValType::undefdcomplex(-DBL_MIN, -DBL_MIN);
-const String ValType::undefstring("");
+const std::string ValType::undefstring("");
 
 // # Get the name of the data type.
-const String& ValType::getTypeStr(DataType dt) {
+const std::string& ValType::getTypeStr(DataType dt) {
   switch (dt) {
     case TpBool:
       return strbool();
@@ -132,7 +133,7 @@ int ValType::getTypeSize(DataType dt) {
       return sizeof(DComplex);
     case TpString:
     case TpArrayString:
-      return sizeof(String);
+      return sizeof(std::string);
     default:
       break;
   }
@@ -425,7 +426,7 @@ ObjCompareFunc* ValType::getCmpFunc(DataType dt) {
     case TpDComplex:
       return &ObjCompare<DComplex>::compare;
     case TpString:
-      return &ObjCompare<String>::compare;
+      return &ObjCompare<std::string>::compare;
     default:
       break;
   }
@@ -460,7 +461,7 @@ std::shared_ptr<BaseCompare> ValType::getCmpObj(DataType dt) {
     case TpDComplex:
       return std::make_shared<ObjCompare<DComplex>>();
     case TpString:
-      return std::make_shared<ObjCompare<String>>();
+      return std::make_shared<ObjCompare<std::string>>();
     default:
       break;
   }

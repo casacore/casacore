@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/coordinates/Coordinates/CoordinateSystem.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -118,17 +120,17 @@ class GaussianConvert {
   // </group>
 
   // Recover error messages from the conversion functions
-  String errorMessage() const { return itsErrorMessage; }
+  std::string errorMessage() const { return itsErrorMessage; }
 
  private:
   CoordinateSystem itsCSys;
   Vector<unsigned int> itsWorldAxes;
-  String itsErrorMessage;
+  std::string itsErrorMessage;
   bool itsValid;
 
   void convertAxes(double& minorAxisOut, double& majorAxisOut, Quantum<double>& positionAngleOut,
                    double minorAxisIn, double majorAxisIn, const Quantum<double>& positionAngleIn,
-                   const CoordinateSystem& cSys, String dir);
+                   const CoordinateSystem& cSys, std::string dir);
 
   void checkCoordinateSystem();
 

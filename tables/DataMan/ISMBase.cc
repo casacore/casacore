@@ -42,6 +42,8 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/ostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ISMBase::ISMBase(unsigned int bucketSize, bool checkBucketSize, unsigned int cacheSize)
@@ -63,7 +65,7 @@ ISMBase::ISMBase(unsigned int bucketSize, bool checkBucketSize, unsigned int cac
       dataChanged_p(false),
       tempBuffer_p(nullptr) {}
 
-ISMBase::ISMBase(const String& dataManagerName, unsigned int bucketSize, bool checkBucketSize,
+ISMBase::ISMBase(const std::string& dataManagerName, unsigned int bucketSize, bool checkBucketSize,
                  unsigned int cacheSize)
     : DataManager(),
       dataManName_p(dataManagerName),
@@ -83,7 +85,7 @@ ISMBase::ISMBase(const String& dataManagerName, unsigned int bucketSize, bool ch
       dataChanged_p(false),
       tempBuffer_p(nullptr) {}
 
-ISMBase::ISMBase(const String& dataManagerName, const Record& spec)
+ISMBase::ISMBase(const std::string& dataManagerName, const Record& spec)
     : DataManager(),
       dataManName_p(dataManagerName),
       version_p(3),
@@ -144,8 +146,8 @@ ISMBase::~ISMBase() {
 
 DataManager* ISMBase::clone() const { return new ISMBase(*this); }
 
-String ISMBase::dataManagerType() const { return "IncrementalStMan"; }
-String ISMBase::dataManagerName() const { return dataManName_p; }
+std::string ISMBase::dataManagerType() const { return "IncrementalStMan"; }
+std::string ISMBase::dataManagerName() const { return dataManName_p; }
 
 Record ISMBase::dataManagerSpec() const {
   Record rec = getProperties();
@@ -199,7 +201,7 @@ void ISMBase::showBucketLayout(ostream& os) {
   }
 }
 
-DataManagerColumn* ISMBase::makeScalarColumn(const String&, int dataType, const String&) {
+DataManagerColumn* ISMBase::makeScalarColumn(const std::string&, int dataType, const std::string&) {
   // # Extend colSet_p block if needed.
   if (ncolumn() >= colSet_p.nelements()) {
     colSet_p.resize(colSet_p.nelements() + 32);
@@ -208,11 +210,11 @@ DataManagerColumn* ISMBase::makeScalarColumn(const String&, int dataType, const 
   colSet_p[ncolumn()] = colp;
   return colp;
 }
-DataManagerColumn* ISMBase::makeDirArrColumn(const String& name, int dataType,
-                                             const String& dataTypeId) {
+DataManagerColumn* ISMBase::makeDirArrColumn(const std::string& name, int dataType,
+                                             const std::string& dataTypeId) {
   return makeScalarColumn(name, dataType, dataTypeId);
 }
-DataManagerColumn* ISMBase::makeIndArrColumn(const String&, int dataType, const String&) {
+DataManagerColumn* ISMBase::makeIndArrColumn(const std::string&, int dataType, const std::string&) {
   // # Extend colSet_p block if needed.
   if (ncolumn() >= colSet_p.nelements()) {
     colSet_p.resize(colSet_p.nelements() + 32);
@@ -222,7 +224,7 @@ DataManagerColumn* ISMBase::makeIndArrColumn(const String&, int dataType, const 
   return colp;
 }
 
-DataManager* ISMBase::makeObject(const String& group, const Record& spec) {
+DataManager* ISMBase::makeObject(const std::string& group, const Record& spec) {
   // This function is called when reading a table back.
   // Construct it with the default bucket size and cache size.
   return new ISMBase(group, spec);

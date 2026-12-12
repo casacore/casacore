@@ -26,6 +26,7 @@
 // # Includes
 
 #include <casacore/fits/FITS/BinTable.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/fits/FITS/fitsio.h>
 #include <casacore/casa/Inputs/Input.h>
 #include <casacore/casa/Exceptions/Error.h>
@@ -35,6 +36,8 @@
 #include <casacore/casa/stdio.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main(int argc, const char* argv[]) {
   try {
     Input inputs(1);
@@ -50,9 +53,9 @@ int main(int argc, const char* argv[]) {
 
     inputs.readArguments(argc, argv);
 
-    String inputFilename = inputs.getString("inputFile");
-    String baseName = inputs.getString("baseName");
-    String storageManagerType = inputs.getString("storageManager");
+    std::string inputFilename = inputs.getString("inputFile");
+    std::string baseName = inputs.getString("baseName");
+    std::string storageManagerType = inputs.getString("storageManager");
     bool sdfits = inputs.getBool("sdfits");
 
     ToLowerCaseInPlace(storageManagerType);
@@ -88,7 +91,7 @@ int main(int argc, const char* argv[]) {
       switch (infits.hdutype()) {
         case FITS::BinaryTableHDU: {
           snprintf(tabName, tabNameLen, "%s.table.%i", baseName.c_str(), tabCount++);
-          String tabNameString(tabName);
+          std::string tabNameString(tabName);
           cout << "BinaryTableHDU : " << tabNameString << " ... ";
           BinaryTable bintab(infits, FITSError::defaultHandler, useMiriadSM, sdfits);
           if (infits.err() != FitsIO::OK) {

@@ -34,12 +34,13 @@
 #include <casacore/casa/Arrays/Slicer.h>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/BasicMath/Math.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-CompressComplex::CompressComplex(const String& virtualColumnName, const String& storedColumnName,
-                                 float scale, float offset)
+CompressComplex::CompressComplex(const std::string& virtualColumnName,
+                                 const std::string& storedColumnName, float scale, float offset)
     : BaseMappedArrayEngine<Complex, int>(virtualColumnName, storedColumnName),
       scale_p(scale),
       offset_p(offset),
@@ -48,9 +49,10 @@ CompressComplex::CompressComplex(const String& virtualColumnName, const String& 
       scaleColumn_p(nullptr),
       offsetColumn_p(nullptr) {}
 
-CompressComplex::CompressComplex(const String& virtualColumnName, const String& storedColumnName,
-                                 const String& scaleColumnName, const String& offsetColumnName,
-                                 bool autoScale)
+CompressComplex::CompressComplex(const std::string& virtualColumnName,
+                                 const std::string& storedColumnName,
+                                 const std::string& scaleColumnName,
+                                 const std::string& offsetColumnName, bool autoScale)
     : BaseMappedArrayEngine<Complex, int>(virtualColumnName, storedColumnName),
       scaleName_p(scaleColumnName),
       offsetName_p(offsetColumnName),
@@ -105,12 +107,12 @@ CompressComplex::~CompressComplex() {
 DataManager* CompressComplex::clone() const { return new CompressComplex(*this); }
 
 // # Return the type name of the engine (i.e. its class name).
-String CompressComplex::dataManagerType() const { return className(); }
+std::string CompressComplex::dataManagerType() const { return className(); }
 // # Return the class name.
 // # Get the data type names using class ValType.
-String CompressComplex::className() { return "CompressComplex"; }
+std::string CompressComplex::className() { return "CompressComplex"; }
 
-String CompressComplex::dataManagerName() const { return virtualName(); }
+std::string CompressComplex::dataManagerName() const { return virtualName(); }
 
 Record CompressComplex::dataManagerSpec() const {
   Record spec;
@@ -127,7 +129,7 @@ Record CompressComplex::dataManagerSpec() const {
   return spec;
 }
 
-DataManager* CompressComplex::makeObject(const String&, const Record& spec) {
+DataManager* CompressComplex::makeObject(const std::string&, const Record& spec) {
   return new CompressComplex(spec);
 }
 void CompressComplex::registerClass() { DataManager::registerCtor(className(), makeObject); }
@@ -542,13 +544,14 @@ void CompressComplex::putColumnSliceCells(const RefRows& rownrs, const Slicer& s
   }
 }
 
-CompressComplexSD::CompressComplexSD(const String& virtualColumnName,
-                                     const String& storedColumnName, float scale, float offset)
+CompressComplexSD::CompressComplexSD(const std::string& virtualColumnName,
+                                     const std::string& storedColumnName, float scale, float offset)
     : CompressComplex(virtualColumnName, storedColumnName, scale, offset) {}
 
-CompressComplexSD::CompressComplexSD(const String& virtualColumnName,
-                                     const String& storedColumnName, const String& scaleColumnName,
-                                     const String& offsetColumnName, bool autoScale)
+CompressComplexSD::CompressComplexSD(const std::string& virtualColumnName,
+                                     const std::string& storedColumnName,
+                                     const std::string& scaleColumnName,
+                                     const std::string& offsetColumnName, bool autoScale)
     : CompressComplex(virtualColumnName, storedColumnName, scaleColumnName, offsetColumnName,
                       autoScale) {}
 
@@ -577,12 +580,12 @@ CompressComplexSD::~CompressComplexSD() {}
 DataManager* CompressComplexSD::clone() const { return new CompressComplexSD(*this); }
 
 // # Return the type name of the engine (i.e. its class name).
-String CompressComplexSD::dataManagerType() const { return className(); }
+std::string CompressComplexSD::dataManagerType() const { return className(); }
 // # Return the class name.
 // # Get the data type names using class ValType.
-String CompressComplexSD::className() { return "CompressComplexSD"; }
+std::string CompressComplexSD::className() { return "CompressComplexSD"; }
 
-DataManager* CompressComplexSD::makeObject(const String&, const Record& spec) {
+DataManager* CompressComplexSD::makeObject(const std::string&, const Record& spec) {
   return new CompressComplexSD(spec);
 }
 void CompressComplexSD::registerClass() { DataManager::registerCtor(className(), makeObject); }

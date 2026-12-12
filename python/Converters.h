@@ -56,7 +56,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // Converters for the following Casacore classes exist:
 // <ul>
 //  <li> Scalars of basic data types like Bool, Int, Float, Complex.
-//  <li> casacore::String and std::string.
+//  <li> std::string.
 //  <li> casacore::Vector and std::vector of any type which can be converted
 //       from a Python scalar, list, tuple, or 1-dim array. They are converted
 //       back to a Python list.
@@ -73,8 +73,8 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //         An empty array is returned as an empty numpy array.
 //         <br>Because Casacore arrays are in Fortran order and numpy arrays
 //         (preferably) in C order, the axes are reversed during conversion.
-//         <br>A 1-dim <src>Array<String></src> object is converted to a list,
-//         while a higher dimensioned Array<String> object is converted to/from
+//         <br>A 1-dim <src>Array<std::string></src> object is converted to a list,
+//         while a higher dimensioned Array<std::string> object is converted to/from
 //         a dict containing the shape and the values as a list.
 //         However, conversion from a numpy string array is supported.
 //   </ul>

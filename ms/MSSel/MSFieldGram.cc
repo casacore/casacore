@@ -40,6 +40,8 @@
 #include <casacore/tables/TaQL/TableParse.h>  // routines used by bison actions
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
 // # Bison defines WHERE, which is also defined in LogOrigin.h (which
@@ -109,7 +111,7 @@ static int posMSFieldGram = 0;
 // }
 
 TableExprNode msFieldGramParseCommand(const MSField& msFieldSubTable, const TableExprNode& ten,
-                                      const String& command, Vector<int>& selectedIDs) {
+                                      const std::string& command, Vector<int>& selectedIDs) {
   //    MSFieldParse *thisParser = new MSFieldParse(ms);
   TableExprNode fieldTEN;
   MSFieldParse* thisParser = new MSFieldParse(msFieldSubTable, ten);
@@ -123,7 +125,7 @@ TableExprNode msFieldGramParseCommand(const MSField& msFieldSubTable, const Tabl
   return fieldTEN;
 }
 
-TableExprNode baseMSFieldGramParseCommand(MSFieldParse* parser, const String& command,
+TableExprNode baseMSFieldGramParseCommand(MSFieldParse* parser, const std::string& command,
                                           Vector<int>& selectedIDs) {
   //    MSFieldParse parser(ms);               // setup measurement set
   try {
@@ -139,7 +141,7 @@ TableExprNode baseMSFieldGramParseCommand(MSFieldParse* parser, const String& co
     selectedIDs = parser->selectedIDs();
     return *(msFieldGramParseNode());
   } catch (MSSelectionFieldError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msFieldGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
@@ -166,7 +168,7 @@ int msFieldGramInput(char* buf, int max_size) {
 
 void MSFieldGramerror(const char*) {
   throw(MSSelectionFieldParseError("Field Expression: Parse error at or near '" +
-                                   String(MSFieldGramtext) + "'"));
+                                   std::string(MSFieldGramtext) + "'"));
 }
 
 // String msFieldGramRemoveEscapes (const String& in)

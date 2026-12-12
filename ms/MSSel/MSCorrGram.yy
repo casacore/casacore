@@ -26,6 +26,7 @@
 */
 
 %{
+#include <string>
 using namespace casacore;
 %}
 
@@ -83,11 +84,11 @@ corrstatement: SQUOTE stdstokes SQUOTE {
              ;
 
 stdstokes: CORRTYPE {
-                String identifier = String($1);
+                std::string identifier = $1;
                 $$ = MSCorrParse().selectCorrType(identifier);
               }
           | stdstokes COMMA CORRTYPE {
-                String identifier = String($3);		
+                std::string identifier = $3;
                 $$ = MSCorrParse().selectCorrType(identifier);
               }
          ;

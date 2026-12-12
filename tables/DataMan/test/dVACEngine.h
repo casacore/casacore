@@ -31,18 +31,20 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 class VACExample {
  public:
   VACExample() : x_p(0), y_p(0) {}
-  VACExample(int x, float y, const String& z) : x_p(x), y_p(y), z_p(z) {}
-  static String dataTypeId() { return "VACExample"; }
+  VACExample(int x, float y, const std::string& z) : x_p(x), y_p(y), z_p(z) {}
+  static std::string dataTypeId() { return "VACExample"; }
   int x() const { return x_p; }
   float y() const { return y_p; }
 
-  const String& z() const { return z_p; }
+  const std::string& z() const { return z_p; }
   int& x() { return x_p; }
   float& y() { return y_p; }
-  String& z() { return z_p; }
+  std::string& z() { return z_p; }
   int operator==(const VACExample& that) const {
     return x_p == that.x_p && y_p == that.y_p && z_p == that.z_p;
   }
@@ -54,7 +56,7 @@ class VACExample {
  private:
   int x_p;
   float y_p;
-  String z_p;
+  std::string z_p;
 };
 
 // <summary>
@@ -96,8 +98,8 @@ class VACExampleVACEngine : public VACEngine<VACExample> {
   // Construct the engine for the given source column and storing
   // the result in the given target columns for the data members
   // x and y of class VACExample.
-  VACExampleVACEngine(const String& sourceColumnName, const String& xTargetColumnName,
-                      const String& yTargetColumnname, const String& zTargetColumnname);
+  VACExampleVACEngine(const std::string& sourceColumnName, const std::string& xTargetColumnName,
+                      const std::string& yTargetColumnname, const std::string& zTargetColumnname);
 
   // Destructor is mandatory.
   virtual ~VACExampleVACEngine();
@@ -135,20 +137,20 @@ class VACExampleVACEngine : public VACEngine<VACExample> {
   VACExampleVACEngine(const VACExampleVACEngine&);
 
   // The target column names.
-  String xTargetName_p;
-  String yTargetName_p;
-  String zTargetName_p;
+  std::string xTargetName_p;
+  std::string yTargetName_p;
+  std::string zTargetName_p;
   // Objects for the target columns.
   ArrayColumn<int> colx;
   ArrayColumn<float> coly;
-  ArrayColumn<String> colz;
+  ArrayColumn<std::string> colz;
 
  public:
   //*display 4
   // Define the "constructor" to construct this engine when a
   // table is read back.
   // This "constructor" has to be registered by the user of the engine.
-  static DataManager* makeObject(const String& dataManagerName, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerName, const Record& spec);
 };
 
 #endif

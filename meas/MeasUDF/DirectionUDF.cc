@@ -25,22 +25,24 @@
 
 #include <casacore/meas/MeasUDF/DirectionUDF.h>
 
+#include <string>
+
 namespace casacore {
 
 DirectionUDF::DirectionUDF(FuncType type, bool riseSet) : itsType(type), itsRiseSet(riseSet) {}
 
-UDFBase* DirectionUDF::makeDIR(const String&) { return new DirectionUDF(DIRECTION); }
-UDFBase* DirectionUDF::makeDIRCOS(const String&) { return new DirectionUDF(DIRCOS); }
-UDFBase* DirectionUDF::makeHADEC(const String&) { return new DirectionUDF(HADEC); }
-UDFBase* DirectionUDF::makeAZEL(const String&) { return new DirectionUDF(AZEL); }
-UDFBase* DirectionUDF::makeAPP(const String&) { return new DirectionUDF(APP); }
-UDFBase* DirectionUDF::makeJ2000(const String&) { return new DirectionUDF(J2000); }
-UDFBase* DirectionUDF::makeB1950(const String&) { return new DirectionUDF(B1950); }
-UDFBase* DirectionUDF::makeECL(const String&) { return new DirectionUDF(ECLIPTIC); }
-UDFBase* DirectionUDF::makeGAL(const String&) { return new DirectionUDF(GALACTIC); }
-UDFBase* DirectionUDF::makeSGAL(const String&) { return new DirectionUDF(SUPERGALACTIC); }
-UDFBase* DirectionUDF::makeITRF(const String&) { return new DirectionUDF(ITRF); }
-UDFBase* DirectionUDF::makeRISESET(const String&) { return new DirectionUDF(HADEC, true); }
+UDFBase* DirectionUDF::makeDIR(const std::string&) { return new DirectionUDF(DIRECTION); }
+UDFBase* DirectionUDF::makeDIRCOS(const std::string&) { return new DirectionUDF(DIRCOS); }
+UDFBase* DirectionUDF::makeHADEC(const std::string&) { return new DirectionUDF(HADEC); }
+UDFBase* DirectionUDF::makeAZEL(const std::string&) { return new DirectionUDF(AZEL); }
+UDFBase* DirectionUDF::makeAPP(const std::string&) { return new DirectionUDF(APP); }
+UDFBase* DirectionUDF::makeJ2000(const std::string&) { return new DirectionUDF(J2000); }
+UDFBase* DirectionUDF::makeB1950(const std::string&) { return new DirectionUDF(B1950); }
+UDFBase* DirectionUDF::makeECL(const std::string&) { return new DirectionUDF(ECLIPTIC); }
+UDFBase* DirectionUDF::makeGAL(const std::string&) { return new DirectionUDF(GALACTIC); }
+UDFBase* DirectionUDF::makeSGAL(const std::string&) { return new DirectionUDF(SUPERGALACTIC); }
+UDFBase* DirectionUDF::makeITRF(const std::string&) { return new DirectionUDF(ITRF); }
+UDFBase* DirectionUDF::makeRISESET(const std::string&) { return new DirectionUDF(HADEC, true); }
 
 void DirectionUDF::setup(const Table&, const TaQLStyle&) {
   if (operands().size() < 1) {

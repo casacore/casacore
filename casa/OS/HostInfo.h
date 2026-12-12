@@ -29,10 +29,10 @@
 #include <casacore/casa/aips.h>
 #include <cstring>
 #include <cstddef>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-class String;
 class HostMachineInfo;
 
 // <summary>
@@ -99,7 +99,7 @@ class HostMachineInfo;
 
 class HostInfo {
  public:
-  static String hostName();
+  static std::string hostName();
   static int processID();
   static double secondsFrom1970();
 

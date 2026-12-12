@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations.
@@ -56,7 +58,7 @@ class TableError : public AipsError {
   // The default constructor generates the message "Table error".
   TableError(Category c = GENERAL);
   // Construct with given message.
-  TableError(const String& message, Category c = GENERAL);
+  TableError(const std::string& message, Category c = GENERAL);
   ~TableError() noexcept;
 };
 
@@ -75,7 +77,7 @@ class TableError : public AipsError {
 class TableInternalError : public TableError {
  public:
   // Add given message to string "Internal Table error: ".
-  TableInternalError(const String& message, Category c = GENERAL);
+  TableInternalError(const std::string& message, Category c = GENERAL);
   ~TableInternalError() noexcept;
 };
 
@@ -94,11 +96,11 @@ class TableDuplFile : public TableError {
  public:
   // This constructor generates a message telling that the a table
   // or description with the given name already exists.
-  TableDuplFile(const String& name, Category c = INVALID_ARGUMENT);
+  TableDuplFile(const std::string& name, Category c = INVALID_ARGUMENT);
   // This constructor generates a message telling that the a table
   // or description with the given name already exists.
   // The given message is appended to it.
-  TableDuplFile(const String& name, const String& message, Category c = INVALID_ARGUMENT);
+  TableDuplFile(const std::string& name, const std::string& message, Category c = INVALID_ARGUMENT);
   ~TableDuplFile() noexcept;
 };
 
@@ -117,7 +119,7 @@ class TableNoFile : public TableError {
  public:
   // This constructor generates a message telling that the a table
   // or description with the given name does not exist.
-  TableNoFile(const String& name, Category c = INVALID_ARGUMENT);
+  TableNoFile(const std::string& name, Category c = INVALID_ARGUMENT);
   ~TableNoFile() noexcept;
 };
 
@@ -156,7 +158,8 @@ class TableInvOpt : public TableError {
   // This constructor generates a message that an invalid option
   // has been given. The class name is either Table or TableDesc.
   // The given message will be appended to the total message.
-  TableInvOpt(const String& className, const String& message, Category c = INVALID_ARGUMENT);
+  TableInvOpt(const std::string& className, const std::string& message,
+              Category c = INVALID_ARGUMENT);
   ~TableInvOpt() noexcept;
 };
 
@@ -174,7 +177,7 @@ class TableNoDir : public TableError {
  public:
   // This constructor generates a message telling that the
   // table directory with the given name does not exist.
-  TableNoDir(const String& name, Category c = INVALID_ARGUMENT);
+  TableNoDir(const std::string& name, Category c = INVALID_ARGUMENT);
   ~TableNoDir() noexcept;
 };
 
@@ -193,7 +196,7 @@ class TableNoDatFile : public TableError {
  public:
   // This constructor generates a message telling that the a table
   // or datription file does not exist.
-  TableNoDatFile(const String& filename, Category c = INVALID_ARGUMENT);
+  TableNoDatFile(const std::string& filename, Category c = INVALID_ARGUMENT);
   ~TableNoDatFile() noexcept;
 };
 
@@ -213,7 +216,7 @@ class TableInvType : public TableError {
  public:
   // This constructor generates a message that the in table type
   // mismatches the table type in the file.
-  TableInvType(const String& tablename, const String& typeIn, const String& typeFile,
+  TableInvType(const std::string& tablename, const std::string& typeIn, const std::string& typeFile,
                Category c = CONFORMANCE);
   ~TableInvType() noexcept;
 };
@@ -235,7 +238,7 @@ class TableInvColumnDesc : public TableError {
  public:
   // This constructor generates a message that the column
   // with the given name has an invalid description.
-  TableInvColumnDesc(const String& columnName, const String& message,
+  TableInvColumnDesc(const std::string& columnName, const std::string& message,
                      Category c = INVALID_ARGUMENT);
   ~TableInvColumnDesc() noexcept;
 };
@@ -257,7 +260,7 @@ class TableInvHyperDesc : public TableError {
  public:
   // This constructor generates a message that the hypercolumn
   // with the given name has an invalid description.
-  TableInvHyperDesc(const String& hypercolumnName, const String& message,
+  TableInvHyperDesc(const std::string& hypercolumnName, const std::string& message,
                     Category c = INVALID_ARGUMENT);
   ~TableInvHyperDesc() noexcept;
 };
@@ -279,7 +282,7 @@ class TableUnknownDesc : public TableError {
  public:
   // This constructor generates a message that the class with the
   // given name is unknown (not registered).
-  TableUnknownDesc(const String& name, Category c = INITIALIZATION);
+  TableUnknownDesc(const std::string& name, Category c = INITIALIZATION);
   ~TableUnknownDesc() noexcept;
 };
 
@@ -302,7 +305,7 @@ class TableInvDT : public TableError {
   // The default constructor generates a generic "invalid data type" message.
   TableInvDT(Category c = CONFORMANCE);
   // Put the name of the offending column in the "invalid data type" message.
-  TableInvDT(const String& columName, Category c = CONFORMANCE);
+  TableInvDT(const std::string& columName, Category c = CONFORMANCE);
   ~TableInvDT() noexcept;
 };
 
@@ -326,7 +329,7 @@ class TableInvOper : public TableError {
   // The default constructor generates a generic "invalid operation" message.
   TableInvOper(Category c = INVALID_ARGUMENT);
   // Add given message to string "Invalid Table operation: ".
-  TableInvOper(const String& message, Category c = INVALID_ARGUMENT);
+  TableInvOper(const std::string& message, Category c = INVALID_ARGUMENT);
   ~TableInvOper() noexcept;
 };
 
@@ -348,10 +351,10 @@ class TableArrayConformanceError : public TableError {
  public:
   // This constructor appends ": Table array conformance error"
   // to the given message.
-  TableArrayConformanceError(const String& message, Category c = CONFORMANCE);
+  TableArrayConformanceError(const std::string& message, Category c = CONFORMANCE);
   // This constructor appends ": Table array conformance error"
   // to the given message with the given and expected shape.
-  TableArrayConformanceError(const String& message, const IPosition& shape,
+  TableArrayConformanceError(const std::string& message, const IPosition& shape,
                              const IPosition& expectedShape, Category c = CONFORMANCE);
   ~TableArrayConformanceError() noexcept;
 };
@@ -374,7 +377,7 @@ class TableConformanceError : public TableError {
  public:
   // This constructor appends ": Table conformance error (#rows mismatch)"
   // to the given message.
-  TableConformanceError(const String& message, Category c = CONFORMANCE);
+  TableConformanceError(const std::string& message, Category c = CONFORMANCE);
   ~TableConformanceError() noexcept;
 };
 
@@ -396,7 +399,7 @@ class TableInvSort : public TableError {
   TableInvSort(Category c = INVALID_ARGUMENT);
   // This constructor appends the given message to the "invalid sort"
   // message.
-  TableInvSort(const String& message, Category c = INVALID_ARGUMENT);
+  TableInvSort(const std::string& message, Category c = INVALID_ARGUMENT);
   ~TableInvSort() noexcept;
 };
 
@@ -436,10 +439,11 @@ class TableInvLogic : public TableError {
 
 class TableInvExpr : public TableError {
  public:
-  TableInvExpr(const String& message, Category c = INVALID_ARGUMENT);
+  TableInvExpr(const std::string& message, Category c = INVALID_ARGUMENT);
   // This constructor generates a message containing the name of
   // the offending column. It appends the given message.
-  TableInvExpr(const String& columnName, const String& message, Category c = INVALID_ARGUMENT);
+  TableInvExpr(const std::string& columnName, const std::string& message,
+               Category c = INVALID_ARGUMENT);
   ~TableInvExpr() noexcept;
 };
 
@@ -476,16 +480,16 @@ class TableVectorNonConform : public TableError {
 class TableParseError : public TableError {
  public:
   // This constructor generates a message containing the table command.
-  TableParseError(const String& commandString, int pos = -1, const String& token = String(),
-                  Category c = INVALID_ARGUMENT);
+  TableParseError(const std::string& commandString, int pos = -1,
+                  const std::string& token = std::string(), Category c = INVALID_ARGUMENT);
   ~TableParseError() noexcept;
   // Get error position or token.
   int pos() const { return itsPos; }
-  const String& token() const { return itsToken; }
+  const std::string& token() const { return itsToken; }
 
  private:
   int itsPos;
-  String itsToken;
+  std::string itsToken;
 };
 
 // <summary>
@@ -503,15 +507,15 @@ class TableParseError : public TableError {
 class TableGramError : public TableError {
  public:
   // This constructor generates a message containing the table command.
-  TableGramError(int pos, const String& token, Category c = INVALID_ARGUMENT);
+  TableGramError(int pos, const std::string& token, Category c = INVALID_ARGUMENT);
   ~TableGramError() noexcept;
   // Get error position or token.
   int pos() const { return itsPos; }
-  const String& token() const { return itsToken; }
+  const std::string& token() const { return itsToken; }
 
  private:
   int itsPos;
-  String itsToken;
+  std::string itsToken;
 };
 
 }  // namespace casacore

@@ -27,8 +27,9 @@
 #define CASA_TIME_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iosfwd.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -124,11 +125,11 @@ class Time {
   // otherwise, produce the string of the form
   // Tue Mar 22 16:40:24 1994
   // with GMT time
-  String toString(const bool iso = false) const;
+  std::string toString(const bool iso = false) const;
 
   // returns a String in ISO 8601 format YYYY-MM-DDTHH:MM:SS in GMT
   // note: for dates beyond year 9999, use more digits for year
-  const String ISODate() const { return toString(true); }
+  const std::string ISODate() const { return toString(true); }
 
   // write the current time, GMT, in format
   //        Tue Mar 22 16:40:24 1994
@@ -184,7 +185,7 @@ class Time {
   static double timeZoneDays();
   // Returns a string, e.g. "EST" or "MDT", describing the current
   // local time zone.
-  static String timeZoneName();
+  static std::string timeZoneName();
 
  protected:
   // Modified Julian day number

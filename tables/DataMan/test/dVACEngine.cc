@@ -31,12 +31,14 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 VACExampleVACEngine::VACExampleVACEngine() {}
 
-VACExampleVACEngine::VACExampleVACEngine(const String& sourceColumnName,
-                                         const String& xTargetColumnName,
-                                         const String& yTargetColumnName,
-                                         const String& zTargetColumnName)
+VACExampleVACEngine::VACExampleVACEngine(const std::string& sourceColumnName,
+                                         const std::string& xTargetColumnName,
+                                         const std::string& yTargetColumnName,
+                                         const std::string& zTargetColumnName)
     : VACEngine<VACExample>(sourceColumnName),
       xTargetName_p(xTargetColumnName),
       yTargetName_p(yTargetColumnName),
@@ -91,7 +93,7 @@ IPosition VACExampleVACEngine::shape(rownr_t rownr) { return colx.shape(rownr); 
 void VACExampleVACEngine::getArray(rownr_t rownr, Array<VACExample>& value) {
   Array<int> x;
   Array<float> y;
-  Array<String> z;
+  Array<std::string> z;
   colx.get(rownr, x);
   coly.get(rownr, y);
   colz.get(rownr, z);
@@ -106,7 +108,7 @@ void VACExampleVACEngine::getArray(rownr_t rownr, Array<VACExample>& value) {
 void VACExampleVACEngine::putArray(rownr_t rownr, const Array<VACExample>& value) {
   Array<int> x(value.shape());
   Array<float> y(value.shape());
-  Array<String> z(value.shape());
+  Array<std::string> z(value.shape());
   Array<VACExample>::const_iterator iter = value.begin();
   for (size_t i = 0; i < x.size(); ++i) {
     x.data()[i] = iter->x();
@@ -119,7 +121,7 @@ void VACExampleVACEngine::putArray(rownr_t rownr, const Array<VACExample>& value
   colz.put(rownr, z);
 }
 
-DataManager* VACExampleVACEngine::makeObject(const String&, const Record&) {
+DataManager* VACExampleVACEngine::makeObject(const std::string&, const Record&) {
   DataManager* dmPtr = new VACExampleVACEngine();
   if (dmPtr == nullptr) {
     throw(AllocError("VACExampleVACEngine::makeObject()", 1));

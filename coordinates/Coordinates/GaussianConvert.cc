@@ -35,6 +35,8 @@
 
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 GaussianConvert::GaussianConvert() : itsValid(false) {}
@@ -84,17 +86,17 @@ bool GaussianConvert::toWorld(Quantum<double>& majorAxisOut, Quantum<double>& mi
                               Quantum<double>& positionAngleOut, double majorAxisIn,
                               double minorAxisIn, const Quantum<double>& positionAngleIn) {
   if (!itsValid) {
-    itsErrorMessage = String("the converter state is invalid; ") +
-                      String("use setCoordinateSystem and/or setWorldAxes");
+    itsErrorMessage = std::string("the converter state is invalid; ") +
+                      "use setCoordinateSystem and/or setWorldAxes";
     return false;
   }
 
   // Check output quantum units. If none, use that of CoordinateSystem
 
-  String unitMajor = majorAxisOut.getUnit();
-  String unitMinor = minorAxisOut.getUnit();
+  std::string unitMajor = majorAxisOut.getUnit();
+  std::string unitMinor = minorAxisOut.getUnit();
   //
-  String unitAxes;
+  std::string unitAxes;
   if (unitMajor.length() == 0 && unitMinor.length() == 0) {
     unitAxes = itsCSys.worldAxisUnits()(itsWorldAxes(0));
   } else {
@@ -109,7 +111,7 @@ bool GaussianConvert::toWorld(Quantum<double>& majorAxisOut, Quantum<double>& mi
   // axes.  We checked in the constructor that they were dimensionally equivalent,
   // so this is OK
 
-  Vector<String> units(itsCSys.worldAxisUnits().copy());
+  Vector<std::string> units(itsCSys.worldAxisUnits().copy());
   units(itsWorldAxes(0)) = unitAxes;
   units(itsWorldAxes(1)) = unitAxes;
   if (!itsCSys.setWorldAxisUnits(units)) {
@@ -121,7 +123,7 @@ bool GaussianConvert::toWorld(Quantum<double>& majorAxisOut, Quantum<double>& mi
 
   double minOut, majOut;
   convertAxes(minOut, majOut, positionAngleOut, minorAxisIn, majorAxisIn, positionAngleIn, itsCSys,
-              String("toWorld"));
+              std::string("toWorld"));
   //
   minorAxisOut.setValue(minOut);
   minorAxisOut.setUnit(Unit(unitAxes));
@@ -145,14 +147,14 @@ bool GaussianConvert::toPixel(double& majorAxisOut, double& minorAxisOut,
   Quantum<double> majIn(majorAxisIn);
   Quantum<double> minIn(minorAxisIn);
   majIn.convert(Unit(minIn.getUnit()));
-  String unitAxes = majIn.getUnit();
+  std::string unitAxes = majIn.getUnit();
 
   //
   // Set the units of the CoordinateSystem to be the same for the two
   // axes.  We checked in the constructor that they were dimensionally equivalent,
   // so this is OK
 
-  Vector<String> units(itsCSys.worldAxisUnits().copy());
+  Vector<std::string> units(itsCSys.worldAxisUnits().copy());
   units(itsWorldAxes(0)) = unitAxes;
   units(itsWorldAxes(1)) = unitAxes;
   if (!itsCSys.setWorldAxisUnits(units)) {
@@ -163,7 +165,7 @@ bool GaussianConvert::toPixel(double& majorAxisOut, double& minorAxisOut,
   // Convert
 
   convertAxes(minorAxisOut, majorAxisOut, positionAngleOut, minIn.getValue(), majIn.getValue(),
-              positionAngleIn, itsCSys, String("toPixel"));
+              positionAngleIn, itsCSys, std::string("toPixel"));
   //
   return true;
 }
@@ -204,14 +206,14 @@ bool GaussianConvert::toWorld(Vector<Quantum<double>>& world, const Vector<doubl
   Vector<Quantum<double>> world3(2);
   {
     Quantum<double> tmp(world2(itsWorldAxes(0)), itsCSys.worldAxisUnits()(itsWorldAxes(0)));
-    String unit;
+    std::string unit;
     if (world.nelements() >= 1) unit = world(0).getUnit();
     if (!unit.empty()) tmp.convert(Unit(unit));
     world3(0) = tmp;
   }
   {
     Quantum<double> tmp(world2(itsWorldAxes(1)), itsCSys.worldAxisUnits()(itsWorldAxes(1)));
-    String unit;
+    std::string unit;
     if (world.nelements() >= 2) unit = world(1).getUnit();
     if (!unit.empty()) tmp.convert(Unit(unit));
     world3(1) = tmp;
@@ -235,7 +237,7 @@ bool GaussianConvert::toPixel(Vector<double>& pixel, const Vector<Quantum<double
   }
   //
   Vector<double> world2(itsCSys.referenceValue().copy());
-  Vector<String> units(itsCSys.worldAxisUnits());
+  Vector<std::string> units(itsCSys.worldAxisUnits());
   //
   {
     Quantum<double> tmp = world(0);
@@ -261,7 +263,7 @@ bool GaussianConvert::toPixel(Vector<double>& pixel, const Vector<Quantum<double
 void GaussianConvert::convertAxes(double& minorAxisOut, double& majorAxisOut,
                                   Quantum<double>& positionAngleOut, double minorAxisIn,
                                   double majorAxisIn, const Quantum<double>& positionAngleIn,
-                                  const CoordinateSystem& cSys, String dir) {
+                                  const CoordinateSystem& cSys, std::string dir) {
   //
   // The defined convention for the Gaussian2D functional, with which I should probably
   // be consistent, is positive from +y to -x (ccw).   The normal astronomical convention
@@ -310,7 +312,7 @@ void GaussianConvert::convertAxes(double& minorAxisOut, double& majorAxisOut,
   minorAxisOut = sqrt(2.0 / (s + t));
   majorAxisOut = sqrt(2.0 / (s - t));
   //
-  String unitPA = positionAngleOut.getUnit();
+  std::string unitPA = positionAngleOut.getUnit();
   if (unitPA.length() == 0) unitPA = positionAngleIn.getUnit();
   //
   // Put position angle into the range 0 -> pi (same as that
@@ -359,7 +361,7 @@ void GaussianConvert::checkWorldAxes() {
   Unit u0(itsCSys.worldAxisUnits()(itsWorldAxes(0)));
   Unit u1(itsCSys.worldAxisUnits()(itsWorldAxes(1)));
   if (u0 != u1) {
-    String msg(
+    std::string msg(
         "GaussianConvert::checkWorldAxes - units of specified axes must be dimensionally "
         "consistent");
     throw(AipsError(msg));
@@ -368,7 +370,7 @@ void GaussianConvert::checkWorldAxes() {
 
 void GaussianConvert::checkCoordinateSystem() {
   if (itsCSys.nWorldAxes() < 2) {
-    String msg(
+    std::string msg(
         "GaussianConvert::checkCoordinateSystem - the coordinate system must have at least 2 world "
         "axes");
     throw(AipsError(msg));

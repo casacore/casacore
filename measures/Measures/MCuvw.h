@@ -38,12 +38,12 @@
 #include <casacore/casa/Quanta/MVDirection.h>
 
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class MCuvw;
-class String;
 
 // # Typedefs
 
@@ -95,7 +95,7 @@ class MCuvw : public MCBase {
 
   // # Member functions
   //  Show the state of the conversion engine (mainly for debugging purposes)
-  static String showState();
+  static std::string showState();
 
  private:
   // # Enumerations

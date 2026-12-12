@@ -33,7 +33,8 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/OS/Conversion.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -111,7 +112,7 @@ class TiledStMan : public DataManager {
   // allows one to overwrite the maximum cache size temporarily.
   // Its description contains a discussion about the effects of
   // setting a maximum cache.
-  TiledStMan(const String& hypercolumnName, unsigned int maximumCacheSizeMiB);
+  TiledStMan(const std::string& hypercolumnName, unsigned int maximumCacheSizeMiB);
 
   virtual ~TiledStMan();
 
@@ -123,9 +124,9 @@ class TiledStMan : public DataManager {
 
   // Get the name given to the storage manager.
   // This is the name of the hypercolumn.
-  virtual String dataManagerName() const;
+  virtual std::string dataManagerName() const;
 
-  void setDataManagerName(const String& newHypercolumnName);
+  void setDataManagerName(const std::string& newHypercolumnName);
 
   // Return a record containing data manager specifications.
   virtual Record dataManagerSpec() const;
@@ -332,11 +333,14 @@ class TiledStMan : public DataManager {
   // Create a column in the storage manager on behalf of a table column.
   // <group>
   // Create a scalar column.
-  DataManagerColumn* makeScalarColumn(const String& name, int dataType, const String& dataTypeID);
+  DataManagerColumn* makeScalarColumn(const std::string& name, int dataType,
+                                      const std::string& dataTypeID);
   // Create a direct array column.
-  DataManagerColumn* makeDirArrColumn(const String& name, int dataType, const String& dataTypeID);
+  DataManagerColumn* makeDirArrColumn(const std::string& name, int dataType,
+                                      const std::string& dataTypeID);
   // Create an indirect array column.
-  DataManagerColumn* makeIndArrColumn(const String& name, int dataType, const String& dataTypeID);
+  DataManagerColumn* makeIndArrColumn(const std::string& name, int dataType,
+                                      const std::string& dataTypeID);
   // </group>
 
   // The TiledStMan wants to do reallocateColumn.
@@ -360,7 +364,7 @@ class TiledStMan : public DataManager {
 
   // Get the data type of the coordinate column with the given name.
   // An exception is thrown when the column is unknown.
-  int coordinateDataType(const String& columnName) const;
+  int coordinateDataType(const std::string& columnName) const;
 
   // Initialize the new coordinates for the given cube.
   void initCoordinates(TSMCube* hypercube);
@@ -377,14 +381,14 @@ class TiledStMan : public DataManager {
   // If mustExist is true, an exception is thrown if the column
   // is not bound.
   // It returns the number of bound columns.
-  unsigned int getBindings(const Vector<String>& columnNames, Block<TSMColumn*>& colSet,
+  unsigned int getBindings(const Vector<std::string>& columnNames, Block<TSMColumn*>& colSet,
                            bool mustExist) const;
 
   // Function setup calls this function to allow the derived class
   // to check specific information. In case of errors, an exception
   // should be thrown.
   // By default it does nothing.
-  virtual void setupCheck(const TableDesc& tableDesc, const Vector<String>& dataNames) const;
+  virtual void setupCheck(const TableDesc& tableDesc, const Vector<std::string>& dataNames) const;
 
   // Get the table description needed for the hypercolumn description.
   virtual const TableDesc& getDesc() const;
@@ -471,7 +475,7 @@ class TiledStMan : public DataManager {
 
   // # Declare all data members.
   //  The name of the hypercolumn.
-  String hypercolumnName_p;
+  std::string hypercolumnName_p;
   // The number of rows in the columns.
   rownr_t nrrow_p;
   // The assembly of all columns.

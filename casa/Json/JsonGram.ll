@@ -30,6 +30,7 @@
 %option nounput noinput
 
 %{
+#include <string>
 #undef YY_INPUT
 #define YY_INPUT(buf,result,max_size) result=JsonParser::input(buf,max_size)
 
@@ -122,7 +123,7 @@ COMMENT   {COMMENT1}|{COMMENT2}|{COMMENT3}
 {STRING}  {
             JsonParser::position() += yyleng;
             lvalp->val = new JsonValue
-              (JsonParser::removeEscapes (String(JsonGramtext+1, yyleng-2)));
+              (JsonParser::removeEscapes (std::string(JsonGramtext+1, yyleng-2)));
 	    return STRING;
 	  }
 

@@ -31,6 +31,7 @@
 #include <casacore/measures/Measures/MeasTable.h>
 
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -265,7 +266,7 @@ void MCEpoch::doConvert(MVEpoch &in, MRBase &inref, MRBase &outref, const MConve
   }  // for
 }
 
-String MCEpoch::showState() {
+std::string MCEpoch::showState() {
   std::call_once(theirInitOnceFlag, doFillState);
   return MCBase::showState(MCEpoch::FromTo_p[0], MEpoch::N_Types, MCEpoch::N_Routes,
                            MCEpoch::ToRef_p);

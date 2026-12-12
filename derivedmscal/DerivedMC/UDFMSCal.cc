@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/derivedmscal/DerivedMC/UDFMSCal.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSAntennaGram.h>
 #include <casacore/ms/MSSel/MSCorrGram.h>
 #include <casacore/ms/MSSel/MSTimeGram.h>
@@ -42,6 +43,8 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/IO/ArrayIO.h>
 
+#include <string>
+
 namespace casacore {
 
 UDFMSCal::UDFMSCal(ColType type, int arg) : itsType(type), itsArg(arg) {
@@ -51,18 +54,19 @@ UDFMSCal::UDFMSCal(ColType type, int arg) : itsType(type), itsArg(arg) {
   }
 }
 
-UDFMSCal::UDFMSCal(const String& funcName) : itsType(GETVALUE), itsArg(0), itsFuncName(funcName) {}
+UDFMSCal::UDFMSCal(const std::string& funcName)
+    : itsType(GETVALUE), itsArg(0), itsFuncName(funcName) {}
 
-UDFMSCal::UDFMSCal(const String& funcName, const String& subtabName, const String& idcolName,
-                   int arg)
+UDFMSCal::UDFMSCal(const std::string& funcName, const std::string& subtabName,
+                   const std::string& idcolName, int arg)
     : itsType(GETVALUE),
       itsArg(arg),
       itsFuncName(funcName),
       itsSubTabName(subtabName),
       itsIdColName(idcolName) {}
 
-UDFMSCal::UDFMSCal(const String& funcName, const String& subtabName, const String& idcolName,
-                   const String& subcolName)
+UDFMSCal::UDFMSCal(const std::string& funcName, const std::string& subtabName,
+                   const std::string& idcolName, const std::string& subcolName)
     : itsType(GETVALUE),
       itsArg(0),
       itsFuncName(funcName),
@@ -70,75 +74,75 @@ UDFMSCal::UDFMSCal(const String& funcName, const String& subtabName, const Strin
       itsIdColName(idcolName),
       itsSubColName(subcolName) {}
 
-UDFBase* UDFMSCal::makeHA(const String&) { return new UDFMSCal(HA, -1); }
-UDFBase* UDFMSCal::makeHA1(const String&) { return new UDFMSCal(HA, 0); }
-UDFBase* UDFMSCal::makeHA2(const String&) { return new UDFMSCal(HA, 1); }
-UDFBase* UDFMSCal::makeHADEC(const String&) { return new UDFMSCal(HADEC, -1); }
-UDFBase* UDFMSCal::makeHADEC1(const String&) { return new UDFMSCal(HADEC, 0); }
-UDFBase* UDFMSCal::makeHADEC2(const String&) { return new UDFMSCal(HADEC, 1); }
-UDFBase* UDFMSCal::makePA1(const String&) { return new UDFMSCal(PA, 0); }
-UDFBase* UDFMSCal::makePA2(const String&) { return new UDFMSCal(PA, 1); }
-UDFBase* UDFMSCal::makeLAST(const String&) { return new UDFMSCal(LAST, -1); }
-UDFBase* UDFMSCal::makeLAST1(const String&) { return new UDFMSCal(LAST, 0); }
-UDFBase* UDFMSCal::makeLAST2(const String&) { return new UDFMSCal(LAST, 1); }
-UDFBase* UDFMSCal::makeAZEL(const String&) { return new UDFMSCal(AZEL, -1); }
-UDFBase* UDFMSCal::makeAZEL1(const String&) { return new UDFMSCal(AZEL, 0); }
-UDFBase* UDFMSCal::makeAZEL2(const String&) { return new UDFMSCal(AZEL, 1); }
-UDFBase* UDFMSCal::makeITRF(const String&) { return new UDFMSCal(ITRF, -1); }
-UDFBase* UDFMSCal::makeUvwWvl(const String&) { return new UDFMSCal(UVWWVL, -1); }
-UDFBase* UDFMSCal::makeUvwWvls(const String&) { return new UDFMSCal(UVWWVLS, -1); }
-UDFBase* UDFMSCal::makeUvwJ2000(const String&) { return new UDFMSCal(NEWUVW, 0); }
-UDFBase* UDFMSCal::makeWvlJ2000(const String&) { return new UDFMSCal(NEWUVWWVL, 0); }
-UDFBase* UDFMSCal::makeWvlsJ2000(const String&) { return new UDFMSCal(NEWUVWWVLS, 0); }
-UDFBase* UDFMSCal::makeUvwAPP(const String&) { return new UDFMSCal(NEWUVW, 1); }
-UDFBase* UDFMSCal::makeWvlAPP(const String&) { return new UDFMSCal(NEWUVWWVL, 1); }
-UDFBase* UDFMSCal::makeWvlsAPP(const String&) { return new UDFMSCal(NEWUVWWVLS, 1); }
-UDFBase* UDFMSCal::makeDelay(const String&) { return new UDFMSCal(DELAY, -1); }
-UDFBase* UDFMSCal::makeDelay1(const String&) { return new UDFMSCal(DELAY, 0); }
-UDFBase* UDFMSCal::makeDelay2(const String&) { return new UDFMSCal(DELAY, 1); }
-UDFBase* UDFMSCal::makeStokes(const String&) { return new UDFMSCal(STOKES, -1); }
-UDFBase* UDFMSCal::makeBaseline(const String&) { return new UDFMSCal(SELECTION, BASELINE); }
-UDFBase* UDFMSCal::makeCorr(const String&) { return new UDFMSCal(SELECTION, CORR); }
-UDFBase* UDFMSCal::makeTime(const String&) { return new UDFMSCal(SELECTION, TIME); }
-UDFBase* UDFMSCal::makeUVDist(const String&) { return new UDFMSCal(SELECTION, UVDIST); }
-UDFBase* UDFMSCal::makeSpw(const String&) { return new UDFMSCal(SELECTION, SPW); }
-UDFBase* UDFMSCal::makeField(const String&) { return new UDFMSCal(SELECTION, FIELD); }
-UDFBase* UDFMSCal::makeFeed(const String&) { return new UDFMSCal(SELECTION, FEED); }
-UDFBase* UDFMSCal::makeArray(const String&) { return new UDFMSCal(SELECTION, ARRAY); }
-UDFBase* UDFMSCal::makeScan(const String&) { return new UDFMSCal(SELECTION, SCAN); }
-UDFBase* UDFMSCal::makeState(const String&) { return new UDFMSCal(SELECTION, STATE); }
-UDFBase* UDFMSCal::makeObs(const String&) { return new UDFMSCal(SELECTION, OBS); }
-UDFBase* UDFMSCal::makeAnt1Name(const String& funcName) {
+UDFBase* UDFMSCal::makeHA(const std::string&) { return new UDFMSCal(HA, -1); }
+UDFBase* UDFMSCal::makeHA1(const std::string&) { return new UDFMSCal(HA, 0); }
+UDFBase* UDFMSCal::makeHA2(const std::string&) { return new UDFMSCal(HA, 1); }
+UDFBase* UDFMSCal::makeHADEC(const std::string&) { return new UDFMSCal(HADEC, -1); }
+UDFBase* UDFMSCal::makeHADEC1(const std::string&) { return new UDFMSCal(HADEC, 0); }
+UDFBase* UDFMSCal::makeHADEC2(const std::string&) { return new UDFMSCal(HADEC, 1); }
+UDFBase* UDFMSCal::makePA1(const std::string&) { return new UDFMSCal(PA, 0); }
+UDFBase* UDFMSCal::makePA2(const std::string&) { return new UDFMSCal(PA, 1); }
+UDFBase* UDFMSCal::makeLAST(const std::string&) { return new UDFMSCal(LAST, -1); }
+UDFBase* UDFMSCal::makeLAST1(const std::string&) { return new UDFMSCal(LAST, 0); }
+UDFBase* UDFMSCal::makeLAST2(const std::string&) { return new UDFMSCal(LAST, 1); }
+UDFBase* UDFMSCal::makeAZEL(const std::string&) { return new UDFMSCal(AZEL, -1); }
+UDFBase* UDFMSCal::makeAZEL1(const std::string&) { return new UDFMSCal(AZEL, 0); }
+UDFBase* UDFMSCal::makeAZEL2(const std::string&) { return new UDFMSCal(AZEL, 1); }
+UDFBase* UDFMSCal::makeITRF(const std::string&) { return new UDFMSCal(ITRF, -1); }
+UDFBase* UDFMSCal::makeUvwWvl(const std::string&) { return new UDFMSCal(UVWWVL, -1); }
+UDFBase* UDFMSCal::makeUvwWvls(const std::string&) { return new UDFMSCal(UVWWVLS, -1); }
+UDFBase* UDFMSCal::makeUvwJ2000(const std::string&) { return new UDFMSCal(NEWUVW, 0); }
+UDFBase* UDFMSCal::makeWvlJ2000(const std::string&) { return new UDFMSCal(NEWUVWWVL, 0); }
+UDFBase* UDFMSCal::makeWvlsJ2000(const std::string&) { return new UDFMSCal(NEWUVWWVLS, 0); }
+UDFBase* UDFMSCal::makeUvwAPP(const std::string&) { return new UDFMSCal(NEWUVW, 1); }
+UDFBase* UDFMSCal::makeWvlAPP(const std::string&) { return new UDFMSCal(NEWUVWWVL, 1); }
+UDFBase* UDFMSCal::makeWvlsAPP(const std::string&) { return new UDFMSCal(NEWUVWWVLS, 1); }
+UDFBase* UDFMSCal::makeDelay(const std::string&) { return new UDFMSCal(DELAY, -1); }
+UDFBase* UDFMSCal::makeDelay1(const std::string&) { return new UDFMSCal(DELAY, 0); }
+UDFBase* UDFMSCal::makeDelay2(const std::string&) { return new UDFMSCal(DELAY, 1); }
+UDFBase* UDFMSCal::makeStokes(const std::string&) { return new UDFMSCal(STOKES, -1); }
+UDFBase* UDFMSCal::makeBaseline(const std::string&) { return new UDFMSCal(SELECTION, BASELINE); }
+UDFBase* UDFMSCal::makeCorr(const std::string&) { return new UDFMSCal(SELECTION, CORR); }
+UDFBase* UDFMSCal::makeTime(const std::string&) { return new UDFMSCal(SELECTION, TIME); }
+UDFBase* UDFMSCal::makeUVDist(const std::string&) { return new UDFMSCal(SELECTION, UVDIST); }
+UDFBase* UDFMSCal::makeSpw(const std::string&) { return new UDFMSCal(SELECTION, SPW); }
+UDFBase* UDFMSCal::makeField(const std::string&) { return new UDFMSCal(SELECTION, FIELD); }
+UDFBase* UDFMSCal::makeFeed(const std::string&) { return new UDFMSCal(SELECTION, FEED); }
+UDFBase* UDFMSCal::makeArray(const std::string&) { return new UDFMSCal(SELECTION, ARRAY); }
+UDFBase* UDFMSCal::makeScan(const std::string&) { return new UDFMSCal(SELECTION, SCAN); }
+UDFBase* UDFMSCal::makeState(const std::string&) { return new UDFMSCal(SELECTION, STATE); }
+UDFBase* UDFMSCal::makeObs(const std::string&) { return new UDFMSCal(SELECTION, OBS); }
+UDFBase* UDFMSCal::makeAnt1Name(const std::string& funcName) {
   return new UDFMSCal(funcName, "ANTENNA", "ANTENNA1", "NAME");
 }
-UDFBase* UDFMSCal::makeAnt2Name(const String& funcName) {
+UDFBase* UDFMSCal::makeAnt2Name(const std::string& funcName) {
   return new UDFMSCal(funcName, "ANTENNA", "ANTENNA2", "NAME");
 }
-UDFBase* UDFMSCal::makeAnt1Col(const String& funcName) {
+UDFBase* UDFMSCal::makeAnt1Col(const std::string& funcName) {
   return new UDFMSCal(funcName, "ANTENNA", "ANTENNA1");
 }
-UDFBase* UDFMSCal::makeAnt2Col(const String& funcName) {
+UDFBase* UDFMSCal::makeAnt2Col(const std::string& funcName) {
   return new UDFMSCal(funcName, "ANTENNA", "ANTENNA2");
 }
-UDFBase* UDFMSCal::makeStateCol(const String& funcName) {
+UDFBase* UDFMSCal::makeStateCol(const std::string& funcName) {
   return new UDFMSCal(funcName, "STATE", "STATE_ID", -1);
 }
-UDFBase* UDFMSCal::makeObsCol(const String& funcName) {
+UDFBase* UDFMSCal::makeObsCol(const std::string& funcName) {
   return new UDFMSCal(funcName, " OBSERVATION", "OBSERVATION_ID");
 }
-UDFBase* UDFMSCal::makeSpwCol(const String& funcName) {
+UDFBase* UDFMSCal::makeSpwCol(const std::string& funcName) {
   return new UDFMSCal(funcName, "SPECTRAL_WINDOW", "SPECTRAL_WINDOW_ID", 1);
 }
-UDFBase* UDFMSCal::makePolCol(const String& funcName) {
+UDFBase* UDFMSCal::makePolCol(const std::string& funcName) {
   return new UDFMSCal(funcName, "POLARIZATION", "POLARIZATION_ID", 1);
 }
-UDFBase* UDFMSCal::makeFieldCol(const String& funcName) {
+UDFBase* UDFMSCal::makeFieldCol(const std::string& funcName) {
   return new UDFMSCal(funcName, "FIELD", "FIELD_ID");
 }
-UDFBase* UDFMSCal::makeProcCol(const String& funcName) {
+UDFBase* UDFMSCal::makeProcCol(const std::string& funcName) {
   return new UDFMSCal(funcName, "PROCESSOR", "PROCESSOR_ID", -1);
 }
-UDFBase* UDFMSCal::makeSubCol(const String& funcName) { return new UDFMSCal(funcName); }
+UDFBase* UDFMSCal::makeSubCol(const std::string& funcName) { return new UDFMSCal(funcName); }
 
 void UDFMSCal::setup(const Table& table, const TaQLStyle&) {
   if (table.isNull()) {
@@ -250,7 +254,7 @@ void UDFMSCal::setupDir(TENShPtr& operand) {
   } else if (operand->dataType() == TableExprNodeRep::NTString) {
     // First try the string as a planetary object.
     // In the future comets can be supported like COMET:cometname.
-    String str = operand->getString(0);
+    std::string str = operand->getString(0);
     bool fnd = true;
     try {
       itsEngine.setDirection(MDirection::makeMDirection(str));
@@ -326,7 +330,7 @@ void UDFMSCal::setupStokes(const Table& table, vector<TENShPtr>& operands) {
   }
   // The optional second argument gives the output correlation types.
   // Default is iquv.
-  String type = "IQUV";
+  std::string type = "IQUV";
   if (operands.size() > 1) {
     if (!operands[1]->isConstant() || operands[1]->valueType() != TableExprNodeRep::VTScalar ||
         operands[1]->dataType() != TableExprNodeRep::NTString) {
@@ -363,7 +367,7 @@ void UDFMSCal::setupStokes(const Table& table, vector<TENShPtr>& operands) {
   } else if (type == "LIN" || type == "LINEAR") {
     type = "XX,XY,YX,YY";
   }
-  Vector<String> types = stringToVector(type);
+  Vector<std::string> types = stringToVector(type);
   if (types.empty()) {
     throw AipsError(
         "No polarization types given in second argument of "
@@ -397,7 +401,7 @@ void UDFMSCal::setupSelection(const Table& table, vector<TENShPtr>& operands) {
         "constant string scalar");
   }
   // Get and process the selection string.
-  String selStr(operands[0]->getString(0));
+  std::string selStr(operands[0]->getString(0));
   switch (itsArg) {
     case BASELINE: {
       Table anttab(table.keywordSet().asTable("ANTENNA"));
@@ -549,7 +553,7 @@ void UDFMSCal::setupGetValue(const Table& table, vector<TENShPtr>& operands) {
       throw AipsError("First " + std::to_string(idinx) + " argument(s) of function " + itsFuncName +
                       " must be constant strings");
     }
-    String str = operands[i]->getString(0);
+    std::string str = operands[i]->getString(0);
     if (str.empty()) {
       throw AipsError(
           "An empty subtable name or column name given in "
@@ -700,13 +704,13 @@ DComplex UDFMSCal::getDComplex(const TableExprId& id) {
   }
 }
 
-String UDFMSCal::getString(const TableExprId& id) {
+std::string UDFMSCal::getString(const TableExprId& id) {
   DebugAssert(id.byRow(), AipsError);
   switch (itsType) {
     case GETVALUE: {
       rownr_t rownr = getRowNr(id);
       if (itsArg < 0 && rownr >= itsDataNode.nrow()) {
-        return String();
+        return std::string();
       }
       return itsDataNode.getString(rownr);
     }
@@ -838,7 +842,7 @@ MArray<DComplex> UDFMSCal::getArrayDComplex(const TableExprId& id) {
   }
 }
 
-MArray<String> UDFMSCal::getArrayString(const TableExprId& id) {
+MArray<std::string> UDFMSCal::getArrayString(const TableExprId& id) {
   switch (itsType) {
     case GETVALUE:
       return itsDataNode.getStringAS(getRowNr(id));

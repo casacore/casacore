@@ -31,6 +31,8 @@
 #include <casacore/casa/OS/Time.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -134,7 +136,7 @@ class LogMessage {
   LogMessage(const LogOrigin &sourceLocation, Priority priority = NORMAL);
 
   // Create a completely filled out LogMessage.
-  LogMessage(const String &message, const LogOrigin &sourceLocation, Priority = NORMAL);
+  LogMessage(const std::string &message, const LogOrigin &sourceLocation, Priority = NORMAL);
 
   // Make <src>this</src> LogMessage a copy of <src>other</src>. Note that
   // the time is also copied over.
@@ -146,13 +148,13 @@ class LogMessage {
   ~LogMessage();
 
   // Get the message text.
-  const String &message() const;
+  const std::string &message() const;
 
   // Set the message text. If <src>keepLastTime</src> is <src>true</src>, the
   // previous time will be used, otherwise the current time is used. This is
   // intended for messages that come out at essentially identical times to
   // aid in, e.g., Table selections.
-  LogMessage &message(const String &message, bool keepLastTime = false);
+  LogMessage &message(const std::string &message, bool keepLastTime = false);
 
   // Get and set the line number in the
   // <linkto class="LogOrigin">LogOrigin</linkto>. While in principle you can
@@ -195,15 +197,15 @@ class LogMessage {
   LogMessage &messageTime(const Time &theTime);
 
   // Turn this entire LogMessage into a String.
-  String toString() const;
-  String toTermString() const;
+  std::string toString() const;
+  std::string toTermString() const;
 
   // Map the given priority into a String - so, for example, it can be stored
   // in a table.
-  static const String &toString(Priority which);
+  static const std::string &toString(Priority which);
 
  private:
-  String message_p;
+  std::string message_p;
   LogOrigin origin_p;
   Priority priority_p;
   Time time_p;

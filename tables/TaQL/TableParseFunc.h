@@ -31,6 +31,7 @@
 #include <casacore/tables/TaQL/ExprNodeSet.h>
 #include <casacore/tables/TaQL/ExprFuncNode.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -66,21 +67,21 @@ class TableParseFunc {
   // Make a function node.
   // The name is split into shorthand, udflib and function as explained
   // in the synopsis.
-  static TableExprNode makeFuncNode(TableParseQuery*, const String& name,
+  static TableExprNode makeFuncNode(TableParseQuery*, const std::string& name,
                                     const TableExprNodeSet& arguments,
                                     const Vector<int>& ignoreFuncs, const TableExprInfo& tabInfo,
                                     const TaQLStyle&);
 
   // Try to make a UDF function node for the given function name and arguments.
   // The function name can contain "shorthand." and must contain "udflib.".
-  static TableExprNode makeUDFNode(TableParseQuery*, const String& name,
+  static TableExprNode makeUDFNode(TableParseQuery*, const std::string& name,
                                    const TableExprNodeSet& arguments, const TableExprInfo& tabInfo,
                                    const TaQLStyle&);
 
   // Find the function code belonging to a function name.
   // Functions to be ignored can be given (as function type values).
   // If the function name is unknown, NRFUNC is returned.
-  static TableExprFuncNode::FunctionType findFunc(const String& name, unsigned int narguments,
+  static TableExprFuncNode::FunctionType findFunc(const std::string& name, unsigned int narguments,
                                                   const Vector<int>& ignoreFuncs);
 };
 

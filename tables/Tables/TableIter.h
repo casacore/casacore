@@ -32,11 +32,12 @@
 #include <casacore/casa/Utilities/Sort.h>
 #include <casacore/casa/Utilities/Compare.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class BaseTableIterator;
-class String;
 template <class T>
 class Block;
 
@@ -82,7 +83,7 @@ class Block;
 //    // Time is the main iteration order.
 //    Table t;
 //    Table tab ("UV_Table.data");
-//    Block<String> iv0(2);
+//    Block<std::string> iv0(2);
 //    iv0[0] = "time";
 //    iv0[1] = "baseline";
 //    // Create the iterator. This will prepare the first subtable.
@@ -153,15 +154,15 @@ class TableIterator {
   // bypassed by giving the option TableIterator::NoSort.
   // The default option is ParSort.
   // <group>
-  TableIterator(const Table&, const String& columnName, Order = Ascending, Option = ParSort);
-  TableIterator(const Table&, const Block<String>& columnNames, Order = Ascending,
+  TableIterator(const Table&, const std::string& columnName, Order = Ascending, Option = ParSort);
+  TableIterator(const Table&, const Block<std::string>& columnNames, Order = Ascending,
                 Option = ParSort);
   // Give the iteration order per column.
   // <note>If an interval comparison object like CompareIntervalReal
   // is used, the data are sorted on the interval, not on the value.
   // One should consider to do an explicitsort on value and no iteration sort.
   // </note>
-  TableIterator(const Table&, const Block<String>& columnNames, const Block<int>& orders,
+  TableIterator(const Table&, const Block<std::string>& columnNames, const Block<int>& orders,
                 Option = ParSort);
   // Give the iteration order per column.
   // Give an optional compare object per column.
@@ -173,7 +174,7 @@ class TableIterator {
   // iteration boundary. This improves performance in general but will
   // break existing applications that change the comparison objects
   // (cmpObjs) between iterations.
-  TableIterator(const Table&, const Block<String>& columnNames,
+  TableIterator(const Table&, const Block<std::string>& columnNames,
                 const Block<std::shared_ptr<BaseCompare>>& cmpObjs, const Block<int>& orders,
                 Option = ParSort, bool cacheIterationBoundaries = false);
   // </group>
@@ -210,7 +211,7 @@ class TableIterator {
   void copyState(const TableIterator&);
 
   // Report Name of slowest column that changes at end of current iteration
-  const String& keyChangeAtLastNext() const;
+  const std::string& keyChangeAtLastNext() const;
 
   // Get the current group.
   Table table() const;

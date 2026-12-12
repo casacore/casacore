@@ -31,10 +31,11 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/BasicSL/Complex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
-class String;
 
 // <summary>
 // A two dimension interpolator for Matrices or Arrays
@@ -179,7 +180,7 @@ class Interpolate2D {
 
   // Convert string ("nearest", "linear", "cubic", "lanczos") to interpolation
   // method. The match is case insensitive.
-  static Interpolate2D::Method stringToMethod(const String &method);
+  static Interpolate2D::Method stringToMethod(const std::string &method);
 
  private:
   // Are any of the mask pixels bad ? Returns false if no mask.

@@ -33,6 +33,8 @@
 #include <casacore/lattices/LEL/LELFunctionEnums.h>
 #include <casacore/casa/Containers/Block.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -120,7 +122,7 @@ class LELFunction1D : public LELInterface<T> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>
@@ -217,7 +219,7 @@ class LELFunctionReal1D : public LELInterface<T> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>
@@ -315,7 +317,7 @@ class LELFunctionND : public LELInterface<T> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>
@@ -413,7 +415,7 @@ class LELFunctionFloat : public LELInterface<float> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>
@@ -518,7 +520,7 @@ class LELFunctionDouble : public LELInterface<double> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>
@@ -613,7 +615,7 @@ class LELFunctionComplex : public LELInterface<Complex> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>
@@ -703,7 +705,7 @@ class LELFunctionDComplex : public LELInterface<DComplex> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>
@@ -794,7 +796,7 @@ class LELFunctionBool : public LELInterface<bool> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>

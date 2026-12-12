@@ -32,7 +32,8 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/IO/FileLocker.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -84,7 +85,7 @@ class LatticeBase {
   // Get the image type (returns name of derived class).
   // The default implementation returns "Lattice".
   // Note it is made pure virtual in ImageInterface.
-  virtual String imageType() const;
+  virtual std::string imageType() const;
 
   // Get the data type of the lattice.
   virtual DataType dataType() const = 0;
@@ -113,7 +114,7 @@ class LatticeBase {
   // Its purpose is to make ImageConcat and ImageExpr objects
   // persistent.
   // <br>The default implementation throws an exception.
-  virtual void save(const String& fileName) const;
+  virtual void save(const std::string& fileName) const;
 
   // It is strongly recommended to use class
   // <linkto class=LatticeLocker>LatticeLocker</linkto> to
@@ -153,7 +154,7 @@ class LatticeBase {
   // be a file name for lattices that have a persistent form.  Any path
   // before the actual file name can be optionally stripped off.
   // <br>The default implementation returns an empty string.
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // Return the shape of the Lattice including all degenerate axes
   // (ie. axes with a length of one)

@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Statics
@@ -401,7 +403,7 @@ void MCBaseline::doConvert(MVBaseline &in, MRBase &inref, MRBase &outref, const 
   }  // for
 }
 
-String MCBaseline::showState() {
+std::string MCBaseline::showState() {
   std::call_once(theirInitOnceFlag, doFillState);
   return MCBase::showState(MCBaseline::FromTo_p[0], MBaseline::N_Types, MCBaseline::N_Routes,
                            MCBaseline::ToRef_p);

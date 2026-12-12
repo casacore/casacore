@@ -27,9 +27,11 @@
 #include <casacore/casa/IO/MFFileIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-MFFileIO::MFFileIO(const std::shared_ptr<MultiFileBase>& file, const String& name,
+MFFileIO::MFFileIO(const std::shared_ptr<MultiFileBase>& file, const std::string& name,
                    ByteIO::OpenOption opt)
     : itsFile(file), itsPosition(0), itsName(name), itsIsWritable(true) {
   if (opt == ByteIO::New || opt == ByteIO::NewNoReplace) {
@@ -52,8 +54,8 @@ int64_t MFFileIO::read(int64_t size, void* buffer, bool throwException) {
   itsPosition += n;
   if (throwException && n < size) {
     throw AipsError("MFFileIO::read - incorrect number of bytes (" + std::to_string(n) +
-                    " out of " + std::to_string(size) + ") read for logical file " +
-                    std::string(itsName) + " in MultiFileBase " + std::string(itsFile->fileName()));
+                    " out of " + std::to_string(size) + ") read for logical file " + itsName +
+                    " in MultiFileBase " + itsFile->fileName());
   }
   return n;
 }
@@ -82,7 +84,7 @@ void MFFileIO::fsync() {}
 
 void MFFileIO::truncate(int64_t size) { itsFile->truncate(itsId, size); }
 
-String MFFileIO::fileName() const { return itsName; }
+std::string MFFileIO::fileName() const { return itsName; }
 
 int64_t MFFileIO::length() { return itsFile->fileSize(itsId); }
 

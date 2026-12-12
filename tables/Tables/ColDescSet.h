@@ -30,10 +30,11 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/ColumnDesc.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/iosfwd.h>
 #include <map>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -89,8 +90,10 @@ class ColumnDescSet {
 
   // Get a column by its name.
   // <group>
-  ColumnDesc& operator[](const String& name);
-  const ColumnDesc& operator[](const String& name) const { return (*(ColumnDescSet*)this)[name]; }
+  ColumnDesc& operator[](const std::string& name);
+  const ColumnDesc& operator[](const std::string& name) const {
+    return (*(ColumnDescSet*)this)[name];
+  }
   // </group>
 
   // Get a column by its index.
@@ -103,7 +106,7 @@ class ColumnDescSet {
   unsigned int ncolumn() const { return cols_p.size(); }
 
   // Test if a column is defined in this set.
-  bool isDefined(const String& name) const { return (cols_p.find(name) != cols_p.end()); }
+  bool isDefined(const std::string& name) const { return (cols_p.find(name) != cols_p.end()); }
 
   // Test if this set equals another one.
   // It is equal if the number of columns is equal and all field names in
@@ -152,16 +155,16 @@ class ColumnDescSet {
 
   // Add a column with another name.
   // An exception is thrown if a column with this name already exists.
-  ColumnDesc& addColumn(const ColumnDesc&, const String& newname);
+  ColumnDesc& addColumn(const ColumnDesc&, const std::string& newname);
 
   // Remove a column.
   // An exception is thrown if the column with this name does not exist.
-  void remove(const String& name);
+  void remove(const std::string& name);
 
   // Rename a column in the set.
   // An exception is thrown if the new name already exists or if
   // the old name does not exist.
-  void rename(const String& newname, const String& oldname);
+  void rename(const std::string& newname, const std::string& oldname);
 
   // Test if all columns are part of the other set.
   // The flag equalDataTypes is set to true if the data types of the
@@ -181,7 +184,7 @@ class ColumnDescSet {
   void getFile(AipsIO&, const TableAttr&);
 
   // The set of all columns.
-  std::map<String, std::shared_ptr<ColumnDesc>> cols_p;
+  std::map<std::string, std::shared_ptr<ColumnDesc>> cols_p;
   // The order of addition of column descriptions.
   // # This is in fact a Block<ColumnDesc*>, but a void* is used
   // # to reduce the number of template instantiations.

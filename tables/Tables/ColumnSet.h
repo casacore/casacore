@@ -31,10 +31,10 @@
 #include <casacore/tables/Tables/TableLockData.h>
 #include <casacore/tables/Tables/BaseTable.h>
 #include <casacore/tables/Tables/StorageOption.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -98,7 +98,7 @@ class ColumnSet {
   void reopenRW();
 
   // Rename the necessary subtables in the column keywords.
-  void renameTables(const String& newName, const String& oldName);
+  void renameTables(const std::string& newName, const std::string& oldName);
 
   // Get the storage option.
   const StorageOption& storageOption() const { return storageOpt_p; }
@@ -110,7 +110,7 @@ class ColumnSet {
   bool areTablesMultiUsed() const;
 
   // Get a column by name.
-  PlainColumn* getColumn(const String& columnName) const;
+  PlainColumn* getColumn(const std::string& columnName) const;
 
   // Get a column by index.
   PlainColumn* getColumn(unsigned int columnIndex) const;
@@ -159,10 +159,10 @@ class ColumnSet {
   bool canRemoveRow() const;
 
   // Can the given columns be removed from the data manager?
-  bool canRemoveColumn(const Vector<String>& columnNames) const;
+  bool canRemoveColumn(const Vector<std::string>& columnNames) const;
 
   // Can a column be renamed in the data manager?
-  bool canRenameColumn(const String& columnName) const;
+  bool canRenameColumn(const std::string& columnName) const;
 
   // Add rows to all data managers.
   void addRow(rownr_t nrrow);
@@ -172,17 +172,17 @@ class ColumnSet {
   void removeRow(rownr_t rownr);
 
   // Remove the columns from the map and the data manager.
-  void removeColumn(const Vector<String>& columnNames);
+  void removeColumn(const Vector<std::string>& columnNames);
 
   // Rename the column in the map.
-  void renameColumn(const String& newName, const String& oldName);
+  void renameColumn(const std::string& newName, const std::string& oldName);
 
   // Add a column to the table.
   // The default implementation throws an "invalid operation" exception.
   // <group>
   void addColumn(const ColumnDesc& columnDesc, bool bigEndian, const TSMOption& tsmOption,
                  Table& tab);
-  void addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
+  void addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
                  bool bigEndian, const TSMOption& tsmOption, Table& tab);
   void addColumn(const ColumnDesc& columnDesc, const DataManager& dataManager, bool bigEndian,
                  const TSMOption& tsmOption, Table& tab);
@@ -241,16 +241,16 @@ class ColumnSet {
   DataManager* getDataManager(unsigned int seqnr) const;
 
   // Check if no double data manager names have been given.
-  void checkDataManagerNames(const String& tableName) const;
+  void checkDataManagerNames(const std::string& tableName) const;
 
   // Find the data manager with the given name or for the given column.
   // If the data manager or column is unknown, an exception is thrown.
   // A blank name means the data manager is unknown.
-  DataManager* findDataManager(const String& name, bool byColumn = false) const;
+  DataManager* findDataManager(const std::string& name, bool byColumn = false) const;
 
   // Make a unique data manager name by appending a suffix _n if needed
   // where n is a number that makes the name unique.
-  String uniqueDataManagerName(const std::string& name) const;
+  std::string uniqueDataManagerName(const std::string& name) const;
 
   // Synchronize the columns after it appeared that data in the
   // main table file have changed.
@@ -278,8 +278,8 @@ class ColumnSet {
   // Start checking at the given index in the array.
   // It returns false if the name has already been used.
   // By default an exception is thrown if the name has already been used.
-  bool checkDataManagerName(const String& name, unsigned int from, const String& tableName,
-                            bool doTthrow = true) const;
+  bool checkDataManagerName(const std::string& name, unsigned int from,
+                            const std::string& tableName, bool doTthrow = true) const;
 
   // Do the actual addition of a column.
   void doAddColumn(const ColumnDesc& columnDesc, DataManager* dataManPtr);
@@ -289,7 +289,7 @@ class ColumnSet {
   // a data manager have to be removed. A count of -1 means that all
   // columns have to be removed. For such columns the flag in the
   // returned Block is false, otherwise true.
-  std::map<void*, int> checkRemoveColumn(const Vector<String>& columnNames);
+  std::map<void*, int> checkRemoveColumn(const Vector<std::string>& columnNames);
 
   // Check if the table is locked for read or write.
   // If manual or permanent locking is in effect, it checks if the
@@ -303,9 +303,9 @@ class ColumnSet {
   std::shared_ptr<MultiFileBase> multiFile_p;
   rownr_t nrrow_p;  // # #rows
   BaseTable* baseTablePtr_p;
-  TableLockData* lockPtr_p;          // # lock object
-  std::map<String, void*> colMap_p;  // # list of PlainColumns
-  unsigned int seqCount_p;           // # sequence number count
+  TableLockData* lockPtr_p;               // # lock object
+  std::map<std::string, void*> colMap_p;  // # list of PlainColumns
+  unsigned int seqCount_p;                // # sequence number count
   // #                                           (used for unique seqnr)
   Block<void*> blockDataMan_p;   // # list of data managers
   Block<bool> dataManChanged_p;  // # data has changed

@@ -34,7 +34,6 @@
 
 // # Forward declarations
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
-class String;
 template <class T>
 class GenericL2Fit;
 

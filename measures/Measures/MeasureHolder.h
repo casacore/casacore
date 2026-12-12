@@ -31,6 +31,7 @@
 #include <casacore/casa/Utilities/RecordTransformable.h>
 #include <casacore/casa/Containers/Block.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -194,13 +195,13 @@ class MeasureHolder : public RecordTransformable {
   // to the fromType() method.
   // Error messages are postfixed to error.
   // <group>
-  virtual bool fromRecord(String &error, const RecordInterface &in);
-  virtual bool fromString(String &error, const String &in);
+  virtual bool fromRecord(std::string &error, const RecordInterface &in);
+  virtual bool fromString(std::string &error, const std::string &in);
   // </group>
   // Create a record from a Measure. The return will be false and an error
   // message generated only if the MeasureHolder does not contain a Measure.
   // Error messages are postfixed to error.
-  virtual bool toRecord(String &error, RecordInterface &out) const;
+  virtual bool toRecord(std::string &error, RecordInterface &out) const;
 
   // This version  throws an exception if the conversion cannot
   // occur. It is meant for more allow more compact calling code for callers
@@ -211,11 +212,11 @@ class MeasureHolder : public RecordTransformable {
 
   // Create a default Measure or a record with only a type from a Measure
   // <group>
-  bool toType(String &error, RecordInterface &out) const;
-  bool fromType(String &error, const RecordInterface &in);
+  bool toType(std::string &error, RecordInterface &out) const;
+  bool fromType(std::string &error, const RecordInterface &in);
   // </group>
   // Get identification of record
-  virtual const String &ident() const;
+  virtual const std::string &ident() const;
   // Do we write MeasValues to record?
   bool writeMV() const { return convertmv_p; }
   // Make a block of n MeasValues
@@ -238,9 +239,9 @@ class MeasureHolder : public RecordTransformable {
   // # Member functions
   //  Aid for to/from Record, String and Type
   //  <group>
-  bool putType(String &error, RecordInterface &out) const;
-  bool getType(String &error, const RecordInterface &in);
-  bool getType(String &error, const String &in);
+  bool putType(std::string &error, RecordInterface &out) const;
+  bool getType(std::string &error, const RecordInterface &in);
+  bool getType(std::string &error, const std::string &in);
   // </group>
   // Make a MeasValue block of pointers of length n
   void createMV(unsigned int n);

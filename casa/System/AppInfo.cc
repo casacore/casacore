@@ -38,22 +38,24 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 bool AppInfo::need_init_p = true;
 unsigned int AppInfo::tz_r = 0;
 
-Vector<String> AppInfo::workDirectories(unsigned int minimumFreeSpaceInMB) {
+Vector<std::string> AppInfo::workDirectories(unsigned int minimumFreeSpaceInMB) {
   static bool init = false;
   static unsigned int workdir = 0;
   if (!init) {
     init = true;
     // Default is an empty vector
-    Vector<String> empty;
-    workdir = AipsrcVector<String>::registerRC("user.directories.work", empty);
+    Vector<std::string> empty;
+    workdir = AipsrcVector<std::string>::registerRC("user.directories.work", empty);
   }
 
-  Vector<String> workdirs(AipsrcVector<String>::get(workdir).copy());
+  Vector<std::string> workdirs(AipsrcVector<std::string>::get(workdir).copy());
 
   if (workdirs.nelements() == 0) {
     // We haven't been given a work directory list, so use a sensible
@@ -87,16 +89,16 @@ Vector<String> AppInfo::workDirectories(unsigned int minimumFreeSpaceInMB) {
     }
   }
   // Compress the array
-  MaskedArray<String> masked(workdirs, good);
+  MaskedArray<std::string> masked(workdirs, good);
   workdirs.resize(0);
   workdirs = masked.getCompressedArray();
   return workdirs;
 }
 
-String AppInfo::workDirectory(unsigned int minimumFreeSpaceInMB) {
+std::string AppInfo::workDirectory(unsigned int minimumFreeSpaceInMB) {
   static unsigned int count = 0;
   count++;
-  Vector<String> candidates = workDirectories(minimumFreeSpaceInMB);
+  Vector<std::string> candidates = workDirectories(minimumFreeSpaceInMB);
   if (candidates.nelements() == 0) {
     LogIO os(LogOrigin("AppInfo", "workDirectory(uInt)", WHERE));
     os << LogIO::SEVERE << "No work directory with at least " << minimumFreeSpaceInMB
@@ -106,8 +108,9 @@ String AppInfo::workDirectory(unsigned int minimumFreeSpaceInMB) {
   return candidates((count - 1) % candidates.nelements());
 }
 
-String AppInfo::workFileName(unsigned int minimumFreeSpaceInMB, const String &filenamePrefix) {
-  String dir = workDirectory(minimumFreeSpaceInMB);
+std::string AppInfo::workFileName(unsigned int minimumFreeSpaceInMB,
+                                  const std::string &filenamePrefix) {
+  std::string dir = workDirectory(minimumFreeSpaceInMB);
   return File::newUniqueName(dir, filenamePrefix).originalName();
 }
 

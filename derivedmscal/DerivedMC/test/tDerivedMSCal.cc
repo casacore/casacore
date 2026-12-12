@@ -39,6 +39,7 @@
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/casa/OS/Timer.h>
 #include <iostream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -104,12 +105,12 @@ int main(int argc, char* argv[]) {
     bool checkUVW = (argc > 2);
     // Copy the input table.
     // Also determine the name of the MS containing ANTENNA, etc.
-    String msName("tDerivedMSCal_tmp.tab");
+    std::string msName("tDerivedMSCal_tmp.tab");
     {
       Table tab(argv[1]);
       tab.deepCopy("tDerivedMSCal_tmp.tab", Table::New);
       if (tab.keywordSet().isDefined("CAL_DESC")) {
-        msName = ScalarColumn<String>(tab.keywordSet().asTable("CAL_DESC"), "MS_NAME")(0);
+        msName = ScalarColumn<std::string>(tab.keywordSet().asTable("CAL_DESC"), "MS_NAME")(0);
       }
     }
     // Add the columns.
@@ -170,7 +171,7 @@ int main(int argc, char* argv[]) {
     MPosition arrayPos;
     Table obstab(ms.keywordSet().asTable("OBSERVATION"));
     if (obstab.nrow() > 0) {
-      String telescope = ScalarColumn<String>(obstab, "TELESCOPE_NAME")(0);
+      std::string telescope = ScalarColumn<std::string>(obstab, "TELESCOPE_NAME")(0);
       fndObs = MeasTable::Observatory(arrayPos, telescope);
     }
     if (!fndObs) {

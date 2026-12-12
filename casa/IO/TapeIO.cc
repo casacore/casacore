@@ -25,13 +25,13 @@
 
 #include <casacore/casa/IO/TapeIO.h>
 #include <casacore/casa/OS/Path.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <unistd.h>                // needed for ::close
 #include <fcntl.h>                 // needed for ::open
 #include <errno.h>                 // needed for errno
 #include <casacore/casa/string.h>  // needed for strerror
+#include <string>
 
 #ifndef CASA_NOTAPE
 // No tape support on Cray XT3 and OS-X 10.6
@@ -82,7 +82,7 @@ void TapeIO::attach(int fd) {
   itsDevice = fd;
   fillRWFlags();
   fillSeekable();
-  itsDeviceName = String("");
+  itsDeviceName = "";
 }
 
 void TapeIO::attach(const Path& device, bool writable) {
@@ -101,7 +101,7 @@ void TapeIO::write(int64_t size, const void* buf) {
     throw(AipsError("TapeIO object is not writable"));
   }
   if (::write(itsDevice, buf, size) != static_cast<int>(size)) {
-    throw(AipsError(String("TapeIO: write error: ") + strerror(errno)));
+    throw(AipsError(std::string("TapeIO: write error: ") + strerror(errno)));
   }
 }
 
@@ -111,8 +111,8 @@ int64_t TapeIO::read(int64_t size, void* buf, bool throwException) {
   }
   int64_t bytesRead = ::read(itsDevice, buf, size);
   if (bytesRead < 0) {
-    throw(AipsError(String("TapeIO::read - "
-                           " error returned by system call: ") +
+    throw(AipsError(std::string("TapeIO::read - "
+                                " error returned by system call: ") +
                     strerror(errno)));
   }
   if (bytesRead > size) {  // Should never be executed
@@ -140,7 +140,7 @@ void TapeIO::rewind() {
   tapeCommand.mt_count = 1;
   int error = ::ioctl(itsDevice, MTIOCTOP, &tapeCommand);
   if (error != 0) {
-    throw(AipsError(String("TapeIO::rewind - error returned by ioctl: ") + strerror(errno)));
+    throw(AipsError(std::string("TapeIO::rewind - error returned by ioctl: ") + strerror(errno)));
   }
 #endif
 }
@@ -153,7 +153,7 @@ void TapeIO::skip(unsigned int howMany) {
     tapeCommand.mt_count = howMany;
     int error = ::ioctl(itsDevice, MTIOCTOP, &tapeCommand);
     if (error != 0) {
-      throw(AipsError(String("TapeIO::skip - error returned by ioctl: ") + strerror(errno)));
+      throw(AipsError(std::string("TapeIO::skip - error returned by ioctl: ") + strerror(errno)));
     }
   }
 }
@@ -170,7 +170,7 @@ void TapeIO::mark(unsigned int howMany) {
     tapeCommand.mt_count = howMany;
     int error = ::ioctl(itsDevice, MTIOCTOP, &tapeCommand);
     if (error != 0) {
-      throw(AipsError(String("TapeIO::mark - error returned by ioctl: ") + strerror(errno)));
+      throw(AipsError(std::string("TapeIO::mark - error returned by ioctl: ") + strerror(errno)));
     }
   }
 }
@@ -204,8 +204,8 @@ void TapeIO::setBlockSize(unsigned int sizeInBytes) {
   tapeCommand.mt_count = sizeInBytes;
   int error = ::ioctl(itsDevice, MTIOCTOP, &tapeCommand);
   if (error != 0) {
-    throw(AipsError(String("TapeIO::setVariableBlockSize - ") +
-                    String("error returned by ioctl: ") + strerror(errno)));
+    throw(AipsError(std::string("TapeIO::setVariableBlockSize - error returned by ioctl: ") +
+                    strerror(errno)));
   }
 #else
 void TapeIO::setBlockSize(unsigned int) {
@@ -218,8 +218,8 @@ unsigned int TapeIO::getBlockSize() const {
   struct mtget tapeInquiry;
   int error = ::ioctl(itsDevice, MTIOCGET, &tapeInquiry);
   if (error != 0) {
-    throw(AipsError(String("TapeIO::setVariableBlockSize - ") +
-                    String("error returned by ioctl: ") + strerror(errno)));
+    throw(AipsError(std::string("TapeIO::setVariableBlockSize - error returned by ioctl: ") +
+                    strerror(errno)));
   }
   return tapeInquiry.mt_dsreg & MT_ST_BLKSIZE_MASK;
 #else
@@ -229,8 +229,8 @@ unsigned int TapeIO::getBlockSize() const {
   tapeInquiry.mtdtp = &tapeInfo;
   int error = ::ioctl(itsDevice, MTIOCGETDRIVETYPE, &tapeInquiry);
   if (error != 0) {
-    throw(AipsError(String("TapeIO::setVariableBlockSize - ") +
-                    String("error returned by ioctl: ") + strerror(errno)));
+    throw(AipsError(std::string("TapeIO::setVariableBlockSize - error returned by ioctl: ") +
+                    strerror(errno)));
   }
   return tapeInfo.bsize;
 #endif
@@ -259,11 +259,11 @@ bool TapeIO::isWritable() const { return itsWritable; }
 
 bool TapeIO::isSeekable() const { return itsSeekable; }
 
-String TapeIO::fileName() const { return itsDeviceName; }
+std::string TapeIO::fileName() const { return itsDeviceName; }
 
 int TapeIO::open(const Path& device, bool writable) {
   int fd;
-  const String& deviceString = device.absoluteName();
+  const std::string& deviceString = device.absoluteName();
   char* devicePtr = (char*)deviceString.c_str();
   if (writable) {
     fd = ::open(devicePtr, O_RDWR);
@@ -271,8 +271,7 @@ int TapeIO::open(const Path& device, bool writable) {
     fd = ::open(devicePtr, O_RDONLY);
   }
   if (fd == -1) {
-    throw(AipsError("TapeIO: device " + deviceString +
-                    " could not be opened: " + String(strerror(errno))));
+    throw(AipsError("TapeIO: device " + deviceString + " could not be opened: " + strerror(errno)));
   }
   return fd;
 }
@@ -280,7 +279,7 @@ int TapeIO::open(const Path& device, bool writable) {
 void TapeIO::close(int fd) {
   DebugAssert(fd >= 0, AipsError);
   if (::close(fd) == -1) {
-    throw(AipsError(String("TapeIO: file could not be closed: ") + strerror(errno)));
+    throw(AipsError(std::string("TapeIO: file could not be closed: ") + strerror(errno)));
   }
 }
 
@@ -289,7 +288,7 @@ void TapeIO::detach() {
     if (isWritable()) mark(1);
     TapeIO::close(itsDevice);
     itsOwner = false;
-    itsDeviceName = String("");
+    itsDeviceName = "";
   }
   itsDevice = -1;
   itsSeekable = itsReadable = itsWritable = false;

@@ -24,12 +24,14 @@
 // #                        Charlottesville, VA 22903-2475 USA
 // # Includes
 #include <casacore/casa/aips.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/ms/MSSel/MSSelection.h>
 #include <casacore/ms/MSSel/MSSelectionTools.h>
 #include <string.h>
 #include <iostream>
+#include <string>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //
 //----------------------------------------------------------------------------
@@ -82,22 +84,25 @@ Vector<int> set_union(const Vector<int>& v1, const Vector<int>& v2) {
 //
 //----------------------------------------------------------------------------
 //
-bool mssSetData(const MeasurementSet& ms, MeasurementSet& selectedMS, const String& outMSName,
-                const String& timeExpr, const String& antennaExpr, const String& fieldExpr,
-                const String& spwExpr, const String& uvDistExpr, const String& taQLExpr,
-                const String& polnExpr, const String& scanExpr, const String& arrayExpr,
-                const String& stateExpr, const String& obsExpr, MSSelection* mymss) {
+bool mssSetData(const MeasurementSet& ms, MeasurementSet& selectedMS, const std::string& outMSName,
+                const std::string& timeExpr, const std::string& antennaExpr,
+                const std::string& fieldExpr, const std::string& spwExpr,
+                const std::string& uvDistExpr, const std::string& taQLExpr,
+                const std::string& polnExpr, const std::string& scanExpr,
+                const std::string& arrayExpr, const std::string& stateExpr,
+                const std::string& obsExpr, MSSelection* mymss) {
   return mssSetData2(ms, selectedMS, outMSName, timeExpr, antennaExpr, fieldExpr, spwExpr,
                      uvDistExpr, taQLExpr, polnExpr, scanExpr, arrayExpr, stateExpr, obsExpr, "",
                      mymss);
 }
 
-bool mssSetData2(const MeasurementSet& ms, MeasurementSet& selectedMS, const String& outMSName,
-                 const String& timeExpr, const String& antennaExpr, const String& fieldExpr,
-                 const String& spwExpr, const String& uvDistExpr, const String& taQLExpr,
-                 const String& polnExpr, const String& scanExpr, const String& arrayExpr,
-                 const String& stateExpr, const String& obsExpr, const String& feedExpr,
-                 MSSelection* mymss) {
+bool mssSetData2(const MeasurementSet& ms, MeasurementSet& selectedMS, const std::string& outMSName,
+                 const std::string& timeExpr, const std::string& antennaExpr,
+                 const std::string& fieldExpr, const std::string& spwExpr,
+                 const std::string& uvDistExpr, const std::string& taQLExpr,
+                 const std::string& polnExpr, const std::string& scanExpr,
+                 const std::string& arrayExpr, const std::string& stateExpr,
+                 const std::string& obsExpr, const std::string& feedExpr, MSSelection* mymss) {
   //
   // Parse the various expressions and produce the accmuluated TEN
   // internally.
@@ -132,11 +137,13 @@ bool mssSetData2(const MeasurementSet& ms, MeasurementSet& selectedMS, const Str
 //
 bool mssSetData(const MeasurementSet& ms, MeasurementSet& selectedMS,
                 Vector<Vector<Slice>>& chanSlices, Vector<Vector<Slice>>& corrSlices,
-                const String& outMSName, const String& timeExpr, const String& antennaExpr,
-                const String& fieldExpr, const String& spwExpr, const String& uvDistExpr,
-                const String& taQLExpr, const String& polnExpr, const String& scanExpr,
-                const String& arrayExpr, const String& stateExpr, const String& obsExpr,
-                const int defaultChanStep, MSSelection* mymss) {
+                const std::string& outMSName, const std::string& timeExpr,
+                const std::string& antennaExpr, const std::string& fieldExpr,
+                const std::string& spwExpr, const std::string& uvDistExpr,
+                const std::string& taQLExpr, const std::string& polnExpr,
+                const std::string& scanExpr, const std::string& arrayExpr,
+                const std::string& stateExpr, const std::string& obsExpr, const int defaultChanStep,
+                MSSelection* mymss) {
   return mssSetData2(ms, selectedMS, chanSlices, corrSlices, outMSName, timeExpr, antennaExpr,
                      fieldExpr, spwExpr, uvDistExpr, taQLExpr, polnExpr, scanExpr, arrayExpr,
                      stateExpr, obsExpr, "", defaultChanStep, mymss);
@@ -144,11 +151,13 @@ bool mssSetData(const MeasurementSet& ms, MeasurementSet& selectedMS,
 
 bool mssSetData2(const MeasurementSet& ms, MeasurementSet& selectedMS,
                  Vector<Vector<Slice>>& chanSlices, Vector<Vector<Slice>>& corrSlices,
-                 const String& outMSName, const String& timeExpr, const String& antennaExpr,
-                 const String& fieldExpr, const String& spwExpr, const String& uvDistExpr,
-                 const String& taQLExpr, const String& polnExpr, const String& scanExpr,
-                 const String& arrayExpr, const String& stateExpr, const String& obsExpr,
-                 const String& feedExpr, const int defaultChanStep, MSSelection* mymss) {
+                 const std::string& outMSName, const std::string& timeExpr,
+                 const std::string& antennaExpr, const std::string& fieldExpr,
+                 const std::string& spwExpr, const std::string& uvDistExpr,
+                 const std::string& taQLExpr, const std::string& polnExpr,
+                 const std::string& scanExpr, const std::string& arrayExpr,
+                 const std::string& stateExpr, const std::string& obsExpr,
+                 const std::string& feedExpr, const int defaultChanStep, MSSelection* mymss) {
   //
   // Parse the various expressions and produce the accmuluated TEN
   // internally.
@@ -183,7 +192,7 @@ bool mssSetData2(const MeasurementSet& ms, MeasurementSet& selectedMS,
 //
 //----------------------------------------------------------------------------
 //
-String stripWhite(const String& str, bool onlyends) {
+std::string stripWhite(const std::string& str, bool onlyends) {
   // if ((str == "" ) || (str.length() <=0)) return str;
   int j0, j1;
   j0 = 0;
@@ -245,8 +254,9 @@ Record mssSelectedIndices(MSSelection& thisSelection, const MeasurementSet* ms) 
 //
 //----------------------------------------------------------------------------
 //
-int tokenize(const String& str, const String& sep, Vector<String>& tokens, bool upcase) {
-  String tmpStr(str);
+int tokenize(const std::string& str, const std::string& sep, Vector<std::string>& tokens,
+             bool upcase) {
+  std::string tmpStr(str);
   /* String::size_type tokpos,startpos=0; */
   if (upcase) ToUpperCaseInPlace(tmpStr);
   char* sep_p = (char*)sep.c_str();
@@ -257,7 +267,7 @@ int tokenize(const String& str, const String& sep, Vector<String>& tokens, bool 
     tokens(0) = tok;
     while ((tok = strtok((char*)NULL, sep_p))) {
       tokens.resize(tokens.nelements() + 1, true);
-      tokens(tokens.nelements() - 1) = stripWhite(String(tok), true).c_str();
+      tokens(tokens.nelements() - 1) = stripWhite(std::string(tok), true).c_str();
     }
   } else {
     tokens.resize(1);
@@ -285,7 +295,7 @@ int tokenize(const String& str, const String& sep, Vector<String>& tokens, bool 
 //----------------------------------------------------------------------------
 // Split a give string at delimiter delim and return the restul elems.
 //
-Vector<String>& split(const String& s, char delim, Vector<String>& elems) {
+Vector<std::string>& split(const std::string& s, char delim, Vector<std::string>& elems) {
   std::stringstream ss(s);
   std::string item;
   std::vector<std::string> tmp;
@@ -297,7 +307,7 @@ Vector<String>& split(const String& s, char delim, Vector<String>& elems) {
 }
 
 bool getSelectedTable(Table& selectedTab, const Table& baseTab, TableExprNode& fullTEN,
-                      const String& outName) {
+                      const std::string& outName) {
   bool newRefTab = false;
   if ((!fullTEN.isNull()) && (fullTEN.nrow() > 0)) {
     selectedTab = Table((baseTab)(fullTEN));

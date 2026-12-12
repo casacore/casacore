@@ -28,7 +28,8 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -66,7 +67,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // <group name=ImageExprGramFunctions>
 
 // Declare the bison parser (is implemented by bison command).
-int imageExprGramParseCommand(const String& command);
+int imageExprGramParseCommand(const std::string& command);
 
 // The yyerror function for the parser.
 // It throws an exception with the current token.
@@ -80,10 +81,10 @@ int& imageExprGramPosition();
 int imageExprGramInput(char* buf, int max_size);
 
 // A function to remove escaped characters.
-String imageExprGramRemoveEscapes(const String& in);
+std::string imageExprGramRemoveEscapes(const std::string& in);
 
 // A function to remove quotes from a quoted string.
-String imageExprGramRemoveQuotes(const String& in);
+std::string imageExprGramRemoveQuotes(const std::string& in);
 
 // </group>
 

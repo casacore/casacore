@@ -34,6 +34,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/vector.h>
 
+#include <string>
+
 using namespace casacore;
 
 Array<bool> arrb() {
@@ -87,16 +89,16 @@ Array<DComplex> arrdc() {
   indgen(arrdc);
   return arrdc;
 }
-Array<String> arrstr() {
-  Array<String> arrstr(IPosition(3, 2, 1, 2));
+Array<std::string> arrstr() {
+  Array<std::string> arrstr(IPosition(3, 2, 1, 2));
   arrstr(IPosition(3, 0, 0, 0)) = "str000";
   arrstr(IPosition(3, 1, 0, 0)) = "a horse without a name";
   arrstr(IPosition(3, 0, 0, 1)) = "stray";
   arrstr(IPosition(3, 1, 0, 1)) = "";
   return arrstr;
 }
-Array<String> arrstremp() {
-  Array<String> arrstr(IPosition(6, 1, 2, 3, 4, 5, 6));
+Array<std::string> arrstremp() {
+  Array<std::string> arrstr(IPosition(6, 1, 2, 3, 4, 5, 6));
   return arrstr;
 }
 
@@ -110,7 +112,7 @@ Array<float> emparrf() { return Array<float>(IPosition(2, 0)); }
 Array<double> emparrd() { return Array<double>(IPosition(1, 0)); }
 Array<Complex> emparrc() { return Array<Complex>(IPosition(2, 0, 0)); }
 Array<DComplex> emparrdc() { return Array<DComplex>(IPosition(2, 0, 0)); }
-Array<String> emparrstr() { return Array<String>(IPosition(0, 0)); }
+Array<std::string> emparrstr() { return Array<std::string>(IPosition(0, 0)); }
 
 void checkRecord(const RecordInterface& rec) {
   AlwaysAssertExit(rec.nfields() == 12);
@@ -227,7 +229,7 @@ int main() {
     // Check a group exists.
     AlwaysAssertExit(HDF5Group::exists(file, "test"));
     // Get the group names in the file.
-    vector<String> names = HDF5Group::linkNames(file);
+    vector<std::string> names = HDF5Group::linkNames(file);
     AlwaysAssertExit(names.size() == 1 && names[0] == "test");
     // Delete the record.
     HDF5Record::remove(file, "test");

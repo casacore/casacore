@@ -29,9 +29,11 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
-  String aipsrcKeyword("printer.ps1.paper");
-  String aipsrcValue;
+  std::string aipsrcKeyword("printer.ps1.paper");
+  std::string aipsrcValue;
 
   Aipsrc::find(aipsrcValue, aipsrcKeyword);
   cout << aipsrcKeyword << " " << aipsrcValue << endl;
@@ -40,15 +42,15 @@ int main() {
   Aipsrc::find(aipsrcValue, aipsrcKeyword);
   cout << aipsrcKeyword << " " << aipsrcValue << endl;
 
-  aipsrcKeyword = String("bogus.wes.key");
+  aipsrcKeyword = "bogus.wes.key";
   Aipsrc::find(aipsrcValue, aipsrcKeyword);
   cout << aipsrcKeyword << " " << aipsrcValue << endl;
 
-  aipsrcKeyword = String("printer.ps.paper");
+  aipsrcKeyword = "printer.ps.paper";
   Aipsrc::find(aipsrcValue, aipsrcKeyword);
   cout << aipsrcKeyword << " " << aipsrcValue << endl;
 
-  aipsrcKeyword = String("dummy.abc");
+  aipsrcKeyword = "dummy.abc";
   Aipsrc::find(aipsrcValue, aipsrcKeyword);
   cout << "*" << aipsrcKeyword << "*" << aipsrcValue << "*" << endl;
 
@@ -62,7 +64,7 @@ int main() {
 
   // test the "find with default"
   {
-    String result;
+    std::string result;
     AlwaysAssertExit(Aipsrc::find(result, "foobar", "default") == false && result == "default");
     AlwaysAssertExit(Aipsrc::findNoHome(result, "foobar", "default") == false &&
                      result == "default");

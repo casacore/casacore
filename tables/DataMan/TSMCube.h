@@ -34,6 +34,8 @@
 #include <casacore/casa/OS/Conversion.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -178,7 +180,7 @@ class TSMCube {
 
   // Get the size of a coordinate (i.e. the number of values in it).
   // If not defined, it returns zero.
-  unsigned int coordinateSize(const String& coordinateName) const;
+  unsigned int coordinateSize(const std::string& coordinateName) const;
 
   // Get the record containing the id and coordinate values.
   // It is used by TSMIdColumn and TSMCoordColumn.
@@ -198,7 +200,8 @@ class TSMCube {
   // to the given length with the given coordValues.
   // It will be initialized to zero if no coordValues are given.
   // If the coordinate vector does not exist yet, it will be created.
-  void extendCoordinates(const Record& coordValues, const String& coordName, unsigned int length);
+  void extendCoordinates(const Record& coordValues, const std::string& coordName,
+                         unsigned int length);
 
   // Read or write a section in the cube.
   // It is assumed that the section buffer is long enough.

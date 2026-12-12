@@ -48,6 +48,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 SpectralCoordinate makeLinearCoordinate(MFrequency::Types type, double& crval, double& cdelt,
                                         double& crpix, double& restFreq);
 
@@ -64,9 +66,9 @@ int main() {
     Matrix<double> xform(1, 1);
     xform(0, 0) = 1.0;
     //
-    Vector<String> names(1);
+    Vector<std::string> names(1);
     names(0) = "Frequency";
-    Vector<String> units(1);
+    Vector<std::string> units(1);
     units(0) = "Hz";
     Vector<double> crpix(1), crval(1), cdelt(1);
 
@@ -81,19 +83,19 @@ int main() {
     {
       SpectralCoordinate lc = makeNonLinearCoordinate(MFrequency::TOPO, freqs, restFreq);
       Vector<double> velocities;
-      lc.setVelocity(String("km/s"), MDoppler::OPTICAL);
+      lc.setVelocity(std::string("km/s"), MDoppler::OPTICAL);
       lc.frequencyToVelocity(velocities, freqs);
-      SpectralCoordinate lc2(MFrequency::TOPO, MDoppler::OPTICAL, velocities, String("km/s"),
+      SpectralCoordinate lc2(MFrequency::TOPO, MDoppler::OPTICAL, velocities, std::string("km/s"),
                              restFreq);
       double freq;
       for (unsigned int i = 0; i < velocities.nelements(); i++) {
         if (!lc2.toWorld(freq, double(i))) {
           throw(AipsError(
-              String("Failed velocity construction consistency test toWorld conversion because ") +
+              "Failed velocity construction consistency test toWorld conversion because " +
               lc.errorMessage()));
         }
         if (!near(freq, freqs(i))) {
-          throw(AipsError(String("Failed velocity construction consistency test comparison")));
+          throw(AipsError(std::string("Failed velocity construction consistency test comparison")));
         }
       }
     }
@@ -101,78 +103,81 @@ int main() {
     {
       SpectralCoordinate lc = makeNonLinearCoordinate(MFrequency::TOPO, freqs, restFreq);
       Vector<double> wavelengths;
-      lc.setWavelengthUnit(String("m"));
+      lc.setWavelengthUnit(std::string("m"));
       lc.frequencyToWavelength(wavelengths, freqs);
-      SpectralCoordinate lc2(MFrequency::TOPO, wavelengths, String("m"));
+      SpectralCoordinate lc2(MFrequency::TOPO, wavelengths, std::string("m"));
       double freq;
       for (unsigned int i = 0; i < wavelengths.nelements(); i++) {
         if (!lc2.toWorld(freq, double(i))) {
           throw(AipsError(
-              String(
-                  "Failed wavelength construction consistency test toWorld conversion because ") +
+              "Failed wavelength construction consistency test toWorld conversion because " +
               lc.errorMessage()));
         }
         if (!near(freq, freqs(i))) {
-          throw(AipsError(String("Failed wavelength construction consistency test comparison")));
+          throw(
+              AipsError(std::string("Failed wavelength construction consistency test comparison")));
         }
       }
       // check the spectral type
       if (lc2.nativeType() != SpectralCoordinate::WAVE)
-        throw(AipsError(String("The native type of the coordinate should be WAVE")));
+        throw(AipsError(std::string("The native type of the coordinate should be WAVE")));
 
       // create the cSys as air wavelength and check the spectral type
-      lc2 = SpectralCoordinate(MFrequency::TOPO, wavelengths, String("m"), 0.0, true);
+      lc2 = SpectralCoordinate(MFrequency::TOPO, wavelengths, std::string("m"), 0.0, true);
       if (lc2.nativeType() != SpectralCoordinate::AWAV)
-        throw(AipsError(String("The native type of the coordinate should be AWAV")));
+        throw(AipsError(std::string("The native type of the coordinate should be AWAV")));
     }
 
     // Test the conversions to and from spectral type
     {
-      String sType;
+      std::string sType;
       SpectralCoordinate::SpecType spcType;
       bool rval;
 
       // sType = SpectralCoordinate::specTypetoString(SpectralCoordinate::FREQ);
       rval = SpectralCoordinate::specTypetoString(sType, SpectralCoordinate::FREQ);
       if (sType.compare("frequency") || !rval)
-        throw(AipsError(String("Can not convert spectral type to string 'frequency'!")));
+        throw(AipsError(std::string("Can not convert spectral type to string 'frequency'!")));
       rval = SpectralCoordinate::specTypetoString(sType, SpectralCoordinate::VRAD);
       if (sType.compare("radio velocity") || !rval)
-        throw(AipsError(String("Can not convert spectral type to string 'radio'!")));
+        throw(AipsError(std::string("Can not convert spectral type to string 'radio'!")));
       rval = SpectralCoordinate::specTypetoString(sType, SpectralCoordinate::VOPT);
       if (sType.compare("optical velocity") || !rval)
-        throw(AipsError(String("Can not convert spectral type to string 'optical'!")));
+        throw(AipsError(std::string("Can not convert spectral type to string 'optical'!")));
       rval = SpectralCoordinate::specTypetoString(sType, SpectralCoordinate::BETA);
       if (sType.compare("true") || !rval)
-        throw(AipsError(String("Can not convert spectral type to string 'true'!")));
+        throw(AipsError(std::string("Can not convert spectral type to string 'true'!")));
       rval = SpectralCoordinate::specTypetoString(sType, SpectralCoordinate::AWAV);
       if (sType.compare("air wavelength") || !rval)
-        throw(AipsError(String("Can not convert spectral type to string 'air wavelength'!")));
+        throw(AipsError(std::string("Can not convert spectral type to string 'air wavelength'!")));
       rval = SpectralCoordinate::specTypetoString(sType, SpectralCoordinate::WAVE);
       if (sType.compare("wavelength") || !rval)
-        throw(AipsError(String("Can not convert spectral type to string 'wavelength'!")));
+        throw(AipsError(std::string("Can not convert spectral type to string 'wavelength'!")));
 
-      rval = SpectralCoordinate::stringtoSpecType(spcType, String("frequency"));
+      rval = SpectralCoordinate::stringtoSpecType(spcType, std::string("frequency"));
       if (spcType != SpectralCoordinate::FREQ || !rval)
-        throw(
-            AipsError(String("Can not convert string 'frequency ' to the correct spectral type!")));
-      rval = SpectralCoordinate::stringtoSpecType(spcType, String("radio velocity"));
+        throw(AipsError(
+            std::string("Can not convert string 'frequency ' to the correct spectral type!")));
+      rval = SpectralCoordinate::stringtoSpecType(spcType, std::string("radio velocity"));
       if (spcType != SpectralCoordinate::VRAD || !rval)
-        throw(AipsError(String("Can not convert string 'radio' to the correct spectral type!")));
-      rval = SpectralCoordinate::stringtoSpecType(spcType, String("optical velocity"));
-      if (spcType != SpectralCoordinate::VOPT || !rval)
-        throw(AipsError(String("Can not convert string 'optical' to the correct spectral type!")));
-      rval = SpectralCoordinate::stringtoSpecType(spcType, String("true"));
-      if (spcType != SpectralCoordinate::BETA || !rval)
-        throw(AipsError(String("Can not convert string 'true' to the correct spectral type!")));
-      rval = SpectralCoordinate::stringtoSpecType(spcType, String("wavelength"));
-      if (spcType != SpectralCoordinate::WAVE || !rval)
         throw(
-            AipsError(String("Can not convert string 'wavelength' to the correct spectral type!")));
-      rval = SpectralCoordinate::stringtoSpecType(spcType, String("air wavelength"));
+            AipsError(std::string("Can not convert string 'radio' to the correct spectral type!")));
+      rval = SpectralCoordinate::stringtoSpecType(spcType, std::string("optical velocity"));
+      if (spcType != SpectralCoordinate::VOPT || !rval)
+        throw(AipsError(
+            std::string("Can not convert string 'optical' to the correct spectral type!")));
+      rval = SpectralCoordinate::stringtoSpecType(spcType, std::string("true"));
+      if (spcType != SpectralCoordinate::BETA || !rval)
+        throw(
+            AipsError(std::string("Can not convert string 'true' to the correct spectral type!")));
+      rval = SpectralCoordinate::stringtoSpecType(spcType, std::string("wavelength"));
+      if (spcType != SpectralCoordinate::WAVE || !rval)
+        throw(AipsError(
+            std::string("Can not convert string 'wavelength' to the correct spectral type!")));
+      rval = SpectralCoordinate::stringtoSpecType(spcType, std::string("air wavelength"));
       if (spcType != SpectralCoordinate::AWAV || !rval)
         throw(AipsError(
-            String("Can not convert string 'air wavelength' to the correct spectral type!")));
+            std::string("Can not convert string 'air wavelength' to the correct spectral type!")));
     }
 
     // Test near function
@@ -181,11 +186,11 @@ int main() {
       SpectralCoordinate lc = makeLinearCoordinate(MFrequency::TOPO, f0, finc, refchan, restFreq);
       SpectralCoordinate lc2 = makeLinearCoordinate(MFrequency::TOPO, f0, finc, refchan, restFreq);
       if (!lc.near(lc2)) {
-        throw(AipsError(String("Failed near test 1 because") + lc.errorMessage()));
+        throw(AipsError("Failed near test 1 because" + lc.errorMessage()));
       }
       Vector<int> excludeAxes(1, 1);
       if (!lc.near(lc2, excludeAxes)) {
-        throw(AipsError(String("Failed near test 2 because") + lc.errorMessage()));
+        throw(AipsError("Failed near test 2 because" + lc.errorMessage()));
       }
     }
 
@@ -204,7 +209,7 @@ int main() {
       SpectralCoordinate sc2(MFrequency::TOPO, crval2, cdelt2, crpix, restFreq2);
       //
       if (!sc1.near(sc2)) {
-        throw(AipsError(String("Quantum interface (1) constructor failed consistency test")));
+        throw(AipsError(std::string("Quantum interface (1) constructor failed consistency test")));
       }
     }
 
@@ -221,7 +226,7 @@ int main() {
       SpectralCoordinate sc2(MFrequency::TOPO, freqs2, restFreq2);
       //
       if (!sc1.near(sc2)) {
-        throw(AipsError(String("Quantum interface (2) constructor failed consistencey test")));
+        throw(AipsError(std::string("Quantum interface (2) constructor failed consistencey test")));
       }
     }
 
@@ -303,7 +308,7 @@ int main() {
       //
       names(0) = "horsies";
       if (!lc.setWorldAxisNames(names)) {
-        throw(AipsError(String("Failed to set world axis name because") + lc.errorMessage()));
+        throw(AipsError("Failed to set world axis name because" + lc.errorMessage()));
       }
       if (!allEQ(names, lc.worldAxisNames())) {
         throw(AipsError("Failed axis name set/recovery test"));
@@ -311,7 +316,7 @@ int main() {
       //
       crval(0) = 111.1;
       if (!lc.setReferenceValue(crval)) {
-        throw(AipsError(String("Failed to set reference value because") + lc.errorMessage()));
+        throw(AipsError("Failed to set reference value because" + lc.errorMessage()));
       }
       if (!allEQ(crval, lc.referenceValue())) {
         throw(AipsError("Failed reference value set/recovery test"));
@@ -319,7 +324,7 @@ int main() {
       //
       cdelt(0) = -10.3;
       if (!lc.setIncrement(cdelt)) {
-        throw(AipsError(String("Failed to set increment because") + lc.errorMessage()));
+        throw(AipsError("Failed to set increment because" + lc.errorMessage()));
       }
       if (!allEQ(cdelt, lc.increment())) {
         throw(AipsError("Failed increment set/recovery test"));
@@ -327,7 +332,7 @@ int main() {
       //
       crpix(0) = 23.0;
       if (!lc.setReferencePixel(crpix)) {
-        throw(AipsError(String("Failed to set reference pixel because") + lc.errorMessage()));
+        throw(AipsError("Failed to set reference pixel because" + lc.errorMessage()));
       }
       if (!allEQ(crpix, lc.referencePixel())) {
         throw(AipsError("Failed reference pixel set/recovery test"));
@@ -335,7 +340,7 @@ int main() {
       //
       units(0) = "GHz";
       if (!lc.setWorldAxisUnits(units)) {
-        throw(AipsError(String("Failed to set world axis units because ") + lc.errorMessage()));
+        throw(AipsError("Failed to set world axis units because " + lc.errorMessage()));
       }
       if (!allEQ(units, lc.worldAxisUnits())) {
         throw(AipsError("Failed world axis units set/recovery test"));
@@ -343,7 +348,7 @@ int main() {
       //
       xform.diagonal() = -2.0;
       if (!lc.setLinearTransform(xform)) {
-        throw(AipsError(String("Failed to set linear transform because") + lc.errorMessage()));
+        throw(AipsError("Failed to set linear transform because" + lc.errorMessage()));
       }
       if (!allEQ(xform, lc.linearTransform())) {
         throw(AipsError("Failed linear transform set/recovery test"));
@@ -351,7 +356,7 @@ int main() {
       //
       restFreq = 1.3;
       if (!lc.setRestFrequency(restFreq, false)) {
-        throw(AipsError(String("Failed to set rest frequency because") + lc.errorMessage()));
+        throw(AipsError("Failed to set rest frequency because" + lc.errorMessage()));
       }
       if (!near(restFreq, lc.restFrequency())) {
         throw(AipsError("Failed rest frequency set/recovery test"));
@@ -361,7 +366,7 @@ int main() {
       rf(0) = lc.restFrequency();
       rf(1) = restFreq;
       if (!lc.setRestFrequency(restFreq, true)) {
-        throw(AipsError(String("Failed to set rest frequency because") + lc.errorMessage()));
+        throw(AipsError("Failed to set rest frequency because" + lc.errorMessage()));
       }
       if (!near(restFreq, lc.restFrequency())) {
         throw(AipsError("Failed rest frequency set/recovery test"));
@@ -371,7 +376,7 @@ int main() {
       rf.resize(3, true);
       rf(2) = restFreq;
       if (!lc.setRestFrequency(restFreq, true)) {
-        throw(AipsError(String("Failed to set rest frequency because") + lc.errorMessage()));
+        throw(AipsError("Failed to set rest frequency because" + lc.errorMessage()));
       }
       if (!near(restFreq, lc.restFrequency())) {
         throw(AipsError("Failed rest frequency set/recovery test"));
@@ -428,27 +433,27 @@ int main() {
         throw(AipsError("Failed getPrecision test 2"));
       }
       //
-      lc.setVelocity(String("m/s"), MDoppler::BETA);
+      lc.setVelocity(std::string("m/s"), MDoppler::BETA);
       AlwaysAssert(lc.velocityDoppler() == MDoppler::BETA, AipsError);
-      AlwaysAssert(lc.velocityUnit() == String("m/s"), AipsError);
+      AlwaysAssert(lc.velocityUnit() == "m/s", AipsError);
       //
       {
-        String unit("km/s");
+        std::string unit("km/s");
         double val = lc.restFrequency();
-        lc.setVelocity(String("m/s"), MDoppler::Z);
-        String str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
-        if (str != String("0.0000")) {
+        lc.setVelocity(std::string("m/s"), MDoppler::Z);
+        std::string str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
+        if (str != "0.0000") {
           throw(AipsError("Failed format test 3"));
         }
       }
       {
-        lc.setVelocity(String("m/s"), MDoppler::Z);
-        String nativeUnit = lc.worldAxisUnits()(0);
+        lc.setVelocity(std::string("m/s"), MDoppler::Z);
+        std::string nativeUnit = lc.worldAxisUnits()(0);
         //
-        String unit;
+        std::string unit;
         double val = 0.0;
-        String str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
-        if (str != String("0.0000")) {
+        std::string str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
+        if (str != "0.0000") {
           cerr << str << endl;
           throw(AipsError("Failed format test 4"));
         }
@@ -458,28 +463,28 @@ int main() {
         }
       }
       {
-        String unit;
+        std::string unit;
         double val = 1.4e9;
         lc.setRestFrequency(val, false);
-        lc.setVelocity(String("m/s"), MDoppler::Z);
-        String str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
-        if (str != String("1400000000.0000")) {
+        lc.setVelocity(std::string("m/s"), MDoppler::Z);
+        std::string str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
+        if (str != "1400000000.0000") {
           cerr << str << endl;
           throw(AipsError("Failed format test 5"));
         }
       }
       ///////
       //
-      lc.setWavelengthUnit(String("m"));
-      AlwaysAssert(lc.wavelengthUnit() == String("m"), AipsError);
+      lc.setWavelengthUnit(std::string("m"));
+      AlwaysAssert(lc.wavelengthUnit() == "m", AipsError);
       //
       {
-        String unit("m");
+        std::string unit("m");
         units(0) = "GHz";
         lc.setWorldAxisUnits(units);
         double val = 100;
-        String str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
-        if (str != String("0.0030")) {
+        std::string str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
+        if (str != "0.0030") {
           cerr << str << endl;
           throw(AipsError("Failed format test 6"));
         }
@@ -525,14 +530,14 @@ int main() {
 
       {
         Coordinate* pC = lc.makeFourierCoordinate(axes, shape);
-        Vector<String> units2 = pC->worldAxisUnits();
-        Vector<String> names2 = pC->worldAxisNames();
+        Vector<std::string> units2 = pC->worldAxisUnits();
+        Vector<std::string> names2 = pC->worldAxisNames();
         Vector<double> crval2 = pC->referenceValue();
         Vector<double> crpix2 = pC->referencePixel();
-        if (units2(0) != String("s")) {
+        if (units2(0) != "s") {
           throw(AipsError("makeFourierCoordinate (1) failed units test"));
         }
-        if (names2(0) != String("Time")) {
+        if (names2(0) != "Time") {
           throw(AipsError("makeFourierCoordinate (1) failed names test"));
         }
         if (!casacore::allNear(crval2, 0.0, 1e-13)) {
@@ -576,12 +581,12 @@ int main() {
       Vector<double> pixel(1), world;
       pixel(0) = 12.2;
       if (!lc.toWorld(world, pixel)) {
-        throw(AipsError(String("toWorld conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
       }
       //
       Vector<double> pixel2;
       if (!lc.toPixel(pixel2, world)) {
-        throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
       }
       if (!casacore::allNear(pixel2, pixel, 1e-6)) {
         throw(AipsError("Coordinate conversion reflection failed"));
@@ -589,12 +594,12 @@ int main() {
       double pix, wrld;
       pix = 12.2;
       if (!lc.toWorld(wrld, pix)) {
-        throw(AipsError(String("toWorld conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
       }
       //
       double pix2;
       if (!lc.toPixel(pix2, wrld)) {
-        throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
       }
       if (!casacore::allNear(pix2, pix, 1e-6)) {
         throw(AipsError("Coordinate conversion reflection failed"));
@@ -606,12 +611,12 @@ int main() {
       MFrequency world;
       pixel = 12.2;
       if (!lc.toWorld(world, pixel)) {
-        throw(AipsError(String("toWorld conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
       }
       //
       double pixel2;
       if (!lc.toPixel(pixel2, world)) {
-        throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
       }
       if (!casacore::allNear(pixel2, pixel, 1e-6)) {
         throw(AipsError("Coordinate conversion reflection failed"));
@@ -623,12 +628,12 @@ int main() {
       Vector<double> pixel(1), world;
       pixel(0) = 12.2;
       if (!lc.toWorld(world, pixel)) {
-        throw(AipsError(String("toWorld conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
       }
       //
       Vector<double> pixel2;
       if (!lc.toPixel(pixel2, world)) {
-        throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
       }
       if (!casacore::allNear(pixel2, pixel, 1e-6)) {
         throw(AipsError("Coordinate conversion reflection failed"));
@@ -636,12 +641,12 @@ int main() {
       double pix, wrld;
       pix = 12.2;
       if (!lc.toWorld(wrld, pix)) {
-        throw(AipsError(String("toWorld conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
       }
       //
       double pix2;
       if (!lc.toPixel(pix2, wrld)) {
-        throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
       }
       if (!casacore::allNear(pix2, pix, 1e-6)) {
         throw(AipsError("Coordinate conversion reflection failed"));
@@ -654,18 +659,18 @@ int main() {
       MFrequency world;
       pixel = 12.2;
       if (!lc.toWorld(world, pixel)) {
-        throw(AipsError(String("toWorld conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
       }
 
       // Adjust coordinate units to make test harder
 
-      Vector<String> units = lc.worldAxisUnits();
+      Vector<std::string> units = lc.worldAxisUnits();
       units.set("KHz");
       lc.setWorldAxisUnits(units);
       //
       double pixel2;
       if (!lc.toPixel(pixel2, world)) {
-        throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
       }
       if (!casacore::allNear(pixel2, pixel, 1e-6)) {
         throw(AipsError("Coordinate conversion reflection failed"));
@@ -678,18 +683,18 @@ int main() {
       MVFrequency world;
       pixel = 12.2;
       if (!lc.toWorld(world, pixel)) {
-        throw(AipsError(String("toWorld conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toWorld conversion failed because " + lc.errorMessage()));
       }
 
       // Adjust coordinate units to make test harder
 
-      Vector<String> units = lc.worldAxisUnits();
+      Vector<std::string> units = lc.worldAxisUnits();
       units.set("KHz");
       lc.setWorldAxisUnits(units);
       //
       double pixel2;
       if (!lc.toPixel(pixel2, world)) {
-        throw(AipsError(String("toPixel conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("toPixel conversion failed because " + lc.errorMessage()));
       }
       if (!casacore::allNear(pixel2, pixel, 1e-6)) {
         throw(AipsError("Coordinate conversion reflection failed"));
@@ -699,7 +704,7 @@ int main() {
     // Test velocity conversion; only RADIO velocities tested
     //
     {
-      String velUnit("km/s");
+      std::string velUnit("km/s");
       MDoppler::Types velType = MDoppler::RADIO;
       //
       refchan = 0.0;
@@ -716,34 +721,30 @@ int main() {
       double pix2;
       lc.setVelocity(velUnit, velType);
       if (!lc.pixelToVelocity(vel, pix)) {
-        throw(
-            AipsError(String("pixelToVelocity 1 conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("pixelToVelocity 1 conversion failed because " + lc.errorMessage()));
       }
       if (!near(vel, 0.0)) {
-        throw(AipsError(String("pixelToVelocity 1 gave wrong answer")));
+        throw(AipsError(std::string("pixelToVelocity 1 gave wrong answer")));
       }
       if (!lc.velocityToPixel(pix2, vel)) {
-        throw(
-            AipsError(String("velocityToPixel 1 conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("velocityToPixel 1 conversion failed because " + lc.errorMessage()));
       }
       if (!near(pix2, pix)) {
-        throw(AipsError(String("velocityToPixel 1 gave wrong answer")));
+        throw(AipsError(std::string("velocityToPixel 1 gave wrong answer")));
       }
       //
       pix = 1.0;
       if (!lc.pixelToVelocity(vel, pix)) {
-        throw(
-            AipsError(String("pixelToVelocity 2 conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("pixelToVelocity 2 conversion failed because " + lc.errorMessage()));
       }
       if (!near(vel, dVel)) {
-        throw(AipsError(String("pixelToVelocity 2 gave wrong answer")));
+        throw(AipsError(std::string("pixelToVelocity 2 gave wrong answer")));
       }
       if (!lc.velocityToPixel(pix2, vel)) {
-        throw(
-            AipsError(String("velocityToPixel 2 conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("velocityToPixel 2 conversion failed because " + lc.errorMessage()));
       }
       if (!near(pix2, pix)) {
-        throw(AipsError(String("velocityToPixel 2 gave wrong answer")));
+        throw(AipsError(std::string("velocityToPixel 2 gave wrong answer")));
       }
       //
       Vector<double> pixels(2), pixels2;
@@ -751,147 +752,130 @@ int main() {
       pixels(0) = 0.0;
       pixels(1) = 1.0;
       if (!lc.pixelToVelocity(velocities, pixels)) {
-        throw(
-            AipsError(String("pixelToVelocity 3 conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("pixelToVelocity 3 conversion failed because " + lc.errorMessage()));
       }
       if (!near(velocities(0), 0.0) || !near(velocities(1), dVel)) {
-        throw(AipsError(String("pixelToVelocity 3 gave wrong answer")));
+        throw(AipsError(std::string("pixelToVelocity 3 gave wrong answer")));
       }
       if (!lc.velocityToPixel(pixels2, velocities)) {
-        throw(
-            AipsError(String("velocityToPixel 3 conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("velocityToPixel 3 conversion failed because " + lc.errorMessage()));
       }
       if (!near(pixels2(0), pixels(0)) || !near(pixels2(1), pixels(1))) {
-        throw(AipsError(String("pixelToVelocity 3 gave wrong answer")));
+        throw(AipsError(std::string("pixelToVelocity 3 gave wrong answer")));
       }
       //
       Quantum<double> velQ;
       pix = 0.0;
       if (!lc.pixelToVelocity(velQ, pix)) {
-        throw(
-            AipsError(String("pixelToVelocity 4 conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("pixelToVelocity 4 conversion failed because " + lc.errorMessage()));
       }
       if (!near(velQ.getValue(), 0.0)) {
-        throw(AipsError(String("pixelToVelocity 4 gave wrong answer")));
+        throw(AipsError(std::string("pixelToVelocity 4 gave wrong answer")));
       }
       if (!lc.velocityToPixel(pix2, velQ.getValue())) {
-        throw(
-            AipsError(String("velocityToPixel 4 conversion failed because ") + lc.errorMessage()));
+        throw(AipsError("velocityToPixel 4 conversion failed because " + lc.errorMessage()));
       }
       if (!near(pix2, pix)) {
-        throw(AipsError(String("velocityToPixel 4 gave wrong answer")));
+        throw(AipsError(std::string("velocityToPixel 4 gave wrong answer")));
       }
 
       // Frequency <-> Velocity
 
       double freq;
       if (!lc.frequencyToVelocity(vel, f0)) {
-        throw(AipsError(String("frequencyToVelocity 1 conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToVelocity 1 conversion failed because " + lc.errorMessage()));
       }
       if (!near(vel, 0.0)) {
-        throw(AipsError(String("frequencyToVelocity 1 gave wrong answer")));
+        throw(AipsError(std::string("frequencyToVelocity 1 gave wrong answer")));
       }
       if (!lc.velocityToFrequency(freq, vel)) {
-        throw(AipsError(String("velocityToFrequency 1 conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("velocityToFrequency 1 conversion failed because " + lc.errorMessage()));
       }
       if (!near(freq, f0)) {
-        throw(AipsError(String("velocityToFrequency 1 gave wrong answer")));
+        throw(AipsError(std::string("velocityToFrequency 1 gave wrong answer")));
       }
       //
       Vector<double> frequencies(2), frequencies2;
       frequencies(0) = f0;
       frequencies(1) = f0 + finc;
       if (!lc.frequencyToVelocity(velocities, frequencies)) {
-        throw(AipsError(String("frequencyToVelocity 2 conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToVelocity 2 conversion failed because " + lc.errorMessage()));
       }
       if (!near(velocities(0), 0.0) || !near(velocities(1), dVel)) {
-        throw(AipsError(String("frequencyToVelocity 2 gave wrong answer")));
+        throw(AipsError(std::string("frequencyToVelocity 2 gave wrong answer")));
       }
       if (!lc.velocityToFrequency(frequencies2, velocities)) {
-        throw(AipsError(String("velocityToFrequency 2 conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("velocityToFrequency 2 conversion failed because " + lc.errorMessage()));
       }
       if (!near(frequencies2(0), frequencies(0)) || !near(frequencies2(1), frequencies(1))) {
-        throw(AipsError(String("velocityToFrequency 2 gave wrong answer")));
+        throw(AipsError(std::string("velocityToFrequency 2 gave wrong answer")));
       }
       //
-      lc.setVelocity(String("m/s"), MDoppler::RADIO);
+      lc.setVelocity(std::string("m/s"), MDoppler::RADIO);
       if (!lc.frequencyToVelocity(velocities, frequencies)) {
-        throw(AipsError(String("frequencyToVelocity 2b conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToVelocity 2b conversion failed because " + lc.errorMessage()));
       }
       if (!near(velocities(0), 0.0) || !near(velocities(1), dVel * 1000)) {
-        throw(AipsError(String("frequencyToVelocity 2b gave wrong answer")));
+        throw(AipsError(std::string("frequencyToVelocity 2b gave wrong answer")));
       }
       if (!lc.velocityToFrequency(frequencies2, velocities)) {
-        throw(AipsError(String("velocityToFrequency 2b conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("velocityToFrequency 2b conversion failed because " + lc.errorMessage()));
       }
       if (!near(frequencies2(0), frequencies(0)) || !near(frequencies2(1), frequencies(1))) {
-        throw(AipsError(String("velocityToFrequency 2b gave wrong answer")));
+        throw(AipsError(std::string("velocityToFrequency 2b gave wrong answer")));
       }
       //
-      lc.setVelocity(String("km/s"), MDoppler::RADIO);
+      lc.setVelocity(std::string("km/s"), MDoppler::RADIO);
       if (!lc.frequencyToVelocity(velQ, f0 + finc)) {
-        throw(AipsError(String("frequencyToVelocity 3 conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToVelocity 3 conversion failed because " + lc.errorMessage()));
       }
       if (!near(velQ.getValue(), dVel)) {
-        throw(AipsError(String("frequencyToVelocity 3 gave wrong answer")));
+        throw(AipsError(std::string("frequencyToVelocity 3 gave wrong answer")));
       }
       //
       if (!lc.frequencyToVelocity(velQ, f0)) {
-        throw(AipsError(String("frequencyToVelocity 4 conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToVelocity 4 conversion failed because " + lc.errorMessage()));
       }
       if (!near(velQ.getValue(), 0.0)) {
-        throw(AipsError(String("frequencyToVelocity 4 gave wrong answer")));
+        throw(AipsError(std::string("frequencyToVelocity 4 gave wrong answer")));
       }
       if (!lc.frequencyToVelocity(velQ, f0 + finc)) {
-        throw(AipsError(String("frequencyToVelocity 5 conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToVelocity 5 conversion failed because " + lc.errorMessage()));
       }
       if (!near(velQ.getValue(), dVel)) {
-        throw(AipsError(String("frequencyToVelocity 5 gave wrong answer")));
+        throw(AipsError(std::string("frequencyToVelocity 5 gave wrong answer")));
       }
       //
       MVFrequency mvf(f0);
       MFrequency mf(mvf);
       if (!lc.frequencyToVelocity(velQ, mf)) {
-        throw(AipsError(String("frequencyToVelocity 7 conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToVelocity 7 conversion failed because " + lc.errorMessage()));
       }
       if (!near(velQ.getValue(), 0.0)) {
-        throw(AipsError(String("frequencyToVelocity 7 gave wrong answer")));
+        throw(AipsError(std::string("frequencyToVelocity 7 gave wrong answer")));
       }
       mvf = MVFrequency(f0 + finc);
       mf = MFrequency(mvf);
       if (!lc.frequencyToVelocity(velQ, mf)) {
-        throw(AipsError(String("frequencyToVelocity 8 conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToVelocity 8 conversion failed because " + lc.errorMessage()));
       }
       if (!near(velQ.getValue(), dVel)) {
-        throw(AipsError(String("frequencyToVelocity 8 gave wrong answer")));
+        throw(AipsError(std::string("frequencyToVelocity 8 gave wrong answer")));
       }
       //
       mvf = MVFrequency(f0);
       if (!lc.frequencyToVelocity(velQ, mvf)) {
-        throw(AipsError(String("frequencyToVelocity 9 conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToVelocity 9 conversion failed because " + lc.errorMessage()));
       }
       if (!near(velQ.getValue(), 0.0)) {
-        throw(AipsError(String("frequencyToVelocity 9 gave wrong answer")));
+        throw(AipsError(std::string("frequencyToVelocity 9 gave wrong answer")));
       }
       mvf = MVFrequency(f0 + finc);
       if (!lc.frequencyToVelocity(velQ, mvf)) {
-        throw(AipsError(String("frequencyToVelocity 9 conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToVelocity 9 conversion failed because " + lc.errorMessage()));
       }
       if (!near(velQ.getValue(), dVel)) {
-        throw(AipsError(String("frequencyToVelocity 9 gave wrong answer")));
+        throw(AipsError(std::string("frequencyToVelocity 9 gave wrong answer")));
       }
 
       // Frequency <-> Wavelength
@@ -902,34 +886,30 @@ int main() {
       double w0 = C::c / f0 * 1000.;  // default unit is mm
       double w1 = C::c / frequencies(1) * 1000.;
       if (!lc.frequencyToWavelength(wavelengths, frequencies)) {
-        throw(AipsError(String("frequencyToWavelength conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToWavelength conversion failed because " + lc.errorMessage()));
       }
       if (!near(wavelengths(0), w0) || !near(wavelengths(1), w1)) {
-        throw(AipsError(String("frequencyToWavelength gave wrong answer")));
+        throw(AipsError(std::string("frequencyToWavelength gave wrong answer")));
       }
       if (!lc.wavelengthToFrequency(frequencies2, wavelengths)) {
-        throw(AipsError(String("wavelengthToFrequency conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("wavelengthToFrequency conversion failed because " + lc.errorMessage()));
       }
       if (!near(frequencies2(0), frequencies(0)) || !near(frequencies2(1), frequencies(1))) {
-        throw(AipsError(String("wavelengthToFrequency gave wrong answer")));
+        throw(AipsError(std::string("wavelengthToFrequency gave wrong answer")));
       }
       //
-      lc.setWavelengthUnit(String("m"));
+      lc.setWavelengthUnit(std::string("m"));
       if (!lc.frequencyToWavelength(wavelengths, frequencies)) {
-        throw(AipsError(String("frequencyToWavelength b conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToWavelength b conversion failed because " + lc.errorMessage()));
       }
       if (!near(wavelengths(0), w0 / 1000.) || !near(wavelengths(1), w1 / 1000.)) {
-        throw(AipsError(String("frequencyToWavelength b gave wrong answer")));
+        throw(AipsError(std::string("frequencyToWavelength b gave wrong answer")));
       }
       if (!lc.wavelengthToFrequency(frequencies2, wavelengths)) {
-        throw(AipsError(String("wavelengthToFrequency b conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("wavelengthToFrequency b conversion failed because " + lc.errorMessage()));
       }
       if (!near(frequencies2(0), frequencies(0)) || !near(frequencies2(1), frequencies(1))) {
-        throw(AipsError(String("wavelengthToFrequency b gave wrong answer")));
+        throw(AipsError(std::string("wavelengthToFrequency b gave wrong answer")));
       }
 
       // Frequency <-> Air Wavelength
@@ -938,10 +918,10 @@ int main() {
 
       if (abs(FITSSpectralUtil::refractiveIndex(.480) - 1.00029494145L) > 1E-9) {
         cout << (FITSSpectralUtil::refractiveIndex(.480) - 1.00029494145L) * 1E6 << endl;
-        throw(AipsError(String("refreactive index in air not correct")));
+        throw(AipsError(std::string("refreactive index in air not correct")));
       }
 
-      lc.setWavelengthUnit(String("mm"));
+      lc.setWavelengthUnit(std::string("mm"));
 
       Vector<double> airWavelengths;
       frequencies(0) = 6.26E14;
@@ -951,42 +931,40 @@ int main() {
       double aw1 = C::c / frequencies(1) * 1000.;
       aw1 /= FITSSpectralUtil::refractiveIndex(aw1 * 1000.);
       if (!lc.frequencyToAirWavelength(airWavelengths, frequencies)) {
-        throw(AipsError(String("frequencyToAirWavelength conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("frequencyToAirWavelength conversion failed because " + lc.errorMessage()));
       }
       if (!near(airWavelengths(0), aw0) || !near(airWavelengths(1), aw1)) {
         cout << airWavelengths(0) << " " << aw0 << " " << airWavelengths(1) << " " << aw1 << endl;
         cout << airWavelengths(0) - aw0 << " " << airWavelengths(1) - aw1 << endl;
-        throw(AipsError(String("frequencyToAirWavelength gave wrong answer")));
+        throw(AipsError(std::string("frequencyToAirWavelength gave wrong answer")));
       }
 
       if (!lc.airWavelengthToFrequency(frequencies2, airWavelengths)) {
-        throw(AipsError(String("airWavelengthToFrequency conversion failed because ") +
-                        lc.errorMessage()));
+        throw(AipsError("airWavelengthToFrequency conversion failed because " + lc.errorMessage()));
       }
       if (!near(frequencies2(0), frequencies(0), 5E-9) ||
           !near(frequencies2(1), frequencies(1), 5E-9)) {
         cout << frequencies2(0) << " " << frequencies(0) << " " << frequencies2(1) << " "
              << frequencies(1) << endl;
         cout << frequencies2(0) - frequencies(0) << " " << frequencies2(1) - frequencies(1) << endl;
-        throw(AipsError(String("airWavelengthToFrequency gave wrong answer")));
+        throw(AipsError(std::string("airWavelengthToFrequency gave wrong answer")));
       }
       //
-      lc.setWavelengthUnit(String("m"));
+      lc.setWavelengthUnit(std::string("m"));
       if (!lc.frequencyToAirWavelength(airWavelengths, frequencies)) {
-        throw(AipsError(String("frequencyToAirWavelength b conversion failed because ") +
-                        lc.errorMessage()));
+        throw(
+            AipsError("frequencyToAirWavelength b conversion failed because " + lc.errorMessage()));
       }
       if (!near(airWavelengths(0), aw0 / 1000.) || !near(airWavelengths(1), aw1 / 1000.)) {
-        throw(AipsError(String("frequencyToAirWavelength b gave wrong answer")));
+        throw(AipsError(std::string("frequencyToAirWavelength b gave wrong answer")));
       }
       if (!lc.airWavelengthToFrequency(frequencies2, airWavelengths)) {
-        throw(AipsError(String("airWavelengthToFrequency b conversion failed because ") +
-                        lc.errorMessage()));
+        throw(
+            AipsError("airWavelengthToFrequency b conversion failed because " + lc.errorMessage()));
       }
       if (!near(frequencies2(0), frequencies(0), 5E-9) ||
           !near(frequencies2(1), frequencies(1), 5E-9)) {
-        throw(AipsError(String("airWavelengthToFrequency b gave wrong answer")));
+        throw(AipsError(std::string("airWavelengthToFrequency b gave wrong answer")));
       }
     }
 
@@ -1122,18 +1100,18 @@ void refConv()
     Vector<double> world;
     //
     if (!lc.toWorld(world, pixel)) {
-      throw(AipsError(String("toWorld conversion (1) failed because ") + lc.errorMessage()));
+      throw(AipsError("toWorld conversion (1) failed because " + lc.errorMessage()));
     }
     //
-    Quantum<double> t(50237.29, Unit(String("d")));
+    Quantum<double> t(50237.29, Unit(std::string("d")));
     MVEpoch t2(t);
     MEpoch epoch(t2);
     //
     MPosition pos;
-    MeasTable::Observatory(pos, String("ATCA"));
+    MeasTable::Observatory(pos, std::string("ATCA"));
     //
-    Quantum<double> lon(0.0, Unit(String("rad")));
-    Quantum<double> lat(-35.0, Unit(String("deg")));
+    Quantum<double> lon(0.0, Unit(std::string("rad")));
+    Quantum<double> lat(-35.0, Unit(std::string("deg")));
     MDirection dir(lon, lat, MDirection::J2000);
     MFrequency::Types type = MFrequency::BARY;
     if (!lc.setReferenceConversion(type, epoch, pos, dir)) {
@@ -1141,14 +1119,12 @@ void refConv()
     }
     //
     if (!lc.toWorld(world, pixel)) {
-      throw(AipsError(String("toWorld + reference conversion (1) failed because ") +
-                      lc.errorMessage()));
+      throw(AipsError("toWorld + reference conversion (1) failed because " + lc.errorMessage()));
     }
     //
     Vector<double> pixel2;
     if (!lc.toPixel(pixel2, world)) {
-      throw(AipsError(String("toPixel + reference conversion (1) failed because ") +
-                      lc.errorMessage()));
+      throw(AipsError("toPixel + reference conversion (1) failed because " + lc.errorMessage()));
     }
     //
     if (!casacore::allNear(pixel2, pixel, 1e-6)) {
@@ -1183,18 +1159,18 @@ void refConv()
     Vector<double> world;
     //
     if (!lc.toWorld(world, pixel)) {
-      throw(AipsError(String("toWorld conversion (2) failed because ") + lc.errorMessage()));
+      throw(AipsError("toWorld conversion (2) failed because " + lc.errorMessage()));
     }
     //
-    Quantum<double> t(50237.29, Unit(String("d")));
+    Quantum<double> t(50237.29, Unit(std::string("d")));
     MVEpoch t2(t);
     MEpoch epoch(t2);
     //
     MPosition pos;
-    MeasTable::Observatory(pos, String("ATCA"));
+    MeasTable::Observatory(pos, std::string("ATCA"));
     //
-    Quantum<double> lon(0.0, Unit(String("rad")));
-    Quantum<double> lat(-35.0, Unit(String("deg")));
+    Quantum<double> lon(0.0, Unit(std::string("rad")));
+    Quantum<double> lat(-35.0, Unit(std::string("deg")));
     MDirection dir(lon, lat, MDirection::J2000);
     MFrequency::Types type = MFrequency::CMB;
     if (!lc.setReferenceConversion(type, epoch, pos, dir)) {
@@ -1202,14 +1178,12 @@ void refConv()
     }
     //
     if (!lc.toWorld(world, pixel)) {
-      throw(AipsError(String("toWorld + reference conversion (2) failed because ") +
-                      lc.errorMessage()));
+      throw(AipsError("toWorld + reference conversion (2) failed because " + lc.errorMessage()));
     }
     //
     Vector<double> pixel2;
     if (!lc.toPixel(pixel2, world)) {
-      throw(AipsError(String("toPixel + reference conversion (2) failed because ") +
-                      lc.errorMessage()));
+      throw(AipsError("toPixel + reference conversion (2) failed because " + lc.errorMessage()));
     }
     //
     if (!(fabs(pixel2[0] - pixel[0]) < 1e-6)) {

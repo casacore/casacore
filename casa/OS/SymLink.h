@@ -31,6 +31,8 @@
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/OS/File.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -102,7 +104,7 @@ class SymLink : public File {
   // or if it does not exist, but cannot be created.
   // <group>
   SymLink(const Path& name);
-  SymLink(const String& name);
+  SymLink(const std::string& name);
   SymLink(const File& name);
   // </group>
 
@@ -120,7 +122,7 @@ class SymLink : public File {
   // <br>-or target already exists and overwrite==false
   // <group>
   void create(const Path& target, bool overwrite = true);
-  void create(const String& target, bool overwrite = true);
+  void create(const std::string& target, bool overwrite = true);
   // </group>
 
   // Copy the symlink to the target path using the system command cp.
@@ -131,7 +133,7 @@ class SymLink : public File {
   // <br>- or the target file already exists and is not writable
   // <group>
   void copy(const Path& target, bool overwrite = true) const;
-  void copy(const String& target, bool overwrite = true) const;
+  void copy(const std::string& target, bool overwrite = true) const;
   // </group>
 
   // Move the symlink to the target path using the system command mv.
@@ -142,7 +144,7 @@ class SymLink : public File {
   // <br>- or the target file already exists and is not writable
   // <group>
   void move(const Path& target, bool overwrite = true);
-  void move(const String& target, bool overwrite = true);
+  void move(const std::string& target, bool overwrite = true);
   // </group>
 
   // Remove a symbolic link.
@@ -174,16 +176,18 @@ class SymLink : public File {
   void checkPath() const;
 
   // Get the value of the symlink.
-  String getSymLink() const;
+  std::string getSymLink() const;
 };
 
-inline void SymLink::create(const String& target, bool overwrite) {
+inline void SymLink::create(const std::string& target, bool overwrite) {
   create(Path(target), overwrite);
 }
-inline void SymLink::copy(const String& target, bool overwrite) const {
+inline void SymLink::copy(const std::string& target, bool overwrite) const {
   copy(Path(target), overwrite);
 }
-inline void SymLink::move(const String& target, bool overwrite) { move(Path(target), overwrite); }
+inline void SymLink::move(const std::string& target, bool overwrite) {
+  move(Path(target), overwrite);
+}
 
 }  // namespace casacore
 

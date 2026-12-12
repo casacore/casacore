@@ -30,10 +30,11 @@
 #include <casacore/casa/IO/TypeIO.h>
 #include <casacore/casa/BasicSL/Complexfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class ByteIO;
-class String;
 
 // <summary>Class for IO in little endian canonical format.</summary>
 
@@ -101,7 +102,7 @@ class LECanonicalIO : public TypeIO {
   virtual size_t write(size_t nvalues, const double* data);
   virtual size_t write(size_t nvalues, const Complex* value);
   virtual size_t write(size_t nvalues, const DComplex* value);
-  virtual size_t write(size_t nvalues, const String* value);
+  virtual size_t write(size_t nvalues, const std::string* value);
   // </group>
 
   // Read the values from the ByteIO object and convert them.
@@ -120,7 +121,7 @@ class LECanonicalIO : public TypeIO {
   virtual size_t read(size_t nvalues, double* data);
   virtual size_t read(size_t nvalues, Complex* value);
   virtual size_t read(size_t nvalues, DComplex* value);
-  virtual size_t read(size_t nvalues, String* value);
+  virtual size_t read(size_t nvalues, std::string* value);
   // </group>
 
  private:

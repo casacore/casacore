@@ -34,6 +34,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for all TaQL functions.
 // They are tested in two ways:
@@ -46,9 +48,9 @@
 
 int ntest = 0;
 
-int checkScaBool(const String& func, const String& arg, bool expResult) {
+int checkScaBool(const std::string& func, const std::string& arg, bool expResult) {
   ntest++;
-  String comm = "using style python calc " + func + '(' + arg + ')';
+  std::string comm = "using style python calc " + func + '(' + arg + ')';
   try {
     TaQLResult result = tableCommand(comm);
     TableExprNode node = result.node();
@@ -71,9 +73,9 @@ int checkScaBool(const String& func, const String& arg, bool expResult) {
   return 0;
 }
 
-int checkScaInt(const String& func, const String& arg, int expResult) {
+int checkScaInt(const std::string& func, const std::string& arg, int expResult) {
   ntest++;
-  String comm = "using style python calc " + func + '(' + arg + ')';
+  std::string comm = "using style python calc " + func + '(' + arg + ')';
   try {
     TaQLResult result = tableCommand(comm);
     TableExprNode node = result.node();
@@ -96,10 +98,10 @@ int checkScaInt(const String& func, const String& arg, int expResult) {
   return 0;
 }
 
-int checkScaDouble(const String& func, const String& arg, double expResult,
-                   const String& unit = String(), double tol = 1e-5) {
+int checkScaDouble(const std::string& func, const std::string& arg, double expResult,
+                   const std::string& unit = std::string(), double tol = 1e-5) {
   ntest++;
-  String comm = "using style python calc " + func + '(' + arg + ')';
+  std::string comm = "using style python calc " + func + '(' + arg + ')';
   try {
     TaQLResult result = tableCommand(comm);
     TableExprNode node = result.node();
@@ -122,9 +124,9 @@ int checkScaDouble(const String& func, const String& arg, double expResult,
   return 0;
 }
 
-int checkScaDComplex(const String& func, const String& arg, DComplex expResult) {
+int checkScaDComplex(const std::string& func, const std::string& arg, DComplex expResult) {
   ntest++;
-  String comm = "using style python calc " + func + '(' + arg + ')';
+  std::string comm = "using style python calc " + func + '(' + arg + ')';
   try {
     TaQLResult result = tableCommand(comm);
     TableExprNode node = result.node();
@@ -148,9 +150,9 @@ int checkScaDComplex(const String& func, const String& arg, DComplex expResult) 
   return 0;
 }
 
-int checkScaDateTime(const String& func, const String& arg, MVTime expResult) {
+int checkScaDateTime(const std::string& func, const std::string& arg, MVTime expResult) {
   ntest++;
-  String comm = "using style python calc " + func + '(' + arg + ')';
+  std::string comm = "using style python calc " + func + '(' + arg + ')';
   try {
     TaQLResult result = tableCommand(comm);
     TableExprNode node = result.node();
@@ -175,9 +177,9 @@ int checkScaDateTime(const String& func, const String& arg, MVTime expResult) {
   return 0;
 }
 
-int checkScaString(const String& func, const String& arg, String expResult) {
+int checkScaString(const std::string& func, const std::string& arg, std::string expResult) {
   ntest++;
-  String comm = "using style python calc " + func + '(' + arg + ')';
+  std::string comm = "using style python calc " + func + '(' + arg + ')';
   try {
     TaQLResult result = tableCommand(comm);
     TableExprNode node = result.node();
@@ -200,10 +202,10 @@ int checkScaString(const String& func, const String& arg, String expResult) {
   return 0;
 }
 
-int checkArrBool(const String& func, const String& arg, const String& expResult) {
+int checkArrBool(const std::string& func, const std::string& arg, const std::string& expResult) {
   ntest++;
-  String comm1 = "using style python calc " + func + '(' + arg + ')';
-  String comm2 = "using style python calc " + expResult;
+  std::string comm1 = "using style python calc " + func + '(' + arg + ')';
+  std::string comm2 = "using style python calc " + expResult;
   try {
     TaQLResult result1 = tableCommand(comm1);
     TableExprNode node1 = result1.node();
@@ -228,10 +230,10 @@ int checkArrBool(const String& func, const String& arg, const String& expResult)
   return 0;
 }
 
-int checkArrInt(const String& func, const String& arg, const String& expResult) {
+int checkArrInt(const std::string& func, const std::string& arg, const std::string& expResult) {
   ntest++;
-  String comm1 = "using style python calc " + func + '(' + arg + ')';
-  String comm2 = "using style python calc " + expResult;
+  std::string comm1 = "using style python calc " + func + '(' + arg + ')';
+  std::string comm2 = "using style python calc " + expResult;
   try {
     TaQLResult result1 = tableCommand(comm1);
     TableExprNode node1 = result1.node();
@@ -256,10 +258,10 @@ int checkArrInt(const String& func, const String& arg, const String& expResult) 
   return 0;
 }
 
-int checkArrDouble(const String& func, const String& arg, const String& expResult) {
+int checkArrDouble(const std::string& func, const std::string& arg, const std::string& expResult) {
   ntest++;
-  String comm1 = "using style python calc " + func + '(' + arg + ')';
-  String comm2 = "using style python calc " + expResult;
+  std::string comm1 = "using style python calc " + func + '(' + arg + ')';
+  std::string comm2 = "using style python calc " + expResult;
   try {
     TaQLResult result1 = tableCommand(comm1);
     TableExprNode node1 = result1.node();
@@ -284,10 +286,11 @@ int checkArrDouble(const String& func, const String& arg, const String& expResul
   return 0;
 }
 
-int checkArrDComplex(const String& func, const String& arg, const String& expResult) {
+int checkArrDComplex(const std::string& func, const std::string& arg,
+                     const std::string& expResult) {
   ntest++;
-  String comm1 = "using style python calc " + func + '(' + arg + ')';
-  String comm2 = "using style python calc " + expResult;
+  std::string comm1 = "using style python calc " + func + '(' + arg + ')';
+  std::string comm2 = "using style python calc " + expResult;
   try {
     TaQLResult result1 = tableCommand(comm1);
     TableExprNode node1 = result1.node();
@@ -313,10 +316,10 @@ int checkArrDComplex(const String& func, const String& arg, const String& expRes
   return 0;
 }
 
-int checkArrString(const String& func, const String& arg, const String& expResult) {
+int checkArrString(const std::string& func, const std::string& arg, const std::string& expResult) {
   ntest++;
-  String comm1 = "using style python calc " + func + '(' + arg + ')';
-  String comm2 = "using style python calc " + expResult;
+  std::string comm1 = "using style python calc " + func + '(' + arg + ')';
+  std::string comm2 = "using style python calc " + expResult;
   try {
     TaQLResult result1 = tableCommand(comm1);
     TableExprNode node1 = result1.node();
@@ -341,19 +344,20 @@ int checkArrString(const String& func, const String& arg, const String& expResul
   return 0;
 }
 
-int checkArrDouble1(const String& func, const String& arg1, const String& arg2) {
+int checkArrDouble1(const std::string& func, const std::string& arg1, const std::string& arg2) {
   // Check an array function by comparing with its scalar counterpart.
   // E.g., cos([1,2]) and [cos(1),cos(2)]
   return checkArrDouble(func, '[' + arg1 + ',' + arg2 + ']',
                         '[' + func + '(' + arg1 + ")," + func + '(' + arg2 + ")]");
 }
 
-int checkArrDComplex1(const String& func, const String& arg1, const String& arg2) {
+int checkArrDComplex1(const std::string& func, const std::string& arg1, const std::string& arg2) {
   return checkArrDComplex(func, '[' + arg1 + ',' + arg2 + ']',
                           '[' + func + '(' + arg1 + ")," + func + '(' + arg2 + ")]");
 }
 
-int checkArrInt2(const String& func, const String& arg1, const String& arg2, const String& arg3) {
+int checkArrInt2(const std::string& func, const std::string& arg1, const std::string& arg2,
+                 const std::string& arg3) {
   // Check an array function with 2 arguments by comparing with its scalar counterpart.
   int nfail = 0;
   // arr-arr
@@ -371,8 +375,8 @@ int checkArrInt2(const String& func, const String& arg1, const String& arg2, con
   return nfail;
 }
 
-int checkArrDouble2(const String& func, const String& arg1, const String& arg2,
-                    const String& arg3) {
+int checkArrDouble2(const std::string& func, const std::string& arg1, const std::string& arg2,
+                    const std::string& arg3) {
   // Check an array function with 2 arguments by comparing with its scalar counterpart.
   int nfail = 0;
   // arr-arr
@@ -390,15 +394,16 @@ int checkArrDouble2(const String& func, const String& arg1, const String& arg2,
   return nfail;
 }
 
-int checkExcp(const String& func, const String& arg, const String& msgPart = String()) {
+int checkExcp(const std::string& func, const std::string& arg,
+              const std::string& msgPart = std::string()) {
   ntest++;
-  String comm = "using style python calc " + func + '(' + arg + ')';
+  std::string comm = "using style python calc " + func + '(' + arg + ')';
   try {
     tableCommand(comm);
   } catch (const std::exception& x) {
     if (msgPart.empty()) {
       cout << x.what() << endl;
-    } else if (String(x.what()).find(msgPart) == String::npos) {
+    } else if (std::string(x.what()).find(msgPart) == std::string::npos) {
       cout << x.what() << endl;
       cout << "    Expected another exception in: " << comm << endl;
       return 1;

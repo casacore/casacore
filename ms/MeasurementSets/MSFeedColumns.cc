@@ -29,6 +29,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/tables/Tables/ColDescSet.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSFeedColumns::MSFeedColumns() {}
@@ -63,12 +65,12 @@ void MSFeedColumns::attach(const MSFeed& msFeed) {
 
 void MSFeedColumns::attachOptionalCols(const MSFeed& msFeed) {
   const ColumnDescSet& cds = msFeed.tableDesc().columnDescSet();
-  const String& focusLength = MSFeed::columnName(MSFeed::FOCUS_LENGTH);
+  const std::string& focusLength = MSFeed::columnName(MSFeed::FOCUS_LENGTH);
   if (cds.isDefined(focusLength)) {
     focusLength_p.attach(msFeed, focusLength);
     focusLengthQuant_p.attach(msFeed, focusLength);
   }
-  const String& phasedFeedId = MSFeed::columnName(MSFeed::PHASED_FEED_ID);
+  const std::string& phasedFeedId = MSFeed::columnName(MSFeed::PHASED_FEED_ID);
   if (cds.isDefined(phasedFeedId)) phasedFeedId_p.attach(msFeed, phasedFeedId);
 }
 
@@ -84,7 +86,7 @@ int64_t MSFeedColumns::matchFeed(Quantum<double>& newTimeQ, Quantum<double>& new
                                  int antId, int fId, int spwId, const Quantum<double>& timeQ,
                                  const Quantum<double>& intervalQ, int numRec,
                                  const Array<Quantum<double>>& beamOffsetQ,
-                                 const Array<String>& polType, const Array<Complex>& polResp,
+                                 const Array<std::string>& polType, const Array<Complex>& polResp,
                                  const Array<Quantum<double>>& positionQ,
                                  const Array<Quantum<double>>& receptorAngleQ,
                                  const RowNumbers& ignoreRows,

@@ -43,14 +43,16 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <typename T>
 HDF5Lattice<T>::HDF5Lattice() {}
 
 template <typename T>
-HDF5Lattice<T>::HDF5Lattice(const TiledShape& shape, const String& fileName,
-                            const String& arrayName, const String& groupName) {
+HDF5Lattice<T>::HDF5Lattice(const TiledShape& shape, const std::string& fileName,
+                            const std::string& arrayName, const std::string& groupName) {
   itsFile = std::make_shared<HDF5File>(fileName, ByteIO::New);
   makeArray(shape, arrayName, groupName);
   DebugAssert(ok(), AipsError);
@@ -58,23 +60,23 @@ HDF5Lattice<T>::HDF5Lattice(const TiledShape& shape, const String& fileName,
 
 template <typename T>
 HDF5Lattice<T>::HDF5Lattice(const TiledShape& shape) {
-  Path fileName = File::newUniqueName(String("./"), String("HDF5Lattice"));
+  Path fileName = File::newUniqueName(std::string("./"), std::string("HDF5Lattice"));
   itsFile = std::make_shared<HDF5File>(fileName.absoluteName(), ByteIO::Scratch);
-  makeArray(shape, "array", String());
+  makeArray(shape, "array", std::string());
   DebugAssert(ok(), AipsError);
 }
 
 template <typename T>
 HDF5Lattice<T>::HDF5Lattice(const TiledShape& shape, const std::shared_ptr<HDF5File>& file,
-                            const String& arrayName, const String& groupName)
+                            const std::string& arrayName, const std::string& groupName)
     : itsFile(file) {
   makeArray(shape, arrayName, groupName);
   DebugAssert(ok(), AipsError);
 }
 
 template <typename T>
-HDF5Lattice<T>::HDF5Lattice(const String& fileName, const String& arrayName,
-                            const String& groupName) {
+HDF5Lattice<T>::HDF5Lattice(const std::string& fileName, const std::string& arrayName,
+                            const std::string& groupName) {
   // Open for write if possible.
   if (File(fileName).isWritable()) {
     itsFile = std::make_shared<HDF5File>(fileName, ByteIO::Update);
@@ -86,8 +88,8 @@ HDF5Lattice<T>::HDF5Lattice(const String& fileName, const String& arrayName,
 }
 
 template <typename T>
-HDF5Lattice<T>::HDF5Lattice(const std::shared_ptr<HDF5File>& file, const String& arrayName,
-                            const String& groupName)
+HDF5Lattice<T>::HDF5Lattice(const std::shared_ptr<HDF5File>& file, const std::string& arrayName,
+                            const std::string& groupName)
     : itsFile(file) {
   openArray(arrayName, groupName);
   DebugAssert(ok(), AipsError);
@@ -143,7 +145,7 @@ bool HDF5Lattice<T>::isWritable() const {
 }
 
 template <typename T>
-String HDF5Lattice<T>::name(bool stripPath) const {
+std::string HDF5Lattice<T>::name(bool stripPath) const {
   Path path(itsFile->getName());
   if (!stripPath) {
     return path.absoluteName();
@@ -250,7 +252,7 @@ LatticeIterInterface<T>* HDF5Lattice<T>::makeIter(const LatticeNavigator& nav, b
 }
 
 template <typename T>
-void HDF5Lattice<T>::openArray(const String& arrayName, const String& groupName) {
+void HDF5Lattice<T>::openArray(const std::string& arrayName, const std::string& groupName) {
   if (groupName.empty()) {
     // Use root group.
     itsGroup = std::make_shared<HDF5Group>(*itsFile, "/", true);
@@ -267,8 +269,8 @@ void HDF5Lattice<T>::openArray(const String& arrayName, const String& groupName)
 }
 
 template <typename T>
-void HDF5Lattice<T>::makeArray(const TiledShape& shape, const String& arrayName,
-                               const String& groupName) {
+void HDF5Lattice<T>::makeArray(const TiledShape& shape, const std::string& arrayName,
+                               const std::string& groupName) {
   // Make sure the table is writable.
   checkWritable();
   if (groupName.empty()) {

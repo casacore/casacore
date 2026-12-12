@@ -28,10 +28,11 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSTimeDefinitions.h>
 #include <casacore/ms/MSSel/MSTimeParse.h>  // routines used by bison actions
 #include <casacore/ms/MSSel/MSSelectableMainColumn.h>
+
+#include <string>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -69,15 +70,15 @@ class TableExprNode;
 // <group name=MSTimeGramFunctions>
 
 // Declare the bison parser (is implemented by bison command).
-int msTimeGramParseCommand(const MeasurementSet* ms, const String& command,
+int msTimeGramParseCommand(const MeasurementSet* ms, const std::string& command,
                            const TableExprNode& otherTens);
-int msTimeGramParseCommand(const MeasurementSet* ms, const String& command,
+int msTimeGramParseCommand(const MeasurementSet* ms, const std::string& command,
                            const TableExprNode& otherTens, Matrix<double>& timeList);
-int msTimeGramParseCommand(const MeasurementSet* ms, const String& command,
+int msTimeGramParseCommand(const MeasurementSet* ms, const std::string& command,
                            const TableExprNode& colAsTEN,
                            MSSelectableMainColumn& msMainColInterface,
                            const TableExprNode& otherTens, Matrix<double>& timeList);
-int baseMSTimeGramParseCommand(MSTimeParse* parser, const String& command,
+int baseMSTimeGramParseCommand(MSTimeParse* parser, const std::string& command,
                                Matrix<double>& selectedTimeList);
 
 // The yyerror function for the parser.
@@ -96,7 +97,7 @@ int& msTimeGramPosition();
 int msTimeGramInput(char* buf, int max_size);
 
 // A function to remove escaped characters.
-String msTimeGramRemoveEscapes(const String& in);
+std::string msTimeGramRemoveEscapes(const std::string& in);
 
 // A function to remove quotes from a quoted string.
 // String msTimeGramRemoveQuotes (const String& in);

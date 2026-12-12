@@ -30,31 +30,33 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableCache::TableCache() {}
 
 TableCache::~TableCache() {}
 
-PlainTable* TableCache::operator()(const String& tableName) const {
+PlainTable* TableCache::operator()(const std::string& tableName) const {
   std::lock_guard<std::mutex> sc(itsMutex);
   return getTable(tableName);
 }
 
-PlainTable* TableCache::getTable(const String& tableName) const {
-  std::map<String, void*>::const_iterator iter = tableMap_p.find(tableName);
+PlainTable* TableCache::getTable(const std::string& tableName) const {
+  std::map<std::string, void*>::const_iterator iter = tableMap_p.find(tableName);
   if (iter == tableMap_p.end()) {
     return nullptr;
   }
   return static_cast<PlainTable*>(iter->second);
 }
 
-void TableCache::define(const String& tableName, PlainTable* tab) {
+void TableCache::define(const std::string& tableName, PlainTable* tab) {
   std::lock_guard<std::mutex> sc(itsMutex);
   tableMap_p.insert(std::make_pair(tableName, tab));
 }
 
-void TableCache::remove(const String& tableName) {
+void TableCache::remove(const std::string& tableName) {
   // For static Table objects it is possible that the cache is
   // deleted before the Table.
   // Therefore do not delete if the map is already empty
@@ -74,7 +76,7 @@ void TableCache::remove(const String& tableName) {
   }
 }
 
-void TableCache::rename(const String& newName, const String& oldName) {
+void TableCache::rename(const std::string& newName, const std::string& oldName) {
   std::lock_guard<std::mutex> sc(itsMutex);
   if (tableMap_p.find(oldName) != tableMap_p.end()) {
     void* ptr = tableMap_p.at(oldName);
@@ -115,10 +117,10 @@ void TableCache::relinquishAutoLocks(bool all) {
   }
 }
 
-Vector<String> TableCache::getTableNames() const {
+Vector<std::string> TableCache::getTableNames() const {
   std::lock_guard<std::mutex> sc(itsMutex);
   unsigned int ntab = tableMap_p.size();
-  Vector<String> names(ntab);
+  Vector<std::string> names(ntab);
   ntab = 0;
   for (const auto& x : tableMap_p) {
     PlainTable& table = *static_cast<PlainTable*>(x.second);
@@ -127,9 +129,9 @@ Vector<String> TableCache::getTableNames() const {
   return names;
 }
 
-Vector<String> TableCache::getLockedTables(FileLocker::LockType lockType, int lockOption) {
+Vector<std::string> TableCache::getLockedTables(FileLocker::LockType lockType, int lockOption) {
   std::lock_guard<std::mutex> sc(itsMutex);
-  vector<String> names;
+  vector<std::string> names;
   for (const auto& x : tableMap_p) {
     PlainTable& table = *static_cast<PlainTable*>(x.second);
     if (lockOption < 0 || table.lockOptions().option() == lockOption) {
@@ -138,10 +140,10 @@ Vector<String> TableCache::getLockedTables(FileLocker::LockType lockType, int lo
       }
     }
   }
-  return Vector<String>(names);
+  return Vector<std::string>(names);
 }
 
-void TableCache::flushTable(const String& name, bool fsync, bool recursive) {
+void TableCache::flushTable(const std::string& name, bool fsync, bool recursive) {
   std::lock_guard<std::mutex> sc(itsMutex);
   PlainTable* tab = getTable(name);
   if (tab) {
@@ -149,7 +151,7 @@ void TableCache::flushTable(const String& name, bool fsync, bool recursive) {
   }
 }
 
-PlainTable* TableCache::lookCache(const String& name, int tableOption,
+PlainTable* TableCache::lookCache(const std::string& name, int tableOption,
                                   const TableLock& lockOptions) {
   // # Exit if table is not in cache yet.
   PlainTable* btp = this->operator()(name);

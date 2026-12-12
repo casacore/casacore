@@ -34,6 +34,8 @@
 #include <casacore/tables/Tables/TVecTemp.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Construct an empty table vector.
@@ -64,7 +66,7 @@ TableVector<T>::TableVector(const TableVector<T>& that) : tabVecPtr_p(that.tabVe
 
 // # Construct a readonly table column vector.
 template <class T>
-TableVector<T>::TableVector(const Table& tab, const String& columnName) {
+TableVector<T>::TableVector(const Table& tab, const std::string& columnName) {
   tabVecPtr_p = new TabVecScaCol<T>(TableColumn(tab, columnName));
   tabVecPtr_p->link();
 }

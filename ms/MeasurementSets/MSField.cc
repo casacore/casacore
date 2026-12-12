@@ -24,7 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSField.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <sstream>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -38,11 +38,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Utilities/Regex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSField::MSField() : hasBeenDestroyed_p(true) {}
 
-MSField::MSField(const String& tableName, TableOption option)
+MSField::MSField(const std::string& tableName, TableOption option)
     : MSTable<MSFieldEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -51,7 +53,7 @@ MSField::MSField(const String& tableName, TableOption option)
                   "table is not a valid MSField"));
 }
 
-MSField::MSField(const String& tableName, const String& tableDescName, TableOption option)
+MSField::MSField(const std::string& tableName, const std::string& tableDescName, TableOption option)
     : MSTable<MSFieldEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -161,17 +163,17 @@ MSTableMaps MSField::initMaps() {
   return maps;
 }
 
-MSField MSField::referenceCopy(const String& newTableName,
-                               const Block<String>& writableColumns) const {
+MSField MSField::referenceCopy(const std::string& newTableName,
+                               const Block<std::string>& writableColumns) const {
   return MSField(MSTable<MSFieldEnums>::referenceCopy(newTableName, writableColumns));
 }
 
-bool MSField::addEphemeris(const unsigned int id, const String& inputEphemTableName,
-                           const String& comment) {
+bool MSField::addEphemeris(const unsigned int id, const std::string& inputEphemTableName,
+                           const std::string& comment) {
   bool rval = false;
   if ((inputEphemTableName.empty() && comment.empty()) || Table::isReadable(inputEphemTableName)) {
     // add the eph id column if it doesn't exist alreay
-    const String& ephemerisId = MSField::columnName(MSField::EPHEMERIS_ID);
+    const std::string& ephemerisId = MSField::columnName(MSField::EPHEMERIS_ID);
     if (!this->actualTableDesc().isColumn(ephemerisId)) {
       if (this->isWritable()) {
         try {
@@ -195,7 +197,7 @@ bool MSField::addEphemeris(const unsigned int id, const String& inputEphemTableN
       Directory inputDir(inputEphemTableName);
       std::stringstream ss;
       ss << "/EPHEM" << id << "_" << comment << ".tab";
-      String destTableName = Path(this->tableName()).absoluteName() + String(ss.str());
+      std::string destTableName = Path(this->tableName()).absoluteName() + ss.str();
       removeEphemeris(id);  // remove preexisting ephemerides with the same id
       inputDir.copy(destTableName);
       rval = true;
@@ -210,7 +212,7 @@ bool MSField::removeEphemeris(const unsigned int id) {
   std::stringstream ss;
   ss << "EPHEM" << id << "_*.tab";
   Regex ephemTableRegex(Regex::fromPattern(ss.str()));
-  Vector<String> candidates =
+  Vector<std::string> candidates =
       fieldDir.find(ephemTableRegex, true, false);  // followSymLinks=True, recursive=False
   for (unsigned int i = 0; i < candidates.size(); i++) {
     Table tTab(fieldDir.path().absoluteName() + "/" + candidates(i));

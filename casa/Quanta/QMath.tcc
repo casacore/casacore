@@ -34,6 +34,8 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class Qtype>
@@ -120,7 +122,7 @@ Quantum<Qtype> pow(const Quantum<Qtype> &left, int p) {
   if (p == 0 || left.getUnit().empty())
     res.setUnit("");
   else {
-    String sloc = "(" + left.getUnit() + ")";
+    std::string sloc = "(" + left.getUnit() + ")";
     if (p < 0) {
       sloc += "-";
       p = -p;

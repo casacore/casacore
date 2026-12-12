@@ -30,7 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/images/Images/FITSImage.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -85,11 +86,11 @@ class FITSErrorImage : public FITSImage {
   };
 
   // Construct a FITSImage from the disk FITS file name  and extension and apply mask.
-  explicit FITSErrorImage(const String& name, unsigned int whichRep = 0, unsigned int whichHDU = 0,
-                          FITSErrorImage::ErrorType errtype = MSE);
+  explicit FITSErrorImage(const std::string& name, unsigned int whichRep = 0,
+                          unsigned int whichHDU = 0, FITSErrorImage::ErrorType errtype = MSE);
 
   // Construct a FITSImage from the disk FITS file name and extension and apply mask or not.
-  FITSErrorImage(const String& name, const MaskSpecifier& mask, unsigned int whichRep = 0,
+  FITSErrorImage(const std::string& name, const MaskSpecifier& mask, unsigned int whichRep = 0,
                  unsigned int whichHDU = 0, FITSErrorImage::ErrorType errtype = MSE);
 
   // Copy constructor (reference semantics)
@@ -105,7 +106,7 @@ class FITSErrorImage : public FITSImage {
   virtual ImageInterface<float>* cloneII() const;
 
   // Get the image type (returns "FITSErrorImage").
-  virtual String imageType() const;
+  virtual std::string imageType() const;
 
   // Do the actual get of the data.
   // Returns false as the data do not reference another Array
@@ -119,10 +120,10 @@ class FITSErrorImage : public FITSImage {
   virtual FITSErrorImage::ErrorType errorType() const { return errtype_p; };
 
   // Convert an image type to String.
-  static FITSErrorImage::ErrorType stringToErrorType(String errorTypeStr);
+  static FITSErrorImage::ErrorType stringToErrorType(std::string errorTypeStr);
 
   // Convert a String to an image type.
-  static String errorTypeToString(FITSErrorImage::ErrorType errType);
+  static std::string errorTypeToString(FITSErrorImage::ErrorType errType);
 
  private:
   // Set the correct masking.

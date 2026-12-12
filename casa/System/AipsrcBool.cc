@@ -29,10 +29,12 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-bool AipsrcValue<bool>::find(bool &value, const String &keyword) {
-  String res;
+bool AipsrcValue<bool>::find(bool &value, const std::string &keyword) {
+  std::string res;
   bool x = Aipsrc::find(res, keyword, 0);
   if (x)
     value = (res.size() > 0 && (res[0] == 't' || res[0] == 'T' || res[0] == 'y' || res[0] == 'Y' ||
@@ -40,11 +42,11 @@ bool AipsrcValue<bool>::find(bool &value, const String &keyword) {
   return x;
 }
 
-bool AipsrcValue<bool>::find(bool &value, const String &keyword, const bool &deflt) {
+bool AipsrcValue<bool>::find(bool &value, const std::string &keyword, const bool &deflt) {
   return (find(value, keyword) ? true : (value = deflt, false));
 }
 
-unsigned int AipsrcValue<bool>::registerRC(const String &keyword, const bool &deflt) {
+unsigned int AipsrcValue<bool>::registerRC(const std::string &keyword, const bool &deflt) {
   std::lock_guard<std::mutex> lock(theirMutex);
   const unsigned int n = Aipsrc::registerRC(keyword, ntlst);
   if (n > tlst.size()) tlst.resize(n);

@@ -33,6 +33,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Containers/Record.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -84,7 +86,7 @@ class TableCopy {
   // <br>By default, the TiledDataStMan will be replaced by the TiledShapeStMan.
   // <br>By default, the new table has the same nr of rows as the input table.
   // If <src>noRows=True</src> is given, it does not contain any row.
-  static Table makeEmptyTable(const String& newName, const Record& dataManagerInfo,
+  static Table makeEmptyTable(const std::string& newName, const Record& dataManagerInfo,
                               const Table& tab, Table::TableOption option,
                               Table::EndianFormat endianFormat, bool replaceTSM = true,
                               bool noRows = false, const StorageOption& = StorageOption());
@@ -93,7 +95,8 @@ class TableCopy {
   // It has the same keywords and columns as the input one.
   // By default, the new table has the same nr of rows as the input table.
   // If <src>noRows=True</src> is given, it does not contain any row.
-  static Table makeEmptyMemoryTable(const String& newName, const Table& tab, bool noRows = false);
+  static Table makeEmptyMemoryTable(const std::string& newName, const Table& tab,
+                                    bool noRows = false);
 
   // Copy rows from the input to the output.
   // By default all rows will be copied starting at row 0 of the output.
@@ -119,28 +122,31 @@ class TableCopy {
   // Subtables of which the keyword name matches an omit value are skipped.
   // Optionally the row contents are not copied.
   static void copySubTables(Table& out, const Table& in, bool noRows = false,
-                            const Block<String>& omit = Block<String>());
+                            const Block<std::string>& omit = Block<std::string>());
 
   // Copy the subtables in the given keywordset to the output keywordset
   // in the table with the given name.
   // Subtables of which the keyword name matches an omit value are skipped.
   // Optionally the row contents are not copied.
-  static void copySubTables(TableRecord& outKeys, const TableRecord& inKeys, const String& outName,
-                            Table::TableType outType, const Table& in, bool noRows = false,
-                            const Block<String>& omit = Block<String>());
+  static void copySubTables(TableRecord& outKeys, const TableRecord& inKeys,
+                            const std::string& outName, Table::TableType outType, const Table& in,
+                            bool noRows = false,
+                            const Block<std::string>& omit = Block<std::string>());
 
   // Clone a column in the from table to a new column in the to table.
   // The new column gets the same table description as the source column.
   // If newdmInfo is empty, the same data manager type as the source column is used.
   // It has to have a unique data manager name. If not given, it is the new column name.
-  static void cloneColumn(const Table& fromTable, const String& fromColumn, Table& toTable,
-                          const String& newColumn, const String& dataManagerName = String(),
+  static void cloneColumn(const Table& fromTable, const std::string& fromColumn, Table& toTable,
+                          const std::string& newColumn,
+                          const std::string& dataManagerName = std::string(),
                           const Record& newdmInfo = Record());
 
   // Cloning as above, but the data type is set to the template parameter.
   template <typename T>
-  static void cloneColumnTyped(const Table& fromTable, const String& fromColumn, Table& toTable,
-                               const String& newColumn, const String& dataManagerName = String(),
+  static void cloneColumnTyped(const Table& fromTable, const std::string& fromColumn,
+                               Table& toTable, const std::string& newColumn,
+                               const std::string& dataManagerName = std::string(),
                                const Record& newdmInfo = Record());
 
   // Copy the data from one column to another.
@@ -163,22 +169,22 @@ class TableCopy {
   // When copying a column in a straightforward way, the TaQL way is about 25%
   // slower than using the function <src>copyColumnData</src>.
   // </note>
-  static void copyColumnData(const Table& fromTable, const String& fromColumn, Table& toTable,
-                             const String& toColumn, bool preserveTileShape = true);
+  static void copyColumnData(const Table& fromTable, const std::string& fromColumn, Table& toTable,
+                             const std::string& toColumn, bool preserveTileShape = true);
 
   // Fill the table column with the given array.
   // The template type must match the column data type.
   template <typename T>
-  static void fillArrayColumn(Table& table, const String& column, const Array<T>& value);
+  static void fillArrayColumn(Table& table, const std::string& column, const Array<T>& value);
 
   // Fill the table column with the given value.
   // If the column contains arrays, the arrays are filled with the value.
   // The template type must match the column data type.
   template <typename T>
-  static void fillColumnData(Table& table, const String& column, const T& value);
+  static void fillColumnData(Table& table, const std::string& column, const T& value);
   // Specialization to handle a C-string correctly.
-  static void fillColumnData(Table& table, const String& column, const char* value) {
-    fillColumnData(table, column, String(value));
+  static void fillColumnData(Table& table, const std::string& column, const char* value) {
+    fillColumnData(table, column, std::string(value));
   }
 
   // Fill the table column with the given value.
@@ -187,19 +193,19 @@ class TableCopy {
   // It can be used after function cloneColumn to initialize the new column.
   // The template type must match the column data type.
   template <typename T>
-  static void fillColumnData(Table& table, const String& column, const T& value,
-                             const Table& fromTable, const String& fromColumn,
+  static void fillColumnData(Table& table, const std::string& column, const T& value,
+                             const Table& fromTable, const std::string& fromColumn,
                              bool preserveTileShape = true);
   // Specialization to handle a C-string correctly.
-  static void fillColumnData(Table& table, const String& column, const char* value,
-                             const Table& fromTable, const String& fromColumn,
+  static void fillColumnData(Table& table, const std::string& column, const char* value,
+                             const Table& fromTable, const std::string& fromColumn,
                              bool preserveTileShape = true) {
-    fillColumnData(table, column, String(value), fromTable, fromColumn, preserveTileShape);
+    fillColumnData(table, column, std::string(value), fromTable, fromColumn, preserveTileShape);
   }
 
  private:
-  static void doCloneColumn(const Table& fromTable, const String& fromColumn, Table& toTable,
-                            const ColumnDesc& newColumn, const String& dataManagerName,
+  static void doCloneColumn(const Table& fromTable, const std::string& fromColumn, Table& toTable,
+                            const ColumnDesc& newColumn, const std::string& dataManagerName,
                             const Record& newdmInfo);
 };
 

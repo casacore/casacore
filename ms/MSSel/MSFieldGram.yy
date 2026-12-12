@@ -26,6 +26,7 @@
 */
 
 %{
+#include <string>
 #include <errno.h>
   using namespace casacore;
 %}
@@ -41,7 +42,7 @@
   char * str;
   double dval;
   Vector<int>* iv;
-  Vector<String>* is;
+  Vector<std::string>* is;
 }
 
 
@@ -82,12 +83,10 @@
   {
     if ((list.nelements() == 0) || force)
       {
-	String errorMesg;
 	ostringstream Mesg;
 	Mesg << "Field Expression: " << msg.str().c_str();
 	
-	errorMesg = String(Mesg.str().c_str());
-	throw(MSSelectionFieldParseError(errorMesg));
+	throw(MSSelectionFieldParseError(Mesg.str()));
       }
   }
 %}
@@ -159,7 +158,7 @@ fieldid: IDENTIFIER
 	    ostringstream m; m << "No match found for name \"" << $1 << "\"";
 	    free($1);
 	    checkFieldError(*($$), m);
-	    String s(m.str());
+	    std::string s(m.str());
 	  }
        | REGEX
           { //

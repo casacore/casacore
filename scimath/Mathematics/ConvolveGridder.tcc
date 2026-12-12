@@ -29,6 +29,7 @@
 #include <cmath>
 #include <iostream>
 #include <vector>
+#include <string>
 
 #include <casacore/scimath/Mathematics/ConvolveGridder.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
@@ -197,7 +198,7 @@ inline void dgrd3d(int* ni, int* nj, int* nk, int* li, int* lj, int* lk, const f
 template <class Domain, class Range>
 ConvolveGridder<Domain, Range>::ConvolveGridder(const IPosition& shape, const Vector<Domain>& scale,
                                                 const Vector<Domain>& offset,
-                                                const String& convType)
+                                                const std::string& convType)
     : Gridder<Domain, Range>(shape, scale, offset) {
   setConvolutionFunction(convType);
   fillCorrectionVectors();
@@ -293,7 +294,7 @@ Range ConvolveGridder<Domain, Range>::correctionFactor1D(int loc, int len) {
 }
 
 template <class Domain, class Range>
-void ConvolveGridder<Domain, Range>::setConvolutionFunction(const String& type) {
+void ConvolveGridder<Domain, Range>::setConvolutionFunction(const std::string& type) {
   cType = type;
   if (type == "BOX") {
     support = 0;

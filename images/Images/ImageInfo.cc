@@ -39,6 +39,8 @@
 
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ImageInfo::ImageInfo()
@@ -67,7 +69,7 @@ ImageInfo& ImageInfo::operator=(const ImageInfo& other) {
 
 ImageInfo::ImageTypes ImageInfo::defaultImageType() { return ImageInfo::Intensity; }
 
-String ImageInfo::defaultObjectName() { return String(); }
+std::string ImageInfo::defaultObjectName() { return std::string(); }
 
 GaussianBeam ImageInfo::defaultRestoringBeam() {
   static const GaussianBeam x;
@@ -111,11 +113,11 @@ void ImageInfo::removeRestoringBeam() { _beams = ImageBeamSet(); }
 
 bool ImageInfo::getRestoringBeam(LoggerHolder& logger) {
   for (LoggerHolder::const_iterator iter = logger.begin(); iter != logger.end(); iter++) {
-    String line = iter->message();
+    std::string line = iter->message();
     if (StringContains(line, "BMAJ") && StringContains(line, "BMIN") &&
         StringContains(line, "BPA")) {
       Quantity major, minor, pa;
-      String s[20];
+      std::string s[20];
       int n = split(line, s, 20, RXwhite);
       for (int i = 0; i < n; i++) {
         if (StringContains(s[i], "BMAJ")) {
@@ -125,7 +127,7 @@ bool ImageInfo::getRestoringBeam(LoggerHolder& logger) {
           if (x <= 0) {
             return false;
           }
-          major = Quantity(x, Unit(String("deg")));
+          major = Quantity(x, Unit(std::string("deg")));
         } else if (StringContains(s[i], "BMIN")) {
           istringstream oss(s[i + 1].c_str());
           double x;
@@ -133,12 +135,12 @@ bool ImageInfo::getRestoringBeam(LoggerHolder& logger) {
           if (x <= 0) {
             return false;
           }
-          minor = Quantity(x, Unit(String("deg")));
+          minor = Quantity(x, Unit(std::string("deg")));
         } else if (StringContains(s[i], "BPA")) {
           istringstream oss(s[i + 1].c_str());
           double x;
           oss >> x;
-          pa = Quantity(x, Unit(String("deg")));
+          pa = Quantity(x, Unit(std::string("deg")));
         }
       }
       if (!(minor.isConform("rad") && major.isConform("rad") && pa.isConform("rad")) ||
@@ -159,60 +161,60 @@ ImageInfo& ImageInfo::setImageType(ImageInfo::ImageTypes type) {
   return *this;
 }
 
-String ImageInfo::imageType(ImageInfo::ImageTypes type) {
-  String typeOut;
+std::string ImageInfo::imageType(ImageInfo::ImageTypes type) {
+  std::string typeOut;
   switch (type) {
     case ImageInfo::Undefined:
-      typeOut = String("Undefined");
+      typeOut = "Undefined";
       break;
     case ImageInfo::Intensity:
-      typeOut = String("Intensity");
+      typeOut = "Intensity";
       break;
     case ImageInfo::Beam:
-      typeOut = String("Beam");
+      typeOut = "Beam";
       break;
     case ImageInfo::ColumnDensity:
-      typeOut = String("Column Density");
+      typeOut = "Column Density";
       break;
     case ImageInfo::DepolarizationRatio:
-      typeOut = String("Depolarization Ratio");
+      typeOut = "Depolarization Ratio";
       break;
     case ImageInfo::KineticTemperature:
-      typeOut = String("Kinetic Temperature");
+      typeOut = "Kinetic Temperature";
       break;
     case ImageInfo::MagneticField:
-      typeOut = String("Magnetic Field");
+      typeOut = "Magnetic Field";
       break;
     case ImageInfo::OpticalDepth:
-      typeOut = String("Optical Depth");
+      typeOut = "Optical Depth";
       break;
     case ImageInfo::RotationMeasure:
-      typeOut = String("Rotation Measure");
+      typeOut = "Rotation Measure";
       break;
     case ImageInfo::RotationalTemperature:
-      typeOut = String("Rotational Temperature");
+      typeOut = "Rotational Temperature";
       break;
     case ImageInfo::SpectralIndex:
-      typeOut = String("Spectral Index");
+      typeOut = "Spectral Index";
       break;
     case ImageInfo::Velocity:
-      typeOut = String("Velocity");
+      typeOut = "Velocity";
       break;
     case ImageInfo::VelocityDispersion:
-      typeOut = String("Velocity Dispersion");
+      typeOut = "Velocity Dispersion";
       break;
     default:
-      typeOut = String("Undefined");
+      typeOut = "Undefined";
       break;
   }
   return typeOut;
 }
 
-ImageInfo::ImageTypes ImageInfo::imageType(String type) {
-  String typeUp = upcase(type);
+ImageInfo::ImageTypes ImageInfo::imageType(std::string type) {
+  std::string typeUp = upcase(type);
   for (unsigned int i = 0; i < ImageInfo::nTypes; i++) {
     ImageInfo::ImageTypes t0 = static_cast<ImageInfo::ImageTypes>(i);
-    String t1Up = upcase(ImageInfo::imageType(t0));
+    std::string t1Up = upcase(ImageInfo::imageType(t0));
     if (t1Up == typeUp) {
       return t0;
     }
@@ -232,14 +234,14 @@ ImageInfo::ImageTypes ImageInfo::imageTypeFromFITS(int value) {
   }
 }
 
-String ImageInfo::objectName() const { return itsObjectName; }
+std::string ImageInfo::objectName() const { return itsObjectName; }
 
-ImageInfo& ImageInfo::setObjectName(const String& objectName) {
+ImageInfo& ImageInfo::setObjectName(const std::string& objectName) {
   itsObjectName = objectName;
   return *this;
 }
 
-bool ImageInfo::toRecord(String& error, RecordInterface& outRecord) const {
+bool ImageInfo::toRecord(std::string& error, RecordInterface& outRecord) const {
   error = "";
   bool ok = true;
   // If the beam is null, don't do anything as it will get
@@ -264,7 +266,7 @@ bool ImageInfo::toRecord(String& error, RecordInterface& outRecord) const {
   return ok;
 }
 
-bool ImageInfo::fromRecord(String& error, const RecordInterface& inRecord) {
+bool ImageInfo::fromRecord(std::string& error, const RecordInterface& inRecord) {
   // Returns default object if none in record
 
   // Make sure we are "empty" first
@@ -279,11 +281,11 @@ bool ImageInfo::fromRecord(String& error, const RecordInterface& inRecord) {
     _setRestoringBeam(inRecord);
   }
   if (inRecord.isDefined("imagetype")) {
-    String type = inRecord.asString("imagetype");
+    std::string type = inRecord.asString("imagetype");
     setImageType(ImageInfo::imageType(type));
   }
   if (inRecord.isDefined("objectname")) {
-    String objectName = inRecord.asString("objectname");
+    std::string objectName = inRecord.asString("objectname");
     setObjectName(objectName);
   }
   if (inRecord.isDefined("perplanebeams")) {
@@ -293,7 +295,7 @@ bool ImageInfo::fromRecord(String& error, const RecordInterface& inRecord) {
   return true;
 }
 
-bool ImageInfo::toFITS(String& error, RecordInterface& outRecord) const {
+bool ImageInfo::toFITS(std::string& error, RecordInterface& outRecord) const {
   error = "";
   if (hasBeam()) {
     if (hasSingleBeam()) {
@@ -317,7 +319,7 @@ bool ImageInfo::toFITS(String& error, RecordInterface& outRecord) const {
   //
   ImageInfo::ImageTypes type = imageType();
   if (type != ImageInfo::Undefined) {
-    String type = ImageInfo::imageType(itsImageType);
+    std::string type = ImageInfo::imageType(itsImageType);
     outRecord.define("btype", type);
   } else {
     if (!outRecord.isFixed()) {
@@ -332,7 +334,7 @@ bool ImageInfo::toFITS(String& error, RecordInterface& outRecord) const {
   return true;
 }
 
-bool ImageInfo::fromFITS(Vector<String>& error, const RecordInterface& header) {
+bool ImageInfo::fromFITS(Vector<std::string>& error, const RecordInterface& header) {
   // keyname
   //   value          - required
   //   unit           - optional
@@ -352,7 +354,7 @@ bool ImageInfo::fromFITS(Vector<String>& error, const RecordInterface& header) {
       subRec2.get(0, bpa);
       if (bmaj * bmin > 0.) {
         // Assume FITS standard unit "degrees"
-        Unit unit(String("deg"));
+        Unit unit(std::string("deg"));
         Quantity bmajq(max(bmaj, bmin), unit);
         Quantity bminq(min(bmaj, bmin), unit);
         Quantity bpaq(bpa, unit);
@@ -376,7 +378,7 @@ bool ImageInfo::fromFITS(Vector<String>& error, const RecordInterface& header) {
   if (header.isDefined("btype")) {
     const RecordInterface& subRec = header.asRecord("btype");
     if (subRec.dataType(0) == TpString) {
-      String type;
+      std::string type;
       subRec.get(0, type);
 
       // We are going to cope with Casacore values and Miriad values
@@ -401,7 +403,7 @@ bool ImageInfo::fromFITS(Vector<String>& error, const RecordInterface& header) {
   if (header.isDefined("object")) {
     const RecordInterface& subRec = header.asRecord("object");
     if (subRec.dataType(0) == TpString || subRec.dataType(0) == TpArrayChar) {
-      String objectName;
+      std::string objectName;
       subRec.get(0, objectName);
       setObjectName(objectName);
     } else {
@@ -430,8 +432,8 @@ ostream& operator<<(ostream& os, const ImageInfo& info) {
   return os;
 }
 
-Vector<String> ImageInfo::keywordNamesFITS() {
-  Vector<String> vs(5);
+Vector<std::string> ImageInfo::keywordNamesFITS() {
+  Vector<std::string> vs(5);
   vs(0) = "bmaj";
   vs(1) = "bmin";
   vs(2) = "bpa";
@@ -440,45 +442,45 @@ Vector<String> ImageInfo::keywordNamesFITS() {
   return vs;
 }
 
-ImageInfo::ImageTypes ImageInfo::MiriadImageType(const String& type) {
+ImageInfo::ImageTypes ImageInfo::MiriadImageType(const std::string& type) {
   // We don't fully handle all the Miriad values because
   // some of them  (see below) are dealt with in Casacore by
   // the Stokes axis.
-  String typeUp = upcase(type);
-  if (typeUp == String("INTENSITY")) {
+  std::string typeUp = upcase(type);
+  if (typeUp == "INTENSITY") {
     return ImageInfo::Intensity;
   }
-  if (typeUp == String("BEAM")) {
+  if (typeUp == "BEAM") {
     return ImageInfo::Beam;
   }
-  if (typeUp == String("COLUMN_DENSITY")) {
+  if (typeUp == "COLUMN_DENSITY") {
     return ImageInfo::ColumnDensity;
   }
-  if (typeUp == String("DEPOLARIZATION_RATIO")) {
+  if (typeUp == "DEPOLARIZATION_RATIO") {
     return ImageInfo::DepolarizationRatio;
   }
-  if (typeUp == String("KINETIC_TEMPERATURE")) {
+  if (typeUp == "KINETIC_TEMPERATURE") {
     return ImageInfo::KineticTemperature;
   }
-  if (typeUp == String("MAGNETIC_FIELD")) {
+  if (typeUp == "MAGNETIC_FIELD") {
     return ImageInfo::MagneticField;
   }
-  if (typeUp == String("OPTICAL_DEPTH")) {
+  if (typeUp == "OPTICAL_DEPTH") {
     return ImageInfo::OpticalDepth;
   }
-  if (typeUp == String("ROTATION_MEASURE")) {
+  if (typeUp == "ROTATION_MEASURE") {
     return ImageInfo::RotationMeasure;
   }
-  if (typeUp == String("ROTATIONAL_TEMPERATURE")) {
+  if (typeUp == "ROTATIONAL_TEMPERATURE") {
     return ImageInfo::RotationalTemperature;
   }
-  if (typeUp == String("SPECTRAL_INDEX")) {
+  if (typeUp == "SPECTRAL_INDEX") {
     return ImageInfo::SpectralIndex;
   }
-  if (typeUp == String("VELOCITY")) {
+  if (typeUp == "VELOCITY") {
     return ImageInfo::Velocity;
   }
-  if (typeUp == String("VELOCITY_DISPERSION")) {
+  if (typeUp == "VELOCITY_DISPERSION") {
     return ImageInfo::VelocityDispersion;
   }
   return ImageInfo::Undefined;
@@ -532,7 +534,7 @@ Record ImageInfo::beamToRecord(const int channel, const int stokes) const {
 }
 
 void ImageInfo::checkBeamSet(const CoordinateSystem& coords, const IPosition& shape,
-                             const String& imageName) const {
+                             const std::string& imageName) const {
   if (!hasBeam()) {
     return;
   }
@@ -750,8 +752,8 @@ void ImageInfo::mergeBeams(ImageBeamSet& beamsOut, const ImageInfo& infoThat, bo
   }
 }
 
-void ImageInfo::logMessage(bool& warn, LogIO& os, bool relax, const String& msg1,
-                           const String msg2) {
+void ImageInfo::logMessage(bool& warn, LogIO& os, bool relax, const std::string& msg1,
+                           const std::string msg2) {
   if (relax) {
     if (warn) {
       os << LogIO::WARN << msg1 << " " << msg2 << LogIO::POST;

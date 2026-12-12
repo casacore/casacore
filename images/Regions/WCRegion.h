@@ -32,13 +32,14 @@
 #include <casacore/coordinates/Coordinates/CoordinateSystem.h>
 #include <casacore/tables/Tables/TableRecord.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class LCRegion;
 class RecordInterface;
 class IPosition;
-class String;
 
 // <summary>
 // Base class to define world coordinate regions of interest in an image.
@@ -109,7 +110,7 @@ class WCRegion {
 
   // Return region type.
   // Just returns the class name of the derived class.
-  virtual String type() const = 0;
+  virtual std::string type() const = 0;
 
   // Get the dimensionality (i.e. the number of axes).
   // Note that usually all axes have a description, but in some cases
@@ -139,8 +140,8 @@ class WCRegion {
 
   // Get or set the comment.
   // <group>
-  const String& comment() const;
-  void setComment(const String& comment);
+  const std::string& comment() const;
+  void setComment(const std::string& comment);
   // </group>
 
   // Convert to an LCRegion using the given new coordinate system and shape.
@@ -172,13 +173,13 @@ class WCRegion {
   // The record can be used to make the object persistent.
   // The <src>tableName</src> argument can be used by derived
   // classes (e.g. LCPagedMask) to put very large objects.
-  virtual TableRecord toRecord(const String& tableName) const = 0;
+  virtual TableRecord toRecord(const std::string& tableName) const = 0;
 
   // Convert correct object from a record.
-  static WCRegion* fromRecord(const TableRecord& rec, const String& tableName);
+  static WCRegion* fromRecord(const TableRecord& rec, const std::string& tableName);
 
   // Define the type and class name in the record.
-  void defineRecordFields(RecordInterface& record, const String& className) const;
+  void defineRecordFields(RecordInterface& record, const std::string& className) const;
 
  protected:
   // Assignment (copy semantics) makes only sense for a derived class.
@@ -213,19 +214,19 @@ class WCRegion {
   static void unitInit();
 
   void checkAxes(const IPosition& pixelAxes, const CoordinateSystem& cSys,
-                 const Vector<String>& quantityUnits) const;
+                 const Vector<std::string>& quantityUnits) const;
 
-  static void convertPixel(double& pixel, const double& value, const String& unit, const int absRel,
-                           const double refPix, const int shape);
+  static void convertPixel(double& pixel, const double& value, const std::string& unit,
+                           const int absRel, const double refPix, const int shape);
 
  private:
-  String itsComment;
+  std::string itsComment;
   Record itsAxesDesc;
 };
 
 inline bool WCRegion::operator!=(const WCRegion& other) const { return (!operator==(other)); }
-inline const String& WCRegion::comment() const { return itsComment; }
-inline void WCRegion::setComment(const String& comment) { itsComment = comment; }
+inline const std::string& WCRegion::comment() const { return itsComment; }
+inline void WCRegion::setComment(const std::string& comment) { itsComment = comment; }
 inline const Record& WCRegion::getAxesDesc() const { return itsAxesDesc; }
 
 }  // namespace casacore

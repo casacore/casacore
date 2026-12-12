@@ -29,7 +29,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/scimath/Functionals/Function.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -227,8 +228,8 @@ class Gaussian2DParam : public Function<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("gaussian2d");
+  virtual const std::string &name() const {
+    static std::string x("gaussian2d");
     return x;
   }
 

@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Quanta/Unit.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -96,7 +98,7 @@ class QBase {
   //  Get units of QBase
   //  <group name="get">
   //  Return the string representation of the current units attached to QBase
-  const String &getUnit() const;
+  const std::string &getUnit() const;
   // </group>
 
   // Re-specify parts of a QBase

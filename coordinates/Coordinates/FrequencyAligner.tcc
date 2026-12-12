@@ -47,6 +47,8 @@
 
 #include <casacore/scimath/Mathematics/InterpolateArray1D.h>
 
+#include <string>
+
 namespace casacore {
 
 template <class T>
@@ -326,7 +328,7 @@ SpectralCoordinate FrequencyAligner<T>::alignedSpectralCoordinate(bool doLinear)
 
   // Get SpectralCoordinate
 
-  const Vector<String>& units = itsSpecCoord.worldAxisUnits();
+  const Vector<std::string>& units = itsSpecCoord.worldAxisUnits();
   Unit unit(units(0));
   Quantum<double> restFreq(itsSpecCoord.restFrequency(), unit);
 
@@ -358,7 +360,7 @@ SpectralCoordinate FrequencyAligner<T>::alignedSpectralCoordinate(bool doLinear)
   // We can set the velocity state though
 
   MDoppler::Types doppler = itsSpecCoord.velocityDoppler();
-  String velUnit = itsSpecCoord.velocityUnit();
+  std::string velUnit = itsSpecCoord.velocityUnit();
   sC.setVelocity(velUnit, doppler);
 
   // Axis names

@@ -33,6 +33,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableRecord::TableRecord() : RecordInterface(), rep_p(new TableRecordRep), parent_p(nullptr) {}
@@ -115,7 +117,7 @@ void TableRecord::assign(const RecordInterface& that) {
   }
 }
 
-void TableRecord::print(ostream& os, int maxNrValues, const String& indent) const {
+void TableRecord::print(ostream& os, int maxNrValues, const std::string& indent) const {
   rep_p.ref().print(os, maxNrValues, indent);
 }
 
@@ -126,11 +128,11 @@ TableRecordRep& TableRecord::rwRef() {
   return newRep;
 }
 
-const String& TableRecord::comment(const RecordFieldId& id) const {
+const std::string& TableRecord::comment(const RecordFieldId& id) const {
   int whichField = idToNumber(id);
   return ref().comment(whichField);
 }
-void TableRecord::setComment(const RecordFieldId& id, const String& comment) {
+void TableRecord::setComment(const RecordFieldId& id, const std::string& comment) {
   int whichField = idToNumber(id);
   rwRef().setComment(whichField, comment);
 }
@@ -155,7 +157,7 @@ void TableRecord::setRecordType(RecordType rtype) {
 }
 
 unsigned int TableRecord::nfields() const { return description().nfields(); }
-int TableRecord::fieldNumber(const String& fieldName) const {
+int TableRecord::fieldNumber(const std::string& fieldName) const {
   return description().fieldNumber(fieldName);
 }
 DataType TableRecord::type(int whichField) const { return description().type(whichField); }
@@ -166,11 +168,11 @@ void TableRecord::removeField(const RecordFieldId& id) {
   rwRef().removeField(whichField);
 }
 
-void TableRecord::renameField(const String& newName, const RecordFieldId& id) {
+void TableRecord::renameField(const std::string& newName, const RecordFieldId& id) {
   rwRef().renameField(newName, idToNumber(id));
 }
 
-void TableRecord::addDataField(const String& name, DataType type, const IPosition& shape,
+void TableRecord::addDataField(const std::string& name, DataType type, const IPosition& shape,
                                bool fixedShape, const void* value) {
   rwRef().addDataField(name, type, shape, fixedShape, value);
 }
@@ -182,7 +184,7 @@ void TableRecord::defineDataField(int whichField, DataType type, const void* val
 void* TableRecord::get_pointer(int whichField, DataType type) const {
   return ref().get_pointer(whichField, type);
 }
-void* TableRecord::get_pointer(int whichField, DataType type, const String& recordType) const {
+void* TableRecord::get_pointer(int whichField, DataType type, const std::string& recordType) const {
   return ref().get_pointer(whichField, type, recordType);
 }
 
@@ -195,7 +197,7 @@ void TableRecord::defineRecord(const RecordFieldId& id, const TableRecord& value
   int whichField = newIdToNumber(id);
   if (whichField < 0) {
     throwIfFixed();
-    String name;
+    std::string name;
     if (id.byName()) {
       name = id.fieldName();
     } else {
@@ -318,7 +320,7 @@ void TableRecord::setTableAttr(const TableRecord& other, const TableAttr& defaul
       TableRecord& subrec = *(TableRecord*)(get_pointer(i, dtype));
       // Take the corresponding subrecord from the other keyset.
       // Use an empty record if undefined.
-      const String& fname = desc.name(i);
+      const std::string& fname = desc.name(i);
       if (other.isDefined(fname)) {
         subrec.setTableAttr(other.subRecord(fname), defaultAttr);
       } else {
@@ -329,7 +331,7 @@ void TableRecord::setTableAttr(const TableRecord& other, const TableAttr& defaul
       TableKeyword& tabkey = *(TableKeyword*)(get_pointer(i, dtype));
       // Get the attributes from other; use the default one if undefined.
       TableAttr attr(defaultAttr);
-      const String& fname = desc.name(i);
+      const std::string& fname = desc.name(i);
       if (other.isDefined(fname)) {
         attr = other.tableAttributes(fname);
       }
@@ -369,7 +371,7 @@ void TableRecord::fromRecord(const Record& rec) {
 void TableRecord::defineFromValueHolder(const RecordFieldId& fieldId, const ValueHolder& value) {
   switch (value.dataType()) {
     case TpString: {
-      String val = value.asString();
+      std::string val = value.asString();
       if (val.starts_with("Table: ") && Table::isReadable(val.substr(7))) {
         Table tab(val.substr(7));
         defineTable(fieldId, tab);

@@ -34,8 +34,9 @@
 #include <casacore/tables/DataMan/TiledFileAccess.h>
 #include <casacore/lattices/Lattices/TiledShape.h>
 #include <casacore/fits/FITS/fits.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
+
+#include <string>
 
 #ifndef WCSLIB_GETWCSTAB
 #define WCSLIB_GETWCSTAB
@@ -104,10 +105,10 @@ class FitsInput;
 class FITSImage : public ImageInterface<float> {
  public:
   // Construct a FITSImage from the disk FITS file name  and extension and apply mask.
-  explicit FITSImage(const String& name, unsigned int whichRep = 0, unsigned int whichHDU = 0);
+  explicit FITSImage(const std::string& name, unsigned int whichRep = 0, unsigned int whichHDU = 0);
 
   // Construct a FITSImage from the disk FITS file name and extension and apply mask or not.
-  FITSImage(const String& name, const MaskSpecifier& mask, unsigned int whichRep = 0,
+  FITSImage(const std::string& name, const MaskSpecifier& mask, unsigned int whichRep = 0,
             unsigned int whichHDU = 0);
 
   // Copy constructor (reference semantics)
@@ -120,16 +121,16 @@ class FITSImage : public ImageInterface<float> {
   FITSImage& operator=(const FITSImage& other);
 
   // Function to open a FITS image (new parser)
-  static LatticeBase* openFITSImage(const String& name, const MaskSpecifier&);
+  static LatticeBase* openFITSImage(const std::string& name, const MaskSpecifier&);
 
   // Register the open function.
   static void registerOpenFunction();
 
   // Separate any extension specification and return the pure fitsname
-  static String get_fitsname(const String& fullname);
+  static std::string get_fitsname(const std::string& fullname);
 
   // Get the extension index for any extension specification given in the full name
-  static unsigned int get_hdunum(const String& fullname);
+  static unsigned int get_hdunum(const std::string& fullname);
 
   // # ImageInterface virtual functions
 
@@ -137,11 +138,11 @@ class FITSImage : public ImageInterface<float> {
   virtual ImageInterface<float>* cloneII() const;
 
   // Get the image type (returns FITSImage).
-  virtual String imageType() const;
+  virtual std::string imageType() const;
 
   // returns "FITSImage". Added so callers don't require an object to get
   // the image type.
-  static String className();
+  static std::string className();
 
   // Function which changes the shape of the FITSImage.
   // Throws an exception as FITSImage is not writable.
@@ -193,7 +194,7 @@ class FITSImage : public ImageInterface<float> {
   virtual bool isWritable() const;
 
   // Returns the name of the disk file.
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // return the shape of the FITSImage
   virtual IPosition shape() const;
@@ -254,8 +255,8 @@ class FITSImage : public ImageInterface<float> {
   void setMaskZero(bool filterZero);
 
  private:
-  String name_p;
-  String fullname_p;
+  std::string name_p;
+  std::string fullname_p;
   MaskSpecifier maskSpec_p;
   std::shared_ptr<TiledFileAccess> pTiledFile_p;
   std::unique_ptr<Lattice<bool>> pPixelMask_p;
@@ -290,7 +291,7 @@ class FITSImage : public ImageInterface<float> {
                           Unit& brightnessUnit, RecordInterface& miscInfo, int& recsize, int& recno,
                           FITS::ValueType& dataType, float& scale, float& offset,
                           unsigned char& uCharMagic, short& shortMagic, int& longMagic,
-                          bool& hasBlanks, const String& name, unsigned int whichRep,
+                          bool& hasBlanks, const std::string& name, unsigned int whichRep,
                           unsigned int whichHDU);
 
   // Crack a primary header

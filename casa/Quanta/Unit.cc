@@ -31,6 +31,7 @@
 #include <casacore/casa/OS/malloc.h>
 #include <stdlib.h>
 #include <string.h>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -67,11 +68,11 @@ bool Unit::empty() const { return (uName.empty()); }
 
 const UnitVal &Unit::getValue() const { return uVal; }
 
-const String &Unit::getName() const { return uName; }
+const std::string &Unit::getName() const { return uName; }
 
 void Unit::setValue(const UnitVal &in) { uVal = in; }
 
-void Unit::setName(const String &in) { uName = in; }
+void Unit::setName(const std::string &in) { uName = in; }
 
 // #  --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
 // #  The following functions are designed to replace (in two passes)

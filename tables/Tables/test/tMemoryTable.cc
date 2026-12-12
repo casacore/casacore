@@ -47,6 +47,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the MemoryTable class.
 // </summary>
@@ -63,7 +65,7 @@ void deleteRow(const unsigned int aRow, Table&);
 void deleteRows(const Vector<rownr_t>& aNrRows, Table&);
 
 // delete a Column
-void deleteColumn(const String aColumn, Table&);
+void deleteColumn(const std::string aColumn, Table&);
 
 // delete a column && put it back again
 void deleteAndRestore(Table&);
@@ -242,10 +244,10 @@ void info(const Table& aTable) {
         break;
       case TpString:
         if (cdesc.isArray()) {
-          ArrayColumn<String> ad(aTable, cdesc.name());
+          ArrayColumn<std::string> ad(aTable, cdesc.name());
           cout << ad.getColumn() << endl;
         } else {
-          ScalarColumn<String> ad(aTable, cdesc.name());
+          ScalarColumn<std::string> ad(aTable, cdesc.name());
           cout << ad.getColumn() << endl;
         }
         break;
@@ -366,7 +368,7 @@ void deleteRows(const Vector<rownr_t>& aNrRows, Table& aTable) {
   info(aTable);
 }
 
-void deleteColumn(const String aColumn, Table& aTable) {
+void deleteColumn(const std::string aColumn, Table& aTable) {
   cout << "Try to remove Column:" << aColumn << endl;
 
   aTable.removeColumn(aColumn);
@@ -406,7 +408,7 @@ void deleteAndRestore(Table& aTable) {
 void addColumn(DataType aDataType, Table& aTable) {
   ScalarColumn<bool> ad;
   ScalarColumn<DComplex> ae;
-  ScalarColumn<String> aj;
+  ScalarColumn<std::string> aj;
 
   switch (aDataType) {
     case TpBool:
@@ -450,13 +452,13 @@ void addColumn(DataType aDataType, Table& aTable) {
     case TpString: {
       cout << "Try to add a string Column: Col-10 and fill it. " << endl;
 
-      aTable.addColumn(ScalarColumnDesc<String>("Col-10"));
+      aTable.addColumn(ScalarColumnDesc<std::string>("Col-10"));
 
       if (aTable.tableDesc().isColumn("Col-10")) {
         aj.attach(aTable, "Col-10");
       }
 
-      String aString("String-1");
+      std::string aString("String-1");
 
       // fill new column with data
       for (unsigned int i = 0; i < aTable.nrow(); i++) {
@@ -512,13 +514,13 @@ void addDirectArrays(Table& aTable) {
 }
 
 void addIndStringArray(Table& aTable) {
-  ArrayColumn<String> ai;
+  ArrayColumn<std::string> ai;
 
   cout << "Trying to add an  indirect String Array Column." << endl;
 
-  aTable.addColumn(ArrayColumnDesc<String>("Col-9"));
+  aTable.addColumn(ArrayColumnDesc<std::string>("Col-9"));
 
-  Vector<String> arrs(5);
+  Vector<std::string> arrs(5);
   arrs(0) = "Start-1";
   arrs(1) = "Start-2";
   arrs(2) = "Start-3";
@@ -571,10 +573,10 @@ void addKeys(Table& tab) {
   tab.rwKeywordSet().define("Key1", "abc");
   // Create a subtable.
   TableDesc td("", "1", TableDesc::Scratch);
-  td.addColumn(ScalarColumnDesc<String>("str"));
+  td.addColumn(ScalarColumnDesc<std::string>("str"));
   SetupNewTable aNewTab("tmtest", td, Table::New);
   Table aTable(aNewTab, Table::Memory, 2);
-  ScalarColumn<String> sc(aTable, "str");
+  ScalarColumn<std::string> sc(aTable, "str");
   sc.put(0, "str1");
   sc.put(0, "s1");
   sc.put(1, "sstr2");

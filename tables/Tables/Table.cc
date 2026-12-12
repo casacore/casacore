@@ -50,6 +50,8 @@
 #include <casacore/casa/OS/DirectoryIterator.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 Table::ScratchCallback* Table::scratchCallback_p = nullptr;
@@ -65,23 +67,24 @@ Table::Table() : baseTabPtr_p(nullptr), lastModCounter_p(0) {
   baseTabPtr_p = countedTabPtr_p.get();
 }
 
-Table::Table(const String& name, TableOption option, const TSMOption& tsmOpt)
+Table::Table(const std::string& name, TableOption option, const TSMOption& tsmOpt)
     : baseTabPtr_p(nullptr), lastModCounter_p(0) {
   open(name, "", option, TableLock(), tsmOpt);
 }
 
-Table::Table(const String& name, const TableLock& lockOptions, TableOption option,
+Table::Table(const std::string& name, const TableLock& lockOptions, TableOption option,
              const TSMOption& tsmOpt)
     : baseTabPtr_p(nullptr), lastModCounter_p(0) {
   open(name, "", option, lockOptions, tsmOpt);
 }
 
-Table::Table(const String& name, const String& type, TableOption option, const TSMOption& tsmOpt)
+Table::Table(const std::string& name, const std::string& type, TableOption option,
+             const TSMOption& tsmOpt)
     : baseTabPtr_p(nullptr), lastModCounter_p(0) {
   open(name, type, option, TableLock(), tsmOpt);
 }
 
-Table::Table(const String& name, const String& type, const TableLock& lockOptions,
+Table::Table(const std::string& name, const std::string& type, const TableLock& lockOptions,
              TableOption option, const TSMOption& tsmOpt)
     : baseTabPtr_p(nullptr), lastModCounter_p(0) {
   open(name, type, option, lockOptions, tsmOpt);
@@ -203,21 +206,22 @@ Table::Table(MPI_Comm mpiComm, SetupNewTable& newtab, const TableLock& lockOptio
 
 #endif
 
-Table::Table(const Block<Table>& tables, const Block<String>& subTables, const String& subDirName)
+Table::Table(const Block<Table>& tables, const Block<std::string>& subTables,
+             const std::string& subDirName)
     : baseTabPtr_p(nullptr), lastModCounter_p(0) {
   initBasePtr(new ConcatTable(tables, subTables, subDirName));
 }
 
-Table::Table(const Block<String>& tableNames, const Block<String>& subTables, TableOption option,
-             const TSMOption& tsmOpt, const String& subDirName)
+Table::Table(const Block<std::string>& tableNames, const Block<std::string>& subTables,
+             TableOption option, const TSMOption& tsmOpt, const std::string& subDirName)
     : baseTabPtr_p(nullptr), lastModCounter_p(0) {
   initBasePtr(new ConcatTable(tableNames, subTables, subDirName, option, TableLock(), tsmOpt));
 }
 
-Table::Table(const Block<String>& tableNames, const Block<String>& subTables,
+Table::Table(const Block<std::string>& tableNames, const Block<std::string>& subTables,
              const TableLock& lockOptions, TableOption option, const TSMOption& tsmOpt)
     : baseTabPtr_p(nullptr), lastModCounter_p(0) {
-  initBasePtr(new ConcatTable(tableNames, subTables, String(), option, lockOptions, tsmOpt));
+  initBasePtr(new ConcatTable(tableNames, subTables, std::string(), option, lockOptions, tsmOpt));
 }
 
 Table::Table(BaseTable* btp) : baseTabPtr_p(btp), lastModCounter_p(0) {}
@@ -254,21 +258,21 @@ void Table::initBasePtr(BaseTable* ptr) {
   countedTabPtr_p.reset(baseTabPtr_p);
 }
 
-Block<String> Table::getPartNames(bool recursive) const {
-  Block<String> names;
+Block<std::string> Table::getPartNames(bool recursive) const {
+  Block<std::string> names;
   baseTabPtr_p->getPartNames(names, recursive);
   return names;
 }
 
 void Table::closeSubTables() const { return keywordSet().closeTables(); }
 
-Vector<String> Table::nonWritableFiles(const String& tableName) {
-  String tabName = Path(tableName).absoluteName();
+Vector<std::string> Table::nonWritableFiles(const std::string& tableName) {
+  std::string tabName = Path(tableName).absoluteName();
   if (!isReadable(tabName)) {
     throw(TableError("Table::nonWritableFiles: Table " + tabName + " does not exist"));
   }
   unsigned int n = 0;
-  Vector<String> names;
+  Vector<std::string> names;
   DirectoryIterator iter(tabName);
   while (!iter.pastEnd()) {
     if (!iter.file().isWritable()) {
@@ -286,7 +290,7 @@ Table::EndianFormat Table::endianFormat() const {
 
 bool Table::isNativeDataType(DataType dtype) { return StManColumnBase::isNativeDataType(dtype); }
 
-void Table::copy(const String& newName, TableOption option, bool noRows) const {
+void Table::copy(const std::string& newName, TableOption option, bool noRows) const {
   if (noRows) {
     baseTabPtr_p->deepCopy(newName, Record(), StorageOption(), option, false, AipsrcEndian, noRows);
   } else {
@@ -294,13 +298,13 @@ void Table::copy(const String& newName, TableOption option, bool noRows) const {
   }
 }
 
-void Table::deepCopy(const String& newName, TableOption option, bool valueCopy,
+void Table::deepCopy(const std::string& newName, TableOption option, bool valueCopy,
                      EndianFormat endianFormat, bool noRows) const {
   baseTabPtr_p->deepCopy(newName, Record(), StorageOption(), option, valueCopy, endianFormat,
                          noRows);
 }
 
-Table Table::copyToMemoryTable(const String& newName, bool noRows) const {
+Table Table::copyToMemoryTable(const std::string& newName, bool noRows) const {
   Table newtab = TableCopy::makeEmptyMemoryTable(newName, *this, noRows);
   if (!noRows) {
     TableCopy::copyRows(newtab, *this);
@@ -311,7 +315,7 @@ Table Table::copyToMemoryTable(const String& newName, bool noRows) const {
 }
 
 // # Open the table file and read it in if necessary.
-void Table::open(const String& name, const String& type, int tableOption,
+void Table::open(const std::string& name, const std::string& type, int tableOption,
                  const TableLock& lockOptions, const TSMOption& tsmOpt) {
   // # Option Delete is effectively the same as Old followed by a
   // # markForDelete.
@@ -321,7 +325,7 @@ void Table::open(const String& name, const String& type, int tableOption,
     deleteOpt = true;
   }
   // Make name absolute in case a chdir is done in e.g. Python.
-  String absName = Path(name).absoluteName();
+  std::string absName = Path(name).absoluteName();
   // # Look if the table is already in the cache.
   // # If so, link to it.
   BaseTable* btp = lookCache(absName, tableOption, lockOptions);
@@ -337,14 +341,14 @@ void Table::open(const String& name, const String& type, int tableOption,
       throw TableNoDir(absName);
     }
     // # Check if the table.dat file exists.
-    String desc = Table::fileName(absName);
+    std::string desc = Table::fileName(absName);
     File file(desc);
     if (!file.exists()) {
       throw TableNoDatFile(desc);
     }
     // # Read the file type and verify that it is a table
     AipsIO ios(desc);
-    String t = ios.getNextType();
+    std::string t = ios.getNextType();
     if (t != "Table") {
       throw TableInvType(absName, "Table", t);
     }
@@ -363,7 +367,7 @@ void Table::open(const String& name, const String& type, int tableOption,
 
 // NOTE: When changing this function because of new Table versions, also change
 // TableUtil::getLayout !!!!!
-std::shared_ptr<BaseTable> Table::makeBaseTable(const String& name, const String& type,
+std::shared_ptr<BaseTable> Table::makeBaseTable(const std::string& name, const std::string& type,
                                                 int tableOption, const TableLock& lockOptions,
                                                 const TSMOption& tsmOpt, bool addToCache,
                                                 unsigned int locknr) {
@@ -375,7 +379,7 @@ std::shared_ptr<BaseTable> Table::makeBaseTable(const String& name, const String
   // # Open the file.
   AipsIO ios(Table::fileName(name), fopt);
   // # Determine the kind of table by reading the type.
-  String tp;
+  std::string tp;
   unsigned int version = ios.getstart("Table");
   if (version > 3) {
     throw TableError("Table version " + std::to_string(version) +
@@ -405,7 +409,8 @@ std::shared_ptr<BaseTable> Table::makeBaseTable(const String& name, const String
   return baseTabPtr;
 }
 
-BaseTable* Table::lookCache(const String& name, int tableOption, const TableLock& lockOptions) {
+BaseTable* Table::lookCache(const std::string& name, int tableOption,
+                            const TableLock& lockOptions) {
   return PlainTable::tableCache().lookCache(name, tableOption, lockOptions);
 }
 
@@ -415,7 +420,7 @@ void Table::throwIfNull() const {
   }
 }
 
-bool Table::isOpened(const String& tableName) {
+bool Table::isOpened(const std::string& tableName) {
   return (PlainTable::tableCache()(Path(tableName).absoluteName()) != nullptr);
 }
 
@@ -443,7 +448,7 @@ unsigned int Table::nAutoLocks() { return PlainTable::tableCache().nAutoLocks();
 
 void Table::relinquishAutoLocks(bool all) { PlainTable::tableCache().relinquishAutoLocks(all); }
 
-Vector<String> Table::getLockedTables(FileLocker::LockType lockType, int lockOption) {
+Vector<std::string> Table::getLockedTables(FileLocker::LockType lockType, int lockOption) {
   return PlainTable::tableCache().getLockedTables(lockType, lockOption);
 }
 
@@ -455,11 +460,11 @@ TableRecord& Table::rwKeywordSet() {
   return baseTabPtr_p->rwKeywordSet();
 }
 
-bool Table::canRemoveColumn(const String& columnName) const {
-  return baseTabPtr_p->canRemoveColumn(Vector<String>(1, columnName));
+bool Table::canRemoveColumn(const std::string& columnName) const {
+  return baseTabPtr_p->canRemoveColumn(Vector<std::string>(1, columnName));
 }
-void Table::removeColumn(const String& columnName) {
-  baseTabPtr_p->removeColumn(Vector<String>(1, columnName));
+void Table::removeColumn(const std::string& columnName) {
+  baseTabPtr_p->removeColumn(Vector<std::string>(1, columnName));
 }
 
 RowNumbers Table::rowNumbers() const { return baseTabPtr_p->rowNumbers(); }
@@ -567,46 +572,48 @@ bool Table::fastRowNumbers(const Vector<rownr_t>& v1, const Vector<rownr_t>& v2,
 
 // # Sort on a single column.
 // # This is converted to a sort on a vector of column names.
-Table Table::sort(const String& name, int order, int option) const {
+Table Table::sort(const std::string& name, int order, int option) const {
   // # Turn the name argument into a block.
-  return sort(Block<String>(1, name), order, option);
+  return sort(Block<std::string>(1, name), order, option);
 }
 
 // # Sort on multiple columns, where a global order is given.
 // # This is converted to a sort with mixed orders.
-Table Table::sort(const Block<String>& names, int order, int option) const {
+Table Table::sort(const Block<std::string>& names, int order, int option) const {
   // # Expand the order argument into a block.
   return sort(names, Block<int>(names.nelements(), order), option);
 }
 
 // # Sort on multiple columns and orders.
-Table Table::sort(const Block<String>& names, const Block<int>& orders, int option) const {
+Table Table::sort(const Block<std::string>& names, const Block<int>& orders, int option) const {
   // # Insert a block with null compare objects.
   return sort(names, Block<std::shared_ptr<BaseCompare>>(names.nelements()), orders, option);
 }
 
 // # Sort on multiple columns and orders with given functions.
-Table Table::sort(const Block<String>& names, const Block<std::shared_ptr<BaseCompare>>& cmpObjs,
-                  const Block<int>& orders, int option) const {
+Table Table::sort(const Block<std::string>& names,
+                  const Block<std::shared_ptr<BaseCompare>>& cmpObjs, const Block<int>& orders,
+                  int option) const {
   return Table(baseTabPtr_p->sort(names, cmpObjs, orders, option));
 }
 
 // # Create an expression node to handle a keyword.
 // # The code to handle this is in TableExprNode, because there the
 // # differentation between data types is being made.
-TableExprNode Table::key(const String& keywordName) const {
-  Vector<String> names(1);
+TableExprNode Table::key(const std::string& keywordName) const {
+  Vector<std::string> names(1);
   names(0) = keywordName;
   return TableExprNode::newKeyConst(keywordSet(), names);
 }
-TableExprNode Table::key(const Vector<String>& fieldNames) const {
+TableExprNode Table::key(const Vector<std::string>& fieldNames) const {
   return TableExprNode::newKeyConst(keywordSet(), fieldNames);
 }
-TableExprNode Table::col(const String& columnName) const {
-  Vector<String> fieldNames;
+TableExprNode Table::col(const std::string& columnName) const {
+  Vector<std::string> fieldNames;
   return TableExprNode::newColumnNode(TableExprInfo(*this), columnName, fieldNames);
 }
-TableExprNode Table::col(const String& columnName, const Vector<String>& fieldNames) const {
+TableExprNode Table::col(const std::string& columnName,
+                         const Vector<std::string>& fieldNames) const {
   return TableExprNode::newColumnNode(TableExprInfo(*this), columnName, fieldNames);
 }
 
@@ -630,7 +637,7 @@ Table Table::operator()(const RowNumbers& rownrs) const {
 Table Table::operator()(const Block<bool>& mask) const { return Table(baseTabPtr_p->select(mask)); }
 
 // # Select columns.
-Table Table::project(const Block<String>& names) const {
+Table Table::project(const Block<std::string>& names) const {
   return Table(baseTabPtr_p->project(names));
 }
 
@@ -650,8 +657,8 @@ Table Table::operator^(const Table& that) const {
 Table Table::operator!() const { return Table(baseTabPtr_p->tabNot()); }
 
 // # Test if table exists and is readable.
-bool Table::isReadable(const String& tableName, bool throwIf) {
-  String tabName = Path(tableName).absoluteName();
+bool Table::isReadable(const std::string& tableName, bool throwIf) {
+  std::string tabName = Path(tableName).absoluteName();
   // First see if it is in the table cache. By doing so a new table
   // does not need to exist on disk yet.
   if (PlainTable::tableCache()(tabName)) {
@@ -672,7 +679,7 @@ bool Table::isReadable(const String& tableName, bool throwIf) {
     return false;
   }
   // # Test if the table.dat file exists.
-  String datFile = Table::fileName(tabName);
+  std::string datFile = Table::fileName(tabName);
   File file(datFile);
   if (!file.exists()) {
     if (throwIf) {
@@ -700,8 +707,8 @@ bool Table::isReadable(const String& tableName, bool throwIf) {
   return valid;
 }
 // # Test if table exists and is writable.
-bool Table::isWritable(const String& tableName, bool throwIf) {
-  String tabName = Path(tableName).absoluteName();
+bool Table::isWritable(const std::string& tableName, bool throwIf) {
+  std::string tabName = Path(tableName).absoluteName();
   if (!isReadable(tabName, throwIf)) {
     return false;
   }
@@ -718,7 +725,7 @@ TableDesc Table::actualTableDesc() const { return baseTabPtr_p->actualTableDesc(
 Record Table::dataManagerInfo() const { return baseTabPtr_p->dataManagerInfo(); }
 
 // # Make the table file name.
-String Table::fileName(const String& tableName) { return tableName + "/table.dat"; }
+std::string Table::fileName(const std::string& tableName) { return tableName + "/table.dat"; }
 
 // # Write a table to AipsIO (for TypedKeywords<Table>).
 AipsIO& operator<<(AipsIO& ios, const Table& tab) {
@@ -738,7 +745,7 @@ AipsIO& operator>>(AipsIO& ios, Table& tab) {
 }
 
 void Table::getTableKeyword(AipsIO& ios, bool openWritable) {
-  String name;
+  std::string name;
   ios >> name;
   TableOption opt = Table::Old;
   if (openWritable && Table::isWritable(name)) {
@@ -794,7 +801,7 @@ void Table::showKeywordSets(ostream& ios, bool showTabKey, bool showColKey, int 
     }
   }
   if (showColKey) {
-    Vector<String> colNames(tableDesc().columnNames());
+    Vector<std::string> colNames(tableDesc().columnNames());
     for (unsigned int i = 0; i < colNames.size(); ++i) {
       TableRecord keys(TableColumn(*this, colNames[i]).keywordSet());
       if (keys.size() > 0) {
@@ -811,25 +818,26 @@ void Table::showKeywordSets(ostream& ios, bool showTabKey, bool showColKey, int 
 }
 
 // Deprecated functions; now in TableUtil.h.
-Table Table::openTable(const String& tableName, TableOption tabOpt, const TSMOption& tsmOpt) {
+Table Table::openTable(const std::string& tableName, TableOption tabOpt, const TSMOption& tsmOpt) {
   return TableUtil::openTable(tableName, tabOpt, tsmOpt);
 }
-Table Table::openTable(const String& tableName, const TableLock& lockOptions, TableOption tabOpt,
-                       const TSMOption& tsmOpt) {
+Table Table::openTable(const std::string& tableName, const TableLock& lockOptions,
+                       TableOption tabOpt, const TSMOption& tsmOpt) {
   return TableUtil::openTable(tableName, lockOptions, tabOpt, tsmOpt);
 }
-bool Table::canDeleteTable(const String& tableName, bool checkSubTables) {
+bool Table::canDeleteTable(const std::string& tableName, bool checkSubTables) {
   return TableUtil::canDeleteTable(tableName, checkSubTables);
 }
-bool Table::canDeleteTable(String& message, const String& tableName, bool checkSubTables) {
+bool Table::canDeleteTable(std::string& message, const std::string& tableName,
+                           bool checkSubTables) {
   return TableUtil::canDeleteTable(message, tableName, checkSubTables);
 }
-void Table::deleteTable(const String& tableName, bool checkSubTables) {
+void Table::deleteTable(const std::string& tableName, bool checkSubTables) {
   TableUtil::deleteTable(tableName, checkSubTables);
 }
-rownr_t Table::getLayout(TableDesc& desc, const String& tableName) {
+rownr_t Table::getLayout(TableDesc& desc, const std::string& tableName) {
   return TableUtil::getLayout(desc, tableName);
 }
-TableInfo Table::tableInfo(const String& tableName) { return TableUtil::tableInfo(tableName); }
+TableInfo Table::tableInfo(const std::string& tableName) { return TableUtil::tableInfo(tableName); }
 
 }  // namespace casacore

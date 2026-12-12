@@ -68,6 +68,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // A demo of how to write variable ref MDirection column (i.e each row has a different
 // ref)
 // Filler writers should make use of it if FIELD and POINTING subtable etc if necessary
@@ -98,7 +100,7 @@ int main() {
       Table tab("dVarRefMdirCol_tmp.tab");
       MDirection::ScalarColumn tmpCol(tab, "PHASE_CENTER");
       for (unsigned int k = 0; k < 4; ++k) {
-        String Ref = tmpCol(k).getRefString();
+        std::string Ref = tmpCol(k).getRefString();
         MVAngle mvRA = tmpCol(k).getAngle().getValue()(0);
         MVAngle mvDEC = tmpCol(k).getAngle().getValue()(1);
         cout << "Row " << k << " Ref " << Ref << ": " << mvRA(0.0).string(MVAngle::TIME, 8) << ", "

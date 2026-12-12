@@ -26,6 +26,8 @@
 #include <casacore/casa/IO/RawIO.h>
 #include <casacore/casa/IO/ByteIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 RawIO::RawIO(const std::shared_ptr<ByteIO>& byteIO) : TypeIO(byteIO) {}
@@ -97,7 +99,9 @@ size_t RawIO::write(size_t nvalues, const Complex* value) { return TypeIO::write
 
 size_t RawIO::write(size_t nvalues, const DComplex* value) { return TypeIO::write(nvalues, value); }
 
-size_t RawIO::write(size_t nvalues, const String* value) { return TypeIO::write(nvalues, value); }
+size_t RawIO::write(size_t nvalues, const std::string* value) {
+  return TypeIO::write(nvalues, value);
+}
 
 size_t RawIO::read(size_t nvalues, bool* value) { return TypeIO::read(nvalues, value); }
 
@@ -155,6 +159,6 @@ size_t RawIO::read(size_t nvalues, Complex* value) { return TypeIO::read(nvalues
 
 size_t RawIO::read(size_t nvalues, DComplex* value) { return TypeIO::read(nvalues, value); }
 
-size_t RawIO::read(size_t nvalues, String* value) { return TypeIO::read(nvalues, value); }
+size_t RawIO::read(size_t nvalues, std::string* value) { return TypeIO::read(nvalues, value); }
 
 }  // namespace casacore

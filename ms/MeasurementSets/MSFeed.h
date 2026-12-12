@@ -30,6 +30,8 @@
 #include <casacore/ms/MeasurementSets/MSTable.h>
 #include <casacore/ms/MeasurementSets/MSFeedEnums.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -85,8 +87,8 @@ class MSFeed : public MSFeedEnums, public MSTable<MSFeedEnums> {
   //   <li> AipsError
   // </thrown>
   // <group name=tableLikeConstructors>
-  MSFeed(const String &tableName, TableOption = Table::Old);
-  MSFeed(const String &tableName, const String &tableDescName, TableOption = Table::Old);
+  MSFeed(const std::string &tableName, TableOption = Table::Old);
+  MSFeed(const std::string &tableName, const std::string &tableDescName, TableOption = Table::Old);
   MSFeed(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSFeed(const Table &table);
   MSFeed(const MSFeed &other);
@@ -110,7 +112,8 @@ class MSFeed : public MSFeedEnums, public MSTable<MSFeedEnums> {
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSFeed referenceCopy(const String &newTableName, const Block<String> &writableColumns) const;
+  MSFeed referenceCopy(const std::string &newTableName,
+                       const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

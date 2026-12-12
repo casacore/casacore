@@ -40,7 +40,8 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/Quanta/Unit.h>
 #include <casacore/casa/Utilities/DataType.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -60,7 +61,7 @@ void FITSImage::crackHeader(CoordinateSystem& cSys, IPosition& shape, ImageInfo&
   }
 
   // Get header as Vector of strings
-  Vector<String> header = fitsImage.kwlist_str(true);
+  Vector<std::string> header = fitsImage.kwlist_str(true);
 
   // Get Coordinate System.  Return un-used FITS cards in a Record for further use.
 
@@ -165,7 +166,7 @@ void FITSImage::crackHeader(CoordinateSystem& cSys, IPosition& shape, ImageInfo&
   // Get rid of anything else we don't want to end up in MiscInfo
   // that will have passed through the FITS parsing process
 
-  Vector<String> ignore(9);
+  Vector<std::string> ignore(9);
   ignore(0) = "^datamax$";
   ignore(1) = "^datamin$";
   ignore(2) = "^origin$";
@@ -183,8 +184,8 @@ void FITSImage::crackHeader(CoordinateSystem& cSys, IPosition& shape, ImageInfo&
 
   // Get and store history.
 
-  Vector<String> lines;
-  String groupType;
+  Vector<std::string> lines;
+  std::string groupType;
   ConstFitsKeywordList kw = fitsImage.kwlist();
   kw.first();
 
@@ -219,7 +220,7 @@ void FITSImage::crackExtHeader(CoordinateSystem& cSys, IPosition& shape, ImageIn
 
   // Get header as Vector of strings
 
-  Vector<String> header = fitsImage.kwlist_str(true);
+  Vector<std::string> header = fitsImage.kwlist_str(true);
 
   // Get Coordinate System.  Return un-used FITS cards in a Record for further use.
 
@@ -323,7 +324,7 @@ void FITSImage::crackExtHeader(CoordinateSystem& cSys, IPosition& shape, ImageIn
   // Get rid of anything else we don't want to end up in MiscInfo
   // that will have passed through the FITS parsing process
 
-  Vector<String> ignore(12);
+  Vector<std::string> ignore(12);
   ignore(0) = "^datamax$";
   ignore(1) = "^datamin$";
   ignore(2) = "^origin$";
@@ -344,8 +345,8 @@ void FITSImage::crackExtHeader(CoordinateSystem& cSys, IPosition& shape, ImageIn
 
   // Get and store history.
 
-  Vector<String> lines;
-  String groupType;
+  Vector<std::string> lines;
+  std::string groupType;
   ConstFitsKeywordList kw = fitsImage.kwlist();
   kw.first();
 

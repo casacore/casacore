@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/BasicSL/Complex.h>
+
+#include <string>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -37,7 +39,6 @@ class Lattice;
 template <class T>
 class MaskedLattice;
 class LatticeExprNode;
-class String;
 class IPosition;
 
 // <summary>  </summary>
@@ -100,10 +101,10 @@ class LattStatsSpecialize {
   static Complex getNodeScalarValue(const LatticeExprNode& node, Complex);
 
   template <class T>
-  static bool setIncludeExclude(String& errorMessage, Vector<T>& range, bool& noInclude,
+  static bool setIncludeExclude(std::string& errorMessage, Vector<T>& range, bool& noInclude,
                                 bool& noExclude, const Vector<T>& include,
                                 const Vector<T>& exclude);
-  static bool setIncludeExclude(String& errorMessage, Vector<Complex>& range, bool& noInclude,
+  static bool setIncludeExclude(std::string& errorMessage, Vector<Complex>& range, bool& noInclude,
                                 bool& noExclude, const Vector<Complex>& include,
                                 const Vector<Complex>& exclude);
   //

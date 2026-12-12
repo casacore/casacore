@@ -39,9 +39,10 @@
 #include <casacore/lattices/Lattices/MaskedLattice.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/BasicMath/Math.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/OS/Timer.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -162,7 +163,7 @@ bool LattStatsSpecialize::hasSomePoints(DComplex npts) {
   return (real(npts) > 0.5 || imag(npts) > 0.5);
 }
 
-bool LattStatsSpecialize::setIncludeExclude(String& errorMessage, Vector<Complex>& range,
+bool LattStatsSpecialize::setIncludeExclude(std::string& errorMessage, Vector<Complex>& range,
                                             bool& noInclude, bool& noExclude,
                                             const Vector<Complex>& include,
                                             const Vector<Complex>& exclude)

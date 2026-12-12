@@ -25,8 +25,9 @@
 
 #include <casacore/casa/IO/TypeIO.h>
 #include <casacore/casa/OS/Conversion.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/BasicSL/Complex.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -97,7 +98,7 @@ size_t TypeIO::write(size_t nvalues, const DComplex* value) {
   return n;
 }
 
-size_t TypeIO::write(size_t nvalues, const String* value) {
+size_t TypeIO::write(size_t nvalues, const std::string* value) {
   size_t n = 0;
   for (size_t i = 0; i < nvalues; i++) {
     unsigned int len = value[i].length();
@@ -146,7 +147,7 @@ size_t TypeIO::read(size_t nvalues, DComplex* value) {
   return n;
 }
 
-size_t TypeIO::read(size_t nvalues, String* str) {
+size_t TypeIO::read(size_t nvalues, std::string* str) {
   size_t n = 0;
   for (size_t i = 0; i < nvalues; i++) {
     unsigned int len;

@@ -32,7 +32,8 @@
 #include <casacore/ms/MeasurementSets/MSSpectralWindow.h>
 #include <casacore/ms/MeasurementSets/MSSpWindowColumns.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -90,7 +91,7 @@ class MSSpWindowIndex {
   Vector<int> matchFreqGrp(const Vector<int>& freqGrps);
 
   // Look up SPECTRAL_WINDOW_ID's for a given frequency group name
-  Vector<int> matchFreqGrpName(const String& freqGrpName);
+  Vector<int> matchFreqGrpName(const std::string& freqGrpName);
 
   // Look up SPECTRAL_WINDOW_ID's for a given frequency axis sampling
   Vector<int> matchFreq(const Vector<MFrequency>& chanFreq, const Vector<MVFrequency>& chanWidth,

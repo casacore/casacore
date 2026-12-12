@@ -30,6 +30,7 @@
 #include <casacore/casa/Inputs/Input.h>
 
 #include <iostream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -60,15 +61,15 @@ int main(int argc, char* argv[]) {
     inputs.readArguments(argc, argv);
 
     // Get and check the input specification.
-    String in(inputs.getString("in"));
-    String out(inputs.getString("out"));
-    String hdrfile(inputs.getString("headerfile"));
+    std::string in(inputs.getString("in"));
+    std::string out(inputs.getString("out"));
+    std::string hdrfile(inputs.getString("headerfile"));
     bool autohdr(inputs.getBool("autoheader"));
-    String autoshp(inputs.getString("autoshape"));
-    String colnm(inputs.getString("columnnames"));
-    String dtype(inputs.getString("datatypes"));
-    String sep(inputs.getString("sep"));
-    String comm(inputs.getString("commentmarker"));
+    std::string autoshp(inputs.getString("autoshape"));
+    std::string colnm(inputs.getString("columnnames"));
+    std::string dtype(inputs.getString("datatypes"));
+    std::string sep(inputs.getString("sep"));
+    std::string comm(inputs.getString("commentmarker"));
     int first(inputs.getInt("firstline"));
     int last(inputs.getInt("lastline"));
     if (in.empty()) {
@@ -81,8 +82,8 @@ int main(int argc, char* argv[]) {
       throw AipsError(" separator must be a single character");
     }
     // Split column names and datatypes.
-    Vector<String> cols(stringToVector(colnm));
-    Vector<String> typs(stringToVector(dtype));
+    Vector<std::string> cols(stringToVector(colnm));
+    Vector<std::string> typs(stringToVector(dtype));
     // Get the auto-shape (if given).
     Vector<int> vec;
     std::istringstream is(autoshp);

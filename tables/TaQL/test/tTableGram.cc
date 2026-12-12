@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/TableParse.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/TableColumn.h>
@@ -38,6 +39,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for table commands from user interface
 // </summary>
@@ -48,7 +51,7 @@
 // It ask for commands until a "q" is given.
 // When columns are selected, it will show their contents.
 
-void testUnit(const String& comm, double expResult, const String& expUnit) {
+void testUnit(const std::string& comm, double expResult, const std::string& expUnit) {
   TaQLResult result = tableCommand(comm);
   AlwaysAssert(!result.isTable(), AipsError);
   TableExprNode node = result.node();
@@ -58,7 +61,7 @@ void testUnit(const String& comm, double expResult, const String& expUnit) {
     cout << " found    " << node.getDouble(0) << ' ' << node.unit().getName() << endl;
   }
 }
-void testUnit(const String& comm, bool expResult) {
+void testUnit(const std::string& comm, bool expResult) {
   TaQLResult result = tableCommand(comm);
   AlwaysAssert(!result.isTable(), AipsError);
   TableExprNode node = result.node();
@@ -108,13 +111,13 @@ void checkUnits() {
   testUnit("calc 172800m / 86400", 2., "m");
 }
 
-void seltab(const String&);
+void seltab(const std::string&);
 void docomm();
 
 int main(int argc, const char* argv[]) {
   try {
     if (argc > 1) {
-      if (String(argv[1]) == "0") {
+      if (std::string(argv[1]) == "0") {
         // Check the unit handling in TaQL.
         checkUnits();
       } else {
@@ -138,7 +141,7 @@ void docomm() {
   while (true) {
     cout << "Table command (q=quit): ";
     cin.getline(comm, 1024);
-    String str(comm);
+    std::string str(comm);
     if (str == "q") break;
     try {
       seltab(str);
@@ -150,7 +153,7 @@ void docomm() {
 
 // Show the required columns.
 // First test if they exist and contain scalars or arrays.
-void showtab(const Table& tab, const Vector<String>& colnam) {
+void showtab(const Table& tab, const Vector<std::string>& colnam) {
   unsigned int nrcol = 0;
   Block<TableColumn*> tableColumns(colnam.nelements());
   for (unsigned int i = 0; i < colnam.nelements(); i++) {
@@ -293,7 +296,7 @@ void showExpr(const TableExprNode& expr) {
           break;
         }
         case TpString: {
-          MArray<String> arr;
+          MArray<std::string> arr;
           expr.get(i, arr);
           cout << arr.array();
           break;
@@ -307,14 +310,14 @@ void showExpr(const TableExprNode& expr) {
 }
 
 // Sort and select data.
-void seltab(const String& str) {
+void seltab(const std::string& str) {
   // If no command is given, assume it is CALC.
-  String::size_type spos = str.find_first_not_of(' ');
+  std::string::size_type spos = str.find_first_not_of(' ');
   bool addCalc = false;
-  String s;
-  if (spos != String::npos) {
-    String::size_type epos = str.find(' ', spos);
-    if (epos == String::npos) {
+  std::string s;
+  if (spos != std::string::npos) {
+    std::string::size_type epos = str.find(' ', spos);
+    if (epos == std::string::npos) {
       addCalc = true;
     } else {
       s = str.substr(spos, epos - spos);
@@ -325,7 +328,7 @@ void seltab(const String& str) {
                   s == "using" || s == "usingstyle" || s == "time" || s == "show" || s == "help");
     }
   }
-  String strc(str);
+  std::string strc(str);
   if (addCalc) {
     strc = "CALC " + str;
   }
@@ -333,11 +336,11 @@ void seltab(const String& str) {
   // Parse and execute the command.
   TaQLResult result;
   Table* tabp = nullptr;
-  Vector<String> vecstr;
-  String cmd;
+  Vector<std::string> vecstr;
+  std::string cmd;
   // A semicolon can be used to specify a possible table after it (for $1).
-  String::size_type semipos = strc.find(';');
-  if (semipos == String::npos) {
+  std::string::size_type semipos = strc.find(';');
+  if (semipos == std::string::npos) {
     result = tableCommand(strc, vecstr, cmd);
   } else {
     Table tab(strc.substr(semipos + 1));

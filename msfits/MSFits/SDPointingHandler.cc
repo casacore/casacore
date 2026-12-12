@@ -34,13 +34,15 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/measures/Measures/Stokes.h>
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/measures/Measures/MeasRef.h>
 #include <casacore/measures/Measures/MeasFrame.h>
 #include <casacore/measures/Measures/MeasConvert.h>
 #include <casacore/casa/Arrays/ArrayLogical.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -107,7 +109,7 @@ void SDPointingHandler::fill(const Record &, int antennaId, double time,
                              const MeasFrame &frame) {
   // don't bother unless there is something there
   if (msPointing_p) {
-    String name = "";
+    std::string name = "";
     if (objectField_p.isAttached()) name = *objectField_p;
     bool newRow = rownr_p < 0;
     newRow = newRow || name != name_p;

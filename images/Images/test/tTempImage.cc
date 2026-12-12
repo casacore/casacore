@@ -45,6 +45,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // Write and check the image.
 void doIt(TempImage<int>& scratch) {
   IPosition shape(3, 1);
@@ -141,7 +143,7 @@ void streamImage(ImageInterface<int>& img) {
   os.putstart("Image", 1);
   {
     Record rec;
-    String msg;
+    std::string msg;
     AlwaysAssertExit(img.toRecord(msg, rec));
     os << rec;
   }
@@ -157,7 +159,7 @@ void streamImage(ImageInterface<int>& img) {
   AlwaysAssertExit(os.getstart("Image") == 0);
   {
     Record rec;
-    String msg;
+    std::string msg;
     os >> rec;
     AlwaysAssertExit(scratch.fromRecord(msg, rec));
   }

@@ -25,12 +25,14 @@
 
 // # Includes
 #include <casacore/tables/TaQL/TaQLNodeDer.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/TaQLNodeVisitor.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/tables/Tables/TableError.h>
 #include <iomanip>
 #include <sstream>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -58,7 +60,7 @@ TaQLConstNodeRep::TaQLConstNodeRep(double value)
       itsIsTableName(false),
       itsRValue(value),
       itsCValue(value, 0.) {}
-TaQLConstNodeRep::TaQLConstNodeRep(double value, const String& unit)
+TaQLConstNodeRep::TaQLConstNodeRep(double value, const std::string& unit)
     : TaQLNodeRep(TaQLNode_Const),
       itsType(CTReal),
       itsIsTableName(false),
@@ -67,7 +69,7 @@ TaQLConstNodeRep::TaQLConstNodeRep(double value, const String& unit)
       itsUnit(unit) {}
 TaQLConstNodeRep::TaQLConstNodeRep(DComplex value)
     : TaQLNodeRep(TaQLNode_Const), itsType(CTComplex), itsIsTableName(false), itsCValue(value) {}
-TaQLConstNodeRep::TaQLConstNodeRep(const String& value, bool isTableName)
+TaQLConstNodeRep::TaQLConstNodeRep(const std::string& value, bool isTableName)
     : TaQLNodeRep(TaQLNode_Const),
       itsType(CTString),
       itsIsTableName(isTableName),
@@ -79,7 +81,7 @@ TaQLConstNodeRep::TaQLConstNodeRep(const MVTime& value)
       itsRValue(value),
       itsCValue(value, 0.),
       itsTValue(value) {}
-TaQLConstNodeRep::TaQLConstNodeRep(int64_t value, const String& subTableName)
+TaQLConstNodeRep::TaQLConstNodeRep(int64_t value, const std::string& subTableName)
     : TaQLNodeRep(TaQLNode_Const),
       itsType(CTInt),
       itsIsTableName(true),
@@ -87,7 +89,7 @@ TaQLConstNodeRep::TaQLConstNodeRep(int64_t value, const String& subTableName)
       itsRValue(value),
       itsCValue(value, 0.),
       itsSValue(subTableName) {}
-const String& TaQLConstNodeRep::getString() const {
+const std::string& TaQLConstNodeRep::getString() const {
   AlwaysAssert(itsType == CTString, AipsError);
   return itsSValue;
 }
@@ -170,7 +172,7 @@ void TaQLConstNodeRep::save(AipsIO& aio) const {
 TaQLNode TaQLConstNodeRep::restore(AipsIO& aio) {
   char type;
   bool isTableName;
-  String unit;
+  std::string unit;
   aio >> type >> isTableName >> unit;
   switch (type) {
     case CTBool: {
@@ -182,7 +184,7 @@ TaQLNode TaQLConstNodeRep::restore(AipsIO& aio) {
       int64_t value;
       aio >> value;
       if (isTableName) {
-        String name;
+        std::string name;
         aio >> name;
         return new TaQLConstNodeRep(value, name);
       } else {
@@ -200,7 +202,7 @@ TaQLNode TaQLConstNodeRep::restore(AipsIO& aio) {
       return new TaQLConstNodeRep(value);
     }
     case CTString: {
-      String value;
+      std::string value;
       aio >> value;
       return new TaQLConstNodeRep(value, isTableName);
     }
@@ -213,7 +215,7 @@ TaQLNode TaQLConstNodeRep::restore(AipsIO& aio) {
   return nullptr;
 }
 
-TaQLRegexNodeRep::TaQLRegexNodeRep(const String& regex)
+TaQLRegexNodeRep::TaQLRegexNodeRep(const std::string& regex)
     : TaQLNodeRep(TaQLNode_Regex),
       itsCaseInsensitive(false),
       itsNegate(false),
@@ -254,7 +256,7 @@ TaQLRegexNodeRep::TaQLRegexNodeRep(const String& regex)
     ToLowerCaseInPlace(itsValue);
   }
 }
-TaQLRegexNodeRep::TaQLRegexNodeRep(const String& value, bool caseInsensitive, bool negate,
+TaQLRegexNodeRep::TaQLRegexNodeRep(const std::string& value, bool caseInsensitive, bool negate,
                                    bool ignoreBlanks, int maxDistance)
     : TaQLNodeRep(TaQLNode_Regex),
       itsValue(value),
@@ -285,7 +287,7 @@ void TaQLRegexNodeRep::save(AipsIO& aio) const {
   aio << itsValue << itsCaseInsensitive << itsNegate << itsIgnoreBlanks << itsMaxDistance;
 }
 TaQLNode TaQLRegexNodeRep::restore(AipsIO& aio) {
-  String value;
+  std::string value;
   bool caseInsensitive, negate, ignoreBlanks;
   int maxDistance;
   aio >> value >> caseInsensitive >> negate >> ignoreBlanks >> maxDistance;
@@ -447,7 +449,8 @@ TaQLNode TaQLBinaryNodeRep::restore(AipsIO& aio) {
 
 TaQLMultiNodeRep::TaQLMultiNodeRep(bool isSetOrArray)
     : TaQLNodeRep(TaQLNode_Multi), itsIsSetOrArray(isSetOrArray), itsSep(","), itsIncr(1) {}
-TaQLMultiNodeRep::TaQLMultiNodeRep(const String& prefix, const String& postfix, bool isSetOrArray)
+TaQLMultiNodeRep::TaQLMultiNodeRep(const std::string& prefix, const std::string& postfix,
+                                   bool isSetOrArray)
     : TaQLNodeRep(TaQLNode_Multi),
       itsIsSetOrArray(isSetOrArray),
       itsPrefix(prefix),
@@ -477,7 +480,7 @@ void TaQLMultiNodeRep::save(AipsIO& aio) const {
 TaQLMultiNode TaQLMultiNodeRep::restore(AipsIO& aio) {
   unsigned int size, incr;
   bool isSetOrArray;
-  String prefix, postfix, sep, sep2;
+  std::string prefix, postfix, sep, sep2;
   aio >> isSetOrArray >> prefix >> postfix >> sep >> sep2 >> incr;
   aio >> size;
   std::unique_ptr<TaQLMultiNodeRep> node(new TaQLMultiNodeRep(prefix, postfix, isSetOrArray));
@@ -489,9 +492,9 @@ TaQLMultiNode TaQLMultiNodeRep::restore(AipsIO& aio) {
   return node.release();
 }
 
-TaQLFuncNodeRep::TaQLFuncNodeRep(const String& name)
+TaQLFuncNodeRep::TaQLFuncNodeRep(const std::string& name)
     : TaQLNodeRep(TaQLNode_Func), itsName(name), itsArgs(false) {}
-TaQLFuncNodeRep::TaQLFuncNodeRep(const String& name, const TaQLMultiNode& args)
+TaQLFuncNodeRep::TaQLFuncNodeRep(const std::string& name, const TaQLMultiNode& args)
     : TaQLNodeRep(TaQLNode_Func), itsName(name), itsArgs(args) {}
 TaQLNodeResult TaQLFuncNodeRep::visit(TaQLNodeVisitor& visitor) const {
   return visitor.visitFuncNode(*this);
@@ -506,7 +509,7 @@ void TaQLFuncNodeRep::save(AipsIO& aio) const {
   itsArgs.saveNode(aio);
 }
 TaQLNode TaQLFuncNodeRep::restore(AipsIO& aio) {
-  String name;
+  std::string name;
   aio >> name;
   return new TaQLFuncNodeRep(name, TaQLNode::restoreMultiNode(aio));
 }
@@ -633,7 +636,7 @@ TaQLNode TaQLJoinNodeRep::restore(AipsIO& aio) {
   return new TaQLJoinNodeRep(tables, condition);
 }
 
-TaQLKeyColNodeRep::TaQLKeyColNodeRep(const String& name, const String& nameMask)
+TaQLKeyColNodeRep::TaQLKeyColNodeRep(const std::string& name, const std::string& nameMask)
     : TaQLNodeRep(TaQLNode_KeyCol), itsName(name), itsNameMask(nameMask) {}
 TaQLNodeResult TaQLKeyColNodeRep::visit(TaQLNodeVisitor& visitor) const {
   return visitor.visitKeyColNode(*this);
@@ -647,12 +650,12 @@ void TaQLKeyColNodeRep::show(std::ostream& os) const {
 }
 void TaQLKeyColNodeRep::save(AipsIO& aio) const { aio << itsName << itsNameMask; }
 TaQLNode TaQLKeyColNodeRep::restore(AipsIO& aio) {
-  String name, nameMask;
+  std::string name, nameMask;
   aio >> name >> nameMask;
   return new TaQLKeyColNodeRep(name, nameMask);
 }
 
-TaQLTableNodeRep::TaQLTableNodeRep(const TaQLNode& table, const String& alias)
+TaQLTableNodeRep::TaQLTableNodeRep(const TaQLNode& table, const std::string& alias)
     : TaQLNodeRep(TaQLNode_Table), itsTable(table), itsAlias(alias) {}
 TaQLNodeResult TaQLTableNodeRep::visit(TaQLNodeVisitor& visitor) const {
   return visitor.visitTableNode(*this);
@@ -668,13 +671,13 @@ void TaQLTableNodeRep::save(AipsIO& aio) const {
   itsTable.saveNode(aio);
 }
 TaQLNode TaQLTableNodeRep::restore(AipsIO& aio) {
-  String alias;
+  std::string alias;
   aio >> alias;
   return new TaQLTableNodeRep(TaQLNode::restoreNode(aio), alias);
 }
 
-TaQLColNodeRep::TaQLColNodeRep(const TaQLNode& expr, const String& name, const String& nameMask,
-                               const String& dtype)
+TaQLColNodeRep::TaQLColNodeRep(const TaQLNode& expr, const std::string& name,
+                               const std::string& nameMask, const std::string& dtype)
     : TaQLNodeRep(TaQLNode_Col),
       itsExpr(expr),
       itsName(name),
@@ -702,7 +705,7 @@ void TaQLColNodeRep::save(AipsIO& aio) const {
   itsExpr.saveNode(aio);
 }
 TaQLNode TaQLColNodeRep::restore(AipsIO& aio) {
-  String name, nameMask, dtype;
+  std::string name, nameMask, dtype;
   aio >> name >> nameMask >> dtype;
   return new TaQLColNodeRep(TaQLNode::restoreNode(aio), name, nameMask, dtype);
 }
@@ -837,7 +840,7 @@ TaQLNode TaQLLimitOffNodeRep::restore(AipsIO& aio) {
   return new TaQLLimitOffNodeRep(limit, offset);
 }
 
-TaQLGivingNodeRep::TaQLGivingNodeRep(const String& name, const TaQLMultiNode& type)
+TaQLGivingNodeRep::TaQLGivingNodeRep(const std::string& name, const TaQLMultiNode& type)
     : TaQLNodeRep(TaQLNode_Giving), itsName(name), itsType(type) {}
 TaQLGivingNodeRep::TaQLGivingNodeRep(const TaQLMultiNode& exprlist)
     : TaQLNodeRep(TaQLNode_Giving), itsExprList(exprlist) {}
@@ -867,23 +870,23 @@ TaQLNode TaQLGivingNodeRep::restore(AipsIO& aio) {
   if (node.isValid()) {
     return new TaQLGivingNodeRep(node);
   }
-  String name;
+  std::string name;
   aio >> name;
   TaQLMultiNode type = TaQLNode::restoreMultiNode(aio);
   return new TaQLGivingNodeRep(name, type);
 }
 
-TaQLUpdExprNodeRep::TaQLUpdExprNodeRep(const String& name, const String& nameMask,
+TaQLUpdExprNodeRep::TaQLUpdExprNodeRep(const std::string& name, const std::string& nameMask,
                                        const TaQLNode& expr)
     : TaQLNodeRep(TaQLNode_UpdExpr), itsName(name), itsNameMask(nameMask), itsExpr(expr) {}
-TaQLUpdExprNodeRep::TaQLUpdExprNodeRep(const String& name, const String& nameMask,
+TaQLUpdExprNodeRep::TaQLUpdExprNodeRep(const std::string& name, const std::string& nameMask,
                                        const TaQLMultiNode& indices, const TaQLNode& expr)
     : TaQLNodeRep(TaQLNode_UpdExpr),
       itsName(name),
       itsNameMask(nameMask),
       itsIndices1(indices),
       itsExpr(expr) {}
-TaQLUpdExprNodeRep::TaQLUpdExprNodeRep(const String& name, const String& nameMask,
+TaQLUpdExprNodeRep::TaQLUpdExprNodeRep(const std::string& name, const std::string& nameMask,
                                        const TaQLMultiNode& indices1, const TaQLMultiNode& indices2,
                                        const TaQLNode& expr)
     : TaQLNodeRep(TaQLNode_UpdExpr),
@@ -913,7 +916,7 @@ void TaQLUpdExprNodeRep::save(AipsIO& aio) const {
   itsExpr.saveNode(aio);
 }
 TaQLNode TaQLUpdExprNodeRep::restore(AipsIO& aio) {
-  String name, nameMask;
+  std::string name, nameMask;
   aio >> name >> nameMask;
   TaQLMultiNode indices1 = TaQLNode::restoreMultiNode(aio);
   TaQLMultiNode indices2 = TaQLNode::restoreMultiNode(aio);
@@ -1352,8 +1355,8 @@ TaQLNode TaQLCreTabNodeRep::restore(AipsIO& aio) {
   return node.release();
 }
 
-TaQLColSpecNodeRep::TaQLColSpecNodeRep(const String& name, const String& likeCol,
-                                       const String& dtype, const TaQLMultiNode& spec)
+TaQLColSpecNodeRep::TaQLColSpecNodeRep(const std::string& name, const std::string& likeCol,
+                                       const std::string& dtype, const TaQLMultiNode& spec)
     : TaQLNodeRep(TaQLNode_ColSpec),
       itsName(name),
       itsLikeCol(likeCol),
@@ -1380,25 +1383,25 @@ void TaQLColSpecNodeRep::save(AipsIO& aio) const {
   itsSpec.saveNode(aio);
 }
 TaQLNode TaQLColSpecNodeRep::restore(AipsIO& aio) {
-  String name, likeCol, dtype;
+  std::string name, likeCol, dtype;
   aio >> name >> likeCol >> dtype;
   TaQLMultiNode spec = TaQLNode::restoreMultiNode(aio);
   return new TaQLColSpecNodeRep(name, likeCol, dtype, spec);
 }
 
-TaQLRecFldNodeRep::TaQLRecFldNodeRep(const String& name, const TaQLNode& values,
-                                     const String& dtype)
+TaQLRecFldNodeRep::TaQLRecFldNodeRep(const std::string& name, const TaQLNode& values,
+                                     const std::string& dtype)
     : TaQLNodeRep(TaQLNode_RecFld),
       itsName(name),
       itsDtype(checkDataType(dtype)),
       itsValues(values) {}
-TaQLRecFldNodeRep::TaQLRecFldNodeRep(const String& name, const TaQLRecFldNodeRep& node)
+TaQLRecFldNodeRep::TaQLRecFldNodeRep(const std::string& name, const TaQLRecFldNodeRep& node)
     : TaQLNodeRep(TaQLNode_RecFld),
       itsName(name),
       itsDtype(node.itsDtype),
       itsValues(node.itsValues) {}
-TaQLRecFldNodeRep::TaQLRecFldNodeRep(const String& name, const String& fromName,
-                                     const String& dtype)
+TaQLRecFldNodeRep::TaQLRecFldNodeRep(const std::string& name, const std::string& fromName,
+                                     const std::string& dtype)
     : TaQLNodeRep(TaQLNode_RecFld),
       itsName(name),
       itsFromName(fromName),
@@ -1431,7 +1434,7 @@ void TaQLRecFldNodeRep::save(AipsIO& aio) const {
   itsValues.saveNode(aio);
 }
 TaQLNode TaQLRecFldNodeRep::restore(AipsIO& aio) {
-  String name, fromName, dtype;
+  std::string name, fromName, dtype;
   aio >> name >> fromName >> dtype;
   TaQLNode values = TaQLNode::restoreNode(aio);
   if (fromName.empty()) {
@@ -1441,7 +1444,7 @@ TaQLNode TaQLRecFldNodeRep::restore(AipsIO& aio) {
   }
 }
 
-TaQLUnitNodeRep::TaQLUnitNodeRep(const String& unit, const TaQLNode& child)
+TaQLUnitNodeRep::TaQLUnitNodeRep(const std::string& unit, const TaQLNode& child)
     : TaQLNodeRep(TaQLNode_Unit), itsUnit(unit), itsChild(child) {}
 TaQLNodeResult TaQLUnitNodeRep::visit(TaQLNodeVisitor& visitor) const {
   return visitor.visitUnitNode(*this);
@@ -1456,7 +1459,7 @@ void TaQLUnitNodeRep::save(AipsIO& aio) const {
   itsChild.saveNode(aio);
 }
 TaQLNode TaQLUnitNodeRep::restore(AipsIO& aio) {
-  String unit;
+  std::string unit;
   aio >> unit;
   TaQLNode node = TaQLNode::restoreNode(aio);
   return new TaQLUnitNodeRep(unit, node);
@@ -1578,7 +1581,7 @@ TaQLNode TaQLAddRowNodeRep::restore(AipsIO& aio) {
   return new TaQLAddRowNodeRep(nrow);
 }
 
-TaQLConcTabNodeRep::TaQLConcTabNodeRep(const String& tableName, const TaQLMultiNode& tables,
+TaQLConcTabNodeRep::TaQLConcTabNodeRep(const std::string& tableName, const TaQLMultiNode& tables,
                                        const TaQLMultiNode& subtableNames)
     : TaQLQueryNodeRep(TaQLNode_ConcTab),
       itsTableName(tableName),
@@ -1605,7 +1608,7 @@ void TaQLConcTabNodeRep::save(AipsIO& aio) const {
   itsSubTables.saveNode(aio);
 }
 TaQLNode TaQLConcTabNodeRep::restore(AipsIO& aio) {
-  String tableName;
+  std::string tableName;
   aio >> tableName;
   TaQLMultiNode tables = TaQLNode::restoreMultiNode(aio);
   TaQLMultiNode subtables = TaQLNode::restoreMultiNode(aio);

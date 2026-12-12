@@ -31,8 +31,9 @@
 #include <casacore/casa/IO/FileLocker.h>
 #include <casacore/casa/OS/Time.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <sys/types.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -188,7 +189,7 @@ class LockFile {
   // way showLock() can find out if if table is permanently locked.
   // <br> The <src>noLocking</src> argument is used to indicate that
   // no locking is needed. It means that acquiring a lock always succeeds.
-  explicit LockFile(const String& fileName, double inspectInterval = 0, bool create = false,
+  explicit LockFile(const std::string& fileName, double inspectInterval = 0, bool create = false,
                     bool addToRequestList = true, bool mustExist = true, unsigned int seqnr = 0,
                     bool permLocking = false, bool noLocking = false);
 
@@ -249,10 +250,10 @@ class LockFile {
   int lastError() const;
 
   // Get the message belonging to the last error.
-  String lastMessage() const;
+  std::string lastMessage() const;
 
   // Get the name of the lock file.
-  const String& name() const;
+  const std::string& name() const;
 
   // Get the block of request id's.
   const Block<int>& reqIds() const;
@@ -273,7 +274,7 @@ class LockFile {
   // <br>If locked, it also tells if it is permanently locked.
   // <br>An exception is thrown if the file does not exist or cannot
   // be opened.
-  static unsigned int showLock(unsigned int& pid, bool& permLocked, const String& fileName);
+  static unsigned int showLock(unsigned int& pid, bool& permLocked, const std::string& fileName);
 
  private:
   // The copy constructor cannot be used (its semantics are too difficult).
@@ -311,11 +312,11 @@ class LockFile {
   FileLocker itsLocker;
   FileLocker itsUseLocker;
   std::shared_ptr<FiledesIO> itsFileIO;
-  bool itsWritable;    // # lock file is writable?
-  bool itsAddToList;   // # Should acquire add to request list?
-  double itsInterval;  // # interval between inspections
-  Time itsLastTime;    // # time of last inspection
-  String itsName;      // # Name of lock file
+  bool itsWritable;     // # lock file is writable?
+  bool itsAddToList;    // # Should acquire add to request list?
+  double itsInterval;   // # interval between inspections
+  Time itsLastTime;     // # time of last inspection
+  std::string itsName;  // # Name of lock file
   unsigned int itsPid;
   unsigned int itsHostId;
   Block<int> itsReqId;  // # Id's of processes requesting lock
@@ -341,8 +342,8 @@ inline bool LockFile::hasLock(FileLocker::LockType type) const {
   return (itsFileIO == nullptr ? true : itsLocker.hasLock(type));
 }
 inline int LockFile::lastError() const { return itsLocker.lastError(); }
-inline String LockFile::lastMessage() const { return itsLocker.lastMessage(); }
-inline const String& LockFile::name() const { return itsName; }
+inline std::string LockFile::lastMessage() const { return itsLocker.lastMessage(); }
+inline const std::string& LockFile::name() const { return itsName; }
 inline const Block<int>& LockFile::reqIds() const { return itsReqId; }
 
 }  // namespace casacore

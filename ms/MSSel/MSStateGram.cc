@@ -40,6 +40,8 @@
 #include <casacore/tables/TaQL/TableParse.h>  // routines used by bison actions
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
 // # Bison defines WHERE, which is also defined in LogOrigin.h (which
@@ -73,7 +75,7 @@ static int posMSStateGram = 0;
 
 // # Parse the command.
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-int msStateGramParseCommand(const MeasurementSet* ms, const String& command) {
+int msStateGramParseCommand(const MeasurementSet* ms, const std::string& command) {
   try {
     int ret;
     MSStateGramrestart(MSStateGramin);
@@ -87,14 +89,14 @@ int msStateGramParseCommand(const MeasurementSet* ms, const String& command) {
     ret = MSStateGramparse();  // parse command string
     return ret;
   } catch (MSSelectionStateError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msStateGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
   }
 }
 
-int msStateGramParseCommand(const MeasurementSet* ms, const String& command,
+int msStateGramParseCommand(const MeasurementSet* ms, const std::string& command,
                             Vector<int>& selectedIDs)
 
 {
@@ -112,7 +114,7 @@ int msStateGramParseCommand(const MeasurementSet* ms, const String& command,
     selectedIDs = parser.selectedIDs();
     return ret;
   } catch (MSSelectionStateError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msStateGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
@@ -139,7 +141,7 @@ int msStateGramInput(char* buf, int max_size) {
 
 void MSStateGramerror(const char*) {
   throw(MSSelectionStateParseError("State Expression: Parse error at or near '" +
-                                   String(MSStateGramtext) + "'"));
+                                   std::string(MSStateGramtext) + "'"));
 }
 
 }  // namespace casacore

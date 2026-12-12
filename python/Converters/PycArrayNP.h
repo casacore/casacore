@@ -33,6 +33,8 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <numpy/arrayobject.h>
 
+#include <string>
+
 namespace casacore {
 namespace python {
 namespace numpy {

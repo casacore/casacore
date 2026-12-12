@@ -31,6 +31,8 @@
 #include <casacore/images/Regions/WCCompound.h>
 #include <casacore/casa/Arrays/IPosition.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -101,16 +103,16 @@ class WCExtension : public WCCompound {
   virtual WCRegion* cloneRegion() const;
 
   // Get the class name (to store in the record).
-  static String className();
+  static std::string className();
 
   // Get the region type.  Returns className()
-  virtual String type() const;
+  virtual std::string type() const;
 
   // Convert the (derived) object to a record.
-  virtual TableRecord toRecord(const String& tableName) const;
+  virtual TableRecord toRecord(const std::string& tableName) const;
 
   // Convert correct object from a record.
-  static WCExtension* fromRecord(const TableRecord&, const String& tableName);
+  static WCExtension* fromRecord(const TableRecord&, const std::string& tableName);
 
  protected:
   // WCExtension can extend a region if WCBox can do so.

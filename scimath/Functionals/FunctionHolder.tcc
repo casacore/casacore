@@ -52,6 +52,8 @@
 #include <casacore/scimath/Mathematics/AutoDiffMath.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -104,7 +106,7 @@ bool FunctionHolder<T>::isEmpty() const {
 }
 
 template <class T>
-const Vector<String> &FunctionHolder<T>::names() const {
+const Vector<std::string> &FunctionHolder<T>::names() const {
   init();
   return nam_p;
 }
@@ -138,20 +140,20 @@ typename FunctionHolder<T>::Types FunctionHolder<T>::type() const {
 
 template <class T>
 void FunctionHolder<T>::init() const {
-  static FuncStat fnc[N_Types] = {{String("gaussian1d"), GAUSSIAN1D, false},
-                                  {String("gaussian2d"), GAUSSIAN2D, false},
-                                  {String("gaussian3d"), GAUSSIAN3D, false},
-                                  {String("gaussianNd"), GAUSSIANND, true},
-                                  {String("hyperplane"), HYPERPLANE, true},
-                                  {String("polynomial"), POLYNOMIAL, true},
-                                  {String("evenpolynomial"), EVENPOLYNOMIAL, true},
-                                  {String("oddpolynomial"), ODDPOLYNOMIAL, true},
-                                  {String("sinusoid1d"), SINUSOID1D, false},
-                                  {String("chebyshev"), CHEBYSHEV, true},
-                                  {String("butterworth"), BUTTERWORTH, true},
-                                  {String("combine"), COMBINE, false},
-                                  {String("compound"), COMPOUND, false},
-                                  {String("compiled"), COMPILED, false}};
+  static FuncStat fnc[N_Types] = {{std::string("gaussian1d"), GAUSSIAN1D, false},
+                                  {std::string("gaussian2d"), GAUSSIAN2D, false},
+                                  {std::string("gaussian3d"), GAUSSIAN3D, false},
+                                  {std::string("gaussianNd"), GAUSSIANND, true},
+                                  {std::string("hyperplane"), HYPERPLANE, true},
+                                  {std::string("polynomial"), POLYNOMIAL, true},
+                                  {std::string("evenpolynomial"), EVENPOLYNOMIAL, true},
+                                  {std::string("oddpolynomial"), ODDPOLYNOMIAL, true},
+                                  {std::string("sinusoid1d"), SINUSOID1D, false},
+                                  {std::string("chebyshev"), CHEBYSHEV, true},
+                                  {std::string("butterworth"), BUTTERWORTH, true},
+                                  {std::string("combine"), COMBINE, false},
+                                  {std::string("compound"), COMPOUND, false},
+                                  {std::string("compiled"), COMPILED, false}};
   if (!isFilled) {
     isFilled = true;
     for (unsigned int i = 0; i < N_Types; ++i) {
@@ -164,7 +166,7 @@ void FunctionHolder<T>::init() const {
 }
 
 template <class T>
-bool FunctionHolder<T>::fromRecord(String &error, const RecordInterface &in) {
+bool FunctionHolder<T>::fromRecord(std::string &error, const RecordInterface &in) {
   hold_p.reset();
   Function<T> *fn(nullptr);
   if (!getRecord(error, fn, in)) {
@@ -178,11 +180,10 @@ bool FunctionHolder<T>::fromRecord(String &error, const RecordInterface &in) {
 
 template <class T>
 template <class U>
-bool FunctionHolder<T>::getRecord(String &error, Function<U> *&fn, const RecordInterface &in) {
+bool FunctionHolder<T>::getRecord(std::string &error, Function<U> *&fn, const RecordInterface &in) {
   try {
     if (!getType(error, fn, in)) return false;
-    if ((nf_p == COMBINE || nf_p == COMPOUND) && in.isDefined(String("nfunc")) &&
-        in.isDefined(String("funcs")) &&
+    if ((nf_p == COMBINE || nf_p == COMPOUND) && in.isDefined("nfunc") && in.isDefined("funcs") &&
         in.type(in.idToNumber(RecordFieldId("funcs"))) == TpRecord) {
       int nfunc;
       in.get(RecordFieldId("nfunc"), nfunc);
@@ -205,12 +206,12 @@ bool FunctionHolder<T>::getRecord(String &error, Function<U> *&fn, const RecordI
         fnc = nullptr;
       }
     }
-    if (in.isDefined(String("params"))) {
+    if (in.isDefined("params")) {
       Vector<T> params;
       in.get(RecordFieldId("params"), params);
       setParameters(fn, params);
     }
-    if (in.isDefined(String("masks"))) {
+    if (in.isDefined("masks")) {
       Vector<bool> masks;
       in.get(RecordFieldId("masks"), masks);
       for (unsigned int i = 0; i < fn->nparameters(); ++i) fn->mask(i) = masks[i];
@@ -219,15 +220,15 @@ bool FunctionHolder<T>::getRecord(String &error, Function<U> *&fn, const RecordI
   } catch (const AipsError &x) {
     error = x.what();
   }
-  error = String(
-      "Illegal Function record in "
-      "FunctionHolder<T>::fromRecord\n" +
-      error);
+  error =
+      ("Illegal Function record in "
+       "FunctionHolder<T>::fromRecord\n" +
+       error);
   return false;
 }
 
 template <class T>
-bool FunctionHolder<T>::fromString(String &error, const String &in) {
+bool FunctionHolder<T>::fromString(std::string &error, const std::string &in) {
   order_p = -1;
   text_p = "";
   int nf;
@@ -245,7 +246,7 @@ bool FunctionHolder<T>::fromString(String &error, const String &in) {
 }
 
 template <class T>
-bool FunctionHolder<T>::toRecord(String &error, RecordInterface &out) const {
+bool FunctionHolder<T>::toRecord(std::string &error, RecordInterface &out) const {
   if (hold_p && putType(error, out)) {
     out.define(RecordFieldId("ndim"), static_cast<int>(hold_p->ndim()));
     out.define(RecordFieldId("npar"), static_cast<int>(hold_p->nparameters()));
@@ -283,18 +284,18 @@ bool FunctionHolder<T>::toRecord(String &error, RecordInterface &out) const {
     }
     return true;
   }
-  error += String("No Function specified in FunctionHolder::toRecord\n");
+  error += "No Function specified in FunctionHolder::toRecord\n";
   return false;
 }
 
 template <class T>
-const String &FunctionHolder<T>::ident() const {
-  static String myid = "fnc";
+const std::string &FunctionHolder<T>::ident() const {
+  static std::string myid = "fnc";
   return myid;
 }
 
 template <class T>
-bool FunctionHolder<T>::putType(String &error, RecordInterface &out) const {
+bool FunctionHolder<T>::putType(std::string &error, RecordInterface &out) const {
   order_p = -1;
   text_p = "";
   if (dynamic_cast<const Gaussian1D<T> *>(hold_p.get())) {
@@ -333,7 +334,7 @@ bool FunctionHolder<T>::putType(String &error, RecordInterface &out) const {
     nf_p = COMPILED;
     text_p = dynamic_cast<const CompiledFunction<T> *>(hold_p.get())->getText();
   } else {
-    error += String("Unknown functional in FunctionHolder::putType()\n");
+    error += "Unknown functional in FunctionHolder::putType()\n";
     return false;
   }
   out.define(RecordFieldId("type"), nf_p);
@@ -344,21 +345,20 @@ bool FunctionHolder<T>::putType(String &error, RecordInterface &out) const {
 
 template <class T>
 template <class U>
-bool FunctionHolder<T>::getType(String &error, Function<U> *&fn, const RecordInterface &in) {
+bool FunctionHolder<T>::getType(std::string &error, Function<U> *&fn, const RecordInterface &in) {
   in.get(RecordFieldId("order"), order_p);
-  if (in.isDefined(String("progtext")) &&
-      in.type(in.idToNumber(RecordFieldId("progtext"))) == TpString) {
+  if (in.isDefined("progtext") && in.type(in.idToNumber(RecordFieldId("progtext"))) == TpString) {
     in.get(RecordFieldId("progtext"), text_p);
   }
 
   // mode can hold function-specific configuration data
-  if (in.isDefined(String("mode")) && in.type(in.idToNumber(RecordFieldId("mode"))) == TpRecord) {
+  if (in.isDefined("mode") && in.type(in.idToNumber(RecordFieldId("mode"))) == TpRecord) {
     mode_p.reset(new Record(in.asRecord(RecordFieldId("mode"))));
   }
 
   int nf;
   if (in.type(in.idToNumber(RecordFieldId("type"))) == TpString) {
-    String tp;
+    std::string tp;
     in.get(RecordFieldId("type"), tp);
     init();
     nf = MUString::minimaxNC(tp, nam_p);
@@ -371,7 +371,7 @@ bool FunctionHolder<T>::getType(String &error, Function<U> *&fn, const RecordInt
 
 template <class T>
 template <class U>
-bool FunctionHolder<T>::getType(String &error, Function<U> *&fn) {
+bool FunctionHolder<T>::getType(std::string &error, Function<U> *&fn) {
   if (nf_p < 0 || nf_p >= N_Types) {
     error += "Unknown type in FunctionHolder::getType()\n";
     return false;
@@ -453,7 +453,7 @@ bool FunctionHolder<T>::getType(String &error, Function<U> *&fn) {
     case COMPILED:
       fn = (new CompiledFunction<U>);
       if (!dynamic_cast<CompiledFunction<U> *>(fn)->setFunction(text_p)) {
-        error += String("Illegal compiled expression:\n") +
+        error += "Illegal compiled expression:\n" +
                  dynamic_cast<CompiledFunction<U> *>(fn)->errorMessage() + "\n";
         return false;
       }

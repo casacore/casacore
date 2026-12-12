@@ -39,7 +39,8 @@
 #include <casacore/casa/Quanta/QLogical.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -64,37 +65,37 @@ WCPolygon::WCPolygon(const Quantum<Vector<double>>& x, const Quantum<Vector<doub
 {
   AlwaysAssert(itsCSys.nPixelAxes() >= 2, AipsError);
   AlwaysAssert(itsCSys.nWorldAxes() >= 2, AipsError);
-  String msg;
+  std::string msg;
   //
   Vector<double> xV = itsX.getValue();
   Vector<double> yV = itsY.getValue();
   if (xV.nelements() != yV.nelements()) {
-    msg = String("WCPolygon - the X and Y vectors must be the same length");
+    msg = "WCPolygon - the X and Y vectors must be the same length";
     throw(AipsError(msg));
   }
   if (xV.nelements() < 3) {
-    msg = String("WCPolygon - you must give at least 3 vertices");
+    msg = "WCPolygon - you must give at least 3 vertices";
     throw(AipsError(msg));
   }
   if (itsPixelAxes.nelements() != 2) {
-    msg = String("WCPolygon - you must give 2 pixel axes");
+    msg = "WCPolygon - you must give 2 pixel axes";
     throw(AipsError(msg));
   }
   if (itsPixelAxes(0) > int(itsCSys.nPixelAxes() - 1) ||
       itsPixelAxes(1) > int(itsCSys.nPixelAxes() - 1)) {
-    msg = String("WCPolygon - the specified pixel axes are greater than") +
-          String("the number of pixel axes in the CoordinateSystem");
+    msg = std::string("WCPolygon - the specified pixel axes are greater than") +
+          "the number of pixel axes in the CoordinateSystem";
     throw(AipsError(msg));
   }
   if (itsPixelAxes(0) == itsPixelAxes(1)) {
-    msg = String("WCPolygon - you have specified the same pixel axis twice !");
+    msg = "WCPolygon - you have specified the same pixel axis twice !";
     throw(AipsError(msg));
   }
 
   // Check axes/units
 
   unitInit();
-  Vector<String> units(2);
+  Vector<std::string> units(2);
   units[0] = itsX.getUnit();
   units[1] = itsY.getUnit();
 
@@ -115,20 +116,20 @@ WCPolygon::WCPolygon(const LCPolygon& polyLC, const IPosition& pixelAxes,
     : itsPixelAxes(pixelAxes), itsCSys(cSys), itsAbsRel(RegionType::Abs), itsNull(false) {
   AlwaysAssert(itsCSys.nPixelAxes() >= 2, AipsError);
   AlwaysAssert(itsCSys.nWorldAxes() >= 2, AipsError);
-  String msg;
+  std::string msg;
   //
   if (itsPixelAxes.nelements() != 2) {
-    msg = String("WCPolygon - you must give 2 pixel axes");
+    msg = "WCPolygon - you must give 2 pixel axes";
     throw(AipsError(msg));
   }
   if (itsPixelAxes(0) > int(itsCSys.nPixelAxes() - 1) ||
       itsPixelAxes(1) > int(itsCSys.nPixelAxes() - 1)) {
-    msg = String("WCPolygon - the specified pixel axes are greater than") +
-          String("the number of pixel axes in the CoordinateSystem");
+    msg = std::string("WCPolygon - the specified pixel axes are greater than") +
+          "the number of pixel axes in the CoordinateSystem";
     throw(AipsError(msg));
   }
   if (itsPixelAxes(0) == itsPixelAxes(1)) {
-    msg = String("WCPolygon - you have specified the same pixel axis twice !");
+    msg = "WCPolygon - you have specified the same pixel axis twice !";
     throw(AipsError(msg));
   }
   Vector<int> worldAxes(2);
@@ -150,8 +151,8 @@ WCPolygon::WCPolygon(const LCPolygon& polyLC, const IPosition& pixelAxes,
 
   Vector<double> world(itsCSys.nWorldAxes());
   Vector<double> pixel(itsCSys.referencePixel().copy());
-  String xUnits = itsCSys.worldAxisUnits()(worldAxes(0));
-  String yUnits = itsCSys.worldAxisUnits()(worldAxes(1));
+  std::string xUnits = itsCSys.worldAxisUnits()(worldAxes(0));
+  std::string yUnits = itsCSys.worldAxisUnits()(worldAxes(1));
 
   // Convert to world
 
@@ -269,7 +270,7 @@ WCRegion* WCPolygon::cloneRegion() const { return new WCPolygon(*this); }
 
 bool WCPolygon::canExtend() const { return false; }
 
-TableRecord WCPolygon::toRecord(const String&) const {
+TableRecord WCPolygon::toRecord(const std::string&) const {
   // Create record
 
   unitInit();
@@ -289,7 +290,7 @@ TableRecord WCPolygon::toRecord(const String&) const {
 
   {
     Vector<double> tmp(itsX.getValue());
-    String units = itsX.getUnit();
+    std::string units = itsX.getUnit();
     if (units == "pix" && itsAbsRel == RegionType::Abs) {
       for (unsigned int i = 0; i < tmp.nelements(); i++) tmp(i) += 1.0;
     }
@@ -298,7 +299,7 @@ TableRecord WCPolygon::toRecord(const String&) const {
     //
     QuantumHolder h(tmpQ);
     TableRecord rec2;
-    String error;
+    std::string error;
     if (!h.toRecord(error, rec2)) {
       throw(AipsError("WCPolygon::toRecord - could not save X Quantum vector because " + error));
     }
@@ -306,7 +307,7 @@ TableRecord WCPolygon::toRecord(const String&) const {
   }
   {
     Vector<double> tmp(itsY.getValue());
-    String units = itsY.getUnit();
+    std::string units = itsY.getUnit();
     if (units == "pix" && itsAbsRel == RegionType::Abs) {
       for (unsigned int i = 0; i < tmp.nelements(); i++) tmp(i) += 1.0;
     }
@@ -315,7 +316,7 @@ TableRecord WCPolygon::toRecord(const String&) const {
     //
     QuantumHolder h(tmpQ);
     TableRecord rec2;
-    String error;
+    std::string error;
     if (!h.toRecord(error, rec2)) {
       throw(AipsError("WCPolygon::toRecord - could not save Y Quantum vector because " + error));
     }
@@ -330,7 +331,7 @@ TableRecord WCPolygon::toRecord(const String&) const {
   return rec;
 }
 
-WCPolygon* WCPolygon::fromRecord(const TableRecord& rec, const String&) {
+WCPolygon* WCPolygon::fromRecord(const TableRecord& rec, const std::string&) {
   // Get CoordinateSystem
 
   unitInit();
@@ -348,7 +349,7 @@ WCPolygon* WCPolygon::fromRecord(const TableRecord& rec, const String&) {
 
   Quantum<Vector<double>> xQ;
   Quantum<Vector<double>> yQ;
-  String error, units;
+  std::string error, units;
   //
   {
     QuantumHolder h;
@@ -412,9 +413,9 @@ LCRegion* WCPolygon::doToLCRegion(const CoordinateSystem& cSys, const IPosition&
   int yWorldAxis = cSys.pixelAxisToWorldAxis(yPixelAxis);
 
   //
-  String xUnits = itsX.getUnit();
-  String yUnits = itsY.getUnit();
-  Vector<String> units = cSys.worldAxisUnits();
+  std::string xUnits = itsX.getUnit();
+  std::string yUnits = itsY.getUnit();
+  Vector<std::string> units = cSys.worldAxisUnits();
   //
   bool xIsWorld = true;
   bool yIsWorld = true;
@@ -483,8 +484,8 @@ LCRegion* WCPolygon::doToLCRegion(const CoordinateSystem& cSys, const IPosition&
   return new LCPolygon(yLC, xLC, outShape);
 }
 
-String WCPolygon::className() { return "WCPolygon"; }
+std::string WCPolygon::className() { return "WCPolygon"; }
 
-String WCPolygon::type() const { return className(); }
+std::string WCPolygon::type() const { return className(); }
 
 }  // namespace casacore

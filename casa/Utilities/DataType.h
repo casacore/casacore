@@ -32,12 +32,13 @@
 #include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/iosfwd.h>
+
+#include <string>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class Table;
 template <class T>
 class Quantum;
-class String;
 class Record;
 
 // <summary> Data types (primarily) in the table system </summary>
@@ -208,6 +209,7 @@ DEFINE_WHATTYPE(double, TpDouble)
 DEFINE_WHATTYPE(Complex, TpComplex)
 DEFINE_WHATTYPE(DComplex, TpDComplex)
 DEFINE_WHATTYPE(String, TpString)
+DEFINE_WHATTYPE(std::string, TpString)
 DEFINE_WHATTYPE(Table, TpTable)
 DEFINE_WHATTYPE(Array<bool>, TpArrayBool)
 DEFINE_WHATTYPE(Array<char>, TpArrayChar)
@@ -222,6 +224,7 @@ DEFINE_WHATTYPE(Array<double>, TpArrayDouble)
 DEFINE_WHATTYPE(Array<Complex>, TpArrayComplex)
 DEFINE_WHATTYPE(Array<DComplex>, TpArrayDComplex)
 DEFINE_WHATTYPE(Array<String>, TpArrayString)
+DEFINE_WHATTYPE(Array<std::string>, TpArrayString)
 DEFINE_WHATTYPE(Record, TpRecord)
 DEFINE_WHATTYPE(Quantum<double>, TpQuantity)
 DEFINE_WHATTYPE(Array<Quantum<double>>, TpArrayQuantity)

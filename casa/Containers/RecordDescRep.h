@@ -33,6 +33,7 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/iosfwd.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -99,29 +100,29 @@ class RecordDescRep {
   // Add scalar or array field. If of array type, the shape is set to [-1],
   // which indicates a variable sized array. Returns the number of fields in
   // the description.
-  unsigned int addField(const String& fieldName, DataType scalarOrArrayType);
+  unsigned int addField(const std::string& fieldName, DataType scalarOrArrayType);
 
   // Add an array field of the indicated type. The DataType is promoted
   // from a scalar type to an array type if necessary, e.g.,
   // <src>TpInt ->TpArrayInt</src>.  Returns the number of fields in
   // the description.
-  unsigned int addArray(const String& fieldName, DataType scalarOrArrayType,
+  unsigned int addArray(const std::string& fieldName, DataType scalarOrArrayType,
                         const IPosition& shape);
 
   // Add a Record field to the description. This allows hierarchical
   // descriptions to be developed. Returns the number of fields in the
   // description.
-  unsigned int addRecord(const String& fieldName, const RecordDesc& subDesc);
+  unsigned int addRecord(const std::string& fieldName, const RecordDesc& subDesc);
 
   // Add a Table field to the description. The Table description has the
   // given name. Returns the number of fields in the description.
-  unsigned int addTable(const String& fieldName, const String& tableDescName);
+  unsigned int addTable(const std::string& fieldName, const std::string& tableDescName);
 
   // Get the comment for this field.
-  const String& comment(int whichField) const;
+  const std::string& comment(int whichField) const;
 
   // Set the comment for this field.
-  void setComment(int whichField, const String& comment);
+  void setComment(int whichField, const std::string& comment);
 
   // Set the shape for this field.
   // An exception will be thrown if the field is no array.
@@ -140,11 +141,11 @@ class RecordDescRep {
   virtual unsigned int removeField(int whichField);
 
   // Rename the given field.
-  virtual void renameField(const String& newName, int whichField);
+  virtual void renameField(const std::string& newName, int whichField);
 
   // Returns the index of the field named fieldName. Returns -1 if fieldName
   // does not exist.
-  int fieldNumber(const String& fieldName) const;
+  int fieldNumber(const std::string& fieldName) const;
 
   // Number of fields in the description.
   unsigned int nfields() const;
@@ -154,16 +155,16 @@ class RecordDescRep {
   DataType type(int whichField) const;
 
   // What is the name of the given field.
-  const String& name(int whichField) const;
+  const std::string& name(int whichField) const;
 
   // Create a name for a field defined by index as *i (similar to glish).
   // It takes care that the resulting name is unique by adding a suffix _j
   // when needed.
-  String makeName(int whichField) const;
+  std::string makeName(int whichField) const;
 
   // Make the given name unique by adding a suffix _j when needed.
   // j is the minimal number needed to make it unique.
-  String uniqueName(const String& name) const;
+  std::string uniqueName(const std::string& name) const;
 
   // Returns true if whichField is an array.
   bool isArray(int whichField) const;
@@ -183,7 +184,7 @@ class RecordDescRep {
   const IPosition& shape(int whichField) const;
 
   // What is the name of the table description associated with a table.
-  const String& tableDescName(int whichField) const;
+  const std::string& tableDescName(int whichField) const;
 
   // If whichField is a sub-record with a description,
   // return its description. Otherwise an exception is thrown.
@@ -234,11 +235,11 @@ class RecordDescRep {
   // Add a field name and its type.
   // It checks if the name is unique and it extends the various blocks
   // using increment_length.
-  void addFieldName(const String& fieldName, DataType type);
+  void addFieldName(const std::string& fieldName, DataType type);
 
   // Add a field from another Record description.
   // This is used by the merge functions.
-  virtual void addRepField(const RecordDescRep& other, const String& newName, int whichField);
+  virtual void addRepField(const RecordDescRep& other, const std::string& newName, int whichField);
 
   // Add the field info. These are helper functions for the add functions
   // and can be used in derived classes too.
@@ -267,7 +268,7 @@ class RecordDescRep {
   // The DataType of each field.
   Block<int> types_p;
   // The name of each field.
-  Block<String> names_p;
+  Block<std::string> names_p;
   // The description of the subrecords. Null if the field is not a subrecord.
   // This isn't the most efficient representation. If this is ever an issue
   // we could calculate these, or store them in one Block, or implement
@@ -278,18 +279,18 @@ class RecordDescRep {
   // true if the corresponding field is an array.
   Block<bool> is_array_p;
   // Table description name for table fields.
-  Block<String> tableDescNames_p;
+  Block<std::string> tableDescNames_p;
   // Comments for each field.
-  Block<String> comments_p;
+  Block<std::string> comments_p;
   // Mapping of field name to field number.
-  std::map<String, int> name_map_p;
+  std::map<std::string, int> name_map_p;
 };
 
 inline unsigned int RecordDescRep::nfields() const { return n_p; }
 
 inline DataType RecordDescRep::type(int whichField) const { return DataType(types_p[whichField]); }
 
-inline const String& RecordDescRep::name(int whichField) const { return names_p[whichField]; }
+inline const std::string& RecordDescRep::name(int whichField) const { return names_p[whichField]; }
 
 inline const IPosition& RecordDescRep::shape(int whichField) const { return shapes_p[whichField]; }
 
@@ -312,7 +313,7 @@ inline const RecordDesc& RecordDescRep::subRecord(int whichField) const {
   return ((RecordDescRep*)this)->subRecord(whichField);
 }
 
-inline const String& RecordDescRep::tableDescName(int whichField) const {
+inline const std::string& RecordDescRep::tableDescName(int whichField) const {
   return tableDescNames_p[whichField];
 }
 

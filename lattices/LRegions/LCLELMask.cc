@@ -27,6 +27,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCLELMask::LCLELMask() {}
@@ -83,11 +85,11 @@ LCRegion* LCLELMask::doTranslate(const Vector<float>&, const IPosition&) const {
   return nullptr;
 }
 
-String LCLELMask::className() { return "LCLELMask"; }
+std::string LCLELMask::className() { return "LCLELMask"; }
 
-String LCLELMask::type() const { return className(); }
+std::string LCLELMask::type() const { return className(); }
 
-TableRecord LCLELMask::toRecord(const String&) const {
+TableRecord LCLELMask::toRecord(const std::string&) const {
   throw(AipsError("LCLELMask::toRecord is not supported"));
   return TableRecord();
 }

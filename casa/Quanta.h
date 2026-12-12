@@ -247,7 +247,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //
 // The following operators and functions are defined on Quantums. They are,
 // of course, only available if the template Type supports them (e.g. / will
-// not be defined for a <src>Quantum<String></src> (whatever that may mean)).
+// not be defined for a <src>Quantum<std::string></src> (whatever that may mean)).
 // <ul>
 //   <li> <src>=	assignment of identical <type></src>
 //   <li> <src>* *=	multiply two Quantums of same <type></src>
@@ -310,7 +310,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //   <li> <src>Type getValue()</src>	return the value (as Type) of the quantum
 //   <li> <src>Type getValue(Unit)</src>	return the value in specified units
 //   <li> <src>Type getBaseValue()</src>	return the value in canonical units
-//   <li> <src>String getUnit()</src>	return the units of the quantum
+//   <li> <src>std::string getUnit()</src>	return the units of the quantum
 //   <li> <src>void setValue(Type val)</src> replace the value of the quantum with val,
 //				leaving the units the same
 //   <li> <src>void scale(Type)</src> 	scale the value (leaving units same) by

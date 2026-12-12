@@ -34,9 +34,11 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Containers/Record.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-ForwardColumnIndexedRowEngine::ForwardColumnIndexedRowEngine(const String& dataManagerName,
+ForwardColumnIndexedRowEngine::ForwardColumnIndexedRowEngine(const std::string& dataManagerName,
                                                              const Record& spec)
     : ForwardColumnEngine(dataManagerName, spec), lastRow_p(-1) {
   setSuffix("_Row");
@@ -46,8 +48,8 @@ ForwardColumnIndexedRowEngine::ForwardColumnIndexedRowEngine(const String& dataM
 }
 
 ForwardColumnIndexedRowEngine::ForwardColumnIndexedRowEngine(const Table& referencedTable,
-                                                             const String& rowColumnName,
-                                                             const String& dataManagerName)
+                                                             const std::string& rowColumnName,
+                                                             const std::string& dataManagerName)
     : ForwardColumnEngine(referencedTable, dataManagerName),
       rowColumnName_p(rowColumnName),
       lastRow_p(-1) {
@@ -55,7 +57,7 @@ ForwardColumnIndexedRowEngine::ForwardColumnIndexedRowEngine(const Table& refere
 }
 
 ForwardColumnIndexedRowEngine::ForwardColumnIndexedRowEngine(const Table& referencedTable,
-                                                             const String& rowColumnName)
+                                                             const std::string& rowColumnName)
     : ForwardColumnEngine(referencedTable, ""), rowColumnName_p(rowColumnName), lastRow_p(-1) {
   setSuffix("_Row");
 }
@@ -69,16 +71,18 @@ DataManager* ForwardColumnIndexedRowEngine::clone() const {
   return dmPtr;
 }
 
-DataManagerColumn* ForwardColumnIndexedRowEngine::makeScalarColumn(const String& name, int dataType,
-                                                                   const String& dataTypeId) {
+DataManagerColumn* ForwardColumnIndexedRowEngine::makeScalarColumn(const std::string& name,
+                                                                   int dataType,
+                                                                   const std::string& dataTypeId) {
   ForwardColumnIndexedRow* colp =
       new ForwardColumnIndexedRow(this, name, dataType, dataTypeId, refTable());
   addForwardColumn(colp);
   return colp;
 }
 
-DataManagerColumn* ForwardColumnIndexedRowEngine::makeIndArrColumn(const String& name, int dataType,
-                                                                   const String& dataTypeId) {
+DataManagerColumn* ForwardColumnIndexedRowEngine::makeIndArrColumn(const std::string& name,
+                                                                   int dataType,
+                                                                   const std::string& dataTypeId) {
   return makeScalarColumn(name, dataType, dataTypeId);
 }
 
@@ -94,13 +98,13 @@ void ForwardColumnIndexedRowEngine::prepare() {
   basePrepare();
   // Create the ScalarColumn object for the rownr column.
   // Get its column name from the special table keyword defined in create.
-  const String& rowName = table().keywordSet().asString(keywordName("_ForwardColumn_RowName"));
+  const std::string& rowName = table().keywordSet().asString(keywordName("_ForwardColumn_RowName"));
   rowColumn_p.attach(table(), rowName);
 }
 
 void ForwardColumnIndexedRowEngine::reopenRW() {}
 
-DataManager* ForwardColumnIndexedRowEngine::makeObject(const String& dataManagerName,
+DataManager* ForwardColumnIndexedRowEngine::makeObject(const std::string& dataManagerName,
                                                        const Record& spec) {
   DataManager* dmPtr = new ForwardColumnIndexedRowEngine(dataManagerName, spec);
   return dmPtr;
@@ -108,8 +112,8 @@ DataManager* ForwardColumnIndexedRowEngine::makeObject(const String& dataManager
 void ForwardColumnIndexedRowEngine::registerClass() {
   DataManager::registerCtor(className(), makeObject);
 }
-String ForwardColumnIndexedRowEngine::dataManagerType() const { return className(); }
-String ForwardColumnIndexedRowEngine::className() { return "ForwardColumnIndexedRowEngine"; }
+std::string ForwardColumnIndexedRowEngine::dataManagerType() const { return className(); }
+std::string ForwardColumnIndexedRowEngine::className() { return "ForwardColumnIndexedRowEngine"; }
 
 Record ForwardColumnIndexedRowEngine::dataManagerSpec() const {
   Record spec = ForwardColumnEngine::dataManagerSpec();
@@ -118,8 +122,9 @@ Record ForwardColumnIndexedRowEngine::dataManagerSpec() const {
 }
 
 ForwardColumnIndexedRow::ForwardColumnIndexedRow(ForwardColumnIndexedRowEngine* enginePtr,
-                                                 const String& name, int dataType,
-                                                 const String& dataTypeId, const Table& refTable)
+                                                 const std::string& name, int dataType,
+                                                 const std::string& dataTypeId,
+                                                 const Table& refTable)
     : ForwardColumn(enginePtr, name, dataType, dataTypeId, refTable), enginePtr_p(enginePtr) {}
 
 ForwardColumnIndexedRow::~ForwardColumnIndexedRow() {}
@@ -239,10 +244,10 @@ void ForwardColumnIndexedRow::putDComplex(rownr_t, const DComplex*) {
   throw(DataManInvOper("put not supported by data manager ForwardColumnIndexedRow"));
 }
 
-void ForwardColumnIndexedRow::getString(rownr_t rownr, String* dataPtr) {
+void ForwardColumnIndexedRow::getString(rownr_t rownr, std::string* dataPtr) {
   colPtr()->get(convertRownr(rownr), dataPtr);
 }
-void ForwardColumnIndexedRow::putString(rownr_t, const String*) {
+void ForwardColumnIndexedRow::putString(rownr_t, const std::string*) {
   throw(DataManInvOper("put not supported by data manager ForwardColumnIndexedRow"));
 }
 

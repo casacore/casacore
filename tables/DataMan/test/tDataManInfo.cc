@@ -32,6 +32,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 using namespace casacore;
 using namespace std;
 
@@ -51,12 +53,13 @@ void testDM() {
   Table tabl(aNewTab);
   Record dminfo = tabl.dataManagerInfo();
   cout << dminfo;
-  Vector<String> remCols1 =
-      DataManInfo::removeDminfoColumns(dminfo, Vector<String>(1, "col1"), "Standard");
+  Vector<std::string> remCols1 =
+      DataManInfo::removeDminfoColumns(dminfo, Vector<std::string>(1, "col1"), "Standard");
   cout << dminfo << remCols1 << endl;
-  Vector<String> remCols2 = DataManInfo::removeDminfoColumns(dminfo, Vector<String>(1, "col1"));
+  Vector<std::string> remCols2 =
+      DataManInfo::removeDminfoColumns(dminfo, Vector<std::string>(1, "col1"));
   cout << dminfo << remCols2 << endl;
-  DataManInfo::setTiledStMan(dminfo, Vector<String>(1, "col3"), "TiledShapeStMan", "TSMData",
+  DataManInfo::setTiledStMan(dminfo, Vector<std::string>(1, "col3"), "TiledShapeStMan", "TSMData",
                              IPosition(3, 3, 4, 5));
   cout << dminfo << endl;
 }
@@ -71,7 +74,7 @@ void mergeTestNonEmpty() {
   Record dminfo;
   Record sub;
   sub.define("TYPE", "abc");
-  sub.define("COLUMNS", Vector<String>(1, "col1"));
+  sub.define("COLUMNS", Vector<std::string>(1, "col1"));
   dminfo.defineRecord(0, sub);
   Record rec;
   DataManInfo::mergeInfo(rec, dminfo);
@@ -92,8 +95,8 @@ void finalizeTestNonEmpty() {
   Record dminfo;
   Record sub;
   sub.define("TYPE", "abc");
-  sub.define("NAME", String());
-  sub.define("COLUMNS", Vector<String>(1, "col1"));
+  sub.define("NAME", std::string());
+  sub.define("COLUMNS", Vector<std::string>(1, "col1"));
   dminfo.defineRecord(0, sub);
   {
     Record rec = DataManInfo::finalizeMerge(TableDesc(), dminfo);
@@ -131,7 +134,7 @@ void largeTest() {
     Record dm1;
     dm1.define("TYPE", "dmtype1");
     dm1.define("NAME", "dmname1a");
-    dm1.define("COLUMNS", Vector<String>(1, "col2"));
+    dm1.define("COLUMNS", Vector<std::string>(1, "col2"));
     dminfo.defineRecord(0, dm1);
     DataManInfo::mergeInfo(dminfoRes, dminfo);
     AlwaysAssertExit(dminfoRes.nfields() == 1);
@@ -154,7 +157,7 @@ void largeTest() {
     Record dm2;
     dm2.define("TYPE", "dmtype2");
     dm2.define("NAME", "dmname2a");
-    dm2.define("COLUMNS", Vector<String>({"col6", "col7"}));
+    dm2.define("COLUMNS", Vector<std::string>({"col6", "col7"}));
     dminfo.defineRecord(1, dm2);
     DataManInfo::mergeInfo(dminfoRes, dminfo);
     AlwaysAssertExit(dminfoRes.nfields() == 3);
@@ -181,7 +184,7 @@ void largeTest() {
     Record dm1;
     dm1.define("TYPE", "dmtype1");
     dm1.define("NAME", "dmname1a");
-    dm1.define("COLUMNS", Vector<String>({"col6"}));
+    dm1.define("COLUMNS", Vector<std::string>({"col6"}));
     dminfo.defineRecord(0, dm1);
     DataManInfo::mergeInfo(dminfoRes, dminfo);
     AlwaysAssertExit(dminfoRes.nfields() == 3);
@@ -220,7 +223,7 @@ void testUniqueName() {
   dminfo.defineRecord(5, dm);  // becomes DM_2
   dminfo.defineRecord(6, dm);  // becomes DM_3
   dminfo.defineRecord(7, dm);  // becomes DM_4
-  dm.define("COLUMNS", Vector<String>(1, "col1"));
+  dm.define("COLUMNS", Vector<std::string>(1, "col1"));
   dminfo.defineRecord(8, dm);  // becomes col1
   AlwaysAssertExit(DataManInfo::uniqueName(dminfo, "nma") == "nma_2");
   AlwaysAssertExit(DataManInfo::uniqueName(dminfo, "nmb") == "nmb");

@@ -52,6 +52,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 void doOpens() {
   Directory dir("tImageUtilities_tmp");
   dir.create();
@@ -59,10 +61,10 @@ void doOpens() {
   os << "Open Image tests" << LogIO::POST;
   //
   {
-    String name1("tImageUtilities_tmp/app.img");
+    std::string name1("tImageUtilities_tmp/app.img");
     PagedImage<float> img(IPosition(2, 10, 10), CoordinateUtil::defaultCoords2D(), name1);
-    String error;
-    String name2("tImageUtilities_tmp/fits.img");
+    std::string error;
+    std::string name2("tImageUtilities_tmp/fits.img");
     ImageFITSConverter::ImageToFITS(error, img, name2, 64, true, true, -32, 1, -1, true);
 
     {

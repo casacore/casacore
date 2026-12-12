@@ -28,6 +28,8 @@
 #include <casacore/lattices/LRegions/LCComplement.h>
 #include <casacore/tables/Tables/TableRecord.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 WCComplement::WCComplement(const ImageRegion& region) : WCCompound(&region) {}
@@ -60,18 +62,18 @@ LCRegion* WCComplement::doToLCRegion(const CoordinateSystem& cSys, const IPositi
   return new LCComplement(true, regions);
 }
 
-String WCComplement::className() { return "WCComplement"; }
+std::string WCComplement::className() { return "WCComplement"; }
 
-String WCComplement::type() const { return className(); }
+std::string WCComplement::type() const { return className(); }
 
-TableRecord WCComplement::toRecord(const String& tableName) const {
+TableRecord WCComplement::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("regions", makeRecord(tableName));
   return rec;
 }
 
-WCComplement* WCComplement::fromRecord(const TableRecord& rec, const String& tableName) {
+WCComplement* WCComplement::fromRecord(const TableRecord& rec, const std::string& tableName) {
   Block<const WCRegion*> regions;
   unmakeRecord(regions, rec.asRecord("regions"), tableName);
   return new WCComplement(true, regions);

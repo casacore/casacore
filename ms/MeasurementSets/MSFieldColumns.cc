@@ -42,6 +42,8 @@
 #include <casacore/casa/OS/Directory.h>
 #include <casacore/casa/iomanip.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSFieldColumns::MSFieldColumns() {}
@@ -75,7 +77,7 @@ void MSFieldColumns::attach(const MSField& msField) {
 
 void MSFieldColumns::attachOptionalCols(const MSField& msField) {
   const ColumnDescSet& cds = msField.tableDesc().columnDescSet();
-  const String& ephemerisId = MSField::columnName(MSField::EPHEMERIS_ID);
+  const std::string& ephemerisId = MSField::columnName(MSField::EPHEMERIS_ID);
   if (cds.isDefined(ephemerisId)) {
     ephemerisId_p.attach(msField, ephemerisId);
     measCometsPath_p = Path(msField.tableName()).absoluteName();
@@ -229,8 +231,8 @@ int MSFieldColumns::measCometIndex(rownr_t row) const {
   return rval;
 }
 
-String MSFieldColumns::ephemPath(rownr_t row) const {
-  String rval = "";
+std::string MSFieldColumns::ephemPath(rownr_t row) const {
+  std::string rval = "";
   int index = measCometIndex(row);
   if (index >= 0) {
     rval = measCometsV_p(index)->getTablePath();
@@ -372,13 +374,13 @@ void MSFieldColumns::updateMeasComets() {
       std::stringstream ss;
       ss << theEphId;
       Regex ephemTableRegex(Regex::fromPattern("EPHEM" + ss.str() + "_*\\.tab"));
-      Vector<String> candidates =
+      Vector<std::string> candidates =
           fieldDir.find(ephemTableRegex, true, false);  // followSymLinks=True, recursive=False
       if (candidates.size() == 0) {
         throw(AipsError("Ephemeris table " + ephemTableRegex.regexp() + " not found in " +
                         measCometsPath_p));
       }
-      String ephemTablePath = measCometsPath_p + "/" + candidates(0);
+      std::string ephemTablePath = measCometsPath_p + "/" + candidates(0);
       if (!Table::isReadable(ephemTablePath)) {
         throw(AipsError("Ephemeris table " + ephemTablePath + " is not readable."));
       }

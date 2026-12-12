@@ -54,7 +54,7 @@
 #include <casacore/casa/Arrays/VectorIter.h>
 
 #include <casacore/casa/Utilities/GenSort.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/Fallible.h>
 
@@ -981,7 +981,7 @@ bool LatticeCleaner<T>::destroyMasks() {
 //        os << "Lattice clean stopped at user request" << LogIO::POST;
 //        return true;
 //      }
-//      Vector<String> choices(2);
+//      Vector<std::string> choices(2);
 //      choices(0)="Continue";
 //      choices(1)="Stop Now";
 //      choices(2)="Don't ask again";

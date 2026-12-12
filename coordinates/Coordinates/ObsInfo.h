@@ -28,11 +28,11 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/RecordTransformable.h>
-
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/measures/Measures/MEpoch.h>
 #include <casacore/measures/Measures/MPosition.h>
 #include <casacore/casa/Quanta/MVDirection.h>
+
+#include <string>
 
 // # Forward declarations
 #include <casacore/casa/iosfwd.h>
@@ -114,18 +114,18 @@ class ObsInfo : public RecordTransformable {
   // If the telescope position has not been set explicitly, it will be
   // set for a standard telescope found in the MeasTable.
   // <group>
-  String telescope() const;
-  ObsInfo &setTelescope(const String &telescope);
+  std::string telescope() const;
+  ObsInfo &setTelescope(const std::string &telescope);
   bool isTelescopePositionSet() const { return isTelPositionSet_p; }
   const MPosition &telescopePosition() const { return telPosition_p; }
-  String telescopePositionString() const;
+  std::string telescopePositionString() const;
   ObsInfo &setTelescopePosition(const MPosition &);
   // </group>
 
   // The name (or initials) of the observer. Defaults to "UNKNOWN".
   // <group>
-  String observer() const;
-  ObsInfo &setObserver(const String &observer);
+  std::string observer() const;
+  ObsInfo &setObserver(const std::string &observer);
   // </group>
 
   // When was the observation taken (start time)? This is somewhat
@@ -163,8 +163,8 @@ class ObsInfo : public RecordTransformable {
   // The field names are "observer", "telescope", "obsdate", and
   // "pointingcenter"
   // <group>
-  virtual bool toRecord(String &error, RecordInterface &outRecord) const;
-  virtual bool fromRecord(String &error, const RecordInterface &inRecord);
+  virtual bool toRecord(std::string &error, RecordInterface &outRecord) const;
+  virtual bool fromRecord(std::string &error, const RecordInterface &inRecord);
   // </group>
 
   // Functions to interconvert between an ObsInfo and FITS keywords
@@ -181,14 +181,14 @@ class ObsInfo : public RecordTransformable {
   // be returned of length 0 if the return value is true, else
   // it will be length 4.
   // <group>
-  bool toFITS(String &error, RecordInterface &outRecord) const;
-  bool fromFITS(Vector<String> &error, const RecordInterface &inRecord);
+  bool toFITS(std::string &error, RecordInterface &outRecord) const;
+  bool fromFITS(Vector<std::string> &error, const RecordInterface &inRecord);
 
   // In some circumstances it might be useful to know what the defaults for
   // the various values are so you can check if they have been set.
   // <group>
-  static String defaultTelescope();
-  static String defaultObserver();
+  static std::string defaultTelescope();
+  static std::string defaultObserver();
   static MEpoch defaultObsDate();
   static MVDirection defaultPointingCenter();
   // </group>
@@ -196,11 +196,11 @@ class ObsInfo : public RecordTransformable {
   // It might be useful to know what FITS keyword names are used in to/from
   // FITS so we can remove them so they won't be used more than once. The
   // names are in lower case.
-  static Vector<String> keywordNamesFITS();
+  static Vector<std::string> keywordNamesFITS();
 
  private:
-  String telescope_p;
-  String observer_p;
+  std::string telescope_p;
+  std::string observer_p;
   MEpoch obsdate_p;
   MPosition telPosition_p;
   bool isTelPositionSet_p;

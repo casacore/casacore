@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSFeed.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -36,11 +35,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSFeed::MSFeed() : hasBeenDestroyed_p(true) {}
 
-MSFeed::MSFeed(const String &tableName, TableOption option)
+MSFeed::MSFeed(const std::string &tableName, TableOption option)
     : MSTable<MSFeedEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -49,7 +50,7 @@ MSFeed::MSFeed(const String &tableName, TableOption option)
                   "table is not a valid MSFeed"));
 }
 
-MSFeed::MSFeed(const String &tableName, const String &tableDescName, TableOption option)
+MSFeed::MSFeed(const std::string &tableName, const std::string &tableDescName, TableOption option)
     : MSTable<MSFeedEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -176,8 +177,8 @@ MSTableMaps MSFeed::initMaps() {
   return maps;
 }
 
-MSFeed MSFeed::referenceCopy(const String &newTableName,
-                             const Block<String> &writableColumns) const {
+MSFeed MSFeed::referenceCopy(const std::string &newTableName,
+                             const Block<std::string> &writableColumns) const {
   return MSFeed(MSTable<MSFeedEnums>::referenceCopy(newTableName, writableColumns));
 }
 

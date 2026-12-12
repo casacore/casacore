@@ -39,15 +39,16 @@
 #include <casacore/casa/Arrays/ArrayIter.h>
 #include <casacore/casa/Arrays/Slicer.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/Utilities/ValTypeId.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class S, class T>
-ScaledComplexData<S, T>::ScaledComplexData(const String& virtualColumnName,
-                                           const String& storedColumnName, S scale, S offset)
+ScaledComplexData<S, T>::ScaledComplexData(const std::string& virtualColumnName,
+                                           const std::string& storedColumnName, S scale, S offset)
     : BaseMappedArrayEngine<S, T>(virtualColumnName, storedColumnName),
       scale_p(scale),
       offset_p(offset),
@@ -57,9 +58,9 @@ ScaledComplexData<S, T>::ScaledComplexData(const String& virtualColumnName,
       offsetColumn_p(nullptr) {}
 
 template <class S, class T>
-ScaledComplexData<S, T>::ScaledComplexData(const String& virtualColumnName,
-                                           const String& storedColumnName,
-                                           const String& scaleColumnName, S offset)
+ScaledComplexData<S, T>::ScaledComplexData(const std::string& virtualColumnName,
+                                           const std::string& storedColumnName,
+                                           const std::string& scaleColumnName, S offset)
     : BaseMappedArrayEngine<S, T>(virtualColumnName, storedColumnName),
       scaleName_p(scaleColumnName),
       scale_p(S(0.0, 0.0)),
@@ -70,10 +71,10 @@ ScaledComplexData<S, T>::ScaledComplexData(const String& virtualColumnName,
       offsetColumn_p(nullptr) {}
 
 template <class S, class T>
-ScaledComplexData<S, T>::ScaledComplexData(const String& virtualColumnName,
-                                           const String& storedColumnName,
-                                           const String& scaleColumnName,
-                                           const String& offsetColumnName)
+ScaledComplexData<S, T>::ScaledComplexData(const std::string& virtualColumnName,
+                                           const std::string& storedColumnName,
+                                           const std::string& scaleColumnName,
+                                           const std::string& offsetColumnName)
     : BaseMappedArrayEngine<S, T>(virtualColumnName, storedColumnName),
       scaleName_p(scaleColumnName),
       offsetName_p(offsetColumnName),
@@ -137,13 +138,13 @@ DataManager* ScaledComplexData<S, T>::clone() const {
 
 // # Return the type name of the engine (i.e. its class name).
 template <class S, class T>
-String ScaledComplexData<S, T>::dataManagerType() const {
+std::string ScaledComplexData<S, T>::dataManagerType() const {
   return className();
 }
 // # Return the class name.
 // # Get the data type names using class ValType.
 template <class S, class T>
-String ScaledComplexData<S, T>::className() {
+std::string ScaledComplexData<S, T>::className() {
   return "ScaledComplexData<" + valDataTypeId((S*)nullptr) + "," + valDataTypeId((T*)nullptr) + ">";
 }
 
@@ -166,7 +167,7 @@ Record ScaledComplexData<S, T>::dataManagerSpec() const {
 }
 
 template <class S, class T>
-DataManager* ScaledComplexData<S, T>::makeObject(const String&, const Record& spec) {
+DataManager* ScaledComplexData<S, T>::makeObject(const std::string&, const Record& spec) {
   return new ScaledComplexData<S, T>(spec);
 }
 template <class S, class T>

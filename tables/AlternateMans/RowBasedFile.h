@@ -297,7 +297,7 @@ class RowBasedFile {
   }
 
   static std::string ErrorStringHelper(char* returned_buffer, char* /*supplied_buffer*/) {
-    return std::string(returned_buffer);
+    return returned_buffer;
   }
 
   static std::string ErrorString() {

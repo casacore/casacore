@@ -28,10 +28,10 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSDataDescIndex.h>
 #include <casacore/ms/MSSel/MSPolIndex.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -67,8 +67,9 @@ class TableExprNode;
 // <group name=MSPolnGramFunctions>
 
 // The top level interface to the parser.
-int msPolnGramParseCommand(const MeasurementSet* ms, const String& command, TableExprNode& node,
-                           Vector<int>& selectedDDIDs, std::map<int, Vector<int>>& selectedPolnMap,
+int msPolnGramParseCommand(const MeasurementSet* ms, const std::string& command,
+                           TableExprNode& node, Vector<int>& selectedDDIDs,
+                           std::map<int, Vector<int>>& selectedPolnMap,
                            std::map<int, Vector<Vector<int>>>& selectedSetupMap);
 
 // The error handler.

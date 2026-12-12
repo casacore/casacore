@@ -36,6 +36,8 @@
 #include <casacore/tables/TaQL/TableParse.h>  // routines used by bison actions
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
 // # Bison defines WHERE, which is also defined in LogOrigin.h (which
@@ -68,7 +70,7 @@ static int posMSArrayGram = 0;
 
 // # Parse the command.
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-TableExprNode msArrayGramParseCommand(const MeasurementSet* ms, const String& command,
+TableExprNode msArrayGramParseCommand(const MeasurementSet* ms, const std::string& command,
                                       Vector<int>& selectedIDs, int maxArrays) {
   try {
     MSArrayGramrestart(MSArrayGramin);
@@ -84,7 +86,7 @@ TableExprNode msArrayGramParseCommand(const MeasurementSet* ms, const String& co
     selectedIDs = parser.selectedIDs();
     return parser.node();
   } catch (MSSelectionArrayError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msArrayGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
@@ -118,7 +120,7 @@ int msArrayGramInput(char* buf, int max_size) {
 
 void MSArrayGramerror(const char*) {
   throw(MSSelectionArrayError("Array Expression: Parse error at or near '" +
-                              String(MSArrayGramtext) + "'"));
+                              std::string(MSArrayGramtext) + "'"));
 }
 
 // String msArrayGramRemoveEscapes (const String& in)

@@ -35,9 +35,11 @@
 #include <casacore/casa/Utilities/Copy.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-VirtualTaQLColumn::VirtualTaQLColumn(const String& expr, const String& style)
+VirtualTaQLColumn::VirtualTaQLColumn(const std::string& expr, const std::string& style)
     : itsDataType(TpOther),
       itsIsArray(false),
       itsIsConst(false),
@@ -107,7 +109,7 @@ void VirtualTaQLColumn::makeCurArray() {
       itsCurArray = new Array<DComplex>();
       break;
     case TpString:
-      itsCurArray = new Array<String>();
+      itsCurArray = new Array<std::string>();
       break;
     default:
       throw DataManError("VirtualTaQLColumn::makeCurArray - unknown data type");
@@ -119,8 +121,8 @@ DataManager* VirtualTaQLColumn::clone() const {
   return dmPtr;
 }
 
-DataManagerColumn* VirtualTaQLColumn::makeScalarColumn(const String& name, int dataType,
-                                                       const String&) {
+DataManagerColumn* VirtualTaQLColumn::makeScalarColumn(const std::string& name, int dataType,
+                                                       const std::string&) {
   AlwaysAssert(dataType != TpOther, AipsError);
   itsDataType = dataType;
   itsIsArray = false;
@@ -128,8 +130,8 @@ DataManagerColumn* VirtualTaQLColumn::makeScalarColumn(const String& name, int d
   return this;
 }
 
-DataManagerColumn* VirtualTaQLColumn::makeIndArrColumn(const String& name, int dataType,
-                                                       const String&) {
+DataManagerColumn* VirtualTaQLColumn::makeIndArrColumn(const std::string& name, int dataType,
+                                                       const std::string&) {
   AlwaysAssert(dataType != TpOther, AipsError);
   itsDataType = dataType;
   itsIsArray = true;
@@ -155,7 +157,7 @@ void VirtualTaQLColumn::prepare() {
     itsStyle = tabcol.keywordSet().asString("_VirtualTaQLEngine_Style");
   }
   // Compile the expression.
-  String cmd;
+  std::string cmd;
   if (!itsStyle.empty()) {
     cmd = "using style " + itsStyle;
   }
@@ -206,15 +208,15 @@ void VirtualTaQLColumn::prepare() {
   }
 }
 
-DataManager* VirtualTaQLColumn::makeObject(const String&, const Record& spec) {
+DataManager* VirtualTaQLColumn::makeObject(const std::string&, const Record& spec) {
   DataManager* dmPtr = new VirtualTaQLColumn(spec);
   return dmPtr;
 }
 
 void VirtualTaQLColumn::registerClass() { DataManager::registerCtor(className(), makeObject); }
 
-String VirtualTaQLColumn::className() { return "VirtualTaQLColumn"; }
-String VirtualTaQLColumn::dataManagerType() const { return className(); }
+std::string VirtualTaQLColumn::className() { return "VirtualTaQLColumn"; }
+std::string VirtualTaQLColumn::dataManagerType() const { return className(); }
 
 Record VirtualTaQLColumn::dataManagerSpec() const {
   Record spec;
@@ -287,7 +289,7 @@ void VirtualTaQLColumn::getComplex(rownr_t rownr, Complex* dataPtr) {
 void VirtualTaQLColumn::getDComplex(rownr_t rownr, DComplex* dataPtr) {
   *dataPtr = itsNode->getDComplex(rownr);
 }
-void VirtualTaQLColumn::getString(rownr_t rownr, String* dataPtr) {
+void VirtualTaQLColumn::getString(rownr_t rownr, std::string* dataPtr) {
   *dataPtr = itsNode->getString(rownr);
   if (itsMaxLen > 0 && dataPtr->size() > itsMaxLen) {
     *dataPtr = dataPtr->substr(0, itsMaxLen);
@@ -382,8 +384,8 @@ void VirtualTaQLColumn::getResult(rownr_t rownr) {
       break;
     }
     case TpString: {
-      Array<String> arr = itsNode->getArrayString(rownr);
-      Array<String>& out = *static_cast<Array<String>*>(itsCurArray);
+      Array<std::string> arr = itsNode->getArrayString(rownr);
+      Array<std::string>& out = *static_cast<Array<std::string>*>(itsCurArray);
       out.reference(arr);
       break;
     }
@@ -508,7 +510,7 @@ void VirtualTaQLColumn::fillArray(ArrayBase& arr) {
       objset(static_cast<DComplex*>(ptr), itsDComplex, arr.size());
       break;
     case TpString:
-      objset(static_cast<String*>(ptr), itsString, arr.size());
+      objset(static_cast<std::string*>(ptr), itsString, arr.size());
       break;
     default:
       throw DataManInvDT(itsColumnName);

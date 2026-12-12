@@ -35,12 +35,12 @@
 #include <casacore/measures/Measures/MDoppler.h>
 
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class MCDoppler;
-class String;
 
 // # Typedefs
 
@@ -105,7 +105,7 @@ class MCDoppler : public MCBase {
 
   // # Member functions
   //  Show the state of the conversion engine (mainly for debugging purposes)
-  static String showState();
+  static std::string showState();
 
  private:
   // # Enumerations

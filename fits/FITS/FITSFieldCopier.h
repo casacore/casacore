@@ -30,8 +30,9 @@
 #include <casacore/fits/FITS/hdu.h>
 #include <casacore/casa/Containers/RecordField.h>
 #include <casacore/casa/Arrays/Array.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/fits/FITS/FITSKeywordUtil.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -173,7 +174,7 @@ class ScalarFITSFieldCopier : public FITSFieldCopier {
 
 class StringFITSFieldCopier : public FITSFieldCopier {
  public:
-  StringFITSFieldCopier(RORecordFieldPtr<String> *rptr, FitsField<char> *fptr)
+  StringFITSFieldCopier(RORecordFieldPtr<std::string> *rptr, FitsField<char> *fptr)
       : rec_p(rptr), fits_p(fptr) {}
   // Copy the current contents of the input RORecordFieldPtr to the
   // output FitsField
@@ -196,7 +197,7 @@ class StringFITSFieldCopier : public FITSFieldCopier {
   }
 
  private:
-  RORecordFieldPtr<String> *rec_p;
+  RORecordFieldPtr<std::string> *rec_p;
   FitsField<char> *fits_p;
 
   // Undefined and inaccessible.
@@ -301,7 +302,7 @@ class VariableArrayFITSFieldCopier : public FITSFieldCopier {
     }
     (**rec_p).freeStorage(rptr, deleteIt);
     // and construct the TDIM value for this array
-    String thisTDIR;
+    std::string thisTDIR;
     FITSKeywordUtil::toTDIM(thisTDIR, (**rec_p).shape());
     // and store it in the tdir_p FitsField
     int fitslength = tdir_p->nelements();

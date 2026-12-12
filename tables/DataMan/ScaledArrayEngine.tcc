@@ -37,14 +37,15 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/ArrayIter.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/ValTypeId.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class S, class T>
-ScaledArrayEngine<S, T>::ScaledArrayEngine(const String& virtualColumnName,
-                                           const String& storedColumnName, S scale, S offset)
+ScaledArrayEngine<S, T>::ScaledArrayEngine(const std::string& virtualColumnName,
+                                           const std::string& storedColumnName, S scale, S offset)
     : BaseMappedArrayEngine<S, T>(virtualColumnName, storedColumnName),
       scale_p(scale),
       offset_p(offset),
@@ -54,9 +55,9 @@ ScaledArrayEngine<S, T>::ScaledArrayEngine(const String& virtualColumnName,
       offsetColumn_p(0) {}
 
 template <class S, class T>
-ScaledArrayEngine<S, T>::ScaledArrayEngine(const String& virtualColumnName,
-                                           const String& storedColumnName,
-                                           const String& scaleColumnName, S offset)
+ScaledArrayEngine<S, T>::ScaledArrayEngine(const std::string& virtualColumnName,
+                                           const std::string& storedColumnName,
+                                           const std::string& scaleColumnName, S offset)
     : BaseMappedArrayEngine<S, T>(virtualColumnName, storedColumnName),
       scaleName_p(scaleColumnName),
       scale_p(0.0),
@@ -67,10 +68,10 @@ ScaledArrayEngine<S, T>::ScaledArrayEngine(const String& virtualColumnName,
       offsetColumn_p(0) {}
 
 template <class S, class T>
-ScaledArrayEngine<S, T>::ScaledArrayEngine(const String& virtualColumnName,
-                                           const String& storedColumnName,
-                                           const String& scaleColumnName,
-                                           const String& offsetColumnName)
+ScaledArrayEngine<S, T>::ScaledArrayEngine(const std::string& virtualColumnName,
+                                           const std::string& storedColumnName,
+                                           const std::string& scaleColumnName,
+                                           const std::string& offsetColumnName)
     : BaseMappedArrayEngine<S, T>(virtualColumnName, storedColumnName),
       scaleName_p(scaleColumnName),
       offsetName_p(offsetColumnName),
@@ -134,19 +135,19 @@ DataManager* ScaledArrayEngine<S, T>::clone() const {
 
 // # Return the type name of the engine (i.e. its class name).
 template <class S, class T>
-String ScaledArrayEngine<S, T>::dataManagerType() const {
+std::string ScaledArrayEngine<S, T>::dataManagerType() const {
   return className();
 }
 // # Return the class name.
 // # Get the data type names using class ValType.
 template <class S, class T>
-String ScaledArrayEngine<S, T>::className() {
+std::string ScaledArrayEngine<S, T>::className() {
   return "ScaledArrayEngine<" + valDataTypeId(static_cast<S*>(0)) + "," +
          valDataTypeId(static_cast<T*>(0)) + ">";
 }
 
 template <class S, class T>
-String ScaledArrayEngine<S, T>::dataManagerName() const {
+std::string ScaledArrayEngine<S, T>::dataManagerName() const {
   return virtualName();
 }
 
@@ -169,7 +170,7 @@ Record ScaledArrayEngine<S, T>::dataManagerSpec() const {
 }
 
 template <class S, class T>
-DataManager* ScaledArrayEngine<S, T>::makeObject(const String&, const Record& spec) {
+DataManager* ScaledArrayEngine<S, T>::makeObject(const std::string&, const Record& spec) {
   DataManager* dmPtr = new ScaledArrayEngine<S, T>(spec);
   return dmPtr;
 }

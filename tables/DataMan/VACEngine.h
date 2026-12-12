@@ -31,6 +31,8 @@
 #include <casacore/tables/DataMan/VirtColEng.h>
 #include <casacore/tables/DataMan/VirtArrCol.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -272,7 +274,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //  <li> Assignment operator    T& operator= (const T&);
 //  <li> comparison operator    int operator== (const T&) const;
 //  <li> comparison operator    int operator<  (const T&) const;
-//  <li> identification         <src>static String dataTypeId();</src>
+//  <li> identification         <src>static std::string dataTypeId();</src>
 //       This should return the (unique) name of the class, thus
 //       when T is templated in its turn, the name should contain the
 //       template argument name.
@@ -293,7 +295,7 @@ class VACEngine : public VirtualColumnEngine, public VirtualArrayColumn<T> {
 
   // Construct an engine to handle a column with an arbitrary data type.
   // Later it will check if the source column name is correct.
-  VACEngine(const String& sourceColumnName);
+  VACEngine(const std::string& sourceColumnName);
 
   // Destructor.
   virtual ~VACEngine() = default;
@@ -304,10 +306,10 @@ class VACEngine : public VirtualColumnEngine, public VirtualArrayColumn<T> {
   // Return the data manager type name.
   // This defaults to the data type ID followed by VACEngine
   // (meaning Virtual Array Column Engine).
-  String dataManagerType() const;
+  std::string dataManagerType() const;
 
   // Get the name of the source column.
-  const String& sourceColumnName() const { return sourceName_p; }
+  const std::string& sourceColumnName() const { return sourceName_p; }
 
  protected:
   // Copy constructor is only used by clone().
@@ -324,13 +326,13 @@ class VACEngine : public VirtualColumnEngine, public VirtualArrayColumn<T> {
   // It will check if the given column name matches the source
   // column name. This assures that the engine is bound to the
   // correct column.
-  DataManagerColumn* makeDirArrColumn(const String& columnName, int dataType,
-                                      const String& dataTypeID);
-  DataManagerColumn* makeIndArrColumn(const String& columnName, int dataType,
-                                      const String& dataTypeID);
+  DataManagerColumn* makeDirArrColumn(const std::string& columnName, int dataType,
+                                      const std::string& dataTypeID);
+  DataManagerColumn* makeIndArrColumn(const std::string& columnName, int dataType,
+                                      const std::string& dataTypeID);
 
   // # Now define the data members.
-  String sourceName_p;  // # source column name
+  std::string sourceName_p;  // # source column name
 };
 
 }  // namespace casacore

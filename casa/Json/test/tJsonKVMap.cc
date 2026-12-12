@@ -33,6 +33,7 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <iostream>
 #include <cstdlib>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -41,28 +42,28 @@ void showpar3(JsonKVMap& par3) {
   JsonOut jout;
   par3.show(cout);
   cout << par3["b1"].getBool() << ' ';
-  jout.putArray(Vector<bool>(par3["b1"].getVecBool()), String(), true);
+  jout.putArray(Vector<bool>(par3["b1"].getVecBool()), std::string(), true);
   cout << endl;
   cout << par3["i1"].getInt() << ' ';
-  jout.putArray(Vector<int64_t>(par3["i1"].getVecInt()), String(), true);
+  jout.putArray(Vector<int64_t>(par3["i1"].getVecInt()), std::string(), true);
   cout << endl;
   cout << par3["i1"].getDouble() << ' ';
-  jout.putArray(Vector<double>(par3["i1"].getVecDouble()), String(), true);
+  jout.putArray(Vector<double>(par3["i1"].getVecDouble()), std::string(), true);
   cout << endl;
   cout << par3["i1"].getDComplex() << ' ';
-  jout.putArray(Vector<DComplex>(par3["i1"].getVecDComplex()), String(), true);
+  jout.putArray(Vector<DComplex>(par3["i1"].getVecDComplex()), std::string(), true);
   cout << endl;
   cout << par3["d1"].getDouble() << ' ';
-  jout.putArray(Vector<double>(par3["d1"].getVecDouble()), String(), true);
+  jout.putArray(Vector<double>(par3["d1"].getVecDouble()), std::string(), true);
   cout << endl;
   cout << par3["d1"].getDComplex() << ' ';
-  jout.putArray(Vector<DComplex>(par3["d1"].getVecDComplex()), String(), true);
+  jout.putArray(Vector<DComplex>(par3["d1"].getVecDComplex()), std::string(), true);
   cout << endl;
   cout << par3["dc1"].getDComplex() << ' ';
-  jout.putArray(Vector<DComplex>(par3["dc1"].getVecDComplex()), String(), true);
+  jout.putArray(Vector<DComplex>(par3["dc1"].getVecDComplex()), std::string(), true);
   cout << endl;
   cout << par3["s1"].getString() << ' ';
-  jout.putArray(Vector<String>(par3["s1"].getVecString()), String(), true);
+  jout.putArray(Vector<std::string>(par3["s1"].getVecString()), std::string(), true);
   cout << endl;
   cout << par3["b1"].dataType() << ' ' << par3["b1"].isVector() << ' ' << par3["b1"].size() << endl;
   cout << par3["i1"].dataType() << ' ' << par3["i1"].isVector() << ' ' << par3["i1"].size() << endl;
@@ -89,7 +90,7 @@ void doIt() {
   par["d1"] = double(30);
   par["dc1"] = DComplex(60, 70);
   par["s1"] = "abc";
-  par["s2"] = String("defg");
+  par["s2"] = std::string("defg");
   cout << "JsonKVMap par:" << endl;
   par.show(cout);
   JsonKVMap par1(par);

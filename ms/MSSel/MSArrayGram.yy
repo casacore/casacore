@@ -26,6 +26,7 @@
 */
 
 %{
+#include <string>
 #include <errno.h>
   using namespace casacore;
 %}
@@ -41,7 +42,7 @@
   char * str;
   double dval;
   std::vector<int>* iv; // std::vectors have push_back, insert, etc.
-  Vector<String>* is;
+  Vector<std::string>* is;
 }
 
 

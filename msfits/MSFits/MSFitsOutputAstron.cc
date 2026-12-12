@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/msfits/MSFits/MSFitsOutputAstron.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/ms/MeasurementSets/MSColumns.h>
 #include <casacore/tables/Tables.h>
@@ -60,11 +61,12 @@
 #include <casacore/casa/Logging/LogIO.h>
 
 #include <limits>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-static String toFITSDate(const MVTime& time) {
-  String date, timesys;
+static std::string toFITSDate(const MVTime& time) {
+  std::string date, timesys;
   FITSDateUtil::toFITS(date, timesys, time);
   return date;
 }
@@ -78,23 +80,23 @@ void MSFitsOutputAstron::timeToDay(int& day, double& dayFraction, double time) {
   dayFraction = time - floor(time);
 }
 
-bool MSFitsOutputAstron::writeFitsFile(const String& fitsfile, const MeasurementSet& ms,
-                                       const String& column, int startchan, int nchan, int stepchan,
-                                       bool writeSysCal, bool asMultiSource, bool combineSpw,
-                                       bool writeStation, double sensitivity) {
+bool MSFitsOutputAstron::writeFitsFile(const std::string& fitsfile, const MeasurementSet& ms,
+                                       const std::string& column, int startchan, int nchan,
+                                       int stepchan, bool writeSysCal, bool asMultiSource,
+                                       bool combineSpw, bool writeStation, double sensitivity) {
   LogIO os(LogOrigin("MSFitsOutputAstron", "writeFitsFile"));
   // A FITS table can handle only Int nrows.
   if (ms.nrow() > static_cast<rownr_t>(std::numeric_limits<int>::max())) {
     throw AipsError("MS " + ms.tableName() + " is too big (#rows exceeds MAX_INT)");
   }
   const unsigned int nrow = ms.nrow();
-  String msfile = ms.tableName();
-  String outfile;
+  std::string msfile = ms.tableName();
+  std::string outfile;
   // OK, get the output name
   if (fitsfile == "") {
     const std::string_view kExtension = ".ms";
     if (msfile.ends_with(kExtension)) {
-      String copy = msfile;  // need a copy because .before is non-const
+      std::string copy = msfile;  // need a copy because .before is non-const
       outfile = copy.substr(0, msfile.size() - kExtension.size()) + ".fits";
     } else {
       outfile = msfile + ".fits";
@@ -103,7 +105,7 @@ bool MSFitsOutputAstron::writeFitsFile(const String& fitsfile, const Measurement
     outfile = fitsfile;  // Use the supplied name
   }
 
-  String errmsg;
+  std::string errmsg;
   NewFile fileOK(true);
   if (!fileOK.valueOK(outfile, errmsg)) {
     os << LogIO::SEVERE << "Error in output file : " << errmsg << LogIO::POST;
@@ -218,8 +220,8 @@ bool MSFitsOutputAstron::writeFitsFile(const String& fitsfile, const Measurement
 }
 
 FitsOutput* MSFitsOutputAstron::writeMain(int& refPixelFreq, double& refFreq, double& refFreq1,
-                                          double& chanbw, const String& outFITSFile,
-                                          const MeasurementSet& rawms, const String& column,
+                                          double& chanbw, const std::string& outFITSFile,
+                                          const MeasurementSet& rawms, const std::string& column,
                                           const Block<int>& spwidMap, int nrspw, int chanstart,
                                           int nchan, int chanstep, const Block<int>& fieldidMap,
                                           bool asMultiSource, bool combineSpw) {
@@ -235,8 +237,8 @@ FitsOutput* MSFitsOutputAstron::writeMain(int& refPixelFreq, double& refFreq, do
   {
     MSObservation obsTable(rawms.observation());
     if (obsTable.nrow() > 0) {
-      ScalarColumn<String> inarrayname(obsTable,
-                                       MSObservation::columnName(MSObservation::TELESCOPE_NAME));
+      ScalarColumn<std::string> inarrayname(
+          obsTable, MSObservation::columnName(MSObservation::TELESCOPE_NAME));
       doWsrt = inarrayname(0) == "WSRT";
     }
   }
@@ -248,7 +250,7 @@ FitsOutput* MSFitsOutputAstron::writeMain(int& refPixelFreq, double& refFreq, do
   if (radec(0) < 0) {
     radec(0) += 360;
   }
-  String objectname = msfc.name()(0);
+  std::string objectname = msfc.name()(0);
 
   // First scan the SPECTRAL_WINDOW table to make sure that the data
   // shape is constant, the correlation type is constant, and that the
@@ -349,7 +351,7 @@ FitsOutput* MSFitsOutputAstron::writeMain(int& refPixelFreq, double& refFreq, do
           Table tmsParm = rawms.keywordSet().asTable("NFRA_TMS_PARAMETERS");
           Table sel;
           TableColumn tc(tmsParm, "NAME");
-          String tmp;
+          std::string tmp;
           tc.getScalar(0, tmp);
 
           //
@@ -361,8 +363,8 @@ FitsOutput* MSFitsOutputAstron::writeMain(int& refPixelFreq, double& refFreq, do
             cout << "ERROR - FW1.GeoSkyFreq not found - cannot process this MS.\n";
             return nullptr;
           } else {
-            String aValue;
-            aValue = ScalarColumn<String>(sel, "VALUE")(0);
+            std::string aValue;
+            aValue = ScalarColumn<std::string>(sel, "VALUE")(0);
 
             //
             // Find the comma's,
@@ -453,8 +455,8 @@ FitsOutput* MSFitsOutputAstron::writeMain(int& refPixelFreq, double& refFreq, do
 
   // DATA: COMPLEX(2)+WEIGHT, NUM_CORR, NUM_CHAN, IF, RA, DEC
   RecordDesc desc;
-  String columnName;
-  String col = column;
+  std::string columnName;
+  std::string col = column;
   ToUpperCaseInPlace(col);
   if (col == "OBSERVED" || col == MS::columnName(MS::DATA)) {
     columnName = MS::columnName(MS::DATA);
@@ -518,7 +520,7 @@ FitsOutput* MSFitsOutputAstron::writeMain(int& refPixelFreq, double& refFreq, do
   // BSCALE BZERO BUNIT
   ek.define("bscale", 1.0);
   ek.define("bzero", 0.0);
-  String bunit = "UNCALIB";
+  std::string bunit = "UNCALIB";
   {
     TableColumn indata(rawms, columnName);
     if (indata.keywordSet().isDefined("QuantumUnit") &&
@@ -632,7 +634,7 @@ FitsOutput* MSFitsOutputAstron::writeMain(int& refPixelFreq, double& refFreq, do
 
   // EPOCH
   bool foundEpoch = false;
-  String dirtype = msfc.phaseDirMeas(0).getRefString();
+  std::string dirtype = msfc.phaseDirMeas(0).getRefString();
   if (StringContains(dirtype, "2000")) {
     ek.define("epoch", 2000.0);
     foundEpoch = true;
@@ -723,7 +725,7 @@ FitsOutput* MSFitsOutputAstron::writeMain(int& refPixelFreq, double& refFreq, do
 
   // Sort the table in order of TIME, ANTENNA1, ANTENNA2, FIELDID, SPWID.
   // Iterate through the table on the first 4 fields.
-  Block<String> sortNames(5);
+  Block<std::string> sortNames(5);
   sortNames[0] = MS::columnName(MS::TIME);
   sortNames[1] = MS::columnName(MS::ANTENNA1);
   sortNames[2] = MS::columnName(MS::ANTENNA2);
@@ -901,12 +903,12 @@ bool MSFitsOutputAstron::writeFQ(FitsOutput* output, const MeasurementSet& ms,
                                MSSpectralWindow::columnName(MSSpectralWindow::NET_SIDEBAND));
 
   bool doWsrt = false;
-  String telescopeName;
+  std::string telescopeName;
   {
     MSObservation obsTable(ms.observation());
     if (obsTable.nrow() > 0) {
-      ScalarColumn<String> inarrayname(obsTable,
-                                       MSObservation::columnName(MSObservation::TELESCOPE_NAME));
+      ScalarColumn<std::string> inarrayname(
+          obsTable, MSObservation::columnName(MSObservation::TELESCOPE_NAME));
       doWsrt = inarrayname(0) == "WSRT";
       telescopeName = inarrayname(0);
     }
@@ -1000,8 +1002,8 @@ bool MSFitsOutputAstron::writeAN(FitsOutput* output, const MeasurementSet& ms, d
                                  bool writeStation) {
   LogIO os(LogOrigin("MSFitsOutputAstron", "writeAN"));
   MSObservation obsTable(ms.observation());
-  ScalarColumn<String> inarrayname(obsTable,
-                                   MSObservation::columnName(MSObservation::TELESCOPE_NAME));
+  ScalarColumn<std::string> inarrayname(obsTable,
+                                        MSObservation::columnName(MSObservation::TELESCOPE_NAME));
 
   const unsigned int narray = obsTable.nrow();
   if (narray == 0) {
@@ -1046,7 +1048,7 @@ bool MSFitsOutputAstron::writeAN(FitsOutput* output, const MeasurementSet& ms, d
   // Each array gets its own antenna table
   for (unsigned int arraynum = 0; arraynum < narray; arraynum++) {
     // Get the observatory's position and convert to ITRF.
-    String obsName = inarrayname(arraynum);
+    std::string obsName = inarrayname(arraynum);
     MPosition pos;
     MeasTable::Observatory(pos, obsName);
     MPosition itrfpos = MPosition::Convert(pos, MPosition::ITRF)();
@@ -1055,7 +1057,7 @@ bool MSFitsOutputAstron::writeAN(FitsOutput* output, const MeasurementSet& ms, d
 
     // Prepare handling of peculiar UVFITS antenna position conventions:
     // VLA and WSRT requires rotation into local frame:
-    String arrayName = inarrayname(arraynum);
+    std::string arrayName = inarrayname(arraynum);
     bool doRot = (arrayName == "VLA" || arrayName == "WSRT");
     Matrix<double> posRot = Rot3D(0, 0.0);
 
@@ -1133,9 +1135,9 @@ bool MSFitsOutputAstron::writeAN(FitsOutput* output, const MeasurementSet& ms, d
     //(ms.antenna().col(MSAntenna::columnName(MSAntenna::ARRAY_ID)) ==
     //				  Int(arraynum));
 
-    ScalarColumn<String> inantname(antennaCols.station());
-    ScalarColumn<String> antid(antennaCols.name());
-    ScalarColumn<String> inantmount(antennaCols.mount());
+    ScalarColumn<std::string> inantname(antennaCols.station());
+    ScalarColumn<std::string> antid(antennaCols.name());
+    ScalarColumn<std::string> inantmount(antennaCols.mount());
     MPosition::ScalarColumn inantposition(antennaCols.positionMeas());
     ArrayColumn<double> inantoffset(antennaCols.offset());
     const unsigned int nant = antennaTable.nrow();
@@ -1144,22 +1146,22 @@ bool MSFitsOutputAstron::writeAN(FitsOutput* output, const MeasurementSet& ms, d
 
     MSFeed feedTable = ms.feed();
     MSFeedColumns feedCols(feedTable);
-    ArrayColumn<String> inpoltype(feedCols.polarizationType());
+    ArrayColumn<std::string> inpoltype(feedCols.polarizationType());
     ScalarColumn<int> inantid(feedCols.antennaId());
 
     FITSTableWriter writer(output, desc, strlengths, nant, header, units, false);
 
-    RecordFieldPtr<String> anname(writer.row(), "ANNAME");
+    RecordFieldPtr<std::string> anname(writer.row(), "ANNAME");
     RecordFieldPtr<Array<double>> stabxyz(writer.row(), "STABXYZ");
     RecordFieldPtr<Array<double>> orbparm(writer.row(), "ORBPARM");
     RecordFieldPtr<int> nosta(writer.row(), "NOSTA");
     RecordFieldPtr<int> mntsta(writer.row(), "MNTSTA");
     RecordFieldPtr<float> staxof(writer.row(), "STAXOF");
-    RecordFieldPtr<String> poltya(writer.row(), "POLTYA");
+    RecordFieldPtr<std::string> poltya(writer.row(), "POLTYA");
     RecordFieldPtr<float> polaa(writer.row(), "POLAA");
     ///    RecordFieldPtr< Array<Float> > polcala(writer.row(), "POLCALA");
     RecordFieldPtr<float> polcala(writer.row(), "POLCALA");
-    RecordFieldPtr<String> poltyb(writer.row(), "POLTYB");
+    RecordFieldPtr<std::string> poltyb(writer.row(), "POLTYB");
     RecordFieldPtr<float> polab(writer.row(), "POLAB");
     ///    RecordFieldPtr< Array<Float> > polcalb(writer.row(), "POLCALB");
     RecordFieldPtr<float> polcalb(writer.row(), "POLCALB");
@@ -1176,7 +1178,7 @@ bool MSFitsOutputAstron::writeAN(FitsOutput* output, const MeasurementSet& ms, d
     Block<int> id(nant);
     bool useAntId = true;
     for (unsigned int a = 0; a < nant; a++) {
-      const String& antName = antid(a);
+      const std::string& antName = antid(a);
       if (RegexMatches(antName, RXint)) {
         id[a] = atoi(antName.c_str());
       } else {
@@ -1194,10 +1196,10 @@ bool MSFitsOutputAstron::writeAN(FitsOutput* output, const MeasurementSet& ms, d
     // So if all NAMES are equal use STATIONS (unless they are all equal).
     // Also: if writeStation==true use station names instead of antenna names
     // for the output fits file (input fits file tends to have this).
-    Vector<String> anames = antid.getColumn();
+    Vector<std::string> anames = antid.getColumn();
     if (anames.nelements() > 0) {
       if (writeStation || allEQ(anames, anames(0))) {
-        Vector<String> stations = inantname.getColumn();
+        Vector<std::string> stations = inantname.getColumn();
         if (!allEQ(stations, stations(0))) {
           anames = stations;
         }
@@ -1217,7 +1219,7 @@ bool MSFitsOutputAstron::writeAN(FitsOutput* output, const MeasurementSet& ms, d
       *stabxyz = corstabxyz;
 
       *nosta = id[antnum];
-      String mount = upcase(inantmount(antnum));
+      std::string mount = upcase(inantmount(antnum));
       if (StringContains(mount, "ALT-AZ")) {
         *mntsta = 0;
       } else if (StringContains(mount, "EQUATORIAL")) {
@@ -1239,7 +1241,7 @@ bool MSFitsOutputAstron::writeAN(FitsOutput* output, const MeasurementSet& ms, d
       for (unsigned int i = 0; i < nmax; i++) {
         if (int(antnum) == inantid(i)) {
           found = true;
-          Vector<String> poltypes = inpoltype(i);
+          Vector<std::string> poltypes = inpoltype(i);
           if (poltypes.nelements() >= 1) {
             *poltya = poltypes(0);
           }
@@ -1267,7 +1269,7 @@ bool MSFitsOutputAstron::writeSU(FitsOutput* output, const MeasurementSet& ms,
   MSField fieldTable(ms.field());
   MSFieldColumns msfc(fieldTable);
   const ScalarColumn<int>& insrcid = msfc.sourceId();
-  const ScalarColumn<String>& inname = msfc.name();
+  const ScalarColumn<std::string>& inname = msfc.name();
 
   // If source table exists, access it
 
@@ -1314,8 +1316,8 @@ bool MSFitsOutputAstron::writeSU(FitsOutput* output, const MeasurementSet& ms,
   header.define("EXTVER", 1);           // EXTVER
   header.define("NO_IF", nrspw);
   header.define("FREQID", 1);
-  String velDef;
-  String velType;
+  std::string velDef;
+  std::string velType;
   // WSRT specific issue:
   // This is tricky... The AIPS standard says that VELTYP = bary, lsr, etc
   // and VELDEF = radio or optical. The NFRA keywords in the Spectral Window
@@ -1323,12 +1325,12 @@ bool MSFitsOutputAstron::writeSU(FitsOutput* output, const MeasurementSet& ms,
   // Note that datasets with mixed vel.frames or mixed line/continuum cannot
   // be handled.
   if (spectralTable.tableDesc().isColumn("NFRA_VELOCDEFINITION")) {
-    ScalarColumn<String> velTypeCol(spectralTable, "NFRA_VELOCDEFINITION");
+    ScalarColumn<std::string> velTypeCol(spectralTable, "NFRA_VELOCDEFINITION");
     velType = velTypeCol(0);
     ToUpperCaseInPlace(velType);
     header.define("VELTYP", velType);
     if (spectralTable.tableDesc().isColumn("NFRA_CONVERSIONTYPE")) {
-      ScalarColumn<String> velDefCol(spectralTable, "NFRA_CONVERSIONTYPE");
+      ScalarColumn<std::string> velDefCol(spectralTable, "NFRA_CONVERSIONTYPE");
       velDef = velDefCol(0);
       ToUpperCaseInPlace(velDef);
       header.define("VELDEF", velDef);
@@ -1380,9 +1382,9 @@ bool MSFitsOutputAstron::writeSU(FitsOutput* output, const MeasurementSet& ms,
   FITSTableWriter writer(output, desc, strlengths, nrfield, header, units, false);
 
   RecordFieldPtr<int> idno(writer.row(), "ID. NO.");
-  RecordFieldPtr<String> source(writer.row(), "SOURCE");
+  RecordFieldPtr<std::string> source(writer.row(), "SOURCE");
   RecordFieldPtr<int> qual(writer.row(), "QUAL");
-  RecordFieldPtr<String> calcode(writer.row(), "CALCODE");
+  RecordFieldPtr<std::string> calcode(writer.row(), "CALCODE");
   RecordFieldPtr<Array<float>> iflux(writer.row(), "IFLUX");
   RecordFieldPtr<Array<float>> qflux(writer.row(), "QFLUX");
   RecordFieldPtr<Array<float>> uflux(writer.row(), "UFLUX");
@@ -1627,7 +1629,7 @@ bool MSFitsOutputAstron::writeGC(FitsOutput* output, const MeasurementSet& ms, c
   // We need to write an entry per antenna (and spw if !combineSpw).
   // So sort the SYSCAL table in that order and skip duplicate
   // spectral-windows. Use insertion sort, since the table is already in order.
-  Block<String> sortNames(2);
+  Block<std::string> sortNames(2);
   sortNames[0] = MSSysCal::columnName(MSSysCal::ANTENNA_ID);
   sortNames[1] = MSSysCal::columnName(MSSysCal::TIME);
   Table sorcal = syscal.sort(sortNames, Sort::Ascending, Sort::InsSort + Sort::NoDuplicates);
@@ -1830,7 +1832,7 @@ void MSFitsOutputAstron::getStartHA(double& startTime, double& startHA, const Me
   MDirection delay(mscol.field().delayDirMeas(fieldId));
 
   // Get the observatory's position.
-  String obsName = mscol.observation().telescopeName()(obsId);
+  std::string obsName = mscol.observation().telescopeName()(obsId);
   MPosition pos;
   MeasTable::Observatory(pos, obsName);
 
@@ -1933,7 +1935,7 @@ Table MSFitsOutputAstron::handleSysCal(const MeasurementSet& ms, const Vector<in
         syscal.col(MSSysCal::columnName(MSSysCal::SPECTRAL_WINDOW_ID)).in(TableExprNode(spwids)));
   }
   // Sort the SYSCAL table in order of antenna, time, spectral-window.
-  Block<String> sortNames(3);
+  Block<std::string> sortNames(3);
   sortNames[0] = MSSysCal::columnName(MSSysCal::ANTENNA_ID);
   sortNames[1] = MSSysCal::columnName(MSSysCal::TIME);
   sortNames[2] = MSSysCal::columnName(MSSysCal::SPECTRAL_WINDOW_ID);

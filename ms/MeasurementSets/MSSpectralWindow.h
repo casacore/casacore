@@ -30,6 +30,8 @@
 #include <casacore/ms/MeasurementSets/MSTable.h>
 #include <casacore/ms/MeasurementSets/MSSpWindowEnums.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -85,8 +87,9 @@ class MSSpectralWindow : public MSSpectralWindowEnums, public MSTable<MSSpectral
   //   <li> AipsError
   // </thrown>
   // <group name=tableLikeConstructors>
-  MSSpectralWindow(const String &tableName, TableOption = Table::Old);
-  MSSpectralWindow(const String &tableName, const String &tableDescName, TableOption = Table::Old);
+  MSSpectralWindow(const std::string &tableName, TableOption = Table::Old);
+  MSSpectralWindow(const std::string &tableName, const std::string &tableDescName,
+                   TableOption = Table::Old);
   MSSpectralWindow(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSSpectralWindow(const Table &table);
   MSSpectralWindow(const MSSpectralWindow &other);
@@ -110,8 +113,8 @@ class MSSpectralWindow : public MSSpectralWindowEnums, public MSTable<MSSpectral
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSSpectralWindow referenceCopy(const String &newTableName,
-                                 const Block<String> &writableColumns) const;
+  MSSpectralWindow referenceCopy(const std::string &newTableName,
+                                 const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

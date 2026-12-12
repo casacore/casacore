@@ -26,6 +26,8 @@
 #include <casacore/tables/DataMan/VirtColEng.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 VirtualColumnEngine::~VirtualColumnEngine() {}
@@ -46,21 +48,22 @@ rownr_t VirtualColumnEngine::resync64(rownr_t nrow) { return nrow; }
 void VirtualColumnEngine::prepare() {}
 void VirtualColumnEngine::deleteManager() {}
 
-DataManagerColumn* VirtualColumnEngine::makeScalarColumn(const String& columnName, int,
-                                                         const String&) {
+DataManagerColumn* VirtualColumnEngine::makeScalarColumn(const std::string& columnName, int,
+                                                         const std::string&) {
   throw(DataManUnknownVirtualColumn(columnName, dataManagerType()));
   return nullptr;
 }
-DataManagerColumn* VirtualColumnEngine::makeIndArrColumn(const String& columnName, int,
-                                                         const String&) {
+DataManagerColumn* VirtualColumnEngine::makeIndArrColumn(const std::string& columnName, int,
+                                                         const std::string&) {
   throw(DataManUnknownVirtualColumn(columnName, dataManagerType()));
   return nullptr;
 }
 
 // # Creating a direct array is by default the same as creating
 // # an indirect array.
-DataManagerColumn* VirtualColumnEngine::makeDirArrColumn(const String& columnName, int dataType,
-                                                         const String& dataTypeId) {
+DataManagerColumn* VirtualColumnEngine::makeDirArrColumn(const std::string& columnName,
+                                                         int dataType,
+                                                         const std::string& dataTypeId) {
   return makeIndArrColumn(columnName, dataType, dataTypeId);
 }
 

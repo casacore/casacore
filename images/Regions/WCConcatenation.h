@@ -31,6 +31,8 @@
 #include <casacore/images/Regions/WCCompound.h>
 #include <casacore/images/Regions/WCBox.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -128,16 +130,16 @@ class WCConcatenation : public WCCompound {
   virtual WCRegion* cloneRegion() const;
 
   // Get the class name (to store in the record).
-  static String className();
+  static std::string className();
 
   // Get the region type.  Returns className()
-  virtual String type() const;
+  virtual std::string type() const;
 
   // Convert the (derived) object to a record.
-  virtual TableRecord toRecord(const String& tableName) const;
+  virtual TableRecord toRecord(const std::string& tableName) const;
 
   // Convert correct object from a record.
-  static WCConcatenation* fromRecord(const TableRecord&, const String& tableName);
+  static WCConcatenation* fromRecord(const TableRecord&, const std::string& tableName);
 
  protected:
   // Convert to an LCRegion using the given coordinate system and shape.

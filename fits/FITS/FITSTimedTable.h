@@ -31,6 +31,8 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Containers/RecordField.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -91,7 +93,7 @@ class FITSTimedTable : public FITSTabular {
 
   virtual bool hasChanged() const { return hasChanged_p; }
   virtual void resetChangedFlag() { hasChanged_p = false; }
-  virtual const String &name() const { return table_p->name(); }
+  virtual const std::string &name() const { return table_p->name(); }
   virtual bool pastEnd() const;
   virtual bool pastEnd();
   virtual void next();

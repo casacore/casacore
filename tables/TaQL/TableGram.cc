@@ -35,6 +35,7 @@
 #include <casacore/casa/Utilities/MUString.h>
 #include <casacore/casa/Quanta/MVAngle.h>
 #include <stack>
+#include <string>
 
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
@@ -86,7 +87,7 @@ class TableGramState {
 };
 
 // # Parse the command.
-int tableGramParseCommand(const String& command) {
+int tableGramParseCommand(const std::string& command) {
   // Save current state for re-entrancy.
   int sav_yy_start = yy_start;
   const char* savStrpTableGram = strpTableGram;
@@ -125,11 +126,11 @@ int tableGramInput(char* buf, int max_size) {
 }
 
 void TableGramerror(const char*) {
-  throw TableGramError(tableGramPosition(), String(TableGramtext));
+  throw TableGramError(tableGramPosition(), std::string(TableGramtext));
 }
 
-String tableGramRemoveEscapes(const String& in) {
-  String out;
+std::string tableGramRemoveEscapes(const std::string& in) {
+  std::string out;
   int leng = in.length();
   for (int i = 0; i < leng; i++) {
     if (in[i] == '\\') {
@@ -140,8 +141,8 @@ String tableGramRemoveEscapes(const String& in) {
   return out;
 }
 
-String tableGramRemoveEscapesQuotes(const String& in) {
-  String out;
+std::string tableGramRemoveEscapesQuotes(const std::string& in) {
+  std::string out;
   char quote = 0;
   int leng = in.length();
   for (int i = 0; i < leng; i++) {
@@ -163,11 +164,11 @@ String tableGramRemoveEscapesQuotes(const String& in) {
   return out;
 }
 
-String tableGramRemoveQuotes(const String& in) {
+std::string tableGramRemoveQuotes(const std::string& in) {
   // # A string is formed as "..."'...''...' etc.
   // # All ... parts will be extracted and concatenated into an output string.
-  String out;
-  String str = in;
+  std::string out;
+  std::string str = in;
   int leng = str.length();
   int pos = 0;
   while (pos < leng) {
@@ -182,10 +183,10 @@ String tableGramRemoveQuotes(const String& in) {
   return out;
 }
 
-double tableGramParseTime(const String& in) {
+double tableGramParseTime(const std::string& in) {
   Quantity res;
   // # Skip a possible leading / which acts as an escape character.
-  String val(in);
+  std::string val(in);
   if (val.length() > 0 && val[0] == '/') {
     val = val.substr(1);
   }
@@ -195,7 +196,7 @@ double tableGramParseTime(const String& in) {
   return MVAngle(res).radian();
 }
 
-MVTime tableGramParseDateTime(const String& in) {
+MVTime tableGramParseDateTime(const std::string& in) {
   MUString str(in);
   Quantity res;
   if (!MVTime::read(res, str)) {

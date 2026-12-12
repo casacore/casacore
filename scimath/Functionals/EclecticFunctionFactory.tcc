@@ -29,6 +29,8 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Containers/Record.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -37,7 +39,7 @@ EclecticFunctionFactory<T>::EclecticFunctionFactory()
 
 template <class T>
 EclecticFunctionFactory<T>::~EclecticFunctionFactory() {
-  MapIter<String, OrderedPair<FunctionFactory<T> *, bool>> iter(lookup);
+  MapIter<std::string, OrderedPair<FunctionFactory<T> *, bool>> iter(lookup);
   OrderedPair<FunctionFactory<T> *, bool> val;
 
   for (; !iter.atEnd(); ++iter) {
@@ -51,7 +53,7 @@ Function<T> *EclecticFunctionFactory<T>::create(const Record &gr) const
     throw(FunctionFactoryError) {
   if (!gr.isDefined("functype")) throw InvalidSerializationError("No functype field defined");
   // try {
-  String ftype;
+  std::string ftype;
   ftype = gr.asString(RecordFieldId("functype"));
   if (!ftype.size()) {
     throw InvalidSerializationError("Empty value for functype field");
@@ -66,7 +68,7 @@ Function<T> *EclecticFunctionFactory<T>::create(const Record &gr) const
 }
 
 template <class T>
-void EclecticFunctionFactory<T>::addFactory(const String &type, FunctionFactory<T> *factory,
+void EclecticFunctionFactory<T>::addFactory(const std::string &type, FunctionFactory<T> *factory,
                                             bool own) {
   lookup.define(type, OrderedPair<FunctionFactory<T> *, bool>(factory, own));
 }

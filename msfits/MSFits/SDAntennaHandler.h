@@ -28,9 +28,11 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Containers/RecordField.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/measures/Measures/MPosition.h>
 #include <casacore/casa/Arrays/Array.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -113,14 +115,14 @@ class SDAntennaHandler {
   int antennaId() { return rownr_p; }
 
   // get the telescope name
-  String telescopeName() { return name_p; }
+  std::string telescopeName() { return name_p; }
 
   // get the telescope position
   const MPosition &telescopePosition() { return position_p; }
 
  private:
   ColumnsIndex *index_p;
-  RecordFieldPtr<String> nameKey_p, stationKey_p, mountKey_p;
+  RecordFieldPtr<std::string> nameKey_p, stationKey_p, mountKey_p;
   RecordFieldPtr<double> dishDiameterKey_p;
   RecordFieldPtr<int> orbitIdKey_p, phasedIdKey_p;
   RecordFieldPtr<bool> flagRowKey_p;
@@ -130,17 +132,17 @@ class SDAntennaHandler {
   int rownr_p;
 
   // pointers to fields in record, only used if attached
-  RORecordFieldPtr<String> telescopField_p;
+  RORecordFieldPtr<std::string> telescopField_p;
 
   // telescope position might be a double or float,
   // just remember its location
   int siteLongFldNum_p, siteLatFldNum_p, siteElevFldNum_p;
 
-  String name_p;
+  std::string name_p;
   MPosition position_p;
 
   // fields which might exist if this SDFITS was converted from an MS using ms2sdfits
-  RORecordFieldPtr<String> mountField_p, msNameField_p, stationField_p;
+  RORecordFieldPtr<std::string> mountField_p, msNameField_p, stationField_p;
   RORecordFieldPtr<int> orbitIdField_p, phasedArrayIdField_p;
   RORecordFieldPtr<double> dishDiameterField_p;
   RORecordFieldPtr<Array<double>> offsetField_p, positionField_p;

@@ -25,17 +25,20 @@
 
 // # Includes
 #include <casacore/casa/Utilities/MUString.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Utilities/Regex.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Constructors
 MUString::MUString() : str(), ptr(0), len(0), stack(0), stpt(0), stat(true), lget() {}
 
-MUString::MUString(const String &in)
+MUString::MUString(const std::string &in)
     : str(in), ptr(0), len(in.length()), stack(0), stpt(0), stat(true), lget() {}
 
 MUString::MUString(const char *in)
@@ -58,7 +61,7 @@ MUString &MUString::operator=(const MUString &other) {
     stack = Block<unsigned int>(0);
     stpt = 0;
     stat = true;
-    lget = String();
+    lget = std::string();
   }
   return *this;
 }
@@ -67,7 +70,7 @@ MUString &MUString::operator=(const MUString &other) {
 MUString::~MUString() {}
 
 // Operators
-String MUString::operator()() { return get(); }
+std::string MUString::operator()() { return get(); }
 
 // General member functions
 void MUString::push() {
@@ -255,14 +258,14 @@ bool MUString::testAlphaNum() const {
 
 char MUString::getChar() { return (ptr < len ? str[ptr++] : ' '); }
 
-String MUString::getAlpha() {
+std::string MUString::getAlpha() {
   int p = initLast();
   if (tSkipAlpha()) setLast(p);
   return lget;
   ;
 }
 
-String MUString::getAlphaNum() {
+std::string MUString::getAlphaNum() {
   int p = initLast();
   if (tSkipAlphaNum()) setLast(p);
   return lget;
@@ -272,21 +275,21 @@ bool MUString::testString(const Regex &ex) const {
   return (ptr < len && RegexIndex(str.substr(ptr), ex) == 0);
 }
 
-bool MUString::testString(const String &ex) const {
+bool MUString::testString(const std::string &ex) const {
   if (ptr < len) {
     int tl = (len - ptr < ex.length()) ? len - ptr : ex.length();
-    String t = str.substr(ptr, tl);
+    std::string t = str.substr(ptr, tl);
     return t == ex;
   }
   return false;
 }
 
-bool MUString::testStringNC(const String &ex) const {
+bool MUString::testStringNC(const std::string &ex) const {
   if (ptr < len) {
     int tl = (len - ptr < ex.length()) ? len - ptr : ex.length();
-    String t = str.substr(ptr, tl);
+    std::string t = str.substr(ptr, tl);
     ToLowerCaseInPlace(t);
-    String u = ex;
+    std::string u = ex;
     ToLowerCaseInPlace(u);
     return t == u;
   }
@@ -297,11 +300,11 @@ bool MUString::tSkipString(const Regex &ex) {
   return (testString(ex) ? (skipString(ex), true) : false);
 }
 
-bool MUString::tSkipString(const String &ex) {
+bool MUString::tSkipString(const std::string &ex) {
   return (testString(ex) ? (skipString(ex), true) : false);
 }
 
-bool MUString::tSkipStringNC(const String &ex) {
+bool MUString::tSkipStringNC(const std::string &ex) {
   return (testStringNC(ex) ? (skipStringNC(ex), true) : false);
 }
 
@@ -309,27 +312,27 @@ void MUString::skipString(const Regex &ex) {
   if (testString(ex)) adjustPtr(ptr + RegexSubStr(str, ex, ptr).length());
 }
 
-void MUString::skipString(const String &ex) {
+void MUString::skipString(const std::string &ex) {
   if (testString(ex)) adjustPtr(ptr + ex.length());
 }
 
-void MUString::skipStringNC(const String &ex) {
+void MUString::skipStringNC(const std::string &ex) {
   if (testStringNC(ex)) adjustPtr(ptr + ex.length());
 }
 
-String MUString::getString(const Regex &ex) {
+std::string MUString::getString(const Regex &ex) {
   int p = initLast();
   if (tSkipString(ex)) setLast(p);
   return lget;
 }
 
-String MUString::getString(const String &ex) {
+std::string MUString::getString(const std::string &ex) {
   int p = initLast();
   if (tSkipString(ex)) setLast(p);
   return lget;
 }
 
-String MUString::getStringNC(const String &ex) {
+std::string MUString::getStringNC(const std::string &ex) {
   int p = initLast();
   if (tSkipStringNC(ex)) setLast(p);
   return lget;
@@ -365,11 +368,11 @@ int MUString::freqChar(char ch) const {
   return c;
 }
 
-String MUString::get() { return get(ptr, len); }
+std::string MUString::get() { return get(ptr, len); }
 
-String MUString::get(unsigned int st) { return get(st, len); }
+std::string MUString::get(unsigned int st) { return get(st, len); }
 
-String MUString::get(unsigned int st, unsigned int nd) {
+std::string MUString::get(unsigned int st, unsigned int nd) {
   push();
   adjustPtr(st);
   int p = initLast();
@@ -387,12 +390,12 @@ bool MUString::eos() const { return (ptr >= len); }
 
 bool MUString::status() const { return stat; }
 
-const String &MUString::lastGet() const { return lget; }
+const std::string &MUString::lastGet() const { return lget; }
 
 void MUString::adjustPtr(int in) { ptr = in < 0 ? 0 : (in > (int)len ? len : in); }
 
 int MUString::initLast() {
-  static String em;
+  static std::string em;
   stat = false;
   lget = em;
   return ptr;
@@ -405,9 +408,9 @@ void MUString::setLast(int st) {
   }
 }
 
-unsigned int MUString::minimaxNC(const String &in, int N_name, const String tname[]) {
+unsigned int MUString::minimaxNC(const std::string &in, int N_name, const std::string tname[]) {
   int i;
-  String a = upcase(in);
+  std::string a = upcase(in);
   // Exact fit?
   for (i = 0; i < N_name; i++) {
     if (a == upcase(tname[i])) break;
@@ -416,7 +419,7 @@ unsigned int MUString::minimaxNC(const String &in, int N_name, const String tnam
   if (i >= N_name) {
     size_t ia = a.length();
     for (i = 0; i < N_name; i++) {
-      String b = upcase(tname[i]);
+      std::string b = upcase(tname[i]);
       size_t ib = b.length();
       ib = ia < ib ? ia : ib;
       if (a.substr(0, ib) == b.substr(0, ib)) {
@@ -437,16 +440,16 @@ unsigned int MUString::minimaxNC(const String &in, int N_name, const String tnam
   return i;
 }
 
-unsigned int MUString::minimaxNC(const String &in, const Vector<String> &tname) {
+unsigned int MUString::minimaxNC(const std::string &in, const Vector<std::string> &tname) {
   bool delIt;
-  const String *stor = tname.getStorage(delIt);
+  const std::string *stor = tname.getStorage(delIt);
   unsigned int rt = minimaxNC(in, tname.nelements(), stor);
   tname.freeStorage(stor, delIt);
   return rt;
 }
 
 ostream &operator<<(ostream &os, const MUString &in) {
-  if (in.ptr < in.len) os << String(in.str).substr(in.ptr);
+  if (in.ptr < in.len) os << std::string(in.str).substr(in.ptr);
   return os;
 }
 

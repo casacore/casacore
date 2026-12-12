@@ -34,11 +34,11 @@
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/measures/Measures/Measure.h>
 #include <casacore/measures/Measures/MeasFrame.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 // # Forward declarations
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
-class String;
 class MeasureHolder;
 class MeasComet;
 
@@ -46,19 +46,19 @@ class MeasuresProxy {
  public:
   MeasuresProxy();
   virtual ~MeasuresProxy();
-  Record measure(const Record& rec, const String& str, const Record& form);
+  Record measure(const Record& rec, const std::string& str, const Record& form);
   bool doframe(const Record& rec);
-  String dirshow(const Record& rec);
-  Record doptorv(const Record& rec, const String& str);
-  Record doptofreq(const Record& rec, const String& str, const Quantity& form);
+  std::string dirshow(const Record& rec);
+  Record doptorv(const Record& rec, const std::string& str);
+  Record doptofreq(const Record& rec, const std::string& str, const Quantity& form);
   Record todop(const Record& rec, const Quantity& form);
   Record torest(const Record& rec, const Record& form);
-  Vector<String> obslist();
-  Vector<String> srclist();
-  Vector<String> linelist();
-  Record observatory(const String& str);
-  Record source(const String& str);
-  Record line(const String& str);
+  Vector<std::string> obslist();
+  Vector<std::string> srclist();
+  Vector<std::string> linelist();
+  Record observatory(const std::string& str);
+  Record source(const std::string& str);
+  Record line(const std::string& str);
   Record alltyp(const Record& rec);
   Quantum<Vector<double>> posangle(const Record& lrec, const Record& rrec);
   Quantum<Vector<double>> separation(const Record& lrec, const Record& rrec);
@@ -66,18 +66,19 @@ class MeasuresProxy {
   Record expand(const Record& mhrec);
 
  private:
-  String vec2str(const Vector<String>& lst);
+  std::string vec2str(const Vector<std::string>& lst);
   bool doFrame(const MeasureHolder& in);
-  bool doFrame(const String& in);
-  bool makeMeasure(String& error, MeasureHolder& out, const MeasureHolder& in, const String& outref,
-                   const Record& off);
-  bool toUvw(String& error, MeasureHolder& out, Vector<double>& xyz, Vector<double>& dot,
+  bool doFrame(const std::string& in);
+  bool makeMeasure(std::string& error, MeasureHolder& out, const MeasureHolder& in,
+                   const std::string& outref, const Record& off);
+  bool toUvw(std::string& error, MeasureHolder& out, Vector<double>& xyz, Vector<double>& dot,
              const MeasureHolder& in);
-  bool expandIt(String& error, MeasureHolder& out, Vector<double>& xyz, const MeasureHolder& in);
+  bool expandIt(std::string& error, MeasureHolder& out, Vector<double>& xyz,
+                const MeasureHolder& in);
   MeasureHolder rec2mh(const Record& rec);
   Record mh2rec(const MeasureHolder& mh);
 
-  static String getMeasureType(const Record& in);
+  static std::string getMeasureType(const Record& in);
 
   // # Data
   //  The globally used MeasFrame for this DO

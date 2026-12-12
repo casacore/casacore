@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSObservation.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -36,11 +35,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSObservation::MSObservation() : hasBeenDestroyed_p(true) {}
 
-MSObservation::MSObservation(const String &tableName, TableOption option)
+MSObservation::MSObservation(const std::string &tableName, TableOption option)
     : MSTable<MSObservationEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -49,7 +50,7 @@ MSObservation::MSObservation(const String &tableName, TableOption option)
                   "table is not a valid MSObservation"));
 }
 
-MSObservation::MSObservation(const String &tableName, const String &tableDescName,
+MSObservation::MSObservation(const std::string &tableName, const std::string &tableDescName,
                              TableOption option)
     : MSTable<MSObservationEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
@@ -152,8 +153,8 @@ MSTableMaps MSObservation::initMaps() {
   return maps;
 }
 
-MSObservation MSObservation::referenceCopy(const String &newTableName,
-                                           const Block<String> &writableColumns) const {
+MSObservation MSObservation::referenceCopy(const std::string &newTableName,
+                                           const Block<std::string> &writableColumns) const {
   return MSObservation(MSTable<MSObservationEnums>::referenceCopy(newTableName, writableColumns));
 }
 

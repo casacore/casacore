@@ -28,7 +28,7 @@
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/ms/MeasurementSets/MSFeedColumns.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/ms/MSSel/MSSelectionTools.h>
 #include <casacore/ms/MSSel/MSSelectionErrorHandler.h>

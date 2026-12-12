@@ -132,7 +132,7 @@ static inline uint64_t get_cgroup_limit(std::string group, std::string value,
                                         std::string sub_value = "") {
   uint64_t result = std::numeric_limits<uint64_t>::max();
   // assume common location, technically one needs to search for mounts
-  const std::string cgroup = std::string("/sys/fs/cgroup/") + group + "/";
+  const std::string cgroup = "/sys/fs/cgroup/" + group + "/";
 
   // get hierarchy of current process, v1 format: id:controller:hierarchy
   std::string line;

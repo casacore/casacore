@@ -29,6 +29,7 @@
 #include <casacore/casa/string.h>
 #include <casacore/casa/stdio.h>
 #include <assert.h>
+#include <string>
 #include <casacore/casa/sstream.h>
 // # include <casacore/casa/strsteam.h>
 
@@ -730,7 +731,7 @@ char *HeaderDataUnit::assign(FITS::ReservedName nm, int ndx) {
   return s;
 }
 //=============================================================================
-Vector<String> HeaderDataUnit::kwlist_str(bool length80) { return fin->kwlist_str(length80); }
+Vector<std::string> HeaderDataUnit::kwlist_str(bool length80) { return fin->kwlist_str(length80); }
 //=============================================================================
 int HeaderDataUnit::read_data(char *addr, int nb) {
   return (fin ? fin->read(hdu_type, addr, nb) : 0);

@@ -25,8 +25,9 @@
 
 #include <casacore/casa/IO/ByteSink.h>
 #include <casacore/casa/IO/TypeIO.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -112,13 +113,13 @@ ByteSink& ByteSink::operator<<(const DComplex& value) {
   return *this;
 }
 
-ByteSink& ByteSink::operator<<(const String& value) {
+ByteSink& ByteSink::operator<<(const std::string& value) {
   itsTypeIO->write(1, &value);
   return *this;
 }
 
 ByteSink& ByteSink::operator<<(const char* value) {
-  String str(value);
+  std::string str(value);
   itsTypeIO->write(1, &str);
   return *this;
 }
@@ -155,6 +156,6 @@ void ByteSink::write(size_t nvalues, const Complex* value) { itsTypeIO->write(nv
 
 void ByteSink::write(size_t nvalues, const DComplex* value) { itsTypeIO->write(nvalues, value); }
 
-void ByteSink::write(size_t nvalues, const String* value) { itsTypeIO->write(nvalues, value); }
+void ByteSink::write(size_t nvalues, const std::string* value) { itsTypeIO->write(nvalues, value); }
 
 }  // namespace casacore

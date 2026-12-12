@@ -24,14 +24,17 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/measures/Measures/MeasIERS.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Containers/RecordField.h>
 
+#include <string>
+
 using namespace casacore;
 
 int main(int argc, char* argv[]) {
-  String tableName("Observatories");
+  std::string tableName("Observatories");
   if (argc > 1) {
     tableName = argv[1];
   }
@@ -46,16 +49,16 @@ int main(int argc, char* argv[]) {
       cerr << endl;
       return 0;
     }
-    String tableNameLC = tableName;
+    std::string tableNameLC = tableName;
     ToLowerCaseInPlace(tableNameLC);
     Table table;
     TableRecord kws;
     ROTableRow row;
     RORecordFieldPtr<double> rfp[1];
-    String vs;
+    std::string vs;
     double dt;
     int N = 0;
-    String rfn[1];
+    std::string rfn[1];
     if (!MeasIERS::getTable(table, kws, row, rfp, vs, dt, N, rfn, tableName,
                             "measures." + tableNameLC + ".directory", "")) {
       cerr << tableName << " measures table could not be found" << endl;

@@ -38,6 +38,7 @@
 #include <cstdlib>
 #include <memory>
 #include <array>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -95,8 +96,8 @@ static const std::array<unsigned int, 256>& CRCTable() {
   problem because data blocks will be removed very seldomly.
  */
 
-MultiFile::MultiFile(const String& name, ByteIO::OpenOption option, int blockSize, bool useODirect,
-                     bool useCRC)
+MultiFile::MultiFile(const std::string& name, ByteIO::OpenOption option, int blockSize,
+                     bool useODirect, bool useCRC)
     : MultiFileBase(name, blockSize, useODirect),
       itsNrContUsed{0, 0},
       itsHdrContInx(0),  // Start using the first continuation block
@@ -105,7 +106,7 @@ MultiFile::MultiFile(const String& name, ByteIO::OpenOption option, int blockSiz
   init(option);
 }
 
-MultiFile::MultiFile(const String& name, const std::shared_ptr<MultiFileBase>& parent,
+MultiFile::MultiFile(const std::string& name, const std::shared_ptr<MultiFileBase>& parent,
                      ByteIO::OpenOption option, int blockSize)
     // Use parent's block size if not specified.
     // A child MultiFile does not use CRC.
@@ -118,7 +119,8 @@ MultiFile::MultiFile(const String& name, const std::shared_ptr<MultiFileBase>& p
 }
 
 std::shared_ptr<MultiFileBase> MultiFile::makeNested(const std::shared_ptr<MultiFileBase>& parent,
-                                                     const String& name, ByteIO::OpenOption option,
+                                                     const std::string& name,
+                                                     ByteIO::OpenOption option,
                                                      int blockSize) const {
   return std::make_shared<MultiFile>(name, parent, option, blockSize);
 }

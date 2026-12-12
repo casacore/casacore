@@ -34,11 +34,13 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 WCLELMask::WCLELMask() : itsImageExpr(nullptr), itsLattExpr(nullptr), itsLattNode(nullptr) {}
 
-WCLELMask::WCLELMask(const String& command)
+WCLELMask::WCLELMask(const std::string& command)
     : itsCommand(command), itsImageExpr(nullptr), itsLattExpr(nullptr), itsLattNode(nullptr) {
   processCommand();
 }
@@ -165,7 +167,7 @@ unsigned int WCLELMask::ndim() const {
   return 0;
 }
 
-TableRecord WCLELMask::toRecord(const String&) const {
+TableRecord WCLELMask::toRecord(const std::string&) const {
   // Create record
   TableRecord rec;
   defineRecordFields(rec, className());
@@ -173,9 +175,9 @@ TableRecord WCLELMask::toRecord(const String&) const {
   return rec;
 }
 
-WCLELMask* WCLELMask::fromRecord(const TableRecord& rec, const String&) {
+WCLELMask* WCLELMask::fromRecord(const TableRecord& rec, const std::string&) {
   // Get the expression.
-  String command = rec.asString("expr");
+  std::string command = rec.asString("expr");
   return new WCLELMask(command);
 }
 
@@ -219,8 +221,8 @@ LCRegion* WCLELMask::doToLCRegion(const CoordinateSystem&, const IPosition& latt
   return new LCLELMask(itsImageExpr->expression());
 }
 
-String WCLELMask::className() { return "WCLELMask"; }
+std::string WCLELMask::className() { return "WCLELMask"; }
 
-String WCLELMask::type() const { return className(); }
+std::string WCLELMask::type() const { return className(); }
 
 }  // namespace casacore

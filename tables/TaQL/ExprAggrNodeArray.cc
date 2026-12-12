@@ -31,6 +31,8 @@
 #include <casacore/tables/TaQL/ExprNodeUtil.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprAggrNodeArray::TableExprAggrNodeArray(TableExprFuncNode::FunctionType ftype,
@@ -206,7 +208,7 @@ MArray<DComplex> TableExprAggrNodeArray::getArrayDComplex(const TableExprId& id)
   TableExprGroupFuncSet& set = aid.result().funcSet(id.rownr());
   return set.getFuncs()[itsFunc->seqnr()]->getArrayDComplex();
 }
-MArray<String> TableExprAggrNodeArray::getArrayString(const TableExprId& id) {
+MArray<std::string> TableExprAggrNodeArray::getArrayString(const TableExprId& id) {
   const TableExprIdAggr& aid = TableExprIdAggr::cast(id);
   if (itsFunc->isLazy()) {
     return itsFunc->getArrayString(aid.result().ids(id.rownr()));

@@ -31,6 +31,8 @@
 #include <casacore/lattices/LEL/LELInterface.h>
 #include <casacore/lattices/LEL/LELBinaryEnums.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -119,7 +121,7 @@ class LELBinary : public LELInterface<T> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>
@@ -218,7 +220,7 @@ class LELBinaryCmp : public LELInterface<bool> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>
@@ -312,7 +314,7 @@ class LELBinaryBool : public LELInterface<bool> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>

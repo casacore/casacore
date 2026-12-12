@@ -30,6 +30,8 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Containers/RecordField.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -110,7 +112,7 @@ class SDSourceHandler {
   int sourceId() { return sourceId_p; }
 
  private:
-  RecordFieldPtr<String> nameKey_p, codeKey_p;
+  RecordFieldPtr<std::string> nameKey_p, codeKey_p;
   ColumnsIndex *index_p;
   MSSource *msSource_p;
   MSSourceColumns *msSourceCols_p;
@@ -125,7 +127,7 @@ class SDSourceHandler {
   // floating point fields that we can't be certain of their type
   int restfreq_p, vframe_p;
   // String fields
-  RORecordFieldPtr<String> transiti_p, molecule_p, object_p, obsmode_p;
+  RORecordFieldPtr<std::string> transiti_p, molecule_p, object_p, obsmode_p;
 
   // which optional colums exist
   bool hasTransition_p, hasRestFreq_p, hasSysVel_p, hasPosition_p;

@@ -29,15 +29,17 @@
 
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-FITSErrorImage::FITSErrorImage(const String& name, unsigned int whichRep, unsigned int whichHDU,
-                               FITSErrorImage::ErrorType errtype)
+FITSErrorImage::FITSErrorImage(const std::string& name, unsigned int whichRep,
+                               unsigned int whichHDU, FITSErrorImage::ErrorType errtype)
     : FITSImage(name, whichRep, whichHDU), errtype_p(errtype) {
   setupMask();
 }
 
-FITSErrorImage::FITSErrorImage(const String& name, const MaskSpecifier& maskSpec,
+FITSErrorImage::FITSErrorImage(const std::string& name, const MaskSpecifier& maskSpec,
                                unsigned int whichRep, unsigned int whichHDU,
                                FITSErrorImage::ErrorType errtype)
     : FITSImage(name, maskSpec, whichRep, whichHDU), errtype_p(errtype) {
@@ -67,7 +69,7 @@ FITSErrorImage::~FITSErrorImage() {}
 
 ImageInterface<float>* FITSErrorImage::cloneII() const { return new FITSErrorImage(*this); }
 
-String FITSErrorImage::imageType() const { return "FITSErrorImage"; }
+std::string FITSErrorImage::imageType() const { return "FITSErrorImage"; }
 
 bool FITSErrorImage::doGetSlice(Array<float>& buffer, const Slicer& section) {
   // set up the arrays
@@ -129,7 +131,7 @@ void FITSErrorImage::doPutSlice(const Array<float>&, const IPosition&, const IPo
                 "is not possible as FITSErrorImage is not writable"));
 }
 
-FITSErrorImage::ErrorType FITSErrorImage::stringToErrorType(const String errorTypeStr) {
+FITSErrorImage::ErrorType FITSErrorImage::stringToErrorType(const std::string errorTypeStr) {
   // convert the string to an error type
   if (!errorTypeStr.compare("MSE"))
     return MSE;
@@ -143,7 +145,7 @@ FITSErrorImage::ErrorType FITSErrorImage::stringToErrorType(const String errorTy
     return UNKNOWN;
 }
 
-String FITSErrorImage::errorTypeToString(const FITSErrorImage::ErrorType errType) {
+std::string FITSErrorImage::errorTypeToString(const FITSErrorImage::ErrorType errType) {
   // convert the error type to a string
   switch (errType) {
     case MSE:

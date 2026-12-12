@@ -31,6 +31,7 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/iostream.h>
 #include <sstream>
+#include <string>
 
 #include <casacore/casa/namespace.h>
 // # Forward Declarations
@@ -41,8 +42,8 @@
 void testBasic() {
   // Do some basic tests for a simple regex.
   Regex exp("a?bcd(bcdcdd)?");
-  AlwaysAssertExit(exp.match("bdc", 3) == String::npos);
-  AlwaysAssertExit(exp.match("abcd", 3) == String::npos);
+  AlwaysAssertExit(exp.match("bdc", 3) == std::string::npos);
+  AlwaysAssertExit(exp.match("abcd", 3) == std::string::npos);
   AlwaysAssertExit(exp.match("abcd", 4) == 4);
   AlwaysAssertExit(exp.match("abcdbcdcdd", 10) == 10);
   AlwaysAssertExit(exp.match("abcdbcdcdd", 10) == 10);
@@ -57,16 +58,16 @@ void testBasic() {
   // Test valid start positions.
   AlwaysAssertExit(exp.match("abcde", 5, 0) == 4);
   AlwaysAssertExit(exp.match("abcde", 5, 1) == 3);
-  AlwaysAssertExit(exp.match("abcde", 5, 2) == String::npos);
+  AlwaysAssertExit(exp.match("abcde", 5, 2) == std::string::npos);
   AlwaysAssertExit(exp.match("abcde", 5, -5) == 4);
   AlwaysAssertExit(exp.match("abcde", 5, -4) == 3);
-  AlwaysAssertExit(exp.match("abcde", 5, -3) == String::npos);
+  AlwaysAssertExit(exp.match("abcde", 5, -3) == std::string::npos);
   // Test invalid start positions.
-  AlwaysAssertExit(exp.match("abcde", 5, -6) == String::npos);
-  AlwaysAssertExit(exp.match("abcde", 5, 5) == String::npos);
+  AlwaysAssertExit(exp.match("abcde", 5, -6) == std::string::npos);
+  AlwaysAssertExit(exp.match("abcde", 5, 5) == std::string::npos);
 
   // Test some predefined regex-es.
-  AlwaysAssertExit(RXalpha.match("bcd", 0) == String::npos);
+  AlwaysAssertExit(RXalpha.match("bcd", 0) == std::string::npos);
   AlwaysAssertExit(RXalpha.match("bcd", 1) == 1);
   AlwaysAssertExit(RXalpha.match("bcd", 2) == 2);
   AlwaysAssertExit(RXalpha.match("bcd", 3) == 3);
@@ -104,7 +105,7 @@ void testBasic() {
 
   // Arbitrary strings match.
   Regex exp5(".+");
-  AlwaysAssertExit(exp5.match("", 0) == String::npos);
+  AlwaysAssertExit(exp5.match("", 0) == std::string::npos);
   AlwaysAssertExit(exp5.match("", 1) == 1);
   AlwaysAssertExit(exp5.match("a", 1) == 1);
   AlwaysAssertExit(exp5.match("0123456789", 10) == 10);
@@ -113,7 +114,7 @@ void testBasic() {
 
   // Check that an empty string matches .* but not .+
   AlwaysAssertExit(Regex(".*").match("", 0) == 0);
-  AlwaysAssertExit(Regex(".+").match("", 0) == String::npos);
+  AlwaysAssertExit(Regex(".+").match("", 0) == std::string::npos);
   AlwaysAssertExit(Regex(".*").fullMatch("", 0));
   AlwaysAssertExit(!Regex(".+").fullMatch("", 0));
 
@@ -126,7 +127,7 @@ void testIO() {
   Regex exp2(".+");
   std::ostringstream oss;
   oss << exp5;
-  AlwaysAssertExit(String(oss.str()) == exp5.regexp());
+  AlwaysAssertExit(oss.str() == exp5.regexp());
   cout << "end of testIO" << endl;
 }
 
@@ -138,12 +139,12 @@ void testSearch() {
   AlwaysAssertExit(matchlen == 3);
   AlwaysAssertExit(exp1.search("abcabc345", 9, matchlen) == 0);
   AlwaysAssertExit(matchlen == 3);
-  AlwaysAssertExit(exp1.search("ab345", 5, matchlen) == String::npos);
+  AlwaysAssertExit(exp1.search("ab345", 5, matchlen) == std::string::npos);
   AlwaysAssertExit(exp2.search("12abc345", 8, matchlen) == 2);
   AlwaysAssertExit(matchlen == 3);
   AlwaysAssertExit(exp2.search("abcabc345", 9, matchlen) == 0);
   AlwaysAssertExit(matchlen == 6);
-  AlwaysAssertExit(exp2.search("ab345", 5, matchlen) == String::npos);
+  AlwaysAssertExit(exp2.search("ab345", 5, matchlen) == std::string::npos);
 
   // Test search backwards.
   AlwaysAssertExit(exp1.searchBack("12abc345", 8, matchlen, 0) == 2);
@@ -174,10 +175,10 @@ int main() {
     // Test parallel first to ensure initialization works fine.
     testParallel();
     // Test some specific pattern conversions.
-    AlwaysAssertExit(Regex::toEcma("[][]") == String("[\\]\\[]"));
-    AlwaysAssertExit(Regex::toEcma("[\\]\\[]") == String("[\\]\\[]"));
-    AlwaysAssertExit(Regex::toEcma("[[:alpha:]]") == String("[[:alpha:]]"));
-    AlwaysAssertExit(Regex::toEcma("(the)\\15a") == String("(the)\\1[5]a"));
+    AlwaysAssertExit(Regex::toEcma("[][]") == "[\\]\\[]");
+    AlwaysAssertExit(Regex::toEcma("[\\]\\[]") == "[\\]\\[]");
+    AlwaysAssertExit(Regex::toEcma("[[:alpha:]]") == "[[:alpha:]]");
+    AlwaysAssertExit(Regex::toEcma("(the)\\15a") == "(the)\\1[5]a");
     // Test the Regex functions.
     testBasic();
     testIO();

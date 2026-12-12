@@ -33,6 +33,7 @@
 
 #include <map>
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -104,17 +105,17 @@ class TableCache {
   // Try to find a table with the given name in the cache.
   // Return a pointer to a table if found (thus if already open).
   // Return a zero pointer if not found.
-  PlainTable* operator()(const String& tableName) const;
+  PlainTable* operator()(const std::string& tableName) const;
 
   // Add an open table to the cache.
-  void define(const String& tableName, PlainTable*);
+  void define(const std::string& tableName, PlainTable*);
 
   // Remove an open table.
-  void remove(const String& tableName);
+  void remove(const std::string& tableName);
 
   // Rename an open table.
   // If oldName is not in the cache, nothing will be done.
-  void rename(const String& newName, const String& oldName);
+  void rename(const std::string& newName, const std::string& oldName);
 
   // Determine the number of locked tables opened with the AutoLock option
   // (Locked table means locked for read and/or write).
@@ -127,31 +128,31 @@ class TableCache {
   void relinquishAutoLocks(bool all);
 
   // Get the names of the tables in the cache.
-  Vector<String> getTableNames() const;
+  Vector<std::string> getTableNames() const;
 
   // Get the names of tables locked in this process.
   // By default all locked tables are given (note that a write lock
   // implies a read lock), but it is possible to select on lock type
   // FileLocker::Write and on option (TableLock::AutoLocking,
   // TableLock::ReadLocking, or TableLock::PermanentLocking).
-  Vector<String> getLockedTables(FileLocker::LockType, int lockOption);
+  Vector<std::string> getLockedTables(FileLocker::LockType, int lockOption);
 
   // Flush a possibly cached Table.
-  void flushTable(const String& tableName, bool fsync, bool recursive);
+  void flushTable(const std::string& tableName, bool fsync, bool recursive);
 
   // Look in the cache if the table is already open.
   // If so, check if table option matches.
   // If needed reopen the table for read/write and merge the lock options.
-  PlainTable* lookCache(const String& name, int tableOption, const TableLock& tableInfo);
+  PlainTable* lookCache(const std::string& name, int tableOption, const TableLock& tableInfo);
 
  private:
   // Get the table without doing a mutex lock (for operator()).
-  PlainTable* getTable(const String& tableName) const;
+  PlainTable* getTable(const std::string& tableName) const;
 
   // # void* iso. PlainTable* is used in the map declaration
   // # to reduce the number of template instantiations.
   // # The .cc file will use (fully safe) casts.
-  std::map<String, void*> tableMap_p;
+  std::map<std::string, void*> tableMap_p;
   // # A mutex to synchronize access to the cache.
   mutable std::mutex itsMutex;
 };

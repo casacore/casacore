@@ -29,8 +29,10 @@
 #include <casacore/casa/aips.h>
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/fits/FITS/blockio.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/Vector.h>
+
+#include <string>
 
 // # # include <stdarg.h> // If we ever wan to put varargs support back
 
@@ -134,7 +136,7 @@ class HeaderDataUnit {
   ConstFitsKeywordList &kwlist() { return constkwlist_; }
   // return the header of the chdu as a vector of String. You can
   // force the strings to be length 80 (padded with spaces)
-  Vector<String> kwlist_str(bool length80 = false);
+  Vector<std::string> kwlist_str(bool length80 = false);
   void firstkw() { kwlist_.first(); }
   void lastkw() { kwlist_.last(); }
   const FitsKeyword *nextkw() { return kwlist_.next(); }

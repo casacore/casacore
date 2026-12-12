@@ -61,6 +61,8 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 namespace casacore {  // # name space casa begins
 
 RegionManager::RegionManager() : itsCSys(nullptr) { itsLog = new LogIO(); }
@@ -78,20 +80,20 @@ RegionManager::~RegionManager() {
  *************************************************************/
 
 // Private method
-String RegionManager::absreltype(const int absrelval) {
+std::string RegionManager::absreltype(const int absrelval) {
   *itsLog << LogOrigin("RegionManager", "absreltype");
 
   if (absrelval == RegionType::Abs)
-    return String("abs");
+    return "abs";
   else if (absrelval == RegionType::RelRef)
-    return String("relref");
+    return "relref";
   else if (absrelval == RegionType::RelCen)
-    return String("relcen");
+    return "relcen";
   //    else if(absrelval == RegionType::RelDir)
   // return String("reldir");
 
   *itsLog << LogIO::WARN << "absrelvalue " << absrelval << " is not valid" << LogIO::POST;
-  return String("Unknown");
+  return "Unknown";
 }
 
 void RegionManager::setcoordsys(const CoordinateSystem& csys) {
@@ -114,8 +116,8 @@ bool RegionManager::isWorldRegion(const ImageRegion& reg) { return reg.isWCRegio
  *************************************************************/
 
 Record* RegionManager::box(const Vector<double>& blc, const Vector<double>& trc,
-                           const Vector<double>& inc, const String& absrel, const bool frac,
-                           const String& comment) {
+                           const Vector<double>& inc, const std::string& absrel, const bool frac,
+                           const std::string& comment) {
   *itsLog << LogOrigin("RegionManager", "box");
   /*   if(blc.nelements() != trc.nelements())
     throw(AipsError("blc and trc do not have the shape"));
@@ -127,27 +129,27 @@ Record* RegionManager::box(const Vector<double>& blc, const Vector<double>& trc,
   muiSlicer.setComment(comment);
 
   Record* leRecord = new Record();
-  leRecord->assign(muiSlicer.toRecord(String("")));
+  leRecord->assign(muiSlicer.toRecord(std::string("")));
 
   return leRecord;
 }
 
 Record* RegionManager::box(const Vector<double>& blc, const Vector<double>& trc,
-                           const Vector<int>& shape, const String& comment) {
+                           const Vector<int>& shape, const std::string& comment) {
   ThrowIf(blc.nelements() != trc.nelements(), "blc and trc do not have the same shape");
   IPosition latShape(shape);
   LCBox lcbox(blc, trc, latShape);
 
   // Note: LCBox is a LCRegionfixed -> LCRegionSingle -> LCRegion
   Record* leRecord = new Record();
-  leRecord->assign(lcbox.toRecord(String("")));
+  leRecord->assign(lcbox.toRecord(std::string("")));
   leRecord->define("comment", comment);
   return leRecord;
 }
 
 ImageRegion* RegionManager::wbox(const Vector<Quantity>& blc, const Vector<Quantity>& trc,
                                  const Vector<int>& pixelaxes, const CoordinateSystem& csys,
-                                 const String& absrel) {
+                                 const std::string& absrel) {
   *itsLog << LogOrigin("RegionManager", "wbox");
   RegionType::AbsRelType leType = RegionType::absRelTypeFromString(absrel);
   Vector<int> absRel(blc.nelements(), leType);
@@ -164,45 +166,45 @@ ImageRegion* RegionManager::wbox(const Vector<Quantity>& blc, const Vector<Quant
 
 Record* RegionManager::wbox(const Vector<Quantity>& blc, const Vector<Quantity>& trc,
                             const Vector<int>& pixelaxes, const CoordinateSystem& csys,
-                            const String& absrel, const String& comment) {
+                            const std::string& absrel, const std::string& comment) {
   setcoordsys(csys);
   return wbox(blc, trc, pixelaxes, absrel, comment);
 }
 
 Record* RegionManager::wbox(const Vector<Quantity>& blc, const Vector<Quantity>& trc,
-                            const Vector<int>& pixelaxes, const String& absrel,
-                            const String& comment) {
+                            const Vector<int>& pixelaxes, const std::string& absrel,
+                            const std::string& comment) {
   if (!itsCSys) {
     ThrowCc("CoordinateSystem has not been set");
   }
   ImageRegion* leImReg = wbox(blc, trc, pixelaxes, *itsCSys, absrel);
   Record* leRecord = new Record();
-  leRecord->assign(leImReg->toRecord(String("")));
+  leRecord->assign(leImReg->toRecord(std::string("")));
   delete leImReg;
   leRecord->define("comment", comment);
   return leRecord;
 }
 
-void RegionManager::toQuantity(Quantity& out, const String& in) {
-  String leString = in;
+void RegionManager::toQuantity(Quantity& out, const std::string& in) {
+  std::string leString = in;
   QuantumHolder qh;
   if (const size_t pix_pos = leString.find("pix"); pix_pos != std::string::npos) {
     leString = leString.substr(0, pix_pos);
     double value = atof(leString.c_str());
     out = Quantity(value, "pix");
   } else {
-    String error;
+    std::string error;
     if (!qh.fromString(error, leString)) {
       std::ostringstream oss;
-      String err = "Error " + error + " In converting quantity " + leString;
+      std::string err = "Error " + error + " In converting quantity " + leString;
       throw(AipsError(err));
     }
     out = qh.asQuantity();
   }
 }
-Record* RegionManager::wbox(const Vector<String>& blc, const Vector<String>& trc,
-                            const Vector<int>& pixelaxes, const String& absrel,
-                            const String& comment) {
+Record* RegionManager::wbox(const Vector<std::string>& blc, const Vector<std::string>& trc,
+                            const Vector<int>& pixelaxes, const std::string& absrel,
+                            const std::string& comment) {
   ThrowIf(!itsCSys, "Coordinate system has not been set");
   Vector<Quantity> losBlc(blc.nelements());
   Vector<Quantity> losTrc(trc.nelements());
@@ -237,9 +239,9 @@ Record* RegionManager::wbox(const Vector<String>& blc, const Vector<String>& trc
   return wbox(losBlc, losTrc, pixelaxes, absrel, comment);
 }
 
-Record* RegionManager::wbox(const Vector<String>& blc, const Vector<String>& trc,
+Record* RegionManager::wbox(const Vector<std::string>& blc, const Vector<std::string>& trc,
                             const Vector<int>& pixelaxes, const CoordinateSystem& csys,
-                            const String& absrel, const String& comment) {
+                            const std::string& absrel, const std::string& comment) {
   setcoordsys(csys);
   return wbox(blc, trc, pixelaxes, absrel, comment);
 }
@@ -250,7 +252,7 @@ Record* RegionManager::wbox(const Vector<String>& blc, const Vector<String>& trc
 
 ImageRegion* RegionManager::wpolygon(const Vector<Quantity>& x, const Vector<Quantity>& y,
                                      const Vector<int>& pixelaxes, const CoordinateSystem& csys,
-                                     const String& absrel) {
+                                     const std::string& absrel) {
   *itsLog << LogOrigin("RegionManager", "wpolygon");
   Vector<int> pixax = pixelaxes;
   if (pixax.nelements() > 0 && pixax[0] < 0) {
@@ -266,8 +268,8 @@ ImageRegion* RegionManager::wpolygon(const Vector<Quantity>& x, const Vector<Qua
   unsigned int nvertices = y.nelements();
   Vector<double> leX(nvertices);
   Vector<double> leY(nvertices);
-  String xUnit = csys.worldAxisUnits()[pixax[0]];
-  String yUnit = csys.worldAxisUnits()[pixax[1]];
+  std::string xUnit = csys.worldAxisUnits()[pixax[0]];
+  std::string yUnit = csys.worldAxisUnits()[pixax[1]];
   //  Vector<Int> worldaxes(2);
   // worldaxes(0)=csys.pixelAxisToWorldAxis(pixax[0]);
   // worldaxes(1)=csys.pixelAxisToWorldAxis(pixax[1]);
@@ -306,7 +308,7 @@ ImageRegion* RegionManager::wpolygon(const Vector<Quantity>& x, const Vector<Qua
   return leRegion;
 }
 ImageRegion* RegionManager::wpolygon(const Vector<Quantity>& x, const Vector<Quantity>& y,
-                                     const Vector<int>& pixelaxes, const String& absrel) {
+                                     const Vector<int>& pixelaxes, const std::string& absrel) {
   *itsLog << LogOrigin("RegionManager", "wpolygon");
   if (itsCSys) {
     return wpolygon(x, y, pixelaxes, *itsCSys, absrel);
@@ -319,7 +321,7 @@ ImageRegion* RegionManager::wpolygon(const Vector<Quantity>& x, const Vector<Qua
 ImageRegion* RegionManager::wellipse(const Quantity& xc, const Quantity& yc, const Quantity& a,
                                      const Quantity& b, const Quantity& pa,
                                      const unsigned int pixelAxis0, const unsigned int pixelAxis1,
-                                     const CoordinateSystem& csys, const String& absrel) {
+                                     const CoordinateSystem& csys, const std::string& absrel) {
   RegionType::AbsRelType leType = RegionType::absRelTypeFromString(absrel);
   WCEllipsoid wellipse(xc, yc, a, b, pa, pixelAxis0, pixelAxis1, csys, leType);
   return new ImageRegion(wellipse);
@@ -328,7 +330,7 @@ ImageRegion* RegionManager::wellipse(const Quantity& xc, const Quantity& yc, con
 ImageRegion* RegionManager::wellipse(const Quantity& xc, const Quantity& yc, const Quantity& a,
                                      const Quantity& b, const Quantity& pa,
                                      const unsigned int pixelAxis0, const unsigned int pixelAxis1,
-                                     const String& absrel) const {
+                                     const std::string& absrel) const {
   *itsLog << LogOrigin("RegionManager", __FUNCTION__);
   if (!itsCSys) {
     throw(AipsError("CoordinateSystem not set in RegionManager tool"));
@@ -338,7 +340,7 @@ ImageRegion* RegionManager::wellipse(const Quantity& xc, const Quantity& yc, con
 
 ImageRegion* RegionManager::wsphere(const Vector<Quantity>& center, const Quantity& radius,
                                     const Vector<int>& pixelAxes, const CoordinateSystem& csys,
-                                    const String& absrel
+                                    const std::string& absrel
 
 ) {
   RegionType::AbsRelType leType = RegionType::absRelTypeFromString(absrel);
@@ -347,7 +349,7 @@ ImageRegion* RegionManager::wsphere(const Vector<Quantity>& center, const Quanti
 }
 
 ImageRegion* RegionManager::wsphere(const Vector<Quantity>& center, const Quantity& radius,
-                                    const Vector<int>& pixelAxes, const String& absrel) const {
+                                    const Vector<int>& pixelAxes, const std::string& absrel) const {
   *itsLog << LogOrigin("RegionManager", __FUNCTION__);
   if (!itsCSys) {
     throw(AipsError("CoordinateSystem not set in RegionManager tool"));
@@ -357,7 +359,7 @@ ImageRegion* RegionManager::wsphere(const Vector<Quantity>& center, const Quanti
 
 ImageRegion* RegionManager::wellipsoid(const Vector<Quantity>& center,
                                        const Vector<Quantity>& radii, const Vector<int>& pixelAxes,
-                                       const CoordinateSystem& csys, const String& absrel) {
+                                       const CoordinateSystem& csys, const std::string& absrel) {
   RegionType::AbsRelType leType = RegionType::absRelTypeFromString(absrel);
   WCEllipsoid ellipsoid(center, radii, pixelAxes, csys, leType);
   return new ImageRegion(ellipsoid);
@@ -365,7 +367,7 @@ ImageRegion* RegionManager::wellipsoid(const Vector<Quantity>& center,
 
 ImageRegion* RegionManager::wellipsoid(const Vector<Quantity>& center,
                                        const Vector<Quantity>& radii, const Vector<int>& pixelAxes,
-                                       const String& absrel) const {
+                                       const std::string& absrel) const {
   *itsLog << LogOrigin("RegionManager", __FUNCTION__);
   if (!itsCSys) {
     throw(AipsError("CoordinateSystem not set in RegionManager tool"));
@@ -376,7 +378,7 @@ ImageRegion* RegionManager::wellipsoid(const Vector<Quantity>& center,
 ImageRegion* RegionManager::wshell(const Vector<Quantity>& center,
                                    const Vector<Quantity>& innerRadii,
                                    const Vector<Quantity>& outerRadii, const Vector<int>& pixelAxes,
-                                   const CoordinateSystem& csys, const String& absrel) {
+                                   const CoordinateSystem& csys, const std::string& absrel) {
   for (unsigned int i = 0; i < innerRadii.size(); i++) {
     if (innerRadii[i].getValue() > outerRadii[i].getValue(innerRadii[i].getUnit())) {
       throw AipsError("RegionManager::" + std::string(__FUNCTION__) + ": For radius " +
@@ -394,7 +396,7 @@ ImageRegion* RegionManager::wshell(const Vector<Quantity>& center,
 ImageRegion* RegionManager::wshell(const Vector<Quantity>& center,
                                    const Vector<Quantity>& innerRadii,
                                    const Vector<Quantity>& outerRadii, const Vector<int>& pixelAxes,
-                                   const String& absrel) const {
+                                   const std::string& absrel) const {
   *itsLog << LogOrigin("RegionManager", __FUNCTION__);
   if (!itsCSys) {
     throw(AipsError("CoordinateSystem not set in RegionManager tool"));
@@ -402,7 +404,7 @@ ImageRegion* RegionManager::wshell(const Vector<Quantity>& center,
   return wshell(center, innerRadii, outerRadii, pixelAxes, *itsCSys, absrel);
 }
 
-ImageRegion* RegionManager::wmask(const String& command) {
+ImageRegion* RegionManager::wmask(const std::string& command) {
   WCLELMask wmask(command);
   return new ImageRegion(wmask);
 }
@@ -412,21 +414,21 @@ ImageRegion* RegionManager::wmask(const String& command) {
  *************************************************************/
 
 ImageRegion* RegionManager::doUnion(const WCRegion& reg1, const WCRegion& reg2) {
-  *itsLog << LogOrigin("RegionManager", String(__FUNCTION__) + "_1");
+  *itsLog << LogOrigin("RegionManager", std::string(__FUNCTION__) + "_1");
   ImageRegion imageReg1(reg1);
   ImageRegion imageReg2(reg2);
   return doUnion(imageReg1, imageReg2);
 }
 
 ImageRegion* RegionManager::doUnion(const Block<const WCRegion*>& regions) {
-  *itsLog << LogOrigin("RegionManager", String(__FUNCTION__) + "_2");
+  *itsLog << LogOrigin("RegionManager", std::string(__FUNCTION__) + "_2");
   WCUnion leUnion(false, regions);
   ImageRegion* leReturn = new ImageRegion(leUnion);
   return leReturn;
 }
 
 ImageRegion* RegionManager::doUnion(const ImageRegion& reg1, const ImageRegion& reg2) const {
-  *itsLog << LogOrigin("RegionManager", String(__FUNCTION__) + "_3");
+  *itsLog << LogOrigin("RegionManager", std::string(__FUNCTION__) + "_3");
   *itsLog << LogIO::DEBUGGING << "reg1 type " << reg1.isWCRegion() << " " << reg1.isLCRegion()
           << " " << reg1.isLCSlicer() << "\nreg2 type " << reg2.isWCRegion() << " "
           << reg2.isLCRegion() << " " << reg2.isLCSlicer() << LogIO::POST;
@@ -562,7 +564,7 @@ ImageRegion* RegionManager::doConcatenation(const Record& regions, const TableRe
   // doConcatenation routines.
 
   if (regions.nfields() < 1)
-    throw(AipsError(String("No regions have been supplied to concatenation")));
+    throw(AipsError(std::string("No regions have been supplied to concatenation")));
 
   Block<const ImageRegion*> imageRegions(regions.nfields());
   ImageRegion* reg = nullptr;
@@ -589,7 +591,7 @@ ImageRegion* RegionManager::doConcatenation(const Record& regions, const TableRe
  ** Regions from file/table  routines                       **
  *************************************************************/
 
-Record* RegionManager::readImageFile(String filepath, String regionname) {
+Record* RegionManager::readImageFile(std::string filepath, std::string regionname) {
   // open the file
   AipsIO ios(filepath, ByteIO::Old);
 
@@ -616,15 +618,15 @@ Record* RegionManager::readImageFile(String filepath, String regionname) {
 
   // Convert the ImageRegion to a Record
   Record* leRecord = new Record();
-  leRecord->assign(leImReg->toRecord(String("")));
+  leRecord->assign(leImReg->toRecord(std::string("")));
   delete leImReg;
-  String comment = "Created from file: " + filepath;
+  std::string comment = "Created from file: " + filepath;
   leRecord->define("comment", comment);
 
   return leRecord;
 }
 
-bool RegionManager::writeImageFile(const String& file, const String& regionname,
+bool RegionManager::writeImageFile(const std::string& file, const std::string& regionname,
                                    const Record& regionRecord) {
   TableRecord regionTblRecord(regionRecord);
   ImageRegion* imageReg = ImageRegion::fromRecord(regionTblRecord, "");
@@ -633,19 +635,19 @@ bool RegionManager::writeImageFile(const String& file, const String& regionname,
     oos << imageReg->toRecord(regionname);
   } catch (...) {
     throw(AipsError(
-        String("Could not create the region file.\n Please check pathname and directory \n") +
-        String(" permissions and be sure the file \n does not already exist.")));
+        std::string("Could not create the region file.\n Please check pathname and directory \n") +
+        " permissions and be sure the file \n does not already exist."));
   }
 
   delete imageReg;
   return true;
 }
 
-String RegionManager::imageRegionToTable(const String& tabName, const ImageRegion& imreg,
-                                         const String& regName, bool asmask) {
+std::string RegionManager::imageRegionToTable(const std::string& tabName, const ImageRegion& imreg,
+                                              const std::string& regName, bool asmask) {
   tab_p = Table(tabName, Table::Update);
   RegionHandlerTable regtab(getTable, this);
-  String newName = regName;
+  std::string newName = regName;
   bool retval = false;
   if (regtab.hasRegion(newName) || newName == "") newName = regtab.makeUniqueRegionName(regName, 0);
   if (asmask) {
@@ -674,23 +676,23 @@ String RegionManager::imageRegionToTable(const String& tabName, const ImageRegio
   if (retval)
     return newName;
   else
-    return String("");
+    return "";
 }
-String RegionManager::recordToTable(const String& tabName, const RecordInterface& rec,
-                                    const String& regName, bool asmask) {
+std::string RegionManager::recordToTable(const std::string& tabName, const RecordInterface& rec,
+                                         const std::string& regName, bool asmask) {
   if (!Table::isWritable(tabName)) {
     *itsLog << LogIO::WARN << tabName << " is not valid or writeable table" << LogIO::POST;
-    return String("");
+    return "";
   }
   TableRecord lerec(rec);
   ImageRegion* imreg = ImageRegion::fromRecord(lerec, "");
-  String newName = imageRegionToTable(tabName, *imreg, regName, asmask);
+  std::string newName = imageRegionToTable(tabName, *imreg, regName, asmask);
 
   delete imreg;
   return newName;
 }
 
-Record* RegionManager::tableToRecord(const String& tabName, const String& regname) {
+Record* RegionManager::tableToRecord(const std::string& tabName, const std::string& regname) {
   if (!Table::isReadable(tabName)) {
     *itsLog << LogIO::WARN << tabName << " is not a valid or readable table" << LogIO::POST;
     return nullptr;
@@ -704,15 +706,15 @@ Record* RegionManager::tableToRecord(const String& tabName, const String& regnam
   }
   ImageRegion* imreg = regtab.getRegion(regname, RegionHandler::Any, false);
   Record* leRecord = new Record();
-  leRecord->assign(imreg->toRecord(String("")));
+  leRecord->assign(imreg->toRecord(std::string("")));
   delete imreg;
   tab_p.relinquishAutoLocks();
   tab_p = Table();
   return leRecord;
 }
 
-Vector<String> RegionManager::namesInTable(const String& tabName) {
-  Vector<String> retval;
+Vector<std::string> RegionManager::namesInTable(const std::string& tabName) {
+  Vector<std::string> retval;
   if (!Table::isReadable(tabName)) {
     *itsLog << LogIO::WARN << tabName << " is not a valid or readable table" << LogIO::POST;
     return retval;
@@ -725,7 +727,7 @@ Vector<String> RegionManager::namesInTable(const String& tabName) {
   return retval;
 }
 
-bool RegionManager::removeRegionInTable(const String& tabName, const String& regName) {
+bool RegionManager::removeRegionInTable(const std::string& tabName, const std::string& regName) {
   bool retval;
   if (!Table::isWritable(tabName)) {
     *itsLog << LogIO::WARN << tabName << " is not a valid or writable table" << LogIO::POST;

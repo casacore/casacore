@@ -30,12 +30,12 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/BasicSL/Constants.h>
 #include <casacore/casa/stdmap.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/UnitDim.h>
 #include <casacore/casa/Quanta/UnitVal.h>
 #include <casacore/casa/Quanta/UnitName.h>
 
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -48,15 +48,15 @@ class UMaps {
  public:
   UMaps() { init(); }
   // Decimal prefix list
-  map<String, UnitName> mapPref;
+  map<std::string, UnitName> mapPref;
   // Defining SI unit list
-  map<String, UnitName> mapDef;
+  map<std::string, UnitName> mapDef;
   // SI unit list
-  map<String, UnitName> mapSI;
+  map<std::string, UnitName> mapSI;
   // Customary list
-  map<String, UnitName> mapCust;
+  map<std::string, UnitName> mapCust;
   // User defined unit list
-  map<String, UnitName> mapUser;
+  map<std::string, UnitName> mapUser;
   // FITS unit list inclusion
   bool doneFITS;
 
@@ -219,30 +219,30 @@ class UnitMap {
   //  Check if a unit name is known, and return its value if true
   //  <group name="find">
   //  Get a prefix definition from key
-  static bool getPref(const String &s, UnitName &name, UMaps *maps = nullptr);
+  static bool getPref(const std::string &s, UnitName &name, UMaps *maps = nullptr);
 
   // Get a standard unit definition (search order: User, Customary, SI)
-  static bool getUnit(const String &s, UnitName &name, UMaps *maps = nullptr);
+  static bool getUnit(const std::string &s, UnitName &name, UMaps *maps = nullptr);
 
   // Get a cached definition
-  static bool getCache(const String &s, UnitVal &val);
+  static bool getCache(const std::string &s, UnitVal &val);
 
   // </group>
   // Save a definition of a full unit name in the cache (the cache will be
   // cleared if getting too large (200 entries)
-  static void putCache(const String &s, const UnitVal &val);
+  static void putCache(const std::string &s, const UnitVal &val);
 
   // Define a user defined standard unit. If the unit is being redefined, and it
   // has already been used in a user's <src>Unit</src> variable, the value
   // cached in that variable will not change.
   // <group name="define">
-  static void putUser(const String &s, const UnitVal &val);
-  static void putUser(const String &s, const UnitVal &val, const String &name);
+  static void putUser(const std::string &s, const UnitVal &val);
+  static void putUser(const std::string &s, const UnitVal &val, const std::string &name);
   static void putUser(const UnitName &name);
   // </group>
   // Remove a user unit
   // <group>
-  static void removeUser(const String &name);
+  static void removeUser(const std::string &name);
   static void removeUser(const UnitName &name);
   // </group>
 
@@ -310,12 +310,12 @@ class UnitMap {
 
   // Return the different maps
   // <group>
-  static const map<String, UnitName> &givePref();
-  static const map<String, UnitName> &giveDef();
-  static const map<String, UnitName> &giveSI();
-  static const map<String, UnitName> &giveCust();
-  static const map<String, UnitName> &giveUser();
-  static const map<String, UnitVal> &giveCache();
+  static const map<std::string, UnitName> &givePref();
+  static const map<std::string, UnitName> &giveDef();
+  static const map<std::string, UnitName> &giveSI();
+  static const map<std::string, UnitName> &giveCust();
+  static const map<std::string, UnitName> &giveUser();
+  static const map<std::string, UnitVal> &giveCache();
   // </group>
 
  private:
@@ -336,11 +336,11 @@ class UnitMap {
   // This cannot be part of the UMaps struct, because the UnitVal ctor
   // is called in the initialization of UMaps, but uses mapCache resulting
   // in a recursive call.
-  static map<String, UnitVal> &getMapCache();
+  static map<std::string, UnitVal> &getMapCache();
   // Get the name of a FITS unit
   static bool getNameFITS(const UnitName *&name, unsigned int which);
   // Get the belonging unit to a FITS unit
-  static const String &getStringFITS(unsigned int which);
+  static const std::string &getStringFITS(unsigned int which);
 
   static void initUM();
   // Bits and pieces of initUM() to get compilation speed improved

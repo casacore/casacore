@@ -31,6 +31,8 @@
 #include <casacore/images/Images/ImageAttrGroup.h>
 #include <casacore/tables/Tables/TableProxy.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -59,7 +61,7 @@ class ImageAttrGroupCasa : public ImageAttrGroup {
 
   // Construct the object for an attribute group in the image table.
   // Note that the group name is the name of a subtable containing the info.
-  ImageAttrGroupCasa(const Table& image, const String& attrGroupName);
+  ImageAttrGroupCasa(const Table& image, const std::string& attrGroupName);
 
   virtual ~ImageAttrGroupCasa();
 
@@ -73,37 +75,37 @@ class ImageAttrGroupCasa : public ImageAttrGroup {
   virtual unsigned int nrows() const;
 
   // Test if an attribute exists.
-  virtual bool hasAttr(const String& attrName) const;
+  virtual bool hasAttr(const std::string& attrName) const;
 
   // Get all attribute names.
-  virtual Vector<String> attrNames() const;
+  virtual Vector<std::string> attrNames() const;
 
   // Get the datatype of a attribute.
   // It returns TpOther if the attribute is not defined.
-  virtual DataType dataType(const String& attrName) const;
+  virtual DataType dataType(const std::string& attrName) const;
 
   // Get the data of the given attribute.
-  virtual ValueHolder getData(const String& attrName, unsigned int rownr);
+  virtual ValueHolder getData(const std::string& attrName, unsigned int rownr);
 
   // Get the data of all attributes in a rows.
   virtual Record getDataRow(unsigned int rownr);
 
   // Get the possible units of the values.
   // An empty vector is returned if the attribute has no units.
-  virtual Vector<String> getUnit(const String& attrName);
+  virtual Vector<std::string> getUnit(const std::string& attrName);
 
   // Get the possible measure info as type and Ref.
   // An empty vector is returned if the attribute has no MEASINFO.
-  virtual Vector<String> getMeasInfo(const String& attrName);
+  virtual Vector<std::string> getMeasInfo(const std::string& attrName);
 
   // Put the data of the given attribute.
   // If the table does not contain data yet, it will be sized to the size
   // of the vector. Otherwise the vector size has to match the table size.
   // <br>If not empty, the units and MEASINFO will be put as column keywords.
   // The MEASINFO vector must be given as type,Ref.
-  virtual void putData(const String& attrName, unsigned int rownr, const ValueHolder& data,
-                       const Vector<String>& units = Vector<String>(),
-                       const Vector<String>& measInfo = Vector<String>());
+  virtual void putData(const std::string& attrName, unsigned int rownr, const ValueHolder& data,
+                       const Vector<std::string>& units = Vector<std::string>(),
+                       const Vector<std::string>& measInfo = Vector<std::string>());
 
  private:
   // Check if the size matches the number of rows.
@@ -111,7 +113,7 @@ class ImageAttrGroupCasa : public ImageAttrGroup {
   void checkRows(const std::string& attrName, unsigned int size);
 
   // Add a new column for the given attribute for the data type in the value.
-  bool addNewColumn(const String& attrName, const ValueHolder&);
+  bool addNewColumn(const std::string& attrName, const ValueHolder&);
 
   // # Data members.
   TableProxy itsTable;

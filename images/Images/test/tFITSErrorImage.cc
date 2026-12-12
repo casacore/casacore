@@ -30,7 +30,6 @@
 #include <casacore/casa/Inputs/Input.h>
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/OS/Path.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Logging/LogIO.h>
@@ -43,6 +42,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 bool allNear(const Array<float>& data, const Array<bool>& dataMask, const Array<float>& fits,
              const Array<bool>& fitsMask, float tol = 1.0e-5);
 
@@ -63,7 +64,7 @@ int main(int argc, const char* argv[]) {
     inputs.create("verbose", "F", "Put feedback on screen");
 
     inputs.readArguments(argc, argv);
-    String in = inputs.getString("in");
+    std::string in = inputs.getString("in");
     unsigned int hdunum = (unsigned int)inputs.getInt("hdunum");
     const bool print = inputs.getBool("print");
     const int size = inputs.getInt("size");
@@ -133,9 +134,9 @@ int main(int argc, const char* argv[]) {
     if (print) printArray(fitsErrImage, size);
 
     // Convert from FITS as a comparison
-    String error;
+    std::string error;
     ImageInterface<float>* pTempImage = nullptr;
-    String imageName;
+    std::string imageName;
     if (!ImageFITSConverter::FITSToImage(pTempImage, error, imageName, in, 0, hdunum)) {
       os << error << LogIO::EXCEPTION;
     }

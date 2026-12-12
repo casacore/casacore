@@ -2,6 +2,8 @@
 
 #include "StokesIStManColumn.h"
 
+#include <string>
+
 void register_stokesistman() { casacore::StokesIStMan::registerClass(); }
 
 namespace casacore {
@@ -11,12 +13,12 @@ namespace {
  * This methods gets registered in the StokesIStMan "constructor" map.
  * The caller has to delete the object.
  */
-static casacore::DataManager *Make(const casacore::String &name, const casacore::Record &spec) {
+static casacore::DataManager *Make(const std::string &name, const casacore::Record &spec) {
   return new StokesIStMan(name, spec);
 }
 }  // namespace
 
-StokesIStMan::StokesIStMan(const casacore::String & /*name*/, const casacore::Record & /*spec*/)
+StokesIStMan::StokesIStMan(const std::string & /*name*/, const casacore::Record & /*spec*/)
     : DataManager() {}
 
 StokesIStMan::StokesIStMan(const StokesIStMan &source) : DataManager(), name_(source.name_) {}
@@ -47,17 +49,18 @@ casacore::rownr_t StokesIStMan::open64(casacore::rownr_t /*n_row*/, casacore::Ai
   return file_.NRows();
 }
 
-casacore::DataManagerColumn *StokesIStMan::makeScalarColumn(const casacore::String & /*name*/,
+casacore::DataManagerColumn *StokesIStMan::makeScalarColumn(const std::string & /*name*/,
                                                             int dataType,
-                                                            const casacore::String &dataTypeID) {
+                                                            const std::string &dataTypeID) {
   std::ostringstream s;
   s << "Can not create scalar columns with StokesIStMan! (requested datatype: '" << dataTypeID
     << "' (" << dataType << ")";
   throw std::runtime_error(s.str());
 }
 
-casacore::DataManagerColumn *StokesIStMan::makeDirArrColumn(
-    const casacore::String & /*name*/, int dataType, const casacore::String & /*dataTypeID*/) {
+casacore::DataManagerColumn *StokesIStMan::makeDirArrColumn(const std::string & /*name*/,
+                                                            int dataType,
+                                                            const std::string & /*dataTypeID*/) {
   if (dataType == casacore::TpFloat || dataType == casacore::TpComplex ||
       dataType == casacore::TpBool)
     return columns_
@@ -68,8 +71,9 @@ casacore::DataManagerColumn *StokesIStMan::makeDirArrColumn(
     throw std::runtime_error("Trying to create a Stokes I column with wrong type");
 }
 
-casacore::DataManagerColumn *StokesIStMan::makeIndArrColumn(
-    const casacore::String & /*name*/, int /*dataType*/, const casacore::String & /*dataTypeID*/) {
+casacore::DataManagerColumn *StokesIStMan::makeIndArrColumn(const std::string & /*name*/,
+                                                            int /*dataType*/,
+                                                            const std::string & /*dataTypeID*/) {
   throw std::runtime_error(
       "makeIndArrColumn() called on StokesIStMan. StokesIStMan can only create "
       "direct columns!\nUse casacore::ColumnDesc::Direct as option in the "

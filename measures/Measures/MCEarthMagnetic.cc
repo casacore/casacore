@@ -33,6 +33,8 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Quanta/MVPosition.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Statics
@@ -467,7 +469,7 @@ void MCEarthMagnetic::doConvert(MVEarthMagnetic &in, MRBase &inref, MRBase &outr
   }  // for
 }
 
-String MCEarthMagnetic::showState() {
+std::string MCEarthMagnetic::showState() {
   std::call_once(theirInitOnceFlag, doFillState);
   return MCBase::showState(MCEarthMagnetic::FromTo_p[0], MEarthMagnetic::N_Types,
                            MCEarthMagnetic::N_Routes, MCEarthMagnetic::ToRef_p);

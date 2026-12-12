@@ -28,9 +28,10 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/tables/TaQL/ExprAggrNode.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -59,7 +60,7 @@ class TableExprGroupKey {
   void set(bool v) { itsBool = v; }
   void set(int64_t v) { itsInt64 = v; }
   void set(double v) { itsDouble = v; }
-  void set(const String& v) { itsString = v; }
+  void set(const std::string& v) { itsString = v; }
   // </group>
 
   // Compare this and that key.
@@ -73,7 +74,7 @@ class TableExprGroupKey {
   bool itsBool = false;
   int64_t itsInt64 = 0;
   double itsDouble = 0.0;
-  String itsString;
+  std::string itsString;
 };
 
 // <summary>
@@ -212,13 +213,13 @@ class TableExprGroupFuncBase {
   virtual double getDouble(const vector<TableExprId>& = vector<TableExprId>());
   virtual DComplex getDComplex(const vector<TableExprId>& = vector<TableExprId>());
   virtual MVTime getDate(const vector<TableExprId>& = vector<TableExprId>());
-  virtual String getString(const vector<TableExprId>& = vector<TableExprId>());
+  virtual std::string getString(const vector<TableExprId>& = vector<TableExprId>());
   virtual MArray<bool> getArrayBool(const vector<TableExprId>& = vector<TableExprId>());
   virtual MArray<int64_t> getArrayInt(const vector<TableExprId>& = vector<TableExprId>());
   virtual MArray<double> getArrayDouble(const vector<TableExprId>& = vector<TableExprId>());
   virtual MArray<DComplex> getArrayDComplex(const vector<TableExprId>& = vector<TableExprId>());
   virtual MArray<MVTime> getArrayDate(const vector<TableExprId>& = vector<TableExprId>());
-  virtual MArray<String> getArrayString(const vector<TableExprId>& = vector<TableExprId>());
+  virtual MArray<std::string> getArrayString(const vector<TableExprId>& = vector<TableExprId>());
   // <group>
  protected:
   // # Data member
@@ -265,13 +266,13 @@ class TableExprGroupFirst : public TableExprGroupFuncBase {
   virtual double getDouble(const vector<TableExprId>&);
   virtual DComplex getDComplex(const vector<TableExprId>&);
   virtual MVTime getDate(const vector<TableExprId>&);
-  virtual String getString(const vector<TableExprId>&);
+  virtual std::string getString(const vector<TableExprId>&);
   virtual MArray<bool> getArrayBool(const vector<TableExprId>&);
   virtual MArray<int64_t> getArrayInt(const vector<TableExprId>&);
   virtual MArray<double> getArrayDouble(const vector<TableExprId>&);
   virtual MArray<DComplex> getArrayDComplex(const vector<TableExprId>&);
   virtual MArray<MVTime> getArrayDate(const vector<TableExprId>&);
-  virtual MArray<String> getArrayString(const vector<TableExprId>&);
+  virtual MArray<std::string> getArrayString(const vector<TableExprId>&);
 
  protected:
   TableExprId itsId;
@@ -357,7 +358,7 @@ class TableExprGroupAggr : public TableExprGroupFuncBase {
   virtual MArray<double> getArrayDouble(const vector<TableExprId>&);
   virtual MArray<DComplex> getArrayDComplex(const vector<TableExprId>&);
   virtual MArray<MVTime> getArrayDate(const vector<TableExprId>&);
-  virtual MArray<String> getArrayString(const vector<TableExprId>&);
+  virtual MArray<std::string> getArrayString(const vector<TableExprId>&);
 
  protected:
   template <typename T>
@@ -560,13 +561,14 @@ class TableExprGroupFuncDate : public TableExprGroupFuncBase {
 // </synopsis>
 class TableExprGroupFuncString : public TableExprGroupFuncBase {
  public:
-  explicit TableExprGroupFuncString(TableExprNodeRep* node, const String& initValue = String())
+  explicit TableExprGroupFuncString(TableExprNodeRep* node,
+                                    const std::string& initValue = std::string())
       : TableExprGroupFuncBase(node), itsValue(initValue) {}
   virtual ~TableExprGroupFuncString();
-  virtual String getString(const vector<TableExprId>&);
+  virtual std::string getString(const vector<TableExprId>&);
 
  protected:
-  String itsValue;
+  std::string itsValue;
 };
 
 // <summary>
@@ -591,7 +593,7 @@ class TableExprGroupFuncArrayBool : public TableExprGroupFuncBase {
  protected:
   // If not empty, check if the shape matches that of <src>itsValue</src>.
   // If <src>itsValue</src> is still empty, it is sized.
-  bool checkShape(const MArrayBase& arr, const String& func);
+  bool checkShape(const MArrayBase& arr, const std::string& func);
   MArray<bool> itsValue;
 };
 
@@ -617,7 +619,7 @@ class TableExprGroupFuncArrayInt : public TableExprGroupFuncBase {
  protected:
   // If not empty, check if the shape matches that of <src>itsValue</src>.
   // If <src>itsValue</src> is still empty, it is sized.
-  bool checkShape(const MArrayBase& arr, const String& func);
+  bool checkShape(const MArrayBase& arr, const std::string& func);
   MArray<int64_t> itsValue;
 };
 
@@ -643,7 +645,7 @@ class TableExprGroupFuncArrayDouble : public TableExprGroupFuncBase {
  protected:
   // If not empty, check if the shape matches that of <src>itsValue</src>.
   // If <src>itsValue</src> is still empty, it is sized.
-  bool checkShape(const MArrayBase& arr, const String& func);
+  bool checkShape(const MArrayBase& arr, const std::string& func);
   MArray<double> itsValue;
 };
 
@@ -669,7 +671,7 @@ class TableExprGroupFuncArrayDComplex : public TableExprGroupFuncBase {
  protected:
   // If not empty, check if the shape matches that of <src>itsValue</src>.
   // If <src>itsValue</src> is still empty, it is sized.
-  bool checkShape(const MArrayBase& arr, const String& func);
+  bool checkShape(const MArrayBase& arr, const std::string& func);
   MArray<DComplex> itsValue;
 };
 
@@ -695,7 +697,7 @@ class TableExprGroupFuncArrayDate : public TableExprGroupFuncBase {
  protected:
   // If not empty, check if the shape matches that of <src>itsValue</src>.
   // If <src>itsValue</src> is still empty, it is sized.
-  bool checkShape(const MArrayBase& arr, const String& func);
+  bool checkShape(const MArrayBase& arr, const std::string& func);
   MArray<MVTime> itsValue;
 };
 
@@ -716,13 +718,13 @@ class TableExprGroupFuncArrayString : public TableExprGroupFuncBase {
  public:
   explicit TableExprGroupFuncArrayString(TableExprNodeRep* node) : TableExprGroupFuncBase(node) {}
   virtual ~TableExprGroupFuncArrayString();
-  virtual MArray<String> getArrayString(const vector<TableExprId>&);
+  virtual MArray<std::string> getArrayString(const vector<TableExprId>&);
 
  protected:
   // If not empty, check if the shape matches that of <src>itsValue</src>.
   // If <src>itsValue</src> is still empty, it is sized.
-  bool checkShape(const MArrayBase& arr, const String& func);
-  MArray<String> itsValue;
+  bool checkShape(const MArrayBase& arr, const std::string& func);
+  MArray<std::string> itsValue;
 };
 
 // <summary>

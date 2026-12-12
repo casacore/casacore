@@ -32,12 +32,13 @@
 #include <casacore/tables/Tables/TableColumn.h>
 #include <casacore/tables/Tables/ColumnCache.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class BaseColumn;
 class RefRows;
-class String;
 
 // <summary>
 // Access to a scalar table column with arbitrary data type
@@ -92,7 +93,7 @@ class ScalarColumn : public TableColumn {
   ScalarColumn();
 
   // Construct for the given column in the given table.
-  ScalarColumn(const Table&, const String& columnName);
+  ScalarColumn(const Table&, const std::string& columnName);
 
   // Construct from the given table column.
   // This constructor is useful if first a table column was constructed,
@@ -122,7 +123,7 @@ class ScalarColumn : public TableColumn {
   // Attach a column to the object.
   // This is in fact only a shorthand for
   // <br><src> reference (ScalarColumn<T> (table, columnName)); </src>
-  void attach(const Table& table, const String& columnName) {
+  void attach(const Table& table, const std::string& columnName) {
     reference(ScalarColumn<T>(table, columnName));
   }
 
@@ -256,7 +257,7 @@ extern template class ScalarColumn<float>;
 extern template class ScalarColumn<double>;
 extern template class ScalarColumn<Complex>;
 extern template class ScalarColumn<DComplex>;
-extern template class ScalarColumn<String>;
+extern template class ScalarColumn<std::string>;
 
 }  // namespace casacore
 

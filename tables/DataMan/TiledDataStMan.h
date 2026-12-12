@@ -30,8 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/TiledStMan.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -165,7 +165,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //  td.addColumn (ScalarColumnDesc<float>  ("Baseline"));
 //  td.addColumn (ArrayColumnDesc<float>   ("Pol", 1));
 //  td.addColumn (ArrayColumnDesc<float>   ("Freq", 1));
-//  td.addColumn (ScalarColumnDesc<String> ("Id"));
+//  td.addColumn (ScalarColumnDesc<std::string> ("Id"));
 //  td.addColumn (ArrayColumnDesc<float>   ("Data", 2));
 //  td.addColumn (ArrayColumnDesc<float>   ("Weight", 2));
 //  // Define the 4-dim hypercolumn with its data, coordinate and id columns.
@@ -224,7 +224,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //  ScalarColumn<float> baseline (table, "Baseline");
 //  ArrayColumn<float> freq (table, "Freq");
 //  ArrayColumn<float> pol (table, "Pol");
-//  ScalarColumn<String> id (table, "Id");
+//  ScalarColumn<std::string> id (table, "Id");
 //  float fValue;
 //  String sValue;
 //  for (rownr_t i=0; i<table.nrow(); i++) {
@@ -356,8 +356,8 @@ class TiledDataStMan : public TiledStMan {
   // the name of the arguments in uppercase. If not defined, their
   // default value is used.
   // <group>
-  TiledDataStMan(const String& hypercolumnName, uint64_t maximumCacheSize = 0);
-  TiledDataStMan(const String& hypercolumnName, const Record& spec);
+  TiledDataStMan(const std::string& hypercolumnName, uint64_t maximumCacheSize = 0);
+  TiledDataStMan(const std::string& hypercolumnName, const Record& spec);
   // </group>
 
   ~TiledDataStMan();
@@ -373,11 +373,11 @@ class TiledDataStMan : public TiledStMan {
   DataManager* clone() const;
 
   // Get the type name of the data manager (i.e. TiledDataStMan).
-  String dataManagerType() const;
+  std::string dataManagerType() const;
 
   // Make the object from the type name string.
   // This function gets registered in the DataManager "constructor" map.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 
  private:
   // Create a TiledDataStMan.

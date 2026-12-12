@@ -30,6 +30,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/DataManager.h>
 #include <iosfwd>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -79,7 +80,7 @@ class RODataManAccessor {
   // Construct the accessor object for a data manager in the table.
   // An exception is thrown if the name of the data manager or column is
   // unknown.
-  RODataManAccessor(const Table& table, const String& name, bool byColumn);
+  RODataManAccessor(const Table& table, const std::string& name, bool byColumn);
 
   virtual ~RODataManAccessor();
 
@@ -91,10 +92,10 @@ class RODataManAccessor {
   Record getProperties() const;
 
   // Get the data manager type.
-  String dataManagerType() const { return itsDataManager->dataManagerType(); }
+  std::string dataManagerType() const { return itsDataManager->dataManagerType(); }
 
   // Get the data manager name.
-  String dataManagerName() const { return itsDataManager->dataManagerName(); }
+  std::string dataManagerName() const { return itsDataManager->dataManagerName(); }
 
   // Get the data manager sequence nr.
   unsigned int dataManagerSeqNr() const { return itsDataManager->sequenceNr(); }

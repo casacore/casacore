@@ -30,17 +30,18 @@
 #include <casacore/casa/OS/Time.h>
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <cctype>
 
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iomanip.h>
 #include <ctype.h>
+#include <string>
 #include <casacore/casa/stdlib.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-void FITSDateUtil::toFITS(String &date, String &timesys, const MVTime &time, MEpoch::Types system,
-                          DateStyle style, unsigned int precision) {
+void FITSDateUtil::toFITS(std::string &date, std::string &timesys, const MVTime &time,
+                          MEpoch::Types system, DateStyle style, unsigned int precision) {
   date = "invalid";
   timesys = "invalid";
 
@@ -97,8 +98,8 @@ void FITSDateUtil::toFITS(String &date, String &timesys, const MVTime &time, MEp
   }
 }
 
-bool FITSDateUtil::fromFITS(MVTime &time, MEpoch::Types &system, const String &date,
-                            const String &timesys) {
+bool FITSDateUtil::fromFITS(MVTime &time, MEpoch::Types &system, const std::string &date,
+                            const std::string &timesys) {
   bool ok = true;
   time = MVTime(1900, 1, 1.0);
   system = MEpoch::UTC;
@@ -176,19 +177,19 @@ bool FITSDateUtil::fromFITS(MVTime &time, MEpoch::Types &system, const String &d
   return ok;
 }
 
-bool FITSDateUtil::convertDateString(String &out, const String &in) {
+bool FITSDateUtil::convertDateString(std::string &out, const std::string &in) {
   MVTime time;
   MEpoch::Types system;
   bool ok = FITSDateUtil::fromFITS(time, system, in, "");
   if (ok) {
-    String sys;
+    std::string sys;
     unsigned int precision = findPrecision(in);
     FITSDateUtil::toFITS(out, sys, time, MEpoch::UTC, AUTO_PICK, precision);
   }
   return ok;
 }
 
-unsigned int FITSDateUtil::findPrecision(const String &fitsDate) {
+unsigned int FITSDateUtil::findPrecision(const std::string &fitsDate) {
   if (fitsDate.find('/') != std::string::npos) {
     return 0;  // Old style has no time
   }

@@ -36,7 +36,7 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/measures/Measures/Stokes.h>
 #include <casacore/casa/Arrays/ArrayLogical.h>
@@ -44,6 +44,7 @@
 
 #include <casacore/casa/sstream.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -123,7 +124,7 @@ void SDFeedHandler::resetRow(const Record &row) {
 void SDFeedHandler::fill(const Record &, int antennaId, int spwinId, const Vector<int> &stokes) {
   // don't bother unless there is something there
   if (msFeed_p) {
-    Vector<String> polType;
+    Vector<std::string> polType;
     stokesToPolType(stokes, polType);
     *numRecpKey_p = polType.nelements();
     nrecpt_p = *numRecpKey_p;
@@ -142,8 +143,8 @@ void SDFeedHandler::fill(const Record &, int antennaId, int spwinId, const Vecto
     if (doMSCheck && polarizationTypeField_p.isAttached()) {
       // turn this into an array
       istringstream istr(
-          String((*polarizationTypeField_p).c_str(), (*polarizationTypeField_p).length()));
-      Array<String> polTypeArr;
+          std::string((*polarizationTypeField_p).c_str(), (*polarizationTypeField_p).length()));
+      Array<std::string> polTypeArr;
       // decode it - [#,#,#,#...] - individual brackets separated by commas
       istr >> polTypeArr;
       // if polTypeArr is empty, interpret that as sufficient unknown values so
@@ -396,10 +397,10 @@ void SDFeedHandler::initRow(Vector<bool> &handledCols, const Record &row) {
   }
 }
 
-void SDFeedHandler::stokesToPolType(const Vector<int> &stokes, Vector<String> &polType) {
-  std::map<String, int> polTypeMap;
+void SDFeedHandler::stokesToPolType(const Vector<int> &stokes, Vector<std::string> &polType) {
+  std::map<std::string, int> polTypeMap;
   for (unsigned int i = 0; i < stokes.nelements(); i++) {
-    String type1, type2;
+    std::string type1, type2;
     switch (Stokes::type(stokes(i))) {
       case Stokes::RR:
         type1 = "R";

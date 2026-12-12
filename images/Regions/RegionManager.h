@@ -34,6 +34,8 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {
 
 /**
@@ -46,7 +48,6 @@ namespace casacore {
  * @version
  **/
 class LogIO;
-class String;
 class Record;
 class WCRegion;
 class WCBox;
@@ -58,7 +59,7 @@ class RegionManager {
   RegionManager();
   RegionManager(const CoordinateSystem& csys);
   virtual ~RegionManager();
-  String absreltype(const int absrelval = 0);
+  std::string absreltype(const int absrelval = 0);
 
   // Some little but useful tidbits.
   static bool isPixelRegion(const ImageRegion& reg);
@@ -68,67 +69,68 @@ class RegionManager {
 
   // LCSlicer box
   Record* box(const Vector<double>& blc, const Vector<double>& trc, const Vector<double>& inc,
-              const String& absrel, const bool frac, const String& comment = "");
+              const std::string& absrel, const bool frac, const std::string& comment = "");
   // LCBox box
   static Record* box(const Vector<double>& blc, const Vector<double>& trc, const Vector<int>& shape,
-                     const String& comment = "");
+                     const std::string& comment = "");
   Record* wbox(const Vector<Quantity>& blc, const Vector<Quantity>& trc,
-               const Vector<int>& pixelaxes, const CoordinateSystem& csys, const String& absrel,
-               const String& comment);
-  Record* wbox(const Vector<String>& blc, const Vector<String>& trc, const Vector<int>& pixelaxes,
-               const CoordinateSystem& csys, const String& absrel, const String& comment);
+               const Vector<int>& pixelaxes, const CoordinateSystem& csys,
+               const std::string& absrel, const std::string& comment);
+  Record* wbox(const Vector<std::string>& blc, const Vector<std::string>& trc,
+               const Vector<int>& pixelaxes, const CoordinateSystem& csys,
+               const std::string& absrel, const std::string& comment);
   Record* wbox(const Vector<Quantity>& blc, const Vector<Quantity>& trc,
-               const Vector<int>& pixelaxes, const String& absrel, const String& comment);
-  Record* wbox(const Vector<String>& blc, const Vector<String>& trc, const Vector<int>& pixelaxes,
-               const String& absrel, const String& comment);
+               const Vector<int>& pixelaxes, const std::string& absrel, const std::string& comment);
+  Record* wbox(const Vector<std::string>& blc, const Vector<std::string>& trc,
+               const Vector<int>& pixelaxes, const std::string& absrel, const std::string& comment);
   ImageRegion* wbox(const Vector<Quantity>& blc, const Vector<Quantity>& trc,
                     const Vector<int>& pixelaxes, const CoordinateSystem& csys,
-                    const String& absrel = "abs");
+                    const std::string& absrel = "abs");
   // Wpolygon with coordsys and if pixelaxes[0] is -1 then its assumed
   // to be 0,1,...
   ImageRegion* wpolygon(const Vector<Quantity>& x, const Vector<Quantity>& y,
                         const Vector<int>& pixelaxes, const CoordinateSystem& csys,
-                        const String& absrel);
+                        const std::string& absrel);
   // wpolygon version without csys...throws an exception if
   // setcoordsys is not run
   ImageRegion* wpolygon(const Vector<Quantity>& x, const Vector<Quantity>& y,
-                        const Vector<int>& pixelaxes, const String& absrel);
+                        const Vector<int>& pixelaxes, const std::string& absrel);
 
   static ImageRegion* wellipse(const Quantity& xc, const Quantity& yc, const Quantity& a,
                                const Quantity& b, const Quantity& pa, const unsigned int pixelAxis0,
                                const unsigned int pixelAxis1, const CoordinateSystem& csys,
-                               const String& absrel);
+                               const std::string& absrel);
 
   // wellipse version without csys...throws an exception if
   // setcoordsys is not run
   ImageRegion* wellipse(const Quantity& xc, const Quantity& yc, const Quantity& a,
                         const Quantity& b, const Quantity& pa, const unsigned int pixelAxis0,
-                        const unsigned int pixelAxis1, const String& absrel) const;
+                        const unsigned int pixelAxis1, const std::string& absrel) const;
 
   static ImageRegion* wsphere(const Vector<Quantity>& center, const Quantity& radius,
                               const Vector<int>& pixelaxes, const CoordinateSystem& csys,
-                              const String& absrel);
+                              const std::string& absrel);
   // wsphere version without csys...throws an exception if
   // setcoordsys is not run
   ImageRegion* wsphere(const Vector<Quantity>& center, const Quantity& radius,
-                       const Vector<int>& pixelaxes, const String& absrel) const;
+                       const Vector<int>& pixelaxes, const std::string& absrel) const;
 
   static ImageRegion* wellipsoid(const Vector<Quantity>& center, const Vector<Quantity>& radii,
                                  const Vector<int>& pixelaxes, const CoordinateSystem& csys,
-                                 const String& absrel);
+                                 const std::string& absrel);
 
   ImageRegion* wellipsoid(const Vector<Quantity>& center, const Vector<Quantity>& radii,
-                          const Vector<int>& pixelaxes, const String& absrel) const;
+                          const Vector<int>& pixelaxes, const std::string& absrel) const;
 
   static ImageRegion* wshell(const Vector<Quantity>& center, const Vector<Quantity>& innerRadii,
                              const Vector<Quantity>& outerRadii, const Vector<int>& pixelaxes,
-                             const CoordinateSystem& csys, const String& absrel);
+                             const CoordinateSystem& csys, const std::string& absrel);
 
   ImageRegion* wshell(const Vector<Quantity>& center, const Vector<Quantity>& innerRadii,
                       const Vector<Quantity>& outerRadii, const Vector<int>& pixelaxes,
-                      const String& absrel) const;
+                      const std::string& absrel) const;
 
-  static ImageRegion* wmask(const String& command);
+  static ImageRegion* wmask(const std::string& command);
 
   /**************************************************************
    ** Routines for combining regions                           **
@@ -169,25 +171,25 @@ class RegionManager {
    **************************************************************/
 
   // Reading of a file containing an ImageRegion in the AipsIO format dump
-  static Record* readImageFile(String filename, String regionname);
+  static Record* readImageFile(std::string filename, std::string regionname);
   // Writing a file of the AipsIO dump of the record representation of the region
-  static bool writeImageFile(const String& file, const String& regionname,
+  static bool writeImageFile(const std::string& file, const std::string& regionname,
                              const Record& regionRecord);
 
   // save region into a table (image, blank table or any other such)
-  String imageRegionToTable(const String& tabName, const ImageRegion& imreg, const String& regName,
-                            bool asmask = false);
+  std::string imageRegionToTable(const std::string& tabName, const ImageRegion& imreg,
+                                 const std::string& regName, bool asmask = false);
 
-  String recordToTable(const String& tabName, const RecordInterface& rec,
-                       const String& regName = "", bool asmask = false);
+  std::string recordToTable(const std::string& tabName, const RecordInterface& rec,
+                            const std::string& regName = "", bool asmask = false);
   // recover region from table
-  Record* tableToRecord(const String& tabName, const String& regname);
+  Record* tableToRecord(const std::string& tabName, const std::string& regname);
 
   // names of regions in table
-  Vector<String> namesInTable(const String& tabName);
+  Vector<std::string> namesInTable(const std::string& tabName);
 
   // Remove a region from table...refuse is regionname is ""
-  bool removeRegionInTable(const String& tabName, const String& regName);
+  bool removeRegionInTable(const std::string& tabName, const std::string& regName);
 
  protected:
   inline LogIO* _getLog() const { return itsLog; }
@@ -198,7 +200,7 @@ class RegionManager {
   // Function to return the internal Table object to the RegionHandler.
   static Table& getTable(void* ptr, bool writable);
   // Convert a string to Quantity
-  void toQuantity(Quantity& out, const String& in);
+  void toQuantity(Quantity& out, const std::string& in);
   Table tab_p;
 };
 

@@ -41,6 +41,8 @@
 #include <casacore/scimath/Mathematics/NumericTraits.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // LELFunction1D
@@ -382,8 +384,8 @@ bool LELFunction1D<T>::prepareScalarExpr() {
 }
 
 template <class T>
-String LELFunction1D<T>::className() const {
-  return String("LELFunction1D");
+std::string LELFunction1D<T>::className() const {
+  return "LELFunction1D";
 }
 
 template <class T>
@@ -554,8 +556,8 @@ bool LELFunctionReal1D<T>::prepareScalarExpr() {
 }
 
 template <class T>
-String LELFunctionReal1D<T>::className() const {
-  return String("LELFunctionReal1D");
+std::string LELFunctionReal1D<T>::className() const {
+  return "LELFunctionReal1D";
 }
 
 template <class T>
@@ -944,8 +946,8 @@ bool LELFunctionND<T>::prepareScalarExpr() {
 }
 
 template <class T>
-String LELFunctionND<T>::className() const {
-  return String("LELFunctionND");
+std::string LELFunctionND<T>::className() const {
+  return "LELFunctionND";
 }
 
 template <class T>

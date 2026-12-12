@@ -31,8 +31,8 @@
 #include <casacore/casa/Utilities/RecordTransformable.h>
 #include <casacore/scimath/Functionals/Function.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -112,7 +112,7 @@ class FunctionHolder : public RecordTransformable {
   //  Structure to hold functional status
   struct FuncStat {
     // Name
-    String nam;
+    std::string nam;
     // type
     Types tp;
     // Order (true if needed)
@@ -140,7 +140,7 @@ class FunctionHolder : public RecordTransformable {
   bool isEmpty() const;
   // </group>
   // Get the known names
-  const Vector<String> &names() const;
+  const Vector<std::string> &names() const;
   // Get a specific Function from the holder (with lifetime as long
   // as holder exists).
   // <thrown>
@@ -171,17 +171,17 @@ class FunctionHolder : public RecordTransformable {
   // create a default polynomial of that given type.
   // Error messages are postfixed to error.
   // <group>
-  virtual bool fromRecord(String &error, const RecordInterface &in);
-  virtual bool fromString(String &error, const String &in);
+  virtual bool fromRecord(std::string &error, const RecordInterface &in);
+  virtual bool fromString(std::string &error, const std::string &in);
   template <class U>
-  bool getRecord(String &error, Function<U> *&fn, const RecordInterface &in);
+  bool getRecord(std::string &error, Function<U> *&fn, const RecordInterface &in);
   // </group>
   // Create a record from a Function. The return will be false and an error
   // message generated only if the FunctionHolder does not contain a Function.
   // Error messages are postfixed to error.
-  virtual bool toRecord(String &error, RecordInterface &out) const;
+  virtual bool toRecord(std::string &error, RecordInterface &out) const;
   // Get identification of record
-  virtual const String &ident() const;
+  virtual const std::string &ident() const;
 
  private:
   // # Data Members
@@ -191,11 +191,11 @@ class FunctionHolder : public RecordTransformable {
   // <group>
   mutable Types nf_p;
   mutable int order_p;
-  mutable String text_p;
+  mutable std::string text_p;
   mutable std::unique_ptr<RecordInterface> mode_p;
   // </group>
   // List of known names
-  mutable Vector<String> nam_p;
+  mutable Vector<std::string> nam_p;
   // Filled list?
   mutable bool isFilled;
 
@@ -204,11 +204,11 @@ class FunctionHolder : public RecordTransformable {
   void init() const;
   // Aid for to/from Record, String
   // <group>
-  bool putType(String &error, RecordInterface &out) const;
+  bool putType(std::string &error, RecordInterface &out) const;
   template <class U>
-  bool getType(String &error, Function<U> *&fn, const RecordInterface &in);
+  bool getType(std::string &error, Function<U> *&fn, const RecordInterface &in);
   template <class U>
-  bool getType(String &error, Function<U> *&fn);
+  bool getType(std::string &error, Function<U> *&fn);
   void setParameters(Function<T> *&fn, const Vector<T> &params);
   void setParameters(Function<AutoDiff<T>> *&fn, const Vector<T> &params);
   // </group>

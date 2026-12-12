@@ -28,11 +28,12 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 
 // # Define hid_t and hsize_t if not defined (thus if HDF5 disabled).
 // # They should be the same as used by HDF5.
 // # This is checked by functions check_hid_t and check_hsize_t.
+#include <string>
+
 #ifdef HAVE_HDF5
 #include <hdf5.h>
 #else
@@ -95,8 +96,8 @@ class HDF5Object {
 
   // Get or set the name.
   // <group>
-  void setName(const String& name) { itsName = name; }
-  const String& getName() const { return itsName; }
+  void setName(const std::string& name) { itsName = name; }
+  const std::string& getName() const { return itsName; }
   // </group>
 
   // If no HDF5, throw an exception that HDF5 is not supported.
@@ -117,7 +118,7 @@ class HDF5Object {
     hid_t itsHid;
     int64_t itsDummyHid;
   };
-  String itsName;
+  std::string itsName;
 };
 
 }  // namespace casacore

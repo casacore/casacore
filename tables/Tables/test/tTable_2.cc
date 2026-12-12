@@ -41,6 +41,8 @@
 #include <casacore/casa/stdio.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for reading back old tables
 // </summary>
@@ -50,7 +52,7 @@
 // It can be executed as:
 //     <src>tTable_2 table0 table1 ... </src>
 
-void doIt(const String& tableName);
+void doIt(const std::string& tableName);
 
 int main(int argc, const char* argv[]) {
   // Only execute when a table name has been given.
@@ -65,7 +67,7 @@ int main(int argc, const char* argv[]) {
   return 0;  // exit with success status
 }
 
-void doIt(const String& tableName) {
+void doIt(const std::string& tableName) {
   // Read back the table.
   cout << ">>> -------------------" << endl;
   cout << "start reading Table " << tableName << endl;
@@ -76,20 +78,20 @@ void doIt(const String& tableName) {
   ScalarColumn<int> ac(tab, "ac");
   ScalarColumn<unsigned int> ad(tab, "ad");
   ScalarColumn<float> ae(tab, "ae");
-  ScalarColumn<String> af(tab, "af");
+  ScalarColumn<std::string> af(tab, "af");
   ScalarColumn<DComplex> ag(tab, "ag");
   ArrayColumn<float> arr1(tab, "arr1");
   ArrayColumn<float> arr2(tab, "arr2");
   ArrayColumn<float> arr3(tab, "arr3");
   unsigned int i;
-  Vector<String> names = tab.tableDesc().columnNames();
+  Vector<std::string> names = tab.tableDesc().columnNames();
   for (i = 0; i < names.nelements(); i++) {
     cout << names(i) << endl;
   }
   int abval, acval;
   unsigned int adval;
   float aeval;
-  String afval;
+  std::string afval;
   DComplex agval;
   char str[8];
   Cube<float> arrf(IPosition(3, 2, 3, 4));
@@ -205,7 +207,7 @@ void doIt(const String& tableName) {
   cout << "#columns in seltab1: " << seltab1.tableDesc().ncolumn() << endl;
 
   // Project the table.
-  Block<String> projname(3);
+  Block<std::string> projname(3);
   projname[0] = "ae";
   projname[1] = "ab";
   projname[2] = "arr1";

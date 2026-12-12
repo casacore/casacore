@@ -34,6 +34,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Quanta/Quantum.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -94,7 +96,7 @@ class WCLELMask : public WCRegion {
   // Construct from the given expression command.
   // The command will be parsed and converted to an ImageExpr.
   // <group>
-  explicit WCLELMask(const String& command);
+  explicit WCLELMask(const std::string& command);
   explicit WCLELMask(const char* command);
   // </group>
 
@@ -148,16 +150,16 @@ class WCLELMask : public WCRegion {
   // The record can be used to make the object persistent.
   // The <src>tableName</src> argument can be used by derived
   // classes (e.g. LCPagedMask) to put very large objects.
-  virtual TableRecord toRecord(const String& tableName) const;
+  virtual TableRecord toRecord(const std::string& tableName) const;
 
   // Convert to a WCLELMask from a record.
-  static WCLELMask* fromRecord(const TableRecord& rec, const String& tableName);
+  static WCLELMask* fromRecord(const TableRecord& rec, const std::string& tableName);
 
   // Returns WCLELMask
-  static String className();
+  static std::string className();
 
   // Return region type.  Returns the class name
-  virtual String type() const;
+  virtual std::string type() const;
 
   const ImageExpr<bool>* getImageExpr() const { return itsImageExpr; }
 
@@ -170,7 +172,7 @@ class WCLELMask : public WCRegion {
   // Otherwise as an ImageExpr<Bool>.
   void init(const LatticeExprNode& expr);
 
-  String itsCommand;
+  std::string itsCommand;
   ImageExpr<bool>* itsImageExpr;
   LatticeExpr<bool>* itsLattExpr;
   LatticeExprNode* itsLattNode;

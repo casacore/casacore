@@ -40,6 +40,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 void doIt(TypeIO* io) {
   // Save current file position.
   int64_t position = io->seek(0, ByteIO::Current);
@@ -61,7 +63,7 @@ void doIt(TypeIO* io) {
   DComplex testDComplex(2.5, 3.8);
   char testChar = 'A';
   unsigned char testuChar = 'B';
-  String testString("This is a teststring");
+  std::string testString("This is a teststring");
 
   io->write(1, &testBool);
   io->write(1, &testShort);
@@ -93,7 +95,7 @@ void doIt(TypeIO* io) {
   DComplex tDComplex;
   char tChar;
   unsigned char tuChar;
-  String tString;
+  std::string tString;
 
   io->read(1, &tBool);
   io->read(1, &tShort);

@@ -31,6 +31,8 @@
 #include <casacore/tables/DataMan/ForwardCol.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -82,8 +84,9 @@ class ForwardColumnIndexedRowEngine;
 class ForwardColumnIndexedRow : public ForwardColumn {
  public:
   // Construct it for the given column.
-  ForwardColumnIndexedRow(ForwardColumnIndexedRowEngine* enginePtr, const String& columnName,
-                          int dataType, const String& dataTypeId, const Table& referencedTable);
+  ForwardColumnIndexedRow(ForwardColumnIndexedRowEngine* enginePtr, const std::string& columnName,
+                          int dataType, const std::string& dataTypeId,
+                          const Table& referencedTable);
 
   // Destructor is mandatory.
   ~ForwardColumnIndexedRow();
@@ -130,7 +133,7 @@ class ForwardColumnIndexedRow : public ForwardColumn {
   virtual void getdouble(rownr_t rownr, double* dataPtr);
   virtual void getComplex(rownr_t rownr, Complex* dataPtr);
   virtual void getDComplex(rownr_t rownr, DComplex* dataPtr);
-  virtual void getString(rownr_t rownr, String* dataPtr);
+  virtual void getString(rownr_t rownr, std::string* dataPtr);
   // </group>
 
   // Get the scalar value with a non-standard data type in the given row.
@@ -150,7 +153,7 @@ class ForwardColumnIndexedRow : public ForwardColumn {
   virtual void putdouble(rownr_t rownr, const double* dataPtr);
   virtual void putComplex(rownr_t rownr, const Complex* dataPtr);
   virtual void putDComplex(rownr_t rownr, const DComplex* dataPtr);
-  virtual void putString(rownr_t rownr, const String* dataPtr);
+  virtual void putString(rownr_t rownr, const std::string* dataPtr);
   // </group>
 
   // Put the scalar value with a non-standard data type into the given row.
@@ -270,7 +273,7 @@ class ForwardColumnIndexedRowEngine : public ForwardColumnEngine {
  public:
   // The default constructor is required for reconstruction of the
   // engine when a table is read back.
-  ForwardColumnIndexedRowEngine(const String& dataManagerName, const Record& spec);
+  ForwardColumnIndexedRowEngine(const std::string& dataManagerName, const Record& spec);
 
   // Create the engine.
   // The columns using this engine will reference the given table.
@@ -278,8 +281,8 @@ class ForwardColumnIndexedRowEngine : public ForwardColumnEngine {
   // i.e. a row number in a get or put is converted to a row number
   // in the referenced table using the value in this column.
   // The data manager gets the given name.
-  ForwardColumnIndexedRowEngine(const Table& referencedTable, const String& rowColumnName,
-                                const String& dataManagerName);
+  ForwardColumnIndexedRowEngine(const Table& referencedTable, const std::string& rowColumnName,
+                                const std::string& dataManagerName);
 
   // Create the engine.
   // The columns using this engine will reference the given table.
@@ -287,7 +290,7 @@ class ForwardColumnIndexedRowEngine : public ForwardColumnEngine {
   // i.e. a row number in a get or put is converted to a row number
   // in the referenced table using the value in this column.
   // The data manager has no name.
-  ForwardColumnIndexedRowEngine(const Table& referencedTable, const String& rowColumnName);
+  ForwardColumnIndexedRowEngine(const Table& referencedTable, const std::string& rowColumnName);
 
   // Destructor is mandatory.
   ~ForwardColumnIndexedRowEngine();
@@ -303,13 +306,13 @@ class ForwardColumnIndexedRowEngine : public ForwardColumnEngine {
 
   // Return the type name of the engine
   // (i.e. its class name ForwardColumnIndexedRowEngine).
-  String dataManagerType() const;
+  std::string dataManagerType() const;
 
   // Record a record containing data manager specifications.
   virtual Record dataManagerSpec() const;
 
   // Return the name of the class.
-  static String className();
+  static std::string className();
 
   // Register the class name and the static makeObject "constructor".
   // This will make the engine known to the table system.
@@ -317,12 +320,12 @@ class ForwardColumnIndexedRowEngine : public ForwardColumnEngine {
 
  private:
   // Create the column object for the scalar column in this engine.
-  DataManagerColumn* makeScalarColumn(const String& columnName, int dataType,
-                                      const String& dataTypeId);
+  DataManagerColumn* makeScalarColumn(const std::string& columnName, int dataType,
+                                      const std::string& dataTypeId);
 
   // Create the column object for the indirect array column in this engine.
-  DataManagerColumn* makeIndArrColumn(const String& columnName, int dataType,
-                                      const String& dataTypeId);
+  DataManagerColumn* makeIndArrColumn(const std::string& columnName, int dataType,
+                                      const std::string& dataTypeId);
 
   // Initialize the object for a new table.
   // It defines the column keywords containing the name of the
@@ -342,7 +345,7 @@ class ForwardColumnIndexedRowEngine : public ForwardColumnEngine {
   void reopenRW();
 
   // Define the column with the row numbers (must have data type uInt).
-  String rowColumnName_p;
+  std::string rowColumnName_p;
   ScalarColumn<unsigned int> rowColumn_p;
   // Define the various engine column objects.
   Block<ForwardColumnIndexedRow*> refColumns_p;
@@ -357,7 +360,7 @@ class ForwardColumnIndexedRowEngine : public ForwardColumnEngine {
   // If the engine is commonly used, its registration can be added
   // into the registerAllCtor function in DataManReg.cc.
   // This function gets automatically invoked by the table system.
-  static DataManager* makeObject(const String& dataManagerName, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerName, const Record& spec);
 
   // Convert the rownr to the rownr in the underlying table.
   rownr_t convertRownr(rownr_t rownr);

@@ -37,7 +37,8 @@
 #include <sys/types.h>
 #include <unistd.h>
 #include <fcntl.h>
-#include <errno.h>                 // needed for errno
+#include <errno.h>  // needed for errno
+#include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 
 #if defined(AIPS_DARWIN) || defined(AIPS_BSD)
@@ -51,7 +52,7 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-BucketFile::BucketFile(const String& fileName, unsigned int bufSizeFile, bool mappedFile,
+BucketFile::BucketFile(const std::string& fileName, unsigned int bufSizeFile, bool mappedFile,
                        const std::shared_ptr<MultiFileBase>& mfile)
     : name_p(Path(fileName).expandedName()),
       isWritable_p(true),
@@ -74,7 +75,7 @@ BucketFile::BucketFile(const String& fileName, unsigned int bufSizeFile, bool ma
   createMapBuf();
 }
 
-BucketFile::BucketFile(const String& fileName, bool isWritable, unsigned int bufSizeFile,
+BucketFile::BucketFile(const std::string& fileName, bool isWritable, unsigned int bufSizeFile,
                        bool mappedFile, const std::shared_ptr<MultiFileBase>& mfile)
     : name_p(Path(fileName).expandedName()),
       isWritable_p(isWritable),

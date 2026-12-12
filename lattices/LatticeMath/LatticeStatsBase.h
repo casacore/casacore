@@ -28,10 +28,10 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <ostream>
 #include <set>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -55,7 +55,7 @@ class Regex;
 //
 // <synopsis>
 // This base class provides an <src>enum</src> defining allowed statistics types
-// and a helper function to convert between a <src>String</src> and a
+// and a helper function to convert between a <src>std::string</src> and a
 // <src>Vector<Int></src> describing the desired statistics to plot.  The reason for
 // having it as a base class rather than just part of LatticeStatistics is that
 // the latter is templated, and it doesn't make much sense to invoke the static function
@@ -142,18 +142,18 @@ class LatticeStatsBase {
   // substrings "npts", "min", "max", "sum", "sumsq", "mean", "sigma", "rms",
   // and "flux" is present.  An empty vector results if there are no matches
   // <group>
-  static Vector<int> toStatisticTypes(const String& statistics, const std::regex& delimiter);
-  static Vector<int> toStatisticTypes(const Vector<String>& statistics);
+  static Vector<int> toStatisticTypes(const std::string& statistics, const std::regex& delimiter);
+  static Vector<int> toStatisticTypes(const Vector<std::string>& statistics);
   // </group>
 
   // Convert type to string.
   // <group>
-  static String toStatisticName(StatisticsTypes type);
-  static String toStatisticName(int type);
+  static std::string toStatisticName(StatisticsTypes type);
+  static std::string toStatisticName(int type);
   // </group>
 
   // Returns -1 if the statistic string is not valid
-  static int toStatisticType(const String& statistic);
+  static int toStatisticType(const std::string& statistic);
 
   // Check and fill in defaults for a <src>Vector<Int></src> containing the
   // number of subplots in x and y to be put on a plot.  The <src>Vector<Int></src>

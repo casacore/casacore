@@ -32,6 +32,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 Interpolate2D::Interpolate2D(Interpolate2D::Method method) {
@@ -307,23 +309,23 @@ void Interpolate2D::bcucof(double c[4][4], const double y[4], const double y1[4]
     for (unsigned int j = 0; j < 4; ++j) c[i][j] = CL[l++];
 }
 
-Interpolate2D::Method Interpolate2D::stringToMethod(const String &method) {
-  String typeU = method;
+Interpolate2D::Method Interpolate2D::stringToMethod(const std::string &method) {
+  std::string typeU = method;
   ToUpperCaseInPlace(typeU);
-  String tmp = String(typeU.substr(0, 1));
+  std::string tmp = std::string(typeU.substr(0, 1));
   Interpolate2D::Method method2;
-  if (tmp == String("N")) {
+  if (tmp == "N") {
     method2 = Interpolate2D::NEAREST;
-  } else if (tmp == String("L")) {
-    String tmp2 = String(typeU.substr(1, 1));
-    if (tmp2 == String("A")) {
+  } else if (tmp == "L") {
+    std::string tmp2 = std::string(typeU.substr(1, 1));
+    if (tmp2 == "A") {
       method2 = Interpolate2D::LANCZOS;
     } else {
       method2 = Interpolate2D::LINEAR;
     }
-  } else if (tmp == String("C")) {
+  } else if (tmp == "C") {
     method2 = Interpolate2D::CUBIC;
-  } else if (tmp == String("Z")) {
+  } else if (tmp == "Z") {
     method2 = Interpolate2D::LANCZOS;
   } else {
     throw AipsError("Unknown interpolation method " + method);

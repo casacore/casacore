@@ -25,6 +25,7 @@
 
 #include <casacore/tables/Tables/ReadAsciiTable.h>
 #include <iostream>
+#include <string>
 
 using namespace casacore;
 
@@ -32,9 +33,9 @@ int main() {
   char buf[32768];
   while (cin.getline(buf, sizeof(buf))) {
     if (buf[0] == 'd') {
-      std::cout << ReadAsciiTable::stringToPos(String(buf + 1), true) << std::endl;
+      std::cout << ReadAsciiTable::stringToPos(std::string(buf + 1), true) << std::endl;
     } else {
-      std::cout << ReadAsciiTable::stringToPos(String(buf), false) << std::endl;
+      std::cout << ReadAsciiTable::stringToPos(std::string(buf), false) << std::endl;
     }
   }
   return 0;

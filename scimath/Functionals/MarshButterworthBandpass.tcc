@@ -29,13 +29,15 @@
 #include <casacore/scimath/Functionals/MarshButterworthBandpass.h>
 #include <casacore/casa/Arrays/Array.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
-const String MarshButterworthBandpass<T>::FUNCTYPE("butterworthbp");
+const std::string MarshButterworthBandpass<T>::FUNCTYPE("butterworthbp");
 
 template <class T>
-const String MarshButterworthBandpass<T>::FUNCFIELDS[] = {"bpass", "order", "peak"};
+const std::string MarshButterworthBandpass<T>::FUNCFIELDS[] = {"bpass", "order", "peak"};
 
 template <class T>
 void MarshButterworthBandpass<T>::store(Record& out) const {

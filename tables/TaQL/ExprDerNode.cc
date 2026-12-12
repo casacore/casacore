@@ -38,6 +38,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Implement the constants for each data type.
@@ -61,9 +63,9 @@ TableExprNodeConstDComplex::TableExprNodeConstDComplex(const DComplex& val)
     : TableExprNodeBinary(NTComplex, VTScalar, OtLiteral, Constant), value_p(val) {}
 DComplex TableExprNodeConstDComplex::getDComplex(const TableExprId&) { return value_p; }
 
-TableExprNodeConstString::TableExprNodeConstString(const String& val)
+TableExprNodeConstString::TableExprNodeConstString(const std::string& val)
     : TableExprNodeBinary(NTString, VTScalar, OtLiteral, Constant), value_p(val) {}
-String TableExprNodeConstString::getString(const TableExprId&) { return value_p; }
+std::string TableExprNodeConstString::getString(const TableExprId&) { return value_p; }
 
 TableExprNodeConstRegex::TableExprNodeConstRegex(const TaqlRegex& val)
     : TableExprNodeBinary(NTRegex, VTScalar, OtLiteral, Constant), value_p(val) {}
@@ -80,7 +82,7 @@ MVTime TableExprNodeConstDate::getDate(const TableExprId&) { return value_p; }
 // # Create a table expression node for a column.
 // # First use a "dummy" data type and fill it in later.
 // # Similarly for the value type.
-TableExprNodeColumn::TableExprNodeColumn(const TableExprInfo& tableInfo, const String& name)
+TableExprNodeColumn::TableExprNodeColumn(const TableExprInfo& tableInfo, const std::string& name)
     : TableExprNodeBinary(NTNumeric, VTScalar, OtColumn, Variable),
       tableInfo_p(tableInfo),
       tabCol_p(tableInfo.table(), name),
@@ -118,7 +120,7 @@ Unit TableExprNodeColumn::getColumnUnit(const TableColumn& tabcol) {
   // # Get the unit (if defined).
   const TableRecord& keyset = tabcol.keywordSet();
   if (keyset.isDefined("QuantumUnits")) {
-    const Array<String>& units = keyset.asArrayString("QuantumUnits");
+    const Array<std::string>& units = keyset.asArrayString("QuantumUnits");
     if (units.size() > 0) {
       unit = *(units.data());
     }
@@ -134,7 +136,7 @@ void TableExprNodeColumn::applySelection(const Vector<rownr_t>& rownrs) {
   if (applySelection_p) {
     // Attach the column to the selection of the table.
     // Get column name before doing selection!!!!
-    String name = tabCol_p.columnDesc().name();
+    std::string name = tabCol_p.columnDesc().name();
     tableInfo_p.apply(rownrs);
     tabCol_p = TableColumn(tableInfo_p.table(), name);
     // Reset switch, because the column object can be used multiple times.
@@ -166,8 +168,8 @@ DComplex TableExprNodeColumn::getDComplex(const TableExprId& id) {
   tabCol_p.getScalar(id.rownr(), val);
   return val;
 }
-String TableExprNodeColumn::getString(const TableExprId& id) {
-  String val;
+std::string TableExprNodeColumn::getString(const TableExprId& id) {
+  std::string val;
   tabCol_p.getScalar(id.rownr(), val);
   return val;
 }
@@ -221,8 +223,8 @@ Array<DComplex> TableExprNodeColumn::getColumnDComplex(const Vector<rownr_t>& ro
   ScalarColumn<DComplex> col(tabCol_p);
   return col.getColumnCells(rownrs);
 }
-Array<String> TableExprNodeColumn::getColumnString(const Vector<rownr_t>& rownrs) {
-  ScalarColumn<String> col(tabCol_p);
+Array<std::string> TableExprNodeColumn::getColumnString(const Vector<rownr_t>& rownrs) {
+  ScalarColumn<std::string> col(tabCol_p);
   return col.getColumnCells(rownrs);
 }
 

@@ -26,11 +26,11 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/LargeIOFuncDef.h>
 #include <casacore/casa/IO/RegularFileIO.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <fcntl.h>
-#include <errno.h>                 // needed for errno
+#include <errno.h>  // needed for errno
+#include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -54,7 +54,7 @@ RegularFileIO::~RegularFileIO() {
 }
 
 int RegularFileIO::openCreate(const RegularFile& file, ByteIO::OpenOption option, bool useODirect) {
-  const String& name = file.path().expandedName();
+  const std::string& name = file.path().expandedName();
   bool create = false;
   int stropt;
   switch (option) {
@@ -115,7 +115,7 @@ void RegularFileIO::reopenRW() {
     return;
   }
   // First try if the file can be opened as read/write.
-  const String& name = itsRegularFile.path().expandedName();
+  const std::string& name = itsRegularFile.path().expandedName();
   int file = trace2OPEN((char*)name.c_str(), O_RDWR);
   if (file < 0) {
     throw(
@@ -130,6 +130,6 @@ void RegularFileIO::reopenRW() {
   itsOption = ByteIO::Update;
 }
 
-String RegularFileIO::fileName() const { return itsRegularFile.path().expandedName(); }
+std::string RegularFileIO::fileName() const { return itsRegularFile.path().expandedName(); }
 
 }  // namespace casacore

@@ -28,6 +28,8 @@
 #include <casacore/meas/MeasUDF/FrequencyEngine.h>
 #include <casacore/measures/Measures/MeasTable.h>
 
+#include <string>
+
 namespace casacore {
 
 DopplerEngine::~DopplerEngine() {}
@@ -160,7 +162,7 @@ void DopplerEngine::handleLine(const TENShPtr& operand) {
         "A line name used as frequency in a MEAS function"
         " must be a constant string");
   }
-  Array<String> names = operand->getStringAS(0).array();
+  Array<std::string> names = operand->getStringAS(0).array();
   itsConstRestFreqs.resize(names.shape());
   for (unsigned int i = 0; i < names.size(); ++i) {
     MFrequency mfreq;

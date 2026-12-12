@@ -27,21 +27,22 @@
 #include <casacore/tables/DataMan/TSMColumn.h>
 #include <casacore/tables/DataMan/TSMCube.h>
 #include <casacore/casa/Arrays/IPosition.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/BasicSL/STLIO.h>
 #include <casacore/casa/Utilities/BinarySearch.h>
 #include <casacore/casa/Containers/BlockIO.h>
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TiledDataStMan::TiledDataStMan() : TiledStMan(), nrrowLast_p(0) {}
 
-TiledDataStMan::TiledDataStMan(const String& hypercolumnName, uint64_t maximumCacheSize)
+TiledDataStMan::TiledDataStMan(const std::string& hypercolumnName, uint64_t maximumCacheSize)
     : TiledStMan(hypercolumnName, maximumCacheSize), nrrowLast_p(0) {}
 
-TiledDataStMan::TiledDataStMan(const String& hypercolumnName, const Record& spec)
+TiledDataStMan::TiledDataStMan(const std::string& hypercolumnName, const Record& spec)
     : TiledStMan(hypercolumnName, 0), nrrowLast_p(0) {
   if (spec.isDefined("MAXIMUMCACHESIZE")) {
     setPersMaxCacheSize(spec.asInt64("MAXIMUMCACHESIZE"));
@@ -55,12 +56,12 @@ DataManager* TiledDataStMan::clone() const {
   return smp;
 }
 
-DataManager* TiledDataStMan::makeObject(const String& group, const Record& spec) {
+DataManager* TiledDataStMan::makeObject(const std::string& group, const Record& spec) {
   TiledDataStMan* smp = new TiledDataStMan(group, spec);
   return smp;
 }
 
-String TiledDataStMan::dataManagerType() const { return "TiledDataStMan"; }
+std::string TiledDataStMan::dataManagerType() const { return "TiledDataStMan"; }
 
 void TiledDataStMan::create64(rownr_t nrrow) {
   // Set up the various things.

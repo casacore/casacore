@@ -25,7 +25,6 @@
 
 // # Includes
 #include <casacore/tables/Tables/TableInfo.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>
 

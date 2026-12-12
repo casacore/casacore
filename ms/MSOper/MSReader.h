@@ -43,8 +43,8 @@
 #include <casacore/ms/MSOper/MSValidIds.h>
 #include <casacore/tables/Tables/TableRow.h>
 #include <casacore/casa/Quanta/Unit.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -68,25 +68,25 @@ class MSReader {
   // a result of going to this row.
   void gotoRow(rownr_t which);
 
-  const Vector<String> &tables() const { return itsTableNames; }
+  const Vector<std::string> &tables() const { return itsTableNames; }
 
   // Return the current row in the named table. Use rowNumber to
   // check to see that the most recent gotoRow actually found a matching
   // row.
-  const RecordInterface &tableRow(const String &name) const;
+  const RecordInterface &tableRow(const std::string &name) const;
 
   // Return the current row number in the named table.  This returns
   // -1 if that table has no row as a result of the most recent gotoRow.
-  int64_t rowNumber(const String &name) const;
+  int64_t rowNumber(const std::string &name) const;
 
   // Return a reference to the MS
   const MeasurementSet &ms() const { return itsMS; }
 
   // Return a reference to the named subtable
-  const Table &table(const String &name) const;
+  const Table &table(const std::string &name) const;
 
   // this isn't what we need, right now just return an empty record
-  const Record &units(const String &) const { return emptyRecord; }
+  const Record &units(const std::string &) const { return emptyRecord; }
 
  private:
   MeasurementSet itsMS;
@@ -98,7 +98,7 @@ class MSReader {
   MSValidIds itsIds;
 
   // this maps table name to an index used throughout this class
-  std::map<String, int> itsTabId;
+  std::map<std::string, int> itsTabId;
 
   // the indexes for the NS subtables
   Block<MSTableIndex> itsIndexes;
@@ -133,7 +133,7 @@ class MSReader {
   // this empty table is returned by table when the name argument does not exist
   Table emptyTable;
 
-  Vector<String> itsTableNames;
+  Vector<std::string> itsTableNames;
 
   // undefined and unavailable
   MSReader();

@@ -24,8 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSDataDescription.h>
-
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -37,11 +35,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSDataDescription::MSDataDescription() : hasBeenDestroyed_p(true) {}
 
-MSDataDescription::MSDataDescription(const String &tableName, TableOption option)
+MSDataDescription::MSDataDescription(const std::string &tableName, TableOption option)
     : MSTable<MSDataDescriptionEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -50,7 +50,7 @@ MSDataDescription::MSDataDescription(const String &tableName, TableOption option
                   "table is not a valid MSDataDescription"));
 }
 
-MSDataDescription::MSDataDescription(const String &tableName, const String &tableDescName,
+MSDataDescription::MSDataDescription(const std::string &tableName, const std::string &tableDescName,
                                      TableOption option)
     : MSTable<MSDataDescriptionEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
@@ -138,8 +138,8 @@ MSTableMaps MSDataDescription::initMaps() {
   return maps;
 }
 
-MSDataDescription MSDataDescription::referenceCopy(const String &newTableName,
-                                                   const Block<String> &writableColumns) const {
+MSDataDescription MSDataDescription::referenceCopy(
+    const std::string &newTableName, const Block<std::string> &writableColumns) const {
   return MSDataDescription(
       MSTable<MSDataDescriptionEnums>::referenceCopy(newTableName, writableColumns));
 }

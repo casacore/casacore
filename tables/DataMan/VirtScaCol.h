@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/tables/DataMan/DataManager.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -109,7 +111,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //  <li> default constructor
 //  <li> copy constructor
 //  <li> assignment operator
-//  <li> <src>static String dataTypeId();   // unique name of the class</src>
+//  <li> <src>static std::string dataTypeId();   // unique name of the class</src>
 // </templating>
 
 // <todo asof="$DATE:$">
@@ -164,7 +166,7 @@ class VirtualScalarColumn : public VirtualScalarColumnBase {
   int dataType() const override;
 
   // Return the data type Id of the column.
-  String dataTypeId() const override;
+  std::string dataTypeId() const override;
 
   // Let a derived class get the scalar value in the given row.
   virtual void get(rownr_t rownr, T& data) = 0;
@@ -202,7 +204,7 @@ class VirtualScalarColumn : public VirtualScalarColumnBase {
   void getDComplex(rownr_t rownr, DComplex* dataPtr) override {
     getVirtualScalar(this, rownr, dataPtr);
   }
-  void getString(rownr_t rownr, String* dataPtr) override {
+  void getString(rownr_t rownr, std::string* dataPtr) override {
     getVirtualScalar(this, rownr, dataPtr);
   }
   // This function is the get for all non-standard data types.
@@ -245,7 +247,7 @@ class VirtualScalarColumn : public VirtualScalarColumnBase {
   void putDComplex(rownr_t rownr, const DComplex* dataPtr) override {
     putVirtualScalar(this, rownr, dataPtr);
   }
-  void putString(rownr_t rownr, const String* dataPtr) override {
+  void putString(rownr_t rownr, const std::string* dataPtr) override {
     putVirtualScalar(this, rownr, dataPtr);
   }
   // This function is the put for all non-standard data types.

@@ -28,6 +28,8 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
+#include <string>
+
 namespace casacore {
 
 // Static objects in impl class
@@ -88,11 +90,11 @@ Adios2StMan::~Adios2StMan() = default;
 
 DataManager *Adios2StMan::clone() const { return pimpl->clone(); }
 
-String Adios2StMan::dataManagerType() const { return pimpl->dataManagerType(); }
+std::string Adios2StMan::dataManagerType() const { return pimpl->dataManagerType(); }
 
-String Adios2StMan::dataManagerName() const { return pimpl->dataManagerName(); }
+std::string Adios2StMan::dataManagerName() const { return pimpl->dataManagerName(); }
 
-void Adios2StMan::setDataManagerName(const String &aName) { pimpl->setDataManagerName(aName); }
+void Adios2StMan::setDataManagerName(const std::string &aName) { pimpl->setDataManagerName(aName); }
 
 void Adios2StMan::create64(rownr_t aNrRows) { pimpl->create64(aNrRows); }
 
@@ -102,18 +104,18 @@ rownr_t Adios2StMan::resync64(rownr_t aRowNr) { return pimpl->resync64(aRowNr); 
 
 bool Adios2StMan::flush(AipsIO &ios, bool doFsync) { return pimpl->flush(ios, doFsync); }
 
-DataManagerColumn *Adios2StMan::makeScalarColumn(const String &aName, int aDataType,
-                                                 const String &aDataTypeID) {
+DataManagerColumn *Adios2StMan::makeScalarColumn(const std::string &aName, int aDataType,
+                                                 const std::string &aDataTypeID) {
   return pimpl->makeScalarColumn(aName, aDataType, aDataTypeID);
 }
 
-DataManagerColumn *Adios2StMan::makeDirArrColumn(const String &aName, int aDataType,
-                                                 const String &aDataTypeID) {
+DataManagerColumn *Adios2StMan::makeDirArrColumn(const std::string &aName, int aDataType,
+                                                 const std::string &aDataTypeID) {
   return pimpl->makeDirArrColumn(aName, aDataType, aDataTypeID);
 }
 
-DataManagerColumn *Adios2StMan::makeIndArrColumn(const String &aName, int aDataType,
-                                                 const String &aDataTypeID) {
+DataManagerColumn *Adios2StMan::makeIndArrColumn(const std::string &aName, int aDataType,
+                                                 const std::string &aDataTypeID) {
   return pimpl->makeIndArrColumn(aName, aDataType, aDataTypeID);
 }
 
@@ -121,7 +123,7 @@ void Adios2StMan::deleteManager() { pimpl->deleteManager(); }
 
 void Adios2StMan::addRow64(rownr_t aNrRows) { return pimpl->addRow64(aNrRows); }
 
-DataManager *Adios2StMan::makeObject(const String &aDataManType, const Record &spec) {
+DataManager *Adios2StMan::makeObject(const std::string &aDataManType, const Record &spec) {
   return impl::makeObject(aDataManType, spec);
 }
 
@@ -265,7 +267,7 @@ static Record to_record(const adios2::Params &params) {
   return record;
 }
 
-DataManager *Adios2StMan::impl::makeObject(const String &aDataManName, const Record &spec) {
+DataManager *Adios2StMan::impl::makeObject(const std::string &aDataManName, const Record &spec) {
   std::string configFile;
   std::string engine;
   adios2::Params engine_params;
@@ -358,7 +360,7 @@ DataManager *Adios2StMan::impl::clone() const {
   return stman;
 }
 
-String Adios2StMan::impl::dataManagerType() const { return DATA_MANAGER_TYPE; }
+std::string Adios2StMan::impl::dataManagerType() const { return DATA_MANAGER_TYPE; }
 
 void Adios2StMan::impl::addRow64(rownr_t aNrRows) { itsRows += aNrRows; }
 
@@ -394,23 +396,23 @@ rownr_t Adios2StMan::impl::open64(rownr_t aNrRows, AipsIO &ios) {
 
 void Adios2StMan::impl::deleteManager() {}
 
-DataManagerColumn *Adios2StMan::impl::makeScalarColumn(const String &name, int aDataType,
-                                                       const String &dataTypeId) {
+DataManagerColumn *Adios2StMan::impl::makeScalarColumn(const std::string &name, int aDataType,
+                                                       const std::string &dataTypeId) {
   return makeColumnCommon(name, aDataType, dataTypeId);
 }
 
-DataManagerColumn *Adios2StMan::impl::makeDirArrColumn(const String &name, int aDataType,
-                                                       const String &dataTypeId) {
+DataManagerColumn *Adios2StMan::impl::makeDirArrColumn(const std::string &name, int aDataType,
+                                                       const std::string &dataTypeId) {
   return makeColumnCommon(name, aDataType, dataTypeId);
 }
 
-DataManagerColumn *Adios2StMan::impl::makeIndArrColumn(const String &name, int aDataType,
-                                                       const String &dataTypeId) {
+DataManagerColumn *Adios2StMan::impl::makeIndArrColumn(const std::string &name, int aDataType,
+                                                       const std::string &dataTypeId) {
   return makeColumnCommon(name, aDataType, dataTypeId);
 }
 
-DataManagerColumn *Adios2StMan::impl::makeColumnCommon(const String &name, int aDataType,
-                                                       const String & /*dataTypeId*/) {
+DataManagerColumn *Adios2StMan::impl::makeColumnCommon(const std::string &name, int aDataType,
+                                                       const std::string & /*dataTypeId*/) {
   if (ncolumn() >= itsColumnPtrBlk.nelements()) {
     itsColumnPtrBlk.resize(itsColumnPtrBlk.nelements() + 32);
   }
@@ -490,9 +492,9 @@ bool Adios2StMan::impl::flush(AipsIO &ios, bool /*doFsync*/) {
   return true;
 }
 
-String Adios2StMan::impl::dataManagerName() const { return itsDataManName; }
+std::string Adios2StMan::impl::dataManagerName() const { return itsDataManName; }
 
-void Adios2StMan::impl::setDataManagerName(const String &aName) { itsDataManName = aName; }
+void Adios2StMan::impl::setDataManagerName(const std::string &aName) { itsDataManName = aName; }
 
 void register_adios2stman() { DataManager::registerCtor("Adios2StMan", Adios2StMan::makeObject); }
 }  // namespace casacore

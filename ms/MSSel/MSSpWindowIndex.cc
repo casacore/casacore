@@ -29,6 +29,8 @@
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/Arrays/ArrayUtil.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 //-------------------------------------------------------------------------
@@ -90,7 +92,7 @@ Vector<int> MSSpWindowIndex::matchFreqGrp(const Vector<int>& freqGrps) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSSpWindowIndex::matchFreqGrpName(const String& freqGrpName) {
+Vector<int> MSSpWindowIndex::matchFreqGrpName(const std::string& freqGrpName) {
   // Match a frequency goup name to a set of spectral window id's
   // Input:
   //    freqGrpName         const String&            Freq group name to match

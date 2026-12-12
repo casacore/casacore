@@ -37,6 +37,7 @@
 #include <casacore/measures/Measures/MeasMath.h>
 
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -44,7 +45,6 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 class MCEarthMagnetic;
 class MVPosition;
 class EarthField;
-class String;
 
 // # Typedefs
 
@@ -96,7 +96,7 @@ class MCEarthMagnetic : public MCBase {
 
   // # Member functions
   //  Show the state of the conversion engine (mainly for debugging purposes)
-  static String showState();
+  static std::string showState();
 
  private:
   // # Enumerations

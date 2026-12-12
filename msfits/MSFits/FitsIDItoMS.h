@@ -39,8 +39,8 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/measures/Measures/MFrequency.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -124,7 +124,7 @@ class FITSIDItoMS1 : public BinaryTableExtension {
   // software correlator used by the EVN).
   //
 
-  FITSIDItoMS1(FitsInput& in, const String& correlat, const int& obsType = 0,
+  FITSIDItoMS1(FitsInput& in, const std::string& correlat, const int& obsType = 0,
                const bool& initFirstMain = true, const float& vanVleck = 0.0,
                const float& corVer = 0.0);
 
@@ -136,7 +136,7 @@ class FITSIDItoMS1 : public BinaryTableExtension {
   // row to the end of the BinaryTableExtension.
   //
 
-  Table oldfullTable(const String& tabName);
+  Table oldfullTable(const std::string& tabName);
 
   // Fill the Observation and ObsLog tables
   void fillObsTables();
@@ -183,7 +183,7 @@ class FITSIDItoMS1 : public BinaryTableExtension {
   void fixEpochReferences();
 
   // update the Polarization table
-  void updateTables(const String& tabName);
+  void updateTables(const std::string& tabName);
 
   //
   // Get an appropriate TableDesc (this is the same TableDesc used
@@ -219,7 +219,7 @@ class FITSIDItoMS1 : public BinaryTableExtension {
   // Read all the data from the FITS file and create the MeasurementSet. Throws
   // an exception when it has severe trouble interpreting the FITS file.
   // Returns false if it encounters an unsupported extension.
-  bool readFitsFile(const String& msFile);
+  bool readFitsFile(const std::string& msFile);
 
   // is this the first UV_DATA extension
   bool isfirstMain() { return firstMain; }
@@ -231,13 +231,13 @@ class FITSIDItoMS1 : public BinaryTableExtension {
   // Set up the MeasurementSet, including StorageManagers and fixed columns.
   // If useTSM is true, the Tiled Storage Manager will be used to store
   // DATA, FLAG and WEIGHT_SPECTRUM
-  void setupMeasurementSet(const String& MSFileName, bool useTSM = true, bool mainTbl = false,
+  void setupMeasurementSet(const std::string& MSFileName, bool useTSM = true, bool mainTbl = false,
                            bool addCorrMod = false, bool addSyscal = false, bool addWeather = false,
                            bool addGainCurve = false, bool addPhaseCal = false,
                            bool addEOP = false);
 
   // Fill the main table from the Primary group data
-  void fillMSMainTable(const String& MSFileName, int& nField, int& nSpW);
+  void fillMSMainTable(const std::string& MSFileName, int& nField, int& nSpW);
 
  private:
   //
@@ -270,20 +270,20 @@ class FITSIDItoMS1 : public BinaryTableExtension {
   // Buffer for storing the MSK's, MS-specific FITS keywords.
   //
   unsigned int itsNrMSKs;
-  Vector<String> itsMSKC;
-  Vector<String> itsMSKN;
-  Vector<String> itsMSKV;
+  Vector<std::string> itsMSKC;
+  Vector<std::string> itsMSKN;
+  Vector<std::string> itsMSKV;
   Vector<bool> itsgotMSK;
 
   // # FitsInput &infile_p;
-  String msFile_p;
+  std::string msFile_p;
   Vector<int> nPixel_p, corrType_p;
   Block<int> corrIndex_p, corrSwapIndex_p;
   Matrix<int> corrProduct_p;
-  Vector<String> coordType_p;
+  Vector<std::string> coordType_p;
   Vector<double> refVal_p, refPix_p, delta_p;
-  static String array_p;
-  String object_p, timsys_p;
+  static std::string array_p;
+  std::string object_p, timsys_p;
   double epoch_p;
   static double rdate;
   int nAnt_p;
@@ -295,7 +295,7 @@ class FITSIDItoMS1 : public BinaryTableExtension {
   double startTime_p;
   double lastTime_p;
   int itsObsType;
-  String itsCorrelat;
+  std::string itsCorrelat;
   float itsCorVer;
   float itsVanVleck;
   MeasurementSet ms_p;
@@ -310,7 +310,7 @@ class FITSIDItoMS1 : public BinaryTableExtension {
   bool weather_hasElectron_p;
   bool uv_data_hasWeights_p;
   bool weightypKwPresent_p;
-  String weightyp_p;
+  std::string weightyp_p;
   int nStokes_p;
   int nBand_p;
   double visScl_p;

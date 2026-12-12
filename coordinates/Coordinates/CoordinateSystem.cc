@@ -53,18 +53,20 @@
 #include <casacore/casa/Quanta/Unit.h>
 #include <casacore/casa/Quanta/UnitMap.h>
 #include <casacore/casa/Utilities/Regex.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iomanip.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-const String CoordinateSystem::_class = "CoordinateSystem";
+const std::string CoordinateSystem::_class = "CoordinateSystem";
 
 std::mutex CoordinateSystem::_mapInitMutex;
-map<String, String> CoordinateSystem::_friendlyAxisMap = map<String, String>();
+map<std::string, std::string> CoordinateSystem::_friendlyAxisMap = map<std::string, std::string>();
 
 CoordinateSystem::CoordinateSystem()
     : coordinates_p(0),
@@ -354,11 +356,11 @@ bool CoordinateSystem::pixelMap(Vector<int>& pixelAxisMap, Vector<int>& pixelAxi
 //
 {
   if (other.nPixelAxes() == 0) {
-    set_error(String("The supplied CoordinateSystem has no valid pixel axes"));
+    set_error(std::string("The supplied CoordinateSystem has no valid pixel axes"));
     return false;
   }
   if (nPixelAxes() == 0) {
-    set_error(String("The current CoordinateSystem has no valid pixel axes"));
+    set_error(std::string("The current CoordinateSystem has no valid pixel axes"));
     return false;
   }
   //
@@ -419,11 +421,11 @@ bool CoordinateSystem::worldMap(Vector<int>& worldAxisMap, Vector<int>& worldAxi
   refChange = false;
   //
   if (other.nWorldAxes() == 0) {
-    set_error(String("The supplied CoordinateSystem has no valid world axes"));
+    set_error(std::string("The supplied CoordinateSystem has no valid world axes"));
     return false;
   }
   if (nWorldAxes() == 0) {
-    set_error(String("The current CoordinateSystem has no valid world axes"));
+    set_error(std::string("The current CoordinateSystem has no valid world axes"));
     return false;
   }
 
@@ -696,7 +698,7 @@ Coordinate::Type CoordinateSystem::type(unsigned int whichCoordinate) const {
   return coordinates_p[whichCoordinate]->type();
 }
 
-String CoordinateSystem::showType(unsigned int whichCoordinate) const {
+std::string CoordinateSystem::showType(unsigned int whichCoordinate) const {
   AlwaysAssert(whichCoordinate < nCoordinates(), AipsError);
   return coordinates_p[whichCoordinate]->showType();
 }
@@ -720,7 +722,7 @@ const DirectionCoordinate& CoordinateSystem::directionCoordinate(unsigned int wh
 
 const DirectionCoordinate& CoordinateSystem::directionCoordinate() const {
   if (!hasDirectionCoordinate()) {
-    throw AipsError(String(__FUNCTION__) + ": Coordinate system has no direction coordinate");
+    throw AipsError(std::string(__FUNCTION__) + ": Coordinate system has no direction coordinate");
   }
   return directionCoordinate(directionCoordinateNumber());
 }
@@ -733,7 +735,7 @@ const SpectralCoordinate& CoordinateSystem::spectralCoordinate(unsigned int whic
 
 const SpectralCoordinate& CoordinateSystem::spectralCoordinate() const {
   if (!this->hasSpectralAxis()) {
-    throw AipsError(String(__FUNCTION__) + ": Coordinate system has no spectral coordinate");
+    throw AipsError(std::string(__FUNCTION__) + ": Coordinate system has no spectral coordinate");
   }
   return spectralCoordinate(spectralCoordinateNumber());
 }
@@ -746,7 +748,8 @@ const StokesCoordinate& CoordinateSystem::stokesCoordinate(unsigned int which) c
 
 const StokesCoordinate& CoordinateSystem::stokesCoordinate() const {
   if (!this->hasPolarizationCoordinate()) {
-    throw AipsError(String(__FUNCTION__) + ": Coordinate system has no polarization coordinate");
+    throw AipsError(std::string(__FUNCTION__) +
+                    ": Coordinate system has no polarization coordinate");
   }
   return stokesCoordinate(polarizationCoordinateNumber());
 }
@@ -772,8 +775,8 @@ bool CoordinateSystem::replaceCoordinate(const Coordinate& newCoordinate, unsign
                    newCoordinate.nWorldAxes() == coordinates_p[which]->nWorldAxes(),
                AipsError);
   bool typesEqual = newCoordinate.type() == coordinates_p[which]->type();
-  const Vector<String>& oldUnits(coordinates_p[which]->worldAxisUnits());
-  const Vector<String>& newUnits(newCoordinate.worldAxisUnits());
+  const Vector<std::string>& oldUnits(coordinates_p[which]->worldAxisUnits());
+  const Vector<std::string>& newUnits(newCoordinate.worldAxisUnits());
 
   // Replace coordinate
 
@@ -788,7 +791,7 @@ bool CoordinateSystem::replaceCoordinate(const Coordinate& newCoordinate, unsign
   bool ok = false;
   int where = 0;
   if (typesEqual) {
-    String errMsg;
+    std::string errMsg;
     Vector<double> factor;
     ok = Coordinate::find_scale_factor(errMsg, factor, newUnits, oldUnits);
     //
@@ -935,7 +938,7 @@ Vector<int> CoordinateSystem::pixelAxes(unsigned int whichCoord) const {
 
 Coordinate::Type CoordinateSystem::type() const { return Coordinate::COORDSYS; }
 
-String CoordinateSystem::showType() const { return String("System"); }
+std::string CoordinateSystem::showType() const { return "System"; }
 
 unsigned int CoordinateSystem::nWorldAxes() const {
   unsigned int count = 0;
@@ -1098,7 +1101,7 @@ bool CoordinateSystem::toPixel(Vector<double>& pixel, const Vector<double>& worl
 
 Quantity CoordinateSystem::toWorldLength(const double nPixels, const unsigned int pixelAxis) const {
   if (pixelAxis >= nPixelAxes()) {
-    throw AipsError(String(__FUNCTION__) + "pixelAxis greater or equal to nPixelAxes");
+    throw AipsError(std::string(__FUNCTION__) + "pixelAxis greater or equal to nPixelAxes");
   }
   int coord, coordAxis;
   findWorldAxis(coord, coordAxis, pixelAxis);
@@ -1284,7 +1287,7 @@ bool CoordinateSystem::toMix(Vector<double>& worldOut, Vector<double>& pixelOut,
         // is nowhere to put the output !  For uncoupled axes it doesn't matter.
         //
         if (type(i) == Coordinate::DIRECTION) {
-          Vector<String> units(coordinate(i).worldAxisUnits());
+          Vector<std::string> units(coordinate(i).worldAxisUnits());
           //
           int where2;
           if (j == 0) {  // 0 or 1
@@ -1520,9 +1523,9 @@ void CoordinateSystem::makePixelAbsolute(Vector<double>& pixel) const {
 }
 
 bool CoordinateSystem::convert(Vector<double>& coordOut, const Vector<double>& coordIn,
-                               const Vector<bool>& absIn, const Vector<String>& unitsIn,
+                               const Vector<bool>& absIn, const Vector<std::string>& unitsIn,
                                MDoppler::Types dopplerIn, const Vector<bool>& absOut,
-                               const Vector<String>& unitsOut, MDoppler::Types dopplerOut,
+                               const Vector<std::string>& unitsOut, MDoppler::Types dopplerOut,
                                double pixInOffset, double pixOutOffset) {
   Matrix<double> coordsIn(coordIn.nelements(), 1);
   Matrix<double> coordsOut(coordIn.nelements(), 1);
@@ -1537,9 +1540,9 @@ bool CoordinateSystem::convert(Vector<double>& coordOut, const Vector<double>& c
 }
 
 bool CoordinateSystem::convert(Matrix<double>& coordsOut, const Matrix<double>& coordsIn,
-                               const Vector<bool>& absIn, const Vector<String>& unitsIn,
+                               const Vector<bool>& absIn, const Vector<std::string>& unitsIn,
                                MDoppler::Types dopplerIn, const Vector<bool>& absOut,
-                               const Vector<String>& unitsOut, MDoppler::Types dopplerOut,
+                               const Vector<std::string>& unitsOut, MDoppler::Types dopplerOut,
                                double pixInOffset, double pixOutOffset) {
   if (nWorldAxes() != nPixelAxes()) {
     throw(AipsError("Number of pixel and world axes differs"));
@@ -1572,8 +1575,8 @@ bool CoordinateSystem::convert(Matrix<double>& coordsOut, const Matrix<double>& 
   Block<SpectralCoordinate*> specCoordsIn(n, (SpectralCoordinate*)nullptr);
   Block<SpectralCoordinate*> specCoordsOut(n, (SpectralCoordinate*)nullptr);
   //
-  Vector<String> unitsIn2(cSysIn.worldAxisUnits().copy());
-  Vector<String> unitsOut2(cSysOut.worldAxisUnits().copy());
+  Vector<std::string> unitsIn2(cSysIn.worldAxisUnits().copy());
+  Vector<std::string> unitsOut2(cSysOut.worldAxisUnits().copy());
   //
   Vector<bool> worldAxesIn(n, false), worldAxesOut(n, false);
   Vector<bool> pixelAxesIn(n, false), pixelAxesOut(n, false);
@@ -1588,7 +1591,7 @@ bool CoordinateSystem::convert(Matrix<double>& coordsOut, const Matrix<double>& 
   bool allAbsOut = true;
   bool allRelOut = true;
   //
-  String sPix("pix");
+  std::string sPix("pix");
   Unit velUnit("km/s");
   int coordinate, axisInCoordinate;
   unsigned int jIn = 0;
@@ -1938,23 +1941,23 @@ bool CoordinateSystem::convert(Matrix<double>& coordsOut, const Matrix<double>& 
   return true;
 }
 
-Vector<String> CoordinateSystem::worldAxisNames() const {
-  Vector<String> retval(nWorldAxes());
+Vector<std::string> CoordinateSystem::worldAxisNames() const {
+  Vector<std::string> retval(nWorldAxes());
   for (unsigned int i = 0; i < retval.nelements(); i++) {
     int coord, coordAxis;
     findWorldAxis(coord, coordAxis, i);
-    Vector<String> tmp = coordinates_p[coord]->worldAxisNames();
+    Vector<std::string> tmp = coordinates_p[coord]->worldAxisNames();
     retval(i) = tmp(coordAxis);
   }
   return retval;
 }
 
-Vector<String> CoordinateSystem::worldAxisUnits() const {
-  Vector<String> retval(nWorldAxes());
+Vector<std::string> CoordinateSystem::worldAxisUnits() const {
+  Vector<std::string> retval(nWorldAxes());
   for (unsigned int i = 0; i < retval.nelements(); i++) {
     int coord, coordAxis;
     findWorldAxis(coord, coordAxis, i);
-    Vector<String> tmp = coordinates_p[coord]->worldAxisUnits();
+    Vector<std::string> tmp = coordinates_p[coord]->worldAxisUnits();
     retval(i) = tmp(coordAxis);
   }
   return retval;
@@ -2015,7 +2018,7 @@ Vector<double> CoordinateSystem::referenceValue() const {
   return retval;
 }
 
-bool CoordinateSystem::setWorldAxisNames(const Vector<String>& names) {
+bool CoordinateSystem::setWorldAxisNames(const Vector<std::string>& names) {
   bool ok = (names.nelements() == nWorldAxes());
   if (!ok) {
     set_error("names vector must be of length nWorldAxes()");
@@ -2024,7 +2027,7 @@ bool CoordinateSystem::setWorldAxisNames(const Vector<String>& names) {
   //
   const unsigned int nc = nCoordinates();
   for (unsigned int i = 0; i < nc; i++) {
-    Vector<String> tmp(coordinates_p[i]->worldAxisNames().copy());
+    Vector<std::string> tmp(coordinates_p[i]->worldAxisNames().copy());
     const unsigned int na = tmp.nelements();
     for (unsigned int j = 0; j < na; j++) {
       int which = world_maps_p[i]->operator[](j);
@@ -2039,18 +2042,18 @@ bool CoordinateSystem::setWorldAxisNames(const Vector<String>& names) {
   return ok;
 }
 
-bool CoordinateSystem::setWorldAxisUnits(const Vector<String>& units) {
+bool CoordinateSystem::setWorldAxisUnits(const Vector<std::string>& units) {
   return setWorldAxisUnits(units, false);
 }
 
-bool CoordinateSystem::setWorldAxisUnits(const Vector<String>& units, bool throwException) {
-  String error;
+bool CoordinateSystem::setWorldAxisUnits(const Vector<std::string>& units, bool throwException) {
+  std::string error;
   if (units.nelements() != nWorldAxes()) {
     error = "units vector must be of length nWorldAxes()";
   } else {
     const unsigned int nc = nCoordinates();
     for (unsigned int i = 0; i < nc; i++) {
-      Vector<String> tmp(coordinates_p[i]->worldAxisUnits().copy());
+      Vector<std::string> tmp(coordinates_p[i]->worldAxisUnits().copy());
       unsigned int na = tmp.nelements();
       for (unsigned int j = 0; j < na; j++) {
         int which = world_maps_p[i]->operator[](j);
@@ -2397,9 +2400,10 @@ bool CoordinateSystem::nearPixel(const CoordinateSystem& other, double tol) cons
   return true;
 }
 
-String CoordinateSystem::format(String& units, Coordinate::formatType format, double worldValue,
-                                unsigned int worldAxis, bool isAbsolute, bool showAsAbsolute,
-                                int precision, bool usePrecForMixed) const {
+std::string CoordinateSystem::format(std::string& units, Coordinate::formatType format,
+                                     double worldValue, unsigned int worldAxis, bool isAbsolute,
+                                     bool showAsAbsolute, int precision,
+                                     bool usePrecForMixed) const {
   AlwaysAssert(worldAxis < nWorldAxes(), AipsError);
   //
   int coord, axis;
@@ -2413,7 +2417,7 @@ ObsInfo CoordinateSystem::obsInfo() const { return obsinfo_p; }
 
 void CoordinateSystem::setObsInfo(const ObsInfo& obsinfo) { obsinfo_p = obsinfo; }
 
-String CoordinateSystem::coordRecordName(unsigned int which) const {
+std::string CoordinateSystem::coordRecordName(unsigned int which) const {
   // Write each string into a field it's type plus coordinate
   // number, e.g. direction0
   std::string basename = "unknown";
@@ -2445,16 +2449,16 @@ String CoordinateSystem::coordRecordName(unsigned int which) const {
   return basename + onum.str();
 }
 
-bool CoordinateSystem::save(RecordInterface& container, const String& fieldName) const {
+bool CoordinateSystem::save(RecordInterface& container, const std::string& fieldName) const {
   Record subrec;
   if (container.isDefined(fieldName)) {
-    set_error(String("The fieldName is already defined in the supplied record"));
+    set_error(std::string("The fieldName is already defined in the supplied record"));
     return false;
   }
 
   // Write the obsinfo
 
-  String error;
+  std::string error;
   bool ok = obsinfo_p.toRecord(error, subrec);
   if (!ok) {
     set_error(error);
@@ -2473,7 +2477,7 @@ bool CoordinateSystem::save(RecordInterface& container, const String& fieldName)
   for (unsigned int i = 0; i < nc; i++) {
     // Write each string into a field it's type plus coordinate
     // number, e.g. direction0
-    String basename = "unknown";
+    std::string basename = "unknown";
     switch (coordinates_p[i]->type()) {
       case Coordinate::LINEAR:
         basename = "linear";
@@ -2499,16 +2503,16 @@ bool CoordinateSystem::save(RecordInterface& container, const String& fieldName)
     }
     ostringstream onum;
     onum << i;
-    String num = onum.str();
-    String name = basename + num;
+    std::string num = onum.str();
+    std::string name = basename + num;
     coordinates_p[i]->save(subrec, name);
-    name = String("worldmap") + num;
+    name = "worldmap" + num;
     subrec.define(name, Vector<int>(world_maps_p[i]->begin(), world_maps_p[i]->end()));
-    name = String("worldreplace") + num;
+    name = "worldreplace" + num;
     subrec.define(name, Vector<double>(*world_replacement_values_p[i]));
-    name = String("pixelmap") + num;
+    name = "pixelmap" + num;
     subrec.define(name, Vector<int>(pixel_maps_p[i]->begin(), pixel_maps_p[i]->end()));
-    name = String("pixelreplace") + num;
+    name = "pixelreplace" + num;
     subrec.define(name, Vector<double>(*pixel_replacement_values_p[i]));
   }
   //
@@ -2520,7 +2524,7 @@ bool CoordinateSystem::save(RecordInterface& container, const String& fieldName)
 }
 
 CoordinateSystem* CoordinateSystem::restore(const RecordInterface& container,
-                                            const String& fieldName) {
+                                            const std::string& fieldName) {
   CoordinateSystem* retval = nullptr;
 
   // Handle an empty field name
@@ -2539,17 +2543,17 @@ CoordinateSystem* CoordinateSystem::restore(const RecordInterface& container,
   Block<Coordinate*> tmp;
   int nc = 0;  // num coordinates
   Block<Coordinate*> coords;
-  static const String linear = "linear";
-  static const String direction = "direction";
-  static const String spectral = "spectral";
-  static const String stokes = "stokes";
-  static const String quality = "quality";
-  static const String tabular = "tabular";
-  static const String coordsys = "coordsys";
+  static const std::string linear = "linear";
+  static const std::string direction = "direction";
+  static const std::string spectral = "spectral";
+  static const std::string stokes = "stokes";
+  static const std::string quality = "quality";
+  static const std::string tabular = "tabular";
+  static const std::string coordsys = "coordsys";
   while (true) {
     ostringstream onum;
     onum << nc;
-    String num = onum.str();
+    std::string num = onum.str();
     nc++;
     if (subrec.isDefined(linear + num)) {
       coords.resize(nc);
@@ -2593,22 +2597,22 @@ CoordinateSystem* CoordinateSystem::restore(const RecordInterface& container,
     ostringstream onum;
     onum << i;
     Vector<int> dummy;
-    String num(onum.str()), name;
-    name = String("worldmap") + num;
+    std::string num(onum.str()), name;
+    name = "worldmap" + num;
     subrec.get(name, dummy);
     *(retval->world_maps_p[i]) = makeBlock(dummy);
-    name = String("worldreplace") + num;
+    name = "worldreplace" + num;
     subrec.get(name, *(retval->world_replacement_values_p[i]));
-    name = String("pixelmap") + num;
+    name = "pixelmap" + num;
     subrec.get(name, dummy);
     *(retval->pixel_maps_p[i]) = makeBlock(dummy);
-    name = String("pixelreplace") + num;
+    name = "pixelreplace" + num;
     subrec.get(name, *(retval->pixel_replacement_values_p[i]));
   }
   //
   // Get the obsinfo
   //
-  String error;
+  std::string error;
   bool ok = retval->obsinfo_p.fromRecord(error, subrec);
   AlwaysAssert(ok, AipsError);  // Should never happen
                                 //
@@ -2627,7 +2631,7 @@ bool CoordinateSystem::toFITSHeader(RecordInterface& header, IPosition& shape, b
 }
 
 bool CoordinateSystem::fromFITSHeader(int& stokesFITSValue, CoordinateSystem& cSysOut,
-                                      RecordInterface& recHeader, const Vector<String>& header,
+                                      RecordInterface& recHeader, const Vector<std::string>& header,
                                       const IPosition& shape, unsigned int which)
 
 {
@@ -2847,9 +2851,9 @@ bool CoordinateSystem::checkAxesInThisCoordinate(const Vector<bool>& axes, unsig
   return wantIt;
 }
 
-Vector<String> CoordinateSystem::list(LogIO& os, MDoppler::Types doppler,
-                                      const IPosition& latticeShape, const IPosition& tileShape,
-                                      bool postLocally) const {
+Vector<std::string> CoordinateSystem::list(LogIO& os, MDoppler::Types doppler,
+                                           const IPosition& latticeShape,
+                                           const IPosition& tileShape, bool postLocally) const {
   LogSinkInterface& lsi = os.localSink();
   unsigned int n = lsi.nelements();
   int iStart = 0;
@@ -2895,9 +2899,9 @@ Vector<String> CoordinateSystem::list(LogIO& os, MDoppler::Types doppler,
   unsigned int widthRefPixel, widthInc, widthUnits, totWidth, widthCoordType;
   unsigned int widthAxis, widthCoordNumber;
 
-  String nameName, nameProj, nameShape, nameTile, nameRefValue;
-  String nameRefPixel, nameInc, nameUnits, nameCoordType, nameAxis;
-  String nameCoordNumber;
+  std::string nameName, nameProj, nameShape, nameTile, nameRefValue;
+  std::string nameRefPixel, nameInc, nameUnits, nameCoordType, nameAxis;
+  std::string nameCoordNumber;
 
   int precRefValSci, precRefValFloat, precRefValRADEC;
   int precRefPixFloat, precIncSci;
@@ -3022,7 +3026,7 @@ Vector<String> CoordinateSystem::list(LogIO& os, MDoppler::Types doppler,
   //
 
   n = lsi.nelements();
-  Vector<String> messages(n - iStart);
+  Vector<std::string> messages(n - iStart);
   if (postLocally) {
     for (unsigned int i = iStart; i < n; i++) {
       messages(i) = lsi.getMessage(i);
@@ -3037,10 +3041,11 @@ void CoordinateSystem::getFieldWidths(
     unsigned int& widthShape, unsigned int& widthTile, unsigned int& widthRefValue,
     unsigned int& widthRefPixel, unsigned int& widthInc, unsigned int& widthUnits,
     int& precRefValSci, int& precRefValFloat, int& precRefValRADEC, int& precRefPixFloat,
-    int& precIncSci, String& nameAxis, String& nameCoordType, String& nameCoordNumber,
-    String& nameName, String& nameProj, String& nameShape, String& nameTile, String& nameRefValue,
-    String& nameRefPixel, String& nameInc, String& nameUnits, MDoppler::Types doppler,
-    const IPosition& latticeShape, const IPosition& tileShape) const
+    int& precIncSci, std::string& nameAxis, std::string& nameCoordType,
+    std::string& nameCoordNumber, std::string& nameName, std::string& nameProj,
+    std::string& nameShape, std::string& nameTile, std::string& nameRefValue,
+    std::string& nameRefPixel, std::string& nameInc, std::string& nameUnits,
+    MDoppler::Types doppler, const IPosition& latticeShape, const IPosition& tileShape) const
 //
 // All these silly format and precision things should really be
 // in  a little class, but I can't be bothered !
@@ -3153,7 +3158,7 @@ void CoordinateSystem::listHeader(LogIO& os, Coordinate* pc, unsigned int& width
 
   // Axis number
 
-  String string;
+  std::string string;
   {
     ostringstream oss;
     if (pixelAxis != -1) {
@@ -3270,13 +3275,13 @@ void CoordinateSystem::listHeader(LogIO& os, Coordinate* pc, unsigned int& width
 
   // Remember units
 
-  Vector<String> oldUnits(pc->nWorldAxes());
+  Vector<std::string> oldUnits(pc->nWorldAxes());
   oldUnits = pc->worldAxisUnits();
-  Vector<String> units(pc->nWorldAxes());
+  Vector<std::string> units(pc->nWorldAxes());
 
   // Reference value
 
-  String refValListUnits;
+  std::string refValListUnits;
   {
     Coordinate::formatType form;
     int prec;
@@ -3286,7 +3291,7 @@ void CoordinateSystem::listHeader(LogIO& os, Coordinate* pc, unsigned int& width
       //
       Vector<double> world(1);
       Vector<double> pixel(1);
-      String sName;
+      std::string sName;
       form = Coordinate::DEFAULT;
 
       if (pixelAxis != -1) {
@@ -3294,14 +3299,14 @@ void CoordinateSystem::listHeader(LogIO& os, Coordinate* pc, unsigned int& width
         for (unsigned int i = 0; i < nPixels; i++) {
           pixel(0) = double(i);
           bool ok = sc->toWorld(world, pixel);
-          String temp;
+          std::string temp;
           if (ok) {
             temp = sc->format(refValListUnits, form, world(0), axisInCoordinate, true, true, -1);
           } else {
             temp = "?";
           }
           if (i > 0) {
-            sName += String(" ") + temp;
+            sName += " " + temp;
           } else {
             sName += temp;
           }
@@ -3321,7 +3326,7 @@ void CoordinateSystem::listHeader(LogIO& os, Coordinate* pc, unsigned int& width
       //
       Vector<double> world(1);
       Vector<double> pixel(1);
-      String sName;
+      std::string sName;
       form = Coordinate::DEFAULT;
 
       if (pixelAxis != -1) {
@@ -3329,14 +3334,14 @@ void CoordinateSystem::listHeader(LogIO& os, Coordinate* pc, unsigned int& width
         for (unsigned int i = 0; i < nPixels; i++) {
           pixel(0) = double(i);
           bool ok = qc->toWorld(world, pixel);
-          String temp;
+          std::string temp;
           if (ok) {
             temp = qc->format(refValListUnits, form, world(0), axisInCoordinate, true, true, -1);
           } else {
             temp = "?";
           }
           if (i > 0) {
-            sName += String(" ") + temp;
+            sName += " " + temp;
           } else {
             sName += temp;
           }
@@ -3394,7 +3399,7 @@ void CoordinateSystem::listHeader(LogIO& os, Coordinate* pc, unsigned int& width
 
   // Increment
 
-  String incUnits;
+  std::string incUnits;
   if (pc->type() != Coordinate::STOKES && (pc->type() != Coordinate::QUALITY)) {
     if (pixelAxis != -1) {
       Coordinate::formatType form;
@@ -3468,7 +3473,7 @@ void CoordinateSystem::listVelocity(LogIO& os, Coordinate* pc, unsigned int widt
 
   // Axis number
 
-  String string;
+  std::string string;
   if (!findWidths) {
     os.output().width(widthAxis);
     string = " ";
@@ -3531,19 +3536,19 @@ void CoordinateSystem::listVelocity(LogIO& os, Coordinate* pc, unsigned int widt
 
   // Remember units
 
-  Vector<String> oldUnits(sc.nWorldAxes());
+  Vector<std::string> oldUnits(sc.nWorldAxes());
   oldUnits = sc.worldAxisUnits();
-  Vector<String> units(sc.nWorldAxes());
+  Vector<std::string> units(sc.nWorldAxes());
 
   // Convert reference pixel it to a velocity and format
 
   Coordinate::formatType form;
-  String velUnits("km/s");
+  std::string velUnits("km/s");
   int prec;
   form = Coordinate::DEFAULT;
   sc.getPrecision(prec, form, true, precRefValSci, precRefValFloat, precRefValRADEC);
   //
-  String empty;
+  std::string empty;
   sc.setVelocity(empty, doppler);
   string = sc.format(velUnits, form, sc.referenceValue()(axisInCoordinate), axisInCoordinate, true,
                      true, prec);
@@ -3630,7 +3635,8 @@ void CoordinateSystem::clearFlags(LogIO& os) const
 }
 
 bool CoordinateSystem::velocityIncrement(double& velocityInc, SpectralCoordinate& sc,
-                                         MDoppler::Types doppler, const String& velUnits) const {
+                                         MDoppler::Types doppler,
+                                         const std::string& velUnits) const {
   // DO this the hard way for now until Wim gives me spectralMachine
 
   if (sc.nWorldAxes() != 1) return false;
@@ -3694,7 +3700,7 @@ void CoordinateSystem::listFrequencySystem(LogIO& os, MDoppler::Types doppler) c
     //
     os << "Velocity  type      : " << MDoppler::showType(doppler) << endl;
     //
-    String str = coord.formatRestFrequencies();
+    std::string str = coord.formatRestFrequencies();
     if (!str.empty()) os << str << endl;
   }
 }
@@ -3709,12 +3715,14 @@ void CoordinateSystem::listPointingCenter(LogIO& os) const {
       coordinates_p[iC]->getPrecision(prec, form, true, 6, 6, 6);
       //
       MVDirection pc = obsinfo_p.pointingCenter();
-      Quantum<double> qLon = pc.getLong(Unit(String("deg")));
-      Quantum<double> qLat = pc.getLat(Unit(String("deg")));
+      Quantum<double> qLon = pc.getLong(Unit(std::string("deg")));
+      Quantum<double> qLat = pc.getLat(Unit(std::string("deg")));
       //
-      String listUnits;
-      String lon = coordinates_p[iC]->formatQuantity(listUnits, form, qLon, 0, true, true, prec);
-      String lat = coordinates_p[iC]->formatQuantity(listUnits, form, qLat, 1, true, true, prec);
+      std::string listUnits;
+      std::string lon =
+          coordinates_p[iC]->formatQuantity(listUnits, form, qLon, 0, true, true, prec);
+      std::string lat =
+          coordinates_p[iC]->formatQuantity(listUnits, form, qLat, 1, true, true, prec);
       //
       ostringstream oss;
       oss << "Pointing center     :  " << lon << "  " << lat;
@@ -4103,8 +4111,8 @@ bool CoordinateSystem::mapOne(Vector<int>& worldAxisMap, Vector<int>& worldAxisT
   Vector<int> pixel1 = cSys1.pixelAxes(coord1);
   Vector<int> world2 = cSys2.worldAxes(coord2);
   Vector<int> pixel2 = cSys2.pixelAxes(coord2);
-  const Vector<String>& units1 = cSys1.coordinate(coord1).worldAxisUnits();
-  const Vector<String>& units2 = cSys2.coordinate(coord2).worldAxisUnits();
+  const Vector<std::string>& units1 = cSys1.coordinate(coord1).worldAxisUnits();
+  const Vector<std::string>& units2 = cSys2.coordinate(coord2).worldAxisUnits();
 
   // Compare quantities for the world axes.
 
@@ -4228,7 +4236,7 @@ int CoordinateSystem::qualityCoordinateNumber() const {
   return findCoordinate(Coordinate::QUALITY);
 }
 
-int CoordinateSystem::qualityPixelNumber(const String& qualityString) const {
+int CoordinateSystem::qualityPixelNumber(const std::string& qualityString) const {
   if (!hasQualityAxis()) {
     return -1;
   }
@@ -4242,7 +4250,7 @@ int CoordinateSystem::qualityPixelNumber(const String& qualityString) const {
   return qualityPix;
 }
 
-String CoordinateSystem::qualityAtPixel(const unsigned int pixel) const {
+std::string CoordinateSystem::qualityAtPixel(const unsigned int pixel) const {
   if (!hasQualityAxis()) {
     return "";
   }
@@ -4253,7 +4261,7 @@ String CoordinateSystem::qualityAtPixel(const unsigned int pixel) const {
   return Quality::name(qualityType);
 }
 
-int CoordinateSystem::stokesPixelNumber(const String& stokesString) const {
+int CoordinateSystem::stokesPixelNumber(const std::string& stokesString) const {
   if (!hasPolarizationCoordinate()) {
     return -1;
   }
@@ -4267,7 +4275,7 @@ int CoordinateSystem::stokesPixelNumber(const String& stokesString) const {
   return stokesPix;
 }
 
-String CoordinateSystem::stokesAtPixel(const unsigned int pixel) const {
+std::string CoordinateSystem::stokesAtPixel(const unsigned int pixel) const {
   if (!hasPolarizationCoordinate()) {
     return "";
   }
@@ -4321,7 +4329,7 @@ void CoordinateSystem::_initFriendlyAxisMap() {
   }
 }
 
-Vector<int> CoordinateSystem::getWorldAxesOrder(Vector<String>& myNames, bool requireAll,
+Vector<int> CoordinateSystem::getWorldAxesOrder(Vector<std::string>& myNames, bool requireAll,
                                                 bool allowFriendlyNames) const {
   LogIO os(LogOrigin(_class, __FUNCTION__, WHERE));
   if (allowFriendlyNames) {
@@ -4334,15 +4342,15 @@ Vector<int> CoordinateSystem::getWorldAxesOrder(Vector<String>& myNames, bool re
        << " were given. Number of given axes must match the number of image axes"
        << LogIO::EXCEPTION;
   }
-  Vector<String> axisNames = worldAxisNames();
+  Vector<std::string> axisNames = worldAxisNames();
   _downcase(axisNames);
   _downcase(myNames);
   Vector<int> myorder(raxes);
 
-  Vector<String> matchMap(naxes, "");
+  Vector<std::string> matchMap(naxes, "");
   for (unsigned int i = 0; i < myNames.size(); i++) {
-    String name = myNames[i];
-    vector<String> matchedNames(0);
+    std::string name = myNames[i];
+    vector<std::string> matchedNames(0);
     vector<unsigned int> matchedNumbers(0);
     for (unsigned int j = 0; j < axisNames.size(); j++) {
       if (axisNames[j].starts_with(name) ||
@@ -4379,22 +4387,23 @@ bool CoordinateSystem::isDirectionAbscissaLongitude() const {
   return dirPixelAxes(0) < dirPixelAxes(1);
 }
 
-void CoordinateSystem::setSpectralConversion(const String frequencySystem) {
-  String err;
+void CoordinateSystem::setSpectralConversion(const std::string frequencySystem) {
+  std::string err;
   ThrowIf(!setSpectralConversion(err, frequencySystem), err);
 }
 
-bool CoordinateSystem::setSpectralConversion(String& errorMsg, const String frequencySystem) {
+bool CoordinateSystem::setSpectralConversion(std::string& errorMsg,
+                                             const std::string frequencySystem) {
   if (!hasSpectralAxis()) {
     return true;
   }
   if (!hasDirectionCoordinate()) {
-    errorMsg = String("No DirectionCoordinate; cannot set Spectral conversion layer");
+    errorMsg = "No DirectionCoordinate; cannot set Spectral conversion layer";
     return false;
   }
   MFrequency::Types ctype;
   if (!MFrequency::getType(ctype, frequencySystem)) {
-    errorMsg = String("invalid frequency system " + frequencySystem);
+    errorMsg = ("invalid frequency system " + frequencySystem);
     return false;
   }
 
@@ -4415,15 +4424,15 @@ bool CoordinateSystem::setSpectralConversion(String& errorMsg, const String freq
   }
 
   const ObsInfo& oi = obsInfo();
-  String telescope = oi.telescope();
+  std::string telescope = oi.telescope();
   if (!MeasTable::Observatory(position, telescope)) {
-    errorMsg = String("Cannot find observatory; cannot set Spectral conversion layer");
+    errorMsg = "Cannot find observatory; cannot set Spectral conversion layer";
     return false;
   }
   epoch = oi.obsDate();
   double t = epoch.getValue().get();
   if (t <= 0.0) {
-    errorMsg = String("Epoch not valid; cannot set Spectral conversion layer");
+    errorMsg = "Epoch not valid; cannot set Spectral conversion layer";
     return false;
   }
   coord.setReferenceConversion(ctype, epoch, position, direction);
@@ -4431,7 +4440,7 @@ bool CoordinateSystem::setSpectralConversion(String& errorMsg, const String freq
   return true;
 }
 
-bool CoordinateSystem::setRestFrequency(String& errorMsg, const Quantity& freq) {
+bool CoordinateSystem::setRestFrequency(std::string& errorMsg, const Quantity& freq) {
   double value = freq.getValue();
   if (value < 0.0) {
     errorMsg = "The rest frequency/wavelength is below zero!";
@@ -4443,8 +4452,8 @@ bool CoordinateSystem::setRestFrequency(String& errorMsg, const Quantity& freq) 
     errorMsg = "The rest frequency/wavelength is InF!";
     return false;
   }
-  static Unit HZ(String("GHz"));
-  static Unit M(String("m"));
+  static Unit HZ(std::string("GHz"));
+  static Unit M(std::string("m"));
   Unit t(freq.getUnit());
   if (t != HZ && t != M) {
     errorMsg = "Illegal spectral unit " + freq.getUnit();

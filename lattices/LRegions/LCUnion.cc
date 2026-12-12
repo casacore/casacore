@@ -29,6 +29,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCUnion::LCUnion() {}
@@ -74,18 +76,18 @@ LCRegion* LCUnion::doTranslate(const Vector<float>& translateVector,
   return new LCUnion(true, regions);
 }
 
-String LCUnion::className() { return "LCUnion"; }
+std::string LCUnion::className() { return "LCUnion"; }
 
-String LCUnion::type() const { return className(); }
+std::string LCUnion::type() const { return className(); }
 
-TableRecord LCUnion::toRecord(const String& tableName) const {
+TableRecord LCUnion::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("regions", makeRecord(tableName));
   return rec;
 }
 
-LCUnion* LCUnion::fromRecord(const TableRecord& rec, const String& tableName) {
+LCUnion* LCUnion::fromRecord(const TableRecord& rec, const std::string& tableName) {
   Block<const LCRegion*> regions;
   unmakeRecord(regions, rec.asRecord("regions"), tableName);
   return new LCUnion(true, regions);

@@ -27,10 +27,11 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <iostream>
+#include <string>
 
 #include <casacore/casa/namespace.h>
 int main() {
-  Vector<String> choices(3);
+  Vector<std::string> choices(3);
   choices[0] = "no";
   choices[1] = "yes";
   choices[2] = "none";

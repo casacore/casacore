@@ -26,6 +26,8 @@
 // # Includes
 #include <casacore/meas/MeasUDF/BaseEngine.h>
 
+#include <string>
+
 namespace casacore {
 
 BaseEngine::~BaseEngine() {}
@@ -98,6 +100,6 @@ void BaseEngine::deriveAttr(const Unit&, int) {}
 
 void BaseEngine::setValueType(int) {}
 
-String BaseEngine::stripMeasType(const String& type) { return type; }
+std::string BaseEngine::stripMeasType(const std::string& type) { return type; }
 
 }  // namespace casacore

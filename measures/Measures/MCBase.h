@@ -29,6 +29,8 @@
 // # Includes
 #include <casacore/casa/aips.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -36,7 +38,6 @@ class MeasValue;
 class MCBase;
 class MRBase;
 class MConvertBase;
-class String;
 
 // # Typedefs
 
@@ -160,8 +161,8 @@ class MCBase {
   static void makeState(unsigned int *state, const unsigned int ntyp, const unsigned int nrout,
                         const unsigned int list[][3]);
   // Return a fromatted String with matrix information (based on < 100 types)
-  static String showState(unsigned int *state, const unsigned int ntyp, const unsigned int nrout,
-                          const unsigned int list[][3]);
+  static std::string showState(unsigned int *state, const unsigned int ntyp,
+                               const unsigned int nrout, const unsigned int list[][3]);
 
  private:
   // Routine to find the shortest route between two points

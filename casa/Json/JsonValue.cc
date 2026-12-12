@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/BasicMath/Math.h>
 
+#include <string>
+
 using namespace std;
 
 namespace casacore {
@@ -50,9 +52,11 @@ JsonValue::JsonValue(double value) : itsDataType(TpDouble), itsValuePtr(new doub
 JsonValue::JsonValue(const DComplex& value)
     : itsDataType(TpDComplex), itsValuePtr(new DComplex(value)) {}
 
-JsonValue::JsonValue(const char* value) : itsDataType(TpString), itsValuePtr(new String(value)) {}
+JsonValue::JsonValue(const char* value)
+    : itsDataType(TpString), itsValuePtr(new std::string(value)) {}
 
-JsonValue::JsonValue(const String& value) : itsDataType(TpString), itsValuePtr(new String(value)) {}
+JsonValue::JsonValue(const std::string& value)
+    : itsDataType(TpString), itsValuePtr(new std::string(value)) {}
 
 JsonValue::JsonValue(const vector<JsonValue>& value)
     : itsDataType(TpOther), itsValuePtr(new vector<JsonValue>(value)) {}
@@ -88,7 +92,7 @@ void JsonValue::clear() {
         delete (DComplex*)itsValuePtr;
         break;
       case TpString:
-        delete (String*)itsValuePtr;
+        delete (std::string*)itsValuePtr;
         break;
       case TpOther:
         delete (vector<JsonValue>*)itsValuePtr;
@@ -120,7 +124,7 @@ void JsonValue::copyValue(const JsonValue& that) {
         itsValuePtr = new DComplex(that.getDComplex());
         break;
       case TpString:
-        itsValuePtr = new String(that.getString());
+        itsValuePtr = new std::string(that.getString());
         break;
       case TpOther:
         itsValuePtr = new vector<JsonValue>(that.getVector());
@@ -235,7 +239,7 @@ ValueHolder JsonValue::getValueHolder() const {
     case TpDComplex:
       return ValueHolder(*(DComplex*)itsValuePtr);
     case TpString:
-      return ValueHolder(*(String*)itsValuePtr);
+      return ValueHolder(*(std::string*)itsValuePtr);
     case TpRecord:
       return ValueHolder(((JsonKVMap*)itsValuePtr)->toRecord());
     case TpOther:
@@ -254,7 +258,7 @@ ValueHolder JsonValue::getValueHolder() const {
     case TpDComplex:
       return ValueHolder(Vector<DComplex>(getVecDComplex()));
     case TpString:
-      return ValueHolder(Vector<String>(getVecString()));
+      return ValueHolder(Vector<std::string>(getVecString()));
     case TpOther:
       return ValueHolder(1, true);  // untyped array with 1 axis
     default:
@@ -312,10 +316,10 @@ DComplex JsonValue::getDComplex() const {
   }
 }
 
-const String& JsonValue::getString() const {
+const std::string& JsonValue::getString() const {
   switch (itsDataType) {
     case TpString:
-      return *(String*)itsValuePtr;
+      return *(std::string*)itsValuePtr;
     default:
       throw JsonError("JsonValue::getString - invalid data type");
   }
@@ -377,16 +381,16 @@ vector<DComplex> JsonValue::getVecDComplex() const {
   return vec;
 }
 
-vector<String> JsonValue::getVecString() const {
+vector<std::string> JsonValue::getVecString() const {
   if (itsDataType == TpOther) {
     const vector<JsonValue>& kvvec = *(const vector<JsonValue>*)itsValuePtr;
-    vector<String> vec(kvvec.size());
+    vector<std::string> vec(kvvec.size());
     for (size_t i = 0; i < vec.size(); i++) {
       vec[i] = kvvec[i].getString();
     }
     return vec;
   }
-  vector<String> vec(1);
+  vector<std::string> vec(1);
   vec[0] = getString();
   return vec;
 }
@@ -437,9 +441,9 @@ Array<DComplex> JsonValue::getArrayDComplex() const {
   return arr;
 }
 
-Array<String> JsonValue::getArrayString() const {
-  Array<String> arr(shape());
-  String* data = arr.data();
+Array<std::string> JsonValue::getArrayString() const {
+  Array<std::string> arr(shape());
+  std::string* data = arr.data();
   fillArray(data, data + arr.size(), getVector());
   return arr;
 }
@@ -463,7 +467,7 @@ ostream& operator<<(ostream& os, const JsonValue& param) {
         js.put(*(DComplex*)(param.itsValuePtr));
         break;
       case TpString:
-        js.put(*(String*)(param.itsValuePtr));
+        js.put(*(std::string*)(param.itsValuePtr));
         break;
       case TpOther: {
         const vector<JsonValue>& vec = param.getVector();

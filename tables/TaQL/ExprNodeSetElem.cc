@@ -37,6 +37,8 @@
 #include <casacore/casa/Utilities/GenSort.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprNodeSetElemBase::TableExprNodeSetElemBase(NodeDataType dt)
@@ -102,7 +104,8 @@ void TableExprNodeSetElemBase::fillVector(Vector<double>&, int64_t&, const Table
 void TableExprNodeSetElemBase::fillVector(Vector<DComplex>&, int64_t&, const TableExprId&) const {
   throw TableInvExpr("TableExprNodeSetElem::fillVector<DComplex>");
 }
-void TableExprNodeSetElemBase::fillVector(Vector<String>&, int64_t&, const TableExprId&) const {
+void TableExprNodeSetElemBase::fillVector(Vector<std::string>&, int64_t&,
+                                          const TableExprId&) const {
   throw TableInvExpr("TableExprNodeSetElem::fillVector<String>");
 }
 void TableExprNodeSetElemBase::fillVector(Vector<MVTime>&, int64_t&, const TableExprId&) const {
@@ -122,7 +125,8 @@ void TableExprNodeSetElemBase::matchDComplex(bool*, const DComplex*, size_t,
                                              const TableExprId&) const {
   throw TableInvExpr("TableExprNodeSetElem::matchDComplex");
 }
-void TableExprNodeSetElemBase::matchString(bool*, const String*, size_t, const TableExprId&) const {
+void TableExprNodeSetElemBase::matchString(bool*, const std::string*, size_t,
+                                           const TableExprId&) const {
   throw TableInvExpr("TableExprNodeSetElem::matchString");
 }
 void TableExprNodeSetElemBase::matchDate(bool*, const MVTime*, size_t, const TableExprId&) const {
@@ -188,11 +192,11 @@ void TableExprNodeSetElemBase::getEnd(const TableExprId& id, double& v) const {
   }
 }
 
-void TableExprNodeSetElemBase::getStart(const TableExprId& id, String& v) const {
+void TableExprNodeSetElemBase::getStart(const TableExprId& id, std::string& v) const {
   v = itsStart->getString(id);
 }
 
-void TableExprNodeSetElemBase::getEnd(const TableExprId& id, String& v) const {
+void TableExprNodeSetElemBase::getEnd(const TableExprId& id, std::string& v) const {
   v = itsEnd->getString(id);
 }
 
@@ -253,7 +257,7 @@ void TableExprNodeSetElemSingle::fillVector(Vector<DComplex>& vec, int64_t& cnt,
   }
   vec(cnt++) = itsStart->getDComplex(id);
 }
-void TableExprNodeSetElemSingle::fillVector(Vector<String>& vec, int64_t& cnt,
+void TableExprNodeSetElemSingle::fillVector(Vector<std::string>& vec, int64_t& cnt,
                                             const TableExprId& id) const {
   int64_t n = vec.size();
   if (n < cnt + 1) {
@@ -362,7 +366,7 @@ void TableExprNodeSetElemSingle::matchDComplex(bool* match, const DComplex* valu
     }
   }
 }
-void TableExprNodeSetElemSingle::matchString(bool* match, const String* value, size_t nval,
+void TableExprNodeSetElemSingle::matchString(bool* match, const std::string* value, size_t nval,
                                              const TableExprId& id) const {
   bool* lastVal = match + nval;
   if (itsStart->valueType() == VTArray) {
@@ -375,7 +379,7 @@ void TableExprNodeSetElemSingle::matchString(bool* match, const String* value, s
       match++;
     }
   } else {
-    String start = itsStart->getString(id);
+    std::string start = itsStart->getString(id);
     while (match < lastVal) {
       if (*value == start) {
         *match = true;
@@ -737,13 +741,13 @@ void TableExprNodeSetElemCont::matchDouble(bool* match, const double* value, siz
   }
 }
 
-void TableExprNodeSetElemCont::matchString(bool* match, const String* value, size_t nval,
+void TableExprNodeSetElemCont::matchString(bool* match, const std::string* value, size_t nval,
                                            const TableExprId& id) const {
-  String start;
+  std::string start;
   if (itsStart) {
     start = itsStart->getString(id);
   }
-  String end;
+  std::string end;
   if (itsEnd) {
     end = itsEnd->getString(id);
   }

@@ -30,11 +30,12 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Containers/Record.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class MSSelector;
 class Table;
-class String;
 
 // <summary>
 // MSFlagger specifies selections on a MeasurementSet
@@ -104,7 +105,7 @@ class MSFlagger {
   // processing. Only a single DATA related quantity can be requested, the
   // corresponding FLAG and FLAG_ROW columns are read automatically.
   // Reorder the data to 4d with ifr and time axis if ifrAxis is true.
-  bool fillDataBuffer(const String& item, bool ifrAxis);
+  bool fillDataBuffer(const std::string& item, bool ifrAxis);
 
   // Difference the data, subtracting the average over a window of
   // specified width and taking the absolute value. Complex quantities are
@@ -118,7 +119,7 @@ class MSFlagger {
   // Available directions are: TIME, CHANNEL
   // Returns statistics over the buffer: median for times and channels,
   // average absolute deviation over times, channels and all pixels.
-  Record diffDataBuffer(const String& direction, int window = 1, bool doMedian = false);
+  Record diffDataBuffer(const std::string& direction, int window = 1, bool doMedian = false);
 
   // Return the contents of the internal data buffer, including the flags
   // as a Record
@@ -173,7 +174,7 @@ class MSFlagger {
   void fillFlagHist(int nHis, int numCorr, int numChan, Table& tab);
 
   // find the HypercubeId column for a tiled column (if any)
-  bool findHypercubeId(String& hyperCubeId, const String& column, const Table& tab);
+  bool findHypercubeId(std::string& hyperCubeId, const std::string& column, const Table& tab);
 
   // copy the flags to the flag history
   void saveToFlagHist(int level, Table& tab);

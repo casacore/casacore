@@ -28,6 +28,8 @@
 #include <casacore/casa/Utilities/ValType.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 BaseColumn::BaseColumn(const BaseColumnDesc* cdp) : colDescPtr_p(cdp) {}
@@ -549,7 +551,7 @@ void BaseColumn::getScalar(rownr_t rownr, DComplex& value) const {
   }
 }
 
-void BaseColumn::getScalar(rownr_t rownr, String& value) const {
+void BaseColumn::getScalar(rownr_t rownr, std::string& value) const {
   if (!colDescPtr_p->isScalar()) {
     throwGetScalar();
   }
@@ -575,7 +577,7 @@ void BaseColumn::getScalar(rownr_t rownr, TableRecord& value) const {
   }
 }
 
-void BaseColumn::getScalar(rownr_t rownr, void* value, const String& dataTypeId) const {
+void BaseColumn::getScalar(rownr_t rownr, void* value, const std::string& dataTypeId) const {
   if (!colDescPtr_p->isScalar()) {
     throwGetScalar();
   }
@@ -948,7 +950,7 @@ void BaseColumn::putScalar(rownr_t rownr, const DComplex& value) {
   }
 }
 
-void BaseColumn::putScalar(rownr_t rownr, const String& value) {
+void BaseColumn::putScalar(rownr_t rownr, const std::string& value) {
   if (!colDescPtr_p->isScalar()) {
     throwPutScalar();
   }
@@ -984,13 +986,13 @@ void BaseColumn::throwPutScalar() const {
                      "; only possible for a scalar"));
 }
 
-void BaseColumn::throwGetType(const String& type) const {
+void BaseColumn::throwGetType(const std::string& type) const {
   throw(TableInvDT("invalid type promotion in getScalar(" + type + ") for column " +
                    colDescPtr_p->name() + " with type " +
                    ValType::getTypeStr(colDescPtr_p->dataType())));
 }
 
-void BaseColumn::throwPutType(const String& type) const {
+void BaseColumn::throwPutType(const std::string& type) const {
   throw(TableInvDT("invalid type promotion in putScalar(" + type + ") for column " +
                    colDescPtr_p->name() + " with type " +
                    ValType::getTypeStr(colDescPtr_p->dataType())));

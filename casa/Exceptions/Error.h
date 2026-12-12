@@ -27,8 +27,9 @@
 #define CASA_ERROR_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <sstream>
 #include <exception>
+#include <string>
 #include <sys/types.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -172,20 +173,20 @@ class AipsError : public std::exception {
   // Simply returns the stored error message.
   //
   virtual const char *what() const noexcept { return (message.c_str()); }
-  const String &getMesg() const { return (message); }
-  String getStackTrace() const;
+  const std::string &getMesg() const { return (message); }
+  std::string getStackTrace() const;
   AipsError::Category getCategory() const { return (category); }
 
   // Append a message. This is used by LogIO when an exception is logged.
   // The message is const to be able to use it for a temporary exception.
-  void setMessage(const String &msg) const { const_cast<AipsError *>(this)->message = msg; }
+  void setMessage(const std::string &msg) const { const_cast<AipsError *>(this)->message = msg; }
 
   // Creates an AipsError and initializes the error message from
   // the parameter.
   // <group>
   AipsError(const char *str, Category c = GENERAL);
-  AipsError(const String &str, Category c = GENERAL);
-  AipsError(const String &msg, const String &filename, unsigned int lineNumber,
+  AipsError(const std::string &str, Category c = GENERAL);
+  AipsError(const std::string &msg, const std::string &filename, unsigned int lineNumber,
             Category c = GENERAL);
   AipsError(Category c = GENERAL);
   // </group>
@@ -197,31 +198,31 @@ class AipsError : public std::exception {
 
   // Get or clear the stacktrace info.
   // <group>
-  static void getLastInfo(String &message, String &stackTrace);
-  static String getLastMessage();
-  static String getLastStackTrace();
+  static void getLastInfo(std::string &message, std::string &stackTrace);
+  static std::string getLastMessage();
+  static std::string getLastStackTrace();
   static void clearLastInfo();
   // </group>
 
   // Repackage an exception.
-  static AipsError repackageAipsError(AipsError &error, const String &message, const char *file,
-                                      int line, const char *func);
+  static AipsError repackageAipsError(AipsError &error, const std::string &message,
+                                      const char *file, int line, const char *func);
 
   // Throw if the condition is true.
-  static void throwIf(bool condition, const String &message, const char *file, int line,
+  static void throwIf(bool condition, const std::string &message, const char *file, int line,
                       const char *func = "");
 
   // Throw if the system error code is not 0.
-  static void throwIfError(int errorCode, const String &prefix, const char *file, int line,
+  static void throwIfError(int errorCode, const std::string &prefix, const char *file, int line,
                            const char *func = "");
 
  protected:
   // Add the stack trace to the message (if USE_STACKTRACE is set).
   void addStackTrace();
 
-  String message;
+  std::string message;
   Category category;
-  String stackTrace;
+  std::string stackTrace;
 };
 
 // <summary>Allocation errors</summary>
@@ -258,7 +259,7 @@ class AllocError : public AipsError {
   //
   // <group>
   AllocError(const char *str, unsigned int sze) : AipsError(str, SYSTEM), Size(sze) {}
-  AllocError(const String &str, unsigned int sze) : AipsError(str, SYSTEM), Size(sze) {}
+  AllocError(const std::string &str, unsigned int sze) : AipsError(str, SYSTEM), Size(sze) {}
   // </group>
 
   //
@@ -301,7 +302,7 @@ class IndexError : public AipsError {
   // the parameter
   // <group>
   IndexError(const char *str, Category c = BOUNDARY) : AipsError(str, c) {}
-  IndexError(const String &str, Category c = BOUNDARY) : AipsError(str, c) {}
+  IndexError(const std::string &str, Category c = BOUNDARY) : AipsError(str, c) {}
   IndexError(Category c = BOUNDARY) : AipsError(c) {}
   // </group>
 
@@ -343,7 +344,7 @@ class indexError : public IndexError {
   //
   // <group>
   indexError(t oI, const char *str, Category c = BOUNDARY);
-  indexError(t oI, const String &str, Category c = BOUNDARY);
+  indexError(t oI, const std::string &str, Category c = BOUNDARY);
   indexError(t oI, Category c = BOUNDARY) : IndexError(c), oIndex(oI) {};
   // </group>
 
@@ -383,7 +384,7 @@ class DuplError : public AipsError {
   // <group>
   DuplError(Category c = BOUNDARY) : AipsError(c) {}
   DuplError(const char *str, Category c = BOUNDARY) : AipsError(str, c) {}
-  DuplError(const String &str, Category c = BOUNDARY) : AipsError(str, c) {}
+  DuplError(const std::string &str, Category c = BOUNDARY) : AipsError(str, c) {}
   // </group>
 
   //
@@ -425,7 +426,7 @@ class duplError : public DuplError {
   //
   // <group>
   duplError(t oI, const char *str, Category c = BOUNDARY);
-  duplError(t oI, const String &str, Category c = BOUNDARY);
+  duplError(t oI, const std::string &str, Category c = BOUNDARY);
   duplError(t oI, Category c = BOUNDARY) : DuplError(c), oKey(oI) {};
   // </group>
 
@@ -450,7 +451,7 @@ class SystemCallError : public AipsError {
  public:
   // This constructs a "SystemCallError" from the system call function name
   // and the errno.
-  SystemCallError(const String &funcName, int error, Category c = GENERAL);
+  SystemCallError(const std::string &funcName, int error, Category c = GENERAL);
 
   SystemCallError(int error, const std::string &msg, const std::string &filename,
                   unsigned int lineNumber, Category c = GENERAL);
@@ -462,7 +463,7 @@ class SystemCallError : public AipsError {
   int error() const { return itsError; }
 
   // Get the message belonging to an error.
-  static String errorMessage(int error);
+  static std::string errorMessage(int error);
 
  private:
   int itsError;
@@ -495,7 +496,7 @@ class AbortError : public AipsError {
   //
   // <group>
   AbortError(const char *str, Category c = GENERAL);
-  AbortError(const String &str, Category c = GENERAL);
+  AbortError(const std::string &str, Category c = GENERAL);
   // </group>
 
   //

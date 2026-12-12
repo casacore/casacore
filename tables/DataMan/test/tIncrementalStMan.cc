@@ -48,6 +48,8 @@
 #include <casacore/casa/sstream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the IncrementalStMan storage manager
 // </summary>
@@ -67,7 +69,7 @@ void testWithLocking();
 
 // Check if the file holding indirect arrays exists, either as a regular
 // file or as a logical file in a MultiFile.
-bool hasArrayFile(const String& tabName, bool useMultiFile) {
+bool hasArrayFile(const std::string& tabName, bool useMultiFile) {
   if (useMultiFile) {
     return MultiFileBase::openMF(tabName + "/table.mf")->fileId("table.f1i", false) >= 0;
   }
@@ -76,7 +78,7 @@ bool hasArrayFile(const String& tabName, bool useMultiFile) {
 
 // Test that removing the data manager also removes its indirect array file.
 void testRemoveIndArrayFile(StorageOption::Option option) {
-  const String tabName("tIncrementalStMan_tmp.rmind");
+  const std::string tabName("tIncrementalStMan_tmp.rmind");
   const bool useMultiFile = (option == StorageOption::MultiFile);
   {
     TableDesc td;
@@ -103,7 +105,7 @@ void testRemoveIndArrayFile(StorageOption::Option option) {
     Table tab(tabName, Table::Update);
     ArrayColumn<float> ind2(tab, "ind2");
     AlwaysAssertExit(allEQ(ind2(9), Vector<float>(100, 2)));
-    tab.removeColumn(Vector<String>{"ind1", "ind2"});
+    tab.removeColumn(Vector<std::string>{"ind1", "ind2"});
   }
   AlwaysAssertExit(!hasArrayFile(tabName, useMultiFile));
   {
@@ -176,11 +178,11 @@ void a(unsigned int bucketSize, unsigned int mode) {
     td.addColumn(ScalarColumnDesc<Complex>("ac"));
     td.addColumn(ScalarColumnDesc<int>("ad"));
     td.addColumn(ScalarColumnDesc<float>("ae"));
-    td.addColumn(ScalarColumnDesc<String>("af"));
+    td.addColumn(ScalarColumnDesc<std::string>("af"));
     td.addColumn(ArrayColumnDesc<float>("arr1", 3, ColumnDesc::Direct));
     td.addColumn(ArrayColumnDesc<float>("arr2", 0));
     td.addColumn(ArrayColumnDesc<float>("arr3", 0, ColumnDesc::Direct));
-    td.addColumn(ArrayColumnDesc<String>("arr4", 0, ColumnDesc::Direct));
+    td.addColumn(ArrayColumnDesc<std::string>("arr4", 0, ColumnDesc::Direct));
     td.addColumn(ArrayColumnDesc<DComplex>("arr5", 0, ColumnDesc::Direct));
     td.addColumn(ArrayColumnDesc<bool>("arr6", 0, ColumnDesc::Direct));
     td.addColumn(ArrayColumnDesc<bool>("arr7", 0, ColumnDesc::FixedShape));
@@ -204,11 +206,11 @@ void a(unsigned int bucketSize, unsigned int mode) {
   ScalarColumn<Complex> ac(tab, "ac");
   ScalarColumn<int> ad(tab, "ad");
   ScalarColumn<float> ae(tab, "ae");
-  ScalarColumn<String> af(tab, "af");
+  ScalarColumn<std::string> af(tab, "af");
   ArrayColumn<float> arr1(tab, "arr1");
   ArrayColumn<float> arr2(tab, "arr2");
   ArrayColumn<float> arr3(tab, "arr3");
-  ArrayColumn<String> arr4(tab, "arr4");
+  ArrayColumn<std::string> arr4(tab, "arr4");
   ArrayColumn<DComplex> arr5(tab, "arr5");
   ArrayColumn<bool> arr6(tab, "arr6");
   ArrayColumn<bool> arr7(tab, "arr7");
@@ -246,7 +248,7 @@ void a(unsigned int bucketSize, unsigned int mode) {
     vecae -= float(1);
     ae.putColumn(vecae);
   }
-  String str("abc");
+  std::string str("abc");
   for (i = 0; i < 10; i++) {
     tab.addRow();
     if (i % 2 == 1) {
@@ -289,7 +291,7 @@ void a(unsigned int bucketSize, unsigned int mode) {
     cout << vecae2(i) << ", ";
   }
   cout << endl;
-  Vector<String> vstr(8);
+  Vector<std::string> vstr(8);
   vstr(0) = "z";
   for (i = 1; i < vstr.nelements(); i++) {
     vstr(i) = vstr(i - 1) + vstr(i - 1);
@@ -336,7 +338,7 @@ void b(const Vector<bool>& removedRows) {
   ScalarColumn<Complex> ac(tab, "ac");
   ScalarColumn<int> ad(tab, "ad");
   ScalarColumn<float> ae(tab, "ae");
-  ScalarColumn<String> af(tab, "af");
+  ScalarColumn<std::string> af(tab, "af");
   ArrayColumn<float> arr1(tab, "arr1");
   ArrayColumn<float> arr2(tab, "arr2");
   ArrayColumn<float> arr3(tab, "arr3");

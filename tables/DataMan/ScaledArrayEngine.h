@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/BaseMappedArrayEngine.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -155,7 +157,7 @@ class ScaledArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType> 
   // StoredColumnName is the name of the column where the scaled
   // data will be put and must have data type StoredType.
   // The virtual column using this engine must have data type VirtualType.
-  ScaledArrayEngine(const String& virtualColumnName, const String& storedColumnName,
+  ScaledArrayEngine(const std::string& virtualColumnName, const std::string& storedColumnName,
                     VirtualType scale, VirtualType offset = 0);
 
   // Construct an engine to scale the arrays in a column.
@@ -169,10 +171,10 @@ class ScaledArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType> 
   // data will be put and must have data type StoredType.
   // The virtual column using this engine must have data type VirtualType.
   // <group>
-  ScaledArrayEngine(const String& virtualColumnName, const String& storedColumnName,
-                    const String& scaleColumnName, VirtualType offset = 0);
-  ScaledArrayEngine(const String& virtualColumnName, const String& storedColumnName,
-                    const String& scaleColumnName, const String& offsetColumnName);
+  ScaledArrayEngine(const std::string& virtualColumnName, const std::string& storedColumnName,
+                    const std::string& scaleColumnName, VirtualType offset = 0);
+  ScaledArrayEngine(const std::string& virtualColumnName, const std::string& storedColumnName,
+                    const std::string& scaleColumnName, const std::string& offsetColumnName);
   // </group>
 
   // Construct from a record specification as created by getmanagerSpec().
@@ -186,17 +188,17 @@ class ScaledArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType> 
       const ScaledArrayEngine<VirtualType, StoredType>&) = delete;
 
   // Return the type name of the engine (i.e. its class name).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Get the name given to the engine (is the virtual column name).
-  virtual String dataManagerName() const;
+  virtual std::string dataManagerName() const;
 
   // Record a record containing data manager specifications.
   virtual Record dataManagerSpec() const;
 
   // Return the name of the class.
   // This includes the names of the template arguments.
-  static String className();
+  static std::string className();
 
   // Register the class name and the static makeObject "constructor".
   // This will make the engine known to the table system.
@@ -280,8 +282,8 @@ class ScaledArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType> 
   void scaleColumnOnPut(const Array<VirtualType>& array, Array<StoredType>& stored);
 
   // # Now define the data members.
-  String scaleName_p;                         // # name of scale column
-  String offsetName_p;                        // # name of offset column
+  std::string scaleName_p;                    // # name of scale column
+  std::string offsetName_p;                   // # name of offset column
   VirtualType scale_p;                        // # scale factor
   VirtualType offset_p;                       // # offset value
   bool fixedScale_p;                          // # scale is a fixed column
@@ -303,7 +305,7 @@ class ScaledArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType> 
   // If the engine is commonly used, its registration can be added
   // to the registerAllCtor function in DataManReg.cc.
   // That function gets automatically invoked by the table system.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 };
 
 }  // namespace casacore

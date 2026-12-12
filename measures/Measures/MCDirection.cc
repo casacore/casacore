@@ -36,6 +36,8 @@
 #include <casacore/measures/Measures/Nutation.h>
 #include <casacore/measures/Measures/MeasTable.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Statics
@@ -600,7 +602,7 @@ void MCDirection::doConvert(MVDirection &in, MRBase &inref, MRBase &outref,
   }  // for
 }
 
-String MCDirection::showState() {
+std::string MCDirection::showState() {
   std::call_once(theirInitOnceFlag, doFillState);
   return MCBase::showState(MCDirection::FromTo_p[0], MDirection::N_Types, MCDirection::N_Routes,
                            MCDirection::ToRef_p);

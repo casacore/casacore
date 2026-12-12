@@ -31,13 +31,16 @@
 #include <casacore/scimath/Functionals/FunctionFactoryErrors.h>
 #include <casacore/casa/Containers/Record.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class V>
-void getArrayVal(V& val, int type, const Record& gr, const String& name, unsigned int index = 0);
+void getArrayVal(V& val, int type, const Record& gr, const std::string& name,
+                 unsigned int index = 0);
 
 template <class V>
-void getArray(Array<V>& val, int type, const Record& gr, const String& name);
+void getArray(Array<V>& val, int type, const Record& gr, const std::string& name);
 
 // <summary>
 //
@@ -94,8 +97,8 @@ void getArray(Array<V>& val, int type, const Record& gr, const String& name);
 
 class SerialHelper {
  public:
-  static const String FUNCTYPE;
-  static const String gtype[];
+  static const std::string FUNCTYPE;
+  static const std::string gtype[];
   enum shType {
     shtBOOL = 0,
     shtBYTE,
@@ -120,15 +123,15 @@ class SerialHelper {
   //   <li> InvalidSerializationError if "functype" exists but is
   //          empty or the incorrect type
   // </thrown>
-  bool getFuncType(String& ftype) const;
+  bool getFuncType(std::string& ftype) const;
 
   // ensure that the Function type stored in the given record, <em>gr</em>,
   // matches <em>ftype</em>.  If it does not, an
   // InvalidSerializationError is thrown.
-  void checkFuncType(const String& ftype) const;
+  void checkFuncType(const std::string& ftype) const;
 
   // return true if a field with the given <em>name</em> exists
-  bool exists(const String& name) const { return gr.isDefined(name); }
+  bool exists(const std::string& name) const { return gr.isDefined(name); }
 
   // Get the <em>index</em>th element of the <em>name</em> field
   // This should be
@@ -143,16 +146,16 @@ class SerialHelper {
   //  <li> if the index is out of range.
   // </ul>
   // <group>
-  void get(bool& val, const String& name, unsigned int index = 0) const;
+  void get(bool& val, const std::string& name, unsigned int index = 0) const;
   //      void get(uChar &val, const String& name, uInt index = 0) const;
-  void get(short& val, const String& name, unsigned int index = 0) const;
-  void get(int& val, const String& name, unsigned int index = 0) const;
-  void get(float& val, const String& name, unsigned int index = 0) const;
-  void get(double& val, const String& name, unsigned int index = 0) const;
-  void get(Complex& val, const String& name, unsigned int index = 0) const;
-  void get(DComplex& val, const String& name, unsigned int index = 0) const;
-  void get(String& val, const String& name, unsigned int index = 0) const;
-  void get(Record& val, const String& name) const;
+  void get(short& val, const std::string& name, unsigned int index = 0) const;
+  void get(int& val, const std::string& name, unsigned int index = 0) const;
+  void get(float& val, const std::string& name, unsigned int index = 0) const;
+  void get(double& val, const std::string& name, unsigned int index = 0) const;
+  void get(Complex& val, const std::string& name, unsigned int index = 0) const;
+  void get(DComplex& val, const std::string& name, unsigned int index = 0) const;
+  void get(std::string& val, const std::string& name, unsigned int index = 0) const;
+  void get(Record& val, const std::string& name) const;
   // </group>
 
   // Get the <em>index</em>th element of the <em>name</em> field
@@ -168,15 +171,15 @@ class SerialHelper {
   //  <li> if the index is out of range.
   // </ul>
   // <group>
-  void get(Array<bool>& val, const String& name) const;
+  void get(Array<bool>& val, const std::string& name) const;
   //      void get(Array<uChar &val, const String& name) const;
-  void get(Array<short>& val, const String& name) const;
-  void get(Array<int>& val, const String& name) const;
-  void get(Array<float>& val, const String& name) const;
-  void get(Array<double>& val, const String& name) const;
-  void get(Array<Complex>& val, const String& name) const;
-  void get(Array<DComplex>& val, const String& name) const;
-  void get(Array<String>& val, const String& name) const;
+  void get(Array<short>& val, const std::string& name) const;
+  void get(Array<int>& val, const std::string& name) const;
+  void get(Array<float>& val, const std::string& name) const;
+  void get(Array<double>& val, const std::string& name) const;
+  void get(Array<Complex>& val, const std::string& name) const;
+  void get(Array<DComplex>& val, const std::string& name) const;
+  void get(Array<std::string>& val, const std::string& name) const;
   // </group>
 
   SerialHelper& operator=(const SerialHelper& other) {

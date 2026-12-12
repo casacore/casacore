@@ -30,6 +30,8 @@
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/fits/FITS/blockio.h>
 #include <casacore/fits/FITS/hdu.h>
+
+#include <string>
 // # include <casacore/casa/stdvector.h>
 #include <casacore/casa/Arrays/Vector.h>
 
@@ -194,7 +196,7 @@ class FitsInput : public FitsIO {
   // get hdu header image cards as strings. By default the strings will be of
   // variable length. You can optionally ask for them to be length 80 (padded
   // with spaces).
-  Vector<String> kwlist_str(bool length80 = false);
+  Vector<std::string> kwlist_str(bool length80 = false);
 
   //  number of physical blocks read/written
   int blockno() const { return m_fin.blockno(); }

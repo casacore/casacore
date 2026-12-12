@@ -25,12 +25,14 @@
 
 #include <casacore/casa/Utilities/SortError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Implementation of Sort error classes.
 
 SortError::SortError(Category c) : AipsError("Sort error", c) { ; }
-SortError::SortError(const String& str, Category c) : AipsError(str, c) { ; }
+SortError::SortError(const std::string& str, Category c) : AipsError(str, c) { ; }
 SortError::~SortError() noexcept { ; }
 
 SortInvDT::SortInvDT(Category c) : SortError("Invalid sort data type", c) { ; }

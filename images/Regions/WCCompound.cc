@@ -31,6 +31,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 WCCompound::WCCompound(const ImageRegion& region1, const ImageRegion& region2) {
@@ -213,7 +215,7 @@ void WCCompound::init(bool takeOver) {
   }
 }
 
-TableRecord WCCompound::makeRecord(const String& tableName) const {
+TableRecord WCCompound::makeRecord(const std::string& tableName) const {
   TableRecord rec;
   int nr = itsRegions.nelements();
   for (int i = 0; i < nr; i++) {
@@ -224,7 +226,7 @@ TableRecord WCCompound::makeRecord(const String& tableName) const {
 }
 
 void WCCompound::unmakeRecord(Block<const WCRegion*>& regions, const TableRecord& rec,
-                              const String& tableName) {
+                              const std::string& tableName) {
   int nr = rec.asInt("nr");
   regions.resize(nr, true);
   for (int i = 0; i < nr; i++) {

@@ -28,6 +28,8 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/IO/ArrayIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ostream& RecordDesc::put(ostream& os) const {
@@ -36,7 +38,7 @@ ostream& RecordDesc::put(ostream& os) const {
   // If control leaves abnormally the indentation might be wrong.
   static int indentLevel = -1;
   indentLevel++;
-  String indentation;
+  std::string indentation;
   for (i = 0; i < indentLevel * 4; i++) {
     indentation += " ";
   }
@@ -89,7 +91,7 @@ AipsIO& RecordDesc::get(AipsIO& os) {
   // Clear the description.
   *this = RecordDesc();
   int n;
-  String name, descName, comment;
+  std::string name, descName, comment;
   int type;
   IPosition shape;
   RecordDesc sub;

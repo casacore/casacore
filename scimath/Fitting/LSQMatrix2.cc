@@ -33,37 +33,39 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Constants
-const String LSQMatrix::tmatsiz = String("tmatsiz");
-const String LSQMatrix::tmatdat = String("tmatdat");
+const std::string LSQMatrix::tmatsiz = std::string("tmatsiz");
+const std::string LSQMatrix::tmatdat = std::string("tmatdat");
 
-bool LSQMatrix::fromRecord(String &error, const RecordInterface &in) {
+bool LSQMatrix::fromRecord(std::string &error, const RecordInterface &in) {
   set(0);
   int vlen;
   if (in.isDefined(tmatsiz) && in.type(in.idToNumber(RecordFieldId(tmatsiz))) == TpInt) {
     in.get(RecordFieldId(tmatsiz), vlen);
   } else {
-    error += String("No triangular matrix length present");
+    error += "No triangular matrix length present";
     return false;
   }
   set(vlen);
   return getCArray(error, in, tmatdat, len_p, trian_p);
 }
 
-bool LSQMatrix::toRecord(String &error, RecordInterface &out) const {
+bool LSQMatrix::toRecord(std::string &error, RecordInterface &out) const {
   out.define(RecordFieldId(tmatsiz), static_cast<int>(n_p));
   if (n_p) return putCArray(error, out, tmatdat, len_p, trian_p);
   return true;
 }
 
-const String &LSQMatrix::ident() const {
-  static String myid = "tmat";
+const std::string &LSQMatrix::ident() const {
+  static std::string myid = "tmat";
   return myid;
 }
 
-bool LSQMatrix::putCArray(String &error, RecordInterface &out, const String &fname,
+bool LSQMatrix::putCArray(std::string &error, RecordInterface &out, const std::string &fname,
                           unsigned int len, const double *const in) {
   if (len) {
     if (in) {
@@ -71,14 +73,14 @@ bool LSQMatrix::putCArray(String &error, RecordInterface &out, const String &fna
       std::copy(in, in + len, vt.data());
       out.define(RecordFieldId(fname), vt);
     } else {
-      error += String("No data for non-empty ") + fname + "vector";
+      error += "No data for non-empty " + fname + "vector";
       return false;
     }
   }
   return true;
 }
 
-bool LSQMatrix::getCArray(String &error, const RecordInterface &in, const String &fname,
+bool LSQMatrix::getCArray(std::string &error, const RecordInterface &in, const std::string &fname,
                           unsigned int len, double *&out) {
   if (in.isDefined(fname) && in.type(in.idToNumber(RecordFieldId(fname))) == TpArrayDouble) {
     Vector<double> vt;
@@ -86,7 +88,7 @@ bool LSQMatrix::getCArray(String &error, const RecordInterface &in, const String
     unsigned int vlen = vt.nelements();
     if (!out) out = new double[vlen];
     if (len && vlen != len) {
-      error += String("Inconsistency between lengths in " + fname + "field in record");
+      error += ("Inconsistency between lengths in " + fname + "field in record");
       return false;
     }
     std::copy(vt.data(), vt.data() + len, out);
@@ -94,7 +96,7 @@ bool LSQMatrix::getCArray(String &error, const RecordInterface &in, const String
   return true;
 }
 
-bool LSQMatrix::putCArray(String &error, RecordInterface &out, const String &fname,
+bool LSQMatrix::putCArray(std::string &error, RecordInterface &out, const std::string &fname,
                           unsigned int len, const unsigned int *const in) {
   if (len) {
     if (in) {
@@ -102,14 +104,14 @@ bool LSQMatrix::putCArray(String &error, RecordInterface &out, const String &fna
       std::copy(in, in + len, vt.data());
       out.define(RecordFieldId(fname), vt);
     } else {
-      error += String("No data for non-empty ") + fname + "vector";
+      error += "No data for non-empty " + fname + "vector";
       return false;
     }
   }
   return true;
 }
 
-bool LSQMatrix::getCArray(String &error, const RecordInterface &in, const String &fname,
+bool LSQMatrix::getCArray(std::string &error, const RecordInterface &in, const std::string &fname,
                           unsigned int len, unsigned int *&out) {
   if (in.isDefined(fname) && in.type(in.idToNumber(RecordFieldId(fname))) == TpArrayInt) {
     Vector<int> vt;
@@ -117,7 +119,7 @@ bool LSQMatrix::getCArray(String &error, const RecordInterface &in, const String
     unsigned int vlen = vt.nelements();
     if (!out) out = new unsigned int[vlen];
     if (len && vlen != len) {
-      error += String("Inconsistency between lengths in " + fname + "field in record");
+      error += ("Inconsistency between lengths in " + fname + "field in record");
       return false;
     }
     std::copy(vt.data(), vt.data() + len, out);

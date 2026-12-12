@@ -30,6 +30,8 @@
 #include <casacore/casa/Utilities/GenSort.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCExtension::LCExtension() {}
@@ -116,11 +118,11 @@ LCRegion* LCExtension::doTranslate(const Vector<float>& translateVector,
   return extPtr;
 }
 
-String LCExtension::className() { return "LCExtension"; }
+std::string LCExtension::className() { return "LCExtension"; }
 
-String LCExtension::type() const { return className(); }
+std::string LCExtension::type() const { return className(); }
 
-TableRecord LCExtension::toRecord(const String& tableName) const {
+TableRecord LCExtension::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("region", region().toRecord(tableName));
@@ -129,7 +131,7 @@ TableRecord LCExtension::toRecord(const String& tableName) const {
   return rec;
 }
 
-LCExtension* LCExtension::fromRecord(const TableRecord& rec, const String& tableName) {
+LCExtension* LCExtension::fromRecord(const TableRecord& rec, const std::string& tableName) {
   // Initialize pointers to 0 to get rid of gcc-2.95 warnings.
   LCRegion* regPtr = nullptr;
   regPtr = LCRegion::fromRecord(rec.asRecord("region"), tableName);

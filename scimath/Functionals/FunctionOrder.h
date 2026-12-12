@@ -32,8 +32,9 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Utilities/RecordTransformable.h>
 #include <casacore/scimath/Functionals/Function.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iosfwd.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -99,8 +100,8 @@ class FunctionOrder : public RecordTransformable {
   const int &getInt(const unsigned int n) const;
   T &getPar(const unsigned int n);
   const T &getPar(const unsigned int n) const;
-  String &getString();
-  const String &getString() const;
+  std::string &getString();
+  const std::string &getString() const;
   T &getScale(const unsigned int n);
   const T &getScale(const unsigned int n) const;
   T &getCenter(const unsigned int n);
@@ -114,14 +115,14 @@ class FunctionOrder : public RecordTransformable {
   // Create a FunctionOrder from a record
   // Error messages are postfixed to error.
   // <group>
-  virtual bool fromRecord(String &error, const RecordInterface &in);
-  virtual bool fromString(String &error, const String &in);
+  virtual bool fromRecord(std::string &error, const RecordInterface &in);
+  virtual bool fromString(std::string &error, const std::string &in);
   // </group>
   // Create a record from a FunctionOrder.
   // Error messages are postfixed to error.
-  virtual bool toRecord(String &error, RecordInterface &out) const;
+  virtual bool toRecord(std::string &error, RecordInterface &out) const;
   // Get identification of record
-  virtual const String &ident() const;
+  virtual const std::string &ident() const;
 
   // Output the parameters
   ostream &print(ostream &os) const;
@@ -135,7 +136,7 @@ class FunctionOrder : public RecordTransformable {
   // Double parameters
   Vector<T> double_p;
   // String parameters
-  String string_p;
+  std::string string_p;
   // List of functions (say for Combi and Compound)
   Block<Function<T> *> function_p;
   // Scale of y (length 1)

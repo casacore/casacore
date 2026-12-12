@@ -29,10 +29,9 @@
 // # Includes
 #include <casacore/casa/aips.h>
 
-namespace casacore {  // # NAMESPACE CASACORE - BEGIN
+#include <string>
 
-// # Forward Declarations
-class String;
+namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
 // Class to handle file locking.
@@ -132,7 +131,7 @@ class FileLocker {
   int lastError() const;
 
   // Get the message belonging to the last error.
-  String lastMessage() const;
+  std::string lastMessage() const;
 
  private:
   int itsFD;

@@ -46,6 +46,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 void testExpr() {
   IPosition shape(2, 5, 10);
   Array<float> arr(shape);
@@ -59,7 +61,7 @@ void testExpr() {
   }
   {
     // Form an expression and save it.
-    String expr("'tImageExpr_tmp\\.img1' + tImageExpr_tmp.img2 + 5");
+    std::string expr("'tImageExpr_tmp\\.img1' + tImageExpr_tmp.img2 + 5");
     LatticeExprNode node(ImageExprParse::command(expr));
     ImageExpr<float> img(node, expr);
     AlwaysAssertExit(allEQ(img.get(), arr + arr));
@@ -89,7 +91,7 @@ void testExpr() {
   {
     // Do a recursive test.
     // Form an expression and save it.
-    String expr("tImageExpr_tmp.imgexpr + tImageExpr_tmp.img1");
+    std::string expr("tImageExpr_tmp.imgexpr + tImageExpr_tmp.img1");
     LatticeExprNode node(ImageExprParse::command(expr));
     ImageExpr<float> img(node, expr);
     AlwaysAssertExit(allEQ(img.get(), arr + arr + arr));

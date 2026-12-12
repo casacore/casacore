@@ -35,6 +35,7 @@
 #include <casacore/casa/OS/Timer.h>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 
 using namespace casacore;
 
@@ -45,7 +46,7 @@ namespace casacore {
 // it makes it possible to test such an index.
 class MultiFileLarge : public MultiFile {
  public:
-  MultiFileLarge(const String& name, ByteIO::OpenOption option, int blockSize, bool useODirect,
+  MultiFileLarge(const std::string& name, ByteIO::OpenOption option, int blockSize, bool useODirect,
                  bool useCRC, int testMode)
       : MultiFile(name, option, blockSize, useODirect, useCRC), itsTestMode(testMode) {}
   ~MultiFileLarge() override { flush(); }
@@ -107,12 +108,12 @@ void MultiFileLarge::writeHeaderTest() {
 }
 }  // namespace casacore
 
-void readFile(const String& name) {
+void readFile(const std::string& name) {
   MultiFile mfile(name, ByteIO::Old);
   AlwaysAssertExit(!mfile.isWritable());
   mfile.show(cout);
   for (unsigned int i = 0; i < mfile.info().size(); ++i) {
-    String nm = "file" + std::to_string(i);
+    std::string nm = "file" + std::to_string(i);
     cout << nm << ' ' << mfile.fileId(nm, false) << endl;
   }
 }

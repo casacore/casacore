@@ -29,14 +29,15 @@
 #include <casacore/casa/IO/RegularFileIO.h>
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/OS/Timer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
 #include <casacore/casa/namespace.h>
-void doIt(const String& name, double interval) {
+
+#include <string>
+void doIt(const std::string& name, double interval) {
   cout << "Choose between 2 locknrs (i.e. parts of file to lock)." << endl;
   cout << "The first one is a permanent LockFile object." << endl;
   cout << "The second one is deleted when leaving the inner loop" << endl;

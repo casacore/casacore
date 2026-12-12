@@ -27,11 +27,13 @@
 #include <casacore/casa/Logging/LogFilter.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-String StreamLogSink::localId() { return String("StreamLogSink"); }
+std::string StreamLogSink::localId() { return "StreamLogSink"; }
 
-String StreamLogSink::id() const { return String("StreamLogSink"); }
+std::string StreamLogSink::id() const { return "StreamLogSink"; }
 
 StreamLogSink::StreamLogSink(ostream *theStream, bool del)
     : stream_p(theStream), deleteStream(del) {

@@ -33,6 +33,7 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <cstring>  //# for strcmp with gcc-4.3
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -54,7 +55,7 @@ AipsIO::AipsIO()
       objptr_p(10),
       hasCachedType_p(false) {}
 
-AipsIO::AipsIO(const String& fileName, ByteIO::OpenOption fop, unsigned int filebufSize,
+AipsIO::AipsIO(const std::string& fileName, ByteIO::OpenOption fop, unsigned int filebufSize,
                const std::shared_ptr<MultiFileBase>& mfile)
     : opened_p(0), maxlev_p(10), objlen_p(10), objtln_p(10), objptr_p(10) {
   // Open the file.
@@ -78,7 +79,7 @@ AipsIO::~AipsIO() {
   }
 }
 
-void AipsIO::open(const String& fileName, ByteIO::OpenOption fop, unsigned int filebufSize,
+void AipsIO::open(const std::string& fileName, ByteIO::OpenOption fop, unsigned int filebufSize,
                   const std::shared_ptr<MultiFileBase>& mfile) {
   // Initialize everything for the open.
   openInit(fop);
@@ -254,7 +255,7 @@ AipsIO& AipsIO::operator<<(const DComplex& var) {
   return (*this);
 }
 
-AipsIO& AipsIO::operator<<(const String& var) {
+AipsIO& AipsIO::operator<<(const std::string& var) {
   testput();
   objlen_p[level_p] += io_p->write(1, &var);
   return (*this);
@@ -262,7 +263,7 @@ AipsIO& AipsIO::operator<<(const String& var) {
 
 AipsIO& AipsIO::operator<<(const char* var) {
   testput();
-  String str(var);
+  std::string str(var);
   objlen_p[level_p] += io_p->write(1, &str);
   return (*this);
 }
@@ -388,7 +389,7 @@ AipsIO& AipsIO::put(unsigned int nrv, const DComplex* var, bool putNR) {
   return (*this);
 }
 
-AipsIO& AipsIO::put(unsigned int nrv, const String* var, bool putNR) {
+AipsIO& AipsIO::put(unsigned int nrv, const std::string* var, bool putNR) {
   testput();
   if (putNR) {
     operator<<(nrv);  // store #values
@@ -415,10 +416,10 @@ AipsIO& AipsIO::put(const vector<bool>& vec) {
 // It increases the level for each object to hold the length.
 
 unsigned int AipsIO::putstart(const char* type, unsigned int vers) {
-  return (putstart(String(type), vers));
+  return (putstart(std::string(type), vers));
 }
 
-unsigned int AipsIO::putstart(const String& type, unsigned int vers) {
+unsigned int AipsIO::putstart(const std::string& type, unsigned int vers) {
   if (opened_p == 0 || swput_p < 0 || swget_p > 0) {
     throw(AipsError("AipsIO::putstart: not open or not writable"));
   }
@@ -561,7 +562,7 @@ AipsIO& AipsIO::operator>>(DComplex& var) {
   return (*this);
 }
 
-AipsIO& AipsIO::operator>>(String& var) {
+AipsIO& AipsIO::operator>>(std::string& var) {
   testget();
   objlen_p[level_p] += io_p->read(1, &var);
   testgetLength();
@@ -666,7 +667,7 @@ AipsIO& AipsIO::get(unsigned int nrv, DComplex* var) {
   return (*this);
 }
 
-AipsIO& AipsIO::get(unsigned int nrv, String* var) {
+AipsIO& AipsIO::get(unsigned int nrv, std::string* var) {
   testget();
   objlen_p[level_p] += io_p->read(nrv, var);
   testgetLength();
@@ -778,9 +779,9 @@ AipsIO& AipsIO::getnew(unsigned int& nrv, DComplex*& var) {
   return (*this);
 }
 
-AipsIO& AipsIO::getnew(unsigned int& nrv, String*& var) {
+AipsIO& AipsIO::getnew(unsigned int& nrv, std::string*& var) {
   operator>>(nrv);
-  var = new String[nrv];
+  var = new std::string[nrv];
   get(nrv, var);
   return (*this);
 }
@@ -790,9 +791,9 @@ AipsIO& AipsIO::getnew(unsigned int& nrv, String*& var) {
 // opened and if no put is in operation.
 // It checks if it finds the correct magic value preceeding
 // the object type.
-const String& AipsIO::getNextType() {
+const std::string& AipsIO::getNextType() {
   if (opened_p == 0 || swget_p < 0 || swput_p > 0) {
-    String message;
+    std::string message;
     if (file_p) message = file_p->fileName() + " - ";
     throw(AipsError("AipsIO::getNextType: " + message + "not opened or not readable"));
   }
@@ -806,7 +807,7 @@ const String& AipsIO::getNextType() {
     objlen_p[0] = 0;  // length already read
     operator>>(mval);
     if (mval != magicval_p) {
-      String message;
+      std::string message;
       if (file_p) message = file_p->fileName() + " - ";
       throw(AipsError("AipsIO::getNextType: " + message + "no magic value found"));
     }
@@ -834,7 +835,7 @@ const String& AipsIO::getNextType() {
 // possible DynBuffer buffers (although they should not be present).
 // It checks if the entire object has been read.
 
-unsigned int AipsIO::getstart(const String& type) { return (getstart(type.c_str())); }
+unsigned int AipsIO::getstart(const std::string& type) { return (getstart(type.c_str())); }
 
 unsigned int AipsIO::getstart(const char* type) {
   unsigned int vers;

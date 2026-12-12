@@ -40,6 +40,8 @@
 #include <casacore/casa/stdio.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the ColumnsIndex class
 // </summary>
@@ -58,7 +60,7 @@ void a() {
   td.addColumn(ScalarColumnDesc<double>("adouble"));
   td.addColumn(ScalarColumnDesc<Complex>("acomplex"));
   td.addColumn(ScalarColumnDesc<DComplex>("adcomplex"));
-  td.addColumn(ScalarColumnDesc<String>("astring"));
+  td.addColumn(ScalarColumnDesc<std::string>("astring"));
 
   // Now create a new table from the description.
   const int nrrow = 10;
@@ -73,7 +75,7 @@ void a() {
   ScalarColumn<double> adouble(tab, "adouble");
   ScalarColumn<Complex> acomplex(tab, "acomplex");
   ScalarColumn<DComplex> adcomplex(tab, "adcomplex");
-  ScalarColumn<String> astring(tab, "astring");
+  ScalarColumn<std::string> astring(tab, "astring");
   char str[8];
   for (int i = 0; i < nrrow; i++) {
     abool.put(i, (i % 2 == 0));
@@ -114,7 +116,7 @@ void b() {
   RecordFieldPtr<double> adouble(colInx6.accessKey(), "adouble");
   RecordFieldPtr<Complex> acomplex(colInx7.accessKey(), "acomplex");
   RecordFieldPtr<DComplex> adcomplex(colInx8.accessKey(), "adcomplex");
-  RecordFieldPtr<String> astring(colInx9.accessKey(), "astring");
+  RecordFieldPtr<std::string> astring(colInx9.accessKey(), "astring");
   Record rec;
   RowNumbers rows;
   bool found;

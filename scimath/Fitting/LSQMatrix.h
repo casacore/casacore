@@ -192,26 +192,26 @@ class LSQMatrix : public RecordTransformable {
   // returned if an invalid record is given. A valid record will return true.
   // Error messages are postfixed to error.
   // <group>
-  bool fromRecord(String &error, const RecordInterface &in);
+  bool fromRecord(std::string &error, const RecordInterface &in);
   // </group>
   // Create a record from an LSQMatrix. The return will be false and an error
   // message generated only if the object does not contain a valid Matrix.
   // Error messages are postfixed to error.
-  bool toRecord(String &error, RecordInterface &out) const;
+  bool toRecord(std::string &error, RecordInterface &out) const;
   // Get identification of record
-  const String &ident() const;
+  const std::string &ident() const;
   // Convert a <src>carray</src> to/from a record. Field only written if
   // non-zero length. No carray created if field does not exist on input.
   // false returned if unexpectedly no data available for non-zero length
   // (put), or a field has zero length vector(get).
   // <group>
-  static bool putCArray(String &error, RecordInterface &out, const String &fname, unsigned int len,
-                        const double *const in);
-  static bool getCArray(String &error, const RecordInterface &in, const String &fname,
+  static bool putCArray(std::string &error, RecordInterface &out, const std::string &fname,
+                        unsigned int len, const double *const in);
+  static bool getCArray(std::string &error, const RecordInterface &in, const std::string &fname,
                         unsigned int len, double *&out);
-  static bool putCArray(String &error, RecordInterface &out, const String &fname, unsigned int len,
-                        const unsigned int *const in);
-  static bool getCArray(String &error, const RecordInterface &in, const String &fname,
+  static bool putCArray(std::string &error, RecordInterface &out, const std::string &fname,
+                        unsigned int len, const unsigned int *const in);
+  static bool getCArray(std::string &error, const RecordInterface &in, const std::string &fname,
                         unsigned int len, unsigned int *&out);
   // </group>
 
@@ -240,8 +240,8 @@ class LSQMatrix : public RecordTransformable {
   // Matrix (triangular n_p * n_p)
   double *trian_p;
   // Record field names
-  static const String tmatsiz;
-  static const String tmatdat;
+  static const std::string tmatsiz;
+  static const std::string tmatdat;
   // <group>
   // </group>
   //

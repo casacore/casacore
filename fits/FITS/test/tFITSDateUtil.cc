@@ -34,11 +34,13 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     // toFITS test
-    String date;
-    String timesys;
+    std::string date;
+    std::string timesys;
     MVTime timeIn;
     Quantity qtime;
     MVTime::read(qtime, "1990/03/31");
@@ -75,18 +77,18 @@ int main() {
     }
 
     // test of a known problem date: 2001-09-26T00:00:00.00
-    String problemDate("2001-09-26T00:00:00.00");
+    std::string problemDate("2001-09-26T00:00:00.00");
     if (!FITSDateUtil::fromFITS(timeOut, systemOut, problemDate, timesys))
       throw(AipsError("unexpected failure of FITSDateUtil::fromFITS on problem date"));
-    String probDateBack;
+    std::string probDateBack;
     FITSDateUtil::toFITS(probDateBack, timesys, timeOut, systemOut, FITSDateUtil::AUTO_PICK, 8);
     if (problemDate != probDateBack) {
       throw(AipsError("Problem converting to/from the problem date"));
     }
 
     // convertDateString test
-    String in("31/03/90");
-    String out;
+    std::string in("31/03/90");
+    std::string out;
     if (!FITSDateUtil::convertDateString(out, in)) {
       throw(AipsError("unexpected failure of FITSDateUtil::convertDateString - actual conversion"));
     }

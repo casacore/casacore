@@ -41,6 +41,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   Chebyshev<double> cheb;
 
@@ -185,10 +187,10 @@ int main() {
     double def;
     rec2.get(RecordFieldId("default"), def);
 
-    String mode;
+    std::string mode;
     rec2.get(RecordFieldId("intervalMode"), mode);
 
-    AlwaysAssertExit(mode == String("zeroth") && tmp(0) == -15.0 && tmp(1) == 15.0 && def == 70.0);
+    AlwaysAssertExit(mode == "zeroth" && tmp(0) == -15.0 && tmp(1) == 15.0 && def == 70.0);
   } catch (std::exception& ex) {
     cerr << "Exception: " << ex.what() << endl;
     exit(1);

@@ -29,6 +29,7 @@
 #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -357,32 +358,32 @@ unsigned int MLCG::asuInt() {
 
 Random::~Random() {}
 
-String Random::asString(Random::Types type) {
+std::string Random::asString(Random::Types type) {
   switch (type) {
     case BINOMIAL:
-      return String("BINOMIAL");
+      return "BINOMIAL";
     case DISCRETEUNIFORM:
-      return String("DISCRETEUNIFORM");
+      return "DISCRETEUNIFORM";
     case ERLANG:
-      return String("ERLANG");
+      return "ERLANG";
     case GEOMETRIC:
-      return String("GEOMETRIC");
+      return "GEOMETRIC";
     case HYPERGEOMETRIC:
-      return String("HYPERGEOMETRIC");
+      return "HYPERGEOMETRIC";
     case NORMAL:
-      return String("NORMAL");
+      return "NORMAL";
     case LOGNORMAL:
-      return String("LOGNORMAL");
+      return "LOGNORMAL";
     case NEGATIVEEXPONENTIAL:
-      return String("NEGATIVEEXPONENTIAL");
+      return "NEGATIVEEXPONENTIAL";
     case POISSON:
-      return String("POISSON");
+      return "POISSON";
     case UNIFORM:
-      return String("UNIFORM");
+      return "UNIFORM";
     case WEIBULL:
-      return String("WEIBULL");
+      return "WEIBULL";
     case UNKNOWN:
-      return String("UNKNOWN");
+      return "UNKNOWN";
     case NUMBER_TYPES:
       throw(AipsError("NUMBER_TYPES has no string equivalent"));
     default:
@@ -390,11 +391,11 @@ String Random::asString(Random::Types type) {
   }
 }
 
-Random::Types Random::asType(const String& str) {
-  String canonicalCase(str);
+Random::Types Random::asType(const std::string& str) {
+  std::string canonicalCase(str);
   ToUpperCaseInPlace(canonicalCase);
   Random::Types t;
-  String s2;
+  std::string s2;
   for (unsigned int i = 0; i < NUMBER_TYPES; i++) {
     t = static_cast<Random::Types>(i);
     s2 = Random::asString(t);

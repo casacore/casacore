@@ -32,7 +32,8 @@
 #include <casacore/measures/TableMeasures/ScalarMeasColumn.h>
 #include <casacore/measures/TableMeasures/ScalarQuantColumn.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -81,31 +82,31 @@ class MSFlagCmdColumns {
   // Access to required columns
   // <group>
   ScalarColumn<bool>& applied() { return applied_p; }
-  ScalarColumn<String>& command() { return command_p; }
+  ScalarColumn<std::string>& command() { return command_p; }
   ScalarColumn<double>& interval() { return interval_p; }
   ScalarQuantColumn<double>& intervalQuant() { return intervalQuant_p; }
   ScalarColumn<int>& level() { return level_p; }
-  ScalarColumn<String>& reason() { return reason_p; }
+  ScalarColumn<std::string>& reason() { return reason_p; }
   ScalarColumn<int>& severity() { return severity_p; }
   ScalarColumn<double>& time() { return time_p; }
   ScalarQuantColumn<double>& timeQuant() { return timeQuant_p; }
   ScalarMeasColumn<MEpoch>& timeMeas() { return timeMeas_p; }
-  ScalarColumn<String>& type() { return type_p; }
+  ScalarColumn<std::string>& type() { return type_p; }
   // </group>
 
   // Const access to required columns
   // <group>
   const ScalarColumn<bool>& applied() const { return applied_p; }
-  const ScalarColumn<String>& command() const { return command_p; }
+  const ScalarColumn<std::string>& command() const { return command_p; }
   const ScalarColumn<double>& interval() const { return interval_p; }
   const ScalarQuantColumn<double>& intervalQuant() const { return intervalQuant_p; }
   const ScalarColumn<int>& level() const { return level_p; }
-  const ScalarColumn<String>& reason() const { return reason_p; }
+  const ScalarColumn<std::string>& reason() const { return reason_p; }
   const ScalarColumn<int>& severity() const { return severity_p; }
   const ScalarColumn<double>& time() const { return time_p; }
   const ScalarQuantColumn<double>& timeQuant() const { return timeQuant_p; }
   const ScalarMeasColumn<MEpoch>& timeMeas() const { return timeMeas_p; }
-  const ScalarColumn<String>& type() const { return type_p; }
+  const ScalarColumn<std::string>& type() const { return type_p; }
   // </group>
 
   // Convenience function that returns the number of rows in any of the columns
@@ -138,13 +139,13 @@ class MSFlagCmdColumns {
 
   // # required columns
   ScalarColumn<bool> applied_p;
-  ScalarColumn<String> command_p;
+  ScalarColumn<std::string> command_p;
   ScalarColumn<double> interval_p;
   ScalarColumn<int> level_p;
-  ScalarColumn<String> reason_p;
+  ScalarColumn<std::string> reason_p;
   ScalarColumn<int> severity_p;
   ScalarColumn<double> time_p;
-  ScalarColumn<String> type_p;
+  ScalarColumn<std::string> type_p;
 
   // # Access to Measure columns
   ScalarMeasColumn<MEpoch> timeMeas_p;

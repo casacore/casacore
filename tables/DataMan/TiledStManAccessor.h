@@ -31,6 +31,8 @@
 #include <casacore/tables/DataMan/DataManAccessor.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -38,7 +40,6 @@ class TiledStMan;
 class DataManager;
 class Table;
 class IPosition;
-class String;
 class Record;
 
 // <summary>
@@ -161,7 +162,7 @@ class ROTiledStManAccessor : public RODataManAccessor {
   // of the data manager or the column.
   // An exception is thrown if the data manager type is not any tiled
   // storage manager.
-  ROTiledStManAccessor(const Table& table, const String& name, bool byColumn = false);
+  ROTiledStManAccessor(const Table& table, const std::string& name, bool byColumn = false);
 
   virtual ~ROTiledStManAccessor();
 

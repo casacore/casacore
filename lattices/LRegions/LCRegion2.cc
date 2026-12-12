@@ -41,15 +41,17 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-LCRegion* LCRegion::fromRecord(const TableRecord& rec, const String& tableName) {
+LCRegion* LCRegion::fromRecord(const TableRecord& rec, const std::string& tableName) {
   if (!rec.isDefined("isRegion") || rec.asInt("isRegion") != RegionType::LC) {
     throw(
         AipsError("LCRegion::fromRecord - "
                   "record does not contain an LC region"));
   }
-  const String& name = rec.asString("name");
+  const std::string& name = rec.asString("name");
   LCRegion* regPtr = nullptr;
   if (name == LCBox::className()) {
     regPtr = LCBox::fromRecord(rec, tableName);

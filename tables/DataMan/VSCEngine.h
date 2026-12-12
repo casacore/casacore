@@ -31,6 +31,8 @@
 #include <casacore/tables/DataMan/VirtColEng.h>
 #include <casacore/tables/DataMan/VirtScaCol.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -273,7 +275,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //  <li> Assignment operator    T& operator= (const T&);
 //  <li> comparison operator    int operator== (const T&) const;
 //  <li> comparison operator    int operator<  (const T&) const;
-//  <li> identification         <src>static String dataTypeId();</src>
+//  <li> identification         <src>static std::string dataTypeId();</src>
 //       This should return the (unique) name of the class, thus
 //       when T is templated in its turn, the name should contain the
 //       template argument name.
@@ -294,7 +296,7 @@ class VSCEngine : public VirtualColumnEngine, public VirtualScalarColumn<T> {
 
   // Construct an engine to handle a column with an arbitrary data type.
   // Later it will check if the source column name is correct.
-  VSCEngine(const String& sourceColumnName);
+  VSCEngine(const std::string& sourceColumnName);
 
   // Destructor is mandatory.
   ~VSCEngine();
@@ -305,10 +307,10 @@ class VSCEngine : public VirtualColumnEngine, public VirtualScalarColumn<T> {
   // Return the data manager type name.
   // This defaults to the data type ID followed by VSCEngine
   // (meaning Virtual Scalar Column Engine).
-  String dataManagerType() const;
+  std::string dataManagerType() const;
 
   // Get the name of the source column.
-  const String& sourceColumnName() const { return sourceName_p; }
+  const std::string& sourceColumnName() const { return sourceName_p; }
 
  protected:
   // Copy constructor is only used by clone().
@@ -325,11 +327,11 @@ class VSCEngine : public VirtualColumnEngine, public VirtualScalarColumn<T> {
   // It will check if the given column name matches the source
   // column name. This assures that the engine is bound to the
   // correct column.
-  DataManagerColumn* makeScalarColumn(const String& columnName, int dataType,
-                                      const String& dataTypeID);
+  DataManagerColumn* makeScalarColumn(const std::string& columnName, int dataType,
+                                      const std::string& dataTypeID);
 
   // # Now define the data members.
-  String sourceName_p;  // # source column name
+  std::string sourceName_p;  // # source column name
 };
 
 }  // namespace casacore

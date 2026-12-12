@@ -28,6 +28,7 @@
 
 #include <casacore/casa/aips.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -36,7 +37,6 @@ class Block;
 
 // forward declare the class so we can typedef it
 class MSSelectionKeywords;
-class String;
 
 // Define a shorthand notation for this class, so enums can be specified
 // easily.
@@ -233,10 +233,10 @@ class MSSelectionKeywords {
   };
 
   // convert a keyword string to the corresponding enum
-  static Field field(const String& keyword);
+  static Field field(const std::string& keyword);
 
   // convert an enum value to the corresponding keyword string
-  static const String& keyword(Field field);
+  static const std::string& keyword(Field field);
 
  private:
   // This class is purely static, no instances are allowed.
@@ -245,16 +245,16 @@ class MSSelectionKeywords {
   MSSelectionKeywords& operator=(const MSSelectionKeywords& other);
 
   // Get the static map.
-  static std::map<String, int>& getMap();
+  static std::map<std::string, int>& getMap();
 
   // Get the static reverse map.
-  static Block<String>& getReverseMap();
+  static Block<std::string>& getReverseMap();
 
   // Create an initialized map.
-  static std::map<String, int> initMap();
+  static std::map<std::string, int> initMap();
 
   // Create an initialized reverse map.
-  static Block<String> initReverseMap();
+  static Block<std::string> initReverseMap();
 };
 
 }  // namespace casacore

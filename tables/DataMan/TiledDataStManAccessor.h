@@ -30,12 +30,13 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/TiledStManAccessor.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class TiledDataStMan;
 class Table;
-class String;
 class IPosition;
 class Record;
 
@@ -114,7 +115,7 @@ class TiledDataStManAccessor : public ROTiledStManAccessor {
   // An exception is thrown if the data manager type does not
   // match the type of this TiledDataStManAccessor object.
   // Also an exception is thrown if the table is not open for read/write.
-  TiledDataStManAccessor(const Table& table, const String& dataManagerName);
+  TiledDataStManAccessor(const Table& table, const std::string& dataManagerName);
   TiledDataStManAccessor();
 
   ~TiledDataStManAccessor();

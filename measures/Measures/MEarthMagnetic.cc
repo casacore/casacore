@@ -36,6 +36,8 @@
 #include <casacore/casa/Quanta/MVDirection.h>
 #include <casacore/casa/Quanta/QMath.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -79,10 +81,10 @@ MEarthMagnetic::~MEarthMagnetic() {}
 
 // # Member functions
 
-const String &MEarthMagnetic::tellMe() const { return MEarthMagnetic::showMe(); }
+const std::string &MEarthMagnetic::tellMe() const { return MEarthMagnetic::showMe(); }
 
-const String &MEarthMagnetic::showMe() {
-  static const String name("EarthMagnetic");
+const std::string &MEarthMagnetic::showMe() {
+  static const std::string name("EarthMagnetic");
   return name;
 }
 
@@ -103,30 +105,30 @@ MEarthMagnetic::Types MEarthMagnetic::castType(unsigned int tp) {
   return static_cast<MEarthMagnetic::Types>(tp);
 }
 
-const String &MEarthMagnetic::showType(MEarthMagnetic::Types tp) {
-  static const String tname[MEarthMagnetic::N_Types] = {
+const std::string &MEarthMagnetic::showType(MEarthMagnetic::Types tp) {
+  static const std::string tname[MEarthMagnetic::N_Types] = {
       "J2000",    "JMEAN",     "JTRUE",     "APP",      "B1950",   "BMEAN",     "BTRUE",
       "GALACTIC", "HADEC",     "AZEL",      "AZELSW",   "AZELGEO", "AZELSWGEO", "JNAT",
       "ECLIPTIC", "MECLIPTIC", "TECLIPTIC", "SUPERGAL", "ITRF",    "TOPO",      "ICRS"};
-  static const String pname[MEarthMagnetic::N_Models - MEarthMagnetic::IGRF] = {"IGRF"};
+  static const std::string pname[MEarthMagnetic::N_Models - MEarthMagnetic::IGRF] = {"IGRF"};
 
   MEarthMagnetic::checkMyTypes();
   if ((tp & MEarthMagnetic::EXTRA) == 0) return tname[tp];
   return pname[tp & ~MEarthMagnetic::EXTRA];
 }
 
-const String &MEarthMagnetic::showType(unsigned int tp) {
+const std::string &MEarthMagnetic::showType(unsigned int tp) {
   return MEarthMagnetic::showType(MEarthMagnetic::castType(tp));
 }
 
-const String *MEarthMagnetic::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
+const std::string *MEarthMagnetic::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 24;
   static const int N_extra = 0;
-  static const String tname[N_name] = {"J2000",  "JMEAN",    "JTRUE",     "APP",       "B1950",
-                                       "BMEAN",  "BTRUE",    "GALACTIC",  "HADEC",     "AZEL",
-                                       "AZELSW", "AZELNE",   "AZELGEO",   "AZELSWGEO", "AZELNEGEO",
-                                       "JNAT",   "ECLIPTIC", "MECLIPTIC", "TECLIPTIC", "SUPERGAL",
-                                       "ITRF",   "TOPO",     "ICRS",      "IGRF"};
+  static const std::string tname[N_name] = {
+      "J2000",     "JMEAN",     "JTRUE",     "APP",  "B1950",    "BMEAN",
+      "BTRUE",     "GALACTIC",  "HADEC",     "AZEL", "AZELSW",   "AZELNE",
+      "AZELGEO",   "AZELSWGEO", "AZELNEGEO", "JNAT", "ECLIPTIC", "MECLIPTIC",
+      "TECLIPTIC", "SUPERGAL",  "ITRF",      "TOPO", "ICRS",     "IGRF"};
 
   static const unsigned int oname[N_name] = {
       MEarthMagnetic::J2000,     MEarthMagnetic::JMEAN,     MEarthMagnetic::JTRUE,
@@ -145,14 +147,15 @@ const String *MEarthMagnetic::allMyTypes(int &nall, int &nextra, const unsigned 
   return tname;
 }
 
-const String *MEarthMagnetic::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *MEarthMagnetic::allTypes(int &nall, int &nextra,
+                                            const unsigned int *&typ) const {
   return MEarthMagnetic::allMyTypes(nall, nextra, typ);
 }
 
-bool MEarthMagnetic::getType(MEarthMagnetic::Types &tp, const String &in) {
+bool MEarthMagnetic::getType(MEarthMagnetic::Types &tp, const std::string &in) {
   const unsigned int *oname;
   int nall, nex;
-  const String *tname = MEarthMagnetic::allMyTypes(nall, nex, oname);
+  const std::string *tname = MEarthMagnetic::allMyTypes(nall, nex, oname);
 
   int i = Measure::giveMe(in, nall, tname);
 
@@ -172,7 +175,7 @@ void MEarthMagnetic::checkMyTypes() {
     first = false;
     int nall, nex;
     const unsigned int *typ;
-    const String *const tps = MEarthMagnetic::allMyTypes(nall, nex, typ);
+    const std::string *const tps = MEarthMagnetic::allMyTypes(nall, nex, typ);
     MEarthMagnetic::Types tp;
     for (int i = 0; i < nall; i++) {
       AlwaysAssert(MEarthMagnetic::getType(tp, MEarthMagnetic::showType(typ[i])) &&
@@ -189,7 +192,7 @@ void MEarthMagnetic::checkMyTypes() {
   }
 }
 
-bool MEarthMagnetic::giveMe(MEarthMagnetic::Ref &mr, const String &in) {
+bool MEarthMagnetic::giveMe(MEarthMagnetic::Ref &mr, const std::string &in) {
   MEarthMagnetic::Types tp;
   if (MEarthMagnetic::getType(tp, in))
     mr = MEarthMagnetic::Ref(tp);
@@ -206,7 +209,7 @@ bool MEarthMagnetic::setOffset(const Measure &in) {
   return true;
 }
 
-bool MEarthMagnetic::setRefString(const String &in) {
+bool MEarthMagnetic::setRefString(const std::string &in) {
   MEarthMagnetic::Types tp;
   if (MEarthMagnetic::getType(tp, in)) {
     ref.setType(tp);
@@ -216,11 +219,11 @@ bool MEarthMagnetic::setRefString(const String &in) {
   return false;
 }
 
-const String &MEarthMagnetic::getDefaultType() const {
+const std::string &MEarthMagnetic::getDefaultType() const {
   return MEarthMagnetic::showType(MEarthMagnetic::DEFAULT);
 }
 
-String MEarthMagnetic::getRefString() const { return MEarthMagnetic::showType(ref.getType()); }
+std::string MEarthMagnetic::getRefString() const { return MEarthMagnetic::showType(ref.getType()); }
 
 bool MEarthMagnetic::isModel() const { return ((ref.getType() & MEarthMagnetic::EXTRA) != 0); }
 

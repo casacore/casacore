@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/coordinates/Coordinates/Coordinate.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class Domain, class Range>
@@ -114,8 +116,8 @@ class TabularCoordinate : public Coordinate {
 
   // Create a linear TabularCoordinate where
   // <src>world = refval + inc*(pixel-refpix)</src>
-  TabularCoordinate(double refval, double inc, double refpix, const String &unit,
-                    const String &axisName);
+  TabularCoordinate(double refval, double inc, double refpix, const std::string &unit,
+                    const std::string &axisName);
 
   // Create a linear TabularCoordinate with a Quantum-based interface where
   // <src>world = refval + inc*(pixel-refpix)</src>.  The units of the
@@ -123,7 +125,7 @@ class TabularCoordinate : public Coordinate {
   // those of the reference value (<src>refVal</src>) which will
   // then serve as the units of the Coordinate.
   TabularCoordinate(const Quantum<double> &refval, const Quantum<double> &inc, double refpix,
-                    const String &axisName);
+                    const std::string &axisName);
 
   // Construct a TabularCoordinate with the specified world values. The
   // increments and related functions return the average values
@@ -136,13 +138,13 @@ class TabularCoordinate : public Coordinate {
   // frequencies must increase or decrease monotonically (otherwise the
   // toPixel lookup would not be possible).
   TabularCoordinate(const Vector<double> &pixelValues, const Vector<double> &worldValues,
-                    const String &unit, const String &axisName);
+                    const std::string &unit, const std::string &axisName);
 
   // Construct a TabularCoordinate with the specified world values
   // via the Quantum-based interface.  All comments for the
   // previous constructor apply
   TabularCoordinate(const Vector<double> &pixelValues, const Quantum<Vector<double>> &worldValues,
-                    const String &axisName);
+                    const std::string &axisName);
 
   // Copy constructor (copy semantics).
   TabularCoordinate(const TabularCoordinate &other);
@@ -157,7 +159,7 @@ class TabularCoordinate : public Coordinate {
   virtual Coordinate::Type type() const;
 
   // Always returns the String "Tabular".
-  virtual String showType() const;
+  virtual std::string showType() const;
 
   // Always returns 1.
   // <group>
@@ -204,7 +206,7 @@ class TabularCoordinate : public Coordinate {
 
   // Return the requested attribute.
   // <group>
-  virtual Vector<String> worldAxisNames() const;
+  virtual Vector<std::string> worldAxisNames() const;
   virtual Vector<double> referencePixel() const;
   virtual Matrix<double> linearTransform() const;
   virtual Vector<double> increment() const;
@@ -214,7 +216,7 @@ class TabularCoordinate : public Coordinate {
   // Set the value of the requested attribute.  Note that these just
   // change the internal values, they do not cause any recomputation.
   // <group>
-  virtual bool setWorldAxisNames(const Vector<String> &names);
+  virtual bool setWorldAxisNames(const Vector<std::string> &names);
   virtual bool setReferencePixel(const Vector<double> &refPix);
   virtual bool setLinearTransform(const Matrix<double> &xform);
   virtual bool setIncrement(const Vector<double> &inc);
@@ -225,13 +227,13 @@ class TabularCoordinate : public Coordinate {
   // reference value by the ratio of the old and new units.
   // The unit must be compatible with the current units.
   // <group>
-  virtual bool setWorldAxisUnits(const Vector<String> &units);
-  virtual Vector<String> worldAxisUnits() const;
+  virtual bool setWorldAxisUnits(const Vector<std::string> &units);
+  virtual Vector<std::string> worldAxisUnits() const;
   // </group>
 
   // Overwrite the world axis units with no compatibility
   // checks or adjustment.
-  bool overwriteWorldAxisUnits(const Vector<String> &units);
+  bool overwriteWorldAxisUnits(const Vector<std::string> &units);
 
   // Get the table, i.e. the pixel and world values. The length of these
   // Vectors will be zero if this axis is pure linear.
@@ -261,12 +263,12 @@ class TabularCoordinate : public Coordinate {
 
   // Save the TabularCoordinate into the supplied record using the supplied field name.
   // The field must not exist, otherwise <src>false</src> is returned.
-  virtual bool save(RecordInterface &container, const String &fieldName) const;
+  virtual bool save(RecordInterface &container, const std::string &fieldName) const;
 
   // Recover the TabularCoordinate from a record.
   // A null pointer means that the restoration did not succeed - probably
   // because fieldName doesn't exist or doesn't contain a CoordinateSystem.
-  static TabularCoordinate *restore(const RecordInterface &container, const String &fieldName);
+  static TabularCoordinate *restore(const RecordInterface &container, const std::string &fieldName);
 
   // Make a copy of the TabularCoordinate using new. The caller is responsible for calling
   // delete.
@@ -275,8 +277,8 @@ class TabularCoordinate : public Coordinate {
  private:
   double crval_p, cdelt_p, crpix_p;
   double matrix_p;
-  String unit_p;
-  String name_p;
+  std::string unit_p;
+  std::string name_p;
 
   // Channel_True = channel_corrections_p(Channel_average).
   // <group>

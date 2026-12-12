@@ -43,6 +43,8 @@
 #include <casacore/casa/string.h>  // for memcpy
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // memcpy with constant argument is inlined
@@ -155,7 +157,7 @@ void TSMCube::showCacheStatistics(ostream& os) const {
   }
 }
 
-unsigned int TSMCube::coordinateSize(const String& coordinateName) const {
+unsigned int TSMCube::coordinateSize(const std::string& coordinateName) const {
   if (!values_p.isDefined(coordinateName)) {
     return 0;
   }
@@ -389,7 +391,7 @@ void TSMCube::extend(uint64_t nr, const Record& coordValues, const TSMColumn* la
   }
 }
 
-void TSMCube::extendCoordinates(const Record& coordValues, const String& name,
+void TSMCube::extendCoordinates(const Record& coordValues, const std::string& name,
                                 unsigned int length) {
   // # Determine if the coordinate field is already defined.
   bool defined = values_p.isDefined(name);
@@ -544,14 +546,14 @@ void TSMCube::extendCoordinates(const Record& coordValues, const String& name,
     case TpString:
     case TpArrayString: {
       if (!defined) {
-        values_p.define(name, Array<String>());
+        values_p.define(name, Array<std::string>());
       }
-      RecordFieldPtr<Array<String>> field(values_p, name);
-      Array<String>& array = *field;
+      RecordFieldPtr<Array<std::string>> field(values_p, name);
+      Array<std::string>& array = *field;
       if (vectorLength > 0) {
-        Vector<String> vector(vectorLength);
+        Vector<std::string> vector(vectorLength);
         vector = "";
-        Array<String> newArray(concatenateArray(array, vector));
+        Array<std::string> newArray(concatenateArray(array, vector));
         array.reference(newArray);
       }
       if (start(0) < int(length)) {
@@ -565,7 +567,7 @@ void TSMCube::extendCoordinates(const Record& coordValues, const String& name,
 
 bool TSMCube::matches(const Block<TSMColumn*>& idColSet, const Record& idValues) {
   for (unsigned int i = 0; i < idColSet.nelements(); i++) {
-    const String& name = idColSet[i]->columnName();
+    const std::string& name = idColSet[i]->columnName();
     switch (values_p.dataType(name)) {
       case TpBool:
         if (idValues.asBool(name) != values_p.asBool(name)) {

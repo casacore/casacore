@@ -30,6 +30,8 @@
 #include <casacore/scimath/Functionals/Function1D.h>
 #include <casacore/casa/Containers/Block.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class Range>
@@ -174,8 +176,8 @@ class Interpolate1D : public Function1D<Domain, Range> {
   // </group>
 
   // Name of function
-  virtual const String &name() const {
-    static String x("interpolate1d");
+  virtual const std::string &name() const {
+    static std::string x("interpolate1d");
     return x;
   }
 

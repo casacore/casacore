@@ -29,14 +29,15 @@
 #define CASA_CASAERRORTOOLS_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {
 
 class CasaErrorTools {
  public:
-  static String generateStackTrace();
-  static String replaceStackAddresses(const String& stackTrace);
+  static std::string generateStackTrace();
+  static std::string replaceStackAddresses(const std::string& stackTrace);
 
  private:
   static void generateSharedObjectMap();

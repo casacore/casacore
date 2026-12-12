@@ -31,6 +31,7 @@
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/BasicSL/String.h>
 #include <functional>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -521,25 +522,25 @@ struct SumAbsDiff {
   Accum itsBase;  // store as Accum, so subtraction results in Accum
 };
 
-// Functor to downcase a std::string. The result is a casacore::String.
+// Functor to downcase a std::string.
 struct Downcase {
-  String operator()(const std::string& value) const { return downcase(value); }
+  std::string operator()(const std::string& value) const { return downcase(value); }
 };
 
-// Functor to upcase a std::string. The result is a casacore::String.
+// Functor to upcase a std::string.
 struct Upcase {
-  String operator()(const std::string& value) const { return upcase(value); }
+  std::string operator()(const std::string& value) const { return upcase(value); }
 };
 
-// Functor to capitalize a std::string. The result is a casacore::String.
+// Functor to capitalize a std::string.
 struct Capitalize {
-  String operator()(const std::string& value) const { return capitalize(value); }
+  std::string operator()(const std::string& value) const { return capitalize(value); }
 };
 
-// Functor to trim a std::string. The result is a casacore::String.
+// Functor to trim a std::string.
 // Leading and trailing whitespace is removed.
 struct Trim {
-  String operator()(const std::string& value) const { return trim(value); }
+  std::string operator()(const std::string& value) const { return trim(value); }
 };
 
 }  // namespace casacore

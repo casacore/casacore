@@ -50,18 +50,19 @@
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/Slicer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Quanta/UnitMap.h>
 
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
 HDF5Image<T>::HDF5Image(const TiledShape& shape, const CoordinateSystem& coordinateInfo,
-                        const String& fileName)
+                        const std::string& fileName)
     : ImageInterface<T>(RegionHandlerHDF5(getFile, this)), regionPtr_p(nullptr) {
   map_p = HDF5Lattice<T>(shape, fileName, "map", "/");
   attach_logtable();
@@ -69,7 +70,7 @@ HDF5Image<T>::HDF5Image(const TiledShape& shape, const CoordinateSystem& coordin
 }
 
 template <class T>
-HDF5Image<T>::HDF5Image(const String& fileName, MaskSpecifier spec)
+HDF5Image<T>::HDF5Image(const std::string& fileName, MaskSpecifier spec)
     : ImageInterface<T>(RegionHandlerHDF5(getFile, this)), regionPtr_p(nullptr) {
   map_p = HDF5Lattice<T>(fileName, "map", "/");
   attach_logtable();
@@ -111,7 +112,7 @@ ImageInterface<T>* HDF5Image<T>::cloneII() const {
 }
 
 template <class T>
-String HDF5Image<T>::imageType() const {
+std::string HDF5Image<T>::imageType() const {
   return "HDF5Image";
 }
 
@@ -156,7 +157,7 @@ const LatticeRegion* HDF5Image<T>::getRegionPtr() const {
 }
 
 template <class T>
-void HDF5Image<T>::setDefaultMask(const String& regionName) {
+void HDF5Image<T>::setDefaultMask(const std::string& regionName) {
   // Use the new region as the image's mask.
   applyMask(regionName);
   // Store the new default name.
@@ -172,18 +173,18 @@ template <class T>
 void HDF5Image<T>::applyMaskSpecifier(const MaskSpecifier& spec) {
   // Use default mask if told to do so.
   // If there is no default, use no mask.
-  String name = spec.name();
+  std::string name = spec.name();
   if (spec.useDefault()) {
     name = getDefaultMask();
     if (!hasRegion(name, RegionHandler::Masks)) {
-      name = String();
+      name = std::string();
     }
   }
   applyMask(name);
 }
 
 template <class T>
-void HDF5Image<T>::applyMask(const String& maskName) {
+void HDF5Image<T>::applyMask(const std::string& maskName) {
   // No region if no mask name is given.
   if (maskName.empty()) {
     delete regionPtr_p;
@@ -207,7 +208,7 @@ void HDF5Image<T>::applyMask(const String& maskName) {
 }
 
 template <class T>
-String HDF5Image<T>::name(bool stripPath) const {
+std::string HDF5Image<T>::name(bool stripPath) const {
   return map_p.name(stripPath);
 }
 
@@ -364,7 +365,7 @@ bool HDF5Image<T>::setUnits(const Unit& newUnits) {
 template <class T>
 void HDF5Image<T>::restoreUnits(const RecordInterface& rec) {
   Unit retval;
-  String unitName;
+  std::string unitName;
   if (rec.isDefined("units")) {
     if (rec.dataType("units") != TpString) {
       LogIO os;
@@ -404,7 +405,7 @@ bool HDF5Image<T>::setImageInfo(const ImageInfo& info) {
   if (ok) {
     // Update the ImageInfo
     Record rec;
-    String error;
+    std::string error;
     if (imageInfo().toRecord(error, rec)) {
       HDF5Record::writeRecord(*map_p.group(), "imageinfo", rec);
     } else {
@@ -418,7 +419,7 @@ bool HDF5Image<T>::setImageInfo(const ImageInfo& info) {
 
 template <class T>
 void HDF5Image<T>::restoreImageInfo(const RecordInterface& rec) {
-  String error;
+  std::string error;
   ImageInfo info;
   bool ok = info.fromRecord(error, rec);
   if (!ok) {
@@ -430,11 +431,11 @@ void HDF5Image<T>::restoreImageInfo(const RecordInterface& rec) {
 }
 
 template <class T>
-void HDF5Image<T>::removeRegion(const String& name, RegionHandler::GroupType type,
+void HDF5Image<T>::removeRegion(const std::string& name, RegionHandler::GroupType type,
                                 bool throwIfUnknown) {
   // Remove the default mask if it is the region to be removed.
   if (name == getDefaultMask()) {
-    setDefaultMask(String());
+    setDefaultMask(std::string());
   }
   ImageInterface<T>::removeRegion(name, type, throwIfUnknown);
 }

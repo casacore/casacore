@@ -49,6 +49,8 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SSMBase::SSMBase(int aBucketSize, unsigned int aCacheSize)
@@ -81,7 +83,7 @@ SSMBase::SSMBase(int aBucketSize, unsigned int aCacheSize)
   }
 }
 
-SSMBase::SSMBase(const String& aDataManName, int aBucketSize, unsigned int aCacheSize)
+SSMBase::SSMBase(const std::string& aDataManName, int aBucketSize, unsigned int aCacheSize)
     : DataManager(),
       itsDataManName(aDataManName),
       itsIosFile(nullptr),
@@ -111,7 +113,7 @@ SSMBase::SSMBase(const String& aDataManName, int aBucketSize, unsigned int aCach
   }
 }
 
-SSMBase::SSMBase(const String& aDataManName, const Record& spec)
+SSMBase::SSMBase(const std::string& aDataManName, const Record& spec)
     : DataManager(),
       itsDataManName(aDataManName),
       itsIosFile(nullptr),
@@ -188,9 +190,9 @@ SSMBase::~SSMBase() {
 
 DataManager* SSMBase::clone() const { return new SSMBase(*this); }
 
-String SSMBase::dataManagerType() const { return "StandardStMan"; }
+std::string SSMBase::dataManagerType() const { return "StandardStMan"; }
 
-String SSMBase::dataManagerName() const { return itsDataManName; }
+std::string SSMBase::dataManagerName() const { return itsDataManName; }
 
 Record SSMBase::dataManagerSpec() const {
   Record rec = getProperties();
@@ -258,7 +260,8 @@ void SSMBase::showIndexStatistics(ostream& anOs) const {
   }
 }
 
-DataManagerColumn* SSMBase::makeScalarColumn(const String&, int aDataType, const String&) {
+DataManagerColumn* SSMBase::makeScalarColumn(const std::string&, int aDataType,
+                                             const std::string&) {
   // # Extend itsPtrColumn block if needed.
   if (ncolumn() >= itsPtrColumn.nelements()) {
     itsPtrColumn.resize(itsPtrColumn.nelements() + 32);
@@ -268,7 +271,8 @@ DataManagerColumn* SSMBase::makeScalarColumn(const String&, int aDataType, const
   return aColumn;
 }
 
-DataManagerColumn* SSMBase::makeDirArrColumn(const String&, int aDataType, const String&) {
+DataManagerColumn* SSMBase::makeDirArrColumn(const std::string&, int aDataType,
+                                             const std::string&) {
   // # Extend itsPtrColumn block if needed.
   if (ncolumn() >= itsPtrColumn.nelements()) {
     itsPtrColumn.resize(itsPtrColumn.nelements() + 32);
@@ -278,7 +282,8 @@ DataManagerColumn* SSMBase::makeDirArrColumn(const String&, int aDataType, const
   return aColumn;
 }
 
-DataManagerColumn* SSMBase::makeIndArrColumn(const String&, int aDataType, const String&) {
+DataManagerColumn* SSMBase::makeIndArrColumn(const std::string&, int aDataType,
+                                             const std::string&) {
   // # Extend itsPtrColumn block if needed.
   if (ncolumn() >= itsPtrColumn.nelements()) {
     itsPtrColumn.resize(itsPtrColumn.nelements() + 32);
@@ -293,7 +298,7 @@ DataManagerColumn* SSMBase::makeIndArrColumn(const String&, int aDataType, const
   return aColumn;
 }
 
-DataManager* SSMBase::makeObject(const String& group, const Record& spec) {
+DataManager* SSMBase::makeObject(const std::string& group, const Record& spec) {
   // This function is called when reading a table back.
   // Construct it with the default bucket size and cache size.
   return new SSMBase(group, spec);
@@ -812,7 +817,7 @@ char* SSMBase::initCallBack(void* anOwner) {
 }
 
 char* SSMBase::find(rownr_t aRowNr, unsigned int aColNr, rownr_t& aStartRow, rownr_t& anEndRow,
-                    const String& colName) {
+                    const std::string& colName) {
   // Make sure that cache is available and filled.
   getCache();
   SSMIndex* anIndexPtr = itsPtrIndex[itsColIndexMap[aColNr]];

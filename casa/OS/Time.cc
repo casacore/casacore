@@ -28,6 +28,7 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/BasicSL/Constants.h>
 #include <casacore/casa/OS/HostInfo.h>
+#include <string>
 
 #if defined(AIPS_SOLARIS) || defined(_AIX) || defined(AIPS_IRIX)
 #include <sys/time.h>
@@ -154,7 +155,7 @@ bool Time::operator<(const Time &other) const {
   return false;
 }
 
-String Time::toString(const bool iso) const {
+std::string Time::toString(const bool iso) const {
   // if iso is true, then use ISO 8601 format
   // otherwise,
   // Produce the string of the form
@@ -623,7 +624,7 @@ double Time::timeZoneDays() {
   return (double)timeZoneSeconds() / C::day;  // Turn seconds into days.
 }
 
-String Time::timeZoneName() {
+std::string Time::timeZoneName() {
   // Returns a string, e.g. "EST" or "MDT", describing the current local
   // time zone.
   return isDST() ? tzname[1] : tzname[0];

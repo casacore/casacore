@@ -31,7 +31,6 @@
 #include <casacore/ms/MeasurementSets/MSDataDescription.h>
 #include <casacore/ms/MeasurementSets/MSDataDescColumns.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 

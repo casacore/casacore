@@ -28,11 +28,12 @@
 
 #include <casacore/casa/aips.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # forward decl
 class IPosition;
-class String;
 
 // <summary>
 // An helper class for deciding on tile shapes in MeasurementSets
@@ -116,7 +117,8 @@ class MSTileLayout {
 
   // same as above, but pick standard nIfr (number of interferometers)
   // for named array and default nInt.
-  static IPosition tileShape(const IPosition& dataShape, int observationType, const String& array);
+  static IPosition tileShape(const IPosition& dataShape, int observationType,
+                             const std::string& array);
 };
 
 }  // namespace casacore

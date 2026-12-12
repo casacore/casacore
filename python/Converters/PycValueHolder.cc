@@ -24,11 +24,14 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/python/Converters/PycValueHolder.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/python/Converters/PycBasicData.h>
 #include <casacore/python/Converters/PycRecord.h>
 #include <casacore/python/Converters/PycArray.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <boost/python/object.hpp>
+
+#include <string>
 
 #if PY_MAJOR_VERSION >= 3
 #define IS_PY3K
@@ -60,7 +63,7 @@ boost::python::object casa_value_to_python::makeobject(ValueHolder const& vh) {
     case TpDComplex:
       return boost::python::object(vh.asDComplex());
     case TpString:
-      return boost::python::object((std::string const&)(vh.asString()));
+      return boost::python::object(vh.asString());
     case TpArrayBool:
       return casa_array_to_python<bool>::makeobject(vh.asArrayBool());
     case TpArrayUChar:
@@ -82,7 +85,7 @@ boost::python::object casa_value_to_python::makeobject(ValueHolder const& vh) {
     case TpArrayDComplex:
       return casa_array_to_python<DComplex>::makeobject(vh.asArrayDComplex());
     case TpArrayString:
-      return casa_array_to_python<String>::makeobject(vh.asArrayString());
+      return casa_array_to_python<std::string>::makeobject(vh.asArrayString());
     case TpRecord:
       return casa_record_to_python::makeobject(vh.asRecord());
     default:
@@ -151,7 +154,7 @@ ValueHolder casa_value_from_python::makeValueHolder(PyObject* obj_ptr) {
 #else
   } else if (PyString_Check(obj_ptr) || PyUnicode_Check(obj_ptr)) {
 #endif
-    return ValueHolder(String(extract<String>(obj_ptr)()));
+    return ValueHolder(extract<std::string>(obj_ptr)());
   } else if (PyDict_Check(obj_ptr)) {
     dict d = extract<dict>(obj_ptr)();
     if (d.has_key("shape") && d.has_key("array")) {
@@ -196,7 +199,7 @@ ValueHolder casa_value_from_python::toVector(PyObject* obj_ptr) {
               obj_ptr));
     case TpString:
       return ValueHolder(
-          from_python_sequence<Vector<String>, casa_variable_capacity_policy>::make_container(
+          from_python_sequence<Vector<std::string>, casa_variable_capacity_policy>::make_container(
               obj_ptr));
     case TpOther:
       // empty sequence is set as empty 1-dim array

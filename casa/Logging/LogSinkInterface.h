@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Logging/LogFilterInterface.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -118,10 +120,10 @@ class LogSinkInterface {
   // Get given part of the i-th message from the sink.
   // <group>
   virtual double getTime(unsigned int i) const;
-  virtual String getPriority(unsigned int i) const;
-  virtual String getMessage(unsigned int i) const;
-  virtual String getLocation(unsigned int i) const;
-  virtual String getObjectID(unsigned int i) const;
+  virtual std::string getPriority(unsigned int i) const;
+  virtual std::string getMessage(unsigned int i) const;
+  virtual std::string getLocation(unsigned int i) const;
+  virtual std::string getObjectID(unsigned int i) const;
   // </group>
 
   // This function must be over-ridden in derived classes. If the filter
@@ -134,26 +136,26 @@ class LogSinkInterface {
 
   // Write a message (usually from another logsink) into the local one.
   // The default implementation does nothing.
-  virtual void writeLocally(double time, const String &message, const String &priority,
-                            const String &location, const String &objectID);
+  virtual void writeLocally(double time, const std::string &message, const std::string &priority,
+                            const std::string &location, const std::string &objectID);
 
   // Clear the local sink (i.e. remove all messages from it).
   // The default implementation does nothing.
   virtual void clearLocally();
 
   // Returns the id for this class...
-  static String localId();
+  static std::string localId();
   // Returns the id of the LogSink in use...
-  virtual String id() const = 0;
+  virtual std::string id() const = 0;
   // Write to cerr too
   virtual void cerrToo(bool cerr2);
-  void setTaskName(const String &theTask) { taskName = theTask; }
+  void setTaskName(const std::string &theTask) { taskName = theTask; }
 
  private:
   LogFilterInterface *filter_p;
 
  protected:
-  String taskName;
+  std::string taskName;
 };
 
 }  // namespace casacore

@@ -28,6 +28,8 @@
 #include <casacore/tables/TaQL/ExprNodeSet.h>
 #include <casacore/tables/TaQL/ExprGroup.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprUDFNode::TableExprUDFNode(const std::shared_ptr<UDFBase>& udf,
@@ -68,7 +70,7 @@ bool TableExprUDFNode::getBool(const TableExprId& id) { return itsUDF->getBool(i
 int64_t TableExprUDFNode::getInt(const TableExprId& id) { return itsUDF->getInt(id); }
 double TableExprUDFNode::getDouble(const TableExprId& id) { return itsUDF->getDouble(id); }
 DComplex TableExprUDFNode::getDComplex(const TableExprId& id) { return itsUDF->getDComplex(id); }
-String TableExprUDFNode::getString(const TableExprId& id) { return itsUDF->getString(id); }
+std::string TableExprUDFNode::getString(const TableExprId& id) { return itsUDF->getString(id); }
 TaqlRegex TableExprUDFNode::getRegex(const TableExprId& id) { return itsUDF->getRegex(id); }
 MVTime TableExprUDFNode::getDate(const TableExprId& id) { return itsUDF->getDate(id); }
 

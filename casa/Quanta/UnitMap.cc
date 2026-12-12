@@ -30,6 +30,8 @@
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Initialize statics.
@@ -39,9 +41,9 @@ UnitMap::UnitMap() {}
 
 UnitMap::~UnitMap() {}
 
-bool UnitMap::getCache(const String& s, UnitVal& val) {
-  map<String, UnitVal>& mapCache = getMapCache();
-  map<String, UnitVal>::iterator pos = mapCache.find(s);
+bool UnitMap::getCache(const std::string& s, UnitVal& val) {
+  map<std::string, UnitVal>& mapCache = getMapCache();
+  map<std::string, UnitVal>::iterator pos = mapCache.find(s);
   if (pos == mapCache.end()) {
     val = UnitVal();
     return false;
@@ -50,11 +52,11 @@ bool UnitMap::getCache(const String& s, UnitVal& val) {
   return true;
 }
 
-bool UnitMap::getPref(const String& s, UnitName& name, UMaps* maps) {
+bool UnitMap::getPref(const std::string& s, UnitName& name, UMaps* maps) {
   // maps can be passed in to avoid recursive getUnit calls during static initialization.
   UMaps& mapsref = (maps ? *maps : getMaps());
-  map<String, UnitName>& mapPref = mapsref.mapPref;
-  map<String, UnitName>::iterator pos = mapPref.find(s);
+  map<std::string, UnitName>& mapPref = mapsref.mapPref;
+  map<std::string, UnitName>::iterator pos = mapPref.find(s);
   if (pos == mapPref.end()) {
     name = UnitName();
     return false;
@@ -63,13 +65,13 @@ bool UnitMap::getPref(const String& s, UnitName& name, UMaps* maps) {
   return true;
 }
 
-bool UnitMap::getUnit(const String& s, UnitName& name, UMaps* maps) {
+bool UnitMap::getUnit(const std::string& s, UnitName& name, UMaps* maps) {
   // maps can be passed in to avoid recursive getUnit calls during static initialization.
   UMaps& mapsref = (maps ? *maps : getMaps());
-  map<String, UnitName>& mapUser = mapsref.mapUser;
-  map<String, UnitName>& mapCust = mapsref.mapCust;
-  map<String, UnitName>& mapSI = mapsref.mapSI;
-  map<String, UnitName>::iterator pos;
+  map<std::string, UnitName>& mapUser = mapsref.mapUser;
+  map<std::string, UnitName>& mapCust = mapsref.mapCust;
+  map<std::string, UnitName>& mapSI = mapsref.mapSI;
+  map<std::string, UnitName>::iterator pos;
   if ((pos = mapUser.find(s)) != mapUser.end() || (pos = mapCust.find(s)) != mapCust.end() ||
       (pos = mapSI.find(s)) != mapSI.end()) {
   } else {
@@ -80,38 +82,38 @@ bool UnitMap::getUnit(const String& s, UnitName& name, UMaps* maps) {
   return true;
 }
 
-void UnitMap::putCache(const String& s, const UnitVal& val) {
-  map<String, UnitVal>& mapCache = getMapCache();
+void UnitMap::putCache(const std::string& s, const UnitVal& val) {
+  map<std::string, UnitVal>& mapCache = getMapCache();
   if (!s.empty()) {
-    mapCache.insert(map<String, UnitVal>::value_type(s, val));
+    mapCache.insert(map<std::string, UnitVal>::value_type(s, val));
   }
 }
 
-void UnitMap::putUser(const String& s, const UnitVal& val) {
-  const String empty("");
+void UnitMap::putUser(const std::string& s, const UnitVal& val) {
+  const std::string empty("");
   UnitMap::putUser(s, val, empty);
 }
 
-void UnitMap::putUser(const String& s, const UnitVal& val, const String& name) {
+void UnitMap::putUser(const std::string& s, const UnitVal& val, const std::string& name) {
   UnitName loc(s, val, name);
   UnitMap::putUser(loc);
 }
 
 void UnitMap::putUser(const UnitName& name) {
-  map<String, UnitName>& mapUser = getMaps().mapUser;
-  map<String, UnitName>& mapCust = getMaps().mapCust;
-  map<String, UnitName>& mapSI = getMaps().mapSI;
-  map<String, UnitName>::iterator pos;
+  map<std::string, UnitName>& mapUser = getMaps().mapUser;
+  map<std::string, UnitName>& mapCust = getMaps().mapCust;
+  map<std::string, UnitName>& mapSI = getMaps().mapSI;
+  map<std::string, UnitName>::iterator pos;
   if ((pos = mapUser.find(name.getName())) != mapUser.end() ||
       (pos = mapCust.find(name.getName())) != mapCust.end() ||
       (pos = mapSI.find(name.getName())) != mapSI.end())
     clearCache();
-  mapUser.insert(map<String, UnitName>::value_type(name.getName(), name));
+  mapUser.insert(map<std::string, UnitName>::value_type(name.getName(), name));
 }
 
-void UnitMap::removeUser(const String& s) {
-  map<String, UnitName>& mapUser = getMaps().mapUser;
-  map<String, UnitName>::iterator pos = mapUser.find(s);
+void UnitMap::removeUser(const std::string& s) {
+  map<std::string, UnitName>& mapUser = getMaps().mapUser;
+  map<std::string, UnitName>::iterator pos = mapUser.find(s);
   if (pos != mapUser.end()) {
     mapUser.erase(pos);
     clearCache();
@@ -120,10 +122,10 @@ void UnitMap::removeUser(const String& s) {
 
 void UnitMap::removeUser(const UnitName& name) { UnitMap::removeUser(name.getName()); }
 
-const String& UnitMap::getStringFITS(unsigned int which) {
-  static const String FITSstring[N_FITS] = {"beam", "d",  "deg", "deg", "Hz", "Jy",    "K",
-                                            "K",    "km", "m",   "m",   "Pa", "pixel", "s",
-                                            "s",    "s",  "V",   "a",   "a"};
+const std::string& UnitMap::getStringFITS(unsigned int which) {
+  static const std::string FITSstring[N_FITS] = {"beam", "d",  "deg", "deg", "Hz", "Jy",    "K",
+                                                 "K",    "km", "m",   "m",   "Pa", "pixel", "s",
+                                                 "s",    "s",  "V",   "a",   "a"};
   return FITSstring[which];
 }
 
@@ -189,12 +191,12 @@ void UnitMap::clearFITS() {
 Unit UnitMap::fromFITS(const Unit& un) {
   static const Regex sepa("[^a-zA-Z]");
   MUString mus(un.getName());
-  String y;
-  String z;
+  std::string y;
+  std::string z;
   const UnitName* nam;
   while (!mus.eos()) {
     if (mus.testChar(sepa))
-      y += String(1, mus.getChar());
+      y += mus.getChar();
     else {
       z = mus.getAlpha();
       for (unsigned int i = 0; i < N_FITS; i++) {
@@ -213,12 +215,12 @@ Unit UnitMap::fromFITS(const Unit& un) {
 Unit UnitMap::toFITS(const Unit& un) {
   static const Regex sepa("[^a-zA-Z]");
   MUString mus(un.getName());
-  String y;
-  String z;
+  std::string y;
+  std::string z;
   const UnitName* nam;
   while (!mus.eos()) {
     if (mus.testChar(sepa))
-      y += String(1, mus.getChar());
+      y += mus.getChar();
     else {
       z = mus.getAlpha();
       for (int i = N_FITS - 1; i >= 0; i--) {
@@ -239,8 +241,8 @@ void UnitMap::clearCache() { getMapCache().clear(); }
 void UnitMap::listPref() { listPref(cout); }
 
 void UnitMap::listPref(ostream& os) {
-  map<String, UnitName>& mapPref = getMaps().mapPref;
-  for (map<String, UnitName>::iterator i = mapPref.begin(); i != mapPref.end(); ++i) {
+  map<std::string, UnitName>& mapPref = getMaps().mapPref;
+  for (map<std::string, UnitName>::iterator i = mapPref.begin(); i != mapPref.end(); ++i) {
     os << "    " << i->second << endl;
   }
 }
@@ -248,8 +250,8 @@ void UnitMap::listPref(ostream& os) {
 void UnitMap::listDef() { listDef(cout); }
 
 void UnitMap::listDef(ostream& os) {
-  map<String, UnitName>& mapDef = getMaps().mapDef;
-  for (map<String, UnitName>::iterator i = mapDef.begin(); i != mapDef.end(); ++i) {
+  map<std::string, UnitName>& mapDef = getMaps().mapDef;
+  for (map<std::string, UnitName>::iterator i = mapDef.begin(); i != mapDef.end(); ++i) {
     os << "    " << i->second << endl;
   }
 }
@@ -257,8 +259,8 @@ void UnitMap::listDef(ostream& os) {
 void UnitMap::listSI() { listSI(cout); }
 
 void UnitMap::listSI(ostream& os) {
-  map<String, UnitName>& mapSI = getMaps().mapSI;
-  for (map<String, UnitName>::iterator i = mapSI.begin(); i != mapSI.end(); ++i) {
+  map<std::string, UnitName>& mapSI = getMaps().mapSI;
+  for (map<std::string, UnitName>::iterator i = mapSI.begin(); i != mapSI.end(); ++i) {
     os << "    " << i->second << endl;
   }
 }
@@ -266,8 +268,8 @@ void UnitMap::listSI(ostream& os) {
 void UnitMap::listCust() { listCust(cout); }
 
 void UnitMap::listCust(ostream& os) {
-  map<String, UnitName>& mapCust = getMaps().mapCust;
-  for (map<String, UnitName>::iterator i = mapCust.begin(); i != mapCust.end(); ++i) {
+  map<std::string, UnitName>& mapCust = getMaps().mapCust;
+  for (map<std::string, UnitName>::iterator i = mapCust.begin(); i != mapCust.end(); ++i) {
     os << "    " << i->second << endl;
   }
 }
@@ -275,8 +277,8 @@ void UnitMap::listCust(ostream& os) {
 void UnitMap::listUser() { listUser(cout); }
 
 void UnitMap::listUser(ostream& os) {
-  map<String, UnitName>& mapUser = getMaps().mapUser;
-  for (map<String, UnitName>::iterator i = mapUser.begin(); i != mapUser.end(); ++i) {
+  map<std::string, UnitName>& mapUser = getMaps().mapUser;
+  for (map<std::string, UnitName>::iterator i = mapUser.begin(); i != mapUser.end(); ++i) {
     os << "    " << i->second << endl;
   }
 }
@@ -300,23 +302,23 @@ void UnitMap::list(ostream& os) {
 void UnitMap::listCache() { listCache(cout); }
 
 void UnitMap::listCache(ostream& os) {
-  map<String, UnitVal>& mapCache = getMapCache();
+  map<std::string, UnitVal>& mapCache = getMapCache();
   os << "Cached unit table (" << mapCache.size() << "):" << endl;
-  for (map<String, UnitVal>::iterator i = mapCache.begin(); i != mapCache.end(); ++i) {
+  for (map<std::string, UnitVal>::iterator i = mapCache.begin(); i != mapCache.end(); ++i) {
     os << "    " << UnitName(i->first, i->second) << endl;
   }
 }
 
-const map<String, UnitName>& UnitMap::givePref() { return getMaps().mapPref; }
+const map<std::string, UnitName>& UnitMap::givePref() { return getMaps().mapPref; }
 
-const map<String, UnitName>& UnitMap::giveDef() { return getMaps().mapDef; }
-const map<String, UnitName>& UnitMap::giveSI() { return getMaps().mapSI; }
+const map<std::string, UnitName>& UnitMap::giveDef() { return getMaps().mapDef; }
+const map<std::string, UnitName>& UnitMap::giveSI() { return getMaps().mapSI; }
 
-const map<String, UnitName>& UnitMap::giveCust() { return getMaps().mapCust; }
+const map<std::string, UnitName>& UnitMap::giveCust() { return getMaps().mapCust; }
 
-const map<String, UnitName>& UnitMap::giveUser() { return getMaps().mapUser; }
+const map<std::string, UnitName>& UnitMap::giveUser() { return getMaps().mapUser; }
 
-const map<String, UnitVal>& UnitMap::giveCache() { return getMapCache(); }
+const map<std::string, UnitVal>& UnitMap::giveCache() { return getMapCache(); }
 
 UMaps& UnitMap::getMaps() {
   // Note that C++11 guarantees that the static is initialized only once,
@@ -326,10 +328,10 @@ UMaps& UnitMap::getMaps() {
   return maps;
 }
 
-map<String, UnitVal>& UnitMap::getMapCache() {
+map<std::string, UnitVal>& UnitMap::getMapCache() {
   // Note that C++11 guarantees that the static is initialized only once,
   // even in a multi-threaded program.
-  static map<String, UnitVal> mapCache;
+  static map<std::string, UnitVal> mapCache;
   return mapCache;
 }
 

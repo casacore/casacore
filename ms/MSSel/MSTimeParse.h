@@ -35,6 +35,8 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Arrays/Matrix.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -157,7 +159,7 @@ class MSTimeParse : public MSParse {
   int defaultYear, defaultMonth, defaultDay, defaultHour, defaultMinute, defaultSeconds,
       defaultFractionalSec;
   double defaultExposure;
-  const String colName;
+  const std::string colName;
   bool honourRowFlags_p;
   static Matrix<double> timeList;
   void accumulateTimeList(const double t0, const double t1, const double dT = -1);

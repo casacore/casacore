@@ -31,7 +31,8 @@
 #include <casacore/ms/MeasurementSets/MSAntenna.h>
 #include <casacore/ms/MeasurementSets/MSAntennaColumns.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -85,18 +86,18 @@ class MSAntennaIndex {
   virtual ~MSAntennaIndex() {}
 
   // Look up ANTENNA_ID's for a given a regular expression or pattern
-  Vector<int> matchAntennaRegexOrPattern(const String& pattern, const bool regex = false);
+  Vector<int> matchAntennaRegexOrPattern(const std::string& pattern, const bool regex = false);
   // Look up ANTENNA_ID's for a given antenna name, or set of antenna names
-  Vector<int> matchAntennaName(const String& name);
-  Vector<int> matchAntennaName(const Vector<String>& names);
+  Vector<int> matchAntennaName(const std::string& name);
+  Vector<int> matchAntennaName(const Vector<std::string>& names);
 
   // Look up ANTENNA_ID's for a given antenna station
-  Vector<int> matchStationRegexOrPattern(const String& pattern, const bool regex = false);
-  Vector<int> matchStationName(const String& station);
-  Vector<int> matchStationName(const Vector<String>& station);
+  Vector<int> matchStationRegexOrPattern(const std::string& pattern, const bool regex = false);
+  Vector<int> matchStationName(const std::string& station);
+  Vector<int> matchStationName(const Vector<std::string>& station);
 
   // Look up ANTENNA_ID's for a given antenna and station name pair
-  Vector<int> matchAntennaNameAndStation(const String& name, const String& station);
+  Vector<int> matchAntennaNameAndStation(const std::string& name, const std::string& station);
 
   Vector<int> matchId(const Vector<int>& sourceId);
 

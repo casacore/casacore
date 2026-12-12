@@ -33,6 +33,7 @@
 #include <casacore/casa/Utilities/Sort.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <limits>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -162,7 +163,7 @@ DComplex TableExprGroupFuncBase::getDComplex(const vector<TableExprId>&) {
 MVTime TableExprGroupFuncBase::getDate(const vector<TableExprId>&) {
   throw TableInvExpr("TableExprGroupFuncBase::getDate not implemented");
 }
-String TableExprGroupFuncBase::getString(const vector<TableExprId>&) {
+std::string TableExprGroupFuncBase::getString(const vector<TableExprId>&) {
   throw TableInvExpr("TableExprGroupFuncBase::getString not implemented");
 }
 MArray<bool> TableExprGroupFuncBase::getArrayBool(const vector<TableExprId>&) {
@@ -180,7 +181,7 @@ MArray<DComplex> TableExprGroupFuncBase::getArrayDComplex(const vector<TableExpr
 MArray<MVTime> TableExprGroupFuncBase::getArrayDate(const vector<TableExprId>&) {
   throw TableInvExpr("TableExprGroupFuncBase::getArrayDate not implemented");
 }
-MArray<String> TableExprGroupFuncBase::getArrayString(const vector<TableExprId>&) {
+MArray<std::string> TableExprGroupFuncBase::getArrayString(const vector<TableExprId>&) {
   throw TableInvExpr("TableExprGroupFuncBase::getArrayString not implemented");
 }
 
@@ -214,7 +215,7 @@ DComplex TableExprGroupFirst::getDComplex(const vector<TableExprId>&) {
 MVTime TableExprGroupFirst::getDate(const vector<TableExprId>&) {
   return itsOperand->getDate(itsId);
 }
-String TableExprGroupFirst::getString(const vector<TableExprId>&) {
+std::string TableExprGroupFirst::getString(const vector<TableExprId>&) {
   return itsOperand->getString(itsId);
 }
 MArray<bool> TableExprGroupFirst::getArrayBool(const vector<TableExprId>&) {
@@ -232,7 +233,7 @@ MArray<DComplex> TableExprGroupFirst::getArrayDComplex(const vector<TableExprId>
 MArray<MVTime> TableExprGroupFirst::getArrayDate(const vector<TableExprId>&) {
   return itsOperand->getArrayDate(itsId);
 }
-MArray<String> TableExprGroupFirst::getArrayString(const vector<TableExprId>&) {
+MArray<std::string> TableExprGroupFirst::getArrayString(const vector<TableExprId>&) {
   return itsOperand->getArrayString(itsId);
 }
 
@@ -283,8 +284,8 @@ MArray<DComplex> TableExprGroupAggr::getArrayDComplex(const vector<TableExprId>&
 MArray<MVTime> TableExprGroupAggr::getArrayDate(const vector<TableExprId>& ids) {
   return getArray<MVTime>(ids);
 }
-MArray<String> TableExprGroupAggr::getArrayString(const vector<TableExprId>& ids) {
-  return getArray<String>(ids);
+MArray<std::string> TableExprGroupAggr::getArrayString(const vector<TableExprId>& ids) {
+  return getArray<std::string>(ids);
 }
 
 TableExprGroupFuncBool::~TableExprGroupFuncBool() {}
@@ -301,13 +302,13 @@ TableExprGroupFuncDComplex::~TableExprGroupFuncDComplex() {}
 DComplex TableExprGroupFuncDComplex::getDComplex(const vector<TableExprId>&) { return itsValue; }
 
 TableExprGroupFuncString::~TableExprGroupFuncString() {}
-String TableExprGroupFuncString::getString(const vector<TableExprId>&) { return itsValue; }
+std::string TableExprGroupFuncString::getString(const vector<TableExprId>&) { return itsValue; }
 
 TableExprGroupFuncArrayBool::~TableExprGroupFuncArrayBool() {}
 MArray<bool> TableExprGroupFuncArrayBool::getArrayBool(const vector<TableExprId>&) {
   return MArray<bool>(itsValue);
 }
-bool TableExprGroupFuncArrayBool::checkShape(const MArrayBase& arr, const String& func) {
+bool TableExprGroupFuncArrayBool::checkShape(const MArrayBase& arr, const std::string& func) {
   if (itsValue.empty()) {
     itsValue.resize(arr.shape(), arr.hasMask());
     return true;  // first time itsValue is used
@@ -323,7 +324,7 @@ TableExprGroupFuncArrayInt::~TableExprGroupFuncArrayInt() {}
 MArray<int64_t> TableExprGroupFuncArrayInt::getArrayInt(const vector<TableExprId>&) {
   return MArray<int64_t>(itsValue);
 }
-bool TableExprGroupFuncArrayInt::checkShape(const MArrayBase& arr, const String& func) {
+bool TableExprGroupFuncArrayInt::checkShape(const MArrayBase& arr, const std::string& func) {
   if (itsValue.empty()) {
     itsValue.resize(arr.shape(), arr.hasMask());
     return true;  // first time itsValue is used
@@ -339,7 +340,7 @@ TableExprGroupFuncArrayDouble::~TableExprGroupFuncArrayDouble() {}
 MArray<double> TableExprGroupFuncArrayDouble::getArrayDouble(const vector<TableExprId>&) {
   return MArray<double>(itsValue);
 }
-bool TableExprGroupFuncArrayDouble::checkShape(const MArrayBase& arr, const String& func) {
+bool TableExprGroupFuncArrayDouble::checkShape(const MArrayBase& arr, const std::string& func) {
   if (itsValue.empty()) {
     itsValue.resize(arr.shape(), arr.hasMask());
     return true;  // first time itsValue is used
@@ -355,7 +356,7 @@ TableExprGroupFuncArrayDComplex::~TableExprGroupFuncArrayDComplex() {}
 MArray<DComplex> TableExprGroupFuncArrayDComplex::getArrayDComplex(const vector<TableExprId>&) {
   return MArray<DComplex>(itsValue);
 }
-bool TableExprGroupFuncArrayDComplex::checkShape(const MArrayBase& arr, const String& func) {
+bool TableExprGroupFuncArrayDComplex::checkShape(const MArrayBase& arr, const std::string& func) {
   if (itsValue.empty()) {
     itsValue.resize(arr.shape(), arr.hasMask());
     return true;  // first time itsValue is used
@@ -371,7 +372,7 @@ TableExprGroupFuncArrayDate::~TableExprGroupFuncArrayDate() {}
 MArray<MVTime> TableExprGroupFuncArrayDate::getArrayDate(const vector<TableExprId>&) {
   return MArray<MVTime>(itsValue);
 }
-bool TableExprGroupFuncArrayDate::checkShape(const MArrayBase& arr, const String& func) {
+bool TableExprGroupFuncArrayDate::checkShape(const MArrayBase& arr, const std::string& func) {
   if (itsValue.empty()) {
     itsValue.resize(arr.shape(), arr.hasMask());
     return true;  // first time itsValue is used
@@ -384,10 +385,10 @@ bool TableExprGroupFuncArrayDate::checkShape(const MArrayBase& arr, const String
 }
 
 TableExprGroupFuncArrayString::~TableExprGroupFuncArrayString() {}
-MArray<String> TableExprGroupFuncArrayString::getArrayString(const vector<TableExprId>&) {
-  return MArray<String>(itsValue);
+MArray<std::string> TableExprGroupFuncArrayString::getArrayString(const vector<TableExprId>&) {
+  return MArray<std::string>(itsValue);
 }
-bool TableExprGroupFuncArrayString::checkShape(const MArrayBase& arr, const String& func) {
+bool TableExprGroupFuncArrayString::checkShape(const MArrayBase& arr, const std::string& func) {
   if (itsValue.empty()) {
     itsValue.resize(arr.shape(), arr.hasMask());
     return true;  // first time itsValue is used

@@ -29,10 +29,11 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/iostream.h>
 #include <unistd.h>
+#include <string>
 
 using namespace casacore;
 
-void check(const String& fileName, int bufSize, const char* buf) {
+void check(const std::string& fileName, int bufSize, const char* buf) {
   MMapIO fio((RegularFile(fileName)));
   fio.seek(0);
   char* buf1 = new char[bufSize];

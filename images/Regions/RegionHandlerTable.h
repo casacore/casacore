@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/images/Regions/RegionHandler.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -110,11 +112,11 @@ class RegionHandlerTable : public RegionHandler {
   // If the table is writable, the setting is persistent by writing
   // the name as a keyword.
   // If the given maskName is the empty string, the default mask is unset.
-  virtual void setDefaultMask(const String& maskName);
+  virtual void setDefaultMask(const std::string& maskName);
 
   // Get the name of the default mask.
   // An empty string is returned if no default mask.
-  virtual String getDefaultMask() const;
+  virtual std::string getDefaultMask() const;
 
   // Define a region belonging to the table.
   // The group type determines if it stored as a region or mask.
@@ -122,17 +124,18 @@ class RegionHandlerTable : public RegionHandler {
   // already exists in the "regions" or "masks" keyword.
   // Otherwise the region will be removed first.
   // <br>A false status is returned if the table is not writable
-  virtual bool defineRegion(const String& name, const ImageRegion& region, RegionHandler::GroupType,
-                            bool overwrite = false);
+  virtual bool defineRegion(const std::string& name, const ImageRegion& region,
+                            RegionHandler::GroupType, bool overwrite = false);
 
   // Does the table have a region with the given name?
-  virtual bool hasRegion(const String& name, RegionHandler::GroupType = RegionHandler::Any) const;
+  virtual bool hasRegion(const std::string& name,
+                         RegionHandler::GroupType = RegionHandler::Any) const;
 
   // Get a region belonging to the table.
   // A zero pointer is returned if the region does not exist.
   // The caller has to delete the <src>ImageRegion</src> object created.
   // <br>No exception is thrown if the region does not exist.
-  virtual ImageRegion* getRegion(const String& name, RegionHandler::GroupType = Any,
+  virtual ImageRegion* getRegion(const std::string& name, RegionHandler::GroupType = Any,
                                  bool throwIfUnknown = true) const;
 
   // Rename a region.
@@ -140,21 +143,21 @@ class RegionHandlerTable : public RegionHandler {
   // an exception is thrown (depending on <src>overwrite</src>).
   // The region name is looked up in the given group(s).
   // <br>An exception is thrown if the old region name does not exist.
-  virtual bool renameRegion(const String& newName, const String& oldName,
+  virtual bool renameRegion(const std::string& newName, const std::string& oldName,
                             RegionHandler::GroupType = Any, bool overwrite = false);
 
   // Remove a region belonging to the table.
   // <br>Optionally an exception is thrown if the region does not exist.
   // <br>A false status is returned if the table is not writable
-  virtual bool removeRegion(const String& name, RegionHandler::GroupType = Any,
+  virtual bool removeRegion(const std::string& name, RegionHandler::GroupType = Any,
                             bool throwIfUnknown = true);
 
   // Get the names of all regions/masks.
-  virtual Vector<String> regionNames(RegionHandler::GroupType = Any) const;
+  virtual Vector<std::string> regionNames(RegionHandler::GroupType = Any) const;
 
   // Make a mask (an LCPagedMask) for a stored lattice (a PagedImage).
   // It creates it with the shape and tile shape of the lattice.
-  virtual ImageRegion makeMask(const LatticeBase& lattice, const String& name);
+  virtual ImageRegion makeMask(const LatticeBase& lattice, const std::string& name);
 
  private:
   // Get the table object.
@@ -169,7 +172,7 @@ class RegionHandlerTable : public RegionHandler {
   // (i.e. the field number of the "regions" or "masks" field).
   // <0 is returned if the region does not exist.
   // <br>Optionally an exception is thrown if the region does not exist.
-  virtual int findRegionGroup(const String& regionName, RegionHandler::GroupType = Any,
+  virtual int findRegionGroup(const std::string& regionName, RegionHandler::GroupType = Any,
                               bool throwIfUnknown = true) const;
 
   GetCallback* itsCallback;

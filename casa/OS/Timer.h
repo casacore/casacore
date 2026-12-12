@@ -60,9 +60,6 @@ extern "C" int ftime(struct timeb *);
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-// Class declaration.
-class String;
-
 // <summary> measure the time it takes to execute parts of a program</summary>
 
 // <use visibility=export>
@@ -163,8 +160,8 @@ class Timer {
   // Show real, user, system time (in seconds) on cout or a user supplied
   // stream preceeded by the string parameter.
   // <group>
-  void show(const String &) const;
-  void show(ostream &os, const String &prefix) const;
+  void show(const std::string &) const;
+  void show(ostream &os, const std::string &prefix) const;
   // </group>
 
   //

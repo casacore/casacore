@@ -28,9 +28,10 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/ms/MSSel/MSFeedParse.h>  // routines used by bison actions
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -71,18 +72,18 @@ class TableExprNode;
 // Declare the bison parser (is implemented by bison command).
 // It returns a TaQL expression tree.
 TableExprNode msFeedGramParseCommand(MSFeedParse* thisParser, const TableExprNode& col1TEN,
-                                     const TableExprNode& col2TEN, const String& command,
+                                     const TableExprNode& col2TEN, const std::string& command,
                                      Vector<int>& selectedFeeds1, Vector<int>& selectedFeeds2,
                                      Matrix<int>& selectedFeedPairs);
 TableExprNode msFeedGramParseCommand(Table& subTable, TableExprNode& col1TEN,
-                                     TableExprNode& col2TEN, const String& command,
+                                     TableExprNode& col2TEN, const std::string& command,
                                      Vector<int>& selectedFeeds1, Vector<int>& selectedFeeds2,
                                      Matrix<int>& selectedFeedPairs);
-TableExprNode msFeedGramParseCommand(const MeasurementSet* ms, const String& command,
+TableExprNode msFeedGramParseCommand(const MeasurementSet* ms, const std::string& command,
                                      Vector<int>& selectedFeeds1, Vector<int>& selectedFeeds2,
                                      Matrix<int>& selectedFeedPairs);
 
-TableExprNode baseMSFeedGramParseCommand(MSFeedParse* parser, const String& command,
+TableExprNode baseMSFeedGramParseCommand(MSFeedParse* parser, const std::string& command,
                                          Vector<int>& selectedFeeds1, Vector<int>& selectedFeeds2,
                                          Matrix<int>& selectedFeedPairs);
 // The yyerror function for the parser.

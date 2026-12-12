@@ -40,12 +40,14 @@
 #include <casacore/casa/fstream.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // This is the function that does most of the work. It is pretty slow for
 // large maps, but no real problem.
 
-bool Aipsrc::matchKeyword(unsigned int &where, const String &keyword, unsigned int start) {
+bool Aipsrc::matchKeyword(unsigned int &where, const std::string &keyword, unsigned int start) {
   for (unsigned int i = start; i < keywordPattern.nelements(); i++) {
     if (std::regex_search(keyword, std::regex(keywordPattern[i]))) {
       where = i;
@@ -55,12 +57,12 @@ bool Aipsrc::matchKeyword(unsigned int &where, const String &keyword, unsigned i
   return false;
 }
 
-bool Aipsrc::find(String &value, const String &keyword, unsigned int start) {
+bool Aipsrc::find(std::string &value, const std::string &keyword, unsigned int start) {
   std::call_once(theirCallOnceFlag, parse);
   return findNoParse(value, keyword, start);
 }
 
-bool Aipsrc::findNoParse(String &value, const String &keyword, unsigned int start) {
+bool Aipsrc::findNoParse(std::string &value, const std::string &keyword, unsigned int start) {
   unsigned int keyInMap;
   if (matchKeyword(keyInMap, keyword, start)) {
     value = keywordValue[keyInMap];
@@ -69,22 +71,27 @@ bool Aipsrc::findNoParse(String &value, const String &keyword, unsigned int star
   return false;
 }
 
-bool Aipsrc::find(String &value, const String &keyword) { return find(value, keyword, 0); }
+bool Aipsrc::find(std::string &value, const std::string &keyword) {
+  return find(value, keyword, 0);
+}
 
-bool Aipsrc::findNoHome(String &value, const String &keyword) {
+bool Aipsrc::findNoHome(std::string &value, const std::string &keyword) {
   return find(value, keyword, fileEnd);
 }
 
-bool Aipsrc::find(String &value, const String &keyword, const String &default_value) {
+bool Aipsrc::find(std::string &value, const std::string &keyword,
+                  const std::string &default_value) {
   return (find(value, keyword) ? true : (value = default_value, false));
 }
 
-bool Aipsrc::findNoHome(String &value, const String &keyword, const String &default_value) {
+bool Aipsrc::findNoHome(std::string &value, const std::string &keyword,
+                        const std::string &default_value) {
   return (findNoHome(value, keyword) ? true : (value = default_value, false));
 }
 
-bool Aipsrc::find(unsigned int &value, const String &keyword, int Nname, const String tname[]) {
-  String res;
+bool Aipsrc::find(unsigned int &value, const std::string &keyword, int Nname,
+                  const std::string tname[]) {
+  std::string res;
   if (find(res, keyword)) {
     value = MUString::minimaxNC(res, Nname, tname);
     return ((int)value < Nname ? true : false);
@@ -92,8 +99,9 @@ bool Aipsrc::find(unsigned int &value, const String &keyword, int Nname, const S
   return false;
 }
 
-bool Aipsrc::find(unsigned int &value, const String &keyword, const Vector<String> &tname) {
-  String res;
+bool Aipsrc::find(unsigned int &value, const std::string &keyword,
+                  const Vector<std::string> &tname) {
+  std::string res;
   if (find(res, keyword)) {
     value = MUString::minimaxNC(res, tname);
     return (value < tname.nelements() ? true : false);
@@ -101,8 +109,8 @@ bool Aipsrc::find(unsigned int &value, const String &keyword, const Vector<Strin
   return false;
 }
 
-bool Aipsrc::find(unsigned int &value, const String &keyword, int Nname, const String tname[],
-                  const String &default_value) {
+bool Aipsrc::find(unsigned int &value, const std::string &keyword, int Nname,
+                  const std::string tname[], const std::string &default_value) {
   if (!find(value, keyword, Nname, tname)) {
     value = MUString::minimaxNC(default_value, Nname, tname);
     return false;
@@ -110,8 +118,8 @@ bool Aipsrc::find(unsigned int &value, const String &keyword, int Nname, const S
   return true;
 }
 
-bool Aipsrc::find(unsigned int &value, const String &keyword, const Vector<String> &tname,
-                  const String &default_value) {
+bool Aipsrc::find(unsigned int &value, const std::string &keyword, const Vector<std::string> &tname,
+                  const std::string &default_value) {
   if (!find(value, keyword, tname)) {
     value = MUString::minimaxNC(default_value, tname);
     return false;
@@ -119,10 +127,11 @@ bool Aipsrc::find(unsigned int &value, const String &keyword, const Vector<Strin
   return true;
 }
 
-bool Aipsrc::findDir(String &foundDir, const String &lastPart, const Vector<String> &prepends,
-                     const Vector<String> &appends, bool useStds) {
+bool Aipsrc::findDir(std::string &foundDir, const std::string &lastPart,
+                     const Vector<std::string> &prepends, const Vector<std::string> &appends,
+                     bool useStds) {
   // Setup a string that is either "/" + lastPart or blank.
-  String myLastPart("");
+  std::string myLastPart("");
   if (lastPart != "") {
     myLastPart += "/" + lastPart;
   }
@@ -173,12 +182,12 @@ void Aipsrc::reRead() {
 
 double Aipsrc::lastRead() { return lastParse; }
 
-const Block<String> &Aipsrc::values() {
+const Block<std::string> &Aipsrc::values() {
   std::call_once(theirCallOnceFlag, parse);
   return keywordValue;
 }
 
-const Block<String> &Aipsrc::patterns() {
+const Block<std::string> &Aipsrc::patterns() {
   std::call_once(theirCallOnceFlag, parse);
   return keywordPattern;
 }
@@ -187,11 +196,11 @@ void Aipsrc::fillAips() {
   uhome = EnvironmentVariable::get("HOME");
   if (uhome.empty()) {
     throw AipsError(
-        String("The HOME environment variable has not been set"
-               "\n\t(see system administrator)"));
+        std::string("The HOME environment variable has not been set"
+                    "\n\t(see system administrator)"));
   }
 
-  String aipsPath;
+  std::string aipsPath;
   if (extAipsPath.empty()) {
     aipsPath = EnvironmentVariable::get("CASAPATH");
     if (aipsPath.empty()) {
@@ -207,7 +216,7 @@ void Aipsrc::fillAips() {
   }
   int n = std::count(aipsPath.begin(), aipsPath.end(), ' ') +
           std::count(aipsPath.begin(), aipsPath.end(), '	') + 4;
-  String *newdir = new String[n];
+  std::string *newdir = new std::string[n];
   n = split(aipsPath, newdir, n, Regex("[ 	]"));
   // Cater for non-existing fields
   for (int i = n; i < 4; i++) {
@@ -220,38 +229,38 @@ void Aipsrc::fillAips() {
   delete[] newdir;
 }
 
-void Aipsrc::setAipsPath(const String &path) {
+void Aipsrc::setAipsPath(const std::string &path) {
   if (extAipsPath.empty()) {
     extAipsPath = path + " ";
   }
 }
 
-const String &Aipsrc::aipsRoot() {
+const std::string &Aipsrc::aipsRoot() {
   std::call_once(theirCallOnceFlag, parse);
   return root;
 }
 
-const String &Aipsrc::aipsArch() {
+const std::string &Aipsrc::aipsArch() {
   std::call_once(theirCallOnceFlag, parse);
   return arch;
 }
 
-const String &Aipsrc::aipsSite() {
+const std::string &Aipsrc::aipsSite() {
   std::call_once(theirCallOnceFlag, parse);
   return site;
 }
 
-const String &Aipsrc::aipsHost() {
+const std::string &Aipsrc::aipsHost() {
   std::call_once(theirCallOnceFlag, parse);
   return host;
 }
 
-const String &Aipsrc::aipsHome() {
+const std::string &Aipsrc::aipsHome() {
   std::call_once(theirCallOnceFlag, parse);
   return home;
 }
 
-unsigned int Aipsrc::registerRC(const String &keyword, std::vector<String> &nlst) {
+unsigned int Aipsrc::registerRC(const std::string &keyword, std::vector<std::string> &nlst) {
   for (unsigned int n = 0; n < nlst.size(); n++) {
     if (nlst[n] == keyword) return n + 1;
   }
@@ -259,30 +268,30 @@ unsigned int Aipsrc::registerRC(const String &keyword, std::vector<String> &nlst
   return nlst.size();
 }
 
-unsigned int Aipsrc::registerRC(const String &keyword, const String &default_value) {
+unsigned int Aipsrc::registerRC(const std::string &keyword, const std::string &default_value) {
   const unsigned int n = Aipsrc::registerRC(keyword, string_names_);
   if (n > string_values_.size()) string_values_.resize(n);
   find(string_values_[n - 1], keyword, default_value);
   return n;
 }
 
-unsigned int Aipsrc::registerRC(const String &keyword, int Nname, const String tname[],
-                                const String &default_value) {
+unsigned int Aipsrc::registerRC(const std::string &keyword, int Nname, const std::string tname[],
+                                const std::string &default_value) {
   const unsigned int n = Aipsrc::registerRC(keyword, coded_names_);
   if (n > coded_values_.size()) coded_values_.resize(n);
   find(coded_values_[n - 1], keyword, Nname, tname, default_value);
   return n;
 }
 
-unsigned int Aipsrc::registerRC(const String &keyword, const Vector<String> &tname,
-                                const String &default_value) {
+unsigned int Aipsrc::registerRC(const std::string &keyword, const Vector<std::string> &tname,
+                                const std::string &default_value) {
   const unsigned int n = Aipsrc::registerRC(keyword, coded_names_);
   if (n > coded_values_.size()) coded_values_.resize(n);
   find(coded_values_[n - 1], keyword, tname, default_value);
   return n;
 }
 
-const String &Aipsrc::get(unsigned int keyword) {
+const std::string &Aipsrc::get(unsigned int keyword) {
   AlwaysAssert(keyword > 0 && keyword <= string_values_.size(), AipsError);
   return string_values_[keyword - 1];
 }
@@ -293,18 +302,19 @@ const unsigned int &Aipsrc::get(unsigned int &code, unsigned int keyword) {
   return coded_values_[keyword - 1];
 }
 
-void Aipsrc::set(unsigned int keyword, const String &default_value) {
+void Aipsrc::set(unsigned int keyword, const std::string &default_value) {
   AlwaysAssert(keyword > 0 && keyword <= string_values_.size(), AipsError);
   string_values_[keyword - 1] = default_value;
 }
 
-void Aipsrc::set(unsigned int keyword, int Nname, const String tname[],
-                 const String &default_value) {
+void Aipsrc::set(unsigned int keyword, int Nname, const std::string tname[],
+                 const std::string &default_value) {
   AlwaysAssert(keyword > 0 && keyword <= coded_values_.size(), AipsError);
   find(coded_values_[keyword - 1], std::to_string(keyword), Nname, tname, default_value);
 }
 
-void Aipsrc::set(unsigned int keyword, const Vector<String> &tname, const String &default_value) {
+void Aipsrc::set(unsigned int keyword, const Vector<std::string> &tname,
+                 const std::string &default_value) {
   AlwaysAssert(keyword > 0 && keyword <= coded_values_.size(), AipsError);
   find(coded_values_[keyword - 1], std::to_string(keyword), tname, default_value);
 }
@@ -314,23 +324,23 @@ void Aipsrc::save(unsigned int keyword) {
   Aipsrc::save(string_names_[keyword - 1], string_values_[keyword - 1]);
 }
 
-void Aipsrc::save(unsigned int keyword, const String tname[]) {
+void Aipsrc::save(unsigned int keyword, const std::string tname[]) {
   AlwaysAssert(keyword > 0 && keyword <= coded_values_.size(), AipsError);
   Aipsrc::save(coded_names_[keyword - 1], tname[coded_values_[keyword - 1]]);
 }
 
-void Aipsrc::save(unsigned int keyword, const Vector<String> &tname) {
+void Aipsrc::save(unsigned int keyword, const Vector<std::string> &tname) {
   AlwaysAssert(keyword > 0 && keyword <= coded_values_.size(), AipsError);
   Aipsrc::save(coded_names_[keyword - 1], tname(coded_values_[keyword - 1]));
 }
 
 // Note that the parameters should not be references!
-void Aipsrc::save(const String keyword, const String val) {
+void Aipsrc::save(const std::string keyword, const std::string val) {
   static unsigned int nv_r = Aipsrc::registerRC("user.aipsrc.edit.keep", "5");
-  static String editTxt = "# Edited at ";
+  static std::string editTxt = "# Edited at ";
   std::call_once(theirCallOnceFlag, parse);
-  String filn(uhome + "/.aipsrc");
-  String filno(filn + ".old");
+  std::string filn(uhome + "/.aipsrc");
+  std::string filno(filn + ".old");
   RegularFile fil(filn);
   RegularFile filo(filno);
   if (fil.exists()) {
@@ -344,12 +354,12 @@ void Aipsrc::save(const String keyword, const String val) {
   fil = RegularFile(filno);
   char *buf = new char[8192];  // Single lines must fit in this
   if (fil.exists()) {
-    String buffer;
+    std::string buffer;
     int nv = atoi(Aipsrc::get(nv_r).c_str());  // number to keep
     bool editSeen = false;                     // if edit line seen
-    String editBuf;                            // edit line buffer
+    std::string editBuf;                       // edit line buffer
     int editCnt = 0;                           // count for edits
-    String kwt = keyword + ":";                // keyword test
+    std::string kwt = keyword + ":";           // keyword test
     ifstream istr(filno.c_str(), ios::in);
     while (istr.getline(buf, 8192)) {
       buffer = buf;
@@ -382,54 +392,54 @@ void Aipsrc::parse() {
   fillAips();
 
   // If defined, use setting of CASARCFILES. Make sure it ends with a colon.
-  String filelist = EnvironmentVariable::get("CASARCFILES");
+  std::string filelist = EnvironmentVariable::get("CASARCFILES");
   if (!filelist.empty()) {
     filelist += ':';
   } else {
     // Otherwise use CASAPATH.
     // This parse based on order HOME, AIPSROOT, AIPSHOST, AIPSSITE, AIPSARCH
-    filelist = uhome + String("/.casarc:");
-    filelist += uhome + String("/.casa/rc:");
-    filelist += uhome + String("/.aipsrc:");
-    filelist += (root + String("/.aipsrc:"));
-    filelist += (host + String("/aipsrc:"));
-    filelist += (site + String("/aipsrc:"));
-    filelist += (arch + String("/aipsrc:"));
+    filelist = uhome + "/.casarc:";
+    filelist += uhome + "/.casa/rc:";
+    filelist += uhome + "/.aipsrc:";
+    filelist += (root + "/.aipsrc:");
+    filelist += (host + "/aipsrc:");
+    filelist += (site + "/aipsrc:");
+    filelist += (arch + "/aipsrc:");
   }
   doParse(filelist);
 
-  String x;
+  std::string x;
   // Use findNoParse() variant to avoid recursion back into parse().
-  if (findNoParse(x, String("user.aipsdir"), 0)) {
+  if (findNoParse(x, std::string("user.aipsdir"), 0)) {
     home = x;
   } else {
     home = uhome + "/aips++";
   }
 }
 
-void Aipsrc::doParse(String &fileList) {
+void Aipsrc::doParse(std::string &fileList) {
   Time x;
   lastParse = x.modifiedJulianDay();  // Save time of parse
   int nkw =
       Aipsrc::genParse(Aipsrc::keywordPattern, Aipsrc::keywordValue, Aipsrc::fileEnd, fileList);
-  const String gs00(".");  // make correct patterns
-  const String gs01("\\.");
-  const String gs10("*");
-  const String gs11(".*");
-  String keyword;
+  const std::string gs00(".");  // make correct patterns
+  const std::string gs01("\\.");
+  const std::string gs10("*");
+  const std::string gs11(".*");
+  std::string keyword;
   for (int i = 0; i < nkw; i++) {
     keyword = keywordPattern[i];
     ReplaceAllInPlace(keyword, gs00, gs01);
     ReplaceAllInPlace(keyword, gs10, gs11);
-    keywordPattern[i] = String("^") + keyword + String("$");
+    keywordPattern[i] = "^" + keyword + "$";
   }
 }
 
-unsigned int Aipsrc::genParse(Block<String> &keywordPattern, Block<String> &keywordValue,
-                              unsigned int &fileEnd, const String &fileList) {
+unsigned int Aipsrc::genParse(Block<std::string> &keywordPattern, Block<std::string> &keywordValue,
+                              unsigned int &fileEnd, const std::string &fileList) {
   keywordValue.resize(0, true);  // Clear the old values if any
   keywordPattern.resize(0, true);
-  Block<String> keywordFile;
+  Block<std::string> keywordFile;
   fileEnd = 0;
   unsigned int nkw = 0;  // # of keywords found
   int nfile = 0;         // # of files found
@@ -438,7 +448,7 @@ unsigned int Aipsrc::genParse(Block<String> &keywordPattern, Block<String> &keyw
   // looking for files to parse.
 
   int dirCount(std::count(fileList.begin(), fileList.end(), ':') + 1);
-  String *directories = new String[dirCount];
+  std::string *directories = new std::string[dirCount];
   dirCount = split(fileList, directories, dirCount, ":");
   keywordFile.resize(dirCount);
   char *buf = new char[8192];
@@ -451,16 +461,16 @@ unsigned int Aipsrc::genParse(Block<String> &keywordPattern, Block<String> &keyw
       File fil(keywordFile[nfile]);
       if (fil.exists()) {
         ifstream fileAipsrc(keywordFile[nfile].c_str(), ios::in);
-        String buffer;
-        String keyword;
-        String value;
+        std::string buffer;
+        std::string keyword;
+        std::string value;
         const std::regex comm("^[ 	]*#");  // Comment line
         while (fileAipsrc.getline(buf, 8192)) {
           buffer = buf;
           if (buffer.empty() || std::regex_search(buffer, comm))  // Ignore comments
             continue;
-          String::size_type inx = buffer.find(':');
-          if (inx != String::npos) {
+          std::string::size_type inx = buffer.find(':');
+          if (inx != std::string::npos) {
             keyword = buffer.substr(0, inx);
             value = buffer.substr(inx + 1);
             TrimInPlace(keyword);
@@ -494,11 +504,11 @@ void Aipsrc::show() { show(cout); }
 
 void Aipsrc::show(ostream &oStream) {
   std::call_once(theirCallOnceFlag, parse);
-  String nam;
-  const String gs00(".*");
-  const String gs01("*");
-  const String gs10("\\.");
-  const String gs11(".");
+  std::string nam;
+  const std::string gs00(".*");
+  const std::string gs01("*");
+  const std::string gs10("\\.");
+  const std::string gs11(".");
   oStream << keywordValue.nelements() << " keyword/value pairs found:" << endl;
   for (unsigned int j = 0; j < keywordValue.nelements(); j++) {
     nam = keywordPattern[j];
@@ -509,14 +519,14 @@ void Aipsrc::show(ostream &oStream) {
 }
 
 // General usage routines
-unsigned int Aipsrc::genRestore(Vector<String> &namlst, Vector<String> &vallst,
-                                const String &fileList) {
+unsigned int Aipsrc::genRestore(Vector<std::string> &namlst, Vector<std::string> &vallst,
+                                const std::string &fileList) {
   unsigned int ef;
-  Block<String> nl;
-  Block<String> vl;
+  Block<std::string> nl;
+  Block<std::string> vl;
   int nkw = Aipsrc::genParse(nl, vl, ef, fileList);
-  std::vector<String> names_la;
-  std::vector<String> values_la;
+  std::vector<std::string> names_la;
+  std::vector<std::string> values_la;
   unsigned int n;
   for (int i = nkw - 1; i >= 0; i--) {           // reverse order to do aipsrc like
     if (nl[i].find('*') == std::string::npos) {  // no wild cards
@@ -525,14 +535,15 @@ unsigned int Aipsrc::genRestore(Vector<String> &namlst, Vector<String> &vallst,
       values_la[n - 1] = vl[i];
     }
   }
-  namlst = Vector<String>(names_la.begin(), names_la.end());
-  vallst = Vector<String>(values_la.begin(), values_la.end());
+  namlst = Vector<std::string>(names_la.begin(), names_la.end());
+  vallst = Vector<std::string>(values_la.begin(), values_la.end());
   return namlst.nelements();
 }
 
-void Aipsrc::genSave(Vector<String> &namlst, Vector<String> &vallst, const String &fnam) {
-  static String editTxt = "# Saved at ";
-  String filno(fnam + ".old");
+void Aipsrc::genSave(Vector<std::string> &namlst, Vector<std::string> &vallst,
+                     const std::string &fnam) {
+  static std::string editTxt = "# Saved at ";
+  std::string filno(fnam + ".old");
   RegularFile fil(fnam);
   RegularFile filo(filno);
   if (fil.exists()) {
@@ -547,18 +558,19 @@ void Aipsrc::genSave(Vector<String> &namlst, Vector<String> &vallst, const Strin
   }
 }
 
-void Aipsrc::genSet(Vector<String> &namlst, Vector<String> &vallst, const String &nam,
-                    const String &val) {
-  std::vector<String> nl(namlst.begin(), namlst.end());
+void Aipsrc::genSet(Vector<std::string> &namlst, Vector<std::string> &vallst,
+                    const std::string &nam, const std::string &val) {
+  std::vector<std::string> nl(namlst.begin(), namlst.end());
   unsigned int n = Aipsrc::registerRC(nam, nl);
   if (n > vallst.nelements()) vallst.resize(n, true);
   vallst(n - 1) = val;
   //   if (n > namlst.nelements()) namlst.resize(n, true);
   namlst.resize(0);
-  namlst = Vector<String>(nl.begin(), nl.end());
+  namlst = Vector<std::string>(nl.begin(), nl.end());
 }
 
-bool Aipsrc::genUnSet(Vector<String> &namlst, Vector<String> &vallst, const String &nam) {
+bool Aipsrc::genUnSet(Vector<std::string> &namlst, Vector<std::string> &vallst,
+                      const std::string &nam) {
   unsigned int n;
   unsigned int N = namlst.nelements();
   for (n = 0; n < N; n++) {
@@ -575,8 +587,8 @@ bool Aipsrc::genUnSet(Vector<String> &namlst, Vector<String> &vallst, const Stri
   return true;
 }
 
-bool Aipsrc::genGet(String &val, Vector<String> &namlst, Vector<String> &vallst,
-                    const String &nam) {
+bool Aipsrc::genGet(std::string &val, Vector<std::string> &namlst, Vector<std::string> &vallst,
+                    const std::string &nam) {
   unsigned int n;
   for (n = 0; n < namlst.nelements(); n++) {
     if (namlst(n) == nam) break;
@@ -591,20 +603,20 @@ bool Aipsrc::genGet(String &val, Vector<String> &namlst, Vector<String> &vallst,
 
 std::once_flag Aipsrc::theirCallOnceFlag;
 double Aipsrc::lastParse = 0;
-Block<String> Aipsrc::keywordPattern(0);
-Block<String> Aipsrc::keywordValue(0);
+Block<std::string> Aipsrc::keywordPattern(0);
+Block<std::string> Aipsrc::keywordValue(0);
 unsigned int Aipsrc::fileEnd = 0;
-String Aipsrc::extAipsPath = String();
-String Aipsrc::root = String();
-String Aipsrc::arch = String();
-String Aipsrc::site = String();
-String Aipsrc::host = String();
-String Aipsrc::home = String();
-String Aipsrc::uhome = String();
+std::string Aipsrc::extAipsPath = std::string();
+std::string Aipsrc::root = std::string();
+std::string Aipsrc::arch = std::string();
+std::string Aipsrc::site = std::string();
+std::string Aipsrc::host = std::string();
+std::string Aipsrc::home = std::string();
+std::string Aipsrc::uhome = std::string();
 bool Aipsrc::filled = false;
-std::vector<String> Aipsrc::string_values_;
-std::vector<String> Aipsrc::string_names_;
+std::vector<std::string> Aipsrc::string_values_;
+std::vector<std::string> Aipsrc::string_names_;
 std::vector<unsigned int> Aipsrc::coded_values_;
-std::vector<String> Aipsrc::coded_names_;
+std::vector<std::string> Aipsrc::coded_names_;
 
 }  // namespace casacore

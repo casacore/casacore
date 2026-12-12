@@ -29,13 +29,15 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-ArrayColumnDescBase::ArrayColumnDescBase(const String& name, const String& comment,
-                                         const String& dataManagerType,
-                                         const String& dataManagerGroup, DataType dt,
-                                         const String& dataTypeId, int options, unsigned int ndim,
-                                         const IPosition& shape)
+ArrayColumnDescBase::ArrayColumnDescBase(const std::string& name, const std::string& comment,
+                                         const std::string& dataManagerType,
+                                         const std::string& dataManagerGroup, DataType dt,
+                                         const std::string& dataTypeId, int options,
+                                         unsigned int ndim, const IPosition& shape)
     : BaseColumnDesc(name, comment, dataManagerType, dataManagerGroup, dt, dataTypeId, options,
                      ndim, shape, false, true, false) {
   if (nrdim_p <= 0) {
@@ -53,7 +55,7 @@ ArrayColumnDescBase& ArrayColumnDescBase::operator=(const ArrayColumnDescBase& t
 }
 
 // # Return the class name.
-String ArrayColumnDescBase::className() const { return "ArrayColumnDesc<" + dataTypeId(); }
+std::string ArrayColumnDescBase::className() const { return "ArrayColumnDesc<" + dataTypeId(); }
 
 // # Put the object.
 // # The data is read by the ctor taking AipsIO.

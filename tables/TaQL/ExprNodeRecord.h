@@ -32,6 +32,8 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Utilities/DataType.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -79,7 +81,7 @@ class TableExprNodeRecordField : public TableExprNodeBinary {
   virtual int64_t getInt(const TableExprId& id);
   virtual double getDouble(const TableExprId& id);
   virtual DComplex getDComplex(const TableExprId& id);
-  virtual String getString(const TableExprId& id);
+  virtual std::string getString(const TableExprId& id);
 
  protected:
   Block<int> fieldNrs_p;
@@ -122,7 +124,7 @@ class TableExprNodeRecordFieldArray : public TableExprNodeArray {
   virtual MArray<int64_t> getArrayInt(const TableExprId& id);
   virtual MArray<double> getArrayDouble(const TableExprId& id);
   virtual MArray<DComplex> getArrayDComplex(const TableExprId& id);
-  virtual MArray<String> getArrayString(const TableExprId& id);
+  virtual MArray<std::string> getArrayString(const TableExprId& id);
 
  protected:
   Block<int> fieldNrs_p;

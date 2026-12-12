@@ -34,6 +34,8 @@
 
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // const char *FITSImgParser::storeKwords_p[] = {"HDUTYPE", "SCIDATA", "ERRDATA", "QUALDATA",
@@ -44,7 +46,7 @@ const char *FITSImgParser::storeKwords_p[] = {"HDUCLASS", "HDUDOC",   "HDUVERS",
                                               "QUALDATA", "QUALMASK"};
 const int FITSImgParser::nKwords_p = 10;
 
-FITSImgParser::FITSImgParser(const String &name)
+FITSImgParser::FITSImgParser(const std::string &name)
     : name_p(name), numhdu_p(0), qualimglist_p(0), hasmeasurement_p(false) {
   setup();
   find_qualimgs();
@@ -82,7 +84,7 @@ FITSImgParser &FITSImgParser::operator=(const FITSImgParser &other) {
   return *this;
 }
 
-String FITSImgParser::fitsname(bool stripPath) const {
+std::string FITSImgParser::fitsname(bool stripPath) const {
   Path path(name_p);
   if (stripPath) {
     return path.baseName();
@@ -103,7 +105,7 @@ int FITSImgParser::get_index(const FITSExtInfo &extinfo) {
   return -1;
 }
 
-int FITSImgParser::find_extension(const String &extname, const int &extversion) {
+int FITSImgParser::find_extension(const std::string &extname, const int &extversion) {
   // generate an extinfo object from the input
   FITSExtInfo fext_info = FITSExtInfo(fitsname(true), 0, extname, extversion, true);
 
@@ -124,15 +126,15 @@ unsigned int FITSImgParser::get_firstdata_index(void) {
   return numhdu_p;
 }
 
-String FITSImgParser::get_extlist_string(const String &delimiter, const String &qualmarker,
-                                         const String &fitsmarker, const bool &listall) {
-  String bigString = "";
+std::string FITSImgParser::get_extlist_string(const std::string &delimiter,
+                                              const std::string &qualmarker,
+                                              const std::string &fitsmarker, const bool &listall) {
+  std::string bigString = "";
 
   // add the quality image sets
   if (listall) {
     for (unsigned int index = 0; index < qualimglist_p.size(); index++) {
-      bigString += qualmarker + fitsname(true) + String("[") + qualimglist_p(index) + String("]") +
-                   delimiter;
+      bigString += qualmarker + fitsname(true) + "[" + qualimglist_p(index) + "]" + delimiter;
     }
   }
 
@@ -146,9 +148,9 @@ String FITSImgParser::get_extlist_string(const String &delimiter, const String &
   return bigString;
 }
 
-bool FITSImgParser::is_qualityimg(const String &extexpr) {
+bool FITSImgParser::is_qualityimg(const std::string &extexpr) {
   bool qualityimg;
-  Vector<String> extlist;
+  Vector<std::string> extlist;
 
   // extract the list of extensions from the
   // extension expression
@@ -200,14 +202,14 @@ bool FITSImgParser::is_qualityimg(const String &extexpr) {
 
   // search for the error extension and mark
   // it as identified
-  String error_ext = get_errorext(data_ext);
+  std::string error_ext = get_errorext(data_ext);
   if (error_ext.size() > 0) {
     for (unsigned int index = 0; index < extlist.size(); index++) {
       if (!error_ext.compare(extlist(index))) identified(index) = true;
     }
   }
 
-  String mask_ext("");
+  std::string mask_ext("");
   /* Loading a mask does not yet work,
    * hence the identification makes no sense
   // search for the mask extension and mark
@@ -233,16 +235,16 @@ bool FITSImgParser::is_qualityimg(const String &extexpr) {
   return qualityimg;
 }
 
-bool FITSImgParser::get_quality_data(const String &extexpr, int &data_HDU, int &error_HDU,
-                                     String &error_type, int &mask_HDU, String &mask_type,
+bool FITSImgParser::get_quality_data(const std::string &extexpr, int &data_HDU, int &error_HDU,
+                                     std::string &error_type, int &mask_HDU, std::string &mask_type,
                                      int &mask_value) {
-  Vector<String> extlist;
+  Vector<std::string> extlist;
 
   // give some defaults for
   // return values that may
   // not be set
-  error_type = String("");
-  mask_type = String("");
+  error_type = "";
+  mask_type = "";
   mask_value = 0;
 
   // extract the list of extensions from the
@@ -259,7 +261,7 @@ bool FITSImgParser::get_quality_data(const String &extexpr, int &data_HDU, int &
 
   if (data_HDU > -1) {
     // search for the error extension
-    String error_ext = get_errorext(data_HDU);
+    std::string error_ext = get_errorext(data_HDU);
     if (error_ext.size() > 0) {
       // get the extension  index
       error_HDU = find_extension(error_ext);
@@ -269,12 +271,12 @@ bool FITSImgParser::get_quality_data(const String &extexpr, int &data_HDU, int &
         FitsKeyword *actkeyw;
 
         // extract the keyword "HDUCLAS3"
-        actkeyw = extensions_p[error_HDU].get_keyword(String("HDUCLAS3"));
+        actkeyw = extensions_p[error_HDU].get_keyword(std::string("HDUCLAS3"));
 
         // check whether the keyword exists
         if (actkeyw) {
           // convert the keyword to string
-          String kw_errtype = String(actkeyw->asString());
+          std::string kw_errtype = std::string(actkeyw->asString());
           TrimInPlace(kw_errtype);
 
           // set the value if possible
@@ -286,7 +288,7 @@ bool FITSImgParser::get_quality_data(const String &extexpr, int &data_HDU, int &
       error_HDU = -1;
     }
 
-    String mask_ext("");
+    std::string mask_ext("");
     /* Loading a mask does not yet work,
      * hence the identification makes no sense
     // search for the mask extension
@@ -302,12 +304,12 @@ bool FITSImgParser::get_quality_data(const String &extexpr, int &data_HDU, int &
         FitsKeyword *actkeyw;
 
         // extract the keyword "HDUCLAS3"
-        actkeyw = extensions_p[mask_HDU].get_keyword(String("HDUCLAS3"));
+        actkeyw = extensions_p[mask_HDU].get_keyword(std::string("HDUCLAS3"));
 
         // check whether the keyword exists
         if (actkeyw) {
           // convert the keyword to string
-          String kw_masktype = String(actkeyw->asString());
+          std::string kw_masktype = std::string(actkeyw->asString());
           TrimInPlace(kw_masktype);
 
           // set the value if possible
@@ -315,7 +317,7 @@ bool FITSImgParser::get_quality_data(const String &extexpr, int &data_HDU, int &
         }
 
         // extract the keyword "QUALMASK"
-        actkeyw = extensions_p[mask_HDU].get_keyword(String("QUALMASK"));
+        actkeyw = extensions_p[mask_HDU].get_keyword(std::string("QUALMASK"));
 
         // check whether the keyword exists
         if (actkeyw) {
@@ -346,7 +348,7 @@ void FITSImgParser::setup(void) {
 
   // get the pathname
   Path path(name_p);
-  String fullName = path.absoluteName();
+  std::string fullName = path.absoluteName();
 
   // open the fits image
   FitsInput fin(path.expandedName().c_str(), FITS::Disk);
@@ -466,7 +468,7 @@ void FITSImgParser::setup(void) {
 }
 
 void FITSImgParser::process_extension(HeaderDataUnit *h, const unsigned int &extindex) {
-  String extname = "";
+  std::string extname = "";
   int extversion = -1;
   bool hasdata = false;
   unsigned int actindex = extindex - 1;
@@ -512,8 +514,8 @@ void FITSImgParser::process_extension(HeaderDataUnit *h, const unsigned int &ext
   extensions_p[numhdu_p++] = fExtInfo;
 }
 
-bool FITSImgParser::get_extlist(const String &extexpr, Vector<String> &extlist) {
-  String extexpr_l = extexpr;
+bool FITSImgParser::get_extlist(const std::string &extexpr, Vector<std::string> &extlist) {
+  std::string extexpr_l = extexpr;
   TrimInPlace(extexpr_l);
 
   // there is nothing to do
@@ -533,7 +535,7 @@ bool FITSImgParser::get_extlist(const String &extexpr, Vector<String> &extlist) 
     close_bracepos -= 1;
   }
 
-  String extexpr_b = String(extexpr_l, open_bracepos, close_bracepos);
+  std::string extexpr_b = std::string(extexpr_l, open_bracepos, close_bracepos);
   int n_comma = std::count(extexpr_b.begin(), extexpr_b.end(), ',');
 
   int f_start = 0;
@@ -542,7 +544,7 @@ bool FITSImgParser::get_extlist(const String &extexpr, Vector<String> &extlist) 
     int c_pos = extexpr_b.find(",", f_start);
 
     // create a substring
-    String tmp = String(extexpr_b, f_start, c_pos - f_start);
+    std::string tmp = std::string(extexpr_b, f_start, c_pos - f_start);
     TrimInPlace(tmp);
 
     // extend the extension list and append the substring
@@ -550,7 +552,7 @@ bool FITSImgParser::get_extlist(const String &extexpr, Vector<String> &extlist) 
     extlist(extlist.size() - 1) = tmp;
     f_start = c_pos + 1;
   }
-  String tmp = String(extexpr_b, f_start, extexpr_b.size() - f_start);
+  std::string tmp = std::string(extexpr_b, f_start, extexpr_b.size() - f_start);
   TrimInPlace(tmp);
   ToUpperCaseInPlace(tmp);
 
@@ -575,8 +577,8 @@ int FITSImgParser::get_dataindex(const Vector<int> &extindex) {
   return -1;
 }
 
-String FITSImgParser::get_errorext(const int &ext_index) {
-  String error_ext;
+std::string FITSImgParser::get_errorext(const int &ext_index) {
+  std::string error_ext;
   FitsKeyword *actkeyw;
 
   // make sure the extension index does exist
@@ -584,16 +586,16 @@ String FITSImgParser::get_errorext(const int &ext_index) {
     std::ostringstream os;
     os << ext_index;
     throw(AipsError("FITSImgParser::get_errorext - Can not access extension: " + os.str() +
-                    " in image: " + std::string(fitsname(true))));
+                    " in image: " + fitsname(true)));
   }
 
   // extract the keyword "ERRDATA"
-  actkeyw = extensions_p[ext_index].get_keyword(String("ERRDATA"));
+  actkeyw = extensions_p[ext_index].get_keyword(std::string("ERRDATA"));
 
   // check whether the keyword exists
   if (actkeyw) {
     // convert the keyword to string
-    String kw_error = String(actkeyw->asString());
+    std::string kw_error = std::string(actkeyw->asString());
     TrimInPlace(kw_error);
     ToUpperCaseInPlace(kw_error);
 
@@ -607,8 +609,8 @@ String FITSImgParser::get_errorext(const int &ext_index) {
   return error_ext;
 }
 
-String FITSImgParser::get_maskext(const int &ext_index) {
-  String mask_ext;
+std::string FITSImgParser::get_maskext(const int &ext_index) {
+  std::string mask_ext;
   FitsKeyword *actkeyw;
 
   // make sure the extension index does exist
@@ -616,16 +618,16 @@ String FITSImgParser::get_maskext(const int &ext_index) {
     std::ostringstream os;
     os << ext_index;
     throw(AipsError("FITSImgParser::get_maskext - Can not access extension: " + os.str() +
-                    " in image: " + std::string(fitsname(true))));
+                    " in image: " + fitsname(true)));
   }
 
   // extract the keyword "QUALDATA"
-  actkeyw = extensions_p[ext_index].get_keyword(String("QUALDATA"));
+  actkeyw = extensions_p[ext_index].get_keyword(std::string("QUALDATA"));
 
   // check whether the keyword exists
   if (actkeyw) {
     // convert the keyword to string
-    String kw_mask = String(actkeyw->asString());
+    std::string kw_mask = std::string(actkeyw->asString());
     TrimInPlace(kw_mask);
     ToUpperCaseInPlace(kw_mask);
 
@@ -642,13 +644,13 @@ String FITSImgParser::get_maskext(const int &ext_index) {
 bool FITSImgParser::confirm_fix_keywords(const int &ext_index) {
   FitsKeyword *actkeyw;
 
-  Vector<String> key_words(3), key_values(3);
-  key_words(0) = String("HDUCLASS");
-  key_words(1) = String("HDUDOC");
-  key_words(2) = String("HDUCLAS1");
-  key_values(0) = String("ESO");
-  key_values(1) = String("DICD");
-  key_values(2) = String("IMAGE");
+  Vector<std::string> key_words(3), key_values(3);
+  key_words(0) = "HDUCLASS";
+  key_words(1) = "HDUDOC";
+  key_words(2) = "HDUCLAS1";
+  key_values(0) = "ESO";
+  key_values(1) = "DICD";
+  key_values(2) = "IMAGE";
   // key_words(3) = String("HDUVERS");  key_values(3) = String("DICD version 6");
 
   for (unsigned int index = 0; index < key_words.size(); index++) {
@@ -658,7 +660,7 @@ bool FITSImgParser::confirm_fix_keywords(const int &ext_index) {
     // check whether the keyword exists
     if (actkeyw) {
       // convert the keyword to string
-      String kword_string = String(actkeyw->asString());
+      std::string kword_string = std::string(actkeyw->asString());
       TrimInPlace(kword_string);
 
       // compare the keyword value and return true if they are identical
@@ -670,7 +672,7 @@ bool FITSImgParser::confirm_fix_keywords(const int &ext_index) {
   return true;
 }
 
-bool FITSImgParser::index_is_HDUtype(const int &ext_index, const String &hdutype) {
+bool FITSImgParser::index_is_HDUtype(const int &ext_index, const std::string &hdutype) {
   FitsKeyword *actkeyw;
 
   // make sure the extension index does exist
@@ -678,19 +680,19 @@ bool FITSImgParser::index_is_HDUtype(const int &ext_index, const String &hdutype
     std::ostringstream os;
     os << ext_index;
     throw(AipsError("FITSImgParser::index_is_HDUtype - Can not access extension: " + os.str() +
-                    " in image: " + std::string(fitsname(true))));
+                    " in image: " + fitsname(true)));
   }
 
   // verify the mandatory, fixed keywords
   if (!confirm_fix_keywords(ext_index)) return false;
 
   // extract the keyword "HDUCLAS2"
-  actkeyw = extensions_p[ext_index].get_keyword(String("HDUCLAS2"));
+  actkeyw = extensions_p[ext_index].get_keyword(std::string("HDUCLAS2"));
 
   // check whether the keyword exists
   if (actkeyw) {
     // convert the keyword to string
-    String kw_hdutype = String(actkeyw->asString());
+    std::string kw_hdutype = std::string(actkeyw->asString());
     TrimInPlace(kw_hdutype);
 
     // compare the keyword value and return true if they are identical
@@ -707,7 +709,7 @@ bool FITSImgParser::find_qualimgs(void) {
     // identify the current extension
     // as a data extension
     if (index_is_HDUtype((int)index, "DATA")) {
-      String errext, maskext;
+      std::string errext, maskext;
 
       // search the corresponding error extension
       errext = get_errorext((int)index);
@@ -716,10 +718,10 @@ bool FITSImgParser::find_qualimgs(void) {
       // of the error extension
       if (errext.size() > 0) {
         int err_index = find_extension(errext);
-        if (err_index < 0) errext = String("");
+        if (err_index < 0) errext = "";
       }
 
-      maskext = String("");
+      maskext = "";
       /* Loading a mask does not yet work,
        * hence the identification makes no sense
       // search the corresponding mask extension
@@ -736,9 +738,9 @@ bool FITSImgParser::find_qualimgs(void) {
       // if the data extension has an error or mask extension
       if (errext.size() > 0 || maskext.size() > 0) {
         // compose the string representation
-        String qualimgstr(extensions_p[index].get_extname());
-        if (errext.size() > 0) qualimgstr += String(",") + errext;
-        if (maskext.size() > 0) qualimgstr += String(",") + maskext;
+        std::string qualimgstr(extensions_p[index].get_extname());
+        if (errext.size() > 0) qualimgstr += "," + errext;
+        if (maskext.size() > 0) qualimgstr += "," + maskext;
 
         // extend the list and append the string representation
         qualimglist_p.resize(qualimglist_p.size() + 1, true);
@@ -749,8 +751,8 @@ bool FITSImgParser::find_qualimgs(void) {
   return true;
 }
 
-FITSExtInfo::FITSExtInfo(const String &name, const unsigned int &extindex, const String &extname,
-                         const int &extversion, const bool &hasdata)
+FITSExtInfo::FITSExtInfo(const std::string &name, const unsigned int &extindex,
+                         const std::string &extname, const int &extversion, const bool &hasdata)
     : name_p(name),
       extindex_p(extindex),
       extname_p(extname),
@@ -803,8 +805,8 @@ bool FITSExtInfo::operator==(const FITSExtInfo &extinfo) {
   return false;
 }
 
-String FITSExtInfo::get_extexpr(void) {
-  String extexpr = std::string(name_p) + "[" + ValueToString(extindex_p);
+std::string FITSExtInfo::get_extexpr(void) {
+  std::string extexpr = name_p + "[" + ValueToString(extindex_p);
 
   if (extname_p.length() > 0) {
     extexpr += ':' + extname_p;

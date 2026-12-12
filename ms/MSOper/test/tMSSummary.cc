@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Logging/LogIO.h>
@@ -32,6 +33,7 @@
 #include <casacore/ms/MSOper/MSSummary.h>
 #include <ostream>
 #include <sstream>
+#include <string>
 
 using namespace std;
 using namespace casacore;
@@ -46,7 +48,7 @@ void testSumm() {
   LogIO os(logsink);
   mss.list(os, true);
   // Remove the extra fields (time, severity) from the output string.
-  String str(ostr.str());
+  std::string str(ostr.str());
   RegexReplaceAll(str, Regex(".*\tINFO\t[+]?\t"), "");
   cout << str;
 }
@@ -60,7 +62,7 @@ int main(int argc, const char* argv[]) {
     if (argc < 2) {
       testSumm();
     } else {
-      String MSName(argv[1]);
+      std::string MSName(argv[1]);
       MeasurementSet ms(MSName, Table::Old);
       MSSummary mss(ms);
       mss.listHistory(os);

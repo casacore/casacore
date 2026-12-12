@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/TaQLNodeHandler.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/TaQLNode.h>
 #include <casacore/tables/TaQL/TableParseSortKey.h>
 #include <casacore/tables/TaQL/TableParseUpdate.h>
@@ -35,6 +36,8 @@
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Utilities/StringDistance.h>
 #include <casacore/casa/Utilities/Assert.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -97,7 +100,7 @@ TaQLNodeResult TaQLNodeHandler::visitConstNode(const TaQLConstNodeRep& node) {
 
 TaQLNodeResult TaQLNodeHandler::visitRegexNode(const TaQLRegexNodeRep& node) {
   // Remove delimiters.
-  String str = node.itsValue.substr(2, node.itsValue.size() - 3);
+  std::string str = node.itsValue.substr(2, node.itsValue.size() - 3);
   if (node.itsValue[0] == 'd') {
     return new TaQLNodeHRValue(TableExprNode(TaqlRegex(StringDistance(
         str, node.itsMaxDistance, true, node.itsIgnoreBlanks, node.itsCaseInsensitive))));
@@ -224,8 +227,8 @@ TaQLNodeResult TaQLNodeHandler::visitFuncNode(const TaQLFuncNodeRep& node) {
   // which uses rowid as an implicit id, can easily be used in a join.
   // It can be preceded by a table shorthand.
   TableExprNode funcRes;
-  String funcName(downcase(node.itsName));
-  Vector<String> fncParts = stringToVector(funcName, '.');
+  std::string funcName(downcase(node.itsName));
+  Vector<std::string> fncParts = stringToVector(funcName, '.');
   if (fncParts[fncParts.size() - 1] == "msid") {
     funcRes = handleIdFunc(node);
   } else {
@@ -249,15 +252,15 @@ TableExprNode TaQLNodeHandler::handleIdFunc(const TaQLFuncNodeRep& node) {
     throw TableInvExpr("The MSID function requires an unquoted column name");
   }
   // See if the function or column name is prefixed with a shorthand.
-  Vector<String> fncParts = stringToVector(node.itsName, '.');
-  Vector<String> colParts = stringToVector(colRep->itsName, '.');
+  Vector<std::string> fncParts = stringToVector(node.itsName, '.');
+  Vector<std::string> colParts = stringToVector(colRep->itsName, '.');
   if (fncParts.size() + colParts.size() > 3) {
     throw TableInvExpr(
         "The MSID function or its column name can only "
         "be prefixed by the shorthand of a table");
   }
-  String colName = colParts[colParts.size() - 1];
-  String shand;
+  std::string colName = colParts[colParts.size() - 1];
+  std::string shand;
   if (fncParts.size() == 2) {
     shand = fncParts[0];
   } else if (colParts.size() == 2) {
@@ -542,8 +545,8 @@ TaQLNodeResult TaQLNodeHandler::visitSelectNode(const TaQLSelectNodeRep& node) {
       curSel->execute(node.style().doTiming(), false, false, 0, node.style().doTracing(),
                       itsTempTables, itsStack);
       hrval->setTable(curSel->getTable());
-      Block<String> block = curSel->getColumnNames();
-      hrval->setNames(Vector<String>(block.begin(), block.end()));
+      Block<std::string> block = curSel->getColumnNames();
+      hrval->setNames(Vector<std::string>(block.begin(), block.end()));
       hrval->setString("select");
     } else {
       if (node.getFromExecute()) {
@@ -573,8 +576,8 @@ TaQLNodeResult TaQLNodeHandler::visitUpdateNode(const TaQLUpdateNodeRep& node) {
   TaQLNodeHRValue* hrval = new TaQLNodeHRValue();
   TaQLNodeResult res(hrval);
   hrval->setTable(curSel->getTable());
-  Block<String> block = curSel->getColumnNames();
-  hrval->setNames(Vector<String>(block.begin(), block.end()));
+  Block<std::string> block = curSel->getColumnNames();
+  hrval->setNames(Vector<std::string>(block.begin(), block.end()));
   hrval->setString("update");
   popStack();
   return res;
@@ -608,8 +611,8 @@ TaQLNodeResult TaQLNodeHandler::visitInsertNode(const TaQLInsertNodeRep& node) {
   TaQLNodeHRValue* hrval = new TaQLNodeHRValue();
   TaQLNodeResult res(hrval);
   hrval->setTable(curSel->getTable());
-  Block<String> block = curSel->getColumnNames();
-  hrval->setNames(Vector<String>(block.begin(), block.end()));
+  Block<std::string> block = curSel->getColumnNames();
+  hrval->setNames(Vector<std::string>(block.begin(), block.end()));
   hrval->setString("insert");
   popStack();
   return res;
@@ -645,8 +648,8 @@ TaQLNodeResult TaQLNodeHandler::visitCountNode(const TaQLCountNodeRep& node) {
   if (outer) {
     curSel->execute(node.style().doTiming(), false, true, 0);
     hrval->setTable(curSel->getTable());
-    Block<String> block = curSel->getColumnNames();
-    hrval->setNames(Vector<String>(block.begin(), block.end()));
+    Block<std::string> block = curSel->getColumnNames();
+    hrval->setNames(Vector<std::string>(block.begin(), block.end()));
     hrval->setString("count");
   } else {
     AlwaysAssert(node.getFromExecute(), AipsError);
@@ -695,8 +698,8 @@ TaQLNodeResult TaQLNodeHandler::visitCreTabNode(const TaQLCreTabNodeRep& node) {
   TaQLNodeHRValue* hrval = new TaQLNodeHRValue();
   TaQLNodeResult res(hrval);
   hrval->setTable(curSel->getTable());
-  Block<String> block = curSel->getColumnNames();
-  hrval->setNames(Vector<String>(block.begin(), block.end()));
+  Block<std::string> block = curSel->getColumnNames();
+  hrval->setNames(Vector<std::string>(block.begin(), block.end()));
   hrval->setString("cretab");
   popStack();
   return res;
@@ -854,7 +857,7 @@ TaQLNodeResult TaQLNodeHandler::visitRenDropNode(const TaQLRenDropNodeRep& node)
   // Get the column/keyword names.
   const TaQLMultiNodeRep& nodelist = *(node.itsNames.getMultiRep());
   const std::vector<TaQLNode>& nodes = nodelist.itsNodes;
-  Vector<String> names(nodes.size());
+  Vector<std::string> names(nodes.size());
   for (unsigned int i = 0; i < nodes.size(); ++i) {
     AlwaysAssert(nodes[i].nodeType() == TaQLNode_KeyCol, AipsError);
     TaQLKeyColNodeRep* colNode = (TaQLKeyColNodeRep*)(nodes[i].getRep());
@@ -936,7 +939,7 @@ TaQLNodeResult TaQLNodeHandler::visitConcTabNode(const TaQLConcTabNodeRep& node)
   for (unsigned int i = 0; i < nodes.size(); ++i) {
     TaQLNodeResult result = visitNode(nodes[i]);
     const TaQLNodeHRValue& res = getHR(result);
-    const String& name = res.getString();
+    const std::string& name = res.getString();
     Table tab(TableParseUtil::getTable(res.getInt(), name, res.getTable(), itsTempTables, itsStack,
                                        false));
     if (!tab.isNull()) {
@@ -944,7 +947,7 @@ TaQLNodeResult TaQLNodeHandler::visitConcTabNode(const TaQLConcTabNodeRep& node)
     } else if (name.empty()) {
       throw TableInvExpr("No matching tables found for $" + std::to_string(res.getInt()));
     } else {
-      Vector<String> nms = Directory::shellExpand(Vector<String>(1, name));
+      Vector<std::string> nms = Directory::shellExpand(Vector<std::string>(1, name));
       if (nms.empty()) {
         throw TableInvExpr("No matching tables found for " + name);
       }
@@ -958,7 +961,7 @@ TaQLNodeResult TaQLNodeHandler::visitConcTabNode(const TaQLConcTabNodeRep& node)
   for (unsigned int i = 0; i < tables.size(); ++i) {
     tabs[i] = tables[i];
   }
-  Block<String> subtables;
+  Block<std::string> subtables;
   if (node.itsSubTables.isValid()) {
     const std::vector<TaQLNode>& names = node.itsSubTables.getMultiRep()->itsNodes;
     subtables.resize(names.size());
@@ -978,9 +981,9 @@ TaQLNodeResult TaQLNodeHandler::visitConcTabNode(const TaQLConcTabNodeRep& node)
 }
 
 TaQLNodeResult TaQLNodeHandler::visitShowNode(const TaQLShowNodeRep& node) {
-  String info;
+  std::string info;
   bool doInfo = true;
-  Vector<String> parts;
+  Vector<std::string> parts;
   if (node.itsNames.isValid()) {
     const std::vector<TaQLNode>& nodes = node.itsNames.getMultiRep()->itsNodes;
     parts.resize(nodes.size());
@@ -1025,7 +1028,7 @@ TaQLNodeResult TaQLNodeHandler::visitCopyColNode(const TaQLCopyColNodeRep& node)
   topStack()->initDescriptions(TableDesc(), dminfo);
   const TaQLMultiNodeRep& nodelist = *(node.itsNames.getMultiRep());
   const std::vector<TaQLNode>& nodes = nodelist.itsNodes;
-  std::vector<String> names(nodes.size());
+  std::vector<std::string> names(nodes.size());
   // Get the names of the new and old columns.
   for (unsigned int i = 0; i < nodes.size(); ++i) {
     AlwaysAssert(nodes[i].nodeType() == TaQLNode_KeyCol, AipsError);
@@ -1038,10 +1041,10 @@ TaQLNodeResult TaQLNodeHandler::visitCopyColNode(const TaQLCopyColNodeRep& node)
   AlwaysAssert(names.size() % 2 == 0, AipsError);
   for (unsigned int i = 0; i < names.size(); i += 2) {
     // Take the description for the new column from the old one.
-    topStack()->handleColSpec(names[i], names[i + 1], String(), Record());
+    topStack()->handleColSpec(names[i], names[i + 1], std::string(), Record());
     // Add an update command.
     topStack()->addUpdate(
-        std::make_shared<TableParseUpdate>(names[i], String(), tab.col(names[i + 1])));
+        std::make_shared<TableParseUpdate>(names[i], std::string(), tab.col(names[i + 1])));
   }
   // Execute it all.
   topStack()->handleCopyCol(node.style().doTiming());

@@ -36,6 +36,8 @@
 
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 QualityCoordinate::QualityCoordinate(const Vector<int> &whichQuality)
@@ -90,9 +92,9 @@ Coordinate::Type QualityCoordinate::type() const {
   return Coordinate::QUALITY;
 }
 
-String QualityCoordinate::showType() const {
+std::string QualityCoordinate::showType() const {
   // tested: tQualityCoordinate: 174
-  return String("Quality");
+  return "Quality";
 }
 
 unsigned int QualityCoordinate::nPixelAxes() const {
@@ -199,16 +201,16 @@ void QualityCoordinate::setQuality(const Vector<int> &whichQuality) {
   cdelt_p = 1.0;
 }
 
-Vector<String> QualityCoordinate::worldAxisNames() const {
+Vector<std::string> QualityCoordinate::worldAxisNames() const {
   // tested: tQualityCoordinate: 195
-  Vector<String> names(1);
+  Vector<std::string> names(1);
   names = name_p;
   return names;
 }
 
-Vector<String> QualityCoordinate::worldAxisUnits() const {
+Vector<std::string> QualityCoordinate::worldAxisUnits() const {
   // tested: tQualityCoordinate: 221
-  Vector<String> units(1);
+  Vector<std::string> units(1);
   units = unit_p;
   return units;
 }
@@ -241,7 +243,7 @@ Vector<double> QualityCoordinate::referenceValue() const {
   return crval;
 }
 
-bool QualityCoordinate::setWorldAxisNames(const Vector<String> &names) {
+bool QualityCoordinate::setWorldAxisNames(const Vector<std::string> &names) {
   // tested: tQualityCoordinate: 204
   bool ok = names.nelements() == 1;
   if (!ok) {
@@ -252,7 +254,7 @@ bool QualityCoordinate::setWorldAxisNames(const Vector<String> &names) {
   return ok;
 }
 
-bool QualityCoordinate::setWorldAxisUnits(const Vector<String> &) {
+bool QualityCoordinate::setWorldAxisUnits(const Vector<std::string> &) {
   // tested: tQualityCoordinate: 227, 242
   return true;
 }
@@ -342,7 +344,7 @@ bool QualityCoordinate::doNearPixel(const Coordinate &other, const Vector<bool> 
   return true;
 }
 
-bool QualityCoordinate::save(RecordInterface &container, const String &fieldName) const
+bool QualityCoordinate::save(RecordInterface &container, const std::string &fieldName) const
 
 {
   // tested: tQualityCoordinate: 267
@@ -351,7 +353,7 @@ bool QualityCoordinate::save(RecordInterface &container, const String &fieldName
     Record subrec;
     subrec.define("axes", worldAxisNames());
     //
-    Vector<String> quality(nValues_p);
+    Vector<std::string> quality(nValues_p);
     for (int i = 0; i < nValues_p; i++) {
       quality(i) = Quality::name(Quality::type(values_p[i]));
     }
@@ -376,7 +378,7 @@ bool QualityCoordinate::save(RecordInterface &container, const String &fieldName
 }
 
 QualityCoordinate *QualityCoordinate::restore(const RecordInterface &container,
-                                              const String &fieldName) {
+                                              const std::string &fieldName) {
   // tested: tQualityCoordinate: 275
   if (!container.isDefined(fieldName)) {
     return nullptr;
@@ -387,13 +389,13 @@ QualityCoordinate *QualityCoordinate::restore(const RecordInterface &container,
   if (!subrec.isDefined("axes")) {
     return nullptr;
   }
-  Vector<String> axes;
+  Vector<std::string> axes;
   subrec.get("axes", axes);
   //
   if (!subrec.isDefined("quality")) {
     return nullptr;
   }
-  Vector<String> quality;
+  Vector<std::string> quality;
   subrec.get("quality", quality);
   Vector<int> iquality(quality.nelements());
   for (unsigned int i = 0; i < iquality.nelements(); i++) {
@@ -417,8 +419,8 @@ Coordinate *QualityCoordinate::clone() const {
   return new QualityCoordinate(*this);
 }
 
-String QualityCoordinate::format(String &units, Coordinate::formatType, double worldValue,
-                                 unsigned int worldAxis, bool, bool, int, bool) const
+std::string QualityCoordinate::format(std::string &units, Coordinate::formatType, double worldValue,
+                                      unsigned int worldAxis, bool, bool, int, bool) const
 //
 // world  abs=rel for Quality
 //
@@ -443,7 +445,7 @@ void QualityCoordinate::makePixelRelative(Vector<double> &pixel) const
   } else {
     ostringstream os;
     os << "Absolute pixel " << index << " is out of range [0.." << nValues_p - 1 << "]";
-    String s(os.str());
+    std::string s(os.str());
     throw(AipsError(s));
   }
 }
@@ -462,7 +464,7 @@ void QualityCoordinate::makePixelAbsolute(Vector<double> &pixel) const
   if (index < 0 || index >= nValues_p) {
     ostringstream os;
     os << "Absolute pixel " << index << " is out of range [0.." << nValues_p - 1 << "]";
-    String s(os.str());
+    std::string s(os.str());
     throw(AipsError(s));
   }
 }
@@ -509,7 +511,7 @@ bool QualityCoordinate::toPixel(double &pixel, const double world) const {
   if (!found) {
     ostringstream os;
     Quality::QualityTypes t0 = toWorld(world);
-    String t = Quality::name(t0);
+    std::string t = Quality::name(t0);
     os << "Quality value " << t << " is not contained in this QualityCoordinate";
     set_error(os.str());
     return false;

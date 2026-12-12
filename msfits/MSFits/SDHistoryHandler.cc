@@ -34,10 +34,12 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/fits/FITS/FITSDateUtil.h>
 #include <casacore/measures/Measures/MEpoch.h>
 #include <casacore/casa/Quanta/MVTime.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -71,8 +73,8 @@ void SDHistoryHandler::attach(MeasurementSet &ms, Vector<bool> &handledCols, con
   initAll(ms, handledCols, row);
 }
 
-void SDHistoryHandler::fill(const Record &, int observationId, const String &message,
-                            const String &priority) {
+void SDHistoryHandler::fill(const Record &, int observationId, const std::string &message,
+                            const std::string &priority) {
   // this always just fills as is
   // don't bother unless there is something there
   if (msHis_p) {
@@ -96,8 +98,8 @@ void SDHistoryHandler::fill(const Record &, int observationId, const String &mes
     msHisCols_p->priority().put(rownr, priority);
     msHisCols_p->objectId().put(rownr, -1);
     msHisCols_p->application().put(rownr, "");
-    msHisCols_p->cliCommand().put(rownr, Vector<String>(1));
-    msHisCols_p->appParams().put(rownr, Vector<String>(1));
+    msHisCols_p->cliCommand().put(rownr, Vector<std::string>(1));
+    msHisCols_p->appParams().put(rownr, Vector<std::string>(1));
   }
 }
 

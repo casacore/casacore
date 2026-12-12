@@ -45,13 +45,15 @@
 #include <casacore/casa/Quanta/Euler.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/LinearSearch.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/BasicMath/Math.h>
 
 #include <wcslib/wcsfix.h>
 
 #include <casacore/casa/iomanip.h>
 #include <casacore/casa/sstream.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -106,8 +108,8 @@ DirectionCoordinate::DirectionCoordinate(MDirection::Types directionType, const 
 
   // Create Projection (throw away projection_p ?)
 
-  String ctypeLon(wcs.ctype[0]);
-  String ctypeLat(wcs.ctype[1]);
+  std::string ctypeLon(wcs.ctype[0]);
+  std::string ctypeLat(wcs.ctype[1]);
   unsigned int n = wcs.npv;
   Vector<double> pars(n);
   for (unsigned int i = 0; i < n; i++) pars(i) = wcs.pv[i].value;
@@ -219,7 +221,7 @@ DirectionCoordinate::~DirectionCoordinate() {
 
 Coordinate::Type DirectionCoordinate::type() const { return Coordinate::DIRECTION; }
 
-String DirectionCoordinate::showType() const { return String("Direction"); }
+std::string DirectionCoordinate::showType() const { return "Direction"; }
 
 unsigned int DirectionCoordinate::nPixelAxes() const { return 2; }
 
@@ -438,9 +440,9 @@ Projection DirectionCoordinate::projection() const
   return projection_p;
 }
 
-Vector<String> DirectionCoordinate::worldAxisNames() const { return names_p; }
+Vector<std::string> DirectionCoordinate::worldAxisNames() const { return names_p; }
 
-Vector<String> DirectionCoordinate::worldAxisUnits() const { return units_p; }
+Vector<std::string> DirectionCoordinate::worldAxisUnits() const { return units_p; }
 
 Vector<double> DirectionCoordinate::referenceValue() const {
   Vector<double> crval(2);
@@ -471,7 +473,7 @@ Vector<double> DirectionCoordinate::referencePixel() const {
   return crpix;
 }
 
-bool DirectionCoordinate::setWorldAxisNames(const Vector<String>& names) {
+bool DirectionCoordinate::setWorldAxisNames(const Vector<std::string>& names) {
   if (!(names.nelements() == nWorldAxes())) {
     set_error("names vector must be of length 2");
     return false;
@@ -481,13 +483,13 @@ bool DirectionCoordinate::setWorldAxisNames(const Vector<String>& names) {
   return true;
 }
 
-bool DirectionCoordinate::setWorldAxisUnits(const Vector<String>& units) {
+bool DirectionCoordinate::setWorldAxisUnits(const Vector<std::string>& units) {
   if (!(units.nelements() == nWorldAxes())) {
     set_error("units vector must be of length 2");
     return false;
   }
   //
-  String error;
+  std::string error;
   Vector<double> factor;
   bool ok = find_scale_factor(error, factor, units, worldAxisUnits());
   if (ok) {
@@ -588,8 +590,8 @@ bool DirectionCoordinate::setReferenceValue(const Vector<double>& refval) {
   return ok;
 }
 
-Vector<String> DirectionCoordinate::axisNames(MDirection::Types type, bool FITSName) {
-  Vector<String> names(2);
+Vector<std::string> DirectionCoordinate::axisNames(MDirection::Types type, bool FITSName) {
+  Vector<std::string> names(2);
   if (FITSName) {
     switch (type) {
       case MDirection::J2000:
@@ -737,8 +739,8 @@ DirectionCoordinate DirectionCoordinate::convert(Quantity& angle,
   ThrowIf(!myClone.setReferencePixel(Vector<double>(2, 0)),
           "Failed to zero reference pixel in temporary coordinate");
   // make the increment and units more friendly for this computation
-  static const String unit = "deg";
-  ThrowIf(!myClone.setWorldAxisUnits(Vector<String>(2, unit)),
+  static const std::string unit = "deg";
+  ThrowIf(!myClone.setWorldAxisUnits(Vector<std::string>(2, unit)),
           "Failed to set world axis units in temporary coordinate");
   Vector<double> cloneInc(2, 1);
   for (unsigned int i = 0; i < 2; ++i) {
@@ -813,9 +815,9 @@ void DirectionCoordinate::getPrecision(int& precision, Coordinate::formatType& f
   }
 }
 
-String DirectionCoordinate::format(String& units, Coordinate::formatType format, double worldValue,
-                                   unsigned int worldAxis, bool isAbsolute, bool showAsAbsolute,
-                                   int precision, bool) const {
+std::string DirectionCoordinate::format(std::string& units, Coordinate::formatType format,
+                                        double worldValue, unsigned int worldAxis, bool isAbsolute,
+                                        bool showAsAbsolute, int precision, bool) const {
   DebugAssert(worldAxis < nWorldAxes(), AipsError);
   DebugAssert(nWorldAxes() == 2, AipsError);
 
@@ -860,7 +862,7 @@ String DirectionCoordinate::format(String& units, Coordinate::formatType format,
   // Check units
 
   static const Unit unitRAD("rad");
-  String nativeUnit = worldAxisUnits()(worldAxis);
+  std::string nativeUnit = worldAxisUnits()(worldAxis);
   if (units.empty()) {
     //            leave empty telling formatLong/Lat to make up something nice
   } else {
@@ -880,7 +882,7 @@ String DirectionCoordinate::format(String& units, Coordinate::formatType format,
   // All latitudes better be -90 -> 90 and we don't need to fiddle them
   // If the units are empty, the formatters will make something up
 
-  String string;
+  std::string string;
   if (worldAxis == 0) {
     string = formatLongitude(units, mVA, gtype, showAsAbsolute, form, prec);
   } else {
@@ -889,14 +891,14 @@ String DirectionCoordinate::format(String& units, Coordinate::formatType format,
 
   // Only return actual units if not TIME formatting
 
-  if (form == Coordinate::TIME) units = String("");
+  if (form == Coordinate::TIME) units = "";
   //
   return string;
 }
 
-String DirectionCoordinate::formatLongitude(String& units, MVAngle& mVA,
-                                            MDirection::GlobalTypes gtype, bool absolute,
-                                            Coordinate::formatType form, int prec) const {
+std::string DirectionCoordinate::formatLongitude(std::string& units, MVAngle& mVA,
+                                                 MDirection::GlobalTypes gtype, bool absolute,
+                                                 Coordinate::formatType form, int prec) const {
   ostringstream oss;
   MVAngle mVA2(mVA);
 
@@ -993,8 +995,8 @@ String DirectionCoordinate::formatLongitude(String& units, MVAngle& mVA,
   return oss.str();
 }
 
-String DirectionCoordinate::formatLatitude(String& units, MVAngle& mVA, bool absolute,
-                                           Coordinate::formatType form, int prec) const {
+std::string DirectionCoordinate::formatLatitude(std::string& units, MVAngle& mVA, bool absolute,
+                                                Coordinate::formatType form, int prec) const {
   ostringstream oss;
   MVAngle mVA2(mVA);
 
@@ -1171,12 +1173,12 @@ bool DirectionCoordinate::near(const Coordinate& other, const Vector<int>& exclu
   return true;
 }
 
-bool DirectionCoordinate::save(RecordInterface& container, const String& fieldName) const {
+bool DirectionCoordinate::save(RecordInterface& container, const std::string& fieldName) const {
   bool ok = (!container.isDefined(fieldName));
   if (ok) {
     Record subrec;
     Projection proj = projection();
-    String system = MDirection::showType(type_p);
+    std::string system = MDirection::showType(type_p);
     //
     subrec.define("system", system);
     subrec.define("projection", proj.name());
@@ -1188,7 +1190,7 @@ bool DirectionCoordinate::save(RecordInterface& container, const String& fieldNa
     subrec.define("axes", worldAxisNames());
     subrec.define("units", worldAxisUnits());
     //
-    String convSystem = MDirection::showType(conversionType_p);
+    std::string convSystem = MDirection::showType(conversionType_p);
     subrec.define("conversionSystem", convSystem);
     //
     subrec.define("longpole", wcs_p.lonpole);  // Always degrees
@@ -1200,7 +1202,7 @@ bool DirectionCoordinate::save(RecordInterface& container, const String& fieldNa
 }
 
 DirectionCoordinate* DirectionCoordinate::restore(const RecordInterface& container,
-                                                  const String& fieldName) {
+                                                  const std::string& fieldName) {
   if (!container.isDefined(fieldName)) {
     ostringstream oss;
     oss << "DirectionCoordinate::restore: "
@@ -1217,7 +1219,7 @@ DirectionCoordinate* DirectionCoordinate::restore(const RecordInterface& contain
         << "system is not defined.";
     throw AipsError(oss.str());
   }
-  String system;
+  std::string system;
   subrec.get("system", system);
   MDirection::Types sys;
   if (!MDirection::getType(sys, system)) {
@@ -1233,7 +1235,7 @@ DirectionCoordinate* DirectionCoordinate::restore(const RecordInterface& contain
         << "Projection parameters are not defined.";
     throw AipsError(oss.str());
   }
-  String projname;
+  std::string projname;
   subrec.get("projection", projname);
   Vector<double> projparms(subrec.toArrayDouble("projection_parameters"));
   Projection proj(Projection::type(projname), projparms);
@@ -1287,7 +1289,7 @@ DirectionCoordinate* DirectionCoordinate::restore(const RecordInterface& contain
         << "axes is not defined.";
     throw AipsError(oss.str());
   }
-  Vector<String> axes;
+  Vector<std::string> axes;
   subrec.get("axes", axes);
   //
   if (!subrec.isDefined("units")) {
@@ -1296,7 +1298,7 @@ DirectionCoordinate* DirectionCoordinate::restore(const RecordInterface& contain
         << "units is not defined.";
     throw AipsError(oss.str());
   }
-  Vector<String> units;
+  Vector<std::string> units;
   subrec.get("units", units);
 
   // Dummy DC which we overwrite.  Use refVal [0.0, 0.5] rather than [0.0, 0.0]
@@ -1322,7 +1324,7 @@ DirectionCoordinate* DirectionCoordinate::restore(const RecordInterface& contain
   // Set the conversion type if it exists
 
   if (subrec.isDefined("conversionSystem")) {
-    String conversionSystem;
+    std::string conversionSystem;
     subrec.get("conversionSystem", conversionSystem);
     MDirection::Types cSystem;
     bool ok = MDirection::getType(cSystem, conversionSystem);
@@ -1386,7 +1388,7 @@ bool DirectionCoordinate::toMix2(Vector<double>& out, const Vector<double>& in,
   double mix_vstep;
   int mix_viter;
   double mix_phi, mix_theta;
-  String errorMsg;
+  std::string errorMsg;
   //
   // Set input world/pixel arrays
   //
@@ -1470,15 +1472,15 @@ Coordinate* DirectionCoordinate::makeFourierCoordinate(const Vector<bool>& axes,
 
   // Find names and units for Fourier coordinate and units to set
   // for this DirectionCoordinate
-  Vector<String> names = worldAxisNames().copy();
-  Vector<String> units = worldAxisUnits().copy();
+  Vector<std::string> names = worldAxisNames().copy();
+  Vector<std::string> units = worldAxisUnits().copy();
   // Not copying causes a reference to this object's units to be passed
   // in to the fourierUnits() call below and they can be changed.
   // That would be bad.
-  Vector<String> unitsCanon = worldAxisUnits().copy();
+  Vector<std::string> unitsCanon = worldAxisUnits().copy();
 
-  Vector<String> namesOut(worldAxisNames().copy());
-  Vector<String> unitsOut(worldAxisUnits().copy());
+  Vector<std::string> namesOut(worldAxisNames().copy());
+  Vector<std::string> unitsOut(worldAxisUnits().copy());
   fourierUnits(namesOut[0], unitsOut[0], unitsCanon[0], Coordinate::DIRECTION, 0, units[0],
                names[0]);
   fourierUnits(namesOut[1], unitsOut[1], unitsCanon[1], Coordinate::DIRECTION, 1, units[1],
@@ -1503,7 +1505,7 @@ Coordinate* DirectionCoordinate::makeFourierCoordinate(const Vector<bool>& axes,
   scale[0] = dc.to_degrees_p[0] / double(shape[0]);
   scale[1] = dc.to_degrees_p[1] / double(shape[1]);
 
-  String errMsg;
+  std::string errMsg;
   std::unique_ptr<LinearXform> pLinearF(linear.fourierInvert(errMsg, axes, crpix, scale));
   if (pLinearF == nullptr) {
     set_error(errMsg);
@@ -1575,8 +1577,8 @@ bool DirectionCoordinate::cylindricalFix(int shapeLong, int shapeLat)
     os << LogIO::NORMAL << "A cylindrical coordinate update was required and applied"
        << LogIO::POST;
   } else {
-    set_error(String("DirectionCoordinate::cylindricalFix - ") +
-              String("Could not convert CYL header to [-180,180] longitude range"));
+    set_error(std::string("DirectionCoordinate::cylindricalFix - ") +
+              "Could not convert CYL header to [-180,180] longitude range");
     return false;
   }
   //
@@ -1682,7 +1684,7 @@ bool DirectionCoordinate::setWorldMixRanges(const IPosition& shape) {
   }
   if (!toWorld(worldOut, pixelIn)) return false;
   //
-  Vector<String> units = worldAxisUnits();
+  Vector<std::string> units = worldAxisUnits();
   double cosdec = cos(worldOut[1] * to_radians_p[1]);
   double fac = 1.0;
 
@@ -1724,7 +1726,7 @@ void DirectionCoordinate::setWorldMixRanges(const Vector<bool>& which,
   AlwaysAssert(world.nelements() == nWorldAxes(), AipsError);
   //
   const Vector<double>& cdelt = increment();
-  const Vector<String>& units = worldAxisUnits();
+  const Vector<std::string>& units = worldAxisUnits();
   //
   Vector<double> pixelIn(referencePixel().copy());
   Vector<double> worldOut;
@@ -1830,7 +1832,7 @@ void DirectionCoordinate::convertFrom(Vector<double>& world) const {
   }
 }
 
-double DirectionCoordinate::putLongInPiRange(double lon, const String& unit) const {
+double DirectionCoordinate::putLongInPiRange(double lon, const std::string& unit) const {
   Unit u(unit);
   Quantum<double> q(lon, u);
   MVAngle mva(q);
@@ -1874,12 +1876,12 @@ void DirectionCoordinate::makeWCS(::wcsprm& wcs, const Matrix<double>& xform,
 
   // Construct FITS ctype vector
 
-  Vector<String> axisNames = DirectionCoordinate::axisNames(directionType, true);
-  Vector<String> ctype = FITSCoordinateUtil::cTypeFromDirection(proj, axisNames, false);
+  Vector<std::string> axisNames = DirectionCoordinate::axisNames(directionType, true);
+  Vector<std::string> ctype = FITSCoordinateUtil::cTypeFromDirection(proj, axisNames, false);
   strncpy(wcs.ctype[0], ctype[0].c_str(), 9);
   strncpy(wcs.ctype[1], ctype[1].c_str(), 9);
   //
-  String name = Projection::name(proj.type());
+  std::string name = Projection::name(proj.type());
   const Vector<double>& projParameters = proj.parameters();
   const unsigned int nProj = projParameters.nelements();
   unsigned int startAt = ((proj.type() == Projection::ZPN) ? 0 : 1);  // Only ZPN uses prjprm->p[0]

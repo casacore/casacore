@@ -27,8 +27,9 @@
 #define CASA_JSONPARSER_H
 
 // # Includes
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
+
+#include <string>
 
 extern "C" {
 int JsonGramwrap();  // yywrap
@@ -74,7 +75,7 @@ class JSonKVMap;
 // AlwaysAssert (jmap.getInt("Version", 1) == 1, AipsError);
 // uInt axis = jmap.get("Axis").getInt();
 // // Get the vector of names from the map and JsonValue.
-// Vector<String> names(jmap.get("Images").getArrayString());
+// Vector<std::string> names(jmap.get("Images").getArrayString());
 // </srcblock>
 // </example>
 
@@ -91,12 +92,12 @@ class JSonKVMap;
 class JsonParser {
  public:
   // Parse the command in the given string and return the resulting map.
-  static JsonKVMap parse(const String& command);
+  static JsonKVMap parse(const std::string& command);
 
   // Parse the given file and return the resulting map.
   // Comments are ignored; they can be indicated by // or # till eol
   // or be enclosed in / * and * /.
-  static JsonKVMap parseFile(const String& fileName);
+  static JsonKVMap parseFile(const std::string& fileName);
 
   // Give the next chunk of input for the scanner.
   static int input(char* buf, int max_size);
@@ -105,7 +106,7 @@ class JsonParser {
   static int& position() { return theirPosition; }
 
   // Remove all possible escape characters and convert as needed (including <src>\uxxxx</src>).
-  static String removeEscapes(const String& in);
+  static std::string removeEscapes(const std::string& in);
 
   // Let the parser set the final KeyValueMap.
   static void setMap(JsonKVMap* map) { theirJsonMap = map; }

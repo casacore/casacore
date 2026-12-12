@@ -36,6 +36,7 @@
 #include <casacore/casa/string.h>  // needed for strerror
 #include <casacore/casa/stdio.h>   // needed for snprintf
 #include <time.h>                  // needed for asctime/localtime on linux
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -47,7 +48,7 @@ File::File() {
 
 File::File(const Path& path) : itsPath(path) {}
 
-File::File(const String& string) : itsPath(string) {}
+File::File(const std::string& string) : itsPath(string) {}
 
 File::File(const File& that) : itsPath(that.itsPath) {}
 
@@ -216,7 +217,7 @@ void File::setPermissions(unsigned int permissions) {
   chmod((itsPath.expandedName()).c_str(), long(permissions));
 }
 
-Path File::newUniqueName(const String& directory, const String& prefix) {
+Path File::newUniqueName(const std::string& directory, const std::string& prefix) {
   // create an new unique name
   char str[32];
   // fill str with the pid and the unique number
@@ -230,7 +231,7 @@ Path File::newUniqueName(const String& directory, const String& prefix) {
   return Path(directory + "/" + prefix + str);
 }
 
-Path File::newUniqueName(const String& directory) {
+Path File::newUniqueName(const std::string& directory) {
   // Uses the function newUniqueName with an empty prefix
   return newUniqueName(directory, "");
 }
@@ -262,12 +263,12 @@ unsigned int File::accessTime() const {
   return buf.st_atime;
 }
 
-String File::accessTimeString() const {
+std::string File::accessTimeString() const {
   // The struct is filled in by mylstat, and the accesstime
   // is returned as a string.
   struct fileSTAT buf;
   getstat(&buf);
-  return String(asctime(localtime(&buf.st_atime)));
+  return asctime(localtime(&buf.st_atime));
 }
 
 unsigned int File::modifyTime() const {
@@ -278,12 +279,12 @@ unsigned int File::modifyTime() const {
   return buf.st_mtime;
 }
 
-String File::modifyTimeString() const {
+std::string File::modifyTimeString() const {
   // The struct is filled in by mylstat, and the modificationtime
   // is returned as a string.
   struct fileSTAT buf;
   getstat(&buf);
-  return String(asctime(localtime(&buf.st_mtime)));
+  return asctime(localtime(&buf.st_mtime));
 }
 
 File::FileWriteStatus File::getWriteStatus() const {
@@ -301,12 +302,12 @@ unsigned int File::statusChangeTime() const {
   return buf.st_ctime;
 }
 
-String File::statusChangeTimeString() const {
+std::string File::statusChangeTimeString() const {
   // The struct is filled in by mylstat, and the statusChangetime
   // is return from buf as a string.
   struct fileSTAT buf;
   getstat(&buf);
-  return String(asctime(localtime(&buf.st_ctime)));
+  return asctime(localtime(&buf.st_ctime));
 }
 
 void File::removeSymLinks() {
@@ -369,12 +370,12 @@ void File::checkTarget(Path& targetName, bool overwrite, bool forDirectory) cons
 #include <sys/vfs.h>
 #endif
 
-String File::getFSType() const {
-  String rstat("Normal");
+std::string File::getFSType() const {
+  std::string rstat("Normal");
   struct fileSTATFS statbuf;
   fileSTATFS(itsPath.dirName().c_str(), &statbuf);
 #ifdef AIPS_DARWIN
-  rstat = String(statbuf.f_fstypename);
+  rstat = std::string(statbuf.f_fstypename);
 #else
   if (statbuf.f_type == 0x0BD00BD0) rstat = "Lustre";
 #endif

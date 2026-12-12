@@ -34,6 +34,8 @@
 #include <casacore/meas/MeasUDF/DirectionEngine.h>
 #include <casacore/tables/TaQL/UDFBase.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -88,14 +90,14 @@ class EarthMagneticUDF : public UDFBase {
   explicit EarthMagneticUDF(FuncType);
 
   // Function to create an object.
-  static UDFBase* makeEMXYZ(const String&);
-  static UDFBase* makeEMANG(const String&);
-  static UDFBase* makeEMLEN(const String&);
-  static UDFBase* makeIGRFXYZ(const String&);
-  static UDFBase* makeIGRFANG(const String&);
-  static UDFBase* makeIGRFLEN(const String&);
-  static UDFBase* makeIGRFLOS(const String&);
-  static UDFBase* makeIGRFLONG(const String&);
+  static UDFBase* makeEMXYZ(const std::string&);
+  static UDFBase* makeEMANG(const std::string&);
+  static UDFBase* makeEMLEN(const std::string&);
+  static UDFBase* makeIGRFXYZ(const std::string&);
+  static UDFBase* makeIGRFANG(const std::string&);
+  static UDFBase* makeIGRFLEN(const std::string&);
+  static UDFBase* makeIGRFLOS(const std::string&);
+  static UDFBase* makeIGRFLONG(const std::string&);
 
   // Setup the object.
   virtual void setup(const Table&, const TaQLStyle&);

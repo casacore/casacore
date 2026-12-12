@@ -33,6 +33,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Quanta/Quantum.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -94,13 +96,13 @@ class WCEllipsoid : public WCRegion {
 
   bool canExtend() const;
 
-  String type() const;
+  std::string type() const;
 
-  static String className();
+  static std::string className();
 
-  static WCEllipsoid* fromRecord(const TableRecord& rec, const String&);
+  static WCEllipsoid* fromRecord(const TableRecord& rec, const std::string&);
 
-  TableRecord toRecord(const String& tableName) const;
+  TableRecord toRecord(const std::string& tableName) const;
 
   LCRegion* doToLCRegion(const CoordinateSystem& csys, const IPosition& latticeShape,
                          const IPosition& pixelAxesMap, const IPosition& outOrder) const;

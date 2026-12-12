@@ -28,11 +28,13 @@
 #include <casacore/tables/LogTables/TableLogSink.h>
 #include <casacore/casa/Logging/LogFilter.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LoggerHolder::LoggerHolder(bool nullSink) : itsRep(new LoggerHolderRep(nullSink)) {}
 
-LoggerHolder::LoggerHolder(const String& logTableName, bool isWritable)
+LoggerHolder::LoggerHolder(const std::string& logTableName, bool isWritable)
     : itsRep(new LoggerHolderRep(logTableName, isWritable)) {}
 
 LoggerHolder::LoggerHolder(const LoggerHolder& that) : itsRep(that.itsRep) {}
@@ -76,7 +78,7 @@ LoggerHolderRep::LoggerHolderRep(bool nullSink)
   itsLogger = LogIO(itsSink);
 }
 
-LoggerHolderRep::LoggerHolderRep(const String& logTableName, bool isWritable)
+LoggerHolderRep::LoggerHolderRep(const std::string& logTableName, bool isWritable)
     : itsTableName(logTableName),
       itsTablePtr(nullptr),
       itsIsWritable(isWritable),

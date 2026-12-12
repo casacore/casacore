@@ -47,6 +47,8 @@
 #include <casacore/casa/sstream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the class (RO)TableRow
 // </summary>
@@ -71,7 +73,7 @@ void a(bool) {
   td.addColumn(ScalarColumnDesc<unsigned int>("ad", "comment for ad"));
   td.addColumn(ScalarColumnDesc<DComplex>("ag"));
   td.addColumn(ArrayColumnDesc<float>("arr1", 3, ColumnDesc::Direct));
-  td.addColumn(ArrayColumnDesc<String>("arr2", 0));
+  td.addColumn(ArrayColumnDesc<std::string>("arr2", 0));
   td.addColumn(ArrayColumnDesc<float>("arr3", 0));
   td.addColumn(ScalarRecordColumnDesc("rec"));
 
@@ -81,7 +83,7 @@ void a(bool) {
   Table tab(newtab, 10);
 
   Cube<float> arrf(IPosition(3, 2, 3, 4));
-  Vector<String> arrs(
+  Vector<std::string> arrs(
       stringToVector("a,bc,def,ghij,klmno,qprstu,vxxyzab,"
                      "cdefghij,klmnopqrs,tuvwxyzabc"));
   indgen(arrf);
@@ -93,7 +95,7 @@ void a(bool) {
   RecordFieldPtr<unsigned int> ad(rec, 1);
   RecordFieldPtr<DComplex> ag(rec, 2);
   RecordFieldPtr<Array<float>> arr1(rec, 3);
-  RecordFieldPtr<Array<String>> arr2(rec, 4);
+  RecordFieldPtr<Array<std::string>> arr2(rec, 4);
   RecordFieldPtr<TableRecord> recfld(rec, 5);
   ArrayColumn<float> arr3(tab, "arr3");
   TableRecord r1;
@@ -122,7 +124,7 @@ void a(bool) {
   ScalarColumn<DComplex> colag(tab, "ag");
   ScalarColumn<TableRecord> colrec(tab, "rec");
   ArrayColumn<float> colarr1(tab, "arr1");
-  ArrayColumn<String> colarr2(tab, "arr2");
+  ArrayColumn<std::string> colarr2(tab, "arr2");
   ArrayColumn<float> colarr3(tab, "arr3");
   int abval;
   unsigned int adval;
@@ -130,7 +132,7 @@ void a(bool) {
   TableRecord recval;
   Cube<float> arrval(IPosition(3, 2, 3, 4));
   Cube<float> arr3val;
-  Array<String> arrstr;
+  Array<std::string> arrstr;
   arrf -= (float)(arrf.nelements() * tab.nrow());
   for (i = 0; i < 10; i++) {
     colab.get(i, abval);
@@ -205,10 +207,10 @@ void b(bool doExcp) {
   RORecordFieldPtr<unsigned int> ad(rowy.record(), 0);
   RORecordFieldPtr<DComplex> ag(rowy.record(), 1);
   RORecordFieldPtr<Array<float>> arr1(rowx.record(), 1);
-  RORecordFieldPtr<Array<String>> arr2(rowy.record(), 2);
+  RORecordFieldPtr<Array<std::string>> arr2(rowy.record(), 2);
   RORecordFieldPtr<Array<float>> arr3(rowy.record(), 3);
   Cube<float> arrf(IPosition(3, 2, 3, 4));
-  Vector<String> arrs(
+  Vector<std::string> arrs(
       stringToVector("a,bc,def,ghij,klmno,qprstu,vxxyzab,"
                      "cdefghij,klmnopqrs,tuvwxyzabc"));
   indgen(arrf);

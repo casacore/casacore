@@ -30,9 +30,11 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/stdio.h>  //# for snprintf
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -122,7 +124,7 @@ void StManColumnIndArrayAipsIO::setShape(rownr_t rownr, const IPosition& shape) 
 StIndArray* StManColumnIndArrayAipsIO::getShape(rownr_t rownr) {
   StIndArray* ptr = STMANINDGETBLOCK(rownr);
   if (ptr == nullptr) {
-    throw(DataManInvOper("ASM: no array in row " + String(std::to_string(rownr)) + " of " +
+    throw(DataManInvOper("ASM: no array in row " + std::to_string(rownr) + " of " +
                          stmanPtr_p->fileName()));
   }
   ptr->getShape(*iosfile_p);

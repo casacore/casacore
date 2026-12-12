@@ -28,7 +28,6 @@
 #define MS_MSSELECTABLETABLE_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/casa/Arrays/Cube.h>
@@ -37,6 +36,8 @@
 #include <casacore/ms/MeasurementSets/MSMainEnums.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/ms/MSSel/MSSelectableMainColumn.h>
+
+#include <string>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -100,7 +101,7 @@ class MSSelectableTable {
 
   virtual void setTable(const Table& table) { table_p = &table; }
   const Table* table() { return table_p; }
-  TableExprNode col(const String& colName) { return table()->col(colName); }
+  TableExprNode col(const std::string& colName) { return table()->col(colName); }
 
   virtual bool isMS() = 0;
   virtual MSSDataType dataType() = 0;
@@ -110,7 +111,7 @@ class MSSelectableTable {
   virtual const MSDataDescription& dataDescription() = 0;
   virtual const MSObservation& observation() = 0;
 
-  virtual String columnName(MSMainEnums::PredefinedColumns nameEnum) = 0;
+  virtual std::string columnName(MSMainEnums::PredefinedColumns nameEnum) = 0;
   virtual const MeasurementSet* asMS() = 0;
 
   virtual MSSelectableMainColumn* mainColumns() = 0;
@@ -201,7 +202,7 @@ class MSInterface : public MSSelectableTable {
   virtual const MSSpectralWindow& spectralWindow() { return asMS()->spectralWindow(); }
   virtual const MSDataDescription& dataDescription() { return asMS()->dataDescription(); }
   virtual const MSObservation& observation() { return asMS()->observation(); }
-  virtual String columnName(MSMainEnums::PredefinedColumns nameEnum) {
+  virtual std::string columnName(MSMainEnums::PredefinedColumns nameEnum) {
     return MS::columnName(nameEnum);
   }
   virtual bool isMS() { return true; }

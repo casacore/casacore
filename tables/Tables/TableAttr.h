@@ -28,8 +28,9 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableLock.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -80,8 +81,8 @@ class TableAttr {
 
   // Construct with given values.
   // <group>
-  explicit TableAttr(const String& name, bool openWritable = false);
-  TableAttr(const String& name, bool openWritable, const TableLock&);
+  explicit TableAttr(const std::string& name, bool openWritable = false);
+  TableAttr(const std::string& name, bool openWritable, const TableLock&);
   // </group>
 
   // Copy constructor (copy semantics).
@@ -101,17 +102,17 @@ class TableAttr {
   // Set the keyword to read/write access.
   void setRW() { openWritable_p = true; }
 
-  void setName(const String& name) { name_p = name; }
+  void setName(const std::string& name) { name_p = name; }
 
   // Get info.
   // <group>
-  const String& name() const { return name_p; }
+  const std::string& name() const { return name_p; }
   bool openWritable() const { return openWritable_p; }
   const TableLock& lockOptions() const { return lockOptions_p; }
   // </group>
 
  private:
-  String name_p;
+  std::string name_p;
   bool openWritable_p;
   TableLock lockOptions_p;
 };

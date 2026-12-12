@@ -38,9 +38,11 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-ColumnsIndexArray::ColumnsIndexArray(const Table& table, const String& columnName)
+ColumnsIndexArray::ColumnsIndexArray(const Table& table, const std::string& columnName)
     : itsLowerKeyPtr(nullptr), itsUpperKeyPtr(nullptr) {
   itsTable = table;
   itsNrrow = itsTable.nrow();
@@ -72,7 +74,7 @@ void ColumnsIndexArray::copy(const ColumnsIndexArray& that) {
   }
 }
 
-const String& ColumnsIndexArray::columnName() const {
+const std::string& ColumnsIndexArray::columnName() const {
   const RecordDesc& desc = itsLowerKeyPtr->description();
   return desc.name(0);
 }
@@ -105,9 +107,9 @@ void ColumnsIndexArray::deleteObjects() {
       delete (Vector<int64_t>*)(itsDataVector);
       break;
     case TpString:
-      delete (RecordFieldPtr<String>*)(itsLowerField);
-      delete (RecordFieldPtr<String>*)(itsUpperField);
-      delete (Vector<String>*)(itsDataVector);
+      delete (RecordFieldPtr<std::string>*)(itsLowerField);
+      delete (RecordFieldPtr<std::string>*)(itsUpperField);
+      delete (Vector<std::string>*)(itsDataVector);
       break;
     default:
       throw(TableError("ColumnsIndexArray: unsupported data type"));
@@ -179,9 +181,9 @@ void ColumnsIndexArray::makeObjects(const RecordDesc& description) {
       break;
     }
     case TpString: {
-      itsLowerField = new RecordFieldPtr<String>(*itsLowerKeyPtr, 0);
-      itsUpperField = new RecordFieldPtr<String>(*itsUpperKeyPtr, 0);
-      itsDataVector = new Vector<String>;
+      itsLowerField = new RecordFieldPtr<std::string>(*itsLowerKeyPtr, 0);
+      itsUpperField = new RecordFieldPtr<std::string>(*itsUpperKeyPtr, 0);
+      itsDataVector = new Vector<std::string>;
       break;
     }
     default:
@@ -203,7 +205,7 @@ void ColumnsIndexArray::readData() {
   Sort sort;
   bool deleteIt;
   const RecordDesc& desc = itsLowerKeyPtr->description();
-  const String& name = desc.name(0);
+  const std::string& name = desc.name(0);
   switch (itsDataType) {
     case TpUChar: {
       Vector<unsigned char>* vecptr = (Vector<unsigned char>*)itsDataVector;
@@ -241,7 +243,7 @@ void ColumnsIndexArray::readData() {
       break;
     }
     case TpString: {
-      Vector<String>* vecptr = (Vector<String>*)itsDataVector;
+      Vector<std::string>* vecptr = (Vector<std::string>*)itsDataVector;
       getArray(*vecptr, name);
       itsData = vecptr->getStorage(deleteIt);
       sort.sortKey(itsData, desc.type(0));
@@ -335,8 +337,8 @@ int ColumnsIndexArray::compare(void* fieldPtr, void* dataPtr, int dataType, rown
       break;
     }
     case TpString: {
-      const String& left = *(*(RecordFieldPtr<String>*)(fieldPtr));
-      const String& right = ((const String*)(dataPtr))[index];
+      const std::string& left = *(*(RecordFieldPtr<std::string>*)(fieldPtr));
+      const std::string& right = ((const std::string*)(dataPtr))[index];
       if (left < right) {
         return -1;
       } else if (left > right) {
@@ -443,14 +445,14 @@ void ColumnsIndexArray::fillRowNumbers(Vector<rownr_t>& rows, rownr_t start, row
 
 void ColumnsIndexArray::setChanged() { itsChanged = true; }
 
-void ColumnsIndexArray::setChanged(const String& columnName) {
+void ColumnsIndexArray::setChanged(const std::string& columnName) {
   const RecordDesc& desc = itsLowerKeyPtr->description();
   if (desc.name(0) == columnName) {
     itsChanged = true;
   }
 }
 
-void ColumnsIndexArray::getArray(Vector<unsigned char>& result, const String& name) {
+void ColumnsIndexArray::getArray(Vector<unsigned char>& result, const std::string& name) {
   ArrayColumn<unsigned char> arrCol(itsTable, name);
   rownr_t nrrow = arrCol.nrow();
   if (nrrow > 0) {
@@ -477,7 +479,7 @@ void ColumnsIndexArray::getArray(Vector<unsigned char>& result, const String& na
   }
 }
 
-void ColumnsIndexArray::getArray(Vector<short>& result, const String& name) {
+void ColumnsIndexArray::getArray(Vector<short>& result, const std::string& name) {
   ArrayColumn<short> arrCol(itsTable, name);
   rownr_t nrrow = arrCol.nrow();
   if (nrrow > 0) {
@@ -504,7 +506,7 @@ void ColumnsIndexArray::getArray(Vector<short>& result, const String& name) {
   }
 }
 
-void ColumnsIndexArray::getArray(Vector<int>& result, const String& name) {
+void ColumnsIndexArray::getArray(Vector<int>& result, const std::string& name) {
   ArrayColumn<int> arrCol(itsTable, name);
   rownr_t nrrow = arrCol.nrow();
   if (nrrow > 0) {
@@ -531,7 +533,7 @@ void ColumnsIndexArray::getArray(Vector<int>& result, const String& name) {
   }
 }
 
-void ColumnsIndexArray::getArray(Vector<unsigned int>& result, const String& name) {
+void ColumnsIndexArray::getArray(Vector<unsigned int>& result, const std::string& name) {
   ArrayColumn<unsigned int> arrCol(itsTable, name);
   rownr_t nrrow = arrCol.nrow();
   if (nrrow > 0) {
@@ -558,7 +560,7 @@ void ColumnsIndexArray::getArray(Vector<unsigned int>& result, const String& nam
   }
 }
 
-void ColumnsIndexArray::getArray(Vector<int64_t>& result, const String& name) {
+void ColumnsIndexArray::getArray(Vector<int64_t>& result, const std::string& name) {
   ArrayColumn<int64_t> arrCol(itsTable, name);
   rownr_t nrrow = arrCol.nrow();
   if (nrrow > 0) {
@@ -585,19 +587,19 @@ void ColumnsIndexArray::getArray(Vector<int64_t>& result, const String& name) {
   }
 }
 
-void ColumnsIndexArray::getArray(Vector<String>& result, const String& name) {
-  ArrayColumn<String> arrCol(itsTable, name);
+void ColumnsIndexArray::getArray(Vector<std::string>& result, const std::string& name) {
+  ArrayColumn<std::string> arrCol(itsTable, name);
   rownr_t nrrow = arrCol.nrow();
   if (nrrow > 0) {
     Block<rownr_t> nrel(nrrow, rownr_t(0));
-    Array<String> arr = arrCol(0);
+    Array<std::string> arr = arrCol(0);
     rownr_t npts = arr.nelements();
     nrel[0] = npts;
     result.resize(nrrow * npts);
     objmove(result.data(), arr.data(), npts);
     for (rownr_t i = 1; i < nrrow; i++) {
       if (arrCol.isDefined(i)) {
-        Array<String> arr = arrCol(i);
+        Array<std::string> arr = arrCol(i);
         rownr_t n = arr.nelements();
         nrel[i] = n;
         if (npts + n > result.nelements()) {

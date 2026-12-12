@@ -28,8 +28,11 @@
 
 // # Includes
 #include <casacore/meas/MeasUDF/MeasEngine.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/ExprDerNode.h>
 #include <casacore/tables/TaQL/ExprNodeArray.h>
+
+#include <string>
 
 namespace casacore {
 
@@ -47,7 +50,7 @@ bool MeasEngine<M>::handleMeasType(const TENShPtr& operand, bool doThrow) {
     }
     return false;
   }
-  String str = operand->getString(0);
+  std::string str = operand->getString(0);
   ToUpperCaseInPlace(str);
   // Let a derived class strip part of the mesaure type (as needed).
   str = stripMeasType(str);
@@ -79,8 +82,8 @@ void MeasEngine<M>::handleMeasArray(const TENShPtr& operand) {
   // Note that the same field names are used as in TableMeasures.
   if (operand->attributes().isDefined("MEASINFO")) {
     const Record& measAttr = operand->attributes().subRecord("MEASINFO");
-    String type = measAttr.asString("type");
-    String ref = measAttr.asString("Ref");
+    std::string type = measAttr.asString("type");
+    std::string ref = measAttr.asString("Ref");
     int valueType = measAttr.asInt("ValueType");
     // Check if type matches.
     if (type != M::showMe()) {
@@ -132,10 +135,9 @@ void MeasEngine<M>::handleMeasArray(const TENShPtr& operand) {
         unsigned int refCode = measTmp.measDesc().getRefCode();
         nodeRefType = static_cast<typename M::Types>(refCode);
         if (itsRefType != M::N_Types && nodeRefType != itsRefType) {
-          throw AipsError("MEAS " + std::string(M::showMe()) + " reference type " +
-                          std::to_string(itsRefType) + " mismatches type " +
-                          std::to_string(nodeRefType) + " of column " +
-                          std::string(tabCol->columnDesc().name()));
+          throw AipsError("MEAS " + M::showMe() + " reference type " + std::to_string(itsRefType) +
+                          " mismatches type " + std::to_string(nodeRefType) + " of column " +
+                          tabCol->columnDesc().name());
         }
         itsRefType = nodeRefType;
       }

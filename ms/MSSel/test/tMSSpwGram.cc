@@ -24,7 +24,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 
 #include <casacore/tables/TaQL/ExprNode.h>
@@ -54,13 +53,15 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main(int argc, const char* argv[]) {
   try {
     if (argc < 3) {
       cout << " please input ms file and selection string on command line " << std::endl;
       return 0;
     }
-    const String msName = argv[1];
+    const std::string msName = argv[1];
     MeasurementSet ms(msName);
     MeasurementSet* mssel;
     Vector<int> selectedIDs;

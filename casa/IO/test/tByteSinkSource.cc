@@ -33,6 +33,8 @@
 #include <casacore/casa/Exceptions.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 const int nrOfTests = 1;
 
 int main() {
@@ -63,7 +65,7 @@ int main() {
     DComplex testDComplex(2.5, 3.8);
     char testChar = 'A';
     unsigned char testuChar = 'B';
-    String testString("This is a teststring");
+    std::string testString("This is a teststring");
 
     auto regularFileIO =
         std::make_shared<RegularFileIO>(Path("tByteSinkSource_tmp.dat1"), ByteIO::New);
@@ -172,7 +174,7 @@ int main() {
     auto canonicalIO = std::make_shared<CanonicalIO>(regularFileIO, 5);
     ByteSinkSource sinkSource(canonicalIO);
 
-    String testString;
+    std::string testString;
     sinkSource << "This is a teststring";
     sinkSource.seek(0);
     sinkSource >> testString;

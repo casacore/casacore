@@ -37,12 +37,13 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/casa/HDF5/HDF5File.h>
 #include <casacore/casa/OS/File.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 
 void doIt(RegionHandler& reghand) {
   IPosition shape(2, 32, 8);
@@ -75,14 +76,14 @@ void doIt(RegionHandler& reghand) {
   delete regptr;
 
   // Get all region names.
-  Vector<String> names = reghand.regionNames();
+  Vector<std::string> names = reghand.regionNames();
   AlwaysAssertExit(names.nelements() == 2);
   AlwaysAssertExit(names(0) == "reg1" || names(1) == "reg1");
   AlwaysAssertExit(names(0) == "regr1" || names(1) == "regr1");
-  Vector<String> rnames = reghand.regionNames(RegionHandler::Regions);
+  Vector<std::string> rnames = reghand.regionNames(RegionHandler::Regions);
   AlwaysAssertExit(rnames.nelements() == 1);
   AlwaysAssertExit(rnames(0) == "regr1");
-  Vector<String> mnames = reghand.regionNames(RegionHandler::Masks);
+  Vector<std::string> mnames = reghand.regionNames(RegionHandler::Masks);
   AlwaysAssertExit(mnames.nelements() == 1);
   AlwaysAssertExit(mnames(0) == "reg1");
 

@@ -58,11 +58,12 @@
 #include <casacore/tables/Tables/TabVecMath.h>
 #include <casacore/tables/Tables/TableCopy.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <sstream>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/OS/Directory.h>
 #include <algorithm>
+#include <string>
 
 namespace casacore {
 
@@ -80,16 +81,16 @@ MSConcat::MSConcat(MeasurementSet& ms)
 IPosition MSConcat::isFixedShape(const TableDesc& td) {
   IPosition fixedShape(0);
   bool isFixed = false;
-  const Vector<String> hypercolumnNames = td.hypercolumnNames();
+  const Vector<std::string> hypercolumnNames = td.hypercolumnNames();
   const unsigned int nHyperCols = hypercolumnNames.nelements();
-  Vector<String> dataColNames, coordColNames, idColNames;
+  Vector<std::string> dataColNames, coordColNames, idColNames;
   unsigned int hc = 0;
   while (isFixed == false && hc < nHyperCols) {
     td.hypercolumnDesc(hypercolumnNames(hc), dataColNames, coordColNames, idColNames);
     const unsigned int nDataCol = dataColNames.nelements();
     unsigned int dc = 0;
     while (isFixed == false && dc < nDataCol) {
-      const String& dataColName = dataColNames(dc);
+      const std::string& dataColName = dataColNames(dc);
       // The order of these if conditions is important as I am trying to get
       // the biggest possible fixed shape.
       if (dataColName == MS::columnName(MS::FLAG_CATEGORY) ||
@@ -136,7 +137,7 @@ bool MSConcat::checkEphIdInField(const MSFieldColumns& otherFldCol) const {
 }
 
 void MSConcat::virtualconcat(MeasurementSet& otherMS, const bool checkShapeAndCateg,
-                             const String& obsidAndScanTableName) {
+                             const std::string& obsidAndScanTableName) {
   LogIO log(LogOrigin("MSConcat", "virtualconcat", WHERE));
 
   bool reindexObsidAndScan = !obsidAndScanTableName.empty();
@@ -939,7 +940,7 @@ void MSConcat::virtualconcat(MeasurementSet& otherMS, const bool checkShapeAndCa
 //--------------------------------------------------------------------
 
 void MSConcat::concatenate(const MeasurementSet& otherMS, const unsigned int handling,
-                           const String& destMSName) {
+                           const std::string& destMSName) {
   LogIO log(LogOrigin("MSConcat", "concatenate", WHERE));
 
   if (destMSName.empty()) {
@@ -1183,7 +1184,7 @@ void MSConcat::concatenate(const MeasurementSet& otherMS, const unsigned int han
   if (destMSName.empty()) {  // no destination MS was given, write to the first MS
     destMS = &itsMS;
   } else {  // copy the structure of otherMS to destMSName, then copy the subtables of itsMS to it
-    String absNewName = Path(destMSName).absoluteName();
+    std::string absNewName = Path(destMSName).absoluteName();
     {
       Table newtab = TableCopy::makeEmptyTable(absNewName, Record(), otherMS, Table::New,
                                                Table::AipsrcEndian, true,
@@ -1765,7 +1766,7 @@ void MSConcat::setTolerance(Quantum<double>& freqTol, Quantum<double>& dirTol) {
 
 void MSConcat::setWeightScale(const float weightScale) {
   if (weightScale < 0) {
-    throw(AipsError(String("MSConcat::setWeightScale: weight scale must be >= 0.")));
+    throw(AipsError(std::string("MSConcat::setWeightScale: weight scale must be >= 0.")));
   }
   itsWeightScale = weightScale;
 }
@@ -1778,15 +1779,18 @@ void MSConcat::checkShape(const IPosition& otherShape) const {
   const unsigned int nAxes = std::min(itsFixedShape.nelements(), otherShape.nelements());
   DebugAssert(nAxes > 0 && nAxes < 4, AipsError);
   if (nAxes > 1 && itsFixedShape(1) != otherShape(1)) {
-    throw(AipsError(
-        String("MSConcat::checkShapes\n") + String("cannot concatenate this measurement set as ") +
-        String("it has a different number of channels\n") + String("and this cannot be changed")));
+    throw(
+        AipsError("MSConcat::checkShapes\n"
+                  "cannot concatenate this measurement set as "
+                  "it has a different number of channels\n"
+                  "and this cannot be changed"));
   }
   if (itsFixedShape(0) != otherShape(0)) {
-    throw(AipsError(String("MSConcat::checkShapes\n") +
-                    String("cannot concatenate this measurement set as ") +
-                    String("it has a different number of correlations\n") +
-                    String("and this cannot be changed")));
+    throw(
+        AipsError("MSConcat::checkShapes\n"
+                  "cannot concatenate this measurement set as "
+                  "it has a different number of correlations\n"
+                  "and this cannot be changed"));
   }
 }
 
@@ -1806,8 +1810,8 @@ IPosition MSConcat::getShape(const MSDataDescColumns& ddCols, const MSSpWindowCo
 
 void MSConcat::checkCategories(const MSMainColumns& otherCols) const {
   LogIO os(LogOrigin("MSConcat", "checkCategories"));
-  const Vector<String> cat = flagCategories();
-  const Vector<String> otherCat = otherCols.flagCategories();
+  const Vector<std::string> cat = flagCategories();
+  const Vector<std::string> otherCat = otherCols.flagCategories();
   const unsigned int nCat = cat.nelements();
   if (nCat != otherCat.nelements()) {
     os << LogIO::WARN << "Flag category column shape does not match in these two MSs.\n"
@@ -2596,14 +2600,14 @@ Block<unsigned int> MSConcat::copyAntennaAndFeed(const MSAntenna& otherAnt,
   MSFeedColumns& feedCols = feed();
   const MSFeedColumns otherFeedCols(otherFeed);
 
-  const String& antIndxName = MSFeed::columnName(MSFeed::ANTENNA_ID);
-  const String& spwIndxName = MSFeed::columnName(MSFeed::SPECTRAL_WINDOW_ID);
+  const std::string& antIndxName = MSFeed::columnName(MSFeed::ANTENNA_ID);
+  const std::string& spwIndxName = MSFeed::columnName(MSFeed::SPECTRAL_WINDOW_ID);
   MSFeed& feed = itsMS.feed();
   const ROTableRow otherFeedRow(otherFeed);
   TableRow feedRow(feed);
   TableRecord feedRecord, feedRecord2;
-  ColumnsIndex feedIndex(otherFeed, Vector<String>(1, antIndxName));
-  ColumnsIndex itsFeedIndex(feed, Vector<String>(1, antIndxName));
+  ColumnsIndex feedIndex(otherFeed, Vector<std::string>(1, antIndxName));
+  ColumnsIndex itsFeedIndex(feed, Vector<std::string>(1, antIndxName));
 
   RecordFieldPtr<int> antInd(feedIndex.accessKey(), antIndxName);
   RecordFieldPtr<int> itsAntInd(itsFeedIndex.accessKey(), antIndxName);
@@ -2864,7 +2868,7 @@ Block<unsigned int> MSConcat::copyField(const MeasurementSet& otherms) {
 
   TableRow fldRow(fld);
   for (unsigned int f = 0; f < nFlds; f++) {
-    String ephPath = otherFieldCols.ephemPath(f);
+    std::string ephPath = otherFieldCols.ephemPath(f);
     double otherOrigTime = otherFieldCols.time()(f);
 
     try {
@@ -2906,7 +2910,7 @@ Block<unsigned int> MSConcat::copyField(const MeasurementSet& otherms) {
 
     bool canUseThisEntry = (newFld >= 0);
     if (canUseThisEntry) {
-      String thisEphPath = fieldCols.ephemPath(newFld);
+      std::string thisEphPath = fieldCols.ephemPath(newFld);
       if (!thisEphPath.empty()) {  // this field uses an ephemeris
         if (ephPath.empty()) {     // the other field does not
           canUseThisEntry = false;
@@ -2960,7 +2964,7 @@ Block<unsigned int> MSConcat::copyField(const MeasurementSet& otherms) {
       if (!ephPath.empty() &&
           otherFieldCols.ephemerisId()(f) > -1) {  // f has a non-trivial ephemeris id
         maxThisEphId++;
-        String ephName = Path(ephPath).baseName();
+        std::string ephName = Path(ephPath).baseName();
         if (!fld.addEphemeris(
                 maxThisEphId, ephPath,
                 ephName.substr(ephName.find("_") + 1, ephName.size() - 4 - ephName.find("_") -
@@ -3326,7 +3330,7 @@ bool MSConcat::updateSource2() {  // to be called after copyField
     if (numrows_this > 0) {  // the source table is not empty
 
       Vector<int> thisId = sourceCol.sourceId().getColumn();
-      Vector<String> thisName = sourceCol.name().getColumn();
+      Vector<std::string> thisName = sourceCol.name().getColumn();
       Vector<int> thisSPWId = sourceCol.spectralWindowId().getColumn();
       Vector<int> thisFSId = fieldCol.sourceId().getColumn();
 
@@ -3491,9 +3495,10 @@ Block<unsigned int> MSConcat::copySpwAndPol(const MSSpectralWindow& otherSpw,
   MSDataDescColumns& ddCols = dataDescription();
 
   const Quantum<double> freqTol = itsFreqTol;
-  const String& spwIdxName = MSDataDescription::columnName(MSDataDescription::SPECTRAL_WINDOW_ID);
-  const String& polIdxName = MSDataDescription::columnName(MSDataDescription::POLARIZATION_ID);
-  Vector<String> ddIndexCols(2);
+  const std::string& spwIdxName =
+      MSDataDescription::columnName(MSDataDescription::SPECTRAL_WINDOW_ID);
+  const std::string& polIdxName = MSDataDescription::columnName(MSDataDescription::POLARIZATION_ID);
+  Vector<std::string> ddIndexCols(2);
   ddIndexCols(0) = spwIdxName;
   ddIndexCols(1) = polIdxName;
   ColumnsIndex ddIndex(itsMS.dataDescription(), ddIndexCols);

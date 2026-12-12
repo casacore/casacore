@@ -35,6 +35,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for record selection.
 // </summary>
@@ -195,7 +197,7 @@ void testExpr2() {
   Array<int64_t> arri;
   Array<double> arrd;
   Array<DComplex> arrc;
-  Array<String> arrs;
+  Array<std::string> arrs;
   Array<MVTime> arrm;
   vars.define("i", 10);
   vars.define("s", "xy");

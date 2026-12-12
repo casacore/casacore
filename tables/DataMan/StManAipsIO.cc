@@ -31,13 +31,15 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/BasicMath/Math.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Utilities/Copy.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Utilities/ValType.h>
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/OS/DOos.h>
 #include <casacore/tables/DataMan/DataManError.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -105,7 +107,7 @@ void StManColumnAipsIO::putData(void* dp, unsigned int nrval, AipsIO& ios) {
       ios.put(nrval, (DComplex*)dp);
       break;
     case TpString:
-      ios.put(nrval, (String*)dp);
+      ios.put(nrval, (std::string*)dp);
       break;
     default:
       throw DataManInvDT("StManAipsIO::putData");
@@ -181,7 +183,7 @@ void StManColumnAipsIO::getData(void* datap, unsigned int inx, unsigned int nrva
       ios.get(nrval, (DComplex*)datap + inx);
       break;
     case TpString:
-      ios.get(nrval, (String*)datap + inx);
+      ios.get(nrval, (std::string*)datap + inx);
       break;
     default:
       throw DataManInvDT("StManAipsIO::getData");
@@ -190,10 +192,10 @@ void StManColumnAipsIO::getData(void* datap, unsigned int inx, unsigned int nrva
 
 StManAipsIO::StManAipsIO() : MSMBase(), uniqnr_p(0), iosfile_p(nullptr) {}
 
-StManAipsIO::StManAipsIO(const String& storageManagerName)
+StManAipsIO::StManAipsIO(const std::string& storageManagerName)
     : MSMBase(storageManagerName), uniqnr_p(0), iosfile_p(nullptr) {}
 
-StManAipsIO::StManAipsIO(const String& storageManagerName, const Record& rec)
+StManAipsIO::StManAipsIO(const std::string& storageManagerName, const Record& rec)
     : MSMBase(storageManagerName, rec), uniqnr_p(0), iosfile_p(nullptr) {}
 
 StManAipsIO::~StManAipsIO() { delete iosfile_p; }
@@ -203,15 +205,15 @@ DataManager* StManAipsIO::clone() const {
   return smp;
 }
 
-DataManager* StManAipsIO::makeObject(const String& storageManagerName, const Record& spec) {
+DataManager* StManAipsIO::makeObject(const std::string& storageManagerName, const Record& spec) {
   StManAipsIO* smp = new StManAipsIO(storageManagerName, spec);
   return smp;
 }
 
-String StManAipsIO::dataManagerType() const { return "StManAipsIO"; }
+std::string StManAipsIO::dataManagerType() const { return "StManAipsIO"; }
 
-DataManagerColumn* StManAipsIO::makeScalarColumn(const String& columnName, int dataType,
-                                                 const String&) {
+DataManagerColumn* StManAipsIO::makeScalarColumn(const std::string& columnName, int dataType,
+                                                 const std::string&) {
   // # Check if data type is not TpOther.
   throwDataTypeOther(columnName, dataType);
   // # Extend colSet_p block if needed.
@@ -222,8 +224,8 @@ DataManagerColumn* StManAipsIO::makeScalarColumn(const String& columnName, int d
   colSet_p[ncolumn()] = colp;
   return colp;
 }
-DataManagerColumn* StManAipsIO::makeDirArrColumn(const String& columnName, int dataType,
-                                                 const String&) {
+DataManagerColumn* StManAipsIO::makeDirArrColumn(const std::string& columnName, int dataType,
+                                                 const std::string&) {
   // # Check if data type is not TpOther.
   throwDataTypeOther(columnName, dataType);
   // # Extend colSet_p block if needed.
@@ -234,8 +236,8 @@ DataManagerColumn* StManAipsIO::makeDirArrColumn(const String& columnName, int d
   colSet_p[ncolumn()] = colp;
   return colp;
 }
-DataManagerColumn* StManAipsIO::makeIndArrColumn(const String& columnName, int dataType,
-                                                 const String&) {
+DataManagerColumn* StManAipsIO::makeIndArrColumn(const std::string& columnName, int dataType,
+                                                 const std::string&) {
   // # Check if data type is not TpOther.
   throwDataTypeOther(columnName, dataType);
   // # Extend colSet_p block if needed.

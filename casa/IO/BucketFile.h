@@ -31,9 +31,10 @@
 #include <casacore/casa/IO/ByteIO.h>
 #include <casacore/casa/IO/MMapfdIO.h>
 #include <casacore/casa/IO/FilebufIO.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <unistd.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -109,7 +110,7 @@ class BucketFile {
   // created for the file. If a MultiFileBase is used, memory-mapped IO
   // cannot be used and mappedFile is ignored.
   explicit BucketFile(
-      const String& fileName, unsigned int bufSizeFile = 0, bool mappedFile = false,
+      const std::string& fileName, unsigned int bufSizeFile = 0, bool mappedFile = false,
       const std::shared_ptr<MultiFileBase>& mfile = std::shared_ptr<MultiFileBase>());
 
   // Create a BucketFile object for an existing file.
@@ -118,7 +119,7 @@ class BucketFile {
   // It can be indicated if a MMapfdIO and/or FilebufIO object must be
   // created for the file. If a MultiFileBase is used, memory-mapped IO
   // cannot be used and mappedFile is ignored.
-  BucketFile(const String& fileName, bool writable, unsigned int bufSizeFile = 0,
+  BucketFile(const std::string& fileName, bool writable, unsigned int bufSizeFile = 0,
              bool mappedFile = false,
              const std::shared_ptr<MultiFileBase>& mfile = std::shared_ptr<MultiFileBase>());
 
@@ -158,7 +159,7 @@ class BucketFile {
   virtual void setRW();
 
   // Get the file name.
-  virtual const String& name() const;
+  virtual const std::string& name() const;
 
   // Has the file logically been indicated as writable?
   bool isWritable() const;
@@ -188,7 +189,7 @@ class BucketFile {
 
  private:
   // The file name.
-  String name_p;
+  std::string name_p;
   // The (logical) writability of the file.
   bool isWritable_p;
   bool isMapped_p;
@@ -210,7 +211,7 @@ class BucketFile {
   void deleteMapBuf();
 };
 
-inline const String& BucketFile::name() const { return name_p; }
+inline const std::string& BucketFile::name() const { return name_p; }
 
 inline bool BucketFile::isWritable() const { return isWritable_p; }
 

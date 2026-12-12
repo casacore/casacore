@@ -27,6 +27,7 @@
 #define IMAGES_IMAGECONCAT_TCC
 
 #include <casacore/images/Images/ImageConcat.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/images/Images/ImageOpener.h>
 
 #include <casacore/casa/OS/Timer.h>
@@ -58,6 +59,7 @@
 #include <casacore/lattices/LEL/LELCoordinates.h>
 #include <limits>
 #include <cstddef>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -146,7 +148,7 @@ ImageInterface<T>* ImageConcat<T>::cloneII() const {
 }
 
 template <class T>
-ImageConcat<T>::ImageConcat(const JsonKVMap& jmap, const String& fileName)
+ImageConcat<T>::ImageConcat(const JsonKVMap& jmap, const std::string& fileName)
     : latticeConcat_p(),
       combineMiscInfo_p(false),
       warnAxisNames_p(true),
@@ -163,13 +165,13 @@ ImageConcat<T>::ImageConcat(const JsonKVMap& jmap, const String& fileName)
   AlwaysAssert(jmap.getInt("Version", 1) == 1, AipsError);
   unsigned int axis = jmap.get("Axis").getInt();
   bool tmpClose = jmap.getBool("TempClose", true);
-  Vector<String> names(jmap.get("Images").getArrayString());
+  Vector<std::string> names(jmap.get("Images").getArrayString());
   latticeConcat_p = LatticeConcat<T>(axis, tmpClose);
   // Combine miscinfo if not defined in the Json file.
   combineMiscInfo_p = !jmap.isDefined("MiscInfo");
   for (unsigned int i = 0; i < names.size(); ++i) {
     // Add directory of parent as needed.
-    String name = Path::addDirectory(names[i], fileName_p);
+    std::string name = Path::addDirectory(names[i], fileName_p);
     LatticeBase* latt = ImageOpener::openImage(name);
     ImageInterface<T>* img = dynamic_cast<ImageInterface<T>*>(latt);
     if (img == nullptr) {
@@ -188,7 +190,7 @@ ImageConcat<T>::ImageConcat(const JsonKVMap& jmap, const String& fileName)
 }
 
 template <class T>
-void ImageConcat<T>::save(const String& fileName) const {
+void ImageConcat<T>::save(const std::string& fileName) const {
   // Note that an ImageConcat is opened by ImageOpener.
   // Check that all images used are persistent.
   for (unsigned int i = 0; i < latticeConcat_p.nlattices(); ++i) {
@@ -199,7 +201,7 @@ void ImageConcat<T>::save(const String& fileName) const {
     }
   }
   // Get the absolute file name.
-  String fullName = Path(fileName).absoluteName();
+  std::string fullName = Path(fileName).absoluteName();
   // Create the directory if not existing already.
   Directory dir(fullName);
   if (!dir.exists()) {
@@ -209,19 +211,19 @@ void ImageConcat<T>::save(const String& fileName) const {
   JsonOut jout(fullName + "/imageconcat.json");
   jout.start();
   jout.write("Version", 1);
-  String dt(ValType::getTypeStr(this->dataType()));
+  std::string dt(ValType::getTypeStr(this->dataType()));
   TrimInPlace(dt);
   jout.write("DataType", dt);
   jout.write("Axis", latticeConcat_p.axis());
   jout.write("TempClose", latticeConcat_p.isTempClose());
-  Vector<String> names(latticeConcat_p.nlattices());
+  Vector<std::string> names(latticeConcat_p.nlattices());
   for (unsigned int i = 0; i < latticeConcat_p.nlattices(); ++i) {
-    String name = latticeConcat_p.lattice(i)->name(false);
-    String fname = Path(name).absoluteName();
+    std::string name = latticeConcat_p.lattice(i)->name(false);
+    std::string fname = Path(name).absoluteName();
     // Make path relative to parent, so parent can be moved.
     names[i] = Path::stripDirectory(fname, fullName);
   }
-  jout.write("Images", Array<String>(names));
+  jout.write("Images", Array<std::string>(names));
   jout.write("MiscInfo", miscInfo().toRecord());
   jout.end();
   fileName_p = fullName;
@@ -260,7 +262,7 @@ bool ImageConcat<T>::isPersistent() const {
 }
 
 template <class T>
-String ImageConcat<T>::imageType() const {
+std::string ImageConcat<T>::imageType() const {
   return "ImageConcat";
 }
 
@@ -498,7 +500,7 @@ void ImageConcat<T>::_checkContiguous(const IPosition& shape1, const CoordinateS
                                        cSys2.stokesCoordinate(coord).stokes());
 
     if (stokes.nelements() == 0) {
-      String coordType = cSys1.spectralAxisNumber() == (int)axis ? "Spectral" : "Tabular";
+      std::string coordType = cSys1.spectralAxisNumber() == (int)axis ? "Spectral" : "Tabular";
       ImageInfo::logMessage(
           warnContig_p, os, relax,
           "Images are not contiguous along the "
@@ -513,7 +515,7 @@ void ImageConcat<T>::_checkContiguous(const IPosition& shape1, const CoordinateS
 
     double inc = cSys1.increment()(worldAxis);
     if (abs(axisVal2 - axisVal1) > 0.01 * abs(inc)) {
-      String coordType = cSys1.spectralAxisNumber() == (int)axis ? "Spectral" : "Tabular";
+      std::string coordType = cSys1.spectralAxisNumber() == (int)axis ? "Spectral" : "Tabular";
       ImageInfo::logMessage(
           warnContig_p, os, relax,
           "Images are not contiguous along the "
@@ -666,7 +668,7 @@ void ImageConcat<T>::setCoordinates()
   } else {
     // The first lattice is enforced to be an image.  Always use its units and names
 
-    String unit, name;
+    std::string unit, name;
     int worldAxis = cSys.pixelAxisToWorldAxis(axis);
     unit = cSys.worldAxisUnits()(worldAxis);
     name = cSys.worldAxisNames()(worldAxis);
@@ -675,7 +677,7 @@ void ImageConcat<T>::setCoordinates()
     // can't make the TC, so fall back to CS from first image
 
     bool ok = true;
-    String msg;
+    std::string msg;
     try {
       if (originalAxisType_p == Coordinate::SPECTRAL) {
         SpectralCoordinate origSpCoord = cSys.spectralCoordinate();
@@ -687,7 +689,7 @@ void ImageConcat<T>::setCoordinates()
         cSys.replaceCoordinate(tc, static_cast<unsigned int>(coord));
       }
       if (!ImageInterface<T>::setCoordinateInfo(cSys)) {
-        String ctype = originalAxisType_p == Coordinate::SPECTRAL ? "Spectral" : "Tabular";
+        std::string ctype = originalAxisType_p == Coordinate::SPECTRAL ? "Spectral" : "Tabular";
         os << "Failed to save new CoordinateSystem with " << ctype << "Coordinate"
            << LogIO::EXCEPTION;
       }
@@ -800,7 +802,7 @@ void ImageConcat<T>::reopen() {
 }
 
 template <class T>
-String ImageConcat<T>::name(bool stripPath) const {
+std::string ImageConcat<T>::name(bool stripPath) const {
   if (fileName_p.empty()) {
     return "Concatenation :";
   }

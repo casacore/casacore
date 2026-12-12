@@ -31,11 +31,12 @@
 
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Quanta/Quantum.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/coordinates/Coordinates/CoordinateSystem.h>
 
 #include <casacore/images/Images/ImageBeamSet.h>
+
+#include <string>
 
 // # Forward declarations
 #include <casacore/casa/iosfwd.h>
@@ -124,14 +125,14 @@ class ImageInfo : public RecordTransformable {
   // <group>
   ImageInfo::ImageTypes imageType() const;
   ImageInfo& setImageType(ImageTypes type);
-  static String imageType(ImageInfo::ImageTypes type);
-  static ImageInfo::ImageTypes imageType(String type);
+  static std::string imageType(ImageInfo::ImageTypes type);
+  static ImageInfo::ImageTypes imageType(std::string type);
   // </group>
 
   // Set and get the Image object name
   // <group>
-  String objectName() const;
-  ImageInfo& setObjectName(const String& object);
+  std::string objectName() const;
+  ImageInfo& setObjectName(const std::string& object);
   // </group>
 
   // Functions to interconvert between an ImageInfo and a record. These
@@ -142,8 +143,8 @@ class ImageInfo : public RecordTransformable {
   // backwards compatibility - null values should be supplied instead.
   // The record field names are: "restoringbeam, imagetype, objectname".
   // <group>
-  virtual bool toRecord(String& error, RecordInterface& outRecord) const;
-  virtual bool fromRecord(String& error, const RecordInterface& inRecord);
+  virtual bool toRecord(std::string& error, RecordInterface& outRecord) const;
+  virtual bool fromRecord(std::string& error, const RecordInterface& inRecord);
   // </group>
 
   // In some circumstances it might be useful to know what the defaults for
@@ -151,7 +152,7 @@ class ImageInfo : public RecordTransformable {
   // The default restoring beam is a null vector.
   // <group>
   static ImageTypes defaultImageType();
-  static String defaultObjectName();
+  static std::string defaultObjectName();
   static GaussianBeam defaultRestoringBeam();
   // </group>
 
@@ -166,8 +167,8 @@ class ImageInfo : public RecordTransformable {
   // <src>error</src> will be returned of length 0 if the return
   // value is true, else it will be length 2.
   // <group>
-  bool toFITS(String& error, RecordInterface& outRecord) const;
-  bool fromFITS(Vector<String>& error, const RecordInterface& inRecord);
+  bool toFITS(std::string& error, RecordInterface& outRecord) const;
+  bool fromFITS(Vector<std::string>& error, const RecordInterface& inRecord);
   // </group>
 
   // This function takes an unofficial fitsValue found on the Stokes axis
@@ -181,13 +182,13 @@ class ImageInfo : public RecordTransformable {
   // It might be useful to know what FITS keyword names are used in to/from
   // FITS so we can remove them so they won't be used more than once. The
   // names are in lower case.
-  static Vector<String> keywordNamesFITS();
+  static Vector<std::string> keywordNamesFITS();
 
   // Convert the Miriad 'btype' strings to the ImageType.  Some
   // Miriad 'btype's are dealt with in Casacore via the Stokes
   // axis (fractional_polarization, polarized_intensity, position_angle)
   // and so these will return Undefined.
-  static ImageInfo::ImageTypes MiriadImageType(const String& type);
+  static ImageInfo::ImageTypes MiriadImageType(const std::string& type);
 
   // Set and get the beam.
   // Zero-based <src>channel</src> and <src>stokes</src> are
@@ -264,7 +265,7 @@ class ImageInfo : public RecordTransformable {
 
   // Check if the beam set matches the coordinate axes sizes.
   void checkBeamSet(const CoordinateSystem& coords, const IPosition& shape,
-                    const String& imageName) const;
+                    const std::string& imageName) const;
 
   // Append the other beamset to this one.
   void appendBeams(ImageInfo& infoThat, int axis, bool relax, LogIO& os,
@@ -301,8 +302,8 @@ class ImageInfo : public RecordTransformable {
 
   // If relax=True, give a warning message if warn=True and set to false.
   // Otherwise give an error showing msg1 only.
-  static void logMessage(bool& warn, LogIO& os, bool relax, const String& msg1,
-                         const String msg2 = String());
+  static void logMessage(bool& warn, LogIO& os, bool relax, const std::string& msg1,
+                         const std::string msg2 = std::string());
 
   // Get the beam area in terms of pixel size of the specified
   // DirectionCoordinate
@@ -326,7 +327,7 @@ class ImageInfo : public RecordTransformable {
   ImageBeamSet _beams;
   mutable bool _warnBeam;  // # tell if warning is already given
   ImageTypes itsImageType;
-  String itsObjectName;
+  std::string itsObjectName;
 };
 
 // <summary> Global functions </summary>

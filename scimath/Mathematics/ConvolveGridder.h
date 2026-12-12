@@ -28,7 +28,8 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/scimath/Mathematics/Gridder.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -40,9 +41,9 @@ template <class Domain, class Range>
 class ConvolveGridder : public Gridder<Domain, Range> {
  public:
   ConvolveGridder(const IPosition& shape, const Vector<Domain>& scale, const Vector<Domain>& offset,
-                  const String& convType = "SF");
+                  const std::string& convType = "SF");
 
-  virtual void setConvolutionFunction(const String& type);
+  virtual void setConvolutionFunction(const std::string& type);
 
   virtual ~ConvolveGridder() {}
 
@@ -65,7 +66,7 @@ class ConvolveGridder : public Gridder<Domain, Range> {
   Vector<int> loc;
   int sampling;
   int support;
-  String cType;
+  std::string cType;
 
  public:
   using Gridder<Domain, Range>::onGrid;

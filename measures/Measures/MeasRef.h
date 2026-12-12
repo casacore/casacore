@@ -32,11 +32,11 @@
 #include <casacore/measures/Measures/MeasFrame.h>
 #include <casacore/casa/iosfwd.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 template <class Ms>
 class MeasRef;
 
@@ -119,7 +119,7 @@ class MeasRef : public MRBase {
   virtual bool empty() const;
   // Check the type of Measure the reference can be used for
   // <group>
-  static const String &showMe();
+  static const std::string &showMe();
   // </group>
   // Return the type of the reference
   // <note role=caution> the following should really be

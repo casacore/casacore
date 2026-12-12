@@ -29,13 +29,14 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class ConstFitsKeywordList;
 class FitsKeywordList;
 class RecordInterface;
 class IPosition;
-class String;
 
 // <summary>
 // A class with static functions to help deal with FITS Keywords.
@@ -104,7 +105,7 @@ class String;
 // Record rec;
 // FitsKeywordList kwl;
 // ConstFitsKeywordList kwlRO;
-// Vector<String> ignore(1);
+// Vector<std::string> ignore(1);
 // ignore(1)= "simple"; // ignore the SIMPLE keyword
 // FITSKeywordUtil::getKeywords(rec, kwlRO, ignore);
 // </srcblock>
@@ -164,23 +165,23 @@ class FITSKeywordUtil {
   // <linkto class=FITSHistoryUtil>FITSHistoryUtil</linkto>.
   // This always returns true.
   static bool getKeywords(RecordInterface &out, ConstFitsKeywordList &in,
-                          const Vector<String> &ignore, bool ignoreHistory = true);
+                          const Vector<std::string> &ignore, bool ignoreHistory = true);
 
   // Remove some keywords from a record. This can be useful
   // if, e.g., you first need to construct a coordinate system from the
   // header, but you later want to remove CROTA etc.
   // The strings in the ignore vector are treated as regular expressions.
-  static void removeKeywords(RecordInterface &out, const Vector<String> &ignore);
+  static void removeKeywords(RecordInterface &out, const Vector<std::string> &ignore);
 
   // Convert a TDIMnnn keyword value into an IPosition.  This returns
   // false if the tdim string has an invalid format.
-  static bool fromTDIM(IPosition &shape, const String &tdim);
+  static bool fromTDIM(IPosition &shape, const std::string &tdim);
 
   // Convert an IPosition to a String appropriate for use as the
   // value of a TDIMnnn keyword.  This returns false if the
   // converted string has more than 71 characters
   // (making it impossible to be used as a string keyword value).
-  static bool toTDIM(String &tdim, const IPosition &shape);
+  static bool toTDIM(std::string &tdim, const IPosition &shape);
 
   // Add a comment/history to the supplied record. It will automatically
   // figure out a unique name and add it to the end. If the comment contains
@@ -194,8 +195,8 @@ class FITSKeywordUtil {
   // Note however that you will generally manipulate History keywords with
   // the class <linkto class=FITSHistoryUtil>FITSHistoryUtil</linkto>.
   // <group>
-  static void addComment(RecordInterface &header, const String &comment);
-  static void addHistory(RecordInterface &header, const String &history);
+  static void addComment(RecordInterface &header, const std::string &comment);
+  static void addHistory(RecordInterface &header, const std::string &history);
   // </group>
 };
 

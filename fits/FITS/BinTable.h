@@ -33,6 +33,7 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -121,7 +122,7 @@ class BinaryTable : public BinaryTableExtension {
   // The table will contain all data from the current row to the end of the
   // BinarTableExtension.If useMiriadSM is true, use the Miriad storage
   // manager for all columns, otherwise AipsIO.
-  Table fullTable(const String &tabName, const Table::TableOption = Table::NewNoReplace,
+  Table fullTable(const std::string &tabName, const Table::TableOption = Table::NewNoReplace,
                   bool useMiriadSM = false);
 
   // This version  of the fullTable return a Memory based table
@@ -156,7 +157,7 @@ class BinaryTable : public BinaryTableExtension {
   // The number of elements for each column of the BinaryTableExtension
   int *nelem;
   // This is a map from column number to column name
-  std::map<int, String> *colNames;
+  std::map<int, std::string> *colNames;
 
   TableRecord kwSet;
 

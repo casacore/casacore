@@ -33,6 +33,8 @@
 #include <casacore/measures/Measures/MCPosition.h>
 #include <casacore/measures/Measures/MeasConvert.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -142,7 +144,7 @@ class PositionEngine : public MeasEngine<MPosition> {
   void handlePosition(int toValueType, const std::vector<TENShPtr>& args, unsigned int& argnr);
 
  private:
-  virtual String stripMeasType(const String& type);
+  virtual std::string stripMeasType(const std::string& type);
   virtual void deriveAttr(const Unit& unit, int nval);
   // Let a derived class set its value type.
   // By default is does nothing.

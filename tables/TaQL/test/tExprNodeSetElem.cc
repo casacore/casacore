@@ -32,6 +32,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for the ExprNodeSetElem selection classes.
 // </summary>
@@ -84,7 +86,7 @@ void checkMatchDComplex(const TableExprNodeSetElem& tset, const DComplex& val, b
   AlwaysAssertExit(res == result);
 }
 
-void checkMatchString(const TableExprNodeSetElem& tset, const String& val, bool result) {
+void checkMatchString(const TableExprNodeSetElem& tset, const std::string& val, bool result) {
   cout << "checkMatchString " << val << ' ' << result << endl;
   bool res = false;
   tset.getElem()->matchString(&res, &val, 1, 0);
@@ -110,8 +112,8 @@ void checkMatchDate(const TableExprNodeSetElem& tset, MVTime val, bool result) {
 
 bool testAttr(const TableExprNodeSetElem& elem, TableExprNodeRep::NodeDataType dt, bool hasStart,
               bool hasEnd, bool hasIncrement, bool isDiscrete, bool isSingle,
-              const String& unit = String(), bool isLeftClosed = false, bool isRightClosed = false,
-              bool isMidWidth = false) {
+              const std::string& unit = std::string(), bool isLeftClosed = false,
+              bool isRightClosed = false, bool isMidWidth = false) {
   bool res =
       (elem.getElem()->dataType() == dt && bool(elem.getElem()->start()) == hasStart &&
        bool(elem.getElem()->end()) == hasEnd && bool(elem.getElem()->increment()) == hasIncrement &&
@@ -400,11 +402,11 @@ void doDiscreteString() {
   {
     TableExprNodeSetElem tset(st);
     AlwaysAssertExit(testAttr(tset, TableExprNodeRep::NTString, true, false, false, true, true));
-    Vector<String> vec;
+    Vector<std::string> vec;
     int64_t cnt = 0;
     tset.getElem()->fillVector(vec, cnt, 0);
     vec.resize(cnt, true);
-    AlwaysAssertExit(allEQ(Vector<String>(1, "abcd"), vec));
+    AlwaysAssertExit(allEQ(Vector<std::string>(1, "abcd"), vec));
     checkMatchString(tset, "abcd", true);
     checkMatchString(tset, "abc", false);
     checkMatchString(tset, "abcde", false);

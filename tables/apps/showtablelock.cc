@@ -30,11 +30,12 @@
 #include <casacore/casa/OS/Path.h>
 #include <stdexcept>
 #include <iostream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
 
-void showVerbose(const String& lockFileName) {
+void showVerbose(const std::string& lockFileName) {
   LockFile lfile(lockFileName);
   TableSyncData data;
   // Read the lock info from the file into a buffer.
@@ -63,7 +64,7 @@ int main(int argc, char* argv[]) {
   }
   int starg = 1;
   bool verbose = false;
-  if (argc > starg && String(argv[starg]) == "-v") {
+  if (argc > starg && std::string(argv[starg]) == "-v") {
     verbose = true;
     starg += 1;
   }
@@ -73,17 +74,17 @@ int main(int argc, char* argv[]) {
     return 1;
   }
   try {
-    String tablename(argv[starg]);
+    std::string tablename(argv[starg]);
     tablename = Path(tablename).absoluteName();
     if (!Table::isReadable(tablename)) {
       cerr << "Table " << tablename << " does not exist (or not readable)" << endl;
       return 1;
     }
-    String lockFileName(tablename + "/table.lock");
+    std::string lockFileName(tablename + "/table.lock");
     unsigned int pid = 0;
     bool permLocked = false;
     unsigned int type = LockFile::showLock(pid, permLocked, lockFileName);
-    String perm;
+    std::string perm;
     if (permLocked) {
       perm = "permanently ";
     }

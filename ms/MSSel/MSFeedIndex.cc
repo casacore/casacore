@@ -39,6 +39,8 @@
 #include <casacore/casa/Quanta/QLogical.h>
 #include <casacore/casa/BasicMath/Math.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSFeedIndex::MSFeedIndex() : MSTableIndex(), msFeedCols_p(nullptr) { ; }
@@ -109,7 +111,7 @@ int MSFeedIndex::compare(const Block<void*>& fieldPtrs, const Block<void*>& data
 }
 
 Vector<int> MSFeedIndex::matchFeedPolznAndAngle(const int& antennaId,
-                                                const Vector<String>& polznType,
+                                                const Vector<std::string>& polznType,
                                                 const Vector<float>& receptorAngle,
                                                 const float& tol, Vector<int>& rowNumbers) {
   // Return all matching row numbers for a given antenna id., and set
@@ -123,7 +125,7 @@ Vector<int> MSFeedIndex::matchFeedPolznAndAngle(const int& antennaId,
   for (unsigned int row = 0; row < nrows; row++) {
     Vector<Quantity> rowAngle;
     msFeedCols_p->receptorAngleQuant().get(row, rowAngle);
-    Vector<String> rowType;
+    Vector<std::string> rowType;
     msFeedCols_p->polarizationType().get(row, rowType);
     receptorMatch(row) = (rowAngle.nelements() == nReceptors && rowType.nelements() == nReceptors);
 

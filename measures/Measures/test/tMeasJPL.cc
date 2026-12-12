@@ -43,6 +43,8 @@
 #include <casacore/casa/fstream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
 #ifdef _OPENMP
@@ -90,7 +92,7 @@ int main() {
       os << "Pluto:      " << val << endl;
     }
     MeasIERS::closeTables();
-    Vector<String> openTables = PlainTable::tableCache().getTableNames();
+    Vector<std::string> openTables = PlainTable::tableCache().getTableNames();
     if (openTables.size() > 0) {
       cout << "ERROR: cache not empty!" << endl;
       for (unsigned int i = 0; i < openTables.size(); ++i) {

@@ -29,11 +29,13 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class FunctionFactoryError : public AipsError {
  public:
-  FunctionFactoryError(const String& message, Category c = GENERAL) : AipsError(message, c) {}
+  FunctionFactoryError(const std::string& message, Category c = GENERAL) : AipsError(message, c) {}
   virtual ~FunctionFactoryError() noexcept;
 };
 
@@ -41,14 +43,14 @@ class UnrecognizedFunctionError : public FunctionFactoryError {
  public:
   // create an exception indicating that the a function of the given name
   // is not recognized
-  UnrecognizedFunctionError(const String& name, Category c = INVALID_ARGUMENT)
-      : FunctionFactoryError(String("Unrecognized function: ") + name, c), fname(name) {}
+  UnrecognizedFunctionError(const std::string& name, Category c = INVALID_ARGUMENT)
+      : FunctionFactoryError("Unrecognized function: " + name, c), fname(name) {}
   virtual ~UnrecognizedFunctionError() noexcept;
 
-  const String& getName() { return fname; }
+  const std::string& getName() { return fname; }
 
  private:
-  String fname;
+  std::string fname;
 };
 
 class InvalidSerializationError : public FunctionFactoryError {
@@ -56,26 +58,26 @@ class InvalidSerializationError : public FunctionFactoryError {
   // create an exception indicating a Record serialization of a
   // Function is invalid.  The error message will be a "Invalid function
   // description in  record: " + reason.
-  InvalidSerializationError(const String& reason, Category c = GENERAL)
+  InvalidSerializationError(const std::string& reason, Category c = GENERAL)
       : FunctionFactoryError(preamble + reason, c), reas(reason) {}
 
   virtual ~InvalidSerializationError() noexcept;
-  const String& getReason() { return reas; }
+  const std::string& getReason() { return reas; }
 
-  static const String preamble;
+  static const std::string preamble;
 
  private:
-  String reas;
+  std::string reas;
 };
 
 class FieldNotFoundError : public InvalidSerializationError {
  public:
-  FieldNotFoundError(const String& field, Category c = GENERAL)
-      : InvalidSerializationError(String("No ") + field + " defined", c), fname(field) {}
+  FieldNotFoundError(const std::string& field, Category c = GENERAL)
+      : InvalidSerializationError("No " + field + " defined", c), fname(field) {}
   virtual ~FieldNotFoundError() noexcept;
 
  private:
-  String fname;
+  std::string fname;
 };
 
 }  // namespace casacore

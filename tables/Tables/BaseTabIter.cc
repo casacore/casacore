@@ -31,6 +31,8 @@
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // BaseTableIterator is the base class for the table iterators.
@@ -41,7 +43,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // numbers of the rows for that iteration step.
 
 BaseTableIterator::BaseTableIterator(const std::shared_ptr<BaseTable>& btp,
-                                     const Block<String>& keys,
+                                     const Block<std::string>& keys,
                                      const Block<std::shared_ptr<BaseCompare>>& cmp,
                                      const Block<int>& order, int option,
                                      bool cacheIterationBoundaries)
@@ -178,7 +180,7 @@ std::shared_ptr<BaseTable> BaseTableIterator::next() {
 
   // If we've reached the end of the table, clear the keyCh_p
   if (lastRow_p == sortTab_p->nrow()) {
-    keyChangeAtLastNext_p = String();
+    keyChangeAtLastNext_p = std::string();
   } else {
     // If not, get the name of the column from the sorting column ID
     keyChangeAtLastNext_p = colPtr_p[*sortIterKeyIdxChangeIt_p]->columnDesc().name();
@@ -228,7 +230,7 @@ std::shared_ptr<BaseTable> BaseTableIterator::noCachedIterBoundariesNext() {
 
   // If we've reached the end of the table, clear the keyCh_p
   if (lastRow_p == nr) {
-    keyChangeAtLastNext_p = String();
+    keyChangeAtLastNext_p = std::string();
   }
   // # Adjust rownrs in case source table is already a RefTable.
   Vector<rownr_t>& rownrs = itp->rowStorage();

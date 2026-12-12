@@ -29,9 +29,9 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/tables/Tables/Table.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/ColumnDesc.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -46,28 +46,28 @@ class Block;
 // </summary>
 struct MSTableMaps {
   // ColEnum -> name
-  std::map<int, String> columnMap_p;
+  std::map<int, std::string> columnMap_p;
   // ColEnum -> DataType
   std::map<int, int> colDTypeMap_p;
   // ColEnum -> comment string
-  std::map<int, String> colCommentMap_p;
+  std::map<int, std::string> colCommentMap_p;
   // ColEnum -> UNIT string
-  std::map<int, String> colUnitMap_p;
+  std::map<int, std::string> colUnitMap_p;
   // ColEnum -> MEASURE_TYPE string
-  std::map<int, String> colMeasureTypeMap_p;
+  std::map<int, std::string> colMeasureTypeMap_p;
   // KeyEnum -> name
-  std::map<int, String> keywordMap_p;
+  std::map<int, std::string> keywordMap_p;
   // KeyEnum -> DataType
   std::map<int, int> keyDTypeMap_p;
   // KeyEnum -> comment string
-  std::map<int, String> keyCommentMap_p;
+  std::map<int, std::string> keyCommentMap_p;
   // The required TableDesc
   TableDesc requiredTD_p;
 
   // Convert a name to a ColEnum or KeyEnum.
-  int columnType(const String& name) const { return mapType(columnMap_p, name); }
-  int keywordType(const String& name) const { return mapType(keywordMap_p, name); }
-  int mapType(const std::map<int, String>&, const String& name) const;
+  int columnType(const std::string& name) const { return mapType(columnMap_p, name); }
+  int keywordType(const std::string& name) const { return mapType(keywordMap_p, name); }
+  int mapType(const std::map<int, std::string>&, const std::string& name) const;
 };
 
 // <summary>
@@ -150,7 +150,7 @@ class MSTable : public Table {
   // check to see if a column is writable
   // <group>
   bool isColumnWritable(ColEnum which) const;
-  bool isColumnWritable(const String& columnName) const {
+  bool isColumnWritable(const std::string& columnName) const {
     return Table::isColumnWritable(columnName);
   }
   bool isColumnWritable(unsigned int columnIndex) const {
@@ -166,22 +166,22 @@ class MSTable : public Table {
 
   // Return the UNIT keyword value associated with the specified column
   // <group>
-  const String& unit(const String& which) const;
-  const String& unit(ColEnum which) const { return unit(columnName(which)); }
+  const std::string& unit(const std::string& which) const;
+  const std::string& unit(ColEnum which) const { return unit(columnName(which)); }
   // </group>
 
   // Convert a ColEnum to the actual column name.
-  static const String& columnName(ColEnum which);
+  static const std::string& columnName(ColEnum which);
   // Convert a name to a ColEnum
-  static ColEnum columnType(const String& name);
+  static ColEnum columnType(const std::string& name);
   //  return the data type for a given ColEnum
   static DataType columnDataType(ColEnum which);
   // return the standard comment for a given ColEnum
-  static const String& columnStandardComment(ColEnum which);
+  static const std::string& columnStandardComment(ColEnum which);
   // return the UNIT string for a given ColEnum
-  static const String& columnUnit(ColEnum which);
+  static const std::string& columnUnit(ColEnum which);
   // return the MEASURE_TYPE string for a given ColEnum
-  static const String& columnMeasureType(ColEnum which);
+  static const std::string& columnMeasureType(ColEnum which);
 
   // add a column to a TableDesc
   // An exception is thrown for an invalid data type.  This indicates a
@@ -192,28 +192,28 @@ class MSTable : public Table {
   //   <li> AipsError
   // </thrown>
   static void addColumnToDesc(TableDesc& tabDesc, ColEnum which, int ndim = -1,
-                              const String& refCol = "");
+                              const std::string& refCol = "");
   // add a column to a TableDesc, defining the shape and setting
   // the ColumnDesc option (Fixed, Undefined, Direct)
   // For Measure columns you can define a variable reference column.
   static void addColumnToDesc(TableDesc& tabDesc, ColEnum which, const IPosition& shape,
-                              ColumnDesc::Option option, const String& refCol = "");
+                              ColumnDesc::Option option, const std::string& refCol = "");
   static void addColumnToDesc(MSTableMaps&, ColEnum which, int ndim = -1,
-                              const String& refCol = "");
+                              const std::string& refCol = "");
   // add a column to a TableDesc, defining the shape and setting
   // the ColumnDesc option (Fixed, Undefined, Direct)
   // For Measure columns you can define a variable reference column.
   static void addColumnToDesc(MSTableMaps&, ColEnum which, const IPosition& shape,
-                              ColumnDesc::Option option, const String& refCol = "");
+                              ColumnDesc::Option option, const std::string& refCol = "");
 
   // </group>
 
   // KeyEnum convenience functions
   // <group name=keywords>
-  static const String& keywordName(KeyEnum which);
-  static KeyEnum keywordType(const String& name);
+  static const std::string& keywordName(KeyEnum which);
+  static KeyEnum keywordType(const std::string& name);
   static DataType keywordDataType(KeyEnum which);
-  static const String& keywordStandardComment(KeyEnum which);
+  static const std::string& keywordStandardComment(KeyEnum which);
 
   // check to see if a keyword exists
   bool isKeyword(KeyEnum which) const;
@@ -250,7 +250,7 @@ class MSTable : public Table {
   // engine is used. "SD" means that CompressComplexSD is used; otherwise
   // CompressComplex is used.
   static void addColumnCompression(TableDesc& td, ColEnum which, bool autoScale = true,
-                                   const String& type = String());
+                                   const std::string& type = std::string());
 
   // </group>
 
@@ -259,11 +259,11 @@ class MSTable : public Table {
   // <group name=tableLikeConstructors>
   // Default constructor for use by derived classes
   MSTable();
-  MSTable(const String& tableName, TableOption option);
-  MSTable(const String& tableName, const TableLock& lockOptions, TableOption option);
-  MSTable(const String& tableName, const String& tableDescName, TableOption option);
-  MSTable(const String& tableName, const String& tableDescName, const TableLock& lockOptions,
-          TableOption option);
+  MSTable(const std::string& tableName, TableOption option);
+  MSTable(const std::string& tableName, const TableLock& lockOptions, TableOption option);
+  MSTable(const std::string& tableName, const std::string& tableDescName, TableOption option);
+  MSTable(const std::string& tableName, const std::string& tableDescName,
+          const TableLock& lockOptions, TableOption option);
   MSTable(SetupNewTable& newTab, rownr_t nrrow, bool initialize);
   MSTable(SetupNewTable& newTab, const TableLock& lockOptions, rownr_t nrrow, bool initialize);
 #ifdef HAVE_MPI
@@ -283,20 +283,21 @@ class MSTable : public Table {
   static MSTableMaps& getMaps();
 
   // Define an entry in the column maps
-  static void colMapDef(MSTableMaps& maps, ColEnum col, const String& colName, DataType colType,
-                        const String& colComment, const String& colUnit = "",
-                        const String& colMeasureType = "");
+  static void colMapDef(MSTableMaps& maps, ColEnum col, const std::string& colName,
+                        DataType colType, const std::string& colComment,
+                        const std::string& colUnit = "", const std::string& colMeasureType = "");
 
   // Define an entry in the keyword maps
-  static void keyMapDef(MSTableMaps& maps, KeyEnum key, const String& keyName, DataType keyType,
-                        const String& keyComment);
+  static void keyMapDef(MSTableMaps& maps, KeyEnum key, const std::string& keyName,
+                        DataType keyType, const std::string& keyComment);
 
   // Return a table that references all columns in this table except for
   // those given in writableColumns, those are empty and writable.
-  Table referenceCopy(const String& newTableName, const Block<String>& writableColumns) const;
+  Table referenceCopy(const std::string& newTableName,
+                      const Block<std::string>& writableColumns) const;
 
   // Convert a ColEnum to the actual column name.
-  inline static const String& columnName(const MSTableMaps& maps, ColEnum which) {
+  inline static const std::string& columnName(const MSTableMaps& maps, ColEnum which) {
     return maps.columnMap_p.at(which);
   }
 
@@ -304,19 +305,19 @@ class MSTable : public Table {
     return DataType(maps.colDTypeMap_p.at(which));
   }
 
-  inline static const String& columnStandardComment(const MSTableMaps& maps, ColEnum which) {
+  inline static const std::string& columnStandardComment(const MSTableMaps& maps, ColEnum which) {
     return maps.colCommentMap_p.at(which);
   }
 
-  inline static const String& columnUnit(const MSTableMaps& maps, ColEnum which) {
+  inline static const std::string& columnUnit(const MSTableMaps& maps, ColEnum which) {
     return maps.colUnitMap_p.at(which);
   }
 
-  inline static const String& columnMeasureType(const MSTableMaps& maps, ColEnum which) {
+  inline static const std::string& columnMeasureType(const MSTableMaps& maps, ColEnum which) {
     return maps.colMeasureTypeMap_p.at(which);
   }
 
-  inline static const String& keywordName(const MSTableMaps& maps, KeyEnum which) {
+  inline static const std::string& keywordName(const MSTableMaps& maps, KeyEnum which) {
     return maps.keywordMap_p.at(which);
   }
 
@@ -324,7 +325,7 @@ class MSTable : public Table {
     return DataType(maps.keyDTypeMap_p.at(which));
   }
 
-  inline static const String& keywordStandardComment(const MSTableMaps& maps, KeyEnum which) {
+  inline static const std::string& keywordStandardComment(const MSTableMaps& maps, KeyEnum which) {
     return maps.keyCommentMap_p.at(which);
   }
 };

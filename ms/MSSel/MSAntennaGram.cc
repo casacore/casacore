@@ -35,6 +35,8 @@
 #include <casacore/ms/MSSel/MSAntennaIndex.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
 
+#include <string>
+
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
 // # Bison defines WHERE, which is also defined in LogOrigin.h (which
@@ -67,7 +69,7 @@ static int posMSAntennaGram = 0;
 
 // # Parse the command.
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-TableExprNode baseMSAntennaGramParseCommand(MSAntennaParse* parser, const String& command,
+TableExprNode baseMSAntennaGramParseCommand(MSAntennaParse* parser, const std::string& command,
                                             Vector<int>& selectedAnts1, Vector<int>& selectedAnts2,
                                             Matrix<int>& selectedBaselines) {
   try {
@@ -84,14 +86,14 @@ TableExprNode baseMSAntennaGramParseCommand(MSAntennaParse* parser, const String
     selectedBaselines.reference(parser->selectedBaselines());
     return parser->node();
   } catch (MSSelectionAntennaError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msAntennaGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
   }
 }
 
-TableExprNode msAntennaGramParseCommand(MSSelectableTable& msLike, const String& command,
+TableExprNode msAntennaGramParseCommand(MSSelectableTable& msLike, const std::string& command,
                                         Vector<int>& selectedAnts1, Vector<int>& selectedAnts2,
                                         Matrix<int>& selectedBaselines) {
   TableExprNode col1TEN = msLike.col(msLike.columnName(MS::ANTENNA1)),
@@ -113,7 +115,7 @@ TableExprNode msAntennaGramParseCommand(MSSelectableTable& msLike, const String&
 }
 
 TableExprNode msAntennaGramParseCommand(Table& subTable, TableExprNode& col1TEN,
-                                        TableExprNode& col2TEN, const String& command,
+                                        TableExprNode& col2TEN, const std::string& command,
                                         Vector<int>& selectedAnts1, Vector<int>& selectedAnts2,
                                         Matrix<int>& selectedBaselines) {
   // TableExprNode col1TEN = msLike.col(msLike.columnName(MS::ANTENNA1)),
@@ -134,7 +136,7 @@ TableExprNode msAntennaGramParseCommand(Table& subTable, TableExprNode& col1TEN,
   return antennaTEN;
 }
 
-TableExprNode msAntennaGramParseCommand(MSAntennaParse* thisParser, const String& command,
+TableExprNode msAntennaGramParseCommand(MSAntennaParse* thisParser, const std::string& command,
                                         Vector<int>& selectedAnts1, Vector<int>& selectedAnts2,
                                         Matrix<int>& selectedBaselines) {
   TableExprNode antennaTEN;
@@ -149,7 +151,7 @@ TableExprNode msAntennaGramParseCommand(MSAntennaParse* thisParser, const String
   return antennaTEN;
 }
 
-TableExprNode msAntennaGramParseCommand(const MeasurementSet* ms, const String& command,
+TableExprNode msAntennaGramParseCommand(const MeasurementSet* ms, const std::string& command,
                                         Vector<int>& selectedAnts1, Vector<int>& selectedAnts2,
                                         Matrix<int>& selectedBaselines) {
   TableExprNode antennaTEN;
@@ -208,7 +210,7 @@ int msAntennaGramInput(char* buf, int max_size) {
 
 void MSAntennaGramerror(const char*) {
   throw(MSSelectionAntennaParseError("Antenna Expression: Parse error at or near '" +
-                                     String(MSAntennaGramtext) + "'"));
+                                     std::string(MSAntennaGramtext) + "'"));
 }
 
 // String msAntennaGramRemoveEscapes (const String& in)

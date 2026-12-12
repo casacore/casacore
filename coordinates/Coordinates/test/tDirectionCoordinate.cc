@@ -54,8 +54,8 @@ DirectionCoordinate makeCoordinate(MDirection::Types type, Projection& proj, Vec
                                    Vector<double>& crpix, Vector<double>& cdelt,
                                    Matrix<double>& xform);
 
-void doit(DirectionCoordinate& lc, MDirection::Types type, const Vector<String>& axisName,
-          const String& axisUnit);
+void doit(DirectionCoordinate& lc, MDirection::Types type, const Vector<std::string>& axisName,
+          const std::string& axisUnit);
 void doit2(DirectionCoordinate& lc, Vector<double>& crval, Vector<double>& crpix,
            Vector<double>& cdelt, Matrix<double>& xform);
 void doit3(DirectionCoordinate& lc);
@@ -66,6 +66,7 @@ void doit7();
 void doit8();
 void doit9();
 void doit10();
+#include <string>
 
 #if defined(USE_THREADS)
 #include <thread>
@@ -124,11 +125,11 @@ int main() {
       DirectionCoordinate lc = makeCoordinate(MDirection::J2000, proj, crval, crpix, cdelt, xform);
       DirectionCoordinate lc2 = makeCoordinate(MDirection::J2000, proj, crval, crpix, cdelt, xform);
       if (!lc.near(lc2)) {
-        throw(AipsError(String("Failed near test 1 because") + lc.errorMessage()));
+        throw(AipsError("Failed near test 1 because" + lc.errorMessage()));
       }
       Vector<int> excludeAxes(1, 0);
       if (!lc.near(lc2, excludeAxes)) {
-        throw(AipsError(String("Failed near test 2 because") + lc.errorMessage()));
+        throw(AipsError("Failed near test 2 because" + lc.errorMessage()));
       }
     }
 
@@ -177,30 +178,30 @@ int main() {
       wcs.flag = -1;
       int iret = wcsini(1, 2, &wcs);
       if (iret != 0) {
-        throw(AipsError(String("Failed to make wcs structure")));
+        throw(AipsError(std::string("Failed to make wcs structure")));
       }
       //
-      String ctype0("RA---SIN");
-      String ctype1("DEC--SIN");
+      std::string ctype0("RA---SIN");
+      std::string ctype1("DEC--SIN");
       //
       strncpy(wcs.ctype[0], ctype0.c_str(), 9);
       strncpy(wcs.ctype[1], ctype1.c_str(), 9);
       //
       iret = wcsset(&wcs);
       if (iret != 0) {
-        throw(AipsError(String("Failed to init wcs structure")));
+        throw(AipsError(std::string("Failed to init wcs structure")));
       }
       //
       DirectionCoordinate dc3(MDirection::J2000, wcs);
       //
       DirectionCoordinate dc4(dc3);
       if (!dc3.near(dc4)) {
-        throw(AipsError(String("wcs interface constructor failed consistency test 1")));
+        throw(AipsError(std::string("wcs interface constructor failed consistency test 1")));
       }
       DirectionCoordinate dc5;
       dc5 = dc3;
       if (!dc5.near(dc3)) {
-        throw(AipsError(String("wcs interface constructor failed consistency test 2")));
+        throw(AipsError(std::string("wcs interface constructor failed consistency test 2")));
       }
       wcsfree(&wcs);
     }
@@ -209,10 +210,10 @@ int main() {
 
     {
       DirectionCoordinate lc = makeCoordinate(MDirection::J2000, proj, crval, crpix, cdelt, xform);
-      Vector<String> axisNames(2);
+      Vector<std::string> axisNames(2);
       axisNames(0) = "Right Ascension";
       axisNames(1) = "Declination";
-      String axisUnit = "rad";
+      std::string axisUnit = "rad";
       doit(lc, MDirection::J2000, axisNames, axisUnit);
     }
     {
@@ -226,10 +227,10 @@ int main() {
     {
       DirectionCoordinate lc =
           makeCoordinate(MDirection::GALACTIC, proj, crval, crpix, cdelt, xform);
-      Vector<String> axisNames(2);
+      Vector<std::string> axisNames(2);
       axisNames(0) = "Longitude";
       axisNames(1) = "Latitude";
-      String axisUnit = "rad";
+      std::string axisUnit = "rad";
       doit(lc, MDirection::GALACTIC, axisNames, axisUnit);
     }
     {
@@ -272,7 +273,7 @@ int main() {
       cout << "cdelt " << cdelt << endl;
       Quantity pixelArea = dc.getPixelArea();
       AlwaysAssert(pixelArea.getValue() == fabs(cdelt[0] * cdelt[1]), AipsError);
-      Vector<String> units = dc.worldAxisUnits();
+      Vector<std::string> units = dc.worldAxisUnits();
       AlwaysAssert(pixelArea.getUnit() == (Quantity(1, units[0]) * Quantity(1, units[1])).getUnit(),
                    AipsError);
     }
@@ -329,7 +330,7 @@ int main() {
       cout << "*** converted " << s << endl;
 
       Vector<double> origRefVal = origGalactic.referenceValue();
-      Vector<String> units = origGalactic.worldAxisUnits();
+      Vector<std::string> units = origGalactic.worldAxisUnits();
       MDirection origRefDir(Quantity(origRefVal[0], units[0]), Quantity(origRefVal[1], units[1]),
                             MDirection::GALACTIC);
       Quantum<Vector<double>> expRefDir =
@@ -540,8 +541,8 @@ DirectionCoordinate makeCoordinate(MDirection::Types type, Projection& proj, Vec
                              crpix(1), 999.0, 999.0);
 }
 
-void doit(DirectionCoordinate& lc, MDirection::Types type, const Vector<String>& axisNames,
-          const String& axisUnit) {
+void doit(DirectionCoordinate& lc, MDirection::Types type, const Vector<std::string>& axisNames,
+          const std::string& axisUnit) {
   // Test copy constructor
 
   {
@@ -584,16 +585,16 @@ void doit(DirectionCoordinate& lc, MDirection::Types type, const Vector<String>&
   if (!allEQ(axisNames, lc.worldAxisNames())) {
     throw(AipsError("Failed world axis name recovery test"));
   }
-  Vector<String> names(axisNames.copy());
+  Vector<std::string> names(axisNames.copy());
   names(0) = "Horsies";
   if (!lc.setWorldAxisNames(names)) {
-    throw(AipsError(String("Failed to set world axis name because") + lc.errorMessage()));
+    throw(AipsError("Failed to set world axis name because" + lc.errorMessage()));
   }
   if (!allEQ(names, lc.worldAxisNames())) {
     throw(AipsError("Failed axis name set/recovery test"));
   }
   //
-  Vector<String> units(2);
+  Vector<std::string> units(2);
   units(0) = axisUnit;
   units(1) = axisUnit;
   if (!allEQ(units, lc.worldAxisUnits())) {
@@ -601,7 +602,7 @@ void doit(DirectionCoordinate& lc, MDirection::Types type, const Vector<String>&
   }
   units(0) = "deg";
   if (!lc.setWorldAxisUnits(units)) {
-    throw(AipsError(String("Failed to set world axis units because ") + lc.errorMessage()));
+    throw(AipsError("Failed to set world axis units because " + lc.errorMessage()));
   }
   if (!allEQ(units, lc.worldAxisUnits())) {
     throw(AipsError("Failed world axis units set/recovery test"));
@@ -615,7 +616,7 @@ void doit(DirectionCoordinate& lc, MDirection::Types type, const Vector<String>&
   }
   DirectionCoordinate* plc = DirectionCoordinate::restore(rec, "Direction");
   if (!plc->near(lc, 1e-6)) {
-    throw(AipsError(String("Restore failed with") + plc->errorMessage()));
+    throw(AipsError("Restore failed with" + plc->errorMessage()));
   }
   delete plc;
   //
@@ -648,7 +649,7 @@ void doit2(DirectionCoordinate& lc, Vector<double>& crval, Vector<double>& crpix
   //
   crval /= 2.0;
   if (!lc.setReferenceValue(crval)) {
-    throw(AipsError(String("Failed to set reference value because") + lc.errorMessage()));
+    throw(AipsError("Failed to set reference value because" + lc.errorMessage()));
   }
   if (!allEQ(crval, lc.referenceValue())) {
     throw(AipsError("Failed reference value set/recovery test"));
@@ -656,7 +657,7 @@ void doit2(DirectionCoordinate& lc, Vector<double>& crval, Vector<double>& crpix
   //
   cdelt *= 3.0;
   if (!lc.setIncrement(cdelt)) {
-    throw(AipsError(String("Failed to set increment because") + lc.errorMessage()));
+    throw(AipsError("Failed to set increment because" + lc.errorMessage()));
   }
   if (!allEQ(cdelt, lc.increment())) {
     throw(AipsError("Failed increment set/recovery test"));
@@ -664,7 +665,7 @@ void doit2(DirectionCoordinate& lc, Vector<double>& crval, Vector<double>& crpix
   //
   crpix += 13.0;
   if (!lc.setReferencePixel(crpix)) {
-    throw(AipsError(String("Failed to set reference pixel because") + lc.errorMessage()));
+    throw(AipsError("Failed to set reference pixel because" + lc.errorMessage()));
   }
   if (!allEQ(crpix, lc.referencePixel())) {
     throw(AipsError("Failed reference pixel set/recovery test"));
@@ -677,7 +678,7 @@ void doit2(DirectionCoordinate& lc, Vector<double>& crval, Vector<double>& crpix
   Vector<double> cdeltOut;
   cdeltOut = cdelt * -2.0;
   if (!lc.setLinearTransform(xform)) {
-    throw(AipsError(String("Failed to set linear transform because") + lc.errorMessage()));
+    throw(AipsError("Failed to set linear transform because" + lc.errorMessage()));
   }
   if (!allEQ(xformOut, lc.linearTransform())) {
     throw(AipsError("Failed linear transform set/recovery test (wrong resulting xform)"));
@@ -697,7 +698,7 @@ void doit3(DirectionCoordinate& lc) {
   //
   pixel = refPix.copy();
   if (!lc.toWorld(world, pixel)) {
-    throw(AipsError(String("toWorld conversion (0) failed because ") + lc.errorMessage()));
+    throw(AipsError("toWorld conversion (0) failed because " + lc.errorMessage()));
   }
   if (!allNear(refVal, world, 1e-6)) {
     throw(AipsError("World values (0) are wrong"));
@@ -705,35 +706,34 @@ void doit3(DirectionCoordinate& lc) {
   //
   world = refVal.copy();
   if (!lc.toPixel(pixel, world)) {
-    throw(AipsError(String("toPixel conversion (0) failed because ") + lc.errorMessage()));
+    throw(AipsError("toPixel conversion (0) failed because " + lc.errorMessage()));
   }
   if (!allNear(refPix, pixel, 1e-6)) {
     throw(AipsError("Pixel values (0) are wrong"));
   }
   //
-  Vector<String> axisUnits = lc.worldAxisUnits().copy();
+  Vector<std::string> axisUnits = lc.worldAxisUnits().copy();
   axisUnits.set("rad");
   if (!lc.setWorldAxisUnits(axisUnits)) {
-    throw(AipsError(String("failed to set world axis units to radians because ") +
-                    lc.errorMessage()));
+    throw(AipsError("failed to set world axis units to radians because " + lc.errorMessage()));
   }
   //
   pixel(0) = 12.2;
   pixel(1) = -22.2;
   //
   if (!lc.toWorld(world, pixel)) {
-    throw(AipsError(String("toWorld conversion (1) failed because ") + lc.errorMessage()));
+    throw(AipsError("toWorld conversion (1) failed because " + lc.errorMessage()));
   }
   Vector<double> pixel2(2);
   if (!lc.toPixel(pixel2, world)) {
-    throw(AipsError(String("toPixel conversion (1) failed because ") + lc.errorMessage()));
+    throw(AipsError("toPixel conversion (1) failed because " + lc.errorMessage()));
   }
   if (!allNear(pixel2, pixel, 1e-6)) {
     throw(AipsError("Coordinate conversion reflection 1 failed"));
   }
   MVDirection dirV;
   if (!lc.toWorld(dirV, pixel)) {
-    throw(AipsError(String("toWorld conversion (3) failed because ") + lc.errorMessage()));
+    throw(AipsError("toWorld conversion (3) failed because " + lc.errorMessage()));
   }
   if (!allNear(dirV.get(), world, 1e-6)) {
     throw(AipsError("Coordinate conversion values (MVDirection) are wrong"));
@@ -744,15 +744,14 @@ void doit3(DirectionCoordinate& lc) {
 
   axisUnits.set("deg");
   if (!lc.setWorldAxisUnits(axisUnits)) {
-    throw(AipsError(String("failed to set world axis units to degrees because ") +
-                    lc.errorMessage()));
+    throw(AipsError("failed to set world axis units to degrees because " + lc.errorMessage()));
   }
   if (!allNear(dirV.get(), world, 1e-6)) {
     throw(AipsError("Coordinate conversion values (MVDirection) are wrong"));
   }
   Vector<double> pixel3;
   if (!lc.toPixel(pixel3, dirV)) {
-    throw(AipsError(String("toPixel conversion (3) failed because ") + lc.errorMessage()));
+    throw(AipsError("toPixel conversion (3) failed because " + lc.errorMessage()));
   }
   if (!allNear(pixel3, pixel, 1e-6)) {
     throw(AipsError("Coordinate conversion reflection 3 failed"));
@@ -760,18 +759,17 @@ void doit3(DirectionCoordinate& lc) {
   //
   MDirection dir;
   if (!lc.toWorld(dir, pixel)) {
-    throw(AipsError(String("toWorld conversion (2) failed because ") + lc.errorMessage()));
+    throw(AipsError("toWorld conversion (2) failed because " + lc.errorMessage()));
   }
   if (!allNear(dir.getValue().get(), world, 1e-6)) {
     throw(AipsError("Coordinate conversion values (MDirection) are wrong"));
   }
   axisUnits.set("rad");
   if (!lc.setWorldAxisUnits(axisUnits)) {
-    throw(AipsError(String("failed to set world axis units to radians because ") +
-                    lc.errorMessage()));
+    throw(AipsError("failed to set world axis units to radians because " + lc.errorMessage()));
   }
   if (!lc.toPixel(pixel3, dir)) {
-    throw(AipsError(String("toPixel conversion (2) failed because ") + lc.errorMessage()));
+    throw(AipsError("toPixel conversion (2) failed because " + lc.errorMessage()));
   }
   if (!allNear(pixel3, pixel, 1e-6)) {
     throw(AipsError("Coordinate conversion reflection 2 failed"));
@@ -779,8 +777,7 @@ void doit3(DirectionCoordinate& lc) {
   MDirection converted = MDirection::Convert(dir, MDirection::SUPERGAL)();
   Vector<double> pixel4;
   if (!lc.toPixel(pixel4, converted)) {
-    throw(AipsError(String("toPixel conversion (3) after conversion failed because ") +
-                    lc.errorMessage()));
+    throw(AipsError("toPixel conversion (3) after conversion failed because " + lc.errorMessage()));
   }
   if (!allNear(pixel4, pixel, 1e-5)) {
     throw(AipsError("Coordinate conversion reflection 3 failed"));
@@ -842,12 +839,12 @@ void doit3(DirectionCoordinate& lc) {
     throw(AipsError("Failed getPrecision test 2"));
   }
   //
-  String unit("rad");
+  std::string unit("rad");
   double val = 0.12343;
   Quantum<double> valq(0.12343, "rad");
   valq.convert(Unit("deg"));
   //
-  String str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
+  std::string str = lc.format(unit, Coordinate::FIXED, val, 0, true, true, 4);
   if (unit != "rad" || str != "0.1234") {
     throw(AipsError("Failed format test 1a"));
   }
@@ -890,7 +887,7 @@ void doit3(DirectionCoordinate& lc) {
   // the formatting is going to do !
   //
   str = lc.format(unit, Coordinate::TIME, val, 0, true, true, 4);
-  String str2 = lc.formatQuantity(unit, Coordinate::TIME, valq, 0, true, true, 4);
+  std::string str2 = lc.formatQuantity(unit, Coordinate::TIME, valq, 0, true, true, 4);
   MDirection::GlobalTypes globalType = dir.globalType(lc.directionType());
   if (globalType == MDirection::GRADEC) {
     if (str != "00:28:17.2843" || str2 != "00:28:17.2843") {
@@ -926,13 +923,13 @@ void doit4(DirectionCoordinate& dC)
 {
   Vector<double> pixelIn(2), worldIn(2), pixelOut, worldOut;
   Vector<bool> pixelAxes(2), worldAxes(2);
-  Vector<String> units = dC.worldAxisUnits().copy();
+  Vector<std::string> units = dC.worldAxisUnits().copy();
   Vector<double> refVal = dC.referenceValue().copy();
   Vector<double> refPix = dC.referencePixel().copy();
   //
   IPosition shape(2, 512);
   if (!dC.setWorldMixRanges(shape)) {
-    throw(AipsError(String("setMixRanges failed because ") + dC.errorMessage()));
+    throw(AipsError("setMixRanges failed because " + dC.errorMessage()));
   }
   //
   // Forced errors
@@ -942,11 +939,11 @@ void doit4(DirectionCoordinate& dC)
   Vector<double> minWorld = dC.worldMixMin().copy();
   Vector<double> maxWorld = dC.worldMixMax().copy();
   if (dC.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, minWorld, maxWorld)) {
-    throw(AipsError(String("Forced fail 1 of toMix did not occur")));
+    throw(AipsError(std::string("Forced fail 1 of toMix did not occur")));
   }
   pixelAxes(0) = true;
   if (dC.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, minWorld, maxWorld)) {
-    throw(AipsError(String("Forced fail 2 of toMix did not occur")));
+    throw(AipsError(std::string("Forced fail 2 of toMix did not occur")));
   }
   //
   // pixel,pixel->world,world
@@ -956,13 +953,13 @@ void doit4(DirectionCoordinate& dC)
   pixelIn = dC.referencePixel().copy();
   //
   if (!dC.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, minWorld, maxWorld)) {
-    throw(AipsError(String("Failed pixel->world conversion failed because ") + dC.errorMessage()));
+    throw(AipsError("Failed pixel->world conversion failed because " + dC.errorMessage()));
   }
   if (!allNear(pixelOut, dC.referencePixel(), 1e-8)) {
-    throw(AipsError(String("Failed pixel->world consistency test 1a")));
+    throw(AipsError(std::string("Failed pixel->world consistency test 1a")));
   }
   if (!allNear(worldOut, dC.referenceValue(), 1e-8)) {
-    throw(AipsError(String("Failed pixel->world consistency test 1b")));
+    throw(AipsError(std::string("Failed pixel->world consistency test 1b")));
   }
   //
   // world,world->pixel,pixel
@@ -971,13 +968,13 @@ void doit4(DirectionCoordinate& dC)
   worldAxes.set(true);
   worldIn = dC.referenceValue().copy();
   if (!dC.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, minWorld, maxWorld)) {
-    throw(AipsError(String("Failed world->pixel conversion failed because ") + dC.errorMessage()));
+    throw(AipsError("Failed world->pixel conversion failed because " + dC.errorMessage()));
   }
   if (!allNear(pixelOut, dC.referencePixel(), 1e-8)) {
-    throw(AipsError(String("Failed world->pixel consistency test 1a")));
+    throw(AipsError(std::string("Failed world->pixel consistency test 1a")));
   }
   if (!allNear(worldOut, dC.referenceValue(), 1e-8)) {
-    throw(AipsError(String("Failed world->pixel consistency test 1b")));
+    throw(AipsError(std::string("Failed world->pixel consistency test 1b")));
   }
   //
   // world,pixel -> pixel,world
@@ -989,13 +986,13 @@ void doit4(DirectionCoordinate& dC)
   worldAxes(0) = true;
   pixelAxes(1) = true;
   if (!dC.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, minWorld, maxWorld)) {
-    throw(AipsError(String("Conversion failed because ") + dC.errorMessage()));
+    throw(AipsError("Conversion failed because " + dC.errorMessage()));
   }
   if (!allNear(pixelOut, dC.referencePixel(), 1e-6)) {
-    throw(AipsError(String("Failed world->pixel consistency test 2a")));
+    throw(AipsError(std::string("Failed world->pixel consistency test 2a")));
   }
   if (!allNear(worldOut, dC.referenceValue(), 1.0e-6)) {
-    throw(AipsError(String("Failed world->pixel consistency test 2b")));
+    throw(AipsError(std::string("Failed world->pixel consistency test 2b")));
   }
   //
   // pixel, world -> world, pixel
@@ -1007,13 +1004,13 @@ void doit4(DirectionCoordinate& dC)
   worldAxes(1) = true;
   pixelAxes(0) = true;
   if (!dC.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, minWorld, maxWorld)) {
-    throw(AipsError(String("Conversion failed because ") + dC.errorMessage()));
+    throw(AipsError("Conversion failed because " + dC.errorMessage()));
   }
   if (!allNear(pixelOut, dC.referencePixel(), 1e-6)) {
-    throw(AipsError(String("Failed world->pixel consistency test 3a")));
+    throw(AipsError(std::string("Failed world->pixel consistency test 3a")));
   }
   if (!allNear(worldOut, dC.referenceValue(), 1e-6)) {
-    throw(AipsError(String("Failed world->pixel consistency test 3b")));
+    throw(AipsError(std::string("Failed world->pixel consistency test 3b")));
   }
   //
   // world,pixel -> pixel,world -> world,pixel
@@ -1028,7 +1025,7 @@ void doit4(DirectionCoordinate& dC)
   Vector<double> saveWorldIn(worldIn.copy());
   Vector<double> savePixelIn(pixelIn.copy());
   if (!dC.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, minWorld, maxWorld)) {
-    throw(AipsError(String("Conversion failed because ") + dC.errorMessage()));
+    throw(AipsError("Conversion failed because " + dC.errorMessage()));
   }
   pixelIn(0) = pixelOut(0);
   worldIn(1) = worldOut(1);
@@ -1037,7 +1034,7 @@ void doit4(DirectionCoordinate& dC)
   worldAxes.set(false);
   worldAxes(1) = true;
   if (!dC.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, minWorld, maxWorld)) {
-    throw(AipsError(String("Conversion failed because ") + dC.errorMessage()));
+    throw(AipsError("Conversion failed because " + dC.errorMessage()));
   }
   if (!near(worldOut(0), saveWorldIn(0), 1e-6)) {
     throw(AipsError("Failed mixed conversion reflection test 1a"));
@@ -1058,7 +1055,7 @@ void doit4(DirectionCoordinate& dC)
   saveWorldIn = worldIn.copy();
   savePixelIn = pixelIn.copy();
   if (!dC.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, minWorld, maxWorld)) {
-    throw(AipsError(String("Conversion failed because ") + dC.errorMessage()));
+    throw(AipsError("Conversion failed because " + dC.errorMessage()));
   }
   pixelIn(1) = pixelOut(1);
   worldIn(0) = worldOut(0);
@@ -1067,7 +1064,7 @@ void doit4(DirectionCoordinate& dC)
   worldAxes.set(false);
   worldAxes(0) = true;
   if (!dC.toMix(worldOut, pixelOut, worldIn, pixelIn, worldAxes, pixelAxes, minWorld, maxWorld)) {
-    throw(AipsError(String("Conversion failed because ") + dC.errorMessage()));
+    throw(AipsError("Conversion failed because " + dC.errorMessage()));
   }
   if (!near(worldOut(1), saveWorldIn(1), 1e-6)) {
     throw(AipsError("Failed mixed conversion reflection test 2a"));
@@ -1092,21 +1089,21 @@ void doit5(DirectionCoordinate& dC)
   // All axes
 
   {
-    dC.setWorldAxisUnits(Vector<String>(2, "arcmin"));
+    dC.setWorldAxisUnits(Vector<std::string>(2, "arcmin"));
     Vector<double> inc(2, 1);
     inc[0] = -1;
     dC.setIncrement(inc);
     std::unique_ptr<Coordinate> pC(dC.makeFourierCoordinate(axes, shape));
     //
-    Vector<String> units2 = pC->worldAxisUnits();
-    Vector<String> names2 = pC->worldAxisNames();
+    Vector<std::string> units2 = pC->worldAxisUnits();
+    Vector<std::string> names2 = pC->worldAxisNames();
     Vector<double> crval2 = pC->referenceValue();
     Vector<double> crpix2 = pC->referencePixel();
     Vector<double> inc2 = pC->increment();
-    if (units2(0) != String("lambda") || units2(1) != String("lambda")) {
+    if (units2(0) != "lambda" || units2(1) != "lambda") {
       throw(AipsError("makeFourierCoordinate (1) failed units test"));
     }
-    if (names2(0) != String("UU") || names2(1) != String("VV")) {
+    if (names2(0) != "UU" || names2(1) != "VV") {
       throw(AipsError("makeFourierCoordinate (1) failed names test"));
     }
     if (!allNear(crval2, 0.0, 1e-13)) {
@@ -1203,8 +1200,8 @@ void doit7() {
   //
   DirectionCoordinate lc = makeCoordinate(MDirection::J2000, proj, crval, crpix, cdelt, xform);
   //
-  Vector<String> units = lc.worldAxisUnits().copy();
-  units = String("deg");
+  Vector<std::string> units = lc.worldAxisUnits().copy();
+  units = std::string("deg");
   lc.setWorldAxisUnits(units);
   Vector<double> rv(2);
   rv(0) = 120.0;
@@ -1215,20 +1212,18 @@ void doit7() {
   MDirection::Types type2;
   lc.getReferenceConversion(type2);
   if (type2 != MDirection::GALACTIC) {
-    throw(AipsError(String("did not recover referenceConversion type")));
+    throw(AipsError(std::string("did not recover referenceConversion type")));
   }
   //
   Vector<double> pixel = lc.referencePixel().copy() + 10.0;
   Vector<double> world;
   if (!lc.toWorld(world, pixel)) {
-    throw(AipsError(String("toWorld + type change conversion (1) failed because ") +
-                    lc.errorMessage()));
+    throw(AipsError("toWorld + type change conversion (1) failed because " + lc.errorMessage()));
   }
   //
   Vector<double> pixel2;
   if (!lc.toPixel(pixel2, world)) {
-    throw(AipsError(String("toPixel + type change conversion (1) failed because ") +
-                    lc.errorMessage()));
+    throw(AipsError("toPixel + type change conversion (1) failed because " + lc.errorMessage()));
   }
   if (!allNear(pixel, pixel2, 1e-5)) {
     throw(AipsError("Reference change conversion reflection 1 failed"));
@@ -1257,10 +1252,10 @@ void doit8() {
     }
     //
     if (!lc.toWorldMany(world, pixel, failures)) {
-      throw(AipsError(String("toWorldMany conversion failed because ") + lc.errorMessage()));
+      throw(AipsError("toWorldMany conversion failed because " + lc.errorMessage()));
     }
     if (!lc.toPixelMany(pixel2, world, failures2)) {
-      throw(AipsError(String("toPixelMany conversion failed because ") + lc.errorMessage()));
+      throw(AipsError("toPixelMany conversion failed because " + lc.errorMessage()));
     }
     //
     if (!allNear(pixel, pixel2, 0.1)) {
@@ -1270,7 +1265,7 @@ void doit8() {
     Vector<double> world2;
     for (int i = 0; i < nCoord; i++) {
       if (!lc.toWorld(world2, pixel.column(i))) {
-        throw(AipsError(String("toWorld failed because ") + lc.errorMessage()));
+        throw(AipsError("toWorld failed because " + lc.errorMessage()));
       }
       if (!allNear(world2, world.column(i), 1e-5)) {
         throw(AipsError("World conversions gave wrong results in toWorldMany"));
@@ -1297,10 +1292,10 @@ void doit8() {
     }
     //
     if (!lc.toWorldMany(world, pixel, failures)) {
-      throw(AipsError(String("toWorldMany conversion failed because ") + lc.errorMessage()));
+      throw(AipsError("toWorldMany conversion failed because " + lc.errorMessage()));
     }
     if (!lc.toPixelMany(pixel2, world, failures2)) {
-      throw(AipsError(String("toPixelMany conversion failed because ") + lc.errorMessage()));
+      throw(AipsError("toPixelMany conversion failed because " + lc.errorMessage()));
     }
     //
     if (!allNear(pixel, pixel2, 0.1)) {
@@ -1310,7 +1305,7 @@ void doit8() {
     Vector<double> world2;
     for (int i = 0; i < nCoord; i++) {
       if (!lc.toWorld(world2, pixel.column(i))) {
-        throw(AipsError(String("toWorld failed because ") + lc.errorMessage()));
+        throw(AipsError("toWorld failed because " + lc.errorMessage()));
       }
       if (!allNear(world2, world.column(i), 1e-5)) {
         throw(AipsError("World conversions gave wrong results in toWorldMany"));
@@ -1339,17 +1334,17 @@ void doit10() {
   DirectionCoordinate dc(MDirection::GALACTIC, Projection::SIN, 0.0, 0.0, -1.0e-6, 1.0e-6, xform,
                          0.0, 0.0, 999.0, 999.0);
   //
-  Vector<String> units = dc.worldAxisUnits().copy();
-  units(0) = String("deg");
-  units(1) = String("deg");
+  Vector<std::string> units = dc.worldAxisUnits().copy();
+  units(0) = "deg";
+  units(1) = "deg";
   if (!dc.setWorldAxisUnits(units)) {
-    throw(AipsError(String("failed to set Units because ") + dc.errorMessage()));
+    throw(AipsError("failed to set Units because " + dc.errorMessage()));
   }
   //
   Vector<double> incr = dc.increment().copy();
   incr(0) = 1.0;
   if (!dc.setIncrement(incr)) {
-    throw(AipsError(String("failed to set increment because ") + dc.errorMessage()));
+    throw(AipsError("failed to set increment because " + dc.errorMessage()));
   }
   //
   /*
@@ -1363,10 +1358,10 @@ void doit10() {
   Vector<double> refPix = dc.referencePixel().copy();
   refPix(0) = 200;
   if (!dc.setReferencePixel(refPix)) {
-    throw(AipsError(String("failed to set refPix because ") + dc.errorMessage()));
+    throw(AipsError("failed to set refPix because " + dc.errorMessage()));
   }
   //
   if (!dc.cylindricalFix(180, 180)) {
-    throw(AipsError(String("failed to make cylindrical fix because") + dc.errorMessage()));
+    throw(AipsError("failed to make cylindrical fix because" + dc.errorMessage()));
   }
 }

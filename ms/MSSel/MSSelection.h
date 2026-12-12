@@ -27,7 +27,6 @@
 #define MS_MSSELECTION_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/measures/Measures/MEpoch.h>
 #include <casacore/measures/Measures/MRadialVelocity.h>
@@ -39,6 +38,7 @@
 #include <casacore/ms/MSSel/MSSelectionErrorHandler.h>
 #include <casacore/ms/MSSel/MSSelectableTable.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -142,12 +142,12 @@ class MSSelection {
   // be parsed immediately.  With mode=PARSE_LATE, the parsing will
   // be done with a call to toTableExprNode().
   MSSelection(const MeasurementSet& ms, const MSSMode& mode = PARSE_NOW,
-              const String& timeExpr = "", const String& antennaExpr = "",
-              const String& fieldExpr = "", const String& spwExpr = "",
-              const String& uvDistExpr = "", const String& taqlExpr = "",
-              const String& polnExpr = "", const String& scanExpr = "",
-              const String& arrayExpr = "", const String& stateExpr = "",
-              const String& observationExpr = "", const String& feedExpr = "");
+              const std::string& timeExpr = "", const std::string& antennaExpr = "",
+              const std::string& fieldExpr = "", const std::string& spwExpr = "",
+              const std::string& uvDistExpr = "", const std::string& taqlExpr = "",
+              const std::string& polnExpr = "", const std::string& scanExpr = "",
+              const std::string& arrayExpr = "", const std::string& stateExpr = "",
+              const std::string& observationExpr = "", const std::string& feedExpr = "");
 
   // Construct from a record representing a selection item at the
   // CLI or user interface level.  This is functionally same as the
@@ -161,29 +161,29 @@ class MSSelection {
   MSSelection& operator=(const MSSelection& other);
 
   // Helper method for converting index vectors to expression strings
-  static String indexExprStr(Vector<int> index);
+  static std::string indexExprStr(Vector<int> index);
 
   // Helper method for converting name vectors to expression strings
-  static String nameExprStr(Vector<String> name);
+  static std::string nameExprStr(Vector<std::string> name);
 
   // Expression setters.  The following set*Expr() methods only set
   // the expressions.  Parsing is done with a call to
   // toTableExprNode().
-  bool setAntennaExpr(const String& antennaExpr);
-  bool setFieldExpr(const String& fieldExpr);
-  bool setSpwExpr(const String& spwExpr);
-  bool setScanExpr(const String& scanExpr);
-  bool setArrayExpr(const String& ArrayExpr);
-  bool setTimeExpr(const String& timeExpr);
-  bool setUvDistExpr(const String& uvDistExpr);
-  bool setTaQLExpr(const String& taqlExpr);
-  bool setPolnExpr(const String& polnExpr);
-  bool setStateExpr(const String& stateExpr);
-  bool setObservationExpr(const String& observationExpr);
-  bool setFeedExpr(const String& feedExpr);
+  bool setAntennaExpr(const std::string& antennaExpr);
+  bool setFieldExpr(const std::string& fieldExpr);
+  bool setSpwExpr(const std::string& spwExpr);
+  bool setScanExpr(const std::string& scanExpr);
+  bool setArrayExpr(const std::string& ArrayExpr);
+  bool setTimeExpr(const std::string& timeExpr);
+  bool setUvDistExpr(const std::string& uvDistExpr);
+  bool setTaQLExpr(const std::string& taqlExpr);
+  bool setPolnExpr(const std::string& polnExpr);
+  bool setStateExpr(const std::string& stateExpr);
+  bool setObservationExpr(const std::string& observationExpr);
+  bool setFeedExpr(const std::string& feedExpr);
 
   // Accessor for the various selection expressions as strings.
-  const String getExpr(const MSExprType type = NO_EXPR);
+  const std::string getExpr(const MSExprType type = NO_EXPR);
 
   // Accessor for result of parsing all of the selection
   // expressions.  The final TableExprNode (TEN) is the result of
@@ -499,7 +499,7 @@ class MSSelection {
   // mssSetData() MSSelectionTools.h which also returns the in-row
   // (corr/chan) slices that can be supplied to the VisIter object
   // for on-the-fly in-row selection.
-  bool getSelectedMS(MeasurementSet& selectedMS, const String& outMSName = "");
+  bool getSelectedMS(MeasurementSet& selectedMS, const std::string& outMSName = "");
 
   void resetMS(const MeasurementSet& ms) {
     resetTEN();
@@ -523,40 +523,43 @@ class MSSelection {
   // <linkto class="MSSelectableTable">MSSelectableTable</linkto>
   // object and calls the reset() method below that works with
   // MSSelectableTable.
-  void reset(const MeasurementSet& ms, const MSSMode& mode = PARSE_NOW, const String& timeExpr = "",
-             const String& antennaExpr = "", const String& fieldExpr = "",
-             const String& spwExpr = "", const String& uvDistExpr = "", const String& taqlExpr = "",
-             const String& polnExpr = "", const String& scanExpr = "", const String& arrayExpr = "",
-             const String& stateExpr = "", const String& observationExpr = "");
+  void reset(const MeasurementSet& ms, const MSSMode& mode = PARSE_NOW,
+             const std::string& timeExpr = "", const std::string& antennaExpr = "",
+             const std::string& fieldExpr = "", const std::string& spwExpr = "",
+             const std::string& uvDistExpr = "", const std::string& taqlExpr = "",
+             const std::string& polnExpr = "", const std::string& scanExpr = "",
+             const std::string& arrayExpr = "", const std::string& stateExpr = "",
+             const std::string& observationExpr = "");
 
   // Add feedExpr; keep old signature for backwards compatibility
   void reset2(const MeasurementSet& ms, const MSSMode& mode = PARSE_NOW,
-              const String& timeExpr = "", const String& antennaExpr = "",
-              const String& fieldExpr = "", const String& spwExpr = "",
-              const String& uvDistExpr = "", const String& taqlExpr = "",
-              const String& polnExpr = "", const String& scanExpr = "",
-              const String& arrayExpr = "", const String& stateExpr = "",
-              const String& observationExpr = "", const String& feedExpr = "");
+              const std::string& timeExpr = "", const std::string& antennaExpr = "",
+              const std::string& fieldExpr = "", const std::string& spwExpr = "",
+              const std::string& uvDistExpr = "", const std::string& taqlExpr = "",
+              const std::string& polnExpr = "", const std::string& scanExpr = "",
+              const std::string& arrayExpr = "", const std::string& stateExpr = "",
+              const std::string& observationExpr = "", const std::string& feedExpr = "");
 
   // This version of reset() works with generic MSSelectableTable
   // object.  Accessing the services of the MSSelection module via
   // this interface is recommended over the version of reset() that
   // uses MeasurementSet.
   void reset(MSSelectableTable& msLike, const MSSMode& mode = PARSE_NOW,
-             const String& timeExpr = "", const String& antennaExpr = "",
-             const String& fieldExpr = "", const String& spwExpr = "",
-             const String& uvDistExpr = "", const String& taqlExpr = "",
-             const String& polnExpr = "", const String& scanExpr = "", const String& arrayExpr = "",
-             const String& stateExpr = "", const String& observationExpr = "");
+             const std::string& timeExpr = "", const std::string& antennaExpr = "",
+             const std::string& fieldExpr = "", const std::string& spwExpr = "",
+             const std::string& uvDistExpr = "", const std::string& taqlExpr = "",
+             const std::string& polnExpr = "", const std::string& scanExpr = "",
+             const std::string& arrayExpr = "", const std::string& stateExpr = "",
+             const std::string& observationExpr = "");
 
   // Add feedExpr; keep old signature for backwards compatibility
   void reset2(MSSelectableTable& msLike, const MSSMode& mode = PARSE_NOW,
-              const String& timeExpr = "", const String& antennaExpr = "",
-              const String& fieldExpr = "", const String& spwExpr = "",
-              const String& uvDistExpr = "", const String& taqlExpr = "",
-              const String& polnExpr = "", const String& scanExpr = "",
-              const String& arrayExpr = "", const String& stateExpr = "",
-              const String& observationExpr = "", const String& feedExpr = "");
+              const std::string& timeExpr = "", const std::string& antennaExpr = "",
+              const std::string& fieldExpr = "", const std::string& spwExpr = "",
+              const std::string& uvDistExpr = "", const std::string& taqlExpr = "",
+              const std::string& polnExpr = "", const std::string& scanExpr = "",
+              const std::string& arrayExpr = "", const std::string& stateExpr = "",
+              const std::string& observationExpr = "", const std::string& feedExpr = "");
 
   // Set the maximum value acceptable for SCAN, OBSERVATION or
   // SUB-ARRAY IDs. The main-table columns for these do not refere
@@ -597,7 +600,7 @@ class MSSelection {
   void fromSelectionItem(const Record& selectionItem);
 
   // Check if record field exists and is not unset
-  bool definedAndSet(const Record& inpRec, const String& fieldName);
+  bool definedAndSet(const Record& inpRec, const std::string& fieldName);
 
   // Convert an MS select string to TaQL
   //   const String msToTaQL(const String& msSelect) {};
@@ -605,18 +608,18 @@ class MSSelection {
   TableExprNode fullTEN_p;
   const MeasurementSet* ms_p;
   // Selection expressions
-  String antennaExpr_p;
-  String fieldExpr_p;
-  String spwExpr_p;
-  String scanExpr_p;
-  String arrayExpr_p;
-  String timeExpr_p;
-  String uvDistExpr_p;
-  String polnExpr_p;
-  String taqlExpr_p;
-  String stateExpr_p;
-  String observationExpr_p;
-  String feedExpr_p;
+  std::string antennaExpr_p;
+  std::string fieldExpr_p;
+  std::string spwExpr_p;
+  std::string scanExpr_p;
+  std::string arrayExpr_p;
+  std::string timeExpr_p;
+  std::string uvDistExpr_p;
+  std::string polnExpr_p;
+  std::string taqlExpr_p;
+  std::string stateExpr_p;
+  std::string observationExpr_p;
+  std::string feedExpr_p;
   // Priority
   Vector<int> exprOrder_p;
   Vector<int> antenna1IDs_p, antenna2IDs_p, fieldIDs_p, spwIDs_p, scanIDs_p, arrayIDs_p, ddIDs_p,

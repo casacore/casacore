@@ -32,6 +32,7 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <vector>
+#include <string>
 
 // # Forward Declarations
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -104,11 +105,12 @@ class TableProxy {
   TableProxy(const Table& table) : table_p(table) {}
 
   // Open the table with a given name.
-  TableProxy(const String& tableName, const Record& lockOptions, int option);
+  TableProxy(const std::string& tableName, const Record& lockOptions, int option);
 
   // Create a table with given name and description, etc.
-  TableProxy(const String& tableName, const Record& lockOptions, const String& endianFormat,
-             const String& memType, int64_t nrow, const Record& tableDesc, const Record& dmInfo);
+  TableProxy(const std::string& tableName, const Record& lockOptions,
+             const std::string& endianFormat, const std::string& memType, int64_t nrow,
+             const Record& tableDesc, const Record& dmInfo);
 
   // Create a table object to concatenate a number of similar tables.
   // The keyword set of the first table is take as the keyword set of the
@@ -119,10 +121,12 @@ class TableProxy {
   // Hence some dummy arguments are added.
   //</note>
   // <group>
-  TableProxy(const Vector<String>& tableNames, const Vector<String>& concatenateSubTableNames,
-             const Record& lockOptions, int option);
-  TableProxy(const std::vector<TableProxy>& tables, const Vector<String>& concatenateSubTableNames,
-             int dummy1 = 0, int dummy2 = 0, int dummy3 = 0);
+  TableProxy(const Vector<std::string>& tableNames,
+             const Vector<std::string>& concatenateSubTableNames, const Record& lockOptions,
+             int option);
+  TableProxy(const std::vector<TableProxy>& tables,
+             const Vector<std::string>& concatenateSubTableNames, int dummy1 = 0, int dummy2 = 0,
+             int dummy3 = 0);
   // </group>
 
   // Create a table object from a table command (as defined in TableGram).
@@ -133,17 +137,17 @@ class TableProxy {
   // If the command string contains no GIVING part, the resulting
   // table is temporary and its name is blank.
   // </note>
-  TableProxy(const String& command, const std::vector<TableProxy>& tables);
+  TableProxy(const std::string& command, const std::vector<TableProxy>& tables);
 
   // Create a table from an Ascii file.
   // It fills a string containing the names and types
   // of the columns (in the form COL1=R, COL2=D, ...).
   // The string can be obtained using getAsciiFormat.
-  TableProxy(const String& fileName, const String& headerName, const String& tableName,
-             bool autoHeader, const IPosition& autoShape, const String& separator,
-             const String& commentMarker, int64_t firstLine, int64_t lastLine,
-             const Vector<String>& columnNames = Vector<String>(),
-             const Vector<String>& dataTypes = Vector<String>());
+  TableProxy(const std::string& fileName, const std::string& headerName,
+             const std::string& tableName, bool autoHeader, const IPosition& autoShape,
+             const std::string& separator, const std::string& commentMarker, int64_t firstLine,
+             int64_t lastLine, const Vector<std::string>& columnNames = Vector<std::string>(),
+             const Vector<std::string>& dataTypes = Vector<std::string>());
 
   // Copy constructor.
   TableProxy(const TableProxy&);
@@ -156,7 +160,7 @@ class TableProxy {
 
   // Select the given rows from the table and create a new (reference) table.
   // If outName is not empty, the new table is made persistent with that name.
-  TableProxy selectRows(const Vector<int64_t>& rownrs, const String& outName);
+  TableProxy selectRows(const Vector<int64_t>& rownrs, const std::string& outName);
 
   // Reopen the table for read/write.
   void reopenRW();
@@ -172,7 +176,7 @@ class TableProxy {
 
   // Get the endian format of the table.
   // It fills the result with value "big" or "little".
-  String endianFormat() const;
+  std::string endianFormat() const;
 
   // Acquire a (read or write) lock on the table.
   void lock(bool mode, int nattempts);
@@ -215,16 +219,18 @@ class TableProxy {
   // shape [4,64] is given in the header like D4,64. If the column is variable
   // shaped, the shape of the first cell is used and a warning message is
   // returned.
-  String toAscii(const String& asciiFile, const String& headerFile, const Vector<String>& columns,
-                 const String& sep, const Vector<int>& precision, bool useBrackets);
+  std::string toAscii(const std::string& asciiFile, const std::string& headerFile,
+                      const Vector<std::string>& columns, const std::string& sep,
+                      const Vector<int>& precision, bool useBrackets);
 
   // Rename the table
-  void rename(const String& newTableName);
+  void rename(const std::string& newTableName);
 
   // Copy the table (possibly a deep copy).
   // If noRows=True, an empty table is created.
-  TableProxy copy(const String& newTableName, bool toMemoryTable, bool deepCopy, bool valueCopy,
-                  const String& endianFormat, const Record& dminfo, bool noRows);
+  TableProxy copy(const std::string& newTableName, bool toMemoryTable, bool deepCopy,
+                  bool valueCopy, const std::string& endianFormat, const Record& dminfo,
+                  bool noRows);
 
   // Copy rows from one table to another.
   // If startOut<0, it is set to the end of the output table.
@@ -240,7 +246,7 @@ class TableProxy {
   void putTableInfo(const Record& value);
 
   // Add a line to the TableInfo readme.
-  void addReadmeLine(const String& line);
+  void addReadmeLine(const std::string& line);
 
   // Test if a table is readable.
   bool isReadable() const;
@@ -249,16 +255,16 @@ class TableProxy {
   bool isWritable() const;
 
   // Set the maximum cache size for the given column in the table.
-  void setMaximumCacheSize(const String& columnName, int nbytes);
+  void setMaximumCacheSize(const std::string& columnName, int nbytes);
 
   // Add one or more columns to the table.
   void addColumns(const Record& tableDesc, const Record& dminfo, bool addToParent);
 
   // Rename a column in the table.
-  void renameColumn(const String& nameOld, const String& nameNew);
+  void renameColumn(const std::string& nameOld, const std::string& nameNew);
 
   // Remove one or more columns from the table.
-  void removeColumns(const Vector<String>& columnNames);
+  void removeColumns(const Vector<std::string>& columnNames);
 
   // Add rows to the table.
   void addRow(int64_t nrow);
@@ -271,24 +277,25 @@ class TableProxy {
   // nrow=-1 means until the end of the table.
   // incr is the step in row number.
   // <group>
-  ValueHolder getColumn(const String& columnName, int64_t row, int64_t nrow, int64_t incr);
-  void getColumnVH(const String& columnName, int64_t row, int64_t nrow, int64_t incr,
+  ValueHolder getColumn(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr);
+  void getColumnVH(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
                    const ValueHolder& vh);
-  Record getVarColumn(const String& columnName, int64_t row, int64_t nrow, int64_t incr);
+  Record getVarColumn(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr);
   // </group>
 
   // Get some or all value slices from a column in the table.
   // If the inc vector is empty, it defaults to all 1.
   // <group>
-  ValueHolder getColumnSlice(const String& columnName, int64_t row, int64_t nrow, int64_t incr,
+  ValueHolder getColumnSlice(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
                              const Vector<int>& blc, const Vector<int>& trc,
                              const Vector<int>& inc);
-  ValueHolder getColumnSliceIP(const String& columnName, const IPosition& blc, const IPosition& trc,
-                               const IPosition& inc, int64_t row, int64_t nrow, int64_t incr);
-  void getColumnSliceVH(const String& columnName, int64_t row, int64_t nrow, int64_t incr,
+  ValueHolder getColumnSliceIP(const std::string& columnName, const IPosition& blc,
+                               const IPosition& trc, const IPosition& inc, int64_t row,
+                               int64_t nrow, int64_t incr);
+  void getColumnSliceVH(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
                         const Vector<int>& blc, const Vector<int>& trc, const Vector<int>& inc,
                         const ValueHolder& vh);
-  void getColumnSliceVHIP(const String& columnName, const IPosition& blc, const IPosition& trc,
+  void getColumnSliceVHIP(const std::string& columnName, const IPosition& blc, const IPosition& trc,
                           const IPosition& inc, int64_t row, int64_t nrow, int64_t incr,
                           const ValueHolder& vh);
   // </group>
@@ -298,76 +305,77 @@ class TableProxy {
   // nrow=-1 means until the end of the table.
   // incr is the step in row number.
   // <group>
-  void putColumn(const String& columnName, int64_t row, int64_t nrow, int64_t incr,
+  void putColumn(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
                  const ValueHolder&);
-  void putVarColumn(const String& columnName, int64_t row, int64_t nrow, int64_t incr,
+  void putVarColumn(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
                     const Record& values);
   // </group>
 
   // Put some or all value slices into a column in the table.
   // <group>
-  void putColumnSlice(const String& columnName, int64_t row, int64_t nrow, int64_t incr,
+  void putColumnSlice(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
                       const Vector<int>& blc, const Vector<int>& trc, const Vector<int>& inc,
                       const ValueHolder&);
-  void putColumnSliceIP(const String& columnName, const ValueHolder&, const IPosition& blc,
+  void putColumnSliceIP(const std::string& columnName, const ValueHolder&, const IPosition& blc,
                         const IPosition& trc, const IPosition& inc, int64_t row, int64_t nrow,
                         int64_t incr);
   // </group>
 
   // Tests if the contents of a cell are defined.
   // Only a column with variable shaped arrays can have an empty cell.
-  bool cellContentsDefined(const String& columnName, int64_t rownr);
+  bool cellContentsDefined(const std::string& columnName, int64_t rownr);
 
   // Get a value from a column in the table.
-  ValueHolder getCell(const String& columnName, int64_t row);
-  void getCellVH(const String& columnName, int64_t row, const ValueHolder& vh);
+  ValueHolder getCell(const std::string& columnName, int64_t row);
+  void getCellVH(const std::string& columnName, int64_t row, const ValueHolder& vh);
 
   // Get a value slice from a column in the table.
   // If the inc vector is empty, it defaults to all 1.
   // <group>
-  ValueHolder getCellSlice(const String& columnName, int64_t row, const Vector<int>& blc,
+  ValueHolder getCellSlice(const std::string& columnName, int64_t row, const Vector<int>& blc,
                            const Vector<int>& trc, const Vector<int>& inc);
-  ValueHolder getCellSliceIP(const String& columnName, int64_t row, const IPosition& blc,
+  ValueHolder getCellSliceIP(const std::string& columnName, int64_t row, const IPosition& blc,
                              const IPosition& trc, const IPosition& inc);
-  void getCellSliceVH(const String& columnName, int64_t row, const Vector<int>& blc,
+  void getCellSliceVH(const std::string& columnName, int64_t row, const Vector<int>& blc,
                       const Vector<int>& trc, const Vector<int>& inc, const ValueHolder& vh);
-  void getCellSliceVHIP(const String& columnName, int64_t row, const IPosition& blc,
+  void getCellSliceVHIP(const std::string& columnName, int64_t row, const IPosition& blc,
                         const IPosition& trc, const IPosition& inc, const ValueHolder& vh);
   // </group>
 
   // Put a value into a column in the table.
-  void putCell(const String& columnName, const Vector<int64_t>& rownrs, const ValueHolder&);
+  void putCell(const std::string& columnName, const Vector<int64_t>& rownrs, const ValueHolder&);
 
   // Put a value slice into a column in the table.
   // If the inc vector is empty, it defaults to all 1.
   // <group>
-  void putCellSlice(const String& columnName, int64_t row, const Vector<int>& blc,
+  void putCellSlice(const std::string& columnName, int64_t row, const Vector<int>& blc,
                     const Vector<int>& trc, const Vector<int>& inc, const ValueHolder&);
-  void putCellSliceIP(const String& columnName, int64_t row, const ValueHolder&,
+  void putCellSliceIP(const std::string& columnName, int64_t row, const ValueHolder&,
                       const IPosition& blc, const IPosition& trc, const IPosition& inc);
   // </group>
 
   // Get the shape of one or more cells in a column as a vector of Strings
   // containing the shapes as [a,b,c].
   // If the shape is fixed, a single String is returned.
-  Vector<String> getColumnShapeString(const String& columnName, int64_t rownr, int64_t nrow,
-                                      int64_t incr, bool cOrder = false);
+  Vector<std::string> getColumnShapeString(const std::string& columnName, int64_t rownr,
+                                           int64_t nrow, int64_t incr, bool cOrder = false);
 
   // Get a table or column keyword value in the table.
   // If the columnName is empty, a given keyword is a table keyword.
   // The keyword can be given as a name or a 0-based index.
-  ValueHolder getKeyword(const String& columnName, const String& keywordName, int keywordIndex);
+  ValueHolder getKeyword(const std::string& columnName, const std::string& keywordName,
+                         int keywordIndex);
 
   // Get the table or column keyword values in the table.
   // If the columnName is empty, the table keyword values are returned.
-  Record getKeywordSet(const String& columnName);
+  Record getKeywordSet(const std::string& columnName);
 
   // Define a table or column keyword in the table.
   // If the column name is empty, a table keyword is defined.
   // The keyword can be given as a name or a 0-based number.
   // The value should be a record containing the value of the keyword.
   // The value can be any type (including a record).
-  void putKeyword(const String& columnName, const String& keywordName, int keywordIndex,
+  void putKeyword(const std::string& columnName, const std::string& keywordName, int keywordIndex,
                   bool makeSubRecord, const ValueHolder&);
 
   // Define multiple table or column keywords in the table.
@@ -375,25 +383,26 @@ class TableProxy {
   // The value should be a record containing the values of the keywords.
   // The values can be any type (including a record).
   // The field names are the keyword names.
-  void putKeywordSet(const String& columnName, const Record& valueSet);
+  void putKeywordSet(const std::string& columnName, const Record& valueSet);
 
   // Remove a table or column keyword from the table.
   // If the column name is empty, a table keyword is removed.
-  void removeKeyword(const String& columnName, const String& keywordName, int keywordIndex);
+  void removeKeyword(const std::string& columnName, const std::string& keywordName,
+                     int keywordIndex);
 
   // Get the names of all field in a record in the table.
   // If the column name is empty, the table keywords are used.
   // If the keyword name is empty, the names of all keywords are returned.
   // Otherwise the names of all fields in the keyword value are returned.
   // In that case the value has to be a record.
-  Vector<String> getFieldNames(const String& columnName, const String& keywordName,
-                               int keywordIndex);
+  Vector<std::string> getFieldNames(const std::string& columnName, const std::string& keywordName,
+                                    int keywordIndex);
 
   // Get table name.
-  String tableName();
+  std::string tableName();
 
   // Get the names of the parts the table consists of (e.g. for a ConcatTable).
-  Vector<String> getPartNames(bool recursive);
+  Vector<std::string> getPartNames(bool recursive);
 
   // Get #columns of the table.
   int ncolumns();
@@ -408,15 +417,15 @@ class TableProxy {
   Vector<int64_t> rowNumbers(TableProxy& other);
 
   // Get all column names in the table.
-  Vector<String> columnNames();
+  Vector<std::string> columnNames();
 
   // Return in result if the column contains scalars.
-  bool isScalarColumn(const String& columnName);
+  bool isScalarColumn(const std::string& columnName);
 
   // Return the data type of the column as:
   //  Bool, UChar, Short, UShort, Int, UInt, int64_t,
-  //  Float, Double, Complex, DComplex, String, Table, or unknown.
-  String columnDataType(const String& columnName);
+  //  Float, Double, Complex, DComplex, std::string, Table, or unknown.
+  std::string columnDataType(const std::string& columnName);
 
   // Return the type of array in the column as:
   //    Direct
@@ -427,16 +436,16 @@ class TableProxy {
   //    Undefined,FixedShape
   //    Direct,Undefined,FixedShape
   // or Error -- unexpected column type
-  String columnArrayType(const String& columnName);
+  std::string columnArrayType(const std::string& columnName);
 
   // Get the data manager info of the table.
   Record getDataManagerInfo();
 
   // Get the properties of a data manager given by column or data manager name.
-  Record getProperties(const String& name, bool byColumn);
+  Record getProperties(const std::string& name, bool byColumn);
 
   // Set the properties of a data manager given by column or data manager name.
-  void setProperties(const String& name, const Record& properties, bool byColumn);
+  void setProperties(const std::string& name, const Record& properties, bool byColumn);
 
   // Get the table description of the table.
   // It returns a record containing the description.
@@ -448,19 +457,19 @@ class TableProxy {
 
   // Get the column description of a column in the table.
   // It returns a record containing the description.
-  Record getColumnDescription(const String& columnName,
+  Record getColumnDescription(const std::string& columnName,
                               bool actual,  // # use actual description?
                               bool cOrder = false);
 
   // Get ascii format string.
-  String getAsciiFormat() const;
+  std::string getAsciiFormat() const;
 
   // Get result of possible CALC statement.
   Record getCalcResult() const;
 
   // Show the structure of a table.
-  String showStructure(bool showDataMan = true, bool showColumns = true, bool showSubTables = false,
-                       bool sortColumns = false) const;
+  std::string showStructure(bool showDataMan = true, bool showColumns = true,
+                            bool showSubTables = false, bool sortColumns = false) const;
 
   // Return the table object.
   // <group>
@@ -483,10 +492,10 @@ class TableProxy {
 
   // Turn the string into the endian format option.
   // An exception is thrown if the string is invalid.
-  static Table::EndianFormat makeEndianFormat(const String& endianFormat);
+  static Table::EndianFormat makeEndianFormat(const std::string& endianFormat);
 
   // Make hypercolumn definitions for the given hypercolumns.
-  static bool makeHC(const Record& gdesc, TableDesc& tabdesc, String& message);
+  static bool makeHC(const Record& gdesc, TableDesc& tabdesc, std::string& message);
 
   // Get the value of a keyword.
   static ValueHolder getKeyValue(const TableRecord& keySet, const RecordFieldId& fieldId);
@@ -499,15 +508,15 @@ class TableProxy {
   // An exception is thrown if the record table description is invalid.
   // A record table description is a Record object as returned by
   // getDesc.
-  static bool makeTableDesc(const Record& gdesc, TableDesc& tabdesc, String& message);
+  static bool makeTableDesc(const Record& gdesc, TableDesc& tabdesc, std::string& message);
 
   // Add an array column description to the table description.
   // It is used by the function makeDesc.
-  static bool addArrayColumnDesc(TableDesc& tableDesc, const String& valueType,
-                                 const String& columnName, const String& comment,
-                                 const String& dataManagerType, const String& dataManagerGroup,
-                                 int options, int ndim, const Vector<int64_t>& shape, bool cOrder,
-                                 String& message);
+  static bool addArrayColumnDesc(TableDesc& tableDesc, const std::string& valueType,
+                                 const std::string& columnName, const std::string& comment,
+                                 const std::string& dataManagerType,
+                                 const std::string& dataManagerGroup, int options, int ndim,
+                                 const Vector<int64_t>& shape, bool cOrder, std::string& message);
 
   // Make a record containing the column description.
   static Record recordColumnDesc(const ColumnDesc&, bool cOrder);
@@ -520,7 +529,7 @@ class TableProxy {
   static void calcValues(Record& rec, const TableExprNode& expr);
 
   // Get the type string as used externally (in e.g. glish).
-  static String getTypeStr(DataType);
+  static std::string getTypeStr(DataType);
 
   // Optionally reverse the axes.
   static IPosition fillAxes(const IPosition&, bool cOrder);
@@ -550,64 +559,67 @@ class TableProxy {
 
  protected:
   // Get the column info for toAscii.
-  bool getColInfo(const String& colName, bool useBrackets, String& type, String& message);
+  bool getColInfo(const std::string& colName, bool useBrackets, std::string& type,
+                  std::string& message);
 
   // Print the data in a table cell for toAscii.
   // <group>
-  void printValueHolder(const ValueHolder& vh, ostream& os, const String& sep, int prec,
+  void printValueHolder(const ValueHolder& vh, ostream& os, const std::string& sep, int prec,
                         bool useBrackets) const;
   template <typename T>
-  void printArray(const Array<T>& arr, ostream& os, const String& sep) const;
-  void printArrayValue(ostream& os, bool v, const String&) const { os << v; }
-  void printArrayValue(ostream& os, int v, const String&) const { os << v; }
-  void printArrayValue(ostream& os, int64_t v, const String&) const { os << v; }
-  void printArrayValue(ostream& os, double v, const String&) const { os << v; }
-  void printArrayValue(ostream& os, const DComplex& v, const String&) const { os << v; }
-  void printArrayValue(ostream& os, const String& v, const String&) const { os << '"' << v << '"'; }
+  void printArray(const Array<T>& arr, ostream& os, const std::string& sep) const;
+  void printArrayValue(ostream& os, bool v, const std::string&) const { os << v; }
+  void printArrayValue(ostream& os, int v, const std::string&) const { os << v; }
+  void printArrayValue(ostream& os, int64_t v, const std::string&) const { os << v; }
+  void printArrayValue(ostream& os, double v, const std::string&) const { os << v; }
+  void printArrayValue(ostream& os, const DComplex& v, const std::string&) const { os << v; }
+  void printArrayValue(ostream& os, const std::string& v, const std::string&) const {
+    os << '"' << v << '"';
+  }
   // </group>
 
   // Sync table to get correct nr of rows and check the row number.
   // It returns the nr of table rows.
-  int64_t getRowsCheck(const String& columnName, int64_t row, int64_t nrow, int64_t incr,
-                       const String& caller);
+  int64_t getRowsCheck(const std::string& columnName, int64_t row, int64_t nrow, int64_t incr,
+                       const std::string& caller);
 
   // Sync table to get correct nr of rows and check the row number.
   // Fill the slicer with the possibly expanded blc,trc,inc.
   // It returns the nr of table rows.
-  int64_t getRowsSliceCheck(Slicer& slicer, const String& columnName, int64_t row, int64_t nrow,
-                            int64_t incr, const IPosition& blc, const IPosition& trc,
-                            const IPosition& inc, const String& caller);
+  int64_t getRowsSliceCheck(Slicer& slicer, const std::string& columnName, int64_t row,
+                            int64_t nrow, int64_t incr, const IPosition& blc, const IPosition& trc,
+                            const IPosition& inc, const std::string& caller);
 
   // Check if the column name and row numbers are valid.
   // Return the recalculated nrow so that it does not exceed #rows.
-  int64_t checkRowColumn(Table& table, const String& colName, int64_t rownr, int64_t nrow,
-                         int64_t incr, const String& caller);
+  int64_t checkRowColumn(Table& table, const std::string& colName, int64_t rownr, int64_t nrow,
+                         int64_t incr, const std::string& caller);
 
   // Make an empty array (with 1 axis) of the correct datatype.
   ValueHolder makeEmptyArray(DataType dtype);
 
   // Get values from the column.
   // Nrow<0 means till the end of the column.
-  ValueHolder getValueFromTable(const String& colName, int64_t rownr, int64_t nrow, int64_t incr,
-                                bool isCell);
-  void getValueFromTable(const String& colName, int64_t rownr, int64_t nrow, int64_t incr,
+  ValueHolder getValueFromTable(const std::string& colName, int64_t rownr, int64_t nrow,
+                                int64_t incr, bool isCell);
+  void getValueFromTable(const std::string& colName, int64_t rownr, int64_t nrow, int64_t incr,
                          bool isCell, const ValueHolder& vh);
 
   // Get value slices from the column.
   // Nrow<0 means till the end of the column.
-  ValueHolder getValueSliceFromTable(const String& colName, const Slicer& slicer, int64_t rownr,
-                                     int64_t nrow, int64_t incr, bool isCell);
-  void getValueSliceFromTable(const String& colName, const Slicer& slicer, int64_t rownr,
+  ValueHolder getValueSliceFromTable(const std::string& colName, const Slicer& slicer,
+                                     int64_t rownr, int64_t nrow, int64_t incr, bool isCell);
+  void getValueSliceFromTable(const std::string& colName, const Slicer& slicer, int64_t rownr,
                               int64_t nrow, int64_t incr, bool isCell, const ValueHolder& vh);
 
   // Put values into the column.
   // Nrow<0 means till the end of the column.
-  void putValueInTable(const String& colName, int64_t rownr, int64_t nrow, int64_t incr,
+  void putValueInTable(const std::string& colName, int64_t rownr, int64_t nrow, int64_t incr,
                        bool isCell, const ValueHolder&);
 
   // Put value slices into the column.
   // Nrow<0 means till the end of the column.
-  void putValueSliceInTable(const String& colName, const Slicer& slicer, int64_t rownr,
+  void putValueSliceInTable(const std::string& colName, const Slicer& slicer, int64_t rownr,
                             int64_t nrow, int64_t incr, bool isCell, const ValueHolder&);
 
   // Split the keyname into its separate parts (separator is .).
@@ -617,10 +629,10 @@ class TableProxy {
   // On return it fills in the fieldid with the latest keyword part.
   // KeySet is set to the last subrecord.
   // <group>
-  void findKeyId(RecordFieldId& fieldid, const TableRecord*& keySet, const String& keyname,
-                 const String& column);
-  void findKeyId(RecordFieldId& fieldid, TableRecord*& keySet, const String& keyname,
-                 const String& column, bool mustExist, bool change, bool makeSubRecord);
+  void findKeyId(RecordFieldId& fieldid, const TableRecord*& keySet, const std::string& keyname,
+                 const std::string& column);
+  void findKeyId(RecordFieldId& fieldid, TableRecord*& keySet, const std::string& keyname,
+                 const std::string& column, bool mustExist, bool change, bool makeSubRecord);
   // </group>
 
   // Replace the user-given default value (<0) by the default value
@@ -633,7 +645,7 @@ class TableProxy {
 
   // # The data members.
   Table table_p;
-  String asciiFormat_p;
+  std::string asciiFormat_p;
   Record calcResult_p;
 };
 

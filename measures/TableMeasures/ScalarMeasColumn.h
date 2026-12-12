@@ -31,6 +31,8 @@
 #include <casacore/measures/TableMeasures/TableMeasColumn.h>
 #include <casacore/measures/Measures/MeasRef.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -151,7 +153,7 @@ class ScalarMeasColumn : public TableMeasColumn {
   ScalarMeasColumn();
 
   // Create the ScalarMeasColumn from the table and column Name.
-  ScalarMeasColumn(const Table& tab, const String& columnName);
+  ScalarMeasColumn(const Table& tab, const std::string& columnName);
 
   // Copy constructor (copy semantics).
   ScalarMeasColumn(const ScalarMeasColumn<M>& that);
@@ -162,7 +164,7 @@ class ScalarMeasColumn : public TableMeasColumn {
   void reference(const ScalarMeasColumn<M>& that);
 
   // Attach a column to the object.
-  void attach(const Table& tab, const String& columnName);
+  void attach(const Table& tab, const std::string& columnName);
 
   // Get the Measure contained in the specified row.
   // It returns the Measure as found in the table.
@@ -225,7 +227,7 @@ class ScalarMeasColumn : public TableMeasColumn {
   ScalarColumn<double>* itsScaDataCol;
   // # Its MeasRef code column when references are variable.
   ScalarColumn<int>* itsRefIntCol;
-  ScalarColumn<String>* itsRefStrCol;
+  ScalarColumn<std::string>* itsRefStrCol;
   // # Column containing its variable offsets. Only applicable if the
   // # measure references have offsets and they are variable.
   ScalarMeasColumn<M>* itsOffsetCol;

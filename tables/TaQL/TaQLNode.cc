@@ -30,6 +30,8 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Initialize the static getting the result from the parser.
@@ -39,9 +41,9 @@ std::vector<TaQLNode*> TaQLNode::theirNodesCreated;
 TaQLStyle TaQLNode::theirStyle;
 std::mutex TaQLNode::theirMutex;
 
-TaQLNode TaQLNode::parse(const String& command) {
+TaQLNode TaQLNode::parse(const std::string& command) {
   // Add a newline if not present.
-  String str(command);
+  std::string str(command);
   if (str.length() == 0 || str[str.length() - 1] != '\n') {
     str += '\n';
   }
@@ -198,11 +200,11 @@ TaQLConstNode::TaQLConstNode(TaQLConstNodeRep* rep) : TaQLNode(rep), itsNRep(rep
 
 void TaQLConstNode::setIsTableName() { itsNRep->setIsTableName(); }
 
-const String& TaQLConstNode::getString() const { return itsNRep->getString(); }
+const std::string& TaQLConstNode::getString() const { return itsNRep->getString(); }
 
 TaQLRegexNode::TaQLRegexNode(TaQLRegexNodeRep* rep) : TaQLNode(rep), itsNRep(rep) {}
 
-const String& TaQLRegexNode::getString() const { return itsNRep->itsValue; }
+const std::string& TaQLRegexNode::getString() const { return itsNRep->itsValue; }
 
 bool TaQLRegexNode::caseInsensitive() const { return itsNRep->itsCaseInsensitive; }
 
@@ -222,12 +224,12 @@ void TaQLMultiNode::add(TaQLNodeRep* noderep) { itsNRep->add(TaQLNode(noderep));
 
 void TaQLMultiNode::setIsSetOrArray() { itsNRep->setIsSetOrArray(); }
 
-void TaQLMultiNode::setPPFix(const String& prefix, const String& postfix) {
+void TaQLMultiNode::setPPFix(const std::string& prefix, const std::string& postfix) {
   itsNRep->setPPFix(prefix, postfix);
 }
 
-void TaQLMultiNode::setSeparator(const String& sep) { itsNRep->setSeparator(sep); }
-void TaQLMultiNode::setSeparator(unsigned int incr, const String& sep) {
+void TaQLMultiNode::setSeparator(const std::string& sep) { itsNRep->setSeparator(sep); }
+void TaQLMultiNode::setSeparator(unsigned int incr, const std::string& sep) {
   itsNRep->setSeparator(incr, sep);
 }
 

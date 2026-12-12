@@ -31,6 +31,8 @@
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/casa/Arrays/IPosition.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class TableDesc;
@@ -77,14 +79,14 @@ class MSConcat : public MSColumns {
   MSConcat(MeasurementSet& ms);
 
   void virtualconcat(MeasurementSet& otherMS, const bool checkShapeAndCateg = true,
-                     const String& obsidAndProcAndScanTableName = "");
+                     const std::string& obsidAndProcAndScanTableName = "");
 
   void concatenate(const MeasurementSet& otherMS,
                    const unsigned int handling = 0,  // # 0 (default): complete concat of all tables
                                                      // # 1 : don't concatenate the MAIN table
                                                      // # 2 : don't concatenate the POINTING table
                                                      // # 3 : neither concat MAIN nor POINTING table
-                   const String& destMSName = "");   // # support for virtual concat
+                   const std::string& destMSName = "");  // # support for virtual concat
 
   void setTolerance(Quantum<double>& freqTol, Quantum<double>& dirTol);
   void setWeightScale(const float weightScale);

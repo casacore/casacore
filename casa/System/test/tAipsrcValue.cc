@@ -34,11 +34,13 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
-  String aipsrcKeyword("my.double.test");
-  String aipsrcKeyword1("mine.double.test");
-  String aipsrcKeyword2("mine.bool.test");
-  String aipsrcValue;
+  std::string aipsrcKeyword("my.double.test");
+  std::string aipsrcKeyword1("mine.double.test");
+  std::string aipsrcKeyword2("mine.bool.test");
+  std::string aipsrcValue;
   double aVal;
   bool bVal;
   Vector<double> vVal;

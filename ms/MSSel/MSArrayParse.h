@@ -31,6 +31,8 @@
 #include <casacore/ms/MSSel/MSParse.h>
 #include <casacore/measures/Measures/MEpoch.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -121,7 +123,7 @@ class MSArrayParse : public MSParse {
   TableExprNode node_p;
   Vector<int> idList;
   std::vector<int> parsedIDList_p;
-  const String colName;
+  const std::string colName;
   void appendToIDList(const Vector<int>& v);
   int maxArrays_p;
 };
