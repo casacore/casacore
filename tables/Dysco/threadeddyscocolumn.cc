@@ -46,6 +46,18 @@ ThreadedDyscoColumn<DataType>::~ThreadedDyscoColumn() {
 }
 
 template <typename DataType>
+void ThreadedDyscoColumn<DataType>::GetBufferedRowInfo(size_t &nRows,
+                                                       size_t &maxAntennaIndex) const {
+  if (!areOffsetsInitialized() && _timeBlockBuffer && _isCurrentBlockChanged) {
+    nRows = _timeBlockBuffer->NRows();
+    maxAntennaIndex = _timeBlockBuffer->MaxAntennaIndex();
+  } else {
+    nRows = 0;
+    maxAntennaIndex = 0;
+  }
+}
+
+template <typename DataType>
 void ThreadedDyscoColumn<DataType>::stopThreads() {
   std::unique_lock<std::mutex> lock(_mutex);
 
@@ -99,10 +111,18 @@ template <typename DataType>
 void ThreadedDyscoColumn<DataType>::getValues(casacore::rownr_t rowNr,
                                               casacore::Array<DataType> *dataArr) {
   if (!areOffsetsInitialized()) {
-    // Trying to read before first block was written -- return zero
-    // TODO if a few rows were written of the first block, those are
-    // incorrectly returned. This is a rare case but can be fixed.
-    *dataArr = DataType();
+    // The block size is not known yet, so all rows written so far are still
+    // in the buffer, indexed by their row number. Return those, and zero
+    // for rows that were not written yet.
+    if (_timeBlockBuffer && rowNr < _timeBlockBuffer->NRows() &&
+        !(*_timeBlockBuffer)[rowNr].visibilities.empty()) {
+      bool deleteIt;
+      DataType *dataPtr = dataArr->getStorage(deleteIt);
+      _timeBlockBuffer->GetData(rowNr, dataPtr);
+      dataArr->putStorage(dataPtr, deleteIt);
+    } else {
+      *dataArr = DataType();
+    }
   } else {
     size_t blockIndex = getBlockIndex(rowNr);
     if (blockIndex >= nBlocksInFile()) {

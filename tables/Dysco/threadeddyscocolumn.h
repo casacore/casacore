@@ -123,6 +123,8 @@ class ThreadedDyscoColumn : public DyscoStManColumn {
 
   virtual void shutdown() override final;
 
+  virtual void GetBufferedRowInfo(size_t &nRows, size_t &maxAntennaIndex) const override final;
+
   virtual size_t defaultThreadCount() const;
 
   size_t getBitsPerSymbol() const { return _bitsPerSymbol; }

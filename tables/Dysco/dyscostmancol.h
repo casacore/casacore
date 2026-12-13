@@ -49,6 +49,19 @@ class DyscoStManColumn : public casacore::StManColumnBase {
   virtual size_t CalculateBlockSize(size_t nRowsInBlock, size_t nAntennae) const = 0;
 
   /**
+   * As long as the number of rows per block is not known (see
+   * DyscoStMan::areOffsetsInitialized()), written rows are buffered in memory.
+   * This function returns the number of rows that this column has buffered in
+   * that state, and the highest antenna index used by those rows. This allows
+   * the storage manager to determine the block size when the table is closed
+   * before a second time block was written, e.g. for measurement sets with
+   * only a single timestep.
+   * @param [out] nRows Number of buffered rows (zero if none).
+   * @param [out] maxAntennaIndex Highest antenna index in buffered rows.
+   */
+  virtual void GetBufferedRowInfo(size_t &nRows, size_t &maxAntennaIndex) const = 0;
+
+  /**
    * Get number of bytes needed for column header of this column. This is
    * excluding the generic column header.
    * @returns Size of column header
