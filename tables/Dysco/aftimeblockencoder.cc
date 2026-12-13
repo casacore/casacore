@@ -17,7 +17,7 @@ AFTimeBlockEncoder::AFTimeBlockEncoder(size_t nPol, size_t nChannels, bool fitTo
       _rmsPerChannel(_nChannels * nPol),
       _ditherDist(dyscostman::StochasticEncoder<double>::GetDitherDistribution()) {}
 
-AFTimeBlockEncoder::~AFTimeBlockEncoder() {}
+AFTimeBlockEncoder::~AFTimeBlockEncoder() = default;
 
 void AFTimeBlockEncoder::Normalize(const dyscostman::StochasticEncoder<float> &gausEncoder,
                                    TimeBlockBuffer<std::complex<float>> &buffer,
@@ -27,7 +27,7 @@ void AFTimeBlockEncoder::Normalize(const dyscostman::StochasticEncoder<float> &g
   buffer.ConvertVector<std::complex<double>>(data);
   const size_t visPerRow = _nPol * _nChannels;
 
-  // Normalize the channels
+  // Normalize the RMS of the channels
   std::vector<RMSMeasurement> channelRMSes(_nChannels * _nPol);
   for (const DBufferRow &row : data) {
     for (size_t i = 0; i != visPerRow; ++i) {
@@ -42,7 +42,7 @@ void AFTimeBlockEncoder::Normalize(const dyscostman::StochasticEncoder<float> &g
   }
 
   for (size_t p = 0; p != _nPol; ++p) {
-    // Normalize the antennae
+    // Normalize the RMS of the antennae
     calculateAntennaeRMS(data, p, antennaCount);
     for (DBufferRow &row : data) {
       double mul = (_rmsPerAntenna[row.antenna1] * _rmsPerAntenna[row.antenna2]);
@@ -114,8 +114,7 @@ void AFTimeBlockEncoder::changeAntennaFactor(std::vector<DBufferRow> &data, floa
 // Approach: iterate over all antenna and channels, and find the antenna/channel
 // that can increase the sum the most.
 void AFTimeBlockEncoder::fitToMaximum(std::vector<DBufferRow> &data, float *metaBuffer,
-                                      const dyscostman::StochasticEncoder<float> &gausEncoder,
-                                      size_t antennaCount) {
+                                      double max_level, size_t antennaCount) {
   // First, the channels and polarizations are scaled such that the maximum
   // value equals the maximum encodable value
   const size_t visPerRow = _nPol * _nChannels;
@@ -130,9 +129,8 @@ void AFTimeBlockEncoder::fitToMaximum(std::vector<DBufferRow> &data, float *meta
           largest_component = local_max;
       }
     }
-    const double factor = (gausEncoder.MaxQuantity() == 0.0 || largest_component == 0.0)
-                              ? 1.0
-                              : gausEncoder.MaxQuantity() / largest_component;
+    const double factor =
+        (max_level == 0.0 || largest_component == 0.0) ? 1.0 : max_level / largest_component;
     changeChannelFactor(data, metaBuffer, visIndex, factor);
   }
 
@@ -154,9 +152,7 @@ void AFTimeBlockEncoder::fitToMaximum(std::vector<DBufferRow> &data, float *meta
               largest_component = local_max;
           }
         }
-        double factor = (largest_component == 0.0)
-                            ? 0.0
-                            : (gausEncoder.MaxQuantity() / largest_component - 1.0);
+        double factor = (largest_component == 0.0) ? 0.0 : (max_level / largest_component - 1.0);
         // How much does this increase the total?
         double thisIncrease = 0.0;
         for (DBufferRow &row : data) {
@@ -192,14 +188,12 @@ void AFTimeBlockEncoder::fitToMaximum(std::vector<DBufferRow> &data, float *meta
       aocommon::UVector<double> increasePerAntenna(antennaCount, 0.0);
       for (const DBufferRow &row : data) {
         if (row.antenna1 != row.antenna2) {
-          double factor1 =
-              (maxCompPerAntenna[row.antenna1] == 0.0)
-                  ? 0.0
-                  : (gausEncoder.MaxQuantity() / maxCompPerAntenna[row.antenna1] - 1.0);
-          double factor2 =
-              (maxCompPerAntenna[row.antenna2] == 0.0)
-                  ? 0.0
-                  : (gausEncoder.MaxQuantity() / maxCompPerAntenna[row.antenna2] - 1.0);
+          double factor1 = (maxCompPerAntenna[row.antenna1] == 0.0)
+                               ? 0.0
+                               : (max_level / maxCompPerAntenna[row.antenna1] - 1.0);
+          double factor2 = (maxCompPerAntenna[row.antenna2] == 0.0)
+                               ? 0.0
+                               : (max_level / maxCompPerAntenna[row.antenna2] - 1.0);
           for (size_t channel = 0; channel != _nChannels; ++channel) {
             std::complex<double> v1 = row.visibilities[channel * _nPol + polIndex] * factor1;
             double av1 = std::fabs(v1.real()) + std::fabs(v1.imag());
@@ -223,7 +217,7 @@ void AFTimeBlockEncoder::fitToMaximum(std::vector<DBufferRow> &data, float *meta
       if (bestAntennaIncrease > bestChannelIncrease) {
         double factor = (maxCompPerAntenna[bestAntenna] == 0.0)
                             ? 1.0
-                            : (gausEncoder.MaxQuantity() / maxCompPerAntenna[bestAntenna]);
+                            : (max_level / maxCompPerAntenna[bestAntenna]);
         if (factor < 1.0)
           isProgressing = false;
         else {
@@ -286,7 +280,7 @@ void AFTimeBlockEncoder::encode(const dyscostman::StochasticEncoder<float> &gaus
   }
 
   if (_fitToMaximum) {
-    fitToMaximum(data, metaBuffer, gausEncoder, antennaCount);
+    fitToMaximum(data, metaBuffer, gausEncoder.MaxQuantity(), antennaCount);
   }
 
   symbol_t *symbolBufferPtr = symbolBuffer;
