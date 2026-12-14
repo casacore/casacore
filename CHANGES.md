@@ -2,7 +2,21 @@
 
 ## General
 
-- The entire String has been deprecated, and casacore now internally only uses std::string. Deprecated methods have been removed. For migration software towards using casacore 3.9, make sure to first migrate to 3.8.2 and solve all warnings. Even then, small changes in the API may cause compiler errors, but we have tried to keep that at a minimum.
+- The casacore::String class has been deprecated, and casacore now internally only uses std::string. Deprecated methods have been removed. For migration software towards casacore 3.9, make sure to first migrate to 3.8.2 and solve all warnings. Even then, small changes in the API may cause compiler errors, but we have tried to keep that at a minimum.
+- A few issues caused by the String refactoring have been fixed.
+- Fix disk-space leak in StandardStMan and IncrementalStMan
+- Fix (rare) stack out-of-bounds write in ReadAsciiTable::getTypes()
+- Fix Taql mscal.scan and mscal.time segfaults
+- Fix putColumn re-put leaking indirect-array file space
+- Remove the dUT1 cache that led to inaccuracies
+- Fix uninitialized writes in FileBufIO and cleanup
+- Fix issue with row-range access to Tiled Cell St Man
+- Fix a ref count issue in the Incremental storage manager
+- Fix heap out-of-bounds write and read in ISMBucket::read()
+- Fix LSQFit chi2 cancellation that fails tLSQ tests under FMA
+- Fix MemoryStMan fixed-shape array columns losing their rows on reopen
+- Speed improvements for Sisco
+- Deprecate all casacore-specialized standard types like Int and Bool
 
 # 3.8.2 (29 September 2026)
 
