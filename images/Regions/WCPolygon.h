@@ -34,6 +34,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Quanta/Quantum.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -239,16 +241,16 @@ class WCPolygon : public WCRegion {
   // The record can be used to make the object persistent.
   // The <src>tableName</src> argument can be used by derived
   // classes (e.g. LCPagedMask) to put very large objects.
-  virtual TableRecord toRecord(const String& tableName) const;
+  virtual TableRecord toRecord(const std::string& tableName) const;
 
   // Convert to a WCPolygon from a record.
-  static WCPolygon* fromRecord(const TableRecord& rec, const String& tableName);
+  static WCPolygon* fromRecord(const TableRecord& rec, const std::string& tableName);
 
   // Returns "WCPolygon"
-  static String className();
+  static std::string className();
 
   // Return region type.  Returns the class name
-  virtual String type() const;
+  virtual std::string type() const;
 
  protected:
   Quantum<Vector<double>> itsX;

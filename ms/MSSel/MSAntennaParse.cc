@@ -32,6 +32,8 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/ms/MSSel/MSSelectionTools.h>
 #include <casacore/ms/MSSel/MSSelectionErrorHandler.h>
+
+#include <string>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Global pointer to the parser object
@@ -173,7 +175,7 @@ const TableExprNode* MSAntennaParse::selectAntennaIds(const Vector<int>& antenna
   return setTEN(condition, baselineType, negate);
 }
 
-const TableExprNode* MSAntennaParse::selectNameOrStation(const Vector<String>& antenna,
+const TableExprNode* MSAntennaParse::selectNameOrStation(const Vector<std::string>& antenna,
                                                          BaselineListType baselineType,
                                                          bool negate) {
   //    MSAntennaIndex msAI(ms()->antenna());
@@ -187,8 +189,8 @@ const TableExprNode* MSAntennaParse::selectNameOrStation(const Vector<String>& a
   return setTEN(condition, baselineType, negate);
 }
 
-const TableExprNode* MSAntennaParse::selectNameOrStation(const Vector<String>& antenna1,
-                                                         const Vector<String>& antenna2,
+const TableExprNode* MSAntennaParse::selectNameOrStation(const Vector<std::string>& antenna1,
+                                                         const Vector<std::string>& antenna2,
                                                          BaselineListType baselineType,
                                                          bool negate) {
   //    MSAntennaIndex msAI(ms()->antenna());
@@ -205,8 +207,8 @@ const TableExprNode* MSAntennaParse::selectNameOrStation(const Vector<String>& a
   return setTEN(condition, baselineType, negate);
 }
 
-const TableExprNode* MSAntennaParse::selectNameOrStation(const String& antenna1,
-                                                         const String& antenna2,
+const TableExprNode* MSAntennaParse::selectNameOrStation(const std::string& antenna1,
+                                                         const std::string& antenna2,
                                                          BaselineListType baselineType,
                                                          bool negate) {
   // TableExprNode condition =
@@ -236,15 +238,16 @@ const TableExprNode* MSAntennaParse::selectLength(const std::vector<double>& len
   return makeBLNode(match, negate);
 }
 
-const TableExprNode* MSAntennaParse::selectBLRegex(const std::vector<String>& blRegex,
+const TableExprNode* MSAntennaParse::selectBLRegex(const std::vector<std::string>& blRegex,
                                                    bool negate) {
   TableExprNode selAnt1, selAnt2;
-  Vector<String> names = ScalarColumn<String>(msSubTable_p, "NAME").getColumn();
+  Vector<std::string> names = ScalarColumn<std::string>(msSubTable_p, "NAME").getColumn();
   Matrix<bool> match(names.size(), names.size());
   match = false;
-  for (std::vector<String>::const_iterator iter = blRegex.begin(); iter != blRegex.end(); ++iter) {
+  for (std::vector<std::string>::const_iterator iter = blRegex.begin(); iter != blRegex.end();
+       ++iter) {
     // Create the Regex object. Take care of a possibly negated one.
-    String str(*iter);
+    std::string str(*iter);
     bool neg = (str[0] == '^');
     if (neg) {
       str = str.substr(1);
@@ -253,7 +256,7 @@ const TableExprNode* MSAntennaParse::selectBLRegex(const std::vector<String>& bl
     // Form all possible baseline names and see it they match.
     for (unsigned int j = 0; j < names.size(); ++j) {
       for (unsigned int i = 0; i < names.size(); ++i) {
-        String bl = names[i] + '&' + names[j];
+        std::string bl = names[i] + '&' + names[j];
         if (RegexMatches(bl, re) != neg) {
           match(i, j) = true;
         }
@@ -320,7 +323,7 @@ double MSAntennaParse::getUnitFactor(const char* unit) {
   Unit u(unit);
   Quantity q(1., "m");
   if (!q.isConform(u)) {
-    throw MSSelectionAntennaParseError(String("Unit ") + unit +
+    throw MSSelectionAntennaParseError(std::string("Unit ") + unit +
                                        " must be a distance unit (like m)");
   }
   // Get conversion factor.

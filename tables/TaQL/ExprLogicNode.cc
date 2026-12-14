@@ -32,6 +32,7 @@
 #include <casacore/casa/Quanta/MVTime.h>
 #include <float.h>   // for DBL_MAX
 #include <limits.h>  // for DBL_MAX
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -232,17 +233,17 @@ void TableExprNodeINString::doOptimize(TENShPtr& rnode) {
       // A constant set with continuous intervals can be made faster.
       TableExprNodeSet& set = dynamic_cast<TableExprNodeSet&>(*rnode);
       if (!set.isSingle() && !set.isDiscrete()) {
-        rnode = TableExprNodeSetOptContSetBase<String>::transform(set);
+        rnode = TableExprNodeSetOptContSetBase<std::string>::transform(set);
       }
     } else if (rnode->valueType() == VTArray) {
       // Convert a constant array to an unordered_set for faster lookup.
-      MArray<String> values = rnode->getArrayString(0);
-      Array<String> arr(values.array());
+      MArray<std::string> values = rnode->getArrayString(0);
+      Array<std::string> arr(values.array());
       if (values.hasMask()) {
         // Remove masked elements.
         arr.reference(values.flatten());
       }
-      rnode = std::make_shared<TableExprNodeSetOptUSet<String>>(*rnode, arr);
+      rnode = std::make_shared<TableExprNodeSetOptUSet<std::string>>(*rnode, arr);
     }
   }
 }

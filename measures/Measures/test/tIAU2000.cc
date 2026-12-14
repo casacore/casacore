@@ -42,14 +42,15 @@
 #include <casacore/casa/OS/Time.h>
 #include <casacore/casa/Quanta/RotMatrix.h>
 #include <casacore/casa/System/AipsrcValue.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 
 #include "SofaTest.h"
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // Print separation line of given (default 75) length
-void SEPAR(const unsigned int l = 75) { cout << String(l, '-') << endl; }
+void SEPAR(const unsigned int l = 75) { cout << std::string(l, '-') << endl; }
 
 // Fill RotMat with Fortran Matrix
 RotMatrix fillRM(const double rm[3][3]) {
@@ -199,9 +200,9 @@ int main() {
       cout << "IAU2000A/B comparisons ..." << endl;
       SEPAR();
       unsigned int iau2000_reg =
-          AipsrcValue<bool>::registerRC(String("measures.iau2000.b_use"), false);
+          AipsrcValue<bool>::registerRC(std::string("measures.iau2000.b_use"), false);
       unsigned int iau2000a_reg =
-          AipsrcValue<bool>::registerRC(String("measures.iau2000.b_use2000a"), false);
+          AipsrcValue<bool>::registerRC(std::string("measures.iau2000.b_use2000a"), false);
       cout << "Registrations old: " << iau2000_reg << ", " << iau2000a_reg << endl;
       MDirection md(Quantity(30., "deg"), Quantity(50., "deg"), MDirection::J2000);
       MEpoch ep(Quantity(50083., "d"));
@@ -263,9 +264,9 @@ int main() {
       cout << "Test Aipsrc value cross talk ..." << endl;
       SEPAR();
       unsigned int iau2000_r =
-          AipsrcValue<bool>::registerRC(String("measures.iau2000.b_use"), false);
+          AipsrcValue<bool>::registerRC(std::string("measures.iau2000.b_use"), false);
       unsigned int iau2000a_r =
-          AipsrcValue<bool>::registerRC(String("measures.iau2000.b_use2000a"), false);
+          AipsrcValue<bool>::registerRC(std::string("measures.iau2000.b_use2000a"), false);
       cout << "Registrations now: " << iau2000_r << ", " << iau2000a_r << endl;
       cout << "New J2000 " << AipsrcBool::get(iau2000_r) << ", " << "J2000A "
            << AipsrcBool::get(iau2000a_r) << endl;

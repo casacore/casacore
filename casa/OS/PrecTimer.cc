@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/OS/PrecTimer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/fstream.h>
 #include <casacore/casa/iomanip.h>
@@ -32,6 +31,7 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <cstdlib>
 #include <cstring>
+#include <string>
 
 #if defined __APPLE__
 #include <sys/sysctl.h>
@@ -118,9 +118,9 @@ void PrecTimer::show(ostream& os) const {
   }
 }
 
-void PrecTimer::show(const String& s) const { show(cout, s); }
+void PrecTimer::show(const std::string& s) const { show(cout, s); }
 
-void PrecTimer::show(ostream& os, const String& s) const {
+void PrecTimer::show(ostream& os, const std::string& s) const {
   os << s << ":  ";
   show(os);
 }

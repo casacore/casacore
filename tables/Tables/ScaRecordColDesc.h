@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/BaseColDesc.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -93,7 +95,7 @@ class ColumnSet;
 //     // Add another column, now with data type String..
 //     // This can be added directly, because no special things like
 //     // keywords or default values have to be set.
-//     tabDesc.addColumn (ScalarRecordColumnDesc<String>("name", "comments"));
+//     tabDesc.addColumn (ScalarRecordColumnDesc<std::string>("name", "comments"));
 // </srcblock>
 // </example>
 
@@ -118,18 +120,18 @@ class ScalarRecordColumnDesc : public BaseColumnDesc {
   // Construct the column with the given name.
   // The data manager type defaults to the StandardStMan storage manager.
   // The data manager group defaults to the data manager type.
-  explicit ScalarRecordColumnDesc(const String& name);
+  explicit ScalarRecordColumnDesc(const std::string& name);
 
   // Construct the column with the given name and comment.
   // The data manager type defaults to the StandardStMan storage manager.
   // The data manager group defaults to the data manager type.
-  ScalarRecordColumnDesc(const String& name, const String& comment);
+  ScalarRecordColumnDesc(const std::string& name, const std::string& comment);
 
   // Construct the column with the given name, comment, and
   // default data manager type and group.
   // A blank data manager group defaults to the data manager type.
-  ScalarRecordColumnDesc(const String& name, const String& comment, const String& dataManName,
-                         const String& dataManGroup);
+  ScalarRecordColumnDesc(const std::string& name, const std::string& comment,
+                         const std::string& dataManName, const std::string& dataManGroup);
 
   // Copy constructor (copy semantics);
   ScalarRecordColumnDesc(const ScalarRecordColumnDesc&);
@@ -143,7 +145,7 @@ class ScalarRecordColumnDesc : public BaseColumnDesc {
   virtual BaseColumnDesc* clone() const;
 
   // Get the name of this class. It is used by the registration process.
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Create a Column object out of this.
   // This is used by class ColumnSet to construct a table column object.
@@ -154,7 +156,7 @@ class ScalarRecordColumnDesc : public BaseColumnDesc {
 
   // Create the object from AipsIO (this function is registered
   // by ColumnDesc.cc).
-  static BaseColumnDesc* makeDesc(const String& name);
+  static BaseColumnDesc* makeDesc(const std::string& name);
 
  private:
   // Put the object.

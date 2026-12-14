@@ -34,6 +34,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // This program tests the Compare classes.
 // It sorts some data in ascending and/or descending order.
 // The results are written to stdout. A script executing this program,
@@ -41,7 +43,7 @@
 
 // Test case-insensitive sort.
 void sort1(int option) {
-  String arr[10];
+  std::string arr[10];
   arr[0] = "aaa";
   arr[1] = "aaac";
   arr[2] = "AAA";
@@ -54,7 +56,7 @@ void sort1(int option) {
   arr[9] = "aaab1";
   std::shared_ptr<BaseCompare> cmp(new CompareNoCase());
   Sort sort;
-  sort.sortKey(arr, cmp, sizeof(String));
+  sort.sortKey(arr, cmp, sizeof(std::string));
   Vector<unsigned int> inx;
   sort.sort(inx, 10, option);
   for (unsigned int i = 0; i < inx.size(); ++i) {

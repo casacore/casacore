@@ -30,6 +30,7 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <cstring>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -109,13 +110,13 @@ HDF5DataType::HDF5DataType(const DComplex*) : itsSize(sizeof(DComplex)) {
   addToCompound("im", sizeof(double), dtype);
 }
 
-HDF5DataType::HDF5DataType(const String& value) : itsSize(value.size()) {
+HDF5DataType::HDF5DataType(const std::string& value) : itsSize(value.size()) {
   itsHidMem = H5Tcopy(H5T_C_S1);
   H5Tset_size(itsHidMem, value.size());
   itsHidFile = H5Tcopy(itsHidMem);
 }
 
-HDF5DataType::HDF5DataType(const String*) : itsSize(0) {
+HDF5DataType::HDF5DataType(const std::string*) : itsSize(0) {
   itsHidMem = H5Tcopy(H5T_C_S1);
   H5Tset_size(itsHidMem, H5T_VARIABLE);
   itsHidFile = H5Tcopy(itsHidMem);
@@ -133,7 +134,8 @@ HDF5DataType::HDF5DataType(int, int) {
   addToCompound("casatype", 2 * sizeof(int), dtype);
 }
 
-HDF5DataType::HDF5DataType(const std::vector<String>& names, const std::vector<HDF5DataType>& types)
+HDF5DataType::HDF5DataType(const std::vector<std::string>& names,
+                           const std::vector<HDF5DataType>& types)
     : itsSize(0) {
   AlwaysAssert(names.size() > 0, AipsError);
   AlwaysAssert(types.size() == names.size(), AipsError);
@@ -338,13 +340,13 @@ HDF5DataType::HDF5DataType(const Complex*) { HDF5Object::throwNoHDF5(); }
 
 HDF5DataType::HDF5DataType(const DComplex*) { HDF5Object::throwNoHDF5(); }
 
-HDF5DataType::HDF5DataType(const String&) { HDF5Object::throwNoHDF5(); }
+HDF5DataType::HDF5DataType(const std::string&) { HDF5Object::throwNoHDF5(); }
 
-HDF5DataType::HDF5DataType(const String*) { HDF5Object::throwNoHDF5(); }
+HDF5DataType::HDF5DataType(const std::string*) { HDF5Object::throwNoHDF5(); }
 
 HDF5DataType::HDF5DataType(int, int) { HDF5Object::throwNoHDF5(); }
 
-HDF5DataType::HDF5DataType(const std::vector<String>&, const std::vector<HDF5DataType>&) {
+HDF5DataType::HDF5DataType(const std::vector<std::string>&, const std::vector<HDF5DataType>&) {
   HDF5Object::throwNoHDF5();
 }
 

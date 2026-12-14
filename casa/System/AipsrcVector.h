@@ -28,11 +28,12 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/System/Aipsrc.h>
 
 #include <mutex>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -90,8 +91,8 @@ class AipsrcVector : public Aipsrc {
   //  of a matched keyword found in the files. If no match found the
   //  function will be false, and the default returned if specified.
   //  <group>
-  static bool find(Vector<T> &value, const String &keyword);
-  static bool find(Vector<T> &value, const String &keyword, const Vector<T> &deflt);
+  static bool find(Vector<T> &value, const std::string &keyword);
+  static bool find(Vector<T> &value, const std::string &keyword, const Vector<T> &deflt);
   // </group>
   // These <src>find()</src> functions will, given a keyword, read the values
   // of a matched keyword as a Quantity. If no unit has been given in the
@@ -99,15 +100,16 @@ class AipsrcVector : public Aipsrc {
   // will be converted to the resun Unit. If no match found, the default
   // value is returned (see example above).
   // <group>
-  static bool find(Vector<T> &value, const String &keyword, const Unit &defun, const Unit &resun);
-  static bool find(Vector<T> &value, const String &keyword, const Unit &defun, const Unit &resun,
-                   const Vector<T> &deflt);
+  static bool find(Vector<T> &value, const std::string &keyword, const Unit &defun,
+                   const Unit &resun);
+  static bool find(Vector<T> &value, const std::string &keyword, const Unit &defun,
+                   const Unit &resun, const Vector<T> &deflt);
   // </group>
   // Functions to register keywords for later use in get() and set(). The
   // returned value is the index for get() and set().
   // <group>
-  static unsigned int registerRC(const String &keyword, const Vector<T> &deflt);
-  static unsigned int registerRC(const String &keyword, const Unit &defun, const Unit &resun,
+  static unsigned int registerRC(const std::string &keyword, const Vector<T> &deflt);
+  static unsigned int registerRC(const std::string &keyword, const Unit &defun, const Unit &resun,
                                  const Vector<T> &deflt);
   // </group>
 
@@ -130,7 +132,7 @@ class AipsrcVector : public Aipsrc {
   // register list
   // <group>
   inline static std::vector<Vector<T>> tlst;
-  inline static std::vector<String> ntlst;
+  inline static std::vector<std::string> ntlst;
   // </group>
 };
 
@@ -145,19 +147,20 @@ class AipsrcVector : public Aipsrc {
 // </synopsis>
 
 template <>
-class AipsrcVector_String<String> : public Aipsrc {
+class AipsrcVector_String<std::string> : public Aipsrc {
  public:
-  static bool find(Vector<String> &value, const String &keyword);
-  static bool find(Vector<String> &value, const String &keyword, const Vector<String> &deflt);
-  static unsigned int registerRC(const String &keyword, const Vector<String> &deflt);
-  static const Vector<String> get(unsigned int keyword);
-  static void set(unsigned int keyword, const Vector<String> &deflt);
+  static bool find(Vector<std::string> &value, const std::string &keyword);
+  static bool find(Vector<std::string> &value, const std::string &keyword,
+                   const Vector<std::string> &deflt);
+  static unsigned int registerRC(const std::string &keyword, const Vector<std::string> &deflt);
+  static const Vector<std::string> get(unsigned int keyword);
+  static void set(unsigned int keyword, const Vector<std::string> &deflt);
   static void save(unsigned int keyword);
 
  private:
   inline static std::mutex theirMutex;
-  inline static std::vector<Vector<String>> tlst;
-  inline static std::vector<String> ntlst;
+  inline static std::vector<Vector<std::string>> tlst;
+  inline static std::vector<std::string> ntlst;
 };
 
 #undef AipsrcVector_String
@@ -175,9 +178,9 @@ class AipsrcVector_String<String> : public Aipsrc {
 template <>
 class AipsrcVector_Bool<bool> : public Aipsrc {
  public:
-  static bool find(Vector<bool> &value, const String &keyword);
-  static bool find(Vector<bool> &value, const String &keyword, const Vector<bool> &deflt);
-  static unsigned int registerRC(const String &keyword, const Vector<bool> &deflt);
+  static bool find(Vector<bool> &value, const std::string &keyword);
+  static bool find(Vector<bool> &value, const std::string &keyword, const Vector<bool> &deflt);
+  static unsigned int registerRC(const std::string &keyword, const Vector<bool> &deflt);
   static const Vector<bool> get(unsigned int keyword);
   static void set(unsigned int keyword, const Vector<bool> &deflt);
   static void save(unsigned int keyword);
@@ -185,7 +188,7 @@ class AipsrcVector_Bool<bool> : public Aipsrc {
  private:
   inline static std::mutex theirMutex;
   inline static std::vector<Vector<bool>> tlst;
-  inline static std::vector<String> ntlst;
+  inline static std::vector<std::string> ntlst;
 };
 
 #undef AipsrcVector_Bool

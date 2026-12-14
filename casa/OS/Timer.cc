@@ -31,9 +31,10 @@
 //    what you get from a stop watch timer.
 
 #include <casacore/casa/OS/Timer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/iomanip.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -312,14 +313,14 @@ double Timer::all_usec() const {
 
 void Timer::show() const { show(cout); }
 
-void Timer::show(const String& s) const { show(cout, s); }
+void Timer::show(const std::string& s) const { show(cout, s); }
 
 void Timer::show(ostream& os) const {
   os << setw(11) << real() << " real " << setw(11) << user() << " user " << setw(11) << system()
      << " system" << endl;
 }
 
-void Timer::show(ostream& os, const String& s) const {
+void Timer::show(ostream& os, const std::string& s) const {
   os << s;
   show(os);
 }

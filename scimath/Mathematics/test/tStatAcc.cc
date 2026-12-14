@@ -26,6 +26,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/Arrays.h>
 #include <casacore/scimath/Mathematics/StatAcc.h>
+
+#include <string>
 // #include <casacore/casa/Utilities/Assert.h>
 // #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
@@ -51,7 +53,7 @@ int main() {
 
     // For testing other types, change them here:
 
-    String caption(" tStatAcc test for <Int>");
+    std::string caption(" tStatAcc test for <Int>");
     StatAcc<int> s;  // accumulator
     StatAcc<int> s1;
     Vector<int> vv(nv, 0);  // values of required type

@@ -35,6 +35,8 @@
 #include <casacore/tables/DataMan/TSMOption.h>
 #include <casacore/casa/IO/AipsIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -102,9 +104,9 @@ class PlainTable : public BaseTable {
   // Construct the object for an existing table.
   // It opens the table file, reads the table control information
   // and creates and initializes the required storage managers.
-  PlainTable(AipsIO&, unsigned int version, const String& name, const String& type, rownr_t nrrow,
-             int option, const TableLock& lockOptions, const TSMOption& tsmOption, bool addToCache,
-             unsigned int locknr);
+  PlainTable(AipsIO&, unsigned int version, const std::string& name, const std::string& type,
+             rownr_t nrrow, int option, const TableLock& lockOptions, const TSMOption& tsmOption,
+             bool addToCache, unsigned int locknr);
 
   // The destructor flushes (i.e. writes) the table if it is opened
   // for output and not marked for delete.
@@ -210,7 +212,7 @@ class PlainTable : public BaseTable {
   virtual BaseColumn* getColumn(unsigned int columnIndex) const;
 
   // Get a column object using its name.
-  virtual BaseColumn* getColumn(const String& columnName) const;
+  virtual BaseColumn* getColumn(const std::string& columnName) const;
 
   // Test if it is possible to add a row to this table.
   virtual bool canAddRow() const;
@@ -231,29 +233,29 @@ class PlainTable : public BaseTable {
   // other classes derived from BaseTable.
   // <group>
   virtual void addColumn(const ColumnDesc& columnDesc, bool);
-  virtual void addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
+  virtual void addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
                          bool);
   virtual void addColumn(const ColumnDesc& columnDesc, const DataManager& dataManager, bool);
   virtual void addColumn(const TableDesc& tableDesc, const DataManager& dataManager, bool);
   // </group>
 
   // Test if columns can be removed.
-  virtual bool canRemoveColumn(const Vector<String>& columnNames) const;
+  virtual bool canRemoveColumn(const Vector<std::string>& columnNames) const;
 
   // Remove columns.
-  virtual void removeColumn(const Vector<String>& columnNames);
+  virtual void removeColumn(const Vector<std::string>& columnNames);
 
   // Test if a column can be renamed (yes).
-  virtual bool canRenameColumn(const String& columnName) const;
+  virtual bool canRenameColumn(const std::string& columnName) const;
 
   // Rename a column.
-  virtual void renameColumn(const String& newName, const String& oldName);
+  virtual void renameColumn(const std::string& newName, const std::string& oldName);
 
   // Rename a hypercolumn.
-  virtual void renameHypercolumn(const String& newName, const String& oldName);
+  virtual void renameHypercolumn(const std::string& newName, const std::string& oldName);
 
   // Find the data manager with the given name or for the given column.
-  virtual DataManager* findDataManager(const String& name, bool byColumn) const;
+  virtual DataManager* findDataManager(const std::string& name, bool byColumn) const;
 
   // Get access to the TableCache.
   static TableCache& tableCache() { return theirTableCache; }
@@ -263,7 +265,7 @@ class PlainTable : public BaseTable {
   void closeObject();
 
   // Rename the subtables (used by rename function).
-  virtual void renameSubTables(const String& newName, const String& oldName);
+  virtual void renameSubTables(const std::string& newName, const std::string& oldName);
 
   // The callback function when a lock is released.
   // This flushes the table data, writes the synchronization data

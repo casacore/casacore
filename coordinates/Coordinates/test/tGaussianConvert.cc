@@ -39,6 +39,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 void doit(double majorPixels, double minorPixels, const Quantum<double>& pa1,
           const CoordinateSystem& cSys, const Vector<unsigned int>& worldAxes, double exMinorWorld,
           double exMajorWorld, double exPAWorld);
@@ -53,7 +55,7 @@ int main() {
     worldAxes(0) = 0;
     worldAxes(1) = 1;
     //
-    Vector<String> units(2);
+    Vector<std::string> units(2);
     units(0) = "arcsec";
     units(1) = "arcsec";
     cSys.setWorldAxisUnits(units);

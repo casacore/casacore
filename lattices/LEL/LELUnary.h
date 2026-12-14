@@ -32,6 +32,8 @@
 #include <casacore/lattices/LEL/LELScalar.h>
 #include <casacore/lattices/LEL/LELUnaryEnums.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -115,7 +117,7 @@ class LELUnaryConst : public LELInterface<T> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
  private:
   LELScalar<T> val_p;
@@ -195,7 +197,7 @@ class LELUnary : public LELInterface<T> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>
@@ -282,7 +284,7 @@ class LELUnaryBool : public LELInterface<bool> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>

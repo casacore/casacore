@@ -30,6 +30,7 @@
 #include <casacore/scimath/Mathematics/GaussianBeam.h>
 // #include <casacore/measures/Measures/Stokes.h>
 #include <map>
+#include <string>
 
 namespace casacore {
 
@@ -227,7 +228,7 @@ class ImageBeamSet {
   const GaussianBeam& getMedianAreaBeamForPol(IPosition& pos, unsigned int stokes) const;
   // </group>
 
-  static const String& className();
+  static const std::string& className();
 
   // Get the beam that has the smallest minor axis. If multiple beams have
   // the smallest minor axis, the beam in this subset with the smallest area
@@ -253,15 +254,15 @@ class ImageBeamSet {
 
   // get all the major axes, minor axes, and pas in quantum matrices.
   // The returned map has keys "major", "minor", and "pa".
-  const std::map<String, Quantum<Matrix<double>>> paramMatrices(
+  const std::map<std::string, Quantum<Matrix<double>>> paramMatrices(
       const Unit& majminUnit = Unit("arcsec"), const Unit& paUnit = "deg") const;
 
  private:
-  static const String _DEFAULT_AREA_UNIT;
+  static const std::string _DEFAULT_AREA_UNIT;
 
   Matrix<GaussianBeam> _beams;
   Matrix<double> _areas;
-  String _areaUnit;
+  std::string _areaUnit;
   GaussianBeam _minBeam, _maxBeam;
   IPosition _minBeamPos, _maxBeamPos;
 

@@ -31,6 +31,8 @@
 #include <casacore/lattices/Lattices/MaskedLattice.h>
 #include <casacore/casa/Containers/Block.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -187,7 +189,7 @@ class LatticeConcat : public MaskedLattice<T> {
 
   // Name.  Since many lattices may go into the concatenation, the name
   // is rather meaningless.  Returns the string "Concatenation :"
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // Make a copy of the derived object (reference semantics).
   virtual LatticeConcat<T>* cloneML() const;

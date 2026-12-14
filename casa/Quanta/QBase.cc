@@ -28,6 +28,8 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Quanta/QBase.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 QBase::QBase() : qUnit() {}
@@ -38,7 +40,7 @@ QBase::~QBase() {}
 
 // # QBase general member functions
 
-const String &QBase::getUnit() const { return qUnit.getName(); }
+const std::string &QBase::getUnit() const { return qUnit.getName(); }
 
 void QBase::setUnit(const Unit &s) { qUnit = s; }
 

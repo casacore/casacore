@@ -27,6 +27,7 @@
 #include <casacore/tables/Tables/TabPath.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <unistd.h>  // for system call access
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -38,14 +39,14 @@ TabPath::TabPath() : tabDir_p(10) {
   nrDir_p = 2;
 }
 
-TabPath::TabPath(const String& dir) : tabDir_p(10) {
+TabPath::TabPath(const std::string& dir) : tabDir_p(10) {
   tabDir_p[0] = dir;
   nrDir_p = 1;
 }
 
 TabPath::~TabPath() { ; }
 
-bool TabPath::found(const String& name, String& dir) const {
+bool TabPath::found(const std::string& name, std::string& dir) const {
   unsigned int dirnr;
   bool sw = false;
   for (dirnr = 0; dirnr < nrDir_p; dirnr++) {
@@ -62,7 +63,7 @@ bool TabPath::found(const String& name, String& dir) const {
 // <thrown>
 //   <li> indexError<Int>
 // </thrown>
-const String& TabPath::dir(unsigned int dirnr) const {
+const std::string& TabPath::dir(unsigned int dirnr) const {
   if (dirnr >= nrDir_p) {
     throw(indexError<int>((int)dirnr, "TabPath"));
   }

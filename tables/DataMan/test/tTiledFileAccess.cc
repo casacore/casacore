@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/DataMan/TiledFileAccess.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Arrays/Array.h>

@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/ISMBase.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -196,7 +198,7 @@ class IncrementalStMan : public ISMBase {
   // <group>
   explicit IncrementalStMan(unsigned int bucketSize = 0, bool checkBucketSize = true,
                             unsigned int cacheSize = 1);
-  explicit IncrementalStMan(const String& dataManagerName, unsigned int bucketSize = 0,
+  explicit IncrementalStMan(const std::string& dataManagerName, unsigned int bucketSize = 0,
                             bool checkBucketSize = true, unsigned int cacheSize = 1);
   // </group>
 

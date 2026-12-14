@@ -2,6 +2,8 @@
 
 #include <boost/test/unit_test.hpp>
 
+#include <string>
+
 BOOST_AUTO_TEST_SUITE(string_operations)
 
 BOOST_AUTO_TEST_CASE(TrimInPlace) {
@@ -498,7 +500,7 @@ BOOST_AUTO_TEST_CASE(EqualStringsAndNotEmpty) {
   BOOST_CHECK(!EqualStringsAndNotEmpty(kStr, "c", -1));
 
   // Old behaviour that I think is buggy and that we don't reproduce:
-  const casacore::String cStr = "xyxy";
+  const std::string cStr = "xyxy";
   // cStr matches with x "up to index 1", but matches() returns false.
   // So this passed with the old implementation:
   // BOOST_CHECK(!cStr.matches(std::string("x"), -1));

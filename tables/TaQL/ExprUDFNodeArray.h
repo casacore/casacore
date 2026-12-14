@@ -30,6 +30,8 @@
 #include <casacore/tables/TaQL/ExprNodeArray.h>
 #include <casacore/tables/TaQL/UDFBase.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -99,7 +101,7 @@ class TableExprUDFNodeArray : public TableExprNodeArray {
   MArray<int64_t> getArrayInt(const TableExprId& id) override;
   MArray<double> getArrayDouble(const TableExprId& id) override;
   MArray<DComplex> getArrayDComplex(const TableExprId& id) override;
-  MArray<String> getArrayString(const TableExprId& id) override;
+  MArray<std::string> getArrayString(const TableExprId& id) override;
   MArray<MVTime> getArrayDate(const TableExprId& id) override;
   // </group>
 

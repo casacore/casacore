@@ -29,7 +29,6 @@
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/fits/FITS/hdu.h>
 #include <casacore/fits/FITS/fitsio.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/stdlib.h>
 #include <casacore/casa/namespace.h>
@@ -71,7 +70,7 @@ void show(HeaderDataUnit *h) {
 // Read the data in a Primary Array and display the first few data points
 /*
 cout<< " The header card images are( testing kwlist_str()): " << endl; \
-        Vector<String> imageCards = x.kwlist_str();   \
+        Vector<std::string> imageCards = x.kwlist_str();   \
         for( int k = 0; k< imageCards.nelements(); k++ ){  \
             cout << imageCards[ k ] << endl;  \
         }\

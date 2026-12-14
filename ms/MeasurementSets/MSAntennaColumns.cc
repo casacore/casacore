@@ -38,6 +38,8 @@
 #include <casacore/casa/Quanta/UnitVal.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSAntennaColumns::MSAntennaColumns() {}
@@ -65,11 +67,11 @@ void MSAntennaColumns::attach(const MSAntenna& msAntenna) {
 
 void MSAntennaColumns::attachOptionalCols(const MSAntenna& msAntenna) {
   const ColumnDescSet& cds = msAntenna.tableDesc().columnDescSet();
-  const String& meanOrbit = MSAntenna::columnName(MSAntenna::MEAN_ORBIT);
+  const std::string& meanOrbit = MSAntenna::columnName(MSAntenna::MEAN_ORBIT);
   if (cds.isDefined(meanOrbit)) meanOrbit_p.attach(msAntenna, meanOrbit);
-  const String& orbitId = MSAntenna::columnName(MSAntenna::ORBIT_ID);
+  const std::string& orbitId = MSAntenna::columnName(MSAntenna::ORBIT_ID);
   if (cds.isDefined(orbitId)) orbitId_p.attach(msAntenna, orbitId);
-  const String& phasedArrayId = MSAntenna::columnName(MSAntenna::PHASED_ARRAY_ID);
+  const std::string& phasedArrayId = MSAntenna::columnName(MSAntenna::PHASED_ARRAY_ID);
   if (cds.isDefined(phasedArrayId)) {
     phasedArrayId_p.attach(msAntenna, phasedArrayId);
   }
@@ -122,12 +124,13 @@ int64_t MSAntennaColumns::matchAntenna(const MPosition& antennaPos,
   return -1;
 }
 
-int64_t MSAntennaColumns::matchAntenna(const String& antName, const MPosition& antennaPos,
+int64_t MSAntennaColumns::matchAntenna(const std::string& antName, const MPosition& antennaPos,
                                        const Quantum<double>& tolerance, int64_t tryRow) {
   return matchAntennaAndStation(antName, "", antennaPos, tolerance, tryRow);
 }
 
-int64_t MSAntennaColumns::matchAntennaAndStation(const String& antName, const String& stationName,
+int64_t MSAntennaColumns::matchAntennaAndStation(const std::string& antName,
+                                                 const std::string& stationName,
                                                  const MPosition& antennaPos,
                                                  const Quantum<double>& tolerance, int64_t tryRow) {
   rownr_t r = nrow();
@@ -176,12 +179,12 @@ int64_t MSAntennaColumns::matchAntennaAndStation(const String& antName, const St
   return -1;
 }
 
-bool MSAntennaColumns::matchName(rownr_t row, const String& antName) const {
+bool MSAntennaColumns::matchName(rownr_t row, const std::string& antName) const {
   DebugAssert(row < nrow(), AipsError);
   return antName == name()(row);
 }
 
-bool MSAntennaColumns::matchStation(rownr_t row, const String& stationName) const {
+bool MSAntennaColumns::matchStation(rownr_t row, const std::string& stationName) const {
   DebugAssert(row < nrow(), AipsError);
   return stationName == station()(row);
 }

@@ -39,13 +39,15 @@
 #include <casacore/casa/Arrays/Slice.h>
 #include <casacore/casa/Utilities/GenSort.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Used for debug print statements
 // #include <casacore/casa/Arrays/ArrayIO.h
 
-FITSMultiTable::FITSMultiTable(const Vector<String> &fileNames,
-                               FITSTabular *(*tabMaker)(const String &))
+FITSMultiTable::FITSMultiTable(const Vector<std::string> &fileNames,
+                               FITSTabular *(*tabMaker)(const std::string &))
     : table_p(nullptr),
       file_names_p(fileNames.copy()),
       nfiles_p(fileNames.nelements()),
@@ -141,9 +143,9 @@ void timeRangeStatusMsg(unsigned int count) {
   cout << "Found " << count << " files in specified time range." << endl;
 }
 
-Vector<String> FITSMultiTable::filesInTimeRange(const String &directoryName, const Time &startTime,
-                                                const Time &endTime, bool verboseErrors,
-                                                bool verboseStatus) {
+Vector<std::string> FITSMultiTable::filesInTimeRange(const std::string &directoryName,
+                                                     const Time &startTime, const Time &endTime,
+                                                     bool verboseErrors, bool verboseStatus) {
   Time t1(startTime), t2(endTime);  // Should not be necessary
   double timeRange = t2 - t1;
   // If the screwed up start and end, work anyway
@@ -159,7 +161,7 @@ Vector<String> FITSMultiTable::filesInTimeRange(const String &directoryName, con
   Directory dir(file);
   Path path(file.path());
   unsigned int nfiles = dir.nEntries();
-  Vector<String> allfiles(nfiles);
+  Vector<std::string> allfiles(nfiles);
   Vector<double> allStartTimes(nfiles);
   unsigned int count = 0;
   // If this is still in use in the year 3xxx, it will fail!
@@ -173,9 +175,9 @@ Vector<String> FITSMultiTable::filesInTimeRange(const String &directoryName, con
     count++;
     diriter++;
   }
-  Vector<String> files(allfiles(Slice(0, count)));
+  Vector<std::string> files(allfiles(Slice(0, count)));
   Vector<double> startTimes(allStartTimes(Slice(0, count)));
-  GenSort<String>::sort(files);       // Sorted in ascending order
+  GenSort<std::string>::sort(files);  // Sorted in ascending order
   GenSort<double>::sort(startTimes);  // should sort exactly the same as files
                                       // It would be nice if only a single sort were needed
 
@@ -197,7 +199,7 @@ Vector<String> FITSMultiTable::filesInTimeRange(const String &directoryName, con
       count++;
     }
   }
-  Vector<String> foundFiles(count);
+  Vector<std::string> foundFiles(count);
   count = 0;
   for (i = 0; i < files.nelements(); i++) {
     if (startTimes(i) <= timeRange && endTimes(i) >= 0.0) {
@@ -211,15 +213,15 @@ Vector<String> FITSMultiTable::filesInTimeRange(const String &directoryName, con
   return foundFiles;
 }
 
-FITSTabular *FITSMultiTable::defaultMaker(const String &fileName) {
+FITSTabular *FITSMultiTable::defaultMaker(const std::string &fileName) {
   return new FITSTable(fileName);
 }
 
-Time FITSMultiTable::timeFromFile(const String &fileName) {
+Time FITSMultiTable::timeFromFile(const std::string &fileName) {
   // try to extract time, assume everything is a number that should be ok in this usage
   // just make sure fileName is a basename
   Path fpath(fileName);
-  String fbase(fpath.baseName());
+  std::string fbase(fpath.baseName());
   const char zero = '0';
   unsigned int year =
       fbase[3] - zero + 10 * (fbase[2] - zero) + 100 * (fbase[1] - zero) + 1000 * (fbase[0] - zero);

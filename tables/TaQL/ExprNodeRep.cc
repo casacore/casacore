@@ -36,9 +36,11 @@
 #include <casacore/tables/TaQL/MArrayLogical.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TableExprInfo::TableExprInfo(const Table& table, const String& alias, bool isJoinTable)
+TableExprInfo::TableExprInfo(const Table& table, const std::string& alias, bool isJoinTable)
     : itsTable(table), itsAlias(alias), itsIsJoinTable(isJoinTable) {}
 
 void TableExprInfo::apply(const Vector<rownr_t>& rownrs) { itsTable = itsTable(rownrs); }
@@ -158,13 +160,13 @@ int64_t TableExprNodeRep::getInt(const TableExprId&) {
 }
 double TableExprNodeRep::getDouble(const TableExprId& id) { return getInt(id); }
 DComplex TableExprNodeRep::getDComplex(const TableExprId& id) { return getDouble(id); }
-String TableExprNodeRep::getString(const TableExprId&) {
+std::string TableExprNodeRep::getString(const TableExprId&) {
   TableExprNode::throwInvDT("(getString not implemented)");
   return "";
 }
 TaqlRegex TableExprNodeRep::getRegex(const TableExprId&) {
   TableExprNode::throwInvDT("(getRegex not implemented)");
-  return TaqlRegex(Regex(String()));
+  return TaqlRegex(Regex(std::string()));
 }
 MVTime TableExprNodeRep::getDate(const TableExprId&) {
   TableExprNode::throwInvDT("(getDate not implemented)");
@@ -188,9 +190,9 @@ MArray<DComplex> TableExprNodeRep::getArrayDComplex(const TableExprId&) {
   TableExprNode::throwInvDT("(getArrayDComplex not implemented)");
   return MArray<DComplex>();
 }
-MArray<String> TableExprNodeRep::getArrayString(const TableExprId&) {
+MArray<std::string> TableExprNodeRep::getArrayString(const TableExprId&) {
   TableExprNode::throwInvDT("(getArrayString not implemented)");
-  return MArray<String>();
+  return MArray<std::string>();
 }
 MArray<MVTime> TableExprNodeRep::getArrayDate(const TableExprId&) {
   TableExprNode::throwInvDT("(getArrayDate not implemented)");
@@ -229,13 +231,13 @@ MArray<DComplex> TableExprNodeRep::getDComplexAS(const TableExprId& id) {
   res[0] = getDComplex(id);
   return MArray<DComplex>(res);
 }
-MArray<String> TableExprNodeRep::getStringAS(const TableExprId& id) {
+MArray<std::string> TableExprNodeRep::getStringAS(const TableExprId& id) {
   if (valueType() == VTArray) {
     return getArrayString(id);
   }
-  Vector<String> res(1);
+  Vector<std::string> res(1);
   res[0] = getString(id);
-  return MArray<String>(res);
+  return MArray<std::string>(res);
 }
 MArray<MVTime> TableExprNodeRep::getDateAS(const TableExprId& id) {
   if (valueType() == VTArray) {
@@ -258,7 +260,7 @@ bool TableExprNodeRep::contains(const TableExprId& id, double value) {
 bool TableExprNodeRep::contains(const TableExprId& id, DComplex value) {
   return (value == getDComplex(id));
 }
-bool TableExprNodeRep::contains(const TableExprId& id, String value) {
+bool TableExprNodeRep::contains(const TableExprId& id, std::string value) {
   return (value == getString(id));
 }
 bool TableExprNodeRep::contains(const TableExprId& id, MVTime value) {
@@ -276,7 +278,7 @@ MArray<bool> TableExprNodeRep::contains(const TableExprId& id, const MArray<doub
 MArray<bool> TableExprNodeRep::contains(const TableExprId& id, const MArray<DComplex>& value) {
   return (getDComplex(id) == value);
 }
-MArray<bool> TableExprNodeRep::contains(const TableExprId& id, const MArray<String>& value) {
+MArray<bool> TableExprNodeRep::contains(const TableExprId& id, const MArray<std::string>& value) {
   return (getString(id) == value);
 }
 MArray<bool> TableExprNodeRep::contains(const TableExprId& id, const MArray<MVTime>& value) {
@@ -362,11 +364,11 @@ Array<DComplex> TableExprNodeRep::getColumnDComplex(const Vector<rownr_t>& rownr
   }
   return arr;
 }
-Array<String> TableExprNodeRep::getColumnString(const Vector<rownr_t>& rownrs) {
+Array<std::string> TableExprNodeRep::getColumnString(const Vector<rownr_t>& rownrs) {
   TableExprId id;
   rownr_t nrrow = rownrs.size();
-  Array<String> arr(IPosition(1, nrrow));
-  String* vec = arr.data();
+  Array<std::string> arr(IPosition(1, nrrow));
+  std::string* vec = arr.data();
   for (rownr_t i = 0; i < nrrow; i++) {
     id.setRownr(rownrs[i]);
     vec[i] = getString(id);
@@ -920,7 +922,7 @@ TableExprNodeRep::NodeDataType TableExprNodeMulti::checkDT(Block<int>& dtypeOper
   return resultType;
 }
 
-String TableExprNodeRep::typeString(NodeDataType type) {
+std::string TableExprNodeRep::typeString(NodeDataType type) {
   switch (type) {
     case NTBool:
       return "Bool";
@@ -948,7 +950,7 @@ String TableExprNodeRep::typeString(NodeDataType type) {
   throw AipsError("TableExprNodeRep::typeString NodeDataType");
 }
 
-String TableExprNodeRep::typeString(ValueType type) {
+std::string TableExprNodeRep::typeString(ValueType type) {
   switch (type) {
     case VTScalar:
       return "Scalar";

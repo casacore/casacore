@@ -27,10 +27,11 @@
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-String MSSSpwErrorHandler::constructMessage() {
+std::string MSSSpwErrorHandler::constructMessage() {
   std::ostringstream Mesg;
   if (messageList.size() > 0) {
     Mesg << messageList[0];
@@ -39,13 +40,13 @@ String MSSSpwErrorHandler::constructMessage() {
     else
       for (unsigned int i = 1; i < messageList.size(); i++) Mesg << std::endl << messageList[i];
   }
-  String casaMesg(Mesg.str());
+  std::string casaMesg(Mesg.str());
   return casaMesg;
 }
 
 void MSSSpwErrorHandler::handleError(MSSelectionError& mssErrorType) {
   if (messageList.size() > 0) {
-    String mesg(constructMessage());
+    std::string mesg(constructMessage());
     mssErrorType.addMessage(mesg);
     LogIO logIO;
     logIO << mssErrorType.getMesg() << LogIO::WARN << LogIO::POST;

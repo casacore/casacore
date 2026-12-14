@@ -35,6 +35,7 @@
 #include <casacore/casa/string.h>  // for strerror
 #include <errno.h>
 #include <unistd.h>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -60,7 +61,7 @@ int main(int argc, char* argv[]) {
     inputs.readArguments(argc, argv);
 
     // Get and check the input specification.
-    String in(inputs.getString("in"));
+    std::string in(inputs.getString("in"));
     if (in.empty()) {
       throw AipsError(" an input table name must be given");
     }
@@ -73,15 +74,15 @@ int main(int argc, char* argv[]) {
     bool sortcol = inputs.getBool("sort");
     bool cOrder = inputs.getBool("corder");
     bool browse = inputs.getBool("browse");
-    String selcol(inputs.getString("selcol"));
-    String selrow(inputs.getString("selrow"));
-    String selsort(inputs.getString("selsort"));
+    std::string selcol(inputs.getString("selcol"));
+    std::string selrow(inputs.getString("selrow"));
+    std::string selsort(inputs.getString("selsort"));
 
     // Do the selection if needed.
     Table table(in);
     Table seltab(table);
     if (!(selcol.empty() && selrow.empty() && selsort.empty())) {
-      String command("select ");
+      std::string command("select ");
       if (!selcol.empty()) {
         command += selcol;
       }
@@ -100,7 +101,7 @@ int main(int argc, char* argv[]) {
     table.showKeywords(cout, showsub, showtabkey, showcolkey, maxval);
     if (browse) {
       // Need to make table persistent for casabrowser.
-      String tmpName;
+      std::string tmpName;
       if (seltab.tableName() != table.tableName()) {
         // g++ gives a deprecated warning for tempnam.
         // Therefore we use mkstemp and close/unlink the file immediately.

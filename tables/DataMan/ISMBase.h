@@ -32,6 +32,8 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
@@ -93,12 +95,12 @@ class ISMBase : public DataManager {
   // The bucket size has to be given in bytes and the cache size in buckets.
   // The bucket size is checked or calculated (if 0) as described in
   // IncrementalStMan.h.
-  ISMBase(const String& dataManagerName, unsigned int bucketSize, bool checkBucketSize,
+  ISMBase(const std::string& dataManagerName, unsigned int bucketSize, bool checkBucketSize,
           unsigned int cacheSize);
 
   // Create an incremental storage manager with the given name.
   // The specifications are in the record (as created by dataManagerSpec).
-  ISMBase(const String& aDataManName, const Record& spec);
+  ISMBase(const std::string& aDataManName, const Record& spec);
 
   ~ISMBase();
 
@@ -111,10 +113,10 @@ class ISMBase : public DataManager {
   virtual DataManager* clone() const;
 
   // Get the type name of the data manager (i.e. IncrementalStMan).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Get the name given to the storage manager (in the constructor).
-  virtual String dataManagerName() const;
+  virtual std::string dataManagerName() const;
 
   // Record a record containing data manager specifications.
   virtual Record dataManagerSpec() const;
@@ -205,7 +207,7 @@ class ISMBase : public DataManager {
   // Make the object from the type name string.
   // This function gets registered in the DataManager "constructor" map.
   // The caller has to delete the object.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 
   // Get access to the given column.
   ISMColumn& getColumn(unsigned int colnr);
@@ -291,14 +293,14 @@ class ISMBase : public DataManager {
   // The caller has to delete the newly created object.
   // <group>
   // Create a scalar column.
-  virtual DataManagerColumn* makeScalarColumn(const String& name, int dataType,
-                                              const String& dataTypeID);
+  virtual DataManagerColumn* makeScalarColumn(const std::string& name, int dataType,
+                                              const std::string& dataTypeID);
   // Create a direct array column.
-  virtual DataManagerColumn* makeDirArrColumn(const String& name, int dataType,
-                                              const String& dataTypeID);
+  virtual DataManagerColumn* makeDirArrColumn(const std::string& name, int dataType,
+                                              const std::string& dataTypeID);
   // Create an indirect array column.
-  virtual DataManagerColumn* makeIndArrColumn(const String& name, int dataType,
-                                              const String& dataTypeID);
+  virtual DataManagerColumn* makeIndArrColumn(const std::string& name, int dataType,
+                                              const std::string& dataTypeID);
   // </group>
 
   // Get the cache object.
@@ -325,7 +327,7 @@ class ISMBase : public DataManager {
 
   // # Declare member variables.
   //  Name of data manager.
-  String dataManName_p;
+  std::string dataManName_p;
   // The version of the class.
   unsigned int version_p;
   // The file containing the indirect arrays.

@@ -24,7 +24,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 
 #include <casacore/tables/TaQL/ExprNode.h>
@@ -55,17 +54,19 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main(int argc, const char* argv[]) {
   try {
     if (argc < 3) {
       cout << "Please input ms file and selection string on command line " << std::endl;
       return 3;
     }
-    const String msName = argv[1];
+    const std::string msName = argv[1];
     cout << "ms file is  " << msName << std::endl;
     MeasurementSet ms(msName);
     MSSelection mss;
-    mss.setAntennaExpr(String(argv[2]));
+    mss.setAntennaExpr(std::string(argv[2]));
     TableExprNode node = mss.toTableExprNode(&ms);
 
     MeasurementSet* mssel = nullptr;

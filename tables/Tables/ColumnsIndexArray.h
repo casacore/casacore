@@ -33,10 +33,11 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Containers/Record.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class TableColumn;
 
 // <summary>
@@ -116,7 +117,7 @@ class TableColumn;
 // ColumnsIndexArray colInx(tab, "NAME");
 // // Make a RecordFieldPtr for the NAME field in the index key record.
 // // Its data type has to match the data type of the column.
-// RecordFieldPtr<String> nameFld(colInx.accessKey(), "NAME");
+// RecordFieldPtr<std::string> nameFld(colInx.accessKey(), "NAME");
 // // Find the row for a given name.
 // bool found;
 // // Fill the key field and get the row number.
@@ -129,7 +130,7 @@ class TableColumn;
 // }
 // // Now get a range of names and return the row numbers in ascending order.
 // // This uses the fact that the 'unique' argument also sorts the data.
-// RecordFieldPtr<String> nameUpp(colInx.accessUpperKey(), "NAME");
+// RecordFieldPtr<std::string> nameUpp(colInx.accessUpperKey(), "NAME");
 // *nameFld = "LOWER";
 // *nameUpp = "UPPER";
 // RowNumbers rownrs = colInx.getRowNumbers (true, true, true);
@@ -146,7 +147,7 @@ class ColumnsIndexArray {
   // If <src>noSort==true</src>, the table is already in order of that
   // column and the sort step will not be done.
   // It only supports String and integer columns.
-  ColumnsIndexArray(const Table&, const String& columnName);
+  ColumnsIndexArray(const Table&, const std::string& columnName);
 
   // Copy constructor (copy semantics).
   ColumnsIndexArray(const ColumnsIndexArray& that);
@@ -160,7 +161,7 @@ class ColumnsIndexArray {
   bool isUnique() const;
 
   // Return the names of the columns forming the index.
-  const String& columnName() const;
+  const std::string& columnName() const;
 
   // Get the table for which this index is created.
   const Table& table() const;
@@ -173,7 +174,7 @@ class ColumnsIndexArray {
   // rows in the table changes.
   // <group>
   void setChanged();
-  void setChanged(const String& columnName);
+  void setChanged(const std::string& columnName);
   // </group>
 
   // Access the key values.
@@ -273,12 +274,12 @@ class ColumnsIndexArray {
 
   // Get the data if the column is an array.
   // <group>
-  void getArray(Vector<unsigned char>& result, const String& name);
-  void getArray(Vector<short>& result, const String& name);
-  void getArray(Vector<int>& result, const String& name);
-  void getArray(Vector<unsigned int>& result, const String& name);
-  void getArray(Vector<int64_t>& result, const String& name);
-  void getArray(Vector<String>& result, const String& name);
+  void getArray(Vector<unsigned char>& result, const std::string& name);
+  void getArray(Vector<short>& result, const std::string& name);
+  void getArray(Vector<int>& result, const std::string& name);
+  void getArray(Vector<unsigned int>& result, const std::string& name);
+  void getArray(Vector<int64_t>& result, const std::string& name);
+  void getArray(Vector<std::string>& result, const std::string& name);
   // </group>
 
   // Fill the rownrs belonging to each array value.

@@ -37,14 +37,16 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     // to from FITSHeader
-    String ctype, cunit;
+    std::string ctype, cunit;
     double crval, cdelt, crpix, altrval, altrpix;
     int velref;
     bool haveAlt;
-    String specsys;
+    std::string specsys;
     double restFreq = 1420.4058e6;
     double refFreq = 1400.0e6;
     double freqInc = 2.5e6;
@@ -80,7 +82,7 @@ int main() {
     header.define("specsys", specsys);
 
     // dummy primary header axes
-    Vector<String> ctypeVec(2), cunitVec(2);
+    Vector<std::string> ctypeVec(2), cunitVec(2);
     Vector<double> crvalVec(2), crpixVec(2), cdeltVec(2);
 
     ctypeVec(0) = ctype;
@@ -124,7 +126,7 @@ int main() {
 
     // tags from/to frames
     for (unsigned int i = 0; i < MFrequency::N_Types; i++) {
-      String tag;
+      std::string tag;
       int velref;
       MFrequency::Types inFrame, outFrame;
       inFrame = MFrequency::Types(i);
@@ -156,7 +158,7 @@ int main() {
   }
   try {  // same as above, however with wavelength spectral axis
          // to from FITSHeader
-    String ctype, cunit, specsys;
+    std::string ctype, cunit, specsys;
     double crval, cdelt, crpix, altrval, altrpix;
     int velref;
     bool haveAlt;
@@ -196,7 +198,7 @@ int main() {
     header.define("specsys", specsys);
 
     // dummy primary header axes
-    Vector<String> ctypeVec(2), cunitVec(2);
+    Vector<std::string> ctypeVec(2), cunitVec(2);
     Vector<double> crvalVec(2), crpixVec(2), cdeltVec(2);
 
     ctypeVec(0) = ctype;
@@ -243,7 +245,7 @@ int main() {
   }
   try {  // same as above, however with air wavelength spectral axis
     // to from FITSHeader
-    String ctype, cunit, specsys;
+    std::string ctype, cunit, specsys;
     double crval, cdelt, crpix, altrval, altrpix;
     int velref;
     bool haveAlt;
@@ -283,7 +285,7 @@ int main() {
     header.define("specsys", specsys);
 
     // dummy primary header axes
-    Vector<String> ctypeVec(2), cunitVec(2);
+    Vector<std::string> ctypeVec(2), cunitVec(2);
     Vector<double> crvalVec(2), crpixVec(2), cdeltVec(2);
 
     ctypeVec(0) = ctype;

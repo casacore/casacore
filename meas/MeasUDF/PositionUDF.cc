@@ -25,19 +25,21 @@
 
 #include <casacore/meas/MeasUDF/PositionUDF.h>
 
+#include <string>
+
 namespace casacore {
 
 PositionUDF::PositionUDF(FuncType type) : itsType(type) {}
 
-UDFBase* PositionUDF::makePOS(const String&) { return new PositionUDF(POS); }
-UDFBase* PositionUDF::makeITRFXYZ(const String&) { return new PositionUDF(ITRFXYZ); }
-UDFBase* PositionUDF::makeITRFLLH(const String&) { return new PositionUDF(ITRFLLH); }
-UDFBase* PositionUDF::makeITRFLL(const String&) { return new PositionUDF(ITRFLL); }
-UDFBase* PositionUDF::makeITRFH(const String&) { return new PositionUDF(ITRFH); }
-UDFBase* PositionUDF::makeWGSXYZ(const String&) { return new PositionUDF(WGSXYZ); }
-UDFBase* PositionUDF::makeWGSLLH(const String&) { return new PositionUDF(WGSLLH); }
-UDFBase* PositionUDF::makeWGSLL(const String&) { return new PositionUDF(WGSLL); }
-UDFBase* PositionUDF::makeWGSH(const String&) { return new PositionUDF(WGSH); }
+UDFBase* PositionUDF::makePOS(const std::string&) { return new PositionUDF(POS); }
+UDFBase* PositionUDF::makeITRFXYZ(const std::string&) { return new PositionUDF(ITRFXYZ); }
+UDFBase* PositionUDF::makeITRFLLH(const std::string&) { return new PositionUDF(ITRFLLH); }
+UDFBase* PositionUDF::makeITRFLL(const std::string&) { return new PositionUDF(ITRFLL); }
+UDFBase* PositionUDF::makeITRFH(const std::string&) { return new PositionUDF(ITRFH); }
+UDFBase* PositionUDF::makeWGSXYZ(const std::string&) { return new PositionUDF(WGSXYZ); }
+UDFBase* PositionUDF::makeWGSLLH(const std::string&) { return new PositionUDF(WGSLLH); }
+UDFBase* PositionUDF::makeWGSLL(const std::string&) { return new PositionUDF(WGSLL); }
+UDFBase* PositionUDF::makeWGSH(const std::string&) { return new PositionUDF(WGSH); }
 
 void PositionUDF::setup(const Table&, const TaQLStyle&) {
   if (operands().size() < 1) {

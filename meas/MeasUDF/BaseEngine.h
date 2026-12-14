@@ -33,6 +33,8 @@
 #include <casacore/measures/TableMeasures/ArrayMeasColumn.h>
 #include <casacore/casa/Arrays/Array.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -131,7 +133,7 @@ class BaseEngine {
 
   // Let a derived class strip part of the reference type.
   // The default implementation returns the full type string.
-  virtual String stripMeasType(const String& type);
+  virtual std::string stripMeasType(const std::string& type);
 
   // # Data members.
   bool itsIsConst;

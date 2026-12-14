@@ -27,7 +27,6 @@
 #include <iostream>
 #include <casacore/casa/OS/PrecTimer.h>
 #include <casacore/casa/OS/Timer.h>
-#include <casacore/casa/BasicSL/String.h>
 
 using namespace casacore;
 

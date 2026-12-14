@@ -30,7 +30,9 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/OS/File.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -100,7 +102,7 @@ class RegularFile : public File {
   // instead.
   // <group>
   RegularFile(const Path& path);
-  RegularFile(const String& path);
+  RegularFile(const std::string& path);
   RegularFile(const char* path);
   RegularFile(const File& file);
   // </group>
@@ -143,12 +145,13 @@ class RegularFile : public File {
   // </note>
   // <group>
   void copy(const Path& target, bool overwrite = true, bool setUserWritePermission = true) const;
-  void copy(const String& target, bool overwrite = true, bool setUserWritePermission = true) const;
+  void copy(const std::string& target, bool overwrite = true,
+            bool setUserWritePermission = true) const;
   // </group>
 
   // Copy the file manually in case the cp command cannot be used.
   // (like on the Cray XT3).
-  static void manualCopy(const String& source, const String& target);
+  static void manualCopy(const std::string& source, const std::string& target);
 
   // Move the file to the target path using the system command mv.
   // If the file is a symbolic link, the regular file pointed to
@@ -163,7 +166,7 @@ class RegularFile : public File {
   // </note>
   // <group>
   void move(const Path& target, bool overwrite = true);
-  void move(const String& target, bool overwrite = true);
+  void move(const std::string& target, bool overwrite = true);
   // </group>
 
   // Return the size of the file. If the file
@@ -179,11 +182,11 @@ class RegularFile : public File {
   File itsFile;
 };
 
-inline void RegularFile::copy(const String& target, bool overwrite,
+inline void RegularFile::copy(const std::string& target, bool overwrite,
                               bool setUserWritePermission) const {
   copy(Path(target), overwrite, setUserWritePermission);
 }
-inline void RegularFile::move(const String& target, bool overwrite) {
+inline void RegularFile::move(const std::string& target, bool overwrite) {
   move(Path(target), overwrite);
 }
 

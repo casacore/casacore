@@ -32,6 +32,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ValueHolderRep::ValueHolderRep(bool value) : itsNdim(0), itsType(TpBool), itsBool(value) {}
@@ -60,8 +62,8 @@ ValueHolderRep::ValueHolderRep(const Complex& value)
 ValueHolderRep::ValueHolderRep(const DComplex& value)
     : itsNdim(0), itsType(TpDComplex), itsPtr(new DComplex(value)) {}
 
-ValueHolderRep::ValueHolderRep(const String& value)
-    : itsNdim(0), itsType(TpString), itsPtr(new String(value)) {}
+ValueHolderRep::ValueHolderRep(const std::string& value)
+    : itsNdim(0), itsType(TpString), itsPtr(new std::string(value)) {}
 
 ValueHolderRep::ValueHolderRep(const Array<bool>& value)
     : itsNdim(value.ndim()), itsType(TpArrayBool), itsPtr(new Array<bool>(value)) {}
@@ -102,8 +104,8 @@ ValueHolderRep::ValueHolderRep(const Array<Complex>& value)
 ValueHolderRep::ValueHolderRep(const Array<DComplex>& value)
     : itsNdim(value.ndim()), itsType(TpArrayDComplex), itsPtr(new Array<DComplex>(value)) {}
 
-ValueHolderRep::ValueHolderRep(const Array<String>& value)
-    : itsNdim(value.ndim()), itsType(TpArrayString), itsPtr(new Array<String>(value)) {}
+ValueHolderRep::ValueHolderRep(const Array<std::string>& value)
+    : itsNdim(value.ndim()), itsType(TpArrayString), itsPtr(new Array<std::string>(value)) {}
 
 ValueHolderRep::ValueHolderRep(const Record& value)
     : itsNdim(0), itsType(TpRecord), itsPtr(new Record(value)) {}
@@ -120,7 +122,7 @@ ValueHolderRep::~ValueHolderRep() {
       delete static_cast<DComplex*>(itsPtr);
       break;
     case TpString:
-      delete static_cast<String*>(itsPtr);
+      delete static_cast<std::string*>(itsPtr);
       break;
     case TpArrayBool:
       delete static_cast<Array<bool>*>(itsPtr);
@@ -150,7 +152,7 @@ ValueHolderRep::~ValueHolderRep() {
       delete static_cast<Array<DComplex>*>(itsPtr);
       break;
     case TpArrayString:
-      delete static_cast<Array<String>*>(itsPtr);
+      delete static_cast<Array<std::string>*>(itsPtr);
       break;
     case TpRecord:
       delete static_cast<Record*>(itsPtr);
@@ -381,10 +383,10 @@ DComplex ValueHolderRep::asDComplex() const {
   throw AipsError("ValueHolderRep::asDComplex - invalid data type " + std::to_string(itsType));
 }
 
-const String& ValueHolderRep::asString() const {
+const std::string& ValueHolderRep::asString() const {
   switch (itsType) {
     case TpString:
-      return *static_cast<String*>(itsPtr);
+      return *static_cast<std::string*>(itsPtr);
     default:;
   }
   throw AipsError("ValueHolderRep::asString - invalid data type " + std::to_string(itsType));
@@ -797,15 +799,15 @@ const Array<DComplex> ValueHolderRep::asArrayDComplex() const {
   }
 }
 
-const Array<String> ValueHolderRep::asArrayString() const {
+const Array<std::string> ValueHolderRep::asArrayString() const {
   if (itsType == TpOther) {
-    return Array<String>(IPosition(itsNdim, 0));
+    return Array<std::string>(IPosition(itsNdim, 0));
   }
   switch (itsType) {
     case TpArrayString:
-      return *static_cast<Array<String>*>(itsPtr);
+      return *static_cast<Array<std::string>*>(itsPtr);
     default:
-      return Vector<String>(1, asString());
+      return Vector<std::string>(1, asString());
   }
 }
 
@@ -852,7 +854,7 @@ void ValueHolderRep::toRecord(Record& rec, const RecordFieldId& id) const {
       rec.define(id, *static_cast<DComplex*>(itsPtr));
       break;
     case TpString:
-      rec.define(id, *static_cast<String*>(itsPtr));
+      rec.define(id, *static_cast<std::string*>(itsPtr));
       break;
     case TpArrayBool:
       rec.define(id, *static_cast<Array<bool>*>(itsPtr));
@@ -894,7 +896,7 @@ void ValueHolderRep::toRecord(Record& rec, const RecordFieldId& id) const {
       rec.define(id, *static_cast<Array<DComplex>*>(itsPtr));
       break;
     case TpArrayString:
-      rec.define(id, *static_cast<Array<String>*>(itsPtr));
+      rec.define(id, *static_cast<Array<std::string>*>(itsPtr));
       break;
     case TpRecord:
       rec.defineRecord(id, *static_cast<Record*>(itsPtr));
@@ -1036,7 +1038,7 @@ bool ValueHolderRep::operator<(const ValueHolderRep& right) const {
     case TpDouble:
       return itsDouble < right.itsDouble;
     case TpString:
-      return *static_cast<String*>(itsPtr) < *static_cast<String*>(right.itsPtr);
+      return *static_cast<std::string*>(itsPtr) < *static_cast<std::string*>(right.itsPtr);
     default:
       throw AipsError("ValueHolder::operator< - unsupported data type " + std::to_string(itsType));
   }

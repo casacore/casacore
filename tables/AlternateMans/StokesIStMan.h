@@ -7,6 +7,8 @@
 
 #include "BufferedColumnarFile.h"
 
+#include <string>
+
 #ifndef DOXYGEN_SHOULD_SKIP_THIS
 extern "C" {
 #endif
@@ -34,7 +36,7 @@ class StokesIStMan final : public casacore::DataManager {
    * @param name Name of this storage manager.
    * @param spec Specs to initialize this class with.
    */
-  StokesIStMan(const casacore::String &name, const casacore::Record &spec);
+  StokesIStMan(const std::string &name, const casacore::Record &spec);
 
   /**
    * Copy constructor that initializes a storage manager with similar specs.
@@ -55,16 +57,15 @@ class StokesIStMan final : public casacore::DataManager {
    * Create an object with given name and spec.
    * This methods gets registered in the DataManager "constructor" map.
    * The caller has to delete the object. New class will be
-   * initialized via @ref StokesIStMan(const casacore::String& name, const
+   * initialized via @ref StokesIStMan(const std::string& name, const
    * casacore::Record& spec).
    * @returns A StokesIStMan with given specs.
    */
-  static casacore::DataManager *makeObject(const casacore::String &name,
-                                           const casacore::Record &spec) {
+  static casacore::DataManager *makeObject(const std::string &name, const casacore::Record &spec) {
     return new StokesIStMan(name, spec);
   }
 
-  casacore::String dataManagerType() const final { return "StokesIStMan"; }
+  std::string dataManagerType() const final { return "StokesIStMan"; }
 
   casacore::Record dataManagerSpec() const final;
 
@@ -100,16 +101,16 @@ class StokesIStMan final : public casacore::DataManager {
   // Create a column in the storage manager on behalf of a table column.
   // The caller will NOT delete the newly created object.
   // Create a scalar column.
-  casacore::DataManagerColumn *makeScalarColumn(const casacore::String &name, int dataType,
-                                                const casacore::String &dataTypeID) final;
+  casacore::DataManagerColumn *makeScalarColumn(const std::string &name, int dataType,
+                                                const std::string &dataTypeID) final;
 
   // Create a direct array column.
-  casacore::DataManagerColumn *makeDirArrColumn(const casacore::String &name, int dataType,
-                                                const casacore::String &dataTypeID) final;
+  casacore::DataManagerColumn *makeDirArrColumn(const std::string &name, int dataType,
+                                                const std::string &dataTypeID) final;
 
   // Create an indirect array column.
-  casacore::DataManagerColumn *makeIndArrColumn(const casacore::String &name, int dataType,
-                                                const casacore::String &dataTypeID) final;
+  casacore::DataManagerColumn *makeIndArrColumn(const std::string &name, int dataType,
+                                                const std::string &dataTypeID) final;
 
   casacore::rownr_t resync64(casacore::rownr_t nRow) final;
 

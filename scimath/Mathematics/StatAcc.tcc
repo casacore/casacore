@@ -32,6 +32,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/iomanip.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Constructors:
@@ -279,7 +281,7 @@ StatAcc<T> StatAcc<T>::operator+(const StatAcc<T>& that) {
 // Print one-line summary of the accumulated statistics.
 
 template <class T>
-void StatAcc<T>::printSummaryLine(ostream& os, const String& caption) const {
+void StatAcc<T>::printSummaryLine(ostream& os, const std::string& caption) const {
   ios::fmtflags flags = os.flags();  // save current setting
   unsigned int p = 4;                // precision
   os.setf(ios::right, ios::adjustfield);
@@ -302,7 +304,7 @@ void StatAcc<T>::printSummaryLine(ostream& os, const String& caption) const {
 // Print header for SummaryLine:
 
 template <class T>
-void StatAcc<T>::printSummaryLineHeader(ostream& os, const String& caption) const {
+void StatAcc<T>::printSummaryLineHeader(ostream& os, const std::string& caption) const {
   ios::fmtflags flags = os.flags();  // save current setting
   unsigned int p = 4;                // precision
 
@@ -323,7 +325,7 @@ void StatAcc<T>::printSummaryLineHeader(ostream& os, const String& caption) cons
 // Print multi-line summary (list) of the accumulated statistics.
 
 template <class T>
-void StatAcc<T>::printSummaryList(ostream& os, const String& caption) const {
+void StatAcc<T>::printSummaryList(ostream& os, const std::string& caption) const {
   ios::fmtflags flags = os.flags();  // save current setting
 
   os << " " << endl;  // skip line

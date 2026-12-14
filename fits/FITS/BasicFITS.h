@@ -30,10 +30,9 @@
 // # Would like to forward declare
 #include <casacore/casa/Arrays/Vector.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
-
-class String;  // Forward declarations
 
 //<summary>  read a FITS file from a Casacore array</summary>
 // <reviewed reviewer="UNKNOWN" date="before2004/08/25" tests="" demos="">
@@ -82,10 +81,11 @@ class String;  // Forward declarations
 
 //<group name=ReadFITS>
 // blabla
-Array<float> ReadFITS(const char *FileName, bool &ok, String &ErrorMessage, String *unitName = 0,
-                      Vector<String> *axisNames = 0, Vector<float> *refPixel = 0,
-                      Vector<float> *refLocation = 0, Vector<float> *delta = 0,
-                      std::map<String, double> *keywords = 0, String *objectName = 0);
+Array<float> ReadFITS(const char *FileName, bool &ok, std::string &ErrorMessage,
+                      std::string *unitName = 0, Vector<std::string> *axisNames = 0,
+                      Vector<float> *refPixel = 0, Vector<float> *refLocation = 0,
+                      Vector<float> *delta = 0, std::map<std::string, double> *keywords = 0,
+                      std::string *objectName = 0);
 //</group>
 
 //<summary> write a FITS file to a Casacore array</summary>
@@ -123,10 +123,10 @@ Array<float> ReadFITS(const char *FileName, bool &ok, String &ErrorMessage, Stri
 
 //<group name=WriteFITS>
 // blabla
-bool WriteFITS(const char *FileName, const Array<float> &array, String &ErrorMessage,
-               const char *unitName = 0, const Vector<String> *axisNames = 0,
+bool WriteFITS(const char *FileName, const Array<float> &array, std::string &ErrorMessage,
+               const char *unitName = 0, const Vector<std::string> *axisNames = 0,
                const Vector<float> *refPixel = 0, const Vector<float> *refLocation = 0,
-               const Vector<float> *delta = 0, const std::map<String, double> *keywords = 0,
+               const Vector<float> *delta = 0, const std::map<std::string, double> *keywords = 0,
                const char *objectName = 0, int BITPIX = -32, float minPix = 1.0,
                float maxPix = -1.0);
 //</group>

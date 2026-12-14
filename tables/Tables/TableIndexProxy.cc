@@ -27,13 +27,15 @@
 #include <casacore/tables/Tables/TableProxy.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TableIndexProxy::TableIndexProxy(const TableProxy& tablep, const Vector<String>& columnNames,
+TableIndexProxy::TableIndexProxy(const TableProxy& tablep, const Vector<std::string>& columnNames,
                                  bool noSort)
     : scaIndex_p(nullptr), arrIndex_p(nullptr) {
   if (columnNames.nelements() == 1) {
-    const String& colName = columnNames(0);
+    const std::string& colName = columnNames(0);
     const TableDesc& td = tablep.table().tableDesc();
     if (td.isColumn(colName) && td[colName].isArray()) {
       arrIndex_p = new ColumnsIndexArray(tablep.table(), colName);
@@ -65,16 +67,16 @@ bool TableIndexProxy::isUnique() const {
   return arrIndex_p->isUnique();
 }
 
-Vector<String> TableIndexProxy::columnNames() const {
+Vector<std::string> TableIndexProxy::columnNames() const {
   if (scaIndex_p != nullptr) {
     return scaIndex_p->columnNames();
   }
-  Vector<String> names(1);
+  Vector<std::string> names(1);
   names(0) = arrIndex_p->columnName();
   return names;
 }
 
-void TableIndexProxy::setChanged(const Vector<String>& columnNames) {
+void TableIndexProxy::setChanged(const Vector<std::string>& columnNames) {
   if (columnNames.nelements() == 0) {
     if (scaIndex_p != nullptr) {
       scaIndex_p->setChanged();

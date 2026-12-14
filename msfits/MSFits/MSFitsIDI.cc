@@ -25,6 +25,7 @@
 //----------------------------------------------------------------------------
 
 #include <casacore/msfits/MSFits/MSFitsIDI.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/msfits/MSFits/FitsIDItoMS.h>
 #include <casacore/fits/FITS/fitsio.h>
 #include <casacore/casa/IO/ArrayIO.h>
@@ -42,11 +43,13 @@
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableUtil.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 //----------------------------------------------------------------------------
 
-MSFitsIDI::MSFitsIDI(const Path& tapeDevice, const String& msOut, const bool& overWrite,
+MSFitsIDI::MSFitsIDI(const Path& tapeDevice, const std::string& msOut, const bool& overWrite,
                      const int& obsType)
     : itsDataSource(""),
       itsDeviceType(FITS::Tape9),
@@ -76,7 +79,7 @@ MSFitsIDI::MSFitsIDI(const Path& tapeDevice, const String& msOut, const bool& ov
 
 //----------------------------------------------------------------------------
 
-MSFitsIDI::MSFitsIDI(const String& inFile, const String& msOut, const bool& overWrite,
+MSFitsIDI::MSFitsIDI(const std::string& inFile, const std::string& msOut, const bool& overWrite,
                      const int& obsType)
     : itsDataSource(""),
       itsDeviceType(FITS::Disk),
@@ -195,8 +198,8 @@ bool MSFitsIDI::fillMS() {
 
 //----------------------------------------------------------------------------
 
-void MSFitsIDI::init(const String& dataSource, const FITS::FitsDevice& deviceType,
-                     const String& msOut, const bool& overWrite, const int& obsType) {
+void MSFitsIDI::init(const std::string& dataSource, const FITS::FitsDevice& deviceType,
+                     const std::string& msOut, const bool& overWrite, const int& obsType) {
   // Initialization (called by all constructors)
   // Input:
   //    dataSource    const String&            Input file name or tape device
@@ -274,12 +277,12 @@ void MSFitsIDI::readFITSFile(bool& atEnd) {
   tmpDir.create();
 
   // Vector of sub-table names
-  Vector<String> subTableName;
+  Vector<std::string> subTableName;
   int subTableNr = -1;
   Table maintab;
 
   // Correlator
-  String correlat;
+  std::string correlat;
   float corVer = 0.0;
   float vanVleck = 0.0;
 
@@ -317,9 +320,9 @@ void MSFitsIDI::readFITSFile(bool& atEnd) {
       // Process the FITS-IDI input from the position of this binary table
       FITSIDItoMS1 bintab(infits, correlat, itsObsType, initFirstMain, vanVleck, corVer);
       initFirstMain = false;
-      String hduName = bintab.extname();
+      std::string hduName = bintab.extname();
       RTrimInPlace(hduName, ' ');
-      String tableName = itsMSOut;
+      std::string tableName = itsMSOut;
       if (hduName != "") {
         if (hduName != "UV_DATA") {
           tableName = tableName + "_tmp/" + hduName;

@@ -28,6 +28,8 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprData::~TableExprData() {}
@@ -48,7 +50,7 @@ DComplex TableExprData::getDComplex(const Block<int>& fieldNrs) const {
   return getDouble(fieldNrs);
 }
 
-String TableExprData::getString(const Block<int>&) const {
+std::string TableExprData::getString(const Block<int>&) const {
   throw(AipsError("TableExprData::getString not implemented"));
 }
 
@@ -74,7 +76,7 @@ Array<DComplex> TableExprData::getArrayDComplex(const Block<int>& fieldNrs) cons
   return result;
 }
 
-Array<String> TableExprData::getArrayString(const Block<int>&) const {
+Array<std::string> TableExprData::getArrayString(const Block<int>&) const {
   throw(AipsError("TableExprData::getArrayString not implemented"));
 }
 

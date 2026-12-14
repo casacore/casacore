@@ -29,7 +29,7 @@
 #include <casacore/measures/Measures.h>
 #include <casacore/measures/Measures/MEpoch.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <sstream>
 #include <casacore/tables/TaQL/ExprDerNode.h>
 #include <casacore/tables/TaQL/RecordGram.h>
 #include <limits>

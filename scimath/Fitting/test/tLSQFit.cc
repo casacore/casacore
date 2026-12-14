@@ -37,6 +37,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 double Y(const double x, const double y = 3e-15) { return (abs(x) < y) ? 0 : x; }
 
 float Y(const float x, const double y = 3e-15) { return (abs(x) < y) ? 0 : x; }
@@ -298,7 +300,7 @@ int main() {
       lsq5.makeNorm(val1f, 1.0f, val12f[511]);
       Record lrec1;
       Record lrec2;
-      String error;
+      std::string error;
       cout << "Record: " << lsq5.toRecord(error, lrec1);
       cout << ", Error: " << error << endl;
       cout << "Invert = " << lsq5.invert(nr1);

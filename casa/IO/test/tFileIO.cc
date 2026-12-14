@@ -26,7 +26,6 @@
 #include <casacore/casa/IO/RegularFileIO.h>
 #include <casacore/casa/IO/FiledesIO.h>
 #include <casacore/casa/OS/Timer.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 

@@ -31,10 +31,12 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-SubTableDesc::SubTableDesc(const String& name, const String& comment, const String& descname,
-                           int opt)
+SubTableDesc::SubTableDesc(const std::string& name, const std::string& comment,
+                           const std::string& descname, int opt)
     : BaseColumnDesc(name, comment, "", "", TpTable, "", opt, 1, IPosition(), false, false, true),
       tabDescPtr_p(nullptr),
       tabDescTyp_p(descname),
@@ -44,8 +46,8 @@ SubTableDesc::SubTableDesc(const String& name, const String& comment, const Stri
   readTableDesc();
 }
 
-SubTableDesc::SubTableDesc(const String& name, const String& comment, const TableDesc& desc,
-                           int opt)
+SubTableDesc::SubTableDesc(const std::string& name, const std::string& comment,
+                           const TableDesc& desc, int opt)
     : BaseColumnDesc(name, comment, "", "", TpTable, "", opt, 1, IPosition(), false, false, true),
       tabDescPtr_p(new TableDesc(desc, "", "", TableDesc::Scratch)),
       tabDescTyp_p(desc.getType()),
@@ -53,7 +55,8 @@ SubTableDesc::SubTableDesc(const String& name, const String& comment, const Tabl
       allocSelf_p(true),
       shallowCopy_p(false) {}
 
-SubTableDesc::SubTableDesc(const String& name, const String& comment, TableDesc* descptr, int opt)
+SubTableDesc::SubTableDesc(const std::string& name, const std::string& comment, TableDesc* descptr,
+                           int opt)
     : BaseColumnDesc(name, comment, "", "", TpTable, "", opt, 1, IPosition(), false, false, true),
       tabDescPtr_p(descptr),
       tabDescTyp_p(descptr->getType()),
@@ -67,7 +70,7 @@ SubTableDesc::SubTableDesc(const SubTableDesc& that)
 }
 
 // # Make a new object.
-BaseColumnDesc* SubTableDesc::makeDesc(const String&) {
+BaseColumnDesc* SubTableDesc::makeDesc(const std::string&) {
   BaseColumnDesc* ptr = new SubTableDesc("", "", TableDesc());
   return ptr;
 }
@@ -106,7 +109,7 @@ BaseColumnDesc* SubTableDesc::clone() const {
 }
 
 // # Return the class name.
-String SubTableDesc::className() const { return "SubTableDesc"; }
+std::string SubTableDesc::className() const { return "SubTableDesc"; }
 
 // # Put the object.
 // # The data is read by the ctor taking AipsIO.

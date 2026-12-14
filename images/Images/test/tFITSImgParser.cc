@@ -32,6 +32,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main(int argc, const char* argv[]) {
   try {
     LogIO os(LogOrigin("tFITSImgParser", "main()", WHERE));
@@ -43,8 +45,8 @@ int main(int argc, const char* argv[]) {
     inputs.create("in", "", "Input FITS file");
 
     inputs.readArguments(argc, argv);
-    String in1 = inputs.getString("in");
-    String in2;
+    std::string in1 = inputs.getString("in");
+    std::string in2;
     if (in1.empty()) {
       in1 = "mexinputtest.fits";
       in2 = "qualityimage.fits";
@@ -59,7 +61,7 @@ int main(int argc, const char* argv[]) {
     // process the default image
     if (isdefaultinput) {
       // check the name information
-      AlwaysAssert(fitsImg.fitsname(true) == String("mexinputtest.fits"), AipsError);
+      AlwaysAssert(fitsImg.fitsname(true) == "mexinputtest.fits", AipsError);
 
       // check the number of extensions
       AlwaysAssert(fitsImg.get_numhdu() == 7, AipsError);
@@ -155,8 +157,8 @@ int main(int argc, const char* argv[]) {
           AlwaysAssert(fitsImg2.is_qualityimg("[IFU1.ERR, IFU1.SCI]"), AipsError)
 
           // make sure the two string representations are NOT equal
-          AlwaysAssert(fitsImg2.get_extlist_string(String("<A>"), "", "", false) !=
-                           fitsImg2.get_extlist_string(String("<A>"), "", "", true),
+          AlwaysAssert(fitsImg2.get_extlist_string(std::string("<A>"), "", "", false) !=
+                           fitsImg2.get_extlist_string(std::string("<A>"), "", "", true),
                        AipsError);
 
       /*
@@ -178,7 +180,7 @@ int main(int argc, const char* argv[]) {
 
       // retrieve all information on an extension expression
       int data_HDU, error_HDU, mask_HDU, mask_value;
-      String error_type, mask_type;
+      std::string error_type, mask_type;
       fitsImg2.get_quality_data("[IFU2.SCI, IFU2.ERR]", data_HDU, error_HDU, error_type, mask_HDU,
                                 mask_type, mask_value);
 
@@ -298,7 +300,7 @@ int main(int argc, const char* argv[]) {
       cerr << "First index with data: " << fitsImg.get_firstdata_index() << "\n";
       cerr << "File contains quality image: " << fitsImg.has_qualityimg() << "\n";
       cerr << "String representation of all extensions with data:\n"
-           << fitsImg.get_extlist_string(String("<A>")) << endl;
+           << fitsImg.get_extlist_string(std::string("<A>")) << endl;
     }
   } catch (std::exception& x) {
     cerr << "aipserror: error " << x.what() << endl;

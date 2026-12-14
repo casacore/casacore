@@ -32,6 +32,8 @@
 #include <casacore/images/Images/FITSErrorImage.h>
 #include <casacore/images/Images/ImageInterface.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -89,10 +91,10 @@ class FITSQualityImage : public ImageInterface<float> {
  public:
   // Construct a FITSQualityImage from the FITS file name and extensions
   // specified in the input.
-  explicit FITSQualityImage(const String& name);
+  explicit FITSQualityImage(const std::string& name);
 
   // Construct a FITSQualityImage from the disk FITS file name and extensions.
-  explicit FITSQualityImage(const String& name, unsigned int whichDataHDU,
+  explicit FITSQualityImage(const std::string& name, unsigned int whichDataHDU,
                             unsigned int whichErrorHDU);
 
   // Copy constructor (reference semantics)
@@ -113,7 +115,7 @@ class FITSQualityImage : public ImageInterface<float> {
   // the misc-info of the data sub-image and the error sub-image
   // are produced. This ensures that, if written to FITS, the
   // data and error extensions have the all necessary keywords.
-  bool static qualFITSInfo(String& error, TableRecord& dataExtMiscInfo,
+  bool static qualFITSInfo(std::string& error, TableRecord& dataExtMiscInfo,
                            TableRecord& errorExtMiscInfo, const TableRecord& miscInfo);
 
   // Get the FITS data
@@ -123,7 +125,7 @@ class FITSQualityImage : public ImageInterface<float> {
   FITSErrorImage* fitsError() const { return fitserror_p; };
 
   // Get the image type (returns FITSImage).
-  virtual String imageType() const;
+  virtual std::string imageType() const;
 
   // Function which changes the shape of the FITSQualityImage.
   // Throws an exception as FITSQualityImage is not writable.
@@ -171,7 +173,7 @@ class FITSQualityImage : public ImageInterface<float> {
   virtual bool isWritable() const;
 
   // Returns the name of the disk file.
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // Return the shape of the FITSImage.
   virtual IPosition shape() const;
@@ -230,8 +232,8 @@ class FITSQualityImage : public ImageInterface<float> {
   virtual void showCacheStatistics(ostream& os) const;
 
  private:
-  String name_p;
-  String fullname_p;
+  std::string name_p;
+  std::string fullname_p;
   FITSImage* fitsdata_p;
   FITSErrorImage* fitserror_p;
   Lattice<bool>* pPixelMask_p;

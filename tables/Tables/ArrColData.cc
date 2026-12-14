@@ -36,6 +36,8 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/IO/ArrayIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ArrayColumnData::ArrayColumnData(const ArrayColumnDescBase* cd, ColumnSet* csp)
@@ -149,7 +151,7 @@ void ArrayColumnData::putArray(rownr_t rownr, const ArrayBase& array) {
     TableTrace::trace(traceId(), columnDesc().name(), 'w', rownr, array.shape());
   }
   if (checkValueLength_p) {
-    checkValueLength(static_cast<const Array<String>*>(&array));
+    checkValueLength(static_cast<const Array<std::string>*>(&array));
   }
   checkWriteLock(true);
   dataColPtr_p->putArrayV(rownr, array);
@@ -162,7 +164,7 @@ void ArrayColumnData::putSlice(rownr_t rownr, const Slicer& ns, const ArrayBase&
                       ns.end(), ns.stride());
   }
   if (checkValueLength_p) {
-    checkValueLength(static_cast<const Array<String>*>(&array));
+    checkValueLength(static_cast<const Array<std::string>*>(&array));
   }
   checkWriteLock(true);
   dataColPtr_p->putSliceV(rownr, ns, array);
@@ -216,7 +218,7 @@ void ArrayColumnData::putArrayColumn(const ArrayBase& array) {
     TableTrace::trace(traceId(), columnDesc().name(), 'w', array.shape());
   }
   if (checkValueLength_p) {
-    checkValueLength(static_cast<const Array<String>*>(&array));
+    checkValueLength(static_cast<const Array<std::string>*>(&array));
   }
   checkWriteLock(true);
   dataColPtr_p->putArrayColumnV(array);
@@ -228,7 +230,7 @@ void ArrayColumnData::putArrayColumnCells(const RefRows& rownrs, const ArrayBase
     TableTrace::trace(traceId(), columnDesc().name(), 'w', rownrs, array.shape());
   }
   if (checkValueLength_p) {
-    checkValueLength(static_cast<const Array<String>*>(&array));
+    checkValueLength(static_cast<const Array<std::string>*>(&array));
   }
   checkWriteLock(true);
   dataColPtr_p->putArrayColumnCellsV(rownrs, array);
@@ -241,7 +243,7 @@ void ArrayColumnData::putColumnSlice(const Slicer& ns, const ArrayBase& array) {
                       ns.stride());
   }
   if (checkValueLength_p) {
-    checkValueLength(static_cast<const Array<String>*>(&array));
+    checkValueLength(static_cast<const Array<std::string>*>(&array));
   }
   checkWriteLock(true);
   dataColPtr_p->putColumnSliceV(ns, array);
@@ -255,7 +257,7 @@ void ArrayColumnData::putColumnSliceCells(const RefRows& rownrs, const Slicer& n
                       ns.end(), ns.stride());
   }
   if (checkValueLength_p) {
-    checkValueLength(static_cast<const Array<String>*>(&array));
+    checkValueLength(static_cast<const Array<std::string>*>(&array));
   }
   checkWriteLock(true);
   dataColPtr_p->putColumnSliceCellsV(rownrs, ns, array);

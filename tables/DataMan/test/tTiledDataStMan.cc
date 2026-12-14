@@ -45,6 +45,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the TiledDataStMan class.
 // </summary>
@@ -232,7 +234,7 @@ void b() {
   Array<float> freqArray(IPosition(2, 1, 20));
   ;
   float fvalue;
-  String svalue;
+  std::string svalue;
   init(array, arrayb, arrayc);
   indgen(timeValues);
   indgen(baselineValues, float(100));

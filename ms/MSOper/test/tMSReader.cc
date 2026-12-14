@@ -33,13 +33,15 @@
 #include <casacore/casa/OS/Timer.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main(int argc, const char* argv[]) {
   try {
     if (argc < 2) {
       cout << "Usage: " << argv[0] << " ms_name" << std::endl;
       return 1;
     }
-    String msName(argv[1]);
+    std::string msName(argv[1]);
     cout << "MS Name = " << msName << std::endl;
 
     // construct the MS
@@ -52,7 +54,7 @@ int main(int argc, const char* argv[]) {
     timer.show("Construction : ");
 
     cout << "Tables : " << reader.tables() << std::endl;
-    Vector<String> tables(reader.tables());
+    Vector<std::string> tables(reader.tables());
 
     timer.mark();
 

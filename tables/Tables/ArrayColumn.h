@@ -32,6 +32,8 @@
 #include <casacore/tables/Tables/ArrayColumnBase.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -106,7 +108,7 @@ class ArrayColumn : public ArrayColumnBase {
   ArrayColumn();
 
   // Construct for the given column in the given table.
-  ArrayColumn(const Table&, const String& columnName);
+  ArrayColumn(const Table&, const std::string& columnName);
 
   // Construct from the given table column.
   // This constructor is useful if first a table column was constructed,
@@ -136,7 +138,7 @@ class ArrayColumn : public ArrayColumnBase {
   // Attach a column to the object.
   // This is in fact only a shorthand for
   // <br><src> reference (ArrayColumn<T> (table, columnName)); </src>
-  void attach(const Table& table, const String& columnName) {
+  void attach(const Table& table, const std::string& columnName) {
     reference(ArrayColumn<T>(table, columnName));
   }
 
@@ -440,7 +442,7 @@ extern template class ArrayColumn<float>;
 extern template class ArrayColumn<double>;
 extern template class ArrayColumn<Complex>;
 extern template class ArrayColumn<DComplex>;
-extern template class ArrayColumn<String>;
+extern template class ArrayColumn<std::string>;
 
 }  // namespace casacore
 

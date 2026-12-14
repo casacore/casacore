@@ -32,6 +32,8 @@
 #include <casacore/casa/stdio.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 RecordDescRep::RecordDescRep()
@@ -74,7 +76,7 @@ RecordDescRep::~RecordDescRep() {
   }
 }
 
-void RecordDescRep::addFieldName(const String& fieldName, DataType type) {
+void RecordDescRep::addFieldName(const std::string& fieldName, DataType type) {
   if (fieldNumber(fieldName) >= 0) {
     throw(AipsError("RecordDesc::addField() - field " + fieldName + " already has been defined"));
   }
@@ -89,7 +91,7 @@ void RecordDescRep::addFieldName(const String& fieldName, DataType type) {
   shapes_p[n] = IPosition(1, 1);
 }
 
-unsigned int RecordDescRep::addField(const String& fieldName, DataType type) {
+unsigned int RecordDescRep::addField(const std::string& fieldName, DataType type) {
   addFieldName(fieldName, type);
   if (type == TpRecord) {
     sub_records_p[n_p - 1] = new RecordDesc;
@@ -139,7 +141,7 @@ void RecordDescRep::addFieldAny(DataType type) {
   }
 }
 
-unsigned int RecordDescRep::addArray(const String& fieldName, DataType type,
+unsigned int RecordDescRep::addArray(const std::string& fieldName, DataType type,
                                      const IPosition& shape) {
   addFieldName(fieldName, type);
   addFieldArray(type, shape);
@@ -213,25 +215,26 @@ void RecordDescRep::addFieldArray(DataType type, const IPosition& shape) {
   }
 }
 
-unsigned int RecordDescRep::addRecord(const String& fieldName, const RecordDesc& subDesc) {
+unsigned int RecordDescRep::addRecord(const std::string& fieldName, const RecordDesc& subDesc) {
   addFieldName(fieldName, TpRecord);
   sub_records_p[n_p - 1] = new RecordDesc(subDesc);
   AlwaysAssert(sub_records_p[n_p - 1] != nullptr, AipsError);
   return n_p;
 }
 
-unsigned int RecordDescRep::addTable(const String& fieldName, const String& tableDescName) {
+unsigned int RecordDescRep::addTable(const std::string& fieldName,
+                                     const std::string& tableDescName) {
   addFieldName(fieldName, TpTable);
   tableDescNames_p[n_p - 1] = tableDescName;
   return n_p;
 }
 
-const String& RecordDescRep::comment(int whichField) const {
+const std::string& RecordDescRep::comment(int whichField) const {
   AlwaysAssert(whichField >= 0 && whichField < int(n_p), AipsError);
   return comments_p[whichField];
 }
 
-void RecordDescRep::setComment(int whichField, const String& comment) {
+void RecordDescRep::setComment(int whichField, const std::string& comment) {
   AlwaysAssert(whichField >= 0 && whichField < int(n_p), AipsError);
   comments_p[whichField] = comment;
 }
@@ -245,7 +248,7 @@ void RecordDescRep::setShape(int whichField, const IPosition& shape) {
 unsigned int RecordDescRep::mergeField(const RecordDescRep& other, int whichField,
                                        int duplicateAction) {
   AlwaysAssert(whichField >= 0 && whichField < int(other.nfields()), AipsError);
-  String newName = other.name(whichField);
+  std::string newName = other.name(whichField);
   int duplicateNumber = fieldNumber(newName);
   if (duplicateNumber >= 0) {
     switch (duplicateAction) {
@@ -267,7 +270,8 @@ unsigned int RecordDescRep::mergeField(const RecordDescRep& other, int whichFiel
   return nfields();
 }
 
-void RecordDescRep::addRepField(const RecordDescRep& other, const String& newName, int whichField) {
+void RecordDescRep::addRepField(const RecordDescRep& other, const std::string& newName,
+                                int whichField) {
   if (other.isScalar(whichField)) {
     addField(newName, other.type(whichField));
   } else if (other.isArray(whichField)) {
@@ -314,7 +318,7 @@ unsigned int RecordDescRep::removeField(int whichField) {
   return n_p;
 }
 
-void RecordDescRep::renameField(const String& newName, int whichField) {
+void RecordDescRep::renameField(const std::string& newName, int whichField) {
   AlwaysAssert(whichField >= 0 && whichField < int(n_p), AipsError);
   int inx = name_map_p[names_p[whichField]];
   name_map_p.erase(names_p[whichField]);
@@ -328,19 +332,19 @@ void RecordDescRep::setShape(const IPosition& shape, int whichField) {
   shapes_p[whichField] = shape;
 }
 
-int RecordDescRep::fieldNumber(const String& fieldName) const {
-  std::map<String, int>::const_iterator iter = name_map_p.find(fieldName);
+int RecordDescRep::fieldNumber(const std::string& fieldName) const {
+  std::map<std::string, int>::const_iterator iter = name_map_p.find(fieldName);
   return (iter == name_map_p.end() ? -1 : iter->second);
 }
 
-String RecordDescRep::makeName(int whichField) const {
+std::string RecordDescRep::makeName(int whichField) const {
   char strc[13];
   snprintf(strc, sizeof(strc), "*%i", whichField + 1);
   return uniqueName(strc);
 }
 
-String RecordDescRep::uniqueName(const String& name) const {
-  String newName = name;
+std::string RecordDescRep::uniqueName(const std::string& name) const {
+  std::string newName = name;
   char strc[16];  // should be plenty large...
   int n = 0;
   while (fieldNumber(newName) >= 0) {

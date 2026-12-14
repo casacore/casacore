@@ -28,11 +28,13 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-String MemoryLogSink::localId() { return String("MemoryLogSink"); }
+std::string MemoryLogSink::localId() { return "MemoryLogSink"; }
 
-String MemoryLogSink::id() const { return String("MemoryLogSink"); }
+std::string MemoryLogSink::id() const { return "MemoryLogSink"; }
 
 MemoryLogSink::MemoryLogSink() : LogSinkInterface(), nmsg_p(0) {}
 
@@ -69,19 +71,19 @@ double MemoryLogSink::getTime(unsigned int i) const {
   AlwaysAssert(i < nmsg_p, AipsError);
   return time_p[i];
 }
-String MemoryLogSink::getPriority(unsigned int i) const {
+std::string MemoryLogSink::getPriority(unsigned int i) const {
   AlwaysAssert(i < nmsg_p, AipsError);
   return priority_p[i];
 }
-String MemoryLogSink::getMessage(unsigned int i) const {
+std::string MemoryLogSink::getMessage(unsigned int i) const {
   AlwaysAssert(i < nmsg_p, AipsError);
   return message_p[i];
 }
-String MemoryLogSink::getLocation(unsigned int i) const {
+std::string MemoryLogSink::getLocation(unsigned int i) const {
   AlwaysAssert(i < nmsg_p, AipsError);
   return location_p[i];
 }
-String MemoryLogSink::getObjectID(unsigned int i) const {
+std::string MemoryLogSink::getObjectID(unsigned int i) const {
   AlwaysAssert(i < nmsg_p, AipsError);
   return objectID_p[i];
 }
@@ -97,7 +99,7 @@ bool MemoryLogSink::postLocally(const LogMessage& message) {
     priority_p[nmsg_p] = LogMessage::toString(message.priority());
     message_p[nmsg_p] = message.message();
     location_p[nmsg_p] = message.origin().location();
-    String tmp;
+    std::string tmp;
     message.origin().objectID().toString(tmp);
     objectID_p[nmsg_p] = tmp;
     nmsg_p++;
@@ -105,8 +107,9 @@ bool MemoryLogSink::postLocally(const LogMessage& message) {
   return posted;
 }
 
-void MemoryLogSink::writeLocally(double time, const String& message, const String& priority,
-                                 const String& location, const String& objectID) {
+void MemoryLogSink::writeLocally(double time, const std::string& message,
+                                 const std::string& priority, const std::string& location,
+                                 const std::string& objectID) {
   if (nmsg_p >= time_p.nelements()) {
     resize(nmsg_p + 1);
   }

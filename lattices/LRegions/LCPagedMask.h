@@ -31,6 +31,8 @@
 #include <casacore/lattices/LRegions/LCBox.h>
 #include <casacore/lattices/Lattices/PagedArray.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -67,8 +69,8 @@ class LCPagedMask : public LCRegionSingle {
   // The box defines the position of the mask.
   // The default mask shape is the lattice shape.
   // <group>
-  LCPagedMask(const TiledShape& latticeShape, const String& tableName);
-  LCPagedMask(const TiledShape& maskShape, const LCBox& box, const String& tableName);
+  LCPagedMask(const TiledShape& latticeShape, const std::string& tableName);
+  LCPagedMask(const TiledShape& maskShape, const LCBox& box, const std::string& tableName);
   LCPagedMask(PagedArray<bool>& mask, const LCBox& box);
   // </group>
 
@@ -127,7 +129,7 @@ class LCPagedMask : public LCRegionSingle {
   // Handle renaming the region by renaming the associated table.
   // If overwrite=False, an exception will be thrown if a table with the
   // new name already exists.
-  virtual void handleRename(const String& newName, bool overwrite);
+  virtual void handleRename(const std::string& newName, bool overwrite);
 
   // Handle the (un)locking.
   // <group>
@@ -154,16 +156,16 @@ class LCPagedMask : public LCRegionSingle {
   virtual void reopen();
 
   // Get the class name (to store in the record).
-  static String className();
+  static std::string className();
 
   // Region type. Returns class name.
-  virtual String type() const;
+  virtual std::string type() const;
 
   // Convert the (derived) object to a record.
-  virtual TableRecord toRecord(const String& tableName) const;
+  virtual TableRecord toRecord(const std::string& tableName) const;
 
   // Convert correct object from a record.
-  static LCPagedMask* fromRecord(const TableRecord&, const String& tablename);
+  static LCPagedMask* fromRecord(const TableRecord&, const std::string& tablename);
 
   // An LCPagedMask is writable if the underlying PagedArray is.
   virtual bool isWritable() const;

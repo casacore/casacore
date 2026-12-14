@@ -37,9 +37,10 @@
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/measures/Measures/MDirection.h>
 #include <casacore/measures/Measures/MFrequency.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MeasurementSets/MSTileLayout.h>
 #include <casacore/tables/Tables/BaseTable.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -251,7 +252,8 @@ class MSFitsInput {
 
   // Create from output and input file names. This function opens the input
   // file, and checks the output file is writable.
-  MSFitsInput(const String& msFile, const String& fitsFile, const bool NewNameStyle = false);
+  MSFitsInput(const std::string& msFile, const std::string& fitsFile,
+              const bool NewNameStyle = false);
 
   MSFitsInput(const MSFitsInput& other) = delete;
 
@@ -267,7 +269,7 @@ class MSFitsInput {
 
  private:
   FitsInput* _infile;
-  String _msFile;
+  std::string _msFile;
   MSPrimaryGroupHolder _priGroup;
   MSPrimaryTableHolder _priTable;
   MeasurementSet _ms;
@@ -276,9 +278,9 @@ class MSFitsInput {
   Vector<int> _nPixel, _corrType;
   Block<int> _corrIndex;
   Matrix<int> _corrProduct;
-  Vector<String> _coordType;
+  Vector<std::string> _coordType;
   Vector<double> _refVal, _refPix, _delta;
-  String _array, _object, _timsys;
+  std::string _array, _object, _timsys;
   double _epoch;
   MDirection::Types _epochRef;  // This is a direction measure reference code
                                 // determined by epoch_p, hence the name and type.
@@ -316,7 +318,7 @@ class MSFitsInput {
   // If useTSM is true, the Tiled Storage Manager will be used to store
   // DATA, FLAG and WEIGHT_SPECTRUM. Use obsType to choose the tiling
   // scheme.
-  void setupMeasurementSet(const String& MSFileName, bool useTSM = true,
+  void setupMeasurementSet(const std::string& MSFileName, bool useTSM = true,
                            int obsType = MSTileLayout::Standard);
 
   ///////////////fillers for primary table form uvfits//////////////////////
@@ -344,7 +346,7 @@ class MSFitsInput {
 
   // fill Field table
   void fillFieldTable(BinaryTable& bt);
-  void fillFieldTable(double, double, String);
+  void fillFieldTable(double, double, std::string);
 
   void fillMSMainTable(BinaryTable& bt);
 
@@ -404,7 +406,7 @@ class MSFitsInput {
   void _fillSysPowerTable(BinaryTable& bt);
 
   void _doFillSysPowerSingleIF(
-      const String& casaTableName, const ScalarColumn<double>& timeCol,
+      const std::string& casaTableName, const ScalarColumn<double>& timeCol,
       const ScalarColumn<float>& intervalCol, const ScalarColumn<int>& antNoCol,
       const ScalarColumn<int>& freqIDCol, const ScalarColumn<float>& powerDif1Col,
       const ScalarColumn<float>& powerSum1Col, const ScalarColumn<float>& postGain1Col,

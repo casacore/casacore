@@ -33,6 +33,8 @@
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 template <class T>
 void GenData(Array<T> &arr, unsigned int row) {
   indgen(arr, static_cast<T>(row));
@@ -43,9 +45,9 @@ void GenData(T &sca, unsigned int row) {
   sca = row + 1;
 }
 
-void GenData(String &str, unsigned int row) { str = "string for Row " + std::to_string(row); }
+void GenData(std::string &str, unsigned int row) { str = "string for Row " + std::to_string(row); }
 
-void GenData(Array<String> &str, unsigned int row) {
+void GenData(Array<std::string> &str, unsigned int row) {
   size_t s = 0;
   for (auto &i : str) {
     i = "string for Row " + std::to_string(row) + " Element " + std::to_string(s);
@@ -96,7 +98,7 @@ void doWriteDefault(std::string filename, unsigned int rows, IPosition array_pos
   td.addColumn(ScalarColumnDesc<double>("scalar_Double"));
   td.addColumn(ScalarColumnDesc<Complex>("scalar_Complex"));
   td.addColumn(ScalarColumnDesc<DComplex>("scalar_DComplex"));
-  td.addColumn(ScalarColumnDesc<String>("scalar_String"));
+  td.addColumn(ScalarColumnDesc<std::string>("scalar_String"));
 
   td.addColumn(ArrayColumnDesc<bool>("array_Bool", array_pos, ColumnDesc::FixedShape));
   td.addColumn(ArrayColumnDesc<unsigned char>("array_uChar", array_pos, ColumnDesc::FixedShape));
@@ -108,7 +110,7 @@ void doWriteDefault(std::string filename, unsigned int rows, IPosition array_pos
   td.addColumn(ArrayColumnDesc<double>("array_Double", array_pos, ColumnDesc::FixedShape));
   td.addColumn(ArrayColumnDesc<Complex>("array_Complex", array_pos, ColumnDesc::FixedShape));
   td.addColumn(ArrayColumnDesc<DComplex>("array_DComplex", array_pos, ColumnDesc::FixedShape));
-  td.addColumn(ArrayColumnDesc<String>("array_String", array_pos, ColumnDesc::FixedShape));
+  td.addColumn(ArrayColumnDesc<std::string>("array_String", array_pos, ColumnDesc::FixedShape));
 
   SetupNewTable newtab(filename, td, Table::New);
 #ifdef HAVE_MPI
@@ -131,7 +133,7 @@ void doWriteDefault(std::string filename, unsigned int rows, IPosition array_pos
   ScalarColumn<double> scalar_Double(tab, "scalar_Double");
   ScalarColumn<Complex> scalar_Complex(tab, "scalar_Complex");
   ScalarColumn<DComplex> scalar_DComplex(tab, "scalar_DComplex");
-  ScalarColumn<String> scalar_String(tab, "scalar_String");
+  ScalarColumn<std::string> scalar_String(tab, "scalar_String");
 
   ArrayColumn<bool> array_Bool(tab, "array_Bool");
   ArrayColumn<unsigned char> array_uChar(tab, "array_uChar");
@@ -143,7 +145,7 @@ void doWriteDefault(std::string filename, unsigned int rows, IPosition array_pos
   ArrayColumn<double> array_Double(tab, "array_Double");
   ArrayColumn<Complex> array_Complex(tab, "array_Complex");
   ArrayColumn<DComplex> array_DComplex(tab, "array_DComplex");
-  ArrayColumn<String> array_String(tab, "array_String");
+  ArrayColumn<std::string> array_String(tab, "array_String");
 
   Array<bool> arr_Bool(array_pos);
   Array<char> arr_Char(array_pos);
@@ -156,7 +158,7 @@ void doWriteDefault(std::string filename, unsigned int rows, IPosition array_pos
   Array<double> arr_Double(array_pos);
   Array<Complex> arr_Complex(array_pos);
   Array<DComplex> arr_DComplex(array_pos);
-  Array<String> arr_String(array_pos);
+  Array<std::string> arr_String(array_pos);
 
   bool sca_Bool;
   unsigned char sca_uChar;
@@ -168,7 +170,7 @@ void doWriteDefault(std::string filename, unsigned int rows, IPosition array_pos
   double sca_Double;
   Complex sca_Complex;
   DComplex sca_DComplex;
-  String sca_String;
+  std::string sca_String;
 
   for (unsigned int i = 0; i < rows; ++i) {
     GenData(sca_Bool, i);
@@ -233,7 +235,7 @@ void doReadScalar(std::string filename, unsigned int rows) {
   VerifyScalarColumn<double>(casa_table, "scalar_Double", rows);
   VerifyScalarColumn<Complex>(casa_table, "scalar_Complex", rows);
   VerifyScalarColumn<DComplex>(casa_table, "scalar_DComplex", rows);
-  VerifyScalarColumn<String>(casa_table, "scalar_String", rows);
+  VerifyScalarColumn<std::string>(casa_table, "scalar_String", rows);
 }
 
 void doReadArray(std::string filename, unsigned int rows, IPosition array_pos) {
@@ -248,7 +250,7 @@ void doReadArray(std::string filename, unsigned int rows, IPosition array_pos) {
   VerifyArrayColumn<double>(casa_table, "array_Double", rows, array_pos);
   VerifyArrayColumn<Complex>(casa_table, "array_Complex", rows, array_pos);
   VerifyArrayColumn<DComplex>(casa_table, "array_DComplex", rows, array_pos);
-  VerifyArrayColumn<String>(casa_table, "array_String", rows, array_pos);
+  VerifyArrayColumn<std::string>(casa_table, "array_String", rows, array_pos);
 }
 
 void doCopyTable(std::string inTable, std::string outTable, std::string column) {

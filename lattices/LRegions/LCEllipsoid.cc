@@ -33,6 +33,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCEllipsoid::LCEllipsoid() : _theta(0) {}
@@ -180,11 +182,11 @@ LCRegion* LCEllipsoid::doTranslate(const Vector<float>& translateVector,
   }
 }
 
-String LCEllipsoid::className() { return "LCEllipsoid"; }
+std::string LCEllipsoid::className() { return "LCEllipsoid"; }
 
-String LCEllipsoid::type() const { return className(); }
+std::string LCEllipsoid::type() const { return className(); }
 
-TableRecord LCEllipsoid::toRecord(const String&) const {
+TableRecord LCEllipsoid::toRecord(const std::string&) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   // Write 1-relative.
@@ -198,7 +200,7 @@ TableRecord LCEllipsoid::toRecord(const String&) const {
   return rec;
 }
 
-LCEllipsoid* LCEllipsoid::fromRecord(const TableRecord& rec, const String&) {
+LCEllipsoid* LCEllipsoid::fromRecord(const TableRecord& rec, const std::string&) {
   // If 1-relative, subtract 1 from center.
   bool oneRel = rec.asBool("oneRel");
   float off = (oneRel ? 1 : 0);

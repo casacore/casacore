@@ -48,7 +48,6 @@
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class Regex;
 
 // Standard white space characters: space, new line, tab and carriage return.
@@ -100,7 +99,7 @@ inline bool EqualStringsAndNotEmpty(std::string_view str1, std::string_view str2
   }
 }
 
-// Convert a String to a value. All characters in the string must be used.
+// Convert a string to a value. All characters in the string must be used.
 // It uses a shift from an ostringstream, so that operator must exist
 // for the data type used.
 // In case of an error, an exception is thrown if @p throw_on_error is set.
@@ -168,59 +167,6 @@ std::string RegexSubStr(const std::string &str, const Regex &r, size_t startpos 
 
 // Matches the regex and returns at what index in the string.
 size_t RegexIndex(const std::string &str, const Regex &r, size_t startpos = 0);
-
-// <summary> SubString help class to be used in at, before, ... </summary>
-// <synopsis>
-// The SubString class can only be used by the String class to be able to
-// operate the Casacore defined replacement operators at, before, after,
-// through, from. The class is used transparently in operations like:
-// <srcblock>
-//	string.at(2,3) = "five";
-// </srcblock>
-// If the SubString starts at a position outside the length of the
-// original string (like e.g. in after(1000000)), a zero length string is
-// created (not an exception thrown like in standard string operations).
-// </synopsis>
-
-class SubString {
- public:
-  // # Friends
-  friend class String;
-  // Make a string
-  DEPRECATED("class SubString will be removed")
-  operator const std::string() const { return std::string(ref_p, pos_p, len_p); }
-  // Default copy constructor.
-  SubString(const SubString &) = default;
-  // Assignment
-  // <group>
-  DEPRECATED("class SubString will be removed")
-  SubString &operator=(const SubString &str);
-  DEPRECATED("class SubString will be removed")
-  SubString &operator=(const String &str);
-  DEPRECATED("class SubString will be removed")
-  SubString &operator=(const char *s);
-  DEPRECATED("class SubString will be removed")
-  SubString &operator=(const char c);
-  // </group>
-  // Get as (const) C array
-  DEPRECATED("class SubString will be removed")
-  const char *chars() const;
-  // Obtain length
-  DEPRECATED("class SubString will be removed")
-  std::string::size_type length() const { return len_p; }
-
- private:
-  // # Constructors
-  //  Constructor (there are no public constructors)
-  SubString(const std::string &str, std::string::size_type pos, std::string::size_type len);
-  // # Data
-  //  Referenced string
-  const std::string &ref_p;
-  // Start of sub-string
-  std::string::size_type pos_p;
-  // Length of sub-string
-  std::string::size_type len_p;
-};
 
 // <summary>
 // String: the storage and methods of handling collections of characters.
@@ -352,7 +298,7 @@ class SubString {
 //   <li> add more tests (for string methods) when old String disappears
 // </todo>
 
-class String : public std::string {
+class DEPRECATED("Use std::string instead of casacore::String") String : public std::string {
  public:
   // # Constructors
   //  Default constructor
@@ -379,17 +325,6 @@ class String : public std::string {
   // Construct from iterator
   template <class InputIterator>
   String(InputIterator begin, InputIterator end) : std::string(begin, end) {}
-  // From single char (** Casacore addition).
-  // <note role=warning> Note that there is no automatic Char-to-String
-  // conversion available. This stops inadvertent conversions of
-  // integer to string. </note>
-  DEPRECATED("Use overload String(1, c)")
-  explicit String(char c) : std::string(1, c) {}
-  // Construct from a SubString
-  String(const SubString &str) : std::string(str.ref_p, str.pos_p, str.len_p) {}
-  // Construct from a stream.
-  DEPRECATED("Use os.str()")
-  String(std::ostringstream &os);
 
   // # Destructor
   //  Destructor
@@ -401,408 +336,11 @@ class String : public std::string {
   String &operator=(const std::string &str) {
     return static_cast<String &>(std::string::operator=(str));
   }
-  String &operator=(const SubString &str) { return (*this = String(str)); }
   String &operator=(const char *s) { return static_cast<String &>(std::string::operator=(s)); }
   String &operator=(char c) { return static_cast<String &>(std::string::operator=(c)); }
   // </group>
-  // ** Casacore addition: synonym for at(pos, len)
-  DEPRECATED("Use substr()")
-  SubString operator()(size_type pos, size_type len);
-
-  // *** Casacore addition
-  // <group>
-  DEPRECATED("Use at()")
-  const_reference elem(size_type pos) const { return std::string::at(pos); }
-
-  DEPRECATED("Use front()")
-  char firstchar() const { return at(static_cast<size_type>(0)); }
-  DEPRECATED("Use back()")
-  char lastchar() const { return at(length() - 1); }
-
-  // ** Casacore addition -- works as a capacity(n) -- Note Int
-  DEPRECATED("Use capacity()")
-  int allocation() const { return std::string::capacity(); }
-
-  // ** Casacore addition -- works as a resize(n)
-  DEPRECATED("Use resize()")
-  void alloc(size_type n) { std::string::resize(n); }
-
-  // ** Casacore addition
-  DEPRECATED("Use append(1, c)")
-  std::string &append(char c) { return std::string::append(1, c); }
-  using std::string::append;
-
-  // ** Casacore addition
-  DEPRECATED("Use assign(1, c)")
-  String &assign(char c) { return static_cast<String &>(std::string::assign(1, c)); }
-
-  // ** Casacore addition
-  DEPRECATED("Use insert(pos, 1, c)")
-  String &insert(size_type pos, char c) {
-    return static_cast<String &>(std::string::insert(pos, 1, c));
-  }
-  using std::string::insert;
-
-  // ** Casacore addition
-  DEPRECATED("Use other overload, e.g. String::replace(pos, n1, 1, c)")
-  String &replace(size_type pos, size_type n1, char c) {
-    return static_cast<String &>(std::string::replace(pos, n1, 1, c));
-  }
-  // ** Casacore addition
-  DEPRECATED("Use other overload, e.g. String::replace(i1, i2, 1, c)")
-  String &replace(iterator i1, iterator i2, char c) {
-    return static_cast<String &>(std::string::replace(i1, i2, 1, c));
-  }
-  using std::string::replace;
-
-  // ** Casacore synonym
-  DEPRECATED("Use c_str()")
-  const char *chars() const { return std::string::c_str(); }
-
-  // Create a formatted string using the given printf format string.
-  DEPRECATED(
-      "Use std::format if possible, or FormatString() if the format string can't be changed (e.g. "
-      "runtime determined)")
-  static String format(const char *picture, ...);
-
-  // Convert a String to a value. All characters in the string must be used.
-  // It uses a shift from an ostringstream, so that operator must exist
-  // for the data type used.
-  // <br>In case of an error, an exception is thrown if <src>chk</src> is set.
-  // Otherwise it returns false and <src>value</src> contains the value read
-  // so far.
-  // <group>
-  template <typename T>
-  DEPRECATED("Use StringToValue()")
-  inline bool fromString(T &value, bool throw_on_error = true) const {
-    return StringToValue(*this, value, throw_on_error);
-  }
-  template <typename T>
-  DEPRECATED("Use StringToValue()")
-  inline T fromString() const {
-    T value;
-    fromString(value);
-    return value;
-  }
-  // </group>
-
-  // Convert a string to an Int, Float or Double.
-  // <br>In case of an error, an exception is thrown if <src>chk</src> is set.
-  // Otherwise the value read so far is returned (0 if nothing read).
-  // <group>
-  DEPRECATED("Use StringToInt()")
-  static int toInt(const String &s, bool chk = false) {
-    int v = 0;
-    StringToValue(s, v, chk);
-    return v;
-  }
-  DEPRECATED("Use StringToFloat()")
-  static float toFloat(const String &s, bool chk = false) {
-    float v = 0;
-    StringToValue(s, v, chk);
-    return v;
-  }
-  DEPRECATED("Use StringToDouble()")
-  static double toDouble(const String &s, bool chk = false) {
-    double v = 0;
-    StringToValue(s, v, chk);
-    return v;
-  }
-  // </group>
-
-  // Convert a value to a String.
-  // It uses a shift into an ostringstream, so that operator must be
-  // defined for the data type used.
-  template <typename T>
-  DEPRECATED("Use std::to_string or ValueToString()")
-  static String toString(const T &value) {
-    return ValueToString(value);
-  }
-
-  // Remove beginning and ending whitespace.
-  DEPRECATED("Use free function TrimInPlace()")
-  void trim();
-
-  // Remove specified chars from beginning and end of string.
-  DEPRECATED("Use free function TrimInPlace()")
-  void trim(char c[], unsigned int n);
-
-  // Remove specified character from beginning of string.
-  // If the character is repeated more than once on the left, all instances
-  // will be removed; e.g. ltrim(',') results in ",,xy" becoming "xy".
-  DEPRECATED("Use free function LTrimInPlace()")
-  void ltrim(char c);
-
-  // Remove specified character from end of string.
-  // If the character is repeated more than once on the right, all instances
-  // will be removed; e.g. rtrim(',') results in "xy,," becoming "xy".
-  DEPRECATED("Use free function RTrimInPlace()")
-  void rtrim(char c);
-
-  // Does the string start with the specified string?
-  DEPRECATED("Use String.starts_with(beginString)")
-  bool startsWith(const std::string &beginString) const { return starts_with(beginString); }
-
-  using std::string::find;
-  DEPRECATED("Use std::regex")
-  size_type find(const Regex &r, size_type pos = 0) const;
-
-  // Containment. ** Casacore addition
-  // <group name=contains>
-  DEPRECATED("Use find(c) != npos")
-  bool contains(char c) const { return (find(c) != npos); }
-  DEPRECATED("Use find(str) != npos or StringContains()")
-  bool contains(const std::string &str) const { return (find(str) != npos); }
-  DEPRECATED("Use find(s) != npos or StringContains()")
-  bool contains(const char *s) const { return (find(s) != npos); }
-  DEPRECATED("Use std::regex_search(str, regex);")
-  bool contains(const Regex &r) const;
-  // </group>
-  // Does the string starting at the given position contain the given substring?
-  // If the position is negative, it is counted from the end.
-  // ** Casacore addition
-  // <group name=contains_pos>
-  DEPRECATED("Use find(), rfind() or IndexString()")
-  bool contains(char c, int pos) const { return IndexString(*this, c, pos) != npos; }
-  DEPRECATED("Use find(), rfind(), IndexString() and/or StringContains()")
-  bool contains(const std::string &str, int pos) const {
-    return (IndexString(*this, str, pos) != npos);
-  }
-  DEPRECATED("Use find(), rfind() or IndexString() and/or StringContains()")
-  bool contains(const char *s, int pos) const { return (IndexString(*this, s, pos) != npos); }
-  DEPRECATED("Use std::regex_search(str.substr(pos), regex);")
-  bool contains(const Regex &r, int pos) const { return (index(r, pos) != npos); }
-  // </group>
-
-  // Matches entire string from pos, or till pos if negative pos. ** Casacore addition
-  // Returns false if either is empty and pos >= 0.
-  // The original implementation has multiple bugs and awkward behaviour.
-  // BUG: Returns false for two empty strings (except if pos < 0).
-  // BUG: Returns false when pattern is empty, whereas normally an empty pattern matches everything.
-  // BUG: When pos < 0, it does not behave as advertised; e.g. "xyxy" does not match with "x" when
-  // pos=-1 is specified. <group name=matches>
-  DEPRECATED(
-      "Use substr(pos) == str if possible, consider ends_with() / starts_with() for "
-      "positive/negative pos or use EqualStringsAndNotEmpty() if direct replacement is necessary")
-  bool matches(const std::string &str, int pos = 0) const;
-  DEPRECATED(
-      "Use substr(pos) == str if possible, consider ends_with() / starts_with() for "
-      "positive/negative pos or use EqualStringsAndNotEmpty() if direct replacement is necessary")
-  bool matches(char c, int pos = 0) const {
-    return EqualStringsAndNotEmpty(*this, std::string_view(&c, 1), pos);
-  }
-  DEPRECATED(
-      "Use substr(pos) == str if possible, consider ends_with() / starts_with() for "
-      "positive/negative pos or use EqualStringsAndNotEmpty() if direct replacement is necessary")
-  bool matches(const char *s, int pos = 0) const { return EqualStringsAndNotEmpty(*this, s, pos); }
-  DEPRECATED("Use RegexMatches()")
-  bool matches(const Regex &r, int pos = 0) const { return RegexMatches(*this, r, pos); }
-  // </group>
-
-  DEPRECATED("Use insert(0, str)")
-  void prepend(const std::string &str);
-  DEPRECATED("Use insert(0, str)")
-  void prepend(const char *str);
-  DEPRECATED("Use insert(0, c)")
-  void prepend(char c);
-
-  // Return the position of the target in the string or npos for failure.
-  // Searches the first index if the startpos >= 0, or the last index if
-  // startpos < 0.
-  // ** Casacore addition
-  DEPRECATED("Use find() or rfind(), or IndexString() if the search direction is runtime-dependent")
-  size_type index(char c, int startpos = 0) const {
-    return ((startpos >= 0) ? find(c, startpos) : rfind(c, length() + startpos - 1));
-  }
-  DEPRECATED("Use find() or rfind(), or IndexString() if the search direction is runtime-dependent")
-  size_type index(const std::string &str, int startpos = 0) const {
-    return ((startpos >= 0) ? find(str, startpos) : rfind(str, length() + startpos - str.length()));
-  }
-  DEPRECATED("Use find() or rfind(), or IndexString() if the search direction is runtime-dependent")
-  size_type index(const char *s, int startpos = 0) const {
-    return ((startpos >= 0) ? find(s, startpos)
-                            : rfind(s, length() + startpos - traits_type::length(s)));
-  }
-  DEPRECATED("Use RegexIndex()")
-  size_type index(const Regex &r, int startpos = 0) const;
-
-  //  Return the number of occurences of target in String. ** Casacore addition
-  // <group name=freq>
-  DEPRECATED("Use std::count()")
-  int freq(char c) const;
-  DEPRECATED("Use SubStringCount()")
-  int freq(const std::string &str) const;
-  DEPRECATED("Use SubStringCount()")
-  int freq(const char *s) const;
-  // </group>
-
-  DEPRECATED("Use substr()")
-  SubString at(size_type pos, size_type len);
-  DEPRECATED("Use substr()")
-  String at(size_type pos, size_type len) const { return String(*this, pos, len); }
-
-  DEPRECATED("Use a combination of find and/or replace")
-  SubString at(const std::string &str, int startpos = 0);
-  DEPRECATED("Use GetSubViewFrom()")
-  String at(const std::string &str, int startpos = 0) const;
-  DEPRECATED("Use a combination of find and/or replace")
-  SubString at(const char *s, int startpos = 0);
-  DEPRECATED("Use GetSubViewFrom()")
-  String at(const char *s, int startpos = 0) const;
-  DEPRECATED("Use a combination of find and/or replace")
-  SubString at(char c, int startpos = 0);
-  DEPRECATED("Use GetSubViewFrom()")
-  String at(char c, int startpos = 0) const;
-  DEPRECATED("Use RegexSubStr")
-  SubString at(const Regex &r, int startpos = 0);
-  DEPRECATED("Use RegexSubStr")
-  String at(const Regex &r, int startpos = 0) const;
-  // Next ones for overloading reasons.
-  // <note role=tip> It is better to use the <src>substr()</src> method
-  // in stead. </note>
-  // <group>
-  DEPRECATED("Use substr()")
-  SubString at(int pos, int len) {
-    return at(static_cast<size_type>(pos), static_cast<size_type>(len));
-  };
-  DEPRECATED("Use substr()")
-  String at(int pos, int len) const {
-    return at(static_cast<size_type>(pos), static_cast<size_type>(len));
-  };
-  DEPRECATED("Use substr()")
-  SubString at(int pos, size_type len) { return at(static_cast<size_type>(pos), len); };
-  DEPRECATED("Use substr()")
-  String at(int pos, size_type len) const { return at(static_cast<size_type>(pos), len); };
-  using std::string::at;
-  // </group>
-
-  // Start at startpos and extract the string "before" the argument's
-  // position, exclusive. ** Casacore addition
-  // <group name=before>
-  DEPRECATED("Use substr(0, pos) or create a view. Also consider if str.start_with() suffices.")
-  SubString before(size_type pos);
-  DEPRECATED("Use GetStringUpToExcluding()")
-  SubString before(const std::string &str, size_type startpos = 0);
-  DEPRECATED("Use GetStringUpToExcluding()")
-  SubString before(const char *s, size_type startpos = 0);
-  DEPRECATED("Use GetStringUpToExcluding()")
-  SubString before(char c, size_type startpos = 0);
-  DEPRECATED("Use std::regex")
-  SubString before(const Regex &r, size_type startpos = 0);
-  // Next one for overloading reasons
-  DEPRECATED("Use substr(0, pos)")
-  SubString before(int pos) { return before(static_cast<size_type>(pos)); };
-  // </group>
-
-  // Start at startpos and extract the SubString "through" to the argument's
-  // position, inclusive. ** Casacore addition
-  // <group name=through>
-  DEPRECATED("Use substr(0, pos+1)")
-  SubString through(size_type pos);
-  DEPRECATED("Use GetStringUpToIncluding()")
-  SubString through(const std::string &str, size_type startpos = 0);
-  DEPRECATED("Use GetStringUpToIncluding()")
-  SubString through(const char *s, size_type startpos = 0);
-  DEPRECATED("Use GetStringUpToIncluding()")
-  SubString through(char c, size_type startpos = 0);
-  DEPRECATED("Use std::regex")
-  SubString through(const Regex &r, size_type startpos = 0);
-  // Next one for overloading reasons
-  DEPRECATED("Use substr(0, pos+1)")
-  SubString through(int pos) { return through(static_cast<size_type>(pos)); }
-  // </group>
-
-  // Start at startpos and extract the SubString "from" the argument's
-  // position, inclusive, to the String's end. ** Casacore addition
-  // <group name=from>
-  DEPRECATED("Use substr(pos)")
-  SubString from(size_type pos);
-  DEPRECATED("Use GetStringFrom()")
-  SubString from(const std::string &str, size_type startpos = 0);
-  DEPRECATED("Use GetStringFrom()")
-  SubString from(const char *s, size_type startpos = 0);
-  DEPRECATED("Use GetStringFrom()")
-  SubString from(char c, size_type startpos = 0);
-  DEPRECATED("Use std::regex")
-  SubString from(const Regex &r, size_type startpos = 0);
-  // Next one for overloading reasons
-  DEPRECATED("Use substr(pos)")
-  SubString from(int pos) { return from(static_cast<size_type>(pos)); };
-  // </group>
-
-  // Start at startpos and extract the SubString "after" the argument's
-  // position, exclusive, to the String's end. ** Casacore addition
-  // <group name=after>
-  DEPRECATED("Use substr(pos + 1)")
-  SubString after(size_type pos);
-  DEPRECATED("Use GetStringAfter()")
-  SubString after(const std::string &str, size_type startpos = 0);
-  DEPRECATED("Use GetStringAfter()")
-  SubString after(const char *s, size_type startpos = 0);
-  DEPRECATED("Use GetStringAfter()")
-  SubString after(char c, size_type startpos = 0);
-  DEPRECATED("Use std::regex")
-  SubString after(const Regex &r, size_type startpos = 0);
-  // Next one for overloading reasons
-  DEPRECATED("Use substr(pos + 1)")
-  SubString after(int pos) { return after(static_cast<size_type>(pos)); };
-  // </group>
-
-  // Maybe forget some. ** Casacore addition
-  // <group>
-  // internal transformation to reverse order of String.
-  DEPRECATED("Use std::reverse(str.begin(), str.end())")
-  void reverse();
-  // internal transformation to capitalization of String.
-  DEPRECATED("Use CapitalizeStringInPlace()")
-  void capitalize();
-  // internal transformation to uppercase of String
-  DEPRECATED("Use ToUpperCaseInPlace()")
-  void upcase();
-  // internal transformation to lowercase of String
-  DEPRECATED("Use ToLowerCaseInPlace()")
-  void downcase();
-  // </group>
-
-  // Delete len chars starting at pos. ** Casacore addition
-  DEPRECATED("Use erase()")
-  void del(size_type pos, size_type len);
-
-  // Delete the first occurrence of target after startpos. ** Casacore addition
-  //<group name=del_after>
-  DEPRECATED("Use EraseStringFrom()")
-  void del(const std::string &str, size_type startpos = 0);
-  DEPRECATED("Use EraseStringFrom()")
-  void del(const char *s, size_type startpos = 0);
-  DEPRECATED("Use EraseStringFrom()")
-  void del(char c, size_type startpos = 0);
-  DEPRECATED("Use std::regex")
-  void del(const Regex &r, size_type startpos = 0);
-  // Overload problem
-  DEPRECATED("Use erase()")
-  void del(int pos, int len) { del(static_cast<size_type>(pos), static_cast<size_type>(len)); }
-  //</group>
-
-  // Global substitution: substitute all occurrences of pat with repl, and
-  // return the number of replacements.
-  // ** Casacore addition
-  //<group name=gsub>
-  DEPRECATED("Use ReplaceAllInPlace()")
-  int gsub(const std::string &pat, const std::string &repl);
-  DEPRECATED("Use ReplaceAllInPlace()")
-  int gsub(const char *pat, const std::string &repl);
-  DEPRECATED("Use ReplaceAllInPlace()")
-  int gsub(const char *pat, const char *repl);
-  DEPRECATED("Use RegexReplaceAll")
-  int gsub(const Regex &pat, const std::string &repl) { return RegexReplaceAll(*this, pat, repl); }
-  //</group>
 
  private:
-  // Helper functions for at, before etc
-  // <group>
-  SubString _substr(size_type first, size_type l) const { return SubString(*this, first, l); }
-  // </group>
-
   // Helper function for fromString.
   void throwFromStringError() const;
 };
@@ -843,26 +381,6 @@ inline String operator+(const String &lhs, char rhs) {
 // Global comparison operators
 // </summary>
 
-// The global comparison operators
-// <group name=comparitor>
-inline bool operator==(const String &x, const String &y) { return x.compare(y) == 0; }
-inline bool operator!=(const String &x, const String &y) { return x.compare(y) != 0; }
-inline bool operator>(const String &x, const String &y) { return x.compare(y) > 0; }
-inline bool operator>=(const String &x, const String &y) { return x.compare(y) >= 0; }
-inline bool operator<(const String &x, const String &y) { return x.compare(y) < 0; }
-inline bool operator<=(const String &x, const String &y) { return x.compare(y) <= 0; }
-inline bool operator==(const String &x, const char *t) { return x.compare(t) == 0; }
-inline bool operator!=(const String &x, const char *t) { return x.compare(t) != 0; }
-inline bool operator>(const String &x, const char *t) { return x.compare(t) > 0; }
-inline bool operator>=(const String &x, const char *t) { return x.compare(t) >= 0; }
-inline bool operator<(const String &x, const char *t) { return x.compare(t) < 0; }
-inline bool operator<=(const String &x, const char *t) { return x.compare(t) <= 0; }
-inline bool operator==(const String &x, const char t) { return x.compare(String(1, t)) == 0; }
-inline bool operator!=(const String &x, const char t) { return x.compare(String(1, t)) != 0; }
-inline bool operator>(const String &x, const char t) { return x.compare(String(1, t)) > 0; }
-inline bool operator>=(const String &x, const char t) { return x.compare(String(1, t)) >= 0; }
-inline bool operator<(const String &x, const char t) { return x.compare(String(1, t)) < 0; }
-inline bool operator<=(const String &x, const char t) { return x.compare(String(1, t)) <= 0; }
 // ** Casacore additions of global compares. Returns 0 if equal; lt or gt 0 if
 // strings unequal or of unequal lengths.
 // <group>
@@ -871,7 +389,7 @@ inline int compare(const std::string &x, const char *y) { return x.compare(y); }
 inline int compare(const std::string &x, const char y) { return x.compare(String(1, y)); }
 // this version ignores case. ** Casacore addition. Result is 0 if equal
 // strings of equal lengths; else lt or gt 0 to indicate differences.
-int fcompare(const String &x, const String &y);
+int fcompare(const std::string &x, const std::string &y);
 // </group>
 // </group>
 
@@ -887,49 +405,28 @@ int split(const std::string &str, std::string res[], int maxn, const Regex &sep)
 // <summary> Some general functions </summary>
 // Functions to find special patterns, join and replicate
 // <group name=common>
-String common_prefix(const std::string &x, const std::string &y, int startpos = 0);
-String common_suffix(const std::string &x, const std::string &y, int startpos = -1);
-String replicate(char c, String::size_type n);
-String replicate(const std::string &str, String::size_type n);
-String join(std::string src[], int n, const std::string &sep);
+std::string common_prefix(const std::string &x, const std::string &y, int startpos = 0);
+std::string common_suffix(const std::string &x, const std::string &y, int startpos = -1);
+std::string replicate(char c, std::string::size_type n);
+std::string replicate(const std::string &str, std::string::size_type n);
+std::string join(std::string src[], int n, const std::string &sep);
 // </group>
 
 // <summary> Casing and related functions </summary>
 // Case conversion and rearrangement functions
 // <group name=case>
-// Global function which returns a transformation to reverse order of String.
-String reverse(const std::string &str);
-// Global function which returns a transformation to uppercase of String.
-String upcase(const std::string &str);
-// Global function which returns a transformation to lowercase of String.
-String downcase(const std::string &str);
+// Global function which returns a transformation to reverse order of string.
+std::string reverse(const std::string &str);
+// Global function which returns a transformation to uppercase of string.
+std::string upcase(const std::string &str);
+// Global function which returns a transformation to lowercase of string.
+std::string downcase(const std::string &str);
 // Global function which returns a transformation to capitalization of
-// String.
-String capitalize(const std::string &str);
+// string.
+std::string capitalize(const std::string &str);
 // Global function which removes leading and trailing whitespace.
-String trim(const std::string &str);
+std::string trim(const std::string &str);
 // </group>
-
-// <summary> IO </summary>
-// <group name=io>
-// Output
-std::ostream &operator<<(std::ostream &s, const String &x);
-// </group>
-
-inline SubString::SubString(const std::string &str, std::string::size_type pos,
-                            std::string::size_type len)
-    : ref_p(str),
-      pos_p((pos > str.length()) ? str.length() : pos),
-      len_p((len == std::string::npos || pos_p + len > str.length()) ? str.length() - pos_p : len) {
-}
-
-inline SubString String::operator()(size_type pos, size_type len) { return at(pos, len); }
-inline const char *SubString::chars() const { return String(*this).c_str(); }
-
-inline std::ostream &operator<<(std::ostream &s, const String &x) {
-  s << x.c_str();
-  return s;
-}
 
 // Remove specified character from beginning of string.
 // If the character is repeated more than once on the left, all instances
@@ -1007,7 +504,7 @@ inline std::string_view GetStringUpToExcluding(std::string_view input, std::stri
   return std::string_view(input.begin(), input.begin() + end);
 }
 
-// Rather specific function -- this is a replacement for String:through() with string argument, but
+// Rather specific function -- this is a replacement for String::through() with string argument, but
 // maybe String::through() is rarely used, in which case this function should be removed.
 inline std::string_view GetStringUpToIncluding(std::string_view input, std::string_view pattern,
                                                size_t start_position = 0) {
@@ -1033,7 +530,7 @@ inline std::string_view GetStringFrom(std::string_view input, std::string_view p
   return std::string_view(input.begin() + start, input.end());
 }
 
-// Rather specific function -- this is a replacement for String:after(), but maybe String::after()
+// Rather specific function -- this is a replacement for String::after(), but maybe String::after()
 // is rarely used, in which case this function should be removed.
 inline std::string_view GetStringAfter(std::string_view input, std::string_view pattern,
                                        size_t start_position = 0) {
@@ -1122,16 +619,6 @@ inline constexpr bool StringContains(std::string_view str, std::string_view patt
 }
 
 }  // namespace casacore
-
-// Define the hash function for String, so unordered_set<String> can be used.
-namespace std {
-template <>
-struct hash<casacore::String> {
-  std::size_t operator()(casacore::String const &k) const noexcept {
-    return std::hash<std::string>()(k);
-  }
-};
-}  // namespace std
 
 #ifdef CASACORE_DEPRECATE_STRING
 #pragma GCC diagnostic pop

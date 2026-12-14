@@ -25,7 +25,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/coordinates/Coordinates.h>
 #include <casacore/casa/iostream.h>

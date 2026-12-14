@@ -38,9 +38,11 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-ConcatTable::ConcatTable(AipsIO& ios, const String& name, rownr_t nrrow, int option,
+ConcatTable::ConcatTable(AipsIO& ios, const std::string& name, rownr_t nrrow, int option,
                          const TableLock& lockOptions, const TSMOption& tsmOption)
     : BaseTable(name, option, nrrow), changed_p(false) {
   // # Read the file in.
@@ -52,8 +54,8 @@ ConcatTable::ConcatTable(AipsIO& ios, const String& name, rownr_t nrrow, int opt
   noWrite_p = false;
 }
 
-ConcatTable::ConcatTable(const Block<Table>& tables, const Block<String>& subTables,
-                         const String& subDirName)
+ConcatTable::ConcatTable(const Block<Table>& tables, const Block<std::string>& subTables,
+                         const std::string& subDirName)
     : BaseTable("", Table::Scratch, 0),
       subTableNames_p(subTables),
       subDirName_p(subDirName),
@@ -74,8 +76,8 @@ ConcatTable::ConcatTable(const Block<Table>& tables, const Block<String>& subTab
   noWrite_p = false;
 }
 
-ConcatTable::ConcatTable(const Block<String>& tableNames, const Block<String>& subTables,
-                         const String& subDirName, int option, const TableLock& lockOptions,
+ConcatTable::ConcatTable(const Block<std::string>& tableNames, const Block<std::string>& subTables,
+                         const std::string& subDirName, int option, const TableLock& lockOptions,
                          const TSMOption& tsmOption)
     : BaseTable("", Table::Scratch, 0),
       subTableNames_p(subTables),
@@ -120,7 +122,7 @@ void ConcatTable::addInfo() {
   }
 }
 
-void ConcatTable::getPartNames(Block<String>& names, bool recursive) const {
+void ConcatTable::getPartNames(Block<std::string>& names, bool recursive) const {
   if (recursive) {
     for (unsigned int i = 0; i < tables_p.nelements(); ++i) {
       tables_p[i].baseTablePtr()->getPartNames(names, recursive);
@@ -206,7 +208,7 @@ void ConcatTable::writeConcatTable(bool) {
     writeStart(ios, true);
     // writeStart has made the table directory.
     // Create the subDir directory if given.
-    String sdName;
+    std::string sdName;
     if (!subDirName_p.empty()) {
       sdName = tableName() + '/' + subDirName_p + '/';
       Directory dir(sdName);
@@ -238,7 +240,7 @@ void ConcatTable::getConcat(AipsIO& ios, int option, const TableLock& lockOption
                             const TSMOption& tsmOption) {
   // # Open the file, read name and type of root and read object data.
   unsigned int nrtab;
-  Block<String> rootNames;
+  Block<std::string> rootNames;
   int version = ios.getstart("ConcatTable");
   AlwaysAssert(version == 0, AipsError);
   ios >> nrtab;
@@ -255,7 +257,7 @@ void ConcatTable::getConcat(AipsIO& ios, int option, const TableLock& lockOption
   getTableInfo();
 }
 
-void ConcatTable::openTables(const Block<String>& tableNames, int option,
+void ConcatTable::openTables(const Block<std::string>& tableNames, int option,
                              const TableLock& lockOptions, const TSMOption& tsmOption) {
   // # Open the tables referenced to.
   tables_p.resize(tableNames.nelements());
@@ -321,7 +323,7 @@ void ConcatTable::handleSubTables() {
   // If fine, create a ConcatTable for each subtable.
   Block<Table> subtables(tables_p.nelements());
   for (unsigned int i = 0; i < subTableNames_p.nelements(); ++i) {
-    const String& tname = subTableNames_p[i];
+    const std::string& tname = subTableNames_p[i];
     for (unsigned int j = 0; j < tables_p.nelements(); ++j) {
       subtables[j] = tables_p[j].keywordSet().asTable(tname);
     }
@@ -334,7 +336,7 @@ void ConcatTable::handleSubTables() {
 void ConcatTable::getLayout(TableDesc& desc, AipsIO& ios) {
   // # Open the file, read name and type of root and read object data.
   unsigned int nrtab;
-  Block<String> rootNames, subNames;
+  Block<std::string> rootNames, subNames;
   int version = ios.getstart("ConcatTable");
   AlwaysAssert(version == 0, AipsError);
   ios >> nrtab;
@@ -356,7 +358,7 @@ void ConcatTable::makeConcatCol() {
   }
 }
 
-Block<BaseColumn*> ConcatTable::getRefColumns(const String& columnName) {
+Block<BaseColumn*> ConcatTable::getRefColumns(const std::string& columnName) {
   Block<BaseColumn*> cols(tables_p.nelements());
   for (unsigned int i = 0; i < cols.nelements(); ++i) {
     cols[i] = tables_p[i].baseTablePtr()->getColumn(columnName);
@@ -374,7 +376,7 @@ bool ConcatTable::isWritable() const {
   return true;
 }
 
-void ConcatTable::copy(const String& newName, int tableOption) const {
+void ConcatTable::copy(const std::string& newName, int tableOption) const {
   if (!madeDir_p) {
     throw TableError(
         "ConcatTable::copy: an unsaved table cannot be shallowly copied; "
@@ -383,7 +385,7 @@ void ConcatTable::copy(const String& newName, int tableOption) const {
   BaseTable::copy(newName, tableOption);
 }
 
-void ConcatTable::deepCopy(const String& newName, const Record& dataManagerInfo,
+void ConcatTable::deepCopy(const std::string& newName, const Record& dataManagerInfo,
                            const StorageOption& stopt, int tableOption, bool, int endianFormat,
                            bool noRows) const {
   trueDeepCopy(newName, dataManagerInfo, stopt, tableOption, endianFormat, noRows);
@@ -401,12 +403,12 @@ TableRecord& ConcatTable::keywordSet() { return keywordSet_p; }
 // # Get the keyword set.
 TableRecord& ConcatTable::rwKeywordSet() { return keywordSet_p; }
 
-BaseColumn* ConcatTable::getColumn(const String& columnName) const {
+BaseColumn* ConcatTable::getColumn(const std::string& columnName) const {
   tdescPtr_p->columnDesc(columnName);  // check if column exists
   return colMap_p.at(columnName);
 }
 BaseColumn* ConcatTable::getColumn(unsigned int columnIndex) const {
-  const String& name = tdescPtr_p->columnDesc(columnIndex).name();
+  const std::string& name = tdescPtr_p->columnDesc(columnIndex).name();
   return colMap_p.at(name);
 }
 
@@ -422,7 +424,7 @@ void ConcatTable::addConcatCol(const TableDesc& tdesc) {
   }
 }
 
-void ConcatTable::checkAddColumn(const String& name, bool addToParent) {
+void ConcatTable::checkAddColumn(const std::string& name, bool addToParent) {
   if (!isWritable()) {
     throw TableInvOper("Table::addColumn; table is not writable");
   }
@@ -444,8 +446,8 @@ void ConcatTable::addColumn(const ColumnDesc& columnDesc, bool addToParent) {
   addConcatCol(columnDesc);
 }
 
-void ConcatTable::addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
-                            bool addToParent) {
+void ConcatTable::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager,
+                            bool byName, bool addToParent) {
   checkAddColumn(columnDesc.name(), addToParent);
   for (unsigned int i = 0; i < tables_p.nelements(); ++i) {
     tables_p[i].addColumn(columnDesc, dataManager, byName, addToParent);
@@ -478,24 +480,24 @@ void ConcatTable::addColumn(const TableDesc& tableDesc, const DataManager& dataM
 
 // # Rows and columns cannot be removed and renamed.
 bool ConcatTable::canRemoveRow() const { return false; }
-bool ConcatTable::canRemoveColumn(const Vector<String>&) const { return false; }
-bool ConcatTable::canRenameColumn(const String&) const { return false; }
+bool ConcatTable::canRemoveColumn(const Vector<std::string>&) const { return false; }
+bool ConcatTable::canRenameColumn(const std::string&) const { return false; }
 
 void ConcatTable::removeRow(rownr_t) { throw TableInvOper("ConcatTable cannot remove rows"); }
 
-void ConcatTable::removeColumn(const Vector<String>&) {
+void ConcatTable::removeColumn(const Vector<std::string>&) {
   throw TableInvOper("ConcatTable cannot remove columns");
 }
 
-void ConcatTable::renameColumn(const String&, const String&) {
+void ConcatTable::renameColumn(const std::string&, const std::string&) {
   throw TableInvOper("ConcatTable cannot rename columns");
 }
 
-void ConcatTable::renameHypercolumn(const String&, const String&) {
+void ConcatTable::renameHypercolumn(const std::string&, const std::string&) {
   throw TableInvOper("ConcatTable cannot rename hypercolumns");
 }
 
-DataManager* ConcatTable::findDataManager(const String& name, bool byColumn) const {
+DataManager* ConcatTable::findDataManager(const std::string& name, bool byColumn) const {
   return tables_p[0].findDataManager(name, byColumn);
 }
 

@@ -31,22 +31,24 @@
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/msfits/MSFits/MSFitsOutput.h>
 
+#include <string>
+
 using namespace casacore;
 
 int main() {
   try {
-    String* parts = new String[2];
-    split(EnvironmentVariable::get("CASAPATH"), parts, 2, String(" "));
-    String datadir = parts[0] + "/data/";
+    std::string* parts = new std::string[2];
+    split(EnvironmentVariable::get("CASAPATH"), parts, 2, " ");
+    std::string datadir = parts[0] + "/data/";
     delete[] parts;
-    String msname = datadir + "regression/unittest/uvfits/uvfits_test.ms";
+    std::string msname = datadir + "regression/unittest/uvfits/uvfits_test.ms";
     if (!File(msname).exists()) {
       cout << "Cannot find test fixture so tests cannot be run" << endl;
       return 0;
     }
     MeasurementSet ms(msname);
     cout << "Test overwrite parameter" << endl;
-    String fitsFile = "test1.ms";
+    std::string fitsFile = "test1.ms";
     AlwaysAssert(MSFitsOutput::writeFitsFile(fitsFile, ms, "DATA", 0, 1, 1, false, false, false,
                                              false, 1.0, false, 1, 0, true),
                  AipsError);

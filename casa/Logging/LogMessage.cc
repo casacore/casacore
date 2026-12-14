@@ -24,10 +24,13 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/Logging/LogMessage.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/Regex.h>
 
 #include <casacore/casa/sstream.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -40,7 +43,8 @@ LogMessage::LogMessage(const LogOrigin &sourceLocation, Priority priority)
   // Nothing
 }
 
-LogMessage::LogMessage(const String &message, const LogOrigin &sourceLocation, Priority priority)
+LogMessage::LogMessage(const std::string &message, const LogOrigin &sourceLocation,
+                       Priority priority)
     : origin_p(sourceLocation), priority_p(priority) {
   this->message(message);
 }
@@ -65,9 +69,9 @@ LogMessage::~LogMessage() {
   // Nothing
 }
 
-const String &LogMessage::message() const { return message_p; }
+const std::string &LogMessage::message() const { return message_p; }
 
-LogMessage &LogMessage::message(const String &message, bool keepLastTime) {
+LogMessage &LogMessage::message(const std::string &message, bool keepLastTime) {
   message_p = message;
   if (!keepLastTime) {
     time_p.now();
@@ -117,21 +121,21 @@ LogMessage &LogMessage::messageTime(const Time &theTime) {
   return *this;
 }
 
-const String &LogMessage::toString(Priority which) {
-  static String names[11] = {"DEBUGGING", "DEBUG2", "DEBUG1", "INFO5", "INFO4", "INFO3",
-                             "INFO2",     "INFO1",  "INFO",   "WARN",  "SEVERE"};
+const std::string &LogMessage::toString(Priority which) {
+  static std::string names[11] = {"DEBUGGING", "DEBUG2", "DEBUG1", "INFO5", "INFO4", "INFO3",
+                                  "INFO2",     "INFO1",  "INFO",   "WARN",  "SEVERE"};
 
   AlwaysAssert(which >= DEBUGGING && which <= SEVERE, AipsError);
   return names[which];
 }
 
-String LogMessage::toString() const {
-  String header = messageTime().ISODate();
+std::string LogMessage::toString() const {
+  std::string header = messageTime().ISODate();
   header += "\t";
   header += toString(priority());
   header += "\t";
   if (!origin_p.isUnset()) {
-    String daOrigin = origin().toString();
+    std::string daOrigin = origin().toString();
     if (priority_p > NORMAL1 && priority_p < WARN) {
       // Remove file and line location from origin
       RegexReplaceAll(daOrigin, Regex(".file .*line .*"), "");
@@ -139,8 +143,8 @@ String LogMessage::toString() const {
     header += daOrigin;
   }
 
-  String continuationHeader = "\n" + header + "+\t";
-  String message = String(message_p);  // copy
+  std::string continuationHeader = "\n" + header + "+\t";
+  std::string message = std::string(message_p);  // copy
   ReplaceAllInPlace(message, "\n", continuationHeader);
 
   ostringstream os;
@@ -148,13 +152,13 @@ String LogMessage::toString() const {
   return os.str();
 }
 
-String LogMessage::toTermString() const {
-  String header = messageTime().ISODate();
+std::string LogMessage::toTermString() const {
+  std::string header = messageTime().ISODate();
   header += "\t";
   header += toString(priority());
   header += "\t";
   if (!origin_p.isUnset()) {
-    String daOrigin = origin().toString();
+    std::string daOrigin = origin().toString();
     if (priority_p > NORMAL1 && priority_p < WARN) {
       // Remove file and line location from origin
       RegexReplaceAll(daOrigin, Regex(".file .*line .*"), "");
@@ -162,8 +166,8 @@ String LogMessage::toTermString() const {
     header += daOrigin;
   }
 
-  String continuationHeader = "\n\t";
-  String message = String(message_p);  // copy
+  std::string continuationHeader = "\n\t";
+  std::string message = std::string(message_p);  // copy
   // message.gsub("\n", continuationHeader);
 
   ostringstream os;

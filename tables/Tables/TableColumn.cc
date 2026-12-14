@@ -29,6 +29,8 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Containers/ValueHolder.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableColumn::TableColumn()
@@ -38,7 +40,7 @@ TableColumn::TableColumn()
       canChangeShape_p(false),
       isColWritable_p(false) {}
 
-TableColumn::TableColumn(const Table& tab, const String& columnName) : baseColPtr_p(nullptr) {
+TableColumn::TableColumn(const Table& tab, const std::string& columnName) : baseColPtr_p(nullptr) {
   // # Get base table and base column.
   baseTabPtr_p = tab.baseTablePtr();
   if (baseTabPtr_p == nullptr) {
@@ -170,9 +172,9 @@ DComplex TableColumn::asDComplex(rownr_t rownr) const {
   baseColPtr_p->getScalar(rownr, value);
   return value;
 }
-String TableColumn::asString(rownr_t rownr) const {
+std::string TableColumn::asString(rownr_t rownr) const {
   TABLECOLUMNCHECKROW(rownr);
-  String value;
+  std::string value;
   baseColPtr_p->getScalar(rownr, value);
   return value;
 }
@@ -303,7 +305,7 @@ void TableColumn::put(rownr_t thisRownr, const TableColumn& that, rownr_t thatRo
           vh = ValueHolder(array);
         } break;
         case TpString: {
-          Array<String> array(shape);
+          Array<std::string> array(shape);
           baseColPtr(that)->getArray(thatRownr, array);
           vh = ValueHolder(array);
         } break;
@@ -356,7 +358,7 @@ void TableColumn::put(rownr_t thisRownr, const TableColumn& that, rownr_t thatRo
           baseColPtr_p->putArray(thisRownr, arr);
         } break;
         case TpString: {
-          Array<String> arr(vh.asArrayString());
+          Array<std::string> arr(vh.asArrayString());
           baseColPtr_p->putArray(thisRownr, arr);
         } break;
         default:

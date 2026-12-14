@@ -30,6 +30,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/MultiFileBase.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -152,14 +153,14 @@ class MultiFile : public MultiFileBase {
   // I/O behaviour.
   // <br>If useCRC=True, 32-bit CRC values are calculated and stored for
   // each data block. Note that useCRC is only used for new files.
-  explicit MultiFile(const String& name, ByteIO::OpenOption, int blockSize = 0,
+  explicit MultiFile(const std::string& name, ByteIO::OpenOption, int blockSize = 0,
                      bool useODirect = false, bool useCRC = false);
 
   // Open or create a MultiFile with the given name which is nested in the
   // given parent. Thus data are read/written in the parent file.
   // Upon creation the block size can be given. If 0, it uses the block size
   // of the parent.
-  explicit MultiFile(const String& name, const std::shared_ptr<MultiFileBase>& parent,
+  explicit MultiFile(const std::string& name, const std::shared_ptr<MultiFileBase>& parent,
                      ByteIO::OpenOption, int blockSize = 0);
 
   // The destructor flushes and closes the file.
@@ -171,7 +172,7 @@ class MultiFile : public MultiFileBase {
 
   // Make a nested MultiFile.
   std::shared_ptr<MultiFileBase> makeNested(const std::shared_ptr<MultiFileBase>& parent,
-                                            const String& name, ByteIO::OpenOption,
+                                            const std::string& name, ByteIO::OpenOption,
                                             int blockSize) const override;
 
   // Reopen the underlying file for read/write access.

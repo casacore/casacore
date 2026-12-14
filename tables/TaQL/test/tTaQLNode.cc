@@ -31,6 +31,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for parsing of table commands using TaQLNode
 // </summary>
@@ -40,7 +42,7 @@
 // and with the help of the class TaQLNode.
 // It ask for commands until a "q" is given.
 
-void seltab(const String&);
+void seltab(const std::string&);
 void docomm();
 
 int main(int argc, const char* argv[]) {
@@ -63,7 +65,7 @@ void docomm() {
   while (true) {
     cout << "Table command (q=quit): ";
     cin.getline(comm, 1024);
-    String str(comm);
+    std::string str(comm);
     if (str == "q") break;
     try {
       seltab(str);
@@ -74,7 +76,7 @@ void docomm() {
 }
 
 // Sort and select data.
-void seltab(const String& str) {
+void seltab(const std::string& str) {
   cout << str << endl;
   TaQLNode node;
   try {

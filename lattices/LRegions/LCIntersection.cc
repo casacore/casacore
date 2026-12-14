@@ -28,6 +28,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCIntersection::LCIntersection() {}
@@ -76,18 +78,18 @@ LCRegion* LCIntersection::doTranslate(const Vector<float>& translateVector,
   return new LCIntersection(true, regions);
 }
 
-String LCIntersection::className() { return "LCIntersection"; }
+std::string LCIntersection::className() { return "LCIntersection"; }
 
-String LCIntersection::type() const { return className(); }
+std::string LCIntersection::type() const { return className(); }
 
-TableRecord LCIntersection::toRecord(const String& tableName) const {
+TableRecord LCIntersection::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("regions", makeRecord(tableName));
   return rec;
 }
 
-LCIntersection* LCIntersection::fromRecord(const TableRecord& rec, const String& tableName) {
+LCIntersection* LCIntersection::fromRecord(const TableRecord& rec, const std::string& tableName) {
   Block<const LCRegion*> regions;
   unmakeRecord(regions, rec.asRecord("regions"), tableName);
   return new LCIntersection(true, regions);

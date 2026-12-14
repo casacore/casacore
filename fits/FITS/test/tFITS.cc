@@ -30,6 +30,7 @@
 #endif
 
 #include <unistd.h>
+#include <string>
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/fits/FITS/BasicFITS.h>
@@ -53,10 +54,10 @@ int main() {
   }
 
   // Create the "optional" information
-  std::map<String, double> mapout, mapin;
-  String unitout, unitin;
+  std::map<std::string, double> mapout, mapin;
+  std::string unitout, unitin;
   unitout = "Jy";
-  Vector<String> namesout(2), namesin(2);
+  Vector<std::string> namesout(2), namesin(2);
   namesout(0) = "X";
   namesout(1) = "Y";
   Vector<float> refout(2), refin(2), locout(2), locin(2), deltaout(2), deltain(2);
@@ -65,10 +66,10 @@ int main() {
   deltaout = 1.0f;
   mapout["hello"] = 1.0;
   mapout["world"] = 2.0;
-  String objectin, objectout;
+  std::string objectin, objectout;
   objectout = "Testing 1.2.3.";
 
-  String message;
+  std::string message;
 
   cout << "Writing...." << endl;
   // remove the fits file if already exists

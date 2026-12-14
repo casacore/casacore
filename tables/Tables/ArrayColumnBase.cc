@@ -36,11 +36,13 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ArrayColumnBase::ArrayColumnBase() : TableColumn() {}
 
-ArrayColumnBase::ArrayColumnBase(const Table& tab, const String& columnName)
+ArrayColumnBase::ArrayColumnBase(const Table& tab, const std::string& columnName)
     : TableColumn(tab, columnName) {}
 
 ArrayColumnBase::ArrayColumnBase(const TableColumn& column) : TableColumn(column) {}
@@ -52,12 +54,12 @@ void ArrayColumnBase::reference(const ArrayColumnBase& that) { TableColumn::refe
 ArrayColumnBase::~ArrayColumnBase() {}
 
 bool ArrayColumnBase::checkShape(const IPosition& expShape, const IPosition& arrShape,
-                                 bool noSlicing, int64_t rownr, const String& where) const {
+                                 bool noSlicing, int64_t rownr, const std::string& where) const {
   if (!expShape.isEqual(arrShape)) {
     if (noSlicing && canChangeShape_p) {
       return false;
     }
-    String msg(where);
+    std::string msg(where);
     if (rownr >= 0) {
       msg += " for row " + std::to_string(rownr);
     }
@@ -68,7 +70,7 @@ bool ArrayColumnBase::checkShape(const IPosition& expShape, const IPosition& arr
 }
 
 void ArrayColumnBase::adaptShape(const IPosition& shp, ArrayBase& arr, bool resize, int64_t rownr,
-                                 const String& where) const {
+                                 const std::string& where) const {
   if (!shp.isEqual(arr.shape())) {
     if (resize || arr.nelements() == 0) {
       arr.resize(shp);
@@ -242,8 +244,7 @@ void ArrayColumnBase::setShape(rownr_t rownr, const IPosition& shape) {
   } else {
     if (!shape.isEqual(baseColPtr_p->shape(rownr))) {
       throw TableInvOper("ArrayColumn::setShape; shape cannot be changed for row " +
-                         std::to_string(rownr) + " in column " +
-                         std::string(baseColPtr_p->columnDesc().name()));
+                         std::to_string(rownr) + " in column " + baseColPtr_p->columnDesc().name());
     }
   }
 }
@@ -258,8 +259,7 @@ void ArrayColumnBase::setShape(rownr_t rownr, const IPosition& shape, const IPos
   } else {
     if (!shape.isEqual(baseColPtr_p->shape(rownr))) {
       throw TableInvOper("ArrayColumn::setShape; shape cannot be changed for row " +
-                         std::to_string(rownr) + " column " +
-                         std::string(baseColPtr_p->columnDesc().name()));
+                         std::to_string(rownr) + " column " + baseColPtr_p->columnDesc().name());
     }
   }
 }
@@ -314,8 +314,8 @@ void ArrayColumnBase::acbPutColumn(const ArrayBase& arr) {
   unsigned int last = shp.nelements() - 1;
   if (shp[last] != int(nrrow)) {
     throw TableArrayConformanceError(
-        "ArrayColumn::putColumn - column " + std::string(baseColPtr_p->columnDesc().name()) +
-        " has " + std::to_string(nrrow) + ", array has " + std::to_string(shp[last]) + " rows");
+        "ArrayColumn::putColumn - column " + baseColPtr_p->columnDesc().name() + " has " +
+        std::to_string(nrrow) + ", array has " + std::to_string(shp[last]) + " rows");
   }
   // # Remove #rows from shape to get the shape of each cell.
   shp.resize(last);
@@ -339,10 +339,9 @@ void ArrayColumnBase::acbPutColumn(const Slicer& arraySection, const ArrayBase& 
   IPosition arrshp = arr.shape();
   unsigned int last = arrshp.nelements() - 1;
   if (arrshp(last) != int(nrrow)) {
-    throw TableArrayConformanceError("ArrayColumn::putColumn(slicer) - column " +
-                                     std::string(baseColPtr_p->columnDesc().name()) + " has " +
-                                     std::to_string(nrrow) + ", but array has " +
-                                     std::to_string(arrshp[last]) + " rows");
+    throw TableArrayConformanceError(
+        "ArrayColumn::putColumn(slicer) - column " + baseColPtr_p->columnDesc().name() + " has " +
+        std::to_string(nrrow) + ", but array has " + std::to_string(arrshp[last]) + " rows");
   }
   // # If the array is fixed shape, check if the shape matches.
   if ((columnDesc().options() & ColumnDesc::FixedShape) == ColumnDesc::FixedShape) {
@@ -622,7 +621,7 @@ void ArrayColumnBase::handleSlices(const Vector<Vector<Slice>>& slices, BaseSlic
 ColumnSlicer::ColumnSlicer(const IPosition& shape, const Vector<Slicer*>& dataSlicers,
                            const Vector<Slicer*>& destinationSlicers)
     : dataSlicers_p(dataSlicers), destinationSlicers_p(destinationSlicers), shape_p(shape) {
-  String message = validateParameters();
+  std::string message = validateParameters();
   if (!message.empty()) {
     freeSlicers();  // Call gave them to us; set them free.
     throw AipsError("ColumnSlicer (ctor):: " + message);
@@ -643,7 +642,7 @@ void ColumnSlicer::freeSlicers() {
   }
 }
 
-String ColumnSlicer::validateParameters() const {
+std::string ColumnSlicer::validateParameters() const {
   // Validate the contruction parameters to see if they are consistent.
   if (dataSlicers_p.size() != destinationSlicers_p.size()) {
     return FormatString(
@@ -665,7 +664,7 @@ String ColumnSlicer::validateParameters() const {
           destinationSlicers_p[i]->length().toString().c_str());
     }
   }
-  return String();
+  return std::string();
 }
 
 }  // namespace casacore

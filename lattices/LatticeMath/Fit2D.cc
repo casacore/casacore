@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/lattices/LatticeMath/Fit2D.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/Vector.h>
@@ -45,6 +46,8 @@
 
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -185,9 +188,9 @@ unsigned int Fit2D::addModel(Fit2D::Types type, const Vector<double>& parameters
 
 unsigned int Fit2D::nModels() const { return itsFunction.nFunctions(); }
 
-Vector<bool> Fit2D::convertMask(const String mask, Fit2D::Types type) {
+Vector<bool> Fit2D::convertMask(const std::string mask, Fit2D::Types type) {
   Vector<bool> parameterMask;
-  String cmask = mask;
+  std::string cmask = mask;
   ToLowerCaseInPlace(cmask);
   if (type == Fit2D::LEVEL) {
     parameterMask.resize(1);
@@ -260,26 +263,26 @@ void Fit2D::setExcludeRange(double minVal, double maxVal) {
 
 void Fit2D::resetRange() { itsPixelRange.resize(0); }
 
-String Fit2D::type(Fit2D::Types type) {
+std::string Fit2D::type(Fit2D::Types type) {
   if (type == Fit2D::LEVEL) {
-    return String("Level");
+    return "Level";
   } else if (type == Fit2D::DISK) {
-    return String("Disk");
+    return "Disk";
   } else if (type == Fit2D::GAUSSIAN) {
-    return String("Gaussian");
+    return "Gaussian";
   }
-  return String("");
+  return "";
 }
 
-Fit2D::Types Fit2D::type(const String& type) {
-  String t0 = type;
-  String tmp = upcase(t0.substr(0, 1));
+Fit2D::Types Fit2D::type(const std::string& type) {
+  std::string t0 = type;
+  std::string tmp = upcase(t0.substr(0, 1));
   Fit2D::Types tmp2;
-  if (tmp == String("L")) {
+  if (tmp == "L") {
     tmp2 = Fit2D::LEVEL;
-  } else if (tmp == String("D")) {
+  } else if (tmp == "D") {
     tmp2 = Fit2D::DISK;
-  } else if (tmp == String("G")) {
+  } else if (tmp == "G") {
     tmp2 = Fit2D::GAUSSIAN;
   } else {
     throw(AipsError("Fit2D::type - illegal model type"));
@@ -492,7 +495,7 @@ Vector<double> Fit2D::availableErrors(unsigned int& iStart, unsigned int which) 
   return errors;
 }
 
-String Fit2D::errorMessage() const { return itsErrorMessage; }
+std::string Fit2D::errorMessage() const { return itsErrorMessage; }
 
 unsigned int Fit2D::numberIterations() const { return itsFitter.currentIteration(); }
 
@@ -561,7 +564,7 @@ Fit2D::ErrorTypes Fit2D::fitData(const Vector<double>& values, const Matrix<doub
     itsSolution = itsFitter.fit(pos, values, weights);
     itsErrors = itsFitter.errors();
     if (!itsFitter.converged()) {
-      itsErrorMessage = String("The fit did not converge");
+      itsErrorMessage = "The fit did not converge";
       status = Fit2D::NOCONVERGE;
     }
     //
@@ -573,7 +576,7 @@ Fit2D::ErrorTypes Fit2D::fitData(const Vector<double>& values, const Matrix<doub
     //
     itsValidSolution = true;
   } catch (std::exception& x) {
-    itsErrorMessage = String("Fitting failed because ") + x.what();
+    itsErrorMessage = std::string("Fitting failed because ") + x.what();
     status = Fit2D::FAILED;
   }
   //

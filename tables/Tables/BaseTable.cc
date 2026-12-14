@@ -25,6 +25,8 @@
 
 #include <thread>
 #include <utility>
+#include <ostream>
+#include <string>
 
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/BaseTable.h>
@@ -48,7 +50,7 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Containers/ValueHolder.h>
 #include <casacore/casa/Utilities/Sort.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Utilities/GenSort.h>
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/OS/File.h>
@@ -60,18 +62,18 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // The constructor of the derived class should call unmarkForDelete
 // when the construction ended succesfully.
-BaseTable::BaseTable(const String& name, int option, rownr_t nrrow) {
+BaseTable::BaseTable(const std::string& name, int option, rownr_t nrrow) {
   BaseTableCommon(name, option, nrrow);
 }
 
 #ifdef HAVE_MPI
-BaseTable::BaseTable(MPI_Comm mpiComm, const String& name, int option, rownr_t nrrow)
+BaseTable::BaseTable(MPI_Comm mpiComm, const std::string& name, int option, rownr_t nrrow)
     : itsMpiComm(mpiComm) {
   BaseTableCommon(name, option, nrrow);
 }
 #endif
 
-void BaseTable::BaseTableCommon(const String& name, int option, rownr_t nrrow) {
+void BaseTable::BaseTableCommon(const std::string& name, int option, rownr_t nrrow) {
   nrrow_p = nrrow;
   nrrowToAdd_p = 0;
   name_p = name;
@@ -120,7 +122,7 @@ void BaseTable::changeTiledDataOnly() {
   throw(TableInvOper("changeTiledDataOnly() can only be called for plain tables"));
 }
 
-void BaseTable::scratchCallback(bool isScratch, const String& oldName) const {
+void BaseTable::scratchCallback(bool isScratch, const std::string& oldName) const {
   if (Table::scratchCallback_p != nullptr) {
     if (isScratch) {
       if (oldName == name_p) {
@@ -260,13 +262,13 @@ bool BaseTable::openedForWrite() const {
 
 int BaseTable::tableType() const { return Table::Plain; }
 
-void BaseTable::getPartNames(Block<String>& names, bool) const {
+void BaseTable::getPartNames(Block<std::string>& names, bool) const {
   unsigned int inx = names.size();
   names.resize(inx + 1);
   names[inx] = name_p;
 }
 
-TableInfo BaseTable::tableInfo(const String& tableName) {
+TableInfo BaseTable::tableInfo(const std::string& tableName) {
   return TableInfo(tableName + "/table.info");
 }
 void BaseTable::getTableInfo() {
@@ -332,7 +334,7 @@ void BaseTable::writeEnd(AipsIO& ios) {
 
 void BaseTable::setTableChanged() {}
 
-void BaseTable::markForDelete(bool callback, const String& oldName) {
+void BaseTable::markForDelete(bool callback, const std::string& oldName) {
   // # Do not use virtual isNull as it can be called from the constructor.
   AlwaysAssert(!BaseTable::isNull(), AipsError);
   bool prev = delete_p;
@@ -346,7 +348,7 @@ void BaseTable::markForDelete(bool callback, const String& oldName) {
     }
   }
 }
-void BaseTable::unmarkForDelete(bool callback, const String& oldName) {
+void BaseTable::unmarkForDelete(bool callback, const std::string& oldName) {
   AlwaysAssert(!BaseTable::isNull(), AipsError);
   bool prev = delete_p;
   delete_p = false;
@@ -357,7 +359,7 @@ void BaseTable::unmarkForDelete(bool callback, const String& oldName) {
 }
 
 // # Prepare for copying or renaming a table.
-void BaseTable::prepareCopyRename(const String& newName, int tableOption) const {
+void BaseTable::prepareCopyRename(const std::string& newName, int tableOption) const {
   // Options Delete and Old are wrong.
   if (tableOption == Table::Old || tableOption == Table::Delete) {
     throw(TableInvOpt("BaseTable::rename", "must be Table::New, NewNoReplace, Scratch or Update"));
@@ -395,10 +397,10 @@ void BaseTable::prepareCopyRename(const String& newName, int tableOption) const 
 }
 
 // # Rename a table.
-void BaseTable::rename(const String& newName, int tableOption) {
+void BaseTable::rename(const std::string& newName, int tableOption) {
   AlwaysAssert(!isNull(), AipsError);
   // Make the name absolute.
-  String absNewName = makeAbsoluteName(newName);
+  std::string absNewName = makeAbsoluteName(newName);
   // The table can be renamed if:
   // - it is not created yet
   // - it exists and its file is writable
@@ -408,7 +410,7 @@ void BaseTable::rename(const String& newName, int tableOption) {
       throw(TableInvOper("Table file " + name_p + " is readonly and cannot be renamed"));
     }
   }
-  String oldName = name_p;
+  std::string oldName = name_p;
   // Do not rename physically when the new name is the same as the old name.
   if (absNewName != oldName) {
     prepareCopyRename(absNewName, tableOption);
@@ -434,9 +436,9 @@ void BaseTable::rename(const String& newName, int tableOption) {
   }
 }
 
-void BaseTable::renameSubTables(const String&, const String&) {}
+void BaseTable::renameSubTables(const std::string&, const std::string&) {}
 
-void BaseTable::deepCopy(const String& newName, const Record& dataManagerInfo,
+void BaseTable::deepCopy(const std::string& newName, const Record& dataManagerInfo,
                          const StorageOption& stopt, int tableOption, bool valueCopy,
                          int endianFormat, bool noRows) const {
   if (valueCopy || dataManagerInfo.nfields() > 0 || noRows) {
@@ -446,12 +448,12 @@ void BaseTable::deepCopy(const String& newName, const Record& dataManagerInfo,
   }
 }
 
-void BaseTable::trueDeepCopy(const String& newName, const Record& dataManagerInfo,
+void BaseTable::trueDeepCopy(const std::string& newName, const Record& dataManagerInfo,
                              const StorageOption& stopt, int tableOption, int endianFormat,
                              bool noRows) const {
   AlwaysAssert(!isNull(), AipsError);
   // Make the name absolute.
-  String absNewName = makeAbsoluteName(newName);
+  std::string absNewName = makeAbsoluteName(newName);
   // Throw exception if new name is same as old one.
   if (absNewName == name_p) {
     throw TableError("Table::deepCopy: new name equal to old name " + name_p);
@@ -475,10 +477,10 @@ void BaseTable::trueDeepCopy(const String& newName, const Record& dataManagerInf
   TableCopy::copySubTables(newtab, oldtab, noRows);
 }
 
-void BaseTable::copy(const String& newName, int tableOption) const {
+void BaseTable::copy(const std::string& newName, int tableOption) const {
   AlwaysAssert(!isNull(), AipsError);
   // Make the name absolute.
-  String absNewName = makeAbsoluteName(newName);
+  std::string absNewName = makeAbsoluteName(newName);
   // Do not copy when the new name is the same as the old name.
   if (absNewName != name_p) {
     // # Throw an exception when directories do not exist yet.
@@ -499,7 +501,7 @@ void BaseTable::copy(const String& newName, int tableOption) const {
 }
 
 // # A column is writable if the table and column are writable.
-bool BaseTable::isColumnWritable(const String& columnName) const {
+bool BaseTable::isColumnWritable(const std::string& columnName) const {
   AlwaysAssert(!isNull(), AipsError);
   if (!isWritable()) {
     return false;  // table is not writable
@@ -514,7 +516,7 @@ bool BaseTable::isColumnWritable(unsigned int columnIndex) const {
   return getColumn(columnIndex)->isWritable();
 }
 
-bool BaseTable::isColumnStored(const String& columnName) const {
+bool BaseTable::isColumnStored(const std::string& columnName) const {
   AlwaysAssert(!isNull(), AipsError);
   return getColumn(columnName)->isStored();
 }
@@ -550,7 +552,7 @@ void BaseTable::removeRow(const Vector<rownr_t>& rownrs) {
 void BaseTable::addColumn(const ColumnDesc&, bool) {
   throw(TableInvOper("Table: cannot add a column to table " + name_p));
 }
-void BaseTable::addColumn(const ColumnDesc&, const String&, bool, bool) {
+void BaseTable::addColumn(const ColumnDesc&, const std::string&, bool, bool) {
   throw(TableInvOper("Table: cannot add a column to table " + name_p));
 }
 void BaseTable::addColumn(const ColumnDesc&, const DataManager&, bool) {
@@ -569,8 +571,8 @@ void BaseTable::addColumns(const TableDesc& desc, const Record& dmInfo, bool add
     rec = dmInfo.subRecord(0);
   }
   if (rec.isDefined("TYPE") && rec.isDefined("NAME")) {
-    String dmType = rec.asString("TYPE");
-    String dmGroup = rec.asString("NAME");
+    std::string dmType = rec.asString("TYPE");
+    std::string dmGroup = rec.asString("NAME");
     Record sp;
     if (rec.isDefined("SPEC")) {
       sp = rec.subRecord("SPEC");
@@ -606,7 +608,7 @@ Vector<rownr_t>& BaseTable::rowStorage() {
 }
 
 // # Sort a table.
-std::shared_ptr<BaseTable> BaseTable::sort(const Block<String>& names,
+std::shared_ptr<BaseTable> BaseTable::sort(const Block<std::string>& names,
                                            const Block<std::shared_ptr<BaseCompare>>& cmpObj,
                                            const Block<int>& order, int option,
                                            std::shared_ptr<Vector<rownr_t>> sortIterBoundaries,
@@ -762,9 +764,9 @@ std::shared_ptr<BaseTable> BaseTable::select(const Block<bool>& mask) {
   return std::make_shared<RefTable>(this, Vector<bool>(mask.begin(), mask.end()));
 }
 
-std::shared_ptr<BaseTable> BaseTable::project(const Block<String>& names) {
+std::shared_ptr<BaseTable> BaseTable::project(const Block<std::string>& names) {
   AlwaysAssert(!isNull(), AipsError);
-  return std::make_shared<RefTable>(this, Vector<String>(names.begin(), names.end()));
+  return std::make_shared<RefTable>(this, Vector<std::string>(names.begin(), names.end()));
 }
 
 // # And (intersect) 2 tables and return a new table.
@@ -902,7 +904,7 @@ Vector<rownr_t> BaseTable::logicRows() {
   return rowscp;
 }
 
-BaseTableIterator* BaseTable::makeIterator(const Block<String>& names,
+BaseTableIterator* BaseTable::makeIterator(const Block<std::string>& names,
                                            const Block<std::shared_ptr<BaseCompare>>& cmpObj,
                                            const Block<int>& order, int option,
                                            bool cacheIterationBoundaries) {
@@ -922,7 +924,8 @@ const TableDesc& BaseTable::makeEmptyTableDesc() const {
   return *tdescPtr_p;
 }
 
-bool BaseTable::checkRemoveColumn(const Vector<String>& columnNames, bool throwException) const {
+bool BaseTable::checkRemoveColumn(const Vector<std::string>& columnNames,
+                                  bool throwException) const {
   for (unsigned int i = 0; i < columnNames.nelements(); i++) {
     // Check if the column exists.
     if (!tdescPtr_p->isColumn(columnNames(i))) {
@@ -950,8 +953,7 @@ bool BaseTable::checkRemoveColumn(const Vector<String>& columnNames, bool throwE
 
 void BaseTable::checkRowNumberThrow(rownr_t rownr) const {
   throw(TableError("TableColumn: row number " + std::to_string(rownr) + " exceeds #rows " +
-                   std::to_string(nrrow_p + nrrowToAdd_p) + " in table " +
-                   std::string(tableName())));
+                   std::to_string(nrrow_p + nrrowToAdd_p) + " in table " + tableName()));
 }
 
 void BaseTable::showStructure(ostream& os, bool showDataMans, bool showColumns, bool showSubTables,
@@ -1017,7 +1019,7 @@ void BaseTable::showStructure(ostream& os, bool showDataMans, bool showColumns, 
       }
       bool extra = false;
       for (unsigned int j = 0; j < spec.nfields(); j++) {
-        const String& name = spec.name(j);
+        const std::string& name = spec.name(j);
         if (name != "SEQNR" && name != "BUCKETSIZE" && name != "HYPERCUBES") {
           if (!extra) {
             os << "   ";
@@ -1065,10 +1067,11 @@ void BaseTable::showStructure(ostream& os, bool showDataMans, bool showColumns, 
 void BaseTable::showStructureExtra(ostream&) const {}
 
 void BaseTable::showColumnInfo(ostream& os, const TableDesc& tdesc, unsigned int maxl,
-                               const Array<String>& columnNames, bool sort, bool cOrder) const {
-  Vector<String> columns(columnNames);
+                               const Array<std::string>& columnNames, bool sort,
+                               bool cOrder) const {
+  Vector<std::string> columns(columnNames);
   if (sort) {
-    GenSort<String>::sort(columns);
+    GenSort<std::string>::sort(columns);
   }
   for (unsigned int j = 0; j < columns.size(); ++j) {
     const ColumnDesc& cdesc = tdesc[columns[j]];
@@ -1122,7 +1125,7 @@ void BaseTable::showColumnInfo(ostream& os, const TableDesc& tdesc, unsigned int
   }
 }
 
-String BaseTable::makeAbsoluteName(const String& name) const {
+std::string BaseTable::makeAbsoluteName(const std::string& name) const {
   // Make sure the name contains a character not equal to . or /.
   bool ok = false;
   for (unsigned int i = 0; i < name.size(); ++i) {

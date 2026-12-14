@@ -30,13 +30,14 @@
 #include <boost/python.hpp>
 #include <boost/python/object.hpp>
 #include <casacore/python/Converters/PycArray.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <cassert>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <vector>
 #include <map>
+#include <string>
 
 #if PY_MAJOR_VERSION >= 3
 #define IS_PY3K
@@ -63,60 +64,6 @@ class pyregistry {
 // py_obj gets changed if the given object was a scalar numpy/numarray.
 // In that case it is flattened.
 bool getSeqObject(boost::python::object& py_obj);
-
-// Convert a String object to python.
-struct casa_string_to_python_str {
-  static boost::python::object makeobject(String const& s) {
-    return boost::python::object((const std::string&)s);
-  }
-  static PyObject* convert(String const& s) { return boost::python::incref(makeobject(s).ptr()); }
-};
-
-// Convert a String object from python.
-struct casa_string_from_python_str {
-  casa_string_from_python_str() {
-    boost::python::converter::registry::push_back(&convertible, &construct,
-                                                  boost::python::type_id<String>());
-  }
-
-  static void* convertible(PyObject* obj_ptr) {
-#ifdef IS_PY3K
-    if (!PyUnicode_Check(obj_ptr)) return nullptr;
-#else
-    if (!PyString_Check(obj_ptr) && !PyUnicode_Check(obj_ptr)) return 0;
-#endif
-    return obj_ptr;
-  }
-
-  static void construct(PyObject* obj_ptr,
-                        boost::python::converter::rvalue_from_python_stage1_data* data) {
-    char* value = NULL;
-    boost::python::object temp_bytes_obj;
-    if (PyUnicode_Check(obj_ptr)) {
-      PyObject* temp_bytes =
-          PyUnicode_AsEncodedString(obj_ptr, "UTF-8", "strict");  // Owned reference
-
-      if (temp_bytes != NULL) {
-        // Take over lifetime management of temp_bytes
-        temp_bytes_obj = boost::python::object(boost::python::handle<>(temp_bytes));
-        value = PyBytes_AS_STRING(temp_bytes);
-      } else {
-        boost::python::throw_error_already_set();
-      }
-#ifndef IS_PY3K
-    } else if (PyString_Check(obj_ptr)) {
-      value = PyString_AsString(obj_ptr);
-#endif
-    } else {
-      boost::python::throw_error_already_set();
-    }
-    if (value == nullptr) boost::python::throw_error_already_set();
-    void* storage =
-        ((boost::python::converter::rvalue_from_python_storage<String>*)data)->storage.bytes;
-    new (storage) String(value);
-    data->convertible = storage;
-  }
-};
 
 // Default operations on all containers for conversion from Python
 // container to C++ one.
@@ -265,55 +212,6 @@ struct to_list<std::vector<bool>> {
     return boost::python::incref(makeobject(c).ptr());
   }
 };
-template <>
-struct to_list<std::vector<casacore::String>> {
-  typedef std::vector<casacore::String> ContainerType;
-  static boost::python::list makeobject(ContainerType const& c) {
-    boost::python::list result;
-    ContainerType::const_iterator i = c.begin();
-    ContainerType::const_iterator iEnd = c.end();
-    for (; i != iEnd; ++i) {
-      result.append((std::string const&)(*i));
-    }
-    return result;
-  }
-  static PyObject* convert(ContainerType const& c) {
-    return boost::python::incref(makeobject(c).ptr());
-  }
-};
-template <>
-struct to_list<casacore::Array<casacore::String>> {
-  typedef casacore::Array<casacore::String> ContainerType;
-  static boost::python::object makeobject(ContainerType const& c) {
-    boost::python::list result;
-    ContainerType::const_iterator i = c.begin();
-    ContainerType::const_iterator iEnd = c.end();
-    for (; i != iEnd; ++i) {
-      result.append((std::string const&)(*i));
-    }
-    return result;
-  }
-  static PyObject* convert(ContainerType const& c) {
-    return boost::python::incref(makeobject(c).ptr());
-  }
-};
-template <>
-struct to_list<casacore::Vector<casacore::String>> {
-  typedef casacore::Vector<casacore::String> ContainerType;
-  static boost::python::object makeobject(ContainerType const& c) {
-    boost::python::list result;
-    ContainerType::const_iterator i = c.begin();
-    ContainerType::const_iterator iEnd = c.end();
-    for (; i != iEnd; ++i) {
-      result.append((std::string const&)(*i));
-    }
-    return result;
-  }
-  static PyObject* convert(ContainerType const& c) {
-    return boost::python::incref(makeobject(c).ptr());
-  }
-};
-
 // Converts an STL vector or casa Array of T objects to Python list.
 // Copied from
 // scitbx/include/scitbx/boost_python/container_conversions.h that is
@@ -502,7 +400,8 @@ struct from_python_sequence {
   }
 };
 
-// Register the String conversion.
+// Retained for callers that register converters individually.
+// Boost.Python provides the std::string conversion.
 struct convert_casa_string {
   static void reg();
 };
@@ -550,7 +449,7 @@ inline void register_convert_casa_vector() {
 }
 
 // Register all standard basic conversions.
-// These are String, IPosition, Vector<String>, Vector<Int>,
+// These are String, IPosition, Vector<std::string>, Vector<Int>,
 // Vector<Double>, Vector<DComplex>.
 void register_convert_basicdata();
 }  // namespace python

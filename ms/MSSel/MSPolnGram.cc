@@ -38,6 +38,8 @@
 #include <casacore/ms/MSSel/MSPolnParse.h>
 #include <casacore/measures/Measures/Stokes.h>
 
+#include <string>
+
 // Define the yywrap function for flex.
 int MSPolnGramwrap() { return 1; }
 
@@ -56,8 +58,9 @@ static int posMSPolnGram = 0;
 //
 //------------------------------------------------------------------------------
 //
-int msPolnGramParseCommand(const MeasurementSet* ms, const String& command, TableExprNode& node,
-                           Vector<int>& selectedDDIDs, std::map<int, Vector<int>>& selectedPolnMap,
+int msPolnGramParseCommand(const MeasurementSet* ms, const std::string& command,
+                           TableExprNode& node, Vector<int>& selectedDDIDs,
+                           std::map<int, Vector<int>>& selectedPolnMap,
                            std::map<int, Vector<Vector<int>>>& selectedSetupMap) {
   try {
     int ret;
@@ -72,7 +75,7 @@ int msPolnGramParseCommand(const MeasurementSet* ms, const String& command, Tabl
     selectedSetupMap = parser.selectedSetupMap();
     return ret;
   } catch (MSSelectionPolnError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msPolnGramPosition(), command);
     x.addMessage(newMesgs);
     MSPolnGramerror((char*)(x.what()));
@@ -102,7 +105,7 @@ int& msPolnGramPosition() { return posMSPolnGram; }
 //------------------------------------------------------------------------------
 //
 void MSPolnGramerror(char* msg) {
-  throw(MSSelectionPolnParseError(String("Poln. expression error: ") + msg));
+  throw(MSSelectionPolnParseError(std::string("Poln. expression error: ") + msg));
 
   //     throw (MSSelectionPolnParseError("Poln Expression: Parse error at or near '" +
   // 				     String(MSPolnGramtext) + "'"));

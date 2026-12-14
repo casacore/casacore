@@ -28,13 +28,14 @@
 #include <casacore/tables/Tables/ColDescSet.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/TableRecord.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Containers/RecordFieldId.h>
 #include <casacore/casa/Exceptions/Error.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -137,17 +138,17 @@ void MSMainColumns::attachOptionalCols(const MeasurementSet& ms) {
   }
 }
 
-Vector<String> MSMainColumns::flagCategories() const {
+Vector<std::string> MSMainColumns::flagCategories() const {
   const TableRecord& keywords = flagCategory().keywordSet();
   const RecordFieldId key("CATEGORY");
   DebugAssert(keywords.isDefined(key.fieldName()), AipsError);
   DebugAssert(keywords.dataType(key) == TpArrayString, AipsError);
   DebugAssert(keywords.shape(key).nelements() == 1, AipsError);
   DebugAssert(nrow() == 0 || keywords.shape(key)(0) == flagCategory().shape(0)(2), AipsError);
-  return Vector<String>(keywords.asArrayString(key));
+  return Vector<std::string>(keywords.asArrayString(key));
 }
 
-void MSMainColumns::setFlagCategories(const Vector<String>& categories) {
+void MSMainColumns::setFlagCategories(const Vector<std::string>& categories) {
   TableRecord& keywords = flagCategory().rwKeywordSet();
   const RecordFieldId key("CATEGORY");
   DebugAssert(nrow() == 0 ||

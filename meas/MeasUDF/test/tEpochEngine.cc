@@ -37,6 +37,7 @@
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/casa/Quanta/MVTime.h>
 #include <iostream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -190,7 +191,7 @@ void testColumn() {
   }
 }
 
-int checkErr(const String& command) {
+int checkErr(const std::string& command) {
   bool fail = false;
   try {
     TableExprNode node(tableCommand(command).node());

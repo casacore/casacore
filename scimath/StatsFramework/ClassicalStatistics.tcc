@@ -27,6 +27,7 @@
 #define SCIMATH_CLASSICALSTATISTICS_TCC
 
 #include <casacore/scimath/StatsFramework/ClassicalStatistics.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/scimath/StatsFramework/ClassicalStatisticsData.h>
 #include <casacore/scimath/StatsFramework/StatisticsIncrementer.h>
@@ -34,6 +35,7 @@
 #include <memory>
 
 #include <iomanip>
+#include <string>
 
 namespace casacore {
 
@@ -244,9 +246,9 @@ CASA_STATD
 void ClassicalStatistics<CASA_STATP>::setCalculateAsAdded(bool c) {
   const StatisticsDataset<CASA_STATP>& ds = this->_getDataset();
   ThrowIf(ds.getDataProvider() && c,
-          "Logic Error: It is nonsensical to call " + String(__func__) +
+          "Logic Error: It is nonsensical to call " + std::string(__func__) +
               " method with a True value if one is using a data provider");
-  ThrowIf(ds.iDataset() > 0, "Logic Error: " + String(__func__) +
+  ThrowIf(ds.iDataset() > 0, "Logic Error: " + std::string(__func__) +
                                  " cannot be called after the first dataset has been set");
   _calculateAsAdded = c;
 }

@@ -32,6 +32,8 @@
 #include <casacore/measures/Measures/MeasIERS.h>
 #include <casacore/measures/Measures/MeasTable.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constants
@@ -117,10 +119,10 @@ void Nutation::fill() {
 
 void Nutation::load_static_values() {
   // Get interval and other switches
-  myInterval_reg = AipsrcValue<double>::registerRC(String("measures.nutation.d_interval"),
+  myInterval_reg = AipsrcValue<double>::registerRC(std::string("measures.nutation.d_interval"),
                                                    Unit("d"), Unit("d"), Nutation::INTV);
-  myUseiers_reg = AipsrcValue<bool>::registerRC(String("measures.nutation.b_useiers"), false);
-  myUsejpl_reg = AipsrcValue<bool>::registerRC(String("measures.nutation.b_usejpl"), false);
+  myUseiers_reg = AipsrcValue<bool>::registerRC(std::string("measures.nutation.b_useiers"), false);
+  myUsejpl_reg = AipsrcValue<bool>::registerRC(std::string("measures.nutation.b_usejpl"), false);
 }
 
 void Nutation::refresh() {

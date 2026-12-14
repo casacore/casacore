@@ -1,3 +1,9 @@
+# 3.9.0 (...)
+
+## General
+
+- The entire String has been deprecated, and casacore now internally only uses std::string. Deprecated methods have been removed. For migration software towards using casacore 3.9, make sure to first migrate to 3.8.2 and solve all warnings. Even then, small changes in the API may cause compiler errors, but we have tried to keep that at a minimum.
+
 # 3.8.2 (29 September 2026)
 
 ## General

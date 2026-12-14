@@ -25,15 +25,18 @@
 
 // # Includes
 #include <casacore/tables/TaQL/UDFBase.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/OS/DynLib.h>
+
+#include <string>
 
 namespace casacore {
 
 // Define the static objects.
 // Use a recursive mutex, because loading from a shared library can cause
 // a nested lock.
-map<String, UDFBase::MakeUDFObject*> UDFBase::theirRegistry;
+map<std::string, UDFBase::MakeUDFObject*> UDFBase::theirRegistry;
 std::recursive_mutex UDFBase::theirMutex;
 
 UDFBase::UDFBase()
@@ -85,7 +88,7 @@ void UDFBase::setShape(const IPosition& shape) {
   itsNDim = itsShape.size();
 }
 
-void UDFBase::setUnit(const String& unit) { itsUnit = unit; }
+void UDFBase::setUnit(const std::string& unit) { itsUnit = unit; }
 
 void UDFBase::setAttributes(const Record& attributes) { itsAttributes = attributes; }
 
@@ -105,7 +108,7 @@ double UDFBase::getDouble(const TableExprId&) {
 DComplex UDFBase::getDComplex(const TableExprId&) {
   throw TableInvExpr("UDFBase::getDComplex not implemented");
 }
-String UDFBase::getString(const TableExprId&) {
+std::string UDFBase::getString(const TableExprId&) {
   throw TableInvExpr("UDFBase::getString not implemented");
 }
 TaqlRegex UDFBase::getRegex(const TableExprId&) {
@@ -126,7 +129,7 @@ MArray<double> UDFBase::getArrayDouble(const TableExprId&) {
 MArray<DComplex> UDFBase::getArrayDComplex(const TableExprId&) {
   throw TableInvExpr("UDFBase::getArrayDComplex not implemented");
 }
-MArray<String> UDFBase::getArrayString(const TableExprId&) {
+MArray<std::string> UDFBase::getArrayString(const TableExprId&) {
   throw TableInvExpr("UDFBase::getArrayString not implemented");
 }
 MArray<MVTime> UDFBase::getArrayDate(const TableExprId&) {
@@ -143,19 +146,19 @@ void UDFBase::applySelection(const Vector<rownr_t>& rownrs) {
   }
 }
 
-void UDFBase::registerUDF(const String& name, MakeUDFObject* func) {
-  String fname(name);
+void UDFBase::registerUDF(const std::string& name, MakeUDFObject* func) {
+  std::string fname(name);
   ToLowerCaseInPlace(fname);
   // The library name is the first part.
   size_t j = fname.find('.');
-  String libname;
+  std::string libname;
   if (j > 0 && j + 1 < fname.size() && j != std::string::npos) {
     libname = fname.substr(0, j);
   } else {
     throw TableInvExpr("UDF " + name + " has an invalid name (no dot)");
   }
   std::lock_guard<std::recursive_mutex> lock(theirMutex);
-  map<String, MakeUDFObject*>::iterator iter = theirRegistry.find(fname);
+  map<std::string, MakeUDFObject*>::iterator iter = theirRegistry.find(fname);
   if (iter == theirRegistry.end()) {
     theirRegistry[fname] = func;
   } else {
@@ -173,10 +176,10 @@ void UDFBase::registerUDF(const String& name, MakeUDFObject* func) {
   }
 }
 
-UDFBase* UDFBase::createUDF(const String& name, const TaQLStyle& style) {
-  String fname(name);
+UDFBase* UDFBase::createUDF(const std::string& name, const TaQLStyle& style) {
+  std::string fname(name);
   ToLowerCaseInPlace(fname);
-  map<String, MakeUDFObject*>::iterator iter;
+  map<std::string, MakeUDFObject*>::iterator iter;
   {
     std::lock_guard<std::recursive_mutex> lock(theirMutex);
     // Try to find the function.
@@ -207,7 +210,7 @@ UDFBase* UDFBase::createUDF(const String& name, const TaQLStyle& style) {
     if (iter == theirRegistry.end()) {
       // Try to load the dynamic library.
       DynLib dl(libname, std::string("libcasa_"), CASACORE_STRINGIFY(SOVERSION),
-                std::string("register_") + libname, false);
+                "register_" + libname, false);
       if (dl.getHandle()) {
         // Add to map to indicate library has been loaded.
         theirRegistry[libname] = nullptr;
@@ -220,7 +223,7 @@ UDFBase* UDFBase::createUDF(const String& name, const TaQLStyle& style) {
     }
   }
   std::string unk;
-  if (static_cast<std::string&>(fname) != sfname) {
+  if (fname != sfname) {
     unk = " (=" + fname + ')';
   }
   throw TableInvExpr("TaQL function " + sfname + unk + " is unknown" + "\n  Library " + libname +

@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/images/Regions/WCCompound.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -93,16 +95,16 @@ class WCComplement : public WCCompound {
   virtual WCRegion* cloneRegion() const;
 
   // Get the class name (to store in the record).
-  static String className();
+  static std::string className();
 
   // Get the region type.  Returns className()
-  virtual String type() const;
+  virtual std::string type() const;
 
   // Convert the (derived) object to a record.
-  virtual TableRecord toRecord(const String& tableName) const;
+  virtual TableRecord toRecord(const std::string& tableName) const;
 
   // Convert correct object from a record.
-  static WCComplement* fromRecord(const TableRecord&, const String& tableName);
+  static WCComplement* fromRecord(const TableRecord&, const std::string& tableName);
 
   // Construct from multiple regions.
   // When <src>takeOver</src> is true, the destructor will delete the

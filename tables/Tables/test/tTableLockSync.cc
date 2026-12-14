@@ -47,6 +47,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the Table classes
 // </summary>
@@ -60,7 +62,7 @@ void a() {
   td.addColumn(ScalarColumnDesc<int>("col1"));
   td.addColumn(ScalarColumnDesc<int>("col2"));
   td.addColumn(ScalarColumnDesc<int>("col3"));
-  td.addColumn(ScalarColumnDesc<String>("cols"));
+  td.addColumn(ScalarColumnDesc<std::string>("cols"));
   td.addColumn(ArrayColumnDesc<float>("Pol", IPosition(1, 16), ColumnDesc::FixedShape));
   td.addColumn(ArrayColumnDesc<float>("Freq", 1, ColumnDesc::FixedShape));
   td.addColumn(ArrayColumnDesc<float>("Data", 2, ColumnDesc::FixedShape));
@@ -105,7 +107,7 @@ void b(bool noReadLocking, bool permLocking) {
   ScalarColumn<int> col1(tab, "col1");
   ScalarColumn<int> col2(tab, "col2");
   ScalarColumn<int> col3(tab, "col3");
-  ScalarColumn<String> cols(tab, "cols");
+  ScalarColumn<std::string> cols(tab, "cols");
   ArrayColumn<float> freq(tab, "Freq");
   ArrayColumn<float> pol(tab, "Pol");
   ArrayColumn<float> data(tab, "Data");
@@ -217,7 +219,7 @@ void b(bool noReadLocking, bool permLocking) {
         }
         if (!err) {
           cout << "keyword name: ";
-          String name;
+          std::string name;
           cin >> name;
           if (opt == 10) {
             if (!tab.keywordSet().isDefined(name)) {
