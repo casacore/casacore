@@ -20,6 +20,7 @@ find_package(Boost 1.73 COMPONENTS unit_test_framework)
 if(Boost_FOUND)
     add_executable (fittingtest
         test.cc
+        tLSQFitConstraints.cc
         tLSQFitLinear.cc
     )
     add_pch_support(fittingtest)
