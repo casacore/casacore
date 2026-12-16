@@ -56,7 +56,7 @@ void checkStreamError(unsigned int nun, unsigned int ncon, unsigned int count,
   }
 }
 
-}
+}  // namespace
 
 BOOST_FIXTURE_TEST_CASE(record_round_trip, ConstrainedFit) {
   BOOST_CHECK_EQUAL(record.asArrayDouble("constr").nelements(), 2u);
@@ -78,8 +78,8 @@ BOOST_FIXTURE_TEST_CASE(record_count, ConstrainedFit) {
     LSQFit loaded;
     error.clear();
     BOOST_CHECK(!loaded.fromRecord(error, record));
-    const String expected = "Fitting record has " + std::to_string(count) +
-                            " constraint coefficients, 2 needed";
+    const String expected =
+        "Fitting record has " + std::to_string(count) + " constraint coefficients, 2 needed";
     BOOST_CHECK_EQUAL(error, expected);
   }
 }
@@ -197,14 +197,15 @@ BOOST_FIXTURE_TEST_CASE(record_count_two_constraints, ConstrainedFit) {
     LSQFit loaded;
     error.clear();
     BOOST_CHECK(!loaded.fromRecord(error, record));
-    const String expected = "Fitting record has " + std::to_string(count) +
-                            " constraint coefficients, 4 needed";
+    const String expected =
+        "Fitting record has " + std::to_string(count) + " constraint coefficients, 4 needed";
     BOOST_CHECK_EQUAL(error, expected);
   }
 }
 
 BOOST_AUTO_TEST_CASE(stream_count_two_constraints) {
-  checkStreamError(2, 2, 5, 5, "LSQFit::fromAipsIO: 5 constraint coefficients in stream, 4 expected");
+  checkStreamError(2, 2, 5, 5,
+                   "LSQFit::fromAipsIO: 5 constraint coefficients in stream, 4 expected");
 }
 
 BOOST_AUTO_TEST_CASE(large_fit_round_trip) {
