@@ -31,7 +31,6 @@
 #include <casacore/casa/System/AipsrcVector.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/OS/Time.h>
-#include <casacore/casa/OS/Memory.h>
 #include <casacore/casa/Quanta/Unit.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/OS/Directory.h>

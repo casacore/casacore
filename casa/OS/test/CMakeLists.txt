@@ -10,7 +10,6 @@ tFile
 tHostInfo
 tIBMConversion
 tLECanonicalConversion
-tMemoryTrace
 tModcompConversion
 tPrecTimer
 tRegularFile

@@ -61,7 +61,6 @@ BasicSL/IComplex.cc
 BasicSL/STLMath.cc
 BasicSL/String.cc
 Containers/Allocator.cc
-Containers/Block.cc
 Containers/Block_tmpl.cc
 Containers/IterError.cc
 Containers/Record.cc
@@ -147,12 +146,9 @@ OS/File.cc
 OS/HostInfo.cc
 OS/IBMConversion.cc
 OS/IBMDataConversion.cc
-OS/MemoryTrace.cc
 OS/LECanonicalConversion.cc
 OS/LECanonicalDataConversion.cc
 OS/LittleEndianConversion.cc
-OS/Memory.cc
-OS/MemoryTrace.cc
 OS/ModcompConversion.cc
 OS/ModcompDataConversion.cc
 OS/OMP.cc
@@ -529,8 +525,6 @@ OS/IBMDataConversion.h
 OS/LECanonicalConversion.h
 OS/LECanonicalDataConversion.h
 OS/LittleEndianConversion.h
-OS/Memory.h
-OS/MemoryTrace.h
 OS/ModcompConversion.h
 OS/ModcompDataConversion.h
 OS/Mutex.h
