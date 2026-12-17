@@ -28,12 +28,12 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Containers/RecordFieldId.h>
 #include <casacore/casa/Arrays/Array.h>
 
 #include <type_traits>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -175,8 +175,8 @@ class RecordInterface {
   // The function should return false if name or data type is invalid.
   // In that case it can fill the message string, which will be added
   // to the message in the thrown exception.
-  typedef bool CheckFieldFunction(const String& fieldName, DataType dataType,
-                                  const void* extraArgument, String& message);
+  typedef bool CheckFieldFunction(const std::string& fieldName, DataType dataType,
+                                  const void* extraArgument, std::string& message);
 
   // The default constructor creates an empty record with a variable
   // structure.
@@ -225,7 +225,7 @@ class RecordInterface {
 
   // Get the field number from the field name.
   // -1 is returned if the field name is unknown.
-  virtual int fieldNumber(const String& fieldName) const = 0;
+  virtual int fieldNumber(const std::string& fieldName) const = 0;
 
   // Get the field number for the given field id.
   // It throws an exception if id is unrecognized (e.g. an unknown name).
@@ -233,7 +233,7 @@ class RecordInterface {
 
   // Test if a field name exists.
   // # Is here for backward compatibility with KeywordSet.
-  bool isDefined(const String& fieldName) const;
+  bool isDefined(const std::string& fieldName) const;
 
   // Get the data type of this field (as defined in DataType.h).
   // <group>
@@ -242,13 +242,13 @@ class RecordInterface {
   // </group>
 
   // Get the name of this field.
-  String name(const RecordFieldId&) const;
+  std::string name(const RecordFieldId&) const;
 
   // Get the comment for this field.
-  virtual const String& comment(const RecordFieldId&) const = 0;
+  virtual const std::string& comment(const RecordFieldId&) const = 0;
 
   // Set the comment for this field.
-  virtual void setComment(const RecordFieldId&, const String& comment) = 0;
+  virtual void setComment(const RecordFieldId&, const std::string& comment) = 0;
 
   // Get the actual shape of this field.
   // It returns [1] for non-array fields.
@@ -308,7 +308,7 @@ class RecordInterface {
   void define(const RecordFieldId&, const Complex& value);
   void define(const RecordFieldId&, const DComplex& value);
   void define(const RecordFieldId&, const char* value);
-  void define(const RecordFieldId&, const String& value);
+  void define(const RecordFieldId&, const std::string& value);
   void define(const RecordFieldId&, const Array<bool>& value, bool FixedShape = false);
   void define(const RecordFieldId&, const Array<unsigned char>& value, bool FixedShape = false);
   void define(const RecordFieldId&, const Array<short>& value, bool FixedShape = false);
@@ -319,7 +319,7 @@ class RecordInterface {
   void define(const RecordFieldId&, const Array<double>& value, bool FixedShape = false);
   void define(const RecordFieldId&, const Array<Complex>& value, bool FixedShape = false);
   void define(const RecordFieldId&, const Array<DComplex>& value, bool FixedShape = false);
-  void define(const RecordFieldId&, const Array<String>& value, bool FixedShape = false);
+  void define(const RecordFieldId&, const Array<std::string>& value, bool FixedShape = false);
   virtual void defineRecord(const RecordFieldId&, const RecordInterface& value,
                             RecordType = Variable) = 0;
   // </group>
@@ -340,7 +340,7 @@ class RecordInterface {
   void get(const RecordFieldId&, double& value) const;
   void get(const RecordFieldId&, Complex& value) const;
   void get(const RecordFieldId&, DComplex& value) const;
-  void get(const RecordFieldId&, String& value) const;
+  void get(const RecordFieldId&, std::string& value) const;
   void get(const RecordFieldId&, Array<bool>& value) const;
   void get(const RecordFieldId&, Array<unsigned char>& value) const;
   void get(const RecordFieldId&, Array<short>& value) const;
@@ -351,7 +351,7 @@ class RecordInterface {
   void get(const RecordFieldId&, Array<double>& value) const;
   void get(const RecordFieldId&, Array<Complex>& value) const;
   void get(const RecordFieldId&, Array<DComplex>& value) const;
-  void get(const RecordFieldId&, Array<String>& value) const;
+  void get(const RecordFieldId&, Array<std::string>& value) const;
   // </group>
 
   // The following functions get the value based on field name or number.
@@ -370,7 +370,7 @@ class RecordInterface {
   double asDouble(const RecordFieldId&) const;
   Complex asComplex(const RecordFieldId&) const;
   DComplex asDComplex(const RecordFieldId&) const;
-  const String& asString(const RecordFieldId&) const;
+  const std::string& asString(const RecordFieldId&) const;
   const Array<bool>& asArrayBool(const RecordFieldId&) const;
   const Array<unsigned char>& asArrayuChar(const RecordFieldId&) const;
   const Array<short>& asArrayShort(const RecordFieldId&) const;
@@ -381,7 +381,7 @@ class RecordInterface {
   const Array<double>& asArrayDouble(const RecordFieldId&) const;
   const Array<Complex>& asArrayComplex(const RecordFieldId&) const;
   const Array<DComplex>& asArrayDComplex(const RecordFieldId&) const;
-  const Array<String>& asArrayString(const RecordFieldId&) const;
+  const Array<std::string>& asArrayString(const RecordFieldId&) const;
   virtual const RecordInterface& asRecord(const RecordFieldId&) const = 0;
   virtual RecordInterface& asrwRecord(const RecordFieldId&) = 0;
   template <typename T>
@@ -406,7 +406,7 @@ class RecordInterface {
       return asArrayComplex(id);
     } else if constexpr (std::is_same_v<T, DComplex>) {
       return asArrayDComplex(id);
-    } else if constexpr (std::is_same_v<T, String>) {
+    } else if constexpr (std::is_same_v<T, std::string>) {
       return asArrayString(id);
     } else {
       static_assert(!std::is_same_v<T, T>, "Unsupported array type");
@@ -429,7 +429,7 @@ class RecordInterface {
   Array<double> toArrayDouble(const RecordFieldId&) const;
   Array<Complex> toArrayComplex(const RecordFieldId&) const;
   Array<DComplex> toArrayDComplex(const RecordFieldId&) const;
-  Array<String> toArrayString(const RecordFieldId&) const;
+  Array<std::string> toArrayString(const RecordFieldId&) const;
   template <typename T>
   Array<T> toArrayGeneric(const RecordFieldId& id) const {
     if constexpr (std::is_same_v<T, bool>) {
@@ -452,7 +452,7 @@ class RecordInterface {
       return toArrayComplex(id);
     } else if constexpr (std::is_same_v<T, DComplex>) {
       return toArrayDComplex(id);
-    } else if constexpr (std::is_same_v<T, String>) {
+    } else if constexpr (std::is_same_v<T, std::string>) {
       return toArrayString(id);
     } else {
       static_assert(!std::is_same_v<T, T>, "Unsupported array type");
@@ -489,7 +489,7 @@ class RecordInterface {
   void toArray(const RecordFieldId& id, Array<DComplex>& array) const {
     array.reference(toArrayDComplex(id));
   }
-  void toArray(const RecordFieldId& id, Array<String>& array) const {
+  void toArray(const RecordFieldId& id, Array<std::string>& array) const {
     array.reference(toArrayString(id));
   }
   // </group>
@@ -520,7 +520,7 @@ class RecordInterface {
   // checking if the correct Record type is used.
   // <group>
   virtual void* get_pointer(int whichField, DataType type) const = 0;
-  virtual void* get_pointer(int whichField, DataType type, const String& recordType) const = 0;
+  virtual void* get_pointer(int whichField, DataType type, const std::string& recordType) const = 0;
   // </group>
 
   // Print the contents of the record.
@@ -531,13 +531,13 @@ class RecordInterface {
     rec.print(os, 25, "  ");
     return os;
   }
-  virtual void print(std::ostream&, int maxNrValues = 25, const String& indent = "") const = 0;
+  virtual void print(std::ostream&, int maxNrValues = 25, const std::string& indent = "") const = 0;
   // </group>
 
  protected:
   // Let the derived class add an array field with the given type, shape,
   // and value.
-  virtual void addDataField(const String& name, DataType type, const IPosition& shape,
+  virtual void addDataField(const std::string& name, DataType type, const IPosition& shape,
                             bool fixedShape, const void* value) = 0;
 
   // Check if the Record has a non-fixed structure.
@@ -548,7 +548,7 @@ class RecordInterface {
   // Check if the new field name is correct.
   // This is done by calling the checkFunction (if defined).
   // If incorrect, an exception is thrown.
-  void checkName(const String& fieldName, DataType type) const;
+  void checkName(const std::string& fieldName, DataType type) const;
 
   // Give access to the RecordType flag (write-access is needed when
   // a record is read back).
@@ -585,7 +585,7 @@ class RecordInterface {
 };
 
 inline bool RecordInterface::isFixed() const { return (type_p == Fixed); }
-inline bool RecordInterface::isDefined(const String& fieldName) const {
+inline bool RecordInterface::isDefined(const std::string& fieldName) const {
   return (fieldNumber(fieldName) >= 0);
 }
 inline RecordInterface::RecordType& RecordInterface::recordType() { return type_p; }
@@ -594,7 +594,7 @@ inline DataType RecordInterface::dataType(const RecordFieldId& id) const {
   return type(idToNumber(id));
 }
 inline void RecordInterface::define(const RecordFieldId& id, const char* value) {
-  define(id, String(value));
+  define(id, std::string(value));
 }
 inline float RecordInterface::asfloat(const RecordFieldId& id) const { return asFloat(id); }
 inline double RecordInterface::asdouble(const RecordFieldId& id) const { return asDouble(id); }

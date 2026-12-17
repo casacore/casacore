@@ -31,6 +31,7 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <boost/python/dict.hpp>
 #include <sysmodule.h>
+#include <string>
 
 using namespace boost::python;
 
@@ -67,7 +68,7 @@ ValueHolder casa_array_from_python::makeArrayFromDict(PyObject* obj_ptr) {
   }
   dict d = extract<dict>(obj_ptr)();
   IPosition shp = extract<IPosition>(d.get("shape").ptr())();
-  Array<String> arr = extract<Vector<String>>(d.get("array").ptr())();
+  Array<std::string> arr = extract<Vector<std::string>>(d.get("array").ptr())();
   if (int(arr.size()) != shp.product()) {
     throw AipsError("PycArray: array size mismatches the shape");
   }
@@ -75,8 +76,8 @@ ValueHolder casa_array_from_python::makeArrayFromDict(PyObject* obj_ptr) {
 }
 
 template <>
-object makePyArrayObject(casacore::Array<String> const& arr) {
-  object a = to_list<Array<String>>::makeobject(arr);
+object makePyArrayObject(casacore::Array<std::string> const& arr) {
+  object a = to_list<Array<std::string>>::makeobject(arr);
   if (arr.ndim() == 1) {
     return a;
   }

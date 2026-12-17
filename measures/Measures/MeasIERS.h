@@ -34,11 +34,11 @@
 #include <casacore/casa/Containers/RecordField.h>
 
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 
 // <summary> Interface to IERS tables </summary>
 
@@ -187,9 +187,9 @@ class MeasIERS {
   //  <li> AipsError if missing VS_ keywords, columns, or they type is not IERS.
   // </thrown>
   static bool getTable(Table &table, TableRecord &kws, ROTableRow &row,
-                       RORecordFieldPtr<double> rfp[], String &vs, double &dt, int N,
-                       const String rfn[], const String &name, const String &rc, const String &dir,
-                       const Table *tabin = nullptr);
+                       RORecordFieldPtr<double> rfp[], std::string &vs, double &dt, int N,
+                       const std::string rfn[], const std::string &name, const std::string &rc,
+                       const std::string &dir, const Table *tabin = nullptr);
 
   // Find and open table tab, using the rc variable, the dir and the name.
   // reqcols gives the names (in order) of the columns which must be present.
@@ -204,17 +204,18 @@ class MeasIERS {
   //  <li> AipsError if missing VS_ keywords, required columns, or the type is not IERS.
   // </thrown>
   static bool getTable(Table &table, TableRecord &kws, ROTableRow &row,
-                       Vector<RORecordFieldPtr<double>> &rfp, String &vs, double &dt,
-                       const Vector<String> &reqcols, Vector<String> &optcols, const String &name,
-                       const String &rc, const String &dir, const Table *tabin = nullptr);
+                       Vector<RORecordFieldPtr<double>> &rfp, std::string &vs, double &dt,
+                       const Vector<std::string> &reqcols, Vector<std::string> &optcols,
+                       const std::string &name, const std::string &rc, const std::string &dir,
+                       const Table *tabin = nullptr);
 
   // A helper function for getTable() which is conceivably usable outside it,
   // for finding a table in the same way, but not requiring it to fit the IERS
   // mold.
   // Finds a Table for tab, by looking in tabin, rc, dir, and name.
   // Returns whether or not it was successful.
-  static bool findTab(Table &tab, const Table *tabin, const String &rc, const String &dir,
-                      const String &name);
+  static bool findTab(Table &tab, const Table *tabin, const std::string &rc, const std::string &dir,
+                      const std::string &name);
 
   // Notify that a table has successfully been opened with getTable()
   static void openNote(CLOSEFUN fun);
@@ -248,7 +249,7 @@ class MeasIERS {
   //  ks has VS_DATE, VS_VERSION, VS_CREATE, and VS_TYPE,
   //  and that tab's type is IERS in its info.
   // Returns whether or not it was successful.
-  static bool handle_keywords(double &dt, String &vs, const TableRecord &ks, const Table &tab);
+  static bool handle_keywords(double &dt, std::string &vs, const TableRecord &ks, const Table &tab);
 
   // # Data members
   //  Object to ensure safe multi-threaded lazy single initialization
@@ -258,7 +259,7 @@ class MeasIERS {
   // Read data (meas - predict)
   static Vector<double> ldat[N_Files][N_Types];
   // File names
-  static const String tp[N_Files];
+  static const std::string tp[N_Files];
   // Check prediction interval
   static unsigned int predicttime_reg;
   // Use no table

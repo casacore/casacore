@@ -41,7 +41,8 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -56,7 +57,7 @@ ArrayMeasColumn<M>::ArrayMeasColumn()
       itsArrOffsetCol(nullptr) {}
 
 template <class M>
-ArrayMeasColumn<M>::ArrayMeasColumn(const Table& tab, const String& columnName)
+ArrayMeasColumn<M>::ArrayMeasColumn(const Table& tab, const std::string& columnName)
     : TableMeasColumn(tab, columnName),
       itsDataCol(nullptr),
       itsRefIntCol(nullptr),
@@ -79,17 +80,17 @@ ArrayMeasColumn<M>::ArrayMeasColumn(const Table& tab, const String& columnName)
   // column. Additionally, the references may be stored as strings or
   // refcodes.
   if (tmDesc.isRefCodeVariable()) {
-    const String& rcName = tmDesc.refColumnName();
+    const std::string& rcName = tmDesc.refColumnName();
     const ColumnDesc& cd = tab.tableDesc().columnDesc(rcName);
     if (cd.isScalar()) {
       if (cd.dataType() == TpString) {
-        itsRefStrCol = new ScalarColumn<String>(tab, rcName);
+        itsRefStrCol = new ScalarColumn<std::string>(tab, rcName);
       } else {
         itsRefIntCol = new ScalarColumn<int>(tab, rcName);
       }
     } else {
       if (cd.dataType() == TpString) {
-        itsArrRefStrCol = new ArrayColumn<String>(tab, rcName);
+        itsArrRefStrCol = new ArrayColumn<std::string>(tab, rcName);
       } else {
         itsArrRefIntCol = new ArrayColumn<int>(tab, rcName);
       }
@@ -101,7 +102,7 @@ ArrayMeasColumn<M>::ArrayMeasColumn(const Table& tab, const String& columnName)
   // Set up the offset component of the MeasRef
   if (tmDesc.hasOffset()) {
     if (tmDesc.isOffsetVariable()) {
-      const String& ocName = tmDesc.offsetColumnName();
+      const std::string& ocName = tmDesc.offsetColumnName();
       if (tmDesc.isOffsetArray()) {
         itsArrOffsetCol = new ArrayMeasColumn<M>(tab, ocName);
       } else {
@@ -164,10 +165,10 @@ void ArrayMeasColumn<M>::reference(const ArrayMeasColumn<M>& that) {
     itsArrRefIntCol = new ArrayColumn<int>(*itsArrRefIntCol);
   }
   if (itsRefStrCol != nullptr) {
-    itsRefStrCol = new ScalarColumn<String>(*itsRefStrCol);
+    itsRefStrCol = new ScalarColumn<std::string>(*itsRefStrCol);
   }
   if (itsArrRefStrCol != nullptr) {
-    itsArrRefStrCol = new ArrayColumn<String>(*itsArrRefStrCol);
+    itsArrRefStrCol = new ArrayColumn<std::string>(*itsArrRefStrCol);
   }
   if (itsOffsetCol != nullptr) {
     itsOffsetCol = new ScalarMeasColumn<M>(*itsOffsetCol);
@@ -178,7 +179,7 @@ void ArrayMeasColumn<M>::reference(const ArrayMeasColumn<M>& that) {
 }
 
 template <class M>
-void ArrayMeasColumn<M>::attach(const Table& tab, const String& columnName) {
+void ArrayMeasColumn<M>::attach(const Table& tab, const std::string& columnName) {
   reference(ArrayMeasColumn<M>(tab, columnName));
 }
 
@@ -224,9 +225,9 @@ void ArrayMeasColumn<M>::get(rownr_t rownr, Array<M>& meas, bool resize) const {
   bool refPerElem = ((itsArrRefIntCol != nullptr) || (itsArrRefStrCol != nullptr));
   bool strRefs = (itsArrRefStrCol != nullptr);
   Array<int> intRefArr;
-  Array<String> strRefArr;
+  Array<std::string> strRefArr;
   const int* r_p = nullptr;
-  const String* sr_p = nullptr;
+  const std::string* sr_p = nullptr;
   bool deleteRef;
   if (refPerElem) {
     if (strRefs) {
@@ -418,9 +419,9 @@ void ArrayMeasColumn<M>::put(rownr_t rownr, const Array<M>& meas) {
   bool refPerElem = ((itsArrRefIntCol != nullptr) || (itsArrRefStrCol != nullptr));
   bool strRefs = (itsArrRefStrCol != nullptr);
   Array<int> intRefArr;
-  Array<String> strRefArr;
+  Array<std::string> strRefArr;
   int* r_p;
-  String* sr_p;
+  std::string* sr_p;
   bool deleteRef;
   if (refPerElem) {
     // References are variable per array element.

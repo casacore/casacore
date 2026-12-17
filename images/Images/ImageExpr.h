@@ -34,6 +34,8 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Quanta/Unit.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -43,7 +45,6 @@ class Slicer;
 class LatticeNavigator;
 template <class T>
 class LatticeIterInterface;
-class String;
 
 // <summary>
 // Hold mathematical expressions involving ImageInterface objects
@@ -115,14 +116,14 @@ class ImageExpr : public ImageInterface<T> {
   // The fileName argument is meant for ImageOpener.
   // The coordinates are taken from the expression, usually the first image.
   // An exception is thrown if the expression has no coordinates.
-  ImageExpr(const LatticeExpr<T>& latticeExpr, const String& expr,
-            const String& fileName = String());
-  ImageExpr(const LatticeExpr<T>& latticeExpr, const String& expr, const String& fileName,
+  ImageExpr(const LatticeExpr<T>& latticeExpr, const std::string& expr,
+            const std::string& fileName = std::string());
+  ImageExpr(const LatticeExpr<T>& latticeExpr, const std::string& expr, const std::string& fileName,
             const JsonKVMap&);
 
   // Same as previous constructor, but the coordinates are taken from the
   // given LELImageCoord object.
-  ImageExpr(const LatticeExpr<T>& latticeExpr, const String& expr, const String& fileName,
+  ImageExpr(const LatticeExpr<T>& latticeExpr, const std::string& expr, const std::string& fileName,
             const LELImageCoord& imCoord);
 
   // Copy constructor (reference semantics)
@@ -139,17 +140,17 @@ class ImageExpr : public ImageInterface<T> {
 
   // Save the image in an AipsIO file with the given name.
   // It can be opened by ImageOpener::openExpr.
-  virtual void save(const String& fileName) const;
+  virtual void save(const std::string& fileName) const;
 
   // Set the file name.
-  void setFileName(const String& name) { fileName_p = name; }
+  void setFileName(const std::string& name) { fileName_p = name; }
 
   // Replace the miscinfo in the ImageExpr, which writes the image.expr file.
   // It can fail if, e.g., the directory to write to is not writable.
   virtual bool setMiscInfo(const RecordInterface& newInfo);
 
   // Get the image type (returns name of derived class).
-  virtual String imageType() const;
+  virtual std::string imageType() const;
 
   // Has the object really a mask?
   virtual bool isMasked() const;
@@ -180,7 +181,7 @@ class ImageExpr : public ImageInterface<T> {
 
   // If the object is persistent, the file name is given.
   // Otherwise it returns the expression string given in the constructor.
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // Check class invariants.
   virtual bool ok() const;
@@ -214,14 +215,14 @@ class ImageExpr : public ImageInterface<T> {
   const LatticeExpr<T>& expression() const { return latticeExpr_p; }
 
  private:
-  void init(const LatticeExpr<T>& latticeExpr, const String& expr, const String& fileName,
+  void init(const LatticeExpr<T>& latticeExpr, const std::string& expr, const std::string& fileName,
             const JsonKVMap&);
 
   // # Data members
   LatticeExpr<T> latticeExpr_p;
   Unit unit_p;
-  String exprString_p;
-  mutable String fileName_p;
+  std::string exprString_p;
+  mutable std::string fileName_p;
 };
 
 }  // namespace casacore

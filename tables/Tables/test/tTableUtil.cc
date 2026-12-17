@@ -33,12 +33,14 @@
 #include <casacore/casa/OS/Directory.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 using namespace casacore;
 
 // This program tests some table utility functions.
 
 // Define the main table name.
-const String mainName("tTableUtil_tmp/maindata");
+const std::string mainName("tTableUtil_tmp/maindata");
 
 // Create a table and various subtables.
 void createTables() {
@@ -66,7 +68,7 @@ void createTables() {
   subtab3.rwKeywordSet().defineTable("SubTab4", subtab4);
   {
     // Create a scratch table.
-    Table stab(TableUtil::createTable(String(), td, Table::New));
+    Table stab(TableUtil::createTable(std::string(), td, Table::New));
     AlwaysAssertExit(stab.nrow() == 0);
   }
 }
@@ -102,7 +104,7 @@ void testColons() {
   {
     // Create a subtable of the subtable. It will have 1 column and 10 rows.
     TableDesc td;
-    td.addColumn(ScalarColumnDesc<String>("col2"));
+    td.addColumn(ScalarColumnDesc<std::string>("col2"));
     Table subtab4(TableUtil::createTable(mainName + "::SubTab2::SubSubTab4", td,
                                          Table::NewNoReplace, Table::Plain, StorageOption(),
                                          Record(), TableLock(), 10));
@@ -161,7 +163,7 @@ void testReplace() {
   // Create a subtable.
   {
     TableDesc td;
-    td.addColumn(ScalarColumnDesc<String>("col2"));
+    td.addColumn(ScalarColumnDesc<std::string>("col2"));
     Table tab(TableUtil::createTable(mainName + "::SubTab2::SubSubTab6", td, Table::NewNoReplace));
     AlwaysAssertExit(tab.nrow() == 0);
     AlwaysAssertExit(tab.tableDesc().ncolumn() == 1);
@@ -170,8 +172,8 @@ void testReplace() {
   // Replace the subtable.
   {
     TableDesc td;
-    td.addColumn(ScalarColumnDesc<String>("col1"));
-    td.addColumn(ScalarColumnDesc<String>("col3"));
+    td.addColumn(ScalarColumnDesc<std::string>("col1"));
+    td.addColumn(ScalarColumnDesc<std::string>("col3"));
     Table tab(TableUtil::createTable(mainName + "::SubTab2::SubSubTab6", td, Table::New));
     AlwaysAssertExit(tab.nrow() == 0);
     AlwaysAssertExit(tab.tableDesc().ncolumn() == 2);
@@ -222,7 +224,7 @@ void testErrors() {
   AlwaysAssertExit(ok);
 }
 
-void testLayoutInfo(const String& tableName) {
+void testLayoutInfo(const std::string& tableName) {
   cout << endl << "Test getLayout and tableInfo ..." << endl;
   // Get the description and #rows of the Table.
   TableDesc layout;

@@ -32,6 +32,8 @@
 #include <casacore/measures/TableMeasures/ScalarMeasColumn.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -129,10 +131,10 @@ class SDFITSHandler {
   void initAll(MeasurementSet &ms, Vector<bool> &handledCols, const Record &row);
 
   // intialize the row related stuff
-  void initRow(Vector<bool> &handledCols, const Vector<String> &colNames, const Record &row);
+  void initRow(Vector<bool> &handledCols, const Vector<std::string> &colNames, const Record &row);
 
   // get the required table desc given the unhandled columns and the row
-  TableDesc requiredTableDesc(Vector<bool> &handledCols, Vector<String> &colNames,
+  TableDesc requiredTableDesc(Vector<bool> &handledCols, Vector<std::string> &colNames,
                               const Record &row);
 };
 

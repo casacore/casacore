@@ -35,8 +35,9 @@
 #include <casacore/tables/Tables/ColumnsIndex.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/BasicMath/Math.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -59,7 +60,7 @@ MSTableIndex::MSTableIndex()
   ;
 }
 
-MSTableIndex::MSTableIndex(const Table &subTable, const Vector<String> &indexCols,
+MSTableIndex::MSTableIndex(const Table &subTable, const Vector<std::string> &indexCols,
                            ColumnsIndex::Compare *compareFunction)
     : timeVals_p(nullptr),
       intervalVals_p(nullptr),
@@ -142,7 +143,7 @@ MSTableIndex &MSTableIndex::operator=(const MSTableIndex &other) {
   return *this;
 }
 
-void MSTableIndex::attach(const Table &subTable, const Vector<String> &indexCols,
+void MSTableIndex::attach(const Table &subTable, const Vector<std::string> &indexCols,
                           ColumnsIndex::Compare *compareFunction) {
   clear();
   tab_p = subTable;

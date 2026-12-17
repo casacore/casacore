@@ -30,9 +30,10 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
-#include <fcntl.h>                 // needed for creat
-#include <unistd.h>                // needed for unlink, etc.
-#include <errno.h>                 // needed for errno
+#include <fcntl.h>   // needed for creat
+#include <unistd.h>  // needed for unlink, etc.
+#include <errno.h>   // needed for errno
+#include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 #include <casacore/casa/stdlib.h>  // needed for system
 
@@ -42,9 +43,9 @@ RegularFile::RegularFile() : File() {}
 
 RegularFile::RegularFile(const Path& path) : File(path) { checkPath(); }
 
-RegularFile::RegularFile(const String& path) : File(path) { checkPath(); }
+RegularFile::RegularFile(const std::string& path) : File(path) { checkPath(); }
 
-RegularFile::RegularFile(const char* path) : File(String(path)) { checkPath(); }
+RegularFile::RegularFile(const char* path) : File(std::string(path)) { checkPath(); }
 
 RegularFile::RegularFile(const File& file) : File(file) { checkPath(); }
 
@@ -120,7 +121,7 @@ void RegularFile::copy(const Path& target, bool overwrite, bool setUserWritePerm
   manualCopy(itsFile.path().expandedName(), targetName.expandedName());
 #else
   // This function uses the system function cp.
-  String call("cp '");
+  std::string call("cp '");
   call += itsFile.path().expandedName() + "' '" + targetName.expandedName() + "'";
   AlwaysAssert(system(call.c_str()) == 0, AipsError);
   if (setUserWritePermission) {
@@ -132,7 +133,7 @@ void RegularFile::copy(const Path& target, bool overwrite, bool setUserWritePerm
 #endif
 }
 
-void RegularFile::manualCopy(const String& source, const String& target) {
+void RegularFile::manualCopy(const std::string& source, const std::string& target) {
   int infd(FiledesIO::open(source.c_str()));
   int outfd(FiledesIO::create(target.c_str()));
   FiledesIO in(infd, source);

@@ -31,10 +31,11 @@
 #include <casacore/casa/Containers/RecordInterface.h>
 #include <casacore/casa/Containers/RecordFieldId.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/IO/ArrayIO.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -439,11 +440,11 @@ const Quantum<Array<DComplex>> &QuantumHolder::asQuantumArrayDComplex() {
   return static_cast<const Quantum<Array<DComplex>> &>(*hold_p);
 }
 
-bool QuantumHolder::fromRecord(String &error, const RecordInterface &in) {
-  String un;
-  if (in.isDefined(String("value")) && in.isDefined(String("unit")) &&
+bool QuantumHolder::fromRecord(std::string &error, const RecordInterface &in) {
+  std::string un;
+  if (in.isDefined("value") && in.isDefined("unit") &&
       in.type(in.idToNumber(RecordFieldId("unit"))) == TpString) {
-    String un;
+    std::string un;
     in.get(RecordFieldId("unit"), un);
     switch (in.type(in.idToNumber(RecordFieldId("value")))) {
       case TpDouble: {
@@ -510,22 +511,22 @@ bool QuantumHolder::fromRecord(String &error, const RecordInterface &in) {
         break;
     }
   }
-  error += String("Illegal Quantum record in QuantumHolder::fromRecord\n");
+  error += "Illegal Quantum record in QuantumHolder::fromRecord\n";
   return false;
 }
 
-bool QuantumHolder::fromString(String &error, const String &in) {
+bool QuantumHolder::fromString(std::string &error, const std::string &in) {
   Quantum<double> res;
   if (!Quantum<double>::read(res, in)) {
-    error += String("in QuantumHolder::fromString with input string \"") + in +
-             String("\": Illegal input units or format\n");
+    error += "in QuantumHolder::fromString with input string \"" + in +
+             "\": Illegal input units or format\n";
     return false;
   }
   hold_p.reset(new Quantum<double>(res));
   return true;
 }
 
-bool QuantumHolder::toRecord(String &error, RecordInterface &out) const {
+bool QuantumHolder::toRecord(std::string &error, RecordInterface &out) const {
   if (hold_p) {
     if (out.isDefined("value")) out.removeField(RecordFieldId("value"));
     if (isQuantumDouble()) {
@@ -576,12 +577,12 @@ bool QuantumHolder::toRecord(String &error, RecordInterface &out) const {
     out.define(RecordFieldId("unit"), hold_p->getFullUnit().getName());
     return true;
   }
-  error += String("No Quantum specified in QuantumHolder::toRecord\n");
+  error += "No Quantum specified in QuantumHolder::toRecord\n";
   return false;
 }
 
 void QuantumHolder::toRecord(RecordInterface &out) const {
-  String error;
+  std::string error;
   if (!toRecord(error, out)) {
     throw AipsError(error);
   }
@@ -686,8 +687,8 @@ void QuantumHolder::toVector() {
 
 void QuantumHolder::toArray() { toVector(); }
 
-const String &QuantumHolder::ident() const {
-  static const String myid = "quant";
+const std::string &QuantumHolder::ident() const {
+  static const std::string myid = "quant";
   return myid;
 }
 

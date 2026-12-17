@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/TVec.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -37,7 +39,6 @@ class Table;
 class TableColumn;
 template <class T>
 class TableVectorHelper;
-class String;
 
 // <summary>
 // Templated readonly table column vectors
@@ -126,7 +127,7 @@ class TableVector {
 
   // Create a read/write table vector from the given table column name.
   // Only scalar columns are supported.
-  TableVector(const Table&, const String& columnName);
+  TableVector(const Table&, const std::string& columnName);
 
   // Create a read/write table vector from the given table column.
   // Only scalar columns are supported.

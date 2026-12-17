@@ -31,6 +31,8 @@
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 NullTable::NullTable() : BaseTable("Null table object", Table::Old, 0) { delete_p = false; }
@@ -65,7 +67,7 @@ unsigned int NullTable::getModifyCounter() const { throw makeError("getModifyCou
 
 bool NullTable::isWritable() const { throw makeError("isWritable"); }
 
-void NullTable::deepCopy(const String&, const Record&, const StorageOption&, int, bool, int,
+void NullTable::deepCopy(const std::string&, const Record&, const StorageOption&, int, bool, int,
                          bool) const {
   throw makeError("deepCopy");
 }
@@ -80,7 +82,7 @@ TableRecord& NullTable::rwKeywordSet() { throw makeError("rwKeywordSet"); }
 
 BaseColumn* NullTable::getColumn(unsigned int) const { throw makeError("getColumn"); }
 
-BaseColumn* NullTable::getColumn(const String&) const { throw makeError("getColumn"); }
+BaseColumn* NullTable::getColumn(const std::string&) const { throw makeError("getColumn"); }
 
 bool NullTable::canAddRow() const { throw makeError("canAddRow"); }
 
@@ -90,13 +92,13 @@ bool NullTable::canRemoveRow() const { throw makeError("canRemoveRow"); }
 
 void NullTable::removeRow(rownr_t) { throw makeError("removeRow"); }
 
-DataManager* NullTable::findDataManager(const String&, bool) const {
+DataManager* NullTable::findDataManager(const std::string&, bool) const {
   throw makeError("findDataManager");
 }
 
 void NullTable::addColumn(const ColumnDesc&, bool) { throw makeError("addColumn"); }
 
-void NullTable::addColumn(const ColumnDesc&, const String&, bool, bool) {
+void NullTable::addColumn(const ColumnDesc&, const std::string&, bool, bool) {
   throw makeError("addColumn");
 }
 
@@ -108,15 +110,19 @@ void NullTable::addColumn(const TableDesc&, const DataManager&, bool) {
   throw makeError("addColumn");
 }
 
-bool NullTable::canRemoveColumn(const Vector<String>&) const { throw makeError("canRemoveColumn"); }
+bool NullTable::canRemoveColumn(const Vector<std::string>&) const {
+  throw makeError("canRemoveColumn");
+}
 
-void NullTable::removeColumn(const Vector<String>&) { throw makeError("removeColumn"); }
+void NullTable::removeColumn(const Vector<std::string>&) { throw makeError("removeColumn"); }
 
-bool NullTable::canRenameColumn(const String&) const { throw makeError("canRenameColumn"); }
+bool NullTable::canRenameColumn(const std::string&) const { throw makeError("canRenameColumn"); }
 
-void NullTable::renameColumn(const String&, const String&) { throw makeError("renameColumn"); }
+void NullTable::renameColumn(const std::string&, const std::string&) {
+  throw makeError("renameColumn");
+}
 
-void NullTable::renameHypercolumn(const String&, const String&) {
+void NullTable::renameHypercolumn(const std::string&, const std::string&) {
   throw makeError("renameHypercolumn");
 }
 
@@ -140,11 +146,11 @@ std::shared_ptr<BaseTable> NullTable::doSort(Block<BaseColumn*>&,
   throw makeError("doSort");
 }
 
-void NullTable::renameSubTables(const String&, const String&) {
+void NullTable::renameSubTables(const std::string&, const std::string&) {
   throw makeError("renameSubTables");
 }
 
-TableError NullTable::makeError(const String& name) const {
+TableError NullTable::makeError(const std::string& name) const {
   return TableError("NullTable::" + name + " - Table object is empty");
 }
 

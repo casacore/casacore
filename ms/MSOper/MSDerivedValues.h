@@ -36,11 +36,12 @@
 #include <casacore/measures/Measures/MCRadialVelocity.h>
 #include <casacore/measures/Measures/MPosition.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
+
+#include <string>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class MSAntennaColumns;
-class String;
 // <summary>
 // MSDerivedValues calculates values derived from a MS
 // </summary>
@@ -132,7 +133,7 @@ class MSDerivedValues {
 
   // Set antenna mounts, should have same number of entries as
   // antPosition in setAntennaPosition
-  MSDerivedValues& setAntennaMount(const Vector<String>& mount);
+  MSDerivedValues& setAntennaMount(const Vector<std::string>& mount);
 
   // Set epoch
   MSDerivedValues& setEpoch(const MEpoch& time);

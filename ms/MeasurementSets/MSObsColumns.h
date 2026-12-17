@@ -35,7 +35,8 @@
 #include <casacore/measures/TableMeasures/ScalarQuantColumn.h>
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -86,15 +87,15 @@ class MSObservationColumns {
   // Access to required columns
   // <group>
   ScalarColumn<bool>& flagRow() { return flagRow_p; }
-  ArrayColumn<String>& log() { return log_p; }
-  ScalarColumn<String>& observer() { return observer_p; }
-  ScalarColumn<String>& project() { return project_p; }
+  ArrayColumn<std::string>& log() { return log_p; }
+  ScalarColumn<std::string>& observer() { return observer_p; }
+  ScalarColumn<std::string>& project() { return project_p; }
   ScalarColumn<double>& releaseDate() { return releaseDate_p; }
   ScalarQuantColumn<double>& releaseDateQuant() { return releaseDateQuant_p; }
   ScalarMeasColumn<MEpoch>& releaseDateMeas() { return releaseDateMeas_p; }
-  ArrayColumn<String>& schedule() { return schedule_p; }
-  ScalarColumn<String>& scheduleType() { return scheduleType_p; }
-  ScalarColumn<String>& telescopeName() { return telescopeName_p; }
+  ArrayColumn<std::string>& schedule() { return schedule_p; }
+  ScalarColumn<std::string>& scheduleType() { return scheduleType_p; }
+  ScalarColumn<std::string>& telescopeName() { return telescopeName_p; }
   ArrayColumn<double>& timeRange() { return timeRange_p; }
   ArrayQuantColumn<double>& timeRangeQuant() { return timeRangeQuant_p; }
   ArrayMeasColumn<MEpoch>& timeRangeMeas() { return timeRangeMeas_p; }
@@ -103,15 +104,15 @@ class MSObservationColumns {
   // Const access to required columns
   // <group>
   const ScalarColumn<bool>& flagRow() const { return flagRow_p; }
-  const ArrayColumn<String>& log() const { return log_p; }
-  const ScalarColumn<String>& observer() const { return observer_p; }
-  const ScalarColumn<String>& project() const { return project_p; }
+  const ArrayColumn<std::string>& log() const { return log_p; }
+  const ScalarColumn<std::string>& observer() const { return observer_p; }
+  const ScalarColumn<std::string>& project() const { return project_p; }
   const ScalarColumn<double>& releaseDate() const { return releaseDate_p; }
   const ScalarQuantColumn<double>& releaseDateQuant() const { return releaseDateQuant_p; }
   const ScalarMeasColumn<MEpoch>& releaseDateMeas() const { return releaseDateMeas_p; }
-  const ArrayColumn<String>& schedule() const { return schedule_p; }
-  const ScalarColumn<String>& scheduleType() const { return scheduleType_p; }
-  const ScalarColumn<String>& telescopeName() const { return telescopeName_p; }
+  const ArrayColumn<std::string>& schedule() const { return schedule_p; }
+  const ScalarColumn<std::string>& scheduleType() const { return scheduleType_p; }
+  const ScalarColumn<std::string>& telescopeName() const { return telescopeName_p; }
   const ArrayColumn<double>& timeRange() const { return timeRange_p; }
   const ArrayQuantColumn<double>& timeRangeQuant() const { return timeRangeQuant_p; }
   const ArrayMeasColumn<MEpoch>& timeRangeMeas() const { return timeRangeMeas_p; }
@@ -147,13 +148,13 @@ class MSObservationColumns {
 
   // # required columns
   ScalarColumn<bool> flagRow_p;
-  ArrayColumn<String> log_p;
-  ScalarColumn<String> observer_p;
-  ScalarColumn<String> project_p;
+  ArrayColumn<std::string> log_p;
+  ScalarColumn<std::string> observer_p;
+  ScalarColumn<std::string> project_p;
   ScalarColumn<double> releaseDate_p;
-  ArrayColumn<String> schedule_p;
-  ScalarColumn<String> scheduleType_p;
-  ScalarColumn<String> telescopeName_p;
+  ArrayColumn<std::string> schedule_p;
+  ScalarColumn<std::string> scheduleType_p;
+  ScalarColumn<std::string> telescopeName_p;
   ArrayColumn<double> timeRange_p;
 
   // # Access to Measure columns

@@ -38,6 +38,8 @@
 
 #include <wcslib/lin.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LinearXform::LinearXform(unsigned int naxis) : isPCDiagonal_p(true) {
@@ -115,7 +117,7 @@ LinearXform::~LinearXform() { linfree(&linprm_p); }
 unsigned int LinearXform::nWorldAxes() const { return linprm_p.naxis; }
 
 bool LinearXform::forward(Vector<double>& pixel, const Vector<double>& world,
-                          String& errorMsg) const {
+                          std::string& errorMsg) const {
   unsigned int naxis = world.nelements();
   pixel.resize(naxis);
   //
@@ -137,7 +139,7 @@ bool LinearXform::forward(Vector<double>& pixel, const Vector<double>& world,
 }
 
 bool LinearXform::reverse(Vector<double>& world, const Vector<double>& pixel,
-                          String& errorMsg) const {
+                          std::string& errorMsg) const {
   unsigned int naxis = pixel.nelements();
   world.resize(naxis);
   //
@@ -288,7 +290,7 @@ bool LinearXform::near(const LinearXform& other, const Vector<int>& excludeAxes,
 
 void LinearXform::set_linprm(void) {
   if (int err = linset(&linprm_p)) {
-    String errmsg = "wcs linset error: ";
+    std::string errmsg = "wcs linset error: ";
     errmsg += linset_errmsg[err];
     throw(AipsError(errmsg));
   }

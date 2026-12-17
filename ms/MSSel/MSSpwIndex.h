@@ -29,9 +29,10 @@
 // # includes
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MeasurementSets/MSColumns.h>
 #include <casacore/casa/Arrays/Matrix.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -97,8 +98,8 @@ class MSSpwIndex {
   virtual ~MSSpwIndex() {};
 
   // Look up FIELD_ID's for a given field name, or set of field names
-  Vector<int> matchName(const String& name);
-  Vector<int> matchName(const Vector<String>& names);
+  Vector<int> matchName(const std::string& name);
+  Vector<int> matchName(const Vector<std::string>& names);
   void matchNameAsIntID(Vector<int>& list);
 
   Vector<int> matchFrequencyRange(const float f0, const float f1, bool approx, const float f3 = 0);
@@ -110,7 +111,7 @@ class MSSpwIndex {
   bool matchFrequencyRange(const double f0, const double f1, Vector<int>& spw, Vector<int>& start,
                            Vector<int>& nchan);
   // Look up FIELD_ID's for a given pattern/regex for source name/code
-  Vector<int> matchRegexOrPattern(const String& pattern, const bool regex = false);
+  Vector<int> matchRegexOrPattern(const std::string& pattern, const bool regex = false);
   // Look up FIELD_ID's for a given source id
   Vector<int> matchId(const Vector<int>& spwIds);
 
@@ -120,7 +121,7 @@ class MSSpwIndex {
   Vector<int> matchLT(const float*);
   Vector<int> matchGT(const float*);
   Vector<int> matchGTAndLT(const float* phyValMin, const float* phyValMax);
-  Vector<float> convertToMKS(const float f0, const float f1, const String& unit);
+  Vector<float> convertToMKS(const float f0, const float f1, const std::string& unit);
   Vector<int> convertToChannelIndex(const Vector<int>& spw, const Vector<float>& freqList,
                                     int& nFSpec);
   Vector<int> convertToSpwIndex(const Vector<float>& freqList, int& nFSpec);

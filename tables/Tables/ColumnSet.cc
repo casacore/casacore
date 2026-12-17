@@ -38,6 +38,7 @@
 #include <casacore/casa/IO/MemoryIO.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <limits>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -69,14 +70,14 @@ ColumnSet::~ColumnSet() {
   }
 }
 
-PlainColumn* ColumnSet::getColumn(const String& columnName) const {
+PlainColumn* ColumnSet::getColumn(const std::string& columnName) const {
   tdescPtr_p->columnDesc(columnName);  // check if column exists
   return COLMAPNAME(columnName);
 }
 
 // # First get the column name and use that as key.
 PlainColumn* ColumnSet::getColumn(unsigned int columnIndex) const {
-  const String& name = tdescPtr_p->columnDesc(columnIndex).name();
+  const std::string& name = tdescPtr_p->columnDesc(columnIndex).name();
   return COLMAPNAME(name);
 }
 
@@ -220,7 +221,7 @@ bool ColumnSet::canRemoveRow() const {
   }
   return true;
 }
-bool ColumnSet::canRemoveColumn(const Vector<String>& columnNames) const {
+bool ColumnSet::canRemoveColumn(const Vector<std::string>& columnNames) const {
   // Cannot be removed if column is unknown.
   for (unsigned int i = 0; i < columnNames.nelements(); i++) {
     if (!tdescPtr_p->isColumn(columnNames(i))) {
@@ -232,7 +233,7 @@ bool ColumnSet::canRemoveColumn(const Vector<String>& columnNames) const {
   }
   return true;
 }
-bool ColumnSet::canRenameColumn(const String& columnName) const {
+bool ColumnSet::canRenameColumn(const std::string& columnName) const {
   // Cannot be renamed if column is unknown.
   if (!tdescPtr_p->isColumn(columnName)) {
     return false;
@@ -263,8 +264,7 @@ void ColumnSet::removeRow(rownr_t rownr) {
   }
   if (rownr >= nrrow_p) {
     throw(TableInvOper("removeRow: rownr " + std::to_string(rownr) + " too high in table " +
-                       std::string(baseTablePtr_p->tableName()) +
-                       " (#rows=" + std::to_string(nrrow_p) + ")"));
+                       baseTablePtr_p->tableName() + " (#rows=" + std::to_string(nrrow_p) + ")"));
   }
   for (unsigned int i = 0; i < blockDataMan_p.nelements(); i++) {
     BLOCKDATAMANVAL(i)->removeRow64(rownr);
@@ -293,7 +293,7 @@ void ColumnSet::addColumn(const ColumnDesc& columnDesc, bool bigEndian, const TS
   delete dmptr;
 }
 
-void ColumnSet::addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
+void ColumnSet::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
                           bool bigEndian, const TSMOption& tsmOption, Table& tab) {
   // Give an error when no data manager name/type given.
   if (dataManager.empty()) {
@@ -338,7 +338,7 @@ void ColumnSet::doAddColumn(const ColumnDesc& columnDesc, DataManager* dataManPt
   // # When the column already exists, TableDesc::addColumn throws
   // # an exception.
   // # The creation and binding of a column will always succeed.
-  const String& name = columnDesc.name();
+  const std::string& name = columnDesc.name();
   ColumnDesc& cd = tdescPtr_p->addColumn(columnDesc);
   PlainColumn* col = cd.makeColumn(this);
   colMap_p.insert(std::make_pair(name, col));
@@ -348,7 +348,7 @@ void ColumnSet::doAddColumn(const ColumnDesc& columnDesc, DataManager* dataManPt
   // # Take care of this by catching an exception and deleting the stuff.
   // # Rethrow the exception by getting the message and throwing it.
   bool error = false;
-  String msg;
+  std::string msg;
   DataManagerColumn* dmcol = nullptr;
   unsigned int nrcol = dataManPtr->ncolumn();
   try {
@@ -406,7 +406,7 @@ void ColumnSet::addColumn(const TableDesc& tableDesc, const DataManager& dataMan
   // Bind the column to the data manager and create a column in there.
   // An exception may be thrown in this loop, so things have to be cleaned.
   bool error = false;
-  String msg;
+  std::string msg;
   try {
     for (unsigned int i = 0; i < tableDesc.ncolumn(); i++) {
       const ColumnDesc& cd = tdescPtr_p->columnDesc(tableDesc[i].name());
@@ -421,7 +421,7 @@ void ColumnSet::addColumn(const TableDesc& tableDesc, const DataManager& dataMan
     error = true;
     msg = x.what();
     for (unsigned int i = 0; i < tableDesc.ncolumn(); i++) {
-      const String& name = tableDesc[i].name();
+      const std::string& name = tableDesc[i].name();
       if (colMap_p.find(name) != colMap_p.end()) {
         delete COLMAPNAME(name);
         colMap_p.erase(name);
@@ -437,7 +437,7 @@ void ColumnSet::addColumn(const TableDesc& tableDesc, const DataManager& dataMan
   autoReleaseLock();
 }
 
-void ColumnSet::removeColumn(const Vector<String>& columnNames) {
+void ColumnSet::removeColumn(const Vector<std::string>& columnNames) {
   // Check if the columns can be removed.
   // Also find out about the data managers.
   std::map<void*, int> dmCounts = checkRemoveColumn(columnNames);
@@ -475,7 +475,7 @@ void ColumnSet::removeColumn(const Vector<String>& columnNames) {
   }
   // Remove all columns from description, data managers, and maps.
   for (unsigned int i = 0; i < columnNames.nelements(); i++) {
-    const String& name = columnNames(i);
+    const std::string& name = columnNames(i);
     tdescPtr_p->removeColumn(name);
     PlainColumn* colPtr = COLMAPNAME(name);
     DataManager* dmPtr = colPtr->dataManager();
@@ -489,7 +489,7 @@ void ColumnSet::removeColumn(const Vector<String>& columnNames) {
   autoReleaseLock();
 }
 
-std::map<void*, int> ColumnSet::checkRemoveColumn(const Vector<String>& columnNames) {
+std::map<void*, int> ColumnSet::checkRemoveColumn(const Vector<std::string>& columnNames) {
   // Check if the column names are valid.
   baseTablePtr_p->checkRemoveColumn(columnNames, true);
   // Count how many columns in each data manager are to be deleted.
@@ -525,7 +525,7 @@ std::map<void*, int> ColumnSet::checkRemoveColumn(const Vector<String>& columnNa
   return dmCounts;
 }
 
-void ColumnSet::renameColumn(const String& newName, const String& oldName) {
+void ColumnSet::renameColumn(const std::string& newName, const std::string& oldName) {
   if (!tdescPtr_p->isColumn(oldName)) {
     throw(TableInvOper("Table::renameColumn; column " + oldName + " does not exist in table " +
                        baseTablePtr_p->tableName()));
@@ -542,7 +542,7 @@ void ColumnSet::renameColumn(const String& newName, const String& oldName) {
   autoReleaseLock();
 }
 
-DataManager* ColumnSet::findDataManager(const String& name, bool byColumn) const {
+DataManager* ColumnSet::findDataManager(const std::string& name, bool byColumn) const {
   if (byColumn) {
     return COLMAPNAME(name)->dataManager();
   }
@@ -556,16 +556,16 @@ DataManager* ColumnSet::findDataManager(const String& name, bool byColumn) const
       TableInvOper("Data manager " + name + " is unknown in table " + baseTablePtr_p->tableName()));
 }
 
-void ColumnSet::checkDataManagerNames(const String& tableName) const {
+void ColumnSet::checkDataManagerNames(const std::string& tableName) const {
   // Loop through all data managers.
   // A name can appear only once (except a blank name).
-  String name;
+  std::string name;
   for (unsigned int i = 0; i < blockDataMan_p.nelements(); i++) {
     checkDataManagerName(BLOCKDATAMANVAL(i)->dataManagerName(), i + 1, tableName);
   }
 }
-bool ColumnSet::checkDataManagerName(const String& name, unsigned int from, const String& tableName,
-                                     bool doTthrow) const {
+bool ColumnSet::checkDataManagerName(const std::string& name, unsigned int from,
+                                     const std::string& tableName, bool doTthrow) const {
   // Loop through all data managers.
   // A name can appear only once (except a blank name).
   if (!name.empty()) {
@@ -582,10 +582,10 @@ bool ColumnSet::checkDataManagerName(const String& name, unsigned int from, cons
   return true;
 }
 
-String ColumnSet::uniqueDataManagerName(const std::string& name) const {
-  String dmName = name;
+std::string ColumnSet::uniqueDataManagerName(const std::string& name) const {
+  std::string dmName = name;
   int nr = 0;
-  while (!checkDataManagerName(dmName, 0, String(), false)) {
+  while (!checkDataManagerName(dmName, 0, std::string(), false)) {
     nr++;
     dmName = name + '_' + std::to_string(nr);
   }
@@ -623,7 +623,7 @@ Record ColumnSet::dataManagerInfo(bool virtualOnly) const {
       // Loop through all columns with this data manager and add
       // its name to the vector.
       unsigned int ncol = colMap_p.size();
-      Vector<String> columns(ncol);
+      Vector<std::string> columns(ncol);
       unsigned int nc = 0;
       for (auto& x : colMap_p) {
         if (COLMAPCAST(x.second)->dataManager() == dmPtr) {
@@ -662,7 +662,7 @@ void ColumnSet::reopenRW() {
   }
 }
 
-void ColumnSet::renameTables(const String& newName, const String& oldName) {
+void ColumnSet::renameTables(const std::string& newName, const std::string& oldName) {
   for (unsigned int i = 0; i < colMap_p.size(); i++) {
     getColumn(i)->rwKeywordSet().renameTables(newName, oldName);
   }
@@ -746,7 +746,7 @@ rownr_t ColumnSet::getFile(AipsIO& ios, Table& tab, rownr_t nrrow, bool bigEndia
   // # Otherwise it is nrrow_p.
   int version;
   unsigned int i, nr, seqnr, nrman;
-  String str;
+  std::string str;
   ios >> version;
   if (version < 0) {
     version = -version;
@@ -856,7 +856,7 @@ bool ColumnSet::userLock(FileLocker::LockType type, bool wait) {
 
 void ColumnSet::doLock(FileLocker::LockType type, bool wait) {
   if (lockPtr_p->option() != TableLock::AutoLocking) {
-    String str = "PermanentLocking";
+    std::string str = "PermanentLocking";
     if (lockPtr_p->option() == TableLock::UserLocking) {
       str = "UserLocking";
     }

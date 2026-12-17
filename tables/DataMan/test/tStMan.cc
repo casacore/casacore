@@ -45,6 +45,8 @@
 #include <casacore/casa/stdio.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the various storage managers.
 // </summary>
@@ -53,16 +55,16 @@
 void newtab(unsigned int nrrow, const DataManager& stman) {
   // Build the table description.
   TableDesc td("", "1", TableDesc::Scratch);
-  td.addColumn(ScalarColumnDesc<String>("str1"));
-  ScalarColumnDesc<String> dstr2("str2");
+  td.addColumn(ScalarColumnDesc<std::string>("str1"));
+  ScalarColumnDesc<std::string> dstr2("str2");
   dstr2.setMaxLength(20);
   td.addColumn(dstr2);
-  td.addColumn(ArrayColumnDesc<String>("stra1", IPosition(2, 2, 3), ColumnDesc::Direct));
-  ArrayColumnDesc<String> dstra2("stra2", IPosition(2, 2, 3), ColumnDesc::Direct);
+  td.addColumn(ArrayColumnDesc<std::string>("stra1", IPosition(2, 2, 3), ColumnDesc::Direct));
+  ArrayColumnDesc<std::string> dstra2("stra2", IPosition(2, 2, 3), ColumnDesc::Direct);
   dstra2.setMaxLength(20);
   td.addColumn(dstra2);
-  td.addColumn(ArrayColumnDesc<String>("stra3", -1, ColumnDesc::FixedShape));
-  ArrayColumnDesc<String> dstra4("stra4");
+  td.addColumn(ArrayColumnDesc<std::string>("stra3", -1, ColumnDesc::FixedShape));
+  ArrayColumnDesc<std::string> dstra4("stra4");
   dstra4.setMaxLength(20);
   td.addColumn(dstra4);
 
@@ -91,15 +93,15 @@ void newtab(unsigned int nrrow, const DataManager& stman) {
   newtab.setShapeColumn("dca2", IPosition(2, 2, 3));
   Table tab(newtab, nrrow);
 
-  Array<String> emptyArray(IPosition(2, 2, 3));
+  Array<std::string> emptyArray(IPosition(2, 2, 3));
   Array<bool> boolArray(IPosition(2, 2, 3), false);
 
-  ScalarColumn<String> str1(tab, "str1");
-  ScalarColumn<String> str2(tab, "str2");
-  ArrayColumn<String> stra1(tab, "stra1");
-  ArrayColumn<String> stra2(tab, "stra2");
-  ArrayColumn<String> stra3(tab, "stra3");
-  ArrayColumn<String> stra4(tab, "stra4");
+  ScalarColumn<std::string> str1(tab, "str1");
+  ScalarColumn<std::string> str2(tab, "str2");
+  ArrayColumn<std::string> stra1(tab, "stra1");
+  ArrayColumn<std::string> stra2(tab, "stra2");
+  ArrayColumn<std::string> stra3(tab, "stra3");
+  ArrayColumn<std::string> stra4(tab, "stra4");
   ScalarColumn<bool> b1(tab, "b1");
   ArrayColumn<bool> ba1(tab, "ba1");
   ArrayColumn<bool> ba2(tab, "ba2");
@@ -170,14 +172,14 @@ void newtab(unsigned int nrrow, const DataManager& stman) {
 void checktab1() {
   Table tab("tStMan_tmp.data");
 
-  Array<String> emptyArray(IPosition(2, 2, 3));
+  Array<std::string> emptyArray(IPosition(2, 2, 3));
 
-  ScalarColumn<String> str1(tab, "str1");
-  ScalarColumn<String> str2(tab, "str2");
-  ArrayColumn<String> stra1(tab, "stra1");
-  ArrayColumn<String> stra2(tab, "stra2");
-  ArrayColumn<String> stra3(tab, "stra3");
-  ArrayColumn<String> stra4(tab, "stra4");
+  ScalarColumn<std::string> str1(tab, "str1");
+  ScalarColumn<std::string> str2(tab, "str2");
+  ArrayColumn<std::string> stra1(tab, "stra1");
+  ArrayColumn<std::string> stra2(tab, "stra2");
+  ArrayColumn<std::string> stra3(tab, "stra3");
+  ArrayColumn<std::string> stra4(tab, "stra4");
   ScalarColumn<bool> b1(tab, "b1");
   ArrayColumn<bool> ba1(tab, "ba1");
   ArrayColumn<bool> ba2(tab, "ba2");
@@ -241,11 +243,11 @@ void checktab1() {
   }
 }
 
-void checktab(const String& prefix) {
+void checktab(const std::string& prefix) {
   Table tab("tStMan_tmp.data");
 
-  Array<String> emptyArray(IPosition(2, 2, 3));
-  Array<String> filledArray(IPosition(2, 2, 3));
+  Array<std::string> emptyArray(IPosition(2, 2, 3));
+  Array<std::string> filledArray(IPosition(2, 2, 3));
   filledArray(IPosition(2, 0, 0)) = prefix + "str_00_";
   filledArray(IPosition(2, 0, 1)) = "str_01_";
   filledArray(IPosition(2, 0, 2)) = "str_02_";
@@ -260,12 +262,12 @@ void checktab(const String& prefix) {
   Array<DComplex> arrdc = RealToComplex(arrd);
   Array<bool> arrb = (fmod(arrf, float(4)) == float(0));
 
-  ScalarColumn<String> str1(tab, "str1");
-  ScalarColumn<String> str2(tab, "str2");
-  ArrayColumn<String> stra1(tab, "stra1");
-  ArrayColumn<String> stra2(tab, "stra2");
-  ArrayColumn<String> stra3(tab, "stra3");
-  ArrayColumn<String> stra4(tab, "stra4");
+  ScalarColumn<std::string> str1(tab, "str1");
+  ScalarColumn<std::string> str2(tab, "str2");
+  ArrayColumn<std::string> stra1(tab, "stra1");
+  ArrayColumn<std::string> stra2(tab, "stra2");
+  ArrayColumn<std::string> stra3(tab, "stra3");
+  ArrayColumn<std::string> stra4(tab, "stra4");
   ScalarColumn<bool> b1(tab, "b1");
   ArrayColumn<bool> ba1(tab, "ba1");
   ArrayColumn<bool> ba2(tab, "ba2");
@@ -282,8 +284,8 @@ void checktab(const String& prefix) {
   unsigned int nrrow = tab.nrow();
   char buf[8];
   {
-    String s1(prefix + "str1_");
-    String s2(prefix + "str2_");
+    std::string s1(prefix + "str1_");
+    std::string s2(prefix + "str2_");
     for (unsigned int i = 0; i < nrrow; i++) {
       snprintf(buf, sizeof(buf), "%d", i);
       s1 += buf;
@@ -293,23 +295,23 @@ void checktab(const String& prefix) {
       }
       AlwaysAssertExit(str1(i) == s1);
       AlwaysAssertExit(str2(i) == s2);
-      AlwaysAssertExit(allEQ(stra1(i), String("a1_") + filledArray + String(buf)));
-      AlwaysAssertExit(allEQ(
-          stra1.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
-          (String("a1_") + filledArray + String(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
-      AlwaysAssertExit(allEQ(stra2(i), String("a2_") + filledArray + String(buf)));
-      AlwaysAssertExit(allEQ(
-          stra2.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
-          (String("a2_") + filledArray + String(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
-      AlwaysAssertExit(allEQ(stra3(i), String("a3_") + filledArray + String(buf)));
-      AlwaysAssertExit(allEQ(
-          stra3.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
-          (String("a3_") + filledArray + String(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(stra1(i), std::string("a1_") + filledArray + std::string(buf)));
+      AlwaysAssertExit(allEQ(stra1.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
+                             (std::string("a1_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(stra2(i), std::string("a2_") + filledArray + std::string(buf)));
+      AlwaysAssertExit(allEQ(stra2.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
+                             (std::string("a2_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(stra3(i), std::string("a3_") + filledArray + std::string(buf)));
+      AlwaysAssertExit(allEQ(stra3.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
+                             (std::string("a3_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
       if (i % 2 == 0) {
-        AlwaysAssertExit(allEQ(stra4(i), String("a4_") + filledArray + String(buf)));
-        AlwaysAssertExit(allEQ(
-            stra4.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
-            (String("a4_") + filledArray + String(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
+        AlwaysAssertExit(allEQ(stra4(i), std::string("a4_") + filledArray + std::string(buf)));
+        AlwaysAssertExit(allEQ(stra4.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
+                               (std::string("a4_") + filledArray + std::string(buf))(
+                                   IPosition(2, 1, 0), IPosition(2, 1, 1))));
       } else {
         AlwaysAssertExit(allEQ(stra4(i), emptyArray));
         AlwaysAssertExit(allEQ(stra4.getSlice(i, Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2))),
@@ -355,17 +357,17 @@ void checktab(const String& prefix) {
     }
   }
   {
-    String s1(prefix + "str1_");
-    String s2(prefix + "str2_");
+    std::string s1(prefix + "str1_");
+    std::string s2(prefix + "str2_");
     indgen(arrf);
     arrdc = RealToComplex(arrd);
     arrb = (fmod(arrf, float(4)) == float(0));
-    Vector<String> vec1 = str1.getColumn();
-    Vector<String> vec2 = str2.getColumn();
-    Array<String> arr1 = stra1.getColumn().reform(IPosition(2, 2, 3 * nrrow));
-    Array<String> arr2 = stra2.getColumn().reform(IPosition(2, 2, 3 * nrrow));
-    Array<String> arr3 = stra3.getColumn().reform(IPosition(2, 2, 3 * nrrow));
-    Array<String> arr4 = stra4.getColumn().reform(IPosition(2, 2, 3 * nrrow));
+    Vector<std::string> vec1 = str1.getColumn();
+    Vector<std::string> vec2 = str2.getColumn();
+    Array<std::string> arr1 = stra1.getColumn().reform(IPosition(2, 2, 3 * nrrow));
+    Array<std::string> arr2 = stra2.getColumn().reform(IPosition(2, 2, 3 * nrrow));
+    Array<std::string> arr3 = stra3.getColumn().reform(IPosition(2, 2, 3 * nrrow));
+    Array<std::string> arr4 = stra4.getColumn().reform(IPosition(2, 2, 3 * nrrow));
     Vector<bool> bvec1 = b1.getColumn();
     Array<bool> barr1 = ba1.getColumn().reform(IPosition(2, 2, 3 * nrrow));
     Array<bool> barr2 = ba2.getColumn().reform(IPosition(2, 2, 3 * nrrow));
@@ -388,14 +390,14 @@ void checktab(const String& prefix) {
       AlwaysAssertExit(vec1(i) == s1);
       AlwaysAssertExit(vec2(i) == s2);
       AlwaysAssertExit(allEQ(arr1(IPosition(2, 0, 3 * i), IPosition(2, 1, 3 * i + 2)),
-                             String("a1_") + filledArray + String(buf)));
+                             std::string("a1_") + filledArray + std::string(buf)));
       AlwaysAssertExit(allEQ(arr2(IPosition(2, 0, 3 * i), IPosition(2, 1, 3 * i + 2)),
-                             String("a2_") + filledArray + String(buf)));
+                             std::string("a2_") + filledArray + std::string(buf)));
       AlwaysAssertExit(allEQ(arr3(IPosition(2, 0, 3 * i), IPosition(2, 1, 3 * i + 2)),
-                             String("a3_") + filledArray + String(buf)));
+                             std::string("a3_") + filledArray + std::string(buf)));
       if (i % 2 == 0) {
         AlwaysAssertExit(allEQ(arr4(IPosition(2, 0, 3 * i), IPosition(2, 1, 3 * i + 2)),
-                               String("a4_") + filledArray + String(buf)));
+                               std::string("a4_") + filledArray + std::string(buf)));
       } else {
         AlwaysAssertExit(
             allEQ(arr4(IPosition(2, 0, 3 * i), IPosition(2, 1, 3 * i + 2)), emptyArray));
@@ -426,19 +428,19 @@ void checktab(const String& prefix) {
     }
   }
   {
-    String s1(prefix + "str1_");
-    String s2(prefix + "str2_");
+    std::string s1(prefix + "str1_");
+    std::string s2(prefix + "str2_");
     indgen(arrf);
     arrdc = RealToComplex(arrd);
     arrb = (fmod(arrf, float(4)) == float(0));
-    Array<String> arr1 = stra1.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
-                             .reform(IPosition(2, 1, 2 * nrrow));
-    Array<String> arr2 = stra2.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
-                             .reform(IPosition(2, 1, 2 * nrrow));
-    Array<String> arr3 = stra3.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
-                             .reform(IPosition(2, 1, 2 * nrrow));
-    Array<String> arr4 = stra4.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
-                             .reform(IPosition(2, 1, 2 * nrrow));
+    Array<std::string> arr1 = stra1.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
+                                  .reform(IPosition(2, 1, 2 * nrrow));
+    Array<std::string> arr2 = stra2.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
+                                  .reform(IPosition(2, 1, 2 * nrrow));
+    Array<std::string> arr3 = stra3.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
+                                  .reform(IPosition(2, 1, 2 * nrrow));
+    Array<std::string> arr4 = stra4.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
+                                  .reform(IPosition(2, 1, 2 * nrrow));
     Array<bool> barr1 = ba1.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
                             .reform(IPosition(2, 1, 2 * nrrow));
     Array<bool> barr2 = ba2.getColumn(Slicer(IPosition(2, 1, 0), IPosition(2, 1, 2)))
@@ -464,19 +466,19 @@ void checktab(const String& prefix) {
       if (s2.length() > 20) {
         s2 = prefix + "str2_";
       }
-      AlwaysAssertExit(allEQ(
-          arr1(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
-          (String("a1_") + filledArray + String(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
-      AlwaysAssertExit(allEQ(
-          arr2(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
-          (String("a2_") + filledArray + String(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
-      AlwaysAssertExit(allEQ(
-          arr3(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
-          (String("a3_") + filledArray + String(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(arr1(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
+                             (std::string("a1_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(arr2(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
+                             (std::string("a2_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
+      AlwaysAssertExit(allEQ(arr3(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
+                             (std::string("a3_") + filledArray + std::string(buf))(
+                                 IPosition(2, 1, 0), IPosition(2, 1, 1))));
       if (i % 2 == 0) {
-        AlwaysAssertExit(allEQ(
-            arr4(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
-            (String("a4_") + filledArray + String(buf))(IPosition(2, 1, 0), IPosition(2, 1, 1))));
+        AlwaysAssertExit(allEQ(arr4(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
+                               (std::string("a4_") + filledArray + std::string(buf))(
+                                   IPosition(2, 1, 0), IPosition(2, 1, 1))));
       } else {
         AlwaysAssertExit(allEQ(arr4(IPosition(2, 0, 2 * i), IPosition(2, 0, 2 * i + 1)),
                                emptyArray(IPosition(2, 1, 0), IPosition(2, 1, 1))));
@@ -510,10 +512,10 @@ void checktab(const String& prefix) {
   }
 }
 
-void extab(const String& prefix) {
+void extab(const std::string& prefix) {
   Table tab("tStMan_tmp.data", Table::Update);
 
-  Array<String> filledArray(IPosition(2, 2, 3));
+  Array<std::string> filledArray(IPosition(2, 2, 3));
   filledArray(IPosition(2, 0, 0)) = prefix + "str_00_";
   filledArray(IPosition(2, 0, 1)) = "str_01_";
   filledArray(IPosition(2, 0, 2)) = "str_02_";
@@ -528,12 +530,12 @@ void extab(const String& prefix) {
   Array<DComplex> arrdc = RealToComplex(arrd);
   Array<bool> arrb = (fmod(arrf, float(4)) == float(0));
 
-  ScalarColumn<String> str1(tab, "str1");
-  ScalarColumn<String> str2(tab, "str2");
-  ArrayColumn<String> stra1(tab, "stra1");
-  ArrayColumn<String> stra2(tab, "stra2");
-  ArrayColumn<String> stra3(tab, "stra3");
-  ArrayColumn<String> stra4(tab, "stra4");
+  ScalarColumn<std::string> str1(tab, "str1");
+  ScalarColumn<std::string> str2(tab, "str2");
+  ArrayColumn<std::string> stra1(tab, "stra1");
+  ArrayColumn<std::string> stra2(tab, "stra2");
+  ArrayColumn<std::string> stra3(tab, "stra3");
+  ArrayColumn<std::string> stra4(tab, "stra4");
   ScalarColumn<bool> b1(tab, "b1");
   ArrayColumn<bool> ba1(tab, "ba1");
   ArrayColumn<bool> ba2(tab, "ba2");
@@ -548,8 +550,8 @@ void extab(const String& prefix) {
   ArrayColumn<DComplex> dca3(tab, "dca3");
 
   char buf[8];
-  String s1(prefix + "str1_");
-  String s2(prefix + "str2_");
+  std::string s1(prefix + "str1_");
+  std::string s2(prefix + "str2_");
   unsigned int nrrow = tab.nrow();
   for (unsigned int i = 0; i < nrrow; i++) {
     snprintf(buf, sizeof(buf), "%d", i);
@@ -560,11 +562,11 @@ void extab(const String& prefix) {
     }
     str1.put(i, s1);
     str2.put(i, s2);
-    stra1.put(i, String("a1_") + filledArray + String(buf));
-    stra2.put(i, String("a2_") + filledArray + String(buf));
-    stra3.put(i, String("a3_") + filledArray + String(buf));
+    stra1.put(i, std::string("a1_") + filledArray + std::string(buf));
+    stra2.put(i, std::string("a2_") + filledArray + std::string(buf));
+    stra3.put(i, std::string("a3_") + filledArray + std::string(buf));
     if (i % 2 == 0) {
-      stra4.put(i, String("a4_") + filledArray + String(buf));
+      stra4.put(i, std::string("a4_") + filledArray + std::string(buf));
     } else {
       stra4.setShape(i, filledArray.shape());
     }

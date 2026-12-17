@@ -33,6 +33,8 @@
 #include <casacore/casa/OS/File.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # This is the implementation of the class TableDesc.
@@ -41,33 +43,34 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // # the table description file.
 
 // # Define the prefix to use for keywords representing hypercolumns.
-static const String theHyperPrefix("Hypercolumn_");
+static const std::string theHyperPrefix("Hypercolumn_");
 
 TableDesc::TableDesc() : option_p(Scratch) {
   init(TabPath());  // use default search path
 }
 
-TableDesc::TableDesc(const String& nam, TDOption opt) : name_p(nam), option_p(opt) {
+TableDesc::TableDesc(const std::string& nam, TDOption opt) : name_p(nam), option_p(opt) {
   init(TabPath());  // use default search path
 }
 
-TableDesc::TableDesc(const String& nam, const String& version, TDOption opt)
+TableDesc::TableDesc(const std::string& nam, const std::string& version, TDOption opt)
     : name_p(nam), vers_p(version), option_p(opt) {
   init(TabPath());  // use default search path
 }
 
-TableDesc::TableDesc(const String& nam, const String& version, const TabPath& tdpath, TDOption opt)
+TableDesc::TableDesc(const std::string& nam, const std::string& version, const TabPath& tdpath,
+                     TDOption opt)
     : name_p(nam), vers_p(version), option_p(opt) {
   init(tdpath);  // use given search path
 }
 
-TableDesc::TableDesc(const TableDesc& td, const String& nam, const String& version, TDOption opt,
-                     bool copyColumns)
+TableDesc::TableDesc(const TableDesc& td, const std::string& nam, const std::string& version,
+                     TDOption opt, bool copyColumns)
     : name_p(nam), vers_p(version), option_p(opt) {
   copy(td, TabPath(), copyColumns);  // use default search path
 }
 
-TableDesc::TableDesc(const TableDesc& td, const String& nam, const String& version,
+TableDesc::TableDesc(const TableDesc& td, const std::string& nam, const std::string& version,
                      const TabPath& tdpath, TDOption opt, bool copyColumns)
     : name_p(nam), vers_p(version), option_p(opt) {
   copy(td, tdpath, copyColumns);  // use given search path
@@ -190,14 +193,14 @@ void TableDesc::copy(const TableDesc& td, const TabPath& tdpath, bool copyColumn
 }
 
 // Test if a description exists.
-bool TableDesc::isReadable(const String& tableDescName) {
+bool TableDesc::isReadable(const std::string& tableDescName) {
   File file(tableDescName + ".tabdsc");
   return file.isReadable();
 }
 
 // Get a vector with all column names.
-Vector<String> TableDesc::columnNames() const {
-  Vector<String> names(ncolumn());
+Vector<std::string> TableDesc::columnNames() const {
+  Vector<std::string> names(ncolumn());
   for (unsigned int i = 0; i < names.nelements(); i++) {
     names(i) = columnDesc(i).name();
   }
@@ -269,36 +272,36 @@ void TableDesc::getFile(AipsIO& ios, const TableAttr& parentAttr) {
 }
 
 // # Rename a column.
-void TableDesc::renameColumn(const String& newname, const String& oldname) {
+void TableDesc::renameColumn(const std::string& newname, const std::string& oldname) {
   // First rename the column itself.
   col_p.rename(newname, oldname);
   // Now adjust the hypercolumn descriptions.
-  std::map<String, String> old2new;
+  std::map<std::string, std::string> old2new;
   // First fill the map with all columns and replace it for the new name.
   for (unsigned int i = 0; i < ncolumn(); i++) {
-    const String nm = columnDesc(i).name();
+    const std::string nm = columnDesc(i).name();
     old2new.insert(std::make_pair(nm, nm));
   }
   old2new[oldname] = newname;
   adjustHypercolumns(old2new);
 }
 
-void TableDesc::defineHypercolumn(const String& hypercolumnName, unsigned int ndim,
-                                  const Vector<String>& dataColumnNames) {
-  Vector<String> columnNames;
+void TableDesc::defineHypercolumn(const std::string& hypercolumnName, unsigned int ndim,
+                                  const Vector<std::string>& dataColumnNames) {
+  Vector<std::string> columnNames;
   defineHypercolumn(hypercolumnName, ndim, dataColumnNames, columnNames, columnNames);
 }
-void TableDesc::defineHypercolumn(const String& hypercolumnName, unsigned int ndim,
-                                  const Vector<String>& dataColumnNames,
-                                  const Vector<String>& coordColumnNames) {
-  Vector<String> columnNames;
+void TableDesc::defineHypercolumn(const std::string& hypercolumnName, unsigned int ndim,
+                                  const Vector<std::string>& dataColumnNames,
+                                  const Vector<std::string>& coordColumnNames) {
+  Vector<std::string> columnNames;
   defineHypercolumn(hypercolumnName, ndim, dataColumnNames, coordColumnNames, columnNames);
 }
 
-void TableDesc::defineHypercolumn(const String& hypercolumnName, unsigned int ndim,
-                                  const Vector<String>& dataColumnNames,
-                                  const Vector<String>& coordColumnNames,
-                                  const Vector<String>& idColumnNames) {
+void TableDesc::defineHypercolumn(const std::string& hypercolumnName, unsigned int ndim,
+                                  const Vector<std::string>& dataColumnNames,
+                                  const Vector<std::string>& coordColumnNames,
+                                  const Vector<std::string>& idColumnNames) {
   // Check if data and coordinate columns have been given.
   if (dataColumnNames.nelements() < 1) {
     throwHypercolumn(hypercolumnName, "dataColumnNames is empty");
@@ -415,7 +418,7 @@ void TableDesc::defineHypercolumn(const String& hypercolumnName, unsigned int nd
   // Copying them into one vector makes life easier.
   unsigned int nr =
       dataColumnNames.nelements() + coordColumnNames.nelements() + idColumnNames.nelements();
-  Vector<String> names(nr);
+  Vector<std::string> names(nr);
   names(Slice(0, dataColumnNames.nelements())) = dataColumnNames;
   nr = dataColumnNames.nelements();
   names(Slice(nr, coordColumnNames.nelements())) = coordColumnNames;
@@ -433,7 +436,7 @@ void TableDesc::defineHypercolumn(const String& hypercolumnName, unsigned int nd
   }
   // Put all the stuff into a keyword set.
   // This will be attached to a table keyword with name Hypercolumn_"name".
-  String keyName = theHyperPrefix + hypercolumnName;
+  std::string keyName = theHyperPrefix + hypercolumnName;
   TableRecord set;
   set.define("ndim", ndim);
   set.define("data", dataColumnNames);
@@ -443,7 +446,7 @@ void TableDesc::defineHypercolumn(const String& hypercolumnName, unsigned int nd
   // Set the default data manager to TiledShapeStMan or TiledColumnStMan.
   // (use TiledColumnStMan if all data columns have FixedShape).
   // Set default data manager group to hypercolumn name.
-  String dmName = (fixedShape ? "TiledColumnStMan" : "TiledShapeStMan");
+  std::string dmName = (fixedShape ? "TiledColumnStMan" : "TiledShapeStMan");
   for (i = 0; i < names.nelements(); i++) {
     if (!names(i).empty()) {
       ColumnDesc& desc = rwColumnDesc(names(i));
@@ -453,34 +456,34 @@ void TableDesc::defineHypercolumn(const String& hypercolumnName, unsigned int nd
   }
 }
 
-void TableDesc::throwHypercolumn(const String& name, const String& message) {
+void TableDesc::throwHypercolumn(const std::string& name, const std::string& message) {
   throw(TableInvHyperDesc(name, message));
 }
 
-bool TableDesc::isHypercolumn(const String& name) const {
+bool TableDesc::isHypercolumn(const std::string& name) const {
   return privKey_p->isDefined(theHyperPrefix + name);
 }
 
-Vector<String> TableDesc::hypercolumnNames() const {
+Vector<std::string> TableDesc::hypercolumnNames() const {
   unsigned int i;
   unsigned int nhyp = 0;
   unsigned int nkey = privKey_p->nfields();
   for (i = 0; i < nkey; i++) {
     if (privKey_p->type(i) == TpRecord) {
-      const String& key = privKey_p->description().name(i);
+      const std::string& key = privKey_p->description().name(i);
       if (key.starts_with(theHyperPrefix)) {
         nhyp++;
       }
     }
   }
-  Vector<String> result(nhyp);
+  Vector<std::string> result(nhyp);
   if (nhyp > 0) {
     nhyp = 0;
     for (i = 0; i < nkey; i++) {
       if (privKey_p->type(i) == TpRecord) {
-        const String& key = privKey_p->description().name(i);
+        const std::string& key = privKey_p->description().name(i);
         if (key.starts_with(theHyperPrefix)) {
-          result(nhyp) = String(key).substr(theHyperPrefix.length());
+          result(nhyp) = std::string(key).substr(theHyperPrefix.length());
           nhyp++;
         }
       }
@@ -489,9 +492,10 @@ Vector<String> TableDesc::hypercolumnNames() const {
   return result;
 }
 
-unsigned int TableDesc::hypercolumnDesc(const String& name, Vector<String>& dataColumnNames,
-                                        Vector<String>& coordColumnNames,
-                                        Vector<String>& idColumnNames) const {
+unsigned int TableDesc::hypercolumnDesc(const std::string& name,
+                                        Vector<std::string>& dataColumnNames,
+                                        Vector<std::string>& coordColumnNames,
+                                        Vector<std::string>& idColumnNames) const {
   const TableRecord& set = privKey_p->subRecord(theHyperPrefix + name);
   // Make vectors empty, so assignment will be possible.
   dataColumnNames.resize(0);
@@ -503,10 +507,11 @@ unsigned int TableDesc::hypercolumnDesc(const String& name, Vector<String>& data
   return set.asuInt("ndim");
 }
 
-void TableDesc::adjustHypercolumns(const std::map<String, String>& old2new, bool keepUnknownData,
-                                   bool keepUnknownCoord, bool keepUnknownId) {
-  Vector<String> hcNames = hypercolumnNames();
-  Vector<String> dataNames, coordNames, idNames;
+void TableDesc::adjustHypercolumns(const std::map<std::string, std::string>& old2new,
+                                   bool keepUnknownData, bool keepUnknownCoord,
+                                   bool keepUnknownId) {
+  Vector<std::string> hcNames = hypercolumnNames();
+  Vector<std::string> dataNames, coordNames, idNames;
   for (unsigned int i = 0; i < hcNames.nelements(); i++) {
     // Get hypercolumn description and delete it.
     unsigned int ndim = hypercolumnDesc(hcNames(i), dataNames, coordNames, idNames);
@@ -514,7 +519,7 @@ void TableDesc::adjustHypercolumns(const std::map<String, String>& old2new, bool
     // Rename/remove columns in the hypercolumn description.
     unsigned int nr = 0;
     for (unsigned int j = 0; j < dataNames.nelements(); j++) {
-      std::map<String, String>::const_iterator iter = old2new.find(dataNames(j));
+      std::map<std::string, std::string>::const_iterator iter = old2new.find(dataNames(j));
       if (iter != old2new.end()) {
         dataNames(nr++) = iter->second;
       } else if (keepUnknownData) {
@@ -526,7 +531,7 @@ void TableDesc::adjustHypercolumns(const std::map<String, String>& old2new, bool
       dataNames.resize(nr, true);
       nr = 0;
       for (unsigned int j = 0; j < coordNames.nelements(); j++) {
-        std::map<String, String>::const_iterator iter = old2new.find(dataNames(j));
+        std::map<std::string, std::string>::const_iterator iter = old2new.find(dataNames(j));
         if (iter != old2new.end()) {
           coordNames(nr++) = iter->second;
         } else if (keepUnknownCoord) {
@@ -544,7 +549,7 @@ void TableDesc::adjustHypercolumns(const std::map<String, String>& old2new, bool
       }
       nr = 0;
       for (unsigned int j = 0; j < idNames.nelements(); j++) {
-        std::map<String, String>::const_iterator iter = old2new.find(dataNames(j));
+        std::map<std::string, std::string>::const_iterator iter = old2new.find(dataNames(j));
         if (iter != old2new.end()) {
           idNames(nr++) = iter->second;
         } else if (keepUnknownId) {
@@ -558,8 +563,8 @@ void TableDesc::adjustHypercolumns(const std::map<String, String>& old2new, bool
   }
 }
 
-void TableDesc::removeIDhypercolumns(const Vector<String>& hcNames) {
-  Vector<String> dataNames, coordNames, idNames;
+void TableDesc::removeIDhypercolumns(const Vector<std::string>& hcNames) {
+  Vector<std::string> dataNames, coordNames, idNames;
   for (unsigned int i = 0; i < hcNames.nelements(); i++) {
     // Get hypercolumn description and delete it.
     unsigned int ndim = hypercolumnDesc(hcNames(i), dataNames, coordNames, idNames);
@@ -575,7 +580,7 @@ void TableDesc::removeIDhypercolumns(const Vector<String>& hcNames) {
   }
 }
 
-void TableDesc::removeHypercolumnDesc(const String& hypercolumnName) {
+void TableDesc::removeHypercolumnDesc(const std::string& hypercolumnName) {
   if (!isHypercolumn(hypercolumnName)) {
     throw TableError("Hypercolumn " + hypercolumnName + " does not exist, thus cannot be removed");
   }
@@ -583,7 +588,8 @@ void TableDesc::removeHypercolumnDesc(const String& hypercolumnName) {
   privKey_p->removeField(theHyperPrefix + hypercolumnName);
 }
 
-void TableDesc::renameHypercolumn(const String& newHypercolumnName, const String& hypercolumnName) {
+void TableDesc::renameHypercolumn(const std::string& newHypercolumnName,
+                                  const std::string& hypercolumnName) {
   if (!isHypercolumn(hypercolumnName)) {
     throw TableError("Hypercolumn " + hypercolumnName + " does not exist, thus cannot be renamed");
   }
@@ -591,7 +597,7 @@ void TableDesc::renameHypercolumn(const String& newHypercolumnName, const String
     throw TableError("New hypercolumn name must be non-empty");
   }
   // Get hypercolumn description
-  Vector<String> dataNames, coordNames, idNames;
+  Vector<std::string> dataNames, coordNames, idNames;
   unsigned int ndim = hypercolumnDesc(hypercolumnName, dataNames, coordNames, idNames);
   // delete the hypercolumn
   privKey_p->removeField(theHyperPrefix + hypercolumnName);

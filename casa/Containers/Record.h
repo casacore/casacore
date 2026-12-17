@@ -34,6 +34,8 @@
 #include <casacore/casa/Containers/RecordDesc.h>
 #include <casacore/casa/Utilities/COWPtr.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -124,8 +126,8 @@ class AipsIO;
 // And these two lines create Record objects which share this common structure.
 // The first Record has a fixed structure, the 2nd variable.
 // <srcBlock>
-// RecordFieldPtr<String> nameA(employeeA, 0);
-// RecordFieldPtr<String> nameB(employeeB, 0);
+// RecordFieldPtr<std::string> nameA(employeeA, 0);
+// RecordFieldPtr<std::string> nameB(employeeB, 0);
 // RecordFieldPtr<double> salaryA(employeeA, 1);
 // RecordFieldPtr<double> salaryB(employeeB, "salary");
 // </srcBlock>
@@ -239,10 +241,10 @@ class Record : public RecordInterface {
   void assign(const RecordInterface& that) override;
 
   // Get the comment for this field.
-  const String& comment(const RecordFieldId&) const override;
+  const std::string& comment(const RecordFieldId&) const override;
 
   // Set the comment for this field.
-  void setComment(const RecordFieldId&, const String& comment) override;
+  void setComment(const RecordFieldId&, const std::string& comment) override;
 
   // Describes the current structure of this Record.
   const RecordDesc& description() const;
@@ -282,7 +284,7 @@ class Record : public RecordInterface {
 
   // Get the field number from the field name.
   // -1 is returned if the field name is unknown.
-  int fieldNumber(const String& fieldName) const override;
+  int fieldNumber(const std::string& fieldName) const override;
 
   // Get the data type of this field.
   DataType type(int whichField) const override;
@@ -296,7 +298,7 @@ class Record : public RecordInterface {
   void removeField(const RecordFieldId&) override;
 
   // Rename the given field.
-  void renameField(const String& newName, const RecordFieldId&);
+  void renameField(const std::string& newName, const RecordFieldId&);
 
   // Define a value for the given field containing a subrecord.
   // When the field is unknown, it will be added to the record.
@@ -375,14 +377,14 @@ class Record : public RecordInterface {
   // Print the contents of the record.
   // Only the first <src>maxNrValues</src> of an array will be printed.
   // A value < 0 means the entire array.
-  void print(std::ostream&, int maxNrValues = 25, const String& indent = "") const override;
+  void print(std::ostream&, int maxNrValues = 25, const std::string& indent = "") const override;
 
  protected:
   // Used by the RecordField classes to attach in a type-safe way to the
   // correct field.
   // <group>
   void* get_pointer(int whichField, DataType type) const override;
-  void* get_pointer(int whichField, DataType type, const String& recordType) const override;
+  void* get_pointer(int whichField, DataType type, const std::string& recordType) const override;
   // </group>
 
   // Return a const reference to the underlying RecordRep.
@@ -394,7 +396,7 @@ class Record : public RecordInterface {
   RecordRep& rwRef();
 
   // Add a field to the record.
-  void addDataField(const String& name, DataType type, const IPosition& shape, bool fixedShape,
+  void addDataField(const std::string& name, DataType type, const IPosition& shape, bool fixedShape,
                     const void* value) override;
 
   // Define a value in the given field.

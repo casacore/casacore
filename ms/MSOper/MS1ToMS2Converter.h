@@ -31,10 +31,11 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/casa/Logging/LogIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
-class String;
 
 // <summary>
 // Class to convert a MeasurementSet v1 to v2.
@@ -72,7 +73,7 @@ class MS1ToMS2Converter {
   // The input name has to be an MS version 1. If not, nothing will be done.
   // <br>If <src>inPlace==true</src>, the ms2 name is ignored. In that
   // case the ms is changed in place.
-  MS1ToMS2Converter(const String& ms2, const String& ms1, bool inPlace);
+  MS1ToMS2Converter(const std::string& ms2, const std::string& ms1, bool inPlace);
 
   ~MS1ToMS2Converter();
 
@@ -88,10 +89,10 @@ class MS1ToMS2Converter {
  private:
   // If possible remove a column from the table.
   // Otherwise rename it by prefixing it with _OBSOLETE_.
-  void removeColumn(Table& t, const String& col);
+  void removeColumn(Table& t, const std::string& col);
 
-  String ms1_p;
-  String ms2_p;
+  std::string ms1_p;
+  std::string ms2_p;
   bool inPlace_p;
 
   // Logger

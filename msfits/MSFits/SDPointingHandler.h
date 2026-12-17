@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -117,7 +119,7 @@ class SDPointingHandler {
   // convenience functions for use when filling the FIELD table, which is mostly
   // just a clone of this table for SD data
   int nrow() { return rownr_p + 1; }
-  const String &name() { return name_p; }
+  const std::string &name() { return name_p; }
   int directionRefType() { return dirColRef_p.getType(); }
   const Matrix<double> &directionPoly() { return directionPoly_p; }
   double time() { return time_p; }
@@ -132,19 +134,19 @@ class SDPointingHandler {
   MDirection direction_p;
   Matrix<double> directionPoly_p;
   Vector<double> directionRate_p;
-  String name_p;
+  std::string name_p;
 
   int rownr_p;
 
   MDirection::Ref dirColRef_p;
 
-  RORecordFieldPtr<String> objectField_p;
+  RORecordFieldPtr<std::string> objectField_p;
 
   // these might come from an MS table
   // this can just come from an MS v1 table
   RORecordFieldPtr<Array<double>> pointingDirRateField_p;
   RORecordFieldPtr<double> intervalField_p, timeField_p;
-  RORecordFieldPtr<String> nameField_p;
+  RORecordFieldPtr<std::string> nameField_p;
   RORecordFieldPtr<bool> trackingField_p;
 
   // cleanup everything

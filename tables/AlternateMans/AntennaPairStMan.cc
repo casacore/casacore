@@ -3,9 +3,11 @@
 
 #include "AntennaPairStManColumn.h"
 
+#include <string>
+
 namespace casacore {
 
-AntennaPairStMan::AntennaPairStMan(const String &, const Record &) : DataManager() {}
+AntennaPairStMan::AntennaPairStMan(const std::string &, const Record &) : DataManager() {}
 
 AntennaPairStMan::AntennaPairStMan(const AntennaPairStMan &source)
     : DataManager(), name_(source.name_) {}
@@ -21,8 +23,8 @@ rownr_t AntennaPairStMan::open64(rownr_t n_row, AipsIO &) {
   return n_row;
 }
 
-DataManagerColumn *AntennaPairStMan::makeScalarColumn(const String &name, int dataType,
-                                                      const String & /*dataTypeID*/) {
+DataManagerColumn *AntennaPairStMan::makeScalarColumn(const std::string &name, int dataType,
+                                                      const std::string & /*dataTypeID*/) {
   if (dataType == TpInt) {
     if (name == "ANTENNA1") {
       columns_[0] = std::make_unique<AntennaPairStManColumn>(file_, false);

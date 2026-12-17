@@ -28,6 +28,8 @@
 #include <casacore/casa/OS/DataConversion.h>
 #include <casacore/casa/IO/ByteIO.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ConversionIO::ConversionIO(const std::shared_ptr<DataConversion>& dataConversion,
@@ -94,7 +96,7 @@ size_t ConversionIO::write(size_t nvalues, const DComplex* value) {
   return TypeIO::write(nvalues, value);
 }
 
-size_t ConversionIO::write(size_t nvalues, const String* value) {
+size_t ConversionIO::write(size_t nvalues, const std::string* value) {
   return TypeIO::write(nvalues, value);
 }
 
@@ -104,7 +106,9 @@ size_t ConversionIO::read(size_t nvalues, Complex* value) { return TypeIO::read(
 
 size_t ConversionIO::read(size_t nvalues, DComplex* value) { return TypeIO::read(nvalues, value); }
 
-size_t ConversionIO::read(size_t nvalues, String* value) { return TypeIO::read(nvalues, value); }
+size_t ConversionIO::read(size_t nvalues, std::string* value) {
+  return TypeIO::read(nvalues, value);
+}
 
 template <typename T>
 size_t ConversionIO::writeGeneric(size_t nvalues, const T* value, size_t type_size, bool copy) {

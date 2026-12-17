@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/BaseColDesc.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -131,7 +133,7 @@ class ColumnSet;
 //     // Add another column, now with data type String..
 //     // This can be added directly, because no special things like
 //     // keywords or default values have to be set.
-//     tabDesc.addColumn (ScalarColumnDesc<String>("name", "comments"));
+//     tabDesc.addColumn (ScalarColumnDesc<std::string>("name", "comments"));
 // </srcblock>
 // </example>
 
@@ -146,7 +148,7 @@ class ColumnSet;
 //  <li> Default constructor
 //  <li> Copy constructor
 //  <li> Assignment operator
-//  <li> <src>static String dataTypeId();  // (not needed for builtin types)</src>
+//  <li> <src>static std::string dataTypeId();  // (not needed for builtin types)</src>
 //       This should return the unique "name" of the class.
 // </templating>
 
@@ -163,27 +165,29 @@ class ScalarColumnDesc : public BaseColumnDesc {
   // The data manager type defaults to the StandardStMan storage manager.
   // The data manager group defaults to the data manager type.
   // The possible options are defined in ColumnDesc.h.
-  explicit ScalarColumnDesc(const String& name, int options = 0);
+  explicit ScalarColumnDesc(const std::string& name, int options = 0);
 
   // Construct the column with the given name and comment.
   // The data manager type defaults to the StandardStMan storage manager.
   // The data manager group defaults to the data manager type.
   // The possible options are defined in ColumnDesc.h.
-  ScalarColumnDesc(const String& name, const String& comment, int options = 0);
+  ScalarColumnDesc(const std::string& name, const std::string& comment, int options = 0);
 
   // Construct the column with the given name, comment, and
   // default data manager type and group.
   // A blank data manager group defaults to the data manager type.
   // The possible options are defined in ColumnDesc.h.
-  ScalarColumnDesc(const String& name, const String& comment, const String& dataManName,
-                   const String& dataManGroup, int options = 0);
+  ScalarColumnDesc(const std::string& name, const std::string& comment,
+                   const std::string& dataManName, const std::string& dataManGroup,
+                   int options = 0);
 
   // Construct the column with the given name, comment, default
   // data manager type and group, and default value.
   // A blank data manager group defaults to the data manager type.
   // The possible options are defined in ColumnDesc.h.
-  ScalarColumnDesc(const String& name, const String& comment, const String& dataManName,
-                   const String& dataManGroup, const T& defaultValue, int options = 0);
+  ScalarColumnDesc(const std::string& name, const std::string& comment,
+                   const std::string& dataManName, const std::string& dataManGroup,
+                   const T& defaultValue, int options = 0);
 
   // Copy constructor (copy semantics);
   ScalarColumnDesc(const ScalarColumnDesc<T>&);
@@ -198,7 +202,7 @@ class ScalarColumnDesc : public BaseColumnDesc {
 
   // Get the name of this class. It is used by the registration process.
   // The template argument gets part of the name.
-  String className() const;
+  std::string className() const;
 
   // Set the default value.
   void setDefault(const T& defaultValue) { defaultVal_p = defaultValue; }
@@ -220,7 +224,7 @@ class ScalarColumnDesc : public BaseColumnDesc {
   void registerClass() const;
 
   // Create the object from AipsIO (this function is registered).
-  static BaseColumnDesc* makeDesc(const String& name);
+  static BaseColumnDesc* makeDesc(const std::string& name);
 
  private:
   T defaultVal_p;  // # default value
@@ -244,7 +248,7 @@ extern template class ScalarColumnDesc<float>;
 extern template class ScalarColumnDesc<double>;
 extern template class ScalarColumnDesc<Complex>;
 extern template class ScalarColumnDesc<DComplex>;
-extern template class ScalarColumnDesc<String>;
+extern template class ScalarColumnDesc<std::string>;
 
 }  // namespace casacore
 

@@ -32,6 +32,7 @@
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <iostream>
+#include <string>
 #include <casacore/casa/Exceptions/Error.h>
 
 using namespace casacore;
@@ -52,24 +53,24 @@ void testCreate(ImageInterface<float>& image) {
   cout << group.attrNames() << endl;
 }
 
-void testCreateCasa(const String& imageName) {
+void testCreateCasa(const std::string& imageName) {
   PagedImage<float> image(IPosition(2, 128, 128), CoordinateUtil::defaultCoords2D(), imageName);
   testCreate(image);
 }
 
-void testCreateHDF5(const String& imageName) {
+void testCreateHDF5(const std::string& imageName) {
   HDF5Image<float> image(IPosition(2, 128, 128), CoordinateUtil::defaultCoords2D(), imageName);
   testCreate(image);
 }
 
-ImageInterface<float>* doOpen(const String& imageName) {
+ImageInterface<float>* doOpen(const std::string& imageName) {
   LatticeBase* latt = ImageOpener::openImage(imageName);
   ImageInterface<float>* image = dynamic_cast<ImageInterface<float>*>(latt);
   AlwaysAssertExit(image);
   return image;
 }
 
-void testRead(const String& imageName) {
+void testRead(const std::string& imageName) {
   cout << "testRead ..." << endl;
   ImageInterface<float>* image = doOpen(imageName);
   ImageAttrHandler& attrHand(image->attrHandler());
@@ -79,7 +80,7 @@ void testRead(const String& imageName) {
   delete image;
 }
 
-void testUpdate(const String& imageName) {
+void testUpdate(const std::string& imageName) {
   cout << endl << "testUpdate ..." << endl;
   ImageInterface<float>* image = doOpen(imageName);
   ImageAttrHandler& attrHand(image->attrHandler());
@@ -90,17 +91,17 @@ void testUpdate(const String& imageName) {
   ImageAttrGroup& group2 = attrHand.createGroup("testGroup2");
   Array<int> arr2(IPosition(1, 3));
   indgen(arr2);
-  Vector<String> measInfo(2);
+  Vector<std::string> measInfo(2);
   measInfo[0] = "direction";
   measInfo[1] = "J2000";
   for (unsigned int rownr = 0; rownr < 4; ++rownr) {
-    group2.putData("attr2", rownr, ValueHolder(arr2), Vector<String>(1, "rad"), measInfo);
+    group2.putData("attr2", rownr, ValueHolder(arr2), Vector<std::string>(1, "rad"), measInfo);
     arr2 += 3;
   }
   delete image;
 }
 
-void testCopy(const String& nameIn, const String& nameOut, bool hdf5) {
+void testCopy(const std::string& nameIn, const std::string& nameOut, bool hdf5) {
   cout << endl << "testCopy " << nameIn << " to " << nameOut << endl;
   ImageInterface<float>* image = doOpen(nameIn);
   ImageInterface<float>* newImage = nullptr;
@@ -117,7 +118,7 @@ void testCopy(const String& nameIn, const String& nameOut, bool hdf5) {
   delete newImage;
 }
 
-void testSub(const String& nameIn, const String& nameOut, bool hdf5) {
+void testSub(const std::string& nameIn, const std::string& nameOut, bool hdf5) {
   cout << endl << "testSub " << nameIn << " to " << nameOut << endl;
   ImageInterface<float>* image = doOpen(nameIn);
   IPosition shp = image->shape();
@@ -136,15 +137,15 @@ void testSub(const String& nameIn, const String& nameOut, bool hdf5) {
   delete newImage;
 }
 
-void showAll(const String& imageName) {
+void showAll(const std::string& imageName) {
   cout << endl << "image = " << imageName << endl;
   ImageInterface<float>* image = doOpen(imageName);
   ImageAttrHandler& attrHand(image->attrHandler());
-  Vector<String> groupNames = attrHand.groupNames();
+  Vector<std::string> groupNames = attrHand.groupNames();
   for (unsigned int i = 0; i < groupNames.size(); ++i) {
     ImageAttrGroup& group = attrHand.openGroup(groupNames[i]);
     cout << "Attribute group " << groupNames[i] << "  nrows=" << group.nrows() << endl;
-    Vector<String> attrNames = group.attrNames();
+    Vector<std::string> attrNames = group.attrNames();
     for (unsigned int j = 0; j < attrNames.size(); ++j) {
       cout << attrNames[j] << ": ";
       for (unsigned int rownr = 0; rownr < group.nrows(); ++rownr) {
@@ -157,7 +158,7 @@ void showAll(const String& imageName) {
   delete image;
 }
 
-void testAll(const String& imageName, bool hasHDF5) {
+void testAll(const std::string& imageName, bool hasHDF5) {
   testRead(imageName);
   showAll(imageName);
   testUpdate(imageName);
@@ -190,10 +191,10 @@ int main(int argc, char* argv[]) {
     // If an image is given, show its attributes.
     if (argc > 1) {
       showAll(argv[1]);
-      testCopy(argv[1], argv[1] + String("_cp"), true);
-      showAll(argv[1] + String("_cp"));
-      testSub(argv[1], argv[1] + String("_sub"), false);
-      showAll(argv[1] + String("_sub"));
+      testCopy(argv[1], argv[1] + std::string("_cp"), true);
+      showAll(argv[1] + std::string("_cp"));
+      testSub(argv[1], argv[1] + std::string("_sub"), false);
+      showAll(argv[1] + std::string("_sub"));
     }
   } catch (std::exception& x) {
     cout << "Uncaught exception: " << x.what() << endl;

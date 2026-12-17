@@ -26,6 +26,7 @@
 #include <casacore/casa/Utilities/AlignMemory.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <stdlib.h>
+#include <string>
 
 namespace casacore {  // #Begin casa namespace
 
@@ -37,12 +38,12 @@ void* AlignMemory::alloc(size_t size) const {
       int sts = posix_memalign(&ptr, itsAlign, size);
       if (sts != 0) {
         throw AllocError(
-            "posix_memalign (aligned alloc) failed for " + String::toString(size) + " bytes", size);
+            "posix_memalign (aligned alloc) failed for " + std::to_string(size) + " bytes", size);
       }
     } else {
       ptr = malloc(size);
       if (ptr == nullptr) {
-        throw AllocError("malloc failed for " + String::toString(size) + " bytes", size);
+        throw AllocError("malloc failed for " + std::to_string(size) + " bytes", size);
       }
     }
   }

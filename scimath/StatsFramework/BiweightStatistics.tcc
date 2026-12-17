@@ -27,6 +27,7 @@
 #define SCIMATH_BIWEIGHTESTATISTICS_TCC
 
 #include <casacore/scimath/StatsFramework/BiweightStatistics.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/aipsxtype.h>
 #include <casacore/scimath/StatsFramework/BiweightStatisticsData.h>

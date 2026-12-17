@@ -28,24 +28,26 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {
 
 ImageAttrHandler::~ImageAttrHandler() { flush(); }
 
 void ImageAttrHandler::flush() {}
 
-bool ImageAttrHandler::hasGroup(const String&) { return false; }
+bool ImageAttrHandler::hasGroup(const std::string&) { return false; }
 
-Vector<String> ImageAttrHandler::groupNames() const { return Vector<String>(); }
+Vector<std::string> ImageAttrHandler::groupNames() const { return Vector<std::string>(); }
 
-ImageAttrGroup& ImageAttrHandler::openGroup(const String& groupName) {
+ImageAttrGroup& ImageAttrHandler::openGroup(const std::string& groupName) {
   throw AipsError("ImageAttrHandler: openGroup " + groupName + " does not exist");
 }
 
-ImageAttrGroup& ImageAttrHandler::createGroup(const String& groupName) {
+ImageAttrGroup& ImageAttrHandler::createGroup(const std::string& groupName) {
   throw AipsError("ImageAttrHandler: creation of group " + groupName + " cannot be done");
 }
 
-void ImageAttrHandler::closeGroup(const String&) {}
+void ImageAttrHandler::closeGroup(const std::string&) {}
 
 }  // namespace casacore

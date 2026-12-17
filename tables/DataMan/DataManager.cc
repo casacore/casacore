@@ -52,6 +52,8 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/stdio.h>  // for snprintf
 
+#include <string>
+
 #ifdef HAVE_ADIOS2
 #include <casacore/tables/DataMan/Adios2StMan.h>
 #endif
@@ -77,7 +79,7 @@ DataManager::DataManager()
 
 DataManager::~DataManager() { delete table_p; }
 
-String DataManager::dataManagerName() const { return String(); }
+std::string DataManager::dataManagerName() const { return std::string(); }
 
 void DataManager::dataManagerInfo(Record& info) const {
   info.define("SEQNR", seqnr_p);
@@ -164,8 +166,8 @@ void DataManager::setMultiFile(const std::shared_ptr<MultiFileBase>& mfile) {
 
 // # Create a column object for a scalar.
 // # Check its data type.
-DataManagerColumn* DataManager::createScalarColumn(const String& columnName, int dataType,
-                                                   const String& dataTypeId) {
+DataManagerColumn* DataManager::createScalarColumn(const std::string& columnName, int dataType,
+                                                   const std::string& dataTypeId) {
   DataManagerColumn* colPtr = makeScalarColumn(columnName, dataType, dataTypeId);
   colPtr->setColumnName(columnName);
   checkDataType(colPtr, columnName, dataType, dataTypeId);
@@ -175,8 +177,8 @@ DataManagerColumn* DataManager::createScalarColumn(const String& columnName, int
 }
 // # Creating a column object for an indirect array.
 // # Check its data type.
-DataManagerColumn* DataManager::createIndArrColumn(const String& columnName, int dataType,
-                                                   const String& dataTypeId) {
+DataManagerColumn* DataManager::createIndArrColumn(const std::string& columnName, int dataType,
+                                                   const std::string& dataTypeId) {
   DataManagerColumn* colPtr = makeIndArrColumn(columnName, dataType, dataTypeId);
   colPtr->setColumnName(columnName);
   checkDataType(colPtr, columnName, dataType, dataTypeId);
@@ -185,8 +187,8 @@ DataManagerColumn* DataManager::createIndArrColumn(const String& columnName, int
 }
 // # Creating a column object for a direct array.
 // # Check its data type.
-DataManagerColumn* DataManager::createDirArrColumn(const String& columnName, int dataType,
-                                                   const String& dataTypeId) {
+DataManagerColumn* DataManager::createDirArrColumn(const std::string& columnName, int dataType,
+                                                   const std::string& dataTypeId) {
   DataManagerColumn* colPtr = makeDirArrColumn(columnName, dataType, dataTypeId);
   colPtr->setColumnName(columnName);
   checkDataType(colPtr, columnName, dataType, dataTypeId);
@@ -194,8 +196,8 @@ DataManagerColumn* DataManager::createDirArrColumn(const String& columnName, int
   return colPtr;
 }
 
-void DataManager::checkDataType(const DataManagerColumn* colPtr, const String& columnName,
-                                int dataType, const String& dataTypeId) const {
+void DataManager::checkDataType(const DataManagerColumn* colPtr, const std::string& columnName,
+                                int dataType, const std::string& dataTypeId) const {
   if (dataType != colPtr->dataType()) {
     throw(DataManInvDT("Column " + columnName + " has data type " + colPtr->dataTypeId() +
                        "; expected " + dataTypeId));
@@ -208,7 +210,7 @@ void DataManager::checkDataType(const DataManagerColumn* colPtr, const String& c
   }
 }
 
-void DataManager::throwDataTypeOther(const String& columnName, int dataType) const {
+void DataManager::throwDataTypeOther(const std::string& columnName, int dataType) const {
   if (dataType == TpOther) {
     throw(DataManInvOper("Data manager " + dataManagerType() +
                          " does not support data type TpOther"
@@ -224,7 +226,7 @@ DataManagerColumn* DataManager::reallocateColumn(DataManagerColumn* column) { re
 
 // # Compose the keyword name from the given name appended with the
 // # sequence number to make the name unique.
-String DataManager::keywordName(const String& keyword) const {
+std::string DataManager::keywordName(const std::string& keyword) const {
   char strc[8];
   snprintf(strc, sizeof(strc), "_%i", seqnr_p);
   return keyword + strc;
@@ -232,7 +234,7 @@ String DataManager::keywordName(const String& keyword) const {
 
 // # Compose the file name from the table name followed by the
 // # sequence number to make the name unique.
-String DataManager::fileName() const {
+std::string DataManager::fileName() const {
   char strc[8];
   snprintf(strc, sizeof(strc), ".f%i", seqnr_p);
   return table_p->tableName() + "/table" + strc;
@@ -300,7 +302,7 @@ void DataManager::removeColumn(DataManagerColumn*) {
 // # Initialize the static map of "constructors".
 //  Use a recursive mutex, because loading from a shared library can cause
 //  a nested lock.
-std::map<String, DataManagerCtor> DataManager::theirRegisterMap(initRegisterMap());
+std::map<std::string, DataManagerCtor> DataManager::theirRegisterMap(initRegisterMap());
 std::recursive_mutex DataManager::theirMutex;
 // Define the nr of rows fitting in an Int which is used by the data
 // managers. Test programs can set it to a lower value to test storing
@@ -308,13 +310,13 @@ std::recursive_mutex DataManager::theirMutex;
 rownr_t DataManager::MAXROWNR32(2147483647);
 
 // # Register a mapping.
-void DataManager::registerCtor(const String& type, DataManagerCtor func) {
+void DataManager::registerCtor(const std::string& type, DataManagerCtor func) {
   std::lock_guard<std::recursive_mutex> lock(theirMutex);
   theirRegisterMap.insert(std::make_pair(type, func));
 }
 
 // # Test if the data manager is registered.
-bool DataManager::isRegistered(const String& type) {
+bool DataManager::isRegistered(const std::string& type) {
   std::lock_guard<std::recursive_mutex> lock(theirMutex);
   return theirRegisterMap.find(type) != theirRegisterMap.end();
 }
@@ -322,9 +324,9 @@ bool DataManager::isRegistered(const String& type) {
 // # Get a data manager constructor.
 // # Return default function if the data manager is undefined
 // # after having tried to load it from a shared library.
-DataManagerCtor DataManager::getCtor(const String& type) {
+DataManagerCtor DataManager::getCtor(const std::string& type) {
   std::lock_guard<std::recursive_mutex> lock(theirMutex);
-  std::map<String, DataManagerCtor>::const_iterator iter = theirRegisterMap.find(type);
+  std::map<std::string, DataManagerCtor>::const_iterator iter = theirRegisterMap.find(type);
   if (iter != theirRegisterMap.end()) {
     return iter->second;
   }
@@ -333,7 +335,7 @@ DataManagerCtor DataManager::getCtor(const String& type) {
   // A < denotes a template name which is discarded.
   // A dot can be used to have a specific library name (so multiple
   // data managers can use the same library).
-  String libname(type);
+  std::string libname(type);
   ToLowerCaseInPlace(libname);
   std::string::size_type pos = libname.find_first_of(".<");
   if (pos != std::string::npos) {
@@ -353,7 +355,7 @@ DataManagerCtor DataManager::getCtor(const String& type) {
 }
 
 // # The default "ctor" function for unknown data manager type names.
-DataManager* DataManager::unknownDataManager(const String& type, const Record&) {
+DataManager* DataManager::unknownDataManager(const std::string& type, const Record&) {
   throw DataManUnknownCtor("Data Manager class " + type +
                            " is not registered\n"
                            "  Check (DY)LD_LIBRARY_PATH matches the"
@@ -366,8 +368,8 @@ DataManager* DataManager::unknownDataManager(const String& type, const Record&) 
 // # DataManager to a static function calling the default constructor.
 // # The class name is the name as returned by the function dataManagerType.
 //  No locking since private and only called by ctor of static member init.
-std::map<String, DataManagerCtor> DataManager::initRegisterMap() {
-  std::map<String, DataManagerCtor> regMap;
+std::map<std::string, DataManagerCtor> DataManager::initRegisterMap() {
+  std::map<std::string, DataManagerCtor> regMap;
 
   theirRegisterMap.insert(std::make_pair("StManAipsIO", StManAipsIO::makeObject));
   theirRegisterMap.insert(std::make_pair("StandardStMan", StandardStMan::makeObject));

@@ -32,6 +32,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 using namespace casacore;
 
 // Make a compound of a Complex, Int and Float[2].
@@ -42,7 +44,7 @@ struct Data {
 };
 
 void testCompound() {
-  std::vector<String> names(3);
+  std::vector<std::string> names(3);
   std::vector<HDF5DataType> types(3);
   names[0] = "f1";
   names[1] = "f2";

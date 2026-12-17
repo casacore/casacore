@@ -32,6 +32,8 @@
 #include <casacore/lattices/LRegions/LCBox.h>
 #include <casacore/lattices/LEL/LatticeExpr.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -123,16 +125,16 @@ class LCLELMask : public LCRegionSingle {
   void reopen() override;
 
   // Returns LCLELMask
-  static String className();
+  static std::string className();
 
   // Return region type.  Returns the class name
-  String type() const override;
+  std::string type() const override;
 
   // Convert the LCLELMask object to a record.
   // This cannot be done as a Lattice expression cannot be made persistent
   // (only Image expressions can, thus only WCLELMask is persistent).
   // <br>So this function throws an exception.
-  TableRecord toRecord(const String& tableName) const override;
+  TableRecord toRecord(const std::string& tableName) const override;
 
  protected:
   // Comparison

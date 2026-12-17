@@ -32,7 +32,8 @@
 #include <casacore/ms/MeasurementSets/MSObsColumns.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/Matrix.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -86,7 +87,7 @@ class MSObservationIndex {
   virtual ~MSObservationIndex() {}
 
   // Look up OBSERVATION_ID's for a given project code
-  Vector<int> matchProjectCode(const String& projectCode);
+  Vector<int> matchProjectCode(const std::string& projectCode);
 
  private:
   // Disallow null constructor

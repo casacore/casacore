@@ -56,14 +56,16 @@
 
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // At least the Coordinate and header related things could be factored out
 // into template independent code.
 template <class HDUType>
 void ImageFITSConverterImpl<HDUType>::FITSToImage(
-    ImageInterface<float>*& pNewImage, String& error, const String& newImageName,
-    const unsigned int whichRep, HDUType& fitsImage, const String& fitsFilename,
+    ImageInterface<float>*& pNewImage, std::string& error, const std::string& newImageName,
+    const unsigned int whichRep, HDUType& fitsImage, const std::string& fitsFilename,
     const DataType dataType, const unsigned int memoryInMB, const bool zeroBlanks) {
   LogIO os(LogOrigin("ImageFITSConverterImpl", __FUNCTION__, WHERE));
   // Crack the header and get what we need out of it.  DOn't get tricked
@@ -83,7 +85,7 @@ void ImageFITSConverterImpl<HDUType>::FITSToImage(
 
   // Get header as Vector of strings
 
-  Vector<String> header = fitsImage.kwlist_str(true);
+  Vector<std::string> header = fitsImage.kwlist_str(true);
 
   // Get Coordinate System.  Return un-used FITS cards in a Record for further use.
 
@@ -108,11 +110,11 @@ void ImageFITSConverterImpl<HDUType>::FITSToImage(
       delete pNewImage;
     }
     pNewImage = nullptr;
-    error = String("Error creating or writing file ") + newImageName + ":" + x.getMesg();
+    error = "Error creating or writing file " + newImageName + ":" + x.getMesg();
     return;
   }
   if (pNewImage == nullptr) {
-    error = String("Unknown error writing ") + newImageName;
+    error = "Unknown error writing " + newImageName;
     return;
   }
 
@@ -150,7 +152,7 @@ void ImageFITSConverterImpl<HDUType>::FITSToImage(
   // Get rid of anything else we don't want to end up in MiscInfo
   // that will have passed through the FITS parsing process
 
-  Vector<String> ignore(12);
+  Vector<std::string> ignore(12);
   ignore(0) = "^datamax$";
   ignore(1) = "^datamin$";
   ignore(2) = "^origin$";
@@ -177,7 +179,7 @@ void ImageFITSConverterImpl<HDUType>::FITSToImage(
   ImageFITSConverter::restoreHistory(logger, kw);
 
   IPosition cursorShape(ndim), cursorOrder(ndim);
-  String report;
+  std::string report;
   cursorShape = ImageFITSConverter::copyCursorShape(
       report, shape, sizeof(float), sizeof(typename HDUType::ElementType), memoryInMB);
 
@@ -277,11 +279,11 @@ void ImageFITSConverterImpl<HDUType>::FITSToImage(
       if (hasBlanks) {
         os << LogIO::NORMAL << "Storing mask with name 'mask0'" << endl;
         pNewImage->defineRegion("mask0", maskReg, RegionHandler::Masks);
-        pNewImage->setDefaultMask(String("mask0"));
+        pNewImage->setDefaultMask(std::string("mask0"));
       }
     }
   } catch (const AipsError& x) {
-    error = String("Error writing pixel values to image: ") + x.getMesg();
+    error = "Error writing pixel values to image: " + x.getMesg();
     delete pNewImage;
     pNewImage = nullptr;
   }

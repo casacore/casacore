@@ -33,6 +33,8 @@
 #include <casacore/casa/Utilities/COWPtr.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -121,20 +123,20 @@ class RecordDesc {
   // variable sized array.
   // If of sub-record type, the sub-record is free format.
   // Returns the number of fields in the description.
-  unsigned int addField(const String& fieldName, DataType dataType);
+  unsigned int addField(const std::string& fieldName, DataType dataType);
 
   // Add an array field of the indicated type. The DataType is promoted
   // from a scalar type to an array type if necessary, e.g.,
   // <src>TpInt ->TpArrayInt</src>.  Returns the number of fields in
   // the description.
   // A shape of [-1] indicates a variable shape.
-  unsigned int addField(const String& fieldName, DataType scalarOrArrayType,
+  unsigned int addField(const std::string& fieldName, DataType scalarOrArrayType,
                         const IPosition& shape);
 
   // Add a Record field to the description. This allows hierarchical
   // descriptions to be developed. Returns the number of fields in the
   // description.
-  unsigned int addField(const String& fieldName, const RecordDesc& subDesc);
+  unsigned int addField(const std::string& fieldName, const RecordDesc& subDesc);
 
   // Add a Table field to the description. The Table description has the
   // given name. Returns the number of fields in the description.
@@ -148,13 +150,13 @@ class RecordDesc {
   // it, while <linkto class=Record>Record</linkto> cannot and throws an
   // exception when a record description containing a table field is used.
   // </note>
-  unsigned int addTable(const String& fieldName, const String& tableDescName);
+  unsigned int addTable(const std::string& fieldName, const std::string& tableDescName);
 
   // Get the comment for this field.
-  const String& comment(int whichField) const;
+  const std::string& comment(int whichField) const;
 
   // Set the comment for this field.
-  void setComment(int whichField, const String& comment);
+  void setComment(int whichField, const std::string& comment);
 
   // Set the shape for this field.
   // An exception will be thrown if the field is no array.
@@ -178,11 +180,11 @@ class RecordDesc {
   unsigned int removeField(int whichField);
 
   // Rename the given field.
-  void renameField(const String& newName, int whichField);
+  void renameField(const std::string& newName, int whichField);
 
   // Returns the index of the field named fieldName. Returns -1 if fieldName
   // does not exist.
-  int fieldNumber(const String& fieldName) const;
+  int fieldNumber(const std::string& fieldName) const;
 
   // Number of fields in the description.
   unsigned int nfields() const;
@@ -192,16 +194,16 @@ class RecordDesc {
   DataType type(int whichField) const;
 
   // What is the name of the given field.
-  const String& name(int whichField) const;
+  const std::string& name(int whichField) const;
 
   // Create a name for a field defined by index as *i (similar to glish).
   // It takes care that the resulting name is unique by adding a suffix _j
   // when needed.
-  String makeName(int whichField) const;
+  std::string makeName(int whichField) const;
 
   // Make the given name unique by adding a suffix _j when needed.
   // j is the minimal number needed to make it unique.
-  String uniqueName(const String& name) const;
+  std::string uniqueName(const std::string& name) const;
 
   // Returns true if whichField is an array.
   bool isArray(int whichField) const;
@@ -222,7 +224,7 @@ class RecordDesc {
 
   // What is the name of the table description.
   // Returns an empty string when the field is no table.
-  const String& tableDescName(int whichField) const;
+  const std::string& tableDescName(int whichField) const;
 
   // If whichField is a sub-record return its description.
   // Otherwise an exception is thrown.
@@ -303,28 +305,29 @@ inline RecordDesc& RecordDesc::operator=(const RecordDesc& other) {
 
 inline RecordDesc::~RecordDesc() {}
 
-inline unsigned int RecordDesc::addField(const String& fieldName, DataType dataType) {
+inline unsigned int RecordDesc::addField(const std::string& fieldName, DataType dataType) {
   return desc_p.rwRef().addField(fieldName, dataType);
 }
 
-inline unsigned int RecordDesc::addField(const String& fieldName, DataType scalarOrArrayType,
+inline unsigned int RecordDesc::addField(const std::string& fieldName, DataType scalarOrArrayType,
                                          const IPosition& shape) {
   return desc_p.rwRef().addArray(fieldName, scalarOrArrayType, shape);
 }
 
-inline unsigned int RecordDesc::addField(const String& fieldName, const RecordDesc& subDesc) {
+inline unsigned int RecordDesc::addField(const std::string& fieldName, const RecordDesc& subDesc) {
   return desc_p.rwRef().addRecord(fieldName, subDesc);
 }
 
-inline unsigned int RecordDesc::addTable(const String& fieldName, const String& tableDescName) {
+inline unsigned int RecordDesc::addTable(const std::string& fieldName,
+                                         const std::string& tableDescName) {
   return desc_p.rwRef().addTable(fieldName, tableDescName);
 }
 
-inline const String& RecordDesc::comment(int whichField) const {
+inline const std::string& RecordDesc::comment(int whichField) const {
   return desc_p.ref().comment(whichField);
 }
 
-inline void RecordDesc::setComment(int whichField, const String& comment) {
+inline void RecordDesc::setComment(int whichField, const std::string& comment) {
   desc_p.rwRef().setComment(whichField, comment);
 }
 
@@ -346,11 +349,11 @@ inline unsigned int RecordDesc::removeField(int whichField) {
   return desc_p.rwRef().removeField(whichField);
 }
 
-inline void RecordDesc::renameField(const String& newName, int whichField) {
+inline void RecordDesc::renameField(const std::string& newName, int whichField) {
   desc_p.rwRef().renameField(newName, whichField);
 }
 
-inline int RecordDesc::fieldNumber(const String& fieldName) const {
+inline int RecordDesc::fieldNumber(const std::string& fieldName) const {
   return desc_p.ref().fieldNumber(fieldName);
 }
 
@@ -358,15 +361,15 @@ inline unsigned int RecordDesc::nfields() const { return desc_p.ref().nfields();
 
 inline DataType RecordDesc::type(int whichField) const { return desc_p.ref().type(whichField); }
 
-inline String RecordDesc::uniqueName(const String& name) const {
+inline std::string RecordDesc::uniqueName(const std::string& name) const {
   return desc_p.ref().uniqueName(name);
 }
 
-inline String RecordDesc::makeName(int whichField) const {
+inline std::string RecordDesc::makeName(int whichField) const {
   return desc_p.ref().makeName(whichField);
 }
 
-inline const String& RecordDesc::name(int whichField) const {
+inline const std::string& RecordDesc::name(int whichField) const {
   return desc_p.ref().name(whichField);
 }
 
@@ -384,7 +387,7 @@ inline const IPosition& RecordDesc::shape(int whichField) const {
   return desc_p.ref().shape(whichField);
 }
 
-inline const String& RecordDesc::tableDescName(int whichField) const {
+inline const std::string& RecordDesc::tableDescName(int whichField) const {
   return desc_p.ref().tableDescName(whichField);
 }
 

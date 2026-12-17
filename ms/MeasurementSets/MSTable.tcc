@@ -30,27 +30,29 @@
 #include <casacore/ms/MeasurementSets/MSTableImpl.h>
 #include <casacore/tables/Tables/TableRecord.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class MSEnum>
 MSTable<MSEnum>::MSTable() {}
 
 template <class MSEnum>
-MSTable<MSEnum>::MSTable(const String& tableName, Table::TableOption option)
+MSTable<MSEnum>::MSTable(const std::string& tableName, Table::TableOption option)
     : Table(tableName, option) {}
 
 template <class MSEnum>
-MSTable<MSEnum>::MSTable(const String& tableName, const TableLock& lockOptions,
+MSTable<MSEnum>::MSTable(const std::string& tableName, const TableLock& lockOptions,
                          Table::TableOption option)
     : Table(tableName, lockOptions, option) {}
 
 template <class MSEnum>
-MSTable<MSEnum>::MSTable(const String& tableName, const String& tableDescName,
+MSTable<MSEnum>::MSTable(const std::string& tableName, const std::string& tableDescName,
                          Table::TableOption option)
     : Table(tableName, tableDescName, option) {}
 
 template <class MSEnum>
-MSTable<MSEnum>::MSTable(const String& tableName, const String& tableDescName,
+MSTable<MSEnum>::MSTable(const std::string& tableName, const std::string& tableDescName,
                          const TableLock& lockOptions, Table::TableOption option)
     : Table(tableName, tableDescName, lockOptions, option) {}
 
@@ -98,12 +100,12 @@ MSTableMaps& MSTable<MSEnum>::getMaps() {
 }
 
 template <class MSEnum>
-const String& MSTable<MSEnum>::columnName(MSTable<MSEnum>::ColEnum which) {
+const std::string& MSTable<MSEnum>::columnName(MSTable<MSEnum>::ColEnum which) {
   return getMaps().columnMap_p.at(which);
 }
 
 template <class MSEnum>
-typename MSTable<MSEnum>::ColEnum MSTable<MSEnum>::columnType(const String& name) {
+typename MSTable<MSEnum>::ColEnum MSTable<MSEnum>::columnType(const std::string& name) {
   return ColEnum(getMaps().columnType(name));
 }
 
@@ -113,27 +115,27 @@ DataType MSTable<MSEnum>::columnDataType(MSTable<MSEnum>::ColEnum which) {
 }
 
 template <class MSEnum>
-const String& MSTable<MSEnum>::columnStandardComment(MSTable<MSEnum>::ColEnum which) {
+const std::string& MSTable<MSEnum>::columnStandardComment(MSTable<MSEnum>::ColEnum which) {
   return getMaps().colCommentMap_p.at(which);
 }
 template <class MSEnum>
 
-const String& MSTable<MSEnum>::columnUnit(MSTable<MSEnum>::ColEnum which) {
+const std::string& MSTable<MSEnum>::columnUnit(MSTable<MSEnum>::ColEnum which) {
   return getMaps().colUnitMap_p.at(which);
 }
 
 template <class MSEnum>
-const String& MSTable<MSEnum>::columnMeasureType(MSTable<MSEnum>::ColEnum which) {
+const std::string& MSTable<MSEnum>::columnMeasureType(MSTable<MSEnum>::ColEnum which) {
   return getMaps().colMeasureTypeMap_p.at(which);
 }
 
 template <class MSEnum>
-const String& MSTable<MSEnum>::keywordName(MSTable<MSEnum>::KeyEnum which) {
+const std::string& MSTable<MSEnum>::keywordName(MSTable<MSEnum>::KeyEnum which) {
   return getMaps().keywordMap_p.at(which);
 }
 
 template <class MSEnum>
-typename MSTable<MSEnum>::KeyEnum MSTable<MSEnum>::keywordType(const String& name) {
+typename MSTable<MSEnum>::KeyEnum MSTable<MSEnum>::keywordType(const std::string& name) {
   return KeyEnum(getMaps().keywordType(name));
 }
 
@@ -143,7 +145,7 @@ DataType MSTable<MSEnum>::keywordDataType(MSTable<MSEnum>::KeyEnum which) {
 }
 
 template <class MSEnum>
-const String& MSTable<MSEnum>::keywordStandardComment(MSTable<MSEnum>::KeyEnum which) {
+const std::string& MSTable<MSEnum>::keywordStandardComment(MSTable<MSEnum>::KeyEnum which) {
   return getMaps().keyCommentMap_p.at(which);
 }
 
@@ -173,13 +175,13 @@ bool MSTable<MSEnum>::isArray(MSTable<MSEnum>::ColEnum which) const {
 }
 
 template <class MSEnum>
-const String& MSTable<MSEnum>::unit(const String& which) const {
+const std::string& MSTable<MSEnum>::unit(const std::string& which) const {
   return tableDesc().columnDesc(which).keywordSet().asArrayString("QuantumUnits")(IPosition(1, 0));
 }
 
 template <class MSEnum>
 void MSTable<MSEnum>::addColumnToDesc(TableDesc& td, MSTable<MSEnum>::ColEnum which, int ndim,
-                                      const String& refCol) {
+                                      const std::string& refCol) {
   MSTableImpl::addColumnToDesc(td, columnName(which), columnDataType(which),
                                columnStandardComment(which), columnUnit(which),
                                columnMeasureType(which), ndim, IPosition(), 0, refCol);
@@ -188,7 +190,7 @@ void MSTable<MSEnum>::addColumnToDesc(TableDesc& td, MSTable<MSEnum>::ColEnum wh
 template <class MSEnum>
 void MSTable<MSEnum>::addColumnToDesc(TableDesc& td, MSTable<MSEnum>::ColEnum which,
                                       const IPosition& shape, ColumnDesc::Option option,
-                                      const String& refCol) {
+                                      const std::string& refCol) {
   MSTableImpl::addColumnToDesc(td, columnName(which), columnDataType(which),
                                columnStandardComment(which), columnUnit(which),
                                columnMeasureType(which), -1, shape, option, refCol);
@@ -196,7 +198,7 @@ void MSTable<MSEnum>::addColumnToDesc(TableDesc& td, MSTable<MSEnum>::ColEnum wh
 
 template <class MSEnum>
 void MSTable<MSEnum>::addColumnToDesc(MSTableMaps& maps, MSTable<MSEnum>::ColEnum which, int ndim,
-                                      const String& refCol) {
+                                      const std::string& refCol) {
   MSTableImpl::addColumnToDesc(maps.requiredTD_p, columnName(maps, which),
                                columnDataType(maps, which), columnStandardComment(maps, which),
                                columnUnit(maps, which), columnMeasureType(maps, which), ndim,
@@ -206,7 +208,7 @@ void MSTable<MSEnum>::addColumnToDesc(MSTableMaps& maps, MSTable<MSEnum>::ColEnu
 template <class MSEnum>
 void MSTable<MSEnum>::addColumnToDesc(MSTableMaps& maps, MSTable<MSEnum>::ColEnum which,
                                       const IPosition& shape, ColumnDesc::Option option,
-                                      const String& refCol) {
+                                      const std::string& refCol) {
   MSTableImpl::addColumnToDesc(maps.requiredTD_p, columnName(maps, which),
                                columnDataType(maps, which), columnStandardComment(maps, which),
                                columnUnit(maps, which), columnMeasureType(maps, which), -1, shape,
@@ -227,14 +229,15 @@ void MSTable<MSEnum>::addKeyToDesc(MSTableMaps& maps, MSTable<MSEnum>::KeyEnum k
 
 template <class MSEnum>
 void MSTable<MSEnum>::addColumnCompression(TableDesc& td, MSTable<MSEnum>::ColEnum which,
-                                           bool autoScale, const String& type) {
+                                           bool autoScale, const std::string& type) {
   MSTableImpl::addColumnCompression(td, columnName(which), autoScale, type);
 }
 
 template <class MSEnum>
 void MSTable<MSEnum>::colMapDef(MSTableMaps& maps, MSTable<MSEnum>::ColEnum col,
-                                const String& colName, DataType colType, const String& colComment,
-                                const String& colUnit, const String& colMeasureType) {
+                                const std::string& colName, DataType colType,
+                                const std::string& colComment, const std::string& colUnit,
+                                const std::string& colMeasureType) {
   MSTableImpl::colMapDef(maps.columnMap_p, maps.colDTypeMap_p, maps.colCommentMap_p,
                          maps.colUnitMap_p, maps.colMeasureTypeMap_p, col, colName, colType,
                          colComment, colUnit, colMeasureType);
@@ -242,7 +245,8 @@ void MSTable<MSEnum>::colMapDef(MSTableMaps& maps, MSTable<MSEnum>::ColEnum col,
 
 template <class MSEnum>
 void MSTable<MSEnum>::keyMapDef(MSTableMaps& maps, MSTable<MSEnum>::KeyEnum key,
-                                const String& keyName, DataType keyType, const String& keyComment) {
+                                const std::string& keyName, DataType keyType,
+                                const std::string& keyComment) {
   MSTableImpl::keyMapDef(maps.keywordMap_p, maps.keyDTypeMap_p, maps.keyCommentMap_p, key, keyName,
                          keyType, keyComment);
 }
@@ -263,8 +267,8 @@ const TableDesc& MSTable<MSEnum>::requiredTableDesc() {
 }
 
 template <class MSEnum>
-Table MSTable<MSEnum>::referenceCopy(const String& newTableName,
-                                     const Block<String>& writableColumns) const {
+Table MSTable<MSEnum>::referenceCopy(const std::string& newTableName,
+                                     const Block<std::string>& writableColumns) const {
   return MSTableImpl::referenceCopy(*this, newTableName, writableColumns);
 }
 

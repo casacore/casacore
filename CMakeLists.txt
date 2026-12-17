@@ -1,6 +1,6 @@
 cmake_minimum_required (VERSION 3.14.0)
 
-project(casacore VERSION 3.8.2)
+project(casacore VERSION 3.9.0)
 
 include(CheckCXXCompilerFlag)
 include(CheckCCompilerFlag)

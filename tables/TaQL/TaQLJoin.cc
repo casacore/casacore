@@ -33,6 +33,8 @@
 #include <casacore/casa/BasicSL/STLIO.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 int64_t TaQLJoinRow::findRow(const TableExprId&) { return itsRow; }
@@ -203,7 +205,7 @@ std::shared_ptr<TaQLJoinBase> TaQLJoin::createRecursive(const std::vector<TableE
       joinTree = makeOptDiscrete<int64_t>(*node, mainNodes, joinNodes, rows, level);
     } else if (node->dataType() == TableExprNodeRep::NTString &&
                mainNode->dataType() == TableExprNodeRep::NTString) {
-      joinTree = makeOptDiscrete<String>(*node, mainNodes, joinNodes, rows, level);
+      joinTree = makeOptDiscrete<std::string>(*node, mainNodes, joinNodes, rows, level);
     } else {
       throw TableInvExpr(
           "In a equality join condition only Int and String "
@@ -225,7 +227,7 @@ std::shared_ptr<TaQLJoinBase> TaQLJoin::createRecursive(const std::vector<TableE
       joinTree = makeOptInterval<double>(*set, mainNodes, joinNodes, rows, level);
     } else if (elem->dataType() == TableExprNodeRep::NTString &&
                mainNode->dataType() == TableExprNodeRep::NTString) {
-      joinTree = makeOptInterval<String>(*set, mainNodes, joinNodes, rows, level);
+      joinTree = makeOptInterval<std::string>(*set, mainNodes, joinNodes, rows, level);
     } else {
       throw TableInvExpr(
           "In an interval join condition only Int, Double, Date "
@@ -277,10 +279,10 @@ MArray<DComplex> TaQLJoinColumn::getArrayDComplex(const TableExprId& id) {
   return itsColumn->getArrayDComplex(rownr);
 }
 
-MArray<String> TaQLJoinColumn::getArrayString(const TableExprId& id) {
+MArray<std::string> TaQLJoinColumn::getArrayString(const TableExprId& id) {
   int64_t rownr = itsJoin.findRow(id);
   if (rownr < 0) {
-    return MArray<String>();
+    return MArray<std::string>();
   }
   return itsColumn->getArrayString(rownr);
 }
@@ -399,7 +401,7 @@ TaQLJoinColumnString::TaQLJoinColumnString(const TENShPtr& columnNode, const Tab
     itsData[row] = itsColumn->getString(row);
   }
 }
-String TaQLJoinColumnString::getString(const TableExprId& id) {
+std::string TaQLJoinColumnString::getString(const TableExprId& id) {
   int64_t rownr = itsJoin.findRow(id);
   if (rownr < 0) {
     return "none";

@@ -28,6 +28,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // Constructors
 FunctionalProxy::FunctionalProxy(const Record& rec, int type) : type_(type) {
   if (type == 0)
@@ -40,14 +42,14 @@ FunctionalProxy::~FunctionalProxy() {}
 
 Record FunctionalProxy::fhd2rec() {
   Record rec;
-  String err;
+  std::string err;
   if (!fhd_.toRecord(err, rec)) throw AipsError(err);
   return rec;
 }
 
 Record FunctionalProxy::fhdc2rec() {
   Record rec;
-  String err;
+  std::string err;
   if (!fhdc_.toRecord(err, rec)) throw AipsError(err);
   return rec;
 }
@@ -67,12 +69,12 @@ Record FunctionalProxy::asrecord() {
 }
 
 void FunctionalProxy::rec2fhdc(const Record& rec) {
-  String err;
+  std::string err;
   if (!fhdc_.fromRecord(err, rec)) throw AipsError(err);
 }
 
 void FunctionalProxy::rec2fhd(const Record& rec) {
-  String err;
+  std::string err;
   if (!fhd_.fromRecord(err, rec)) throw AipsError(err);
 }
 
@@ -89,7 +91,7 @@ Vector<double> FunctionalProxy::f(const Vector<double>& val) {
 }
 
 Vector<double> FunctionalProxy::fdf(const Vector<double>& val) {
-  String errmsg;
+  std::string errmsg;
   // this is a workaround until I understand AutoDiff
   FunctionHolder<double> fnh;
   Record rec = fhd2rec();
@@ -130,7 +132,7 @@ Vector<DComplex> FunctionalProxy::fc(const Vector<DComplex>& val) {
 }
 
 Vector<DComplex> FunctionalProxy::fdfc(const Vector<double>& val) {
-  String errmsg;
+  std::string errmsg;
   // this is a workaround until I understand AutoDiff
   FunctionHolder<DComplex> fnh;
   Record rec = fhd2rec();

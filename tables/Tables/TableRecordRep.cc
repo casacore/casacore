@@ -36,6 +36,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableRecordRep::TableRecordRep() : RecordRep() {}
@@ -82,7 +84,7 @@ void TableRecordRep::restructure(const RecordDesc& newDescription, bool recursiv
   }
 }
 
-int TableRecordRep::fieldNumber(const String& name) const { return desc_p.fieldNumber(name); }
+int TableRecordRep::fieldNumber(const std::string& name) const { return desc_p.fieldNumber(name); }
 
 void TableRecordRep::removeData(int whichField, void* ptr, void* vecptr) {
   DataType type = desc_p.type(whichField);
@@ -95,7 +97,7 @@ void TableRecordRep::removeData(int whichField, void* ptr, void* vecptr) {
   }
 }
 
-void TableRecordRep::addFieldToDesc(const String& name, DataType type, const IPosition& shape,
+void TableRecordRep::addFieldToDesc(const std::string& name, DataType type, const IPosition& shape,
                                     bool fixedShape) {
   if (fixedShape) {
     desc_p.addField(name, type, shape);
@@ -106,7 +108,7 @@ void TableRecordRep::addFieldToDesc(const String& name, DataType type, const IPo
 
 void TableRecordRep::removeFieldFromDesc(int whichField) { desc_p.removeField(whichField); }
 
-void TableRecordRep::addField(const String& name, const TableRecord& value,
+void TableRecordRep::addField(const std::string& name, const TableRecord& value,
                               RecordInterface::RecordType type) {
   // When the record is empty, it is variable structured.
   if (value.nfields() == 0) {
@@ -125,9 +127,9 @@ void TableRecordRep::addField(const String& name, const TableRecord& value,
   addDataPtr(ptr);
 }
 
-void TableRecordRep::addField(const String& name, const Table& value,
+void TableRecordRep::addField(const std::string& name, const Table& value,
                               RecordInterface::RecordType type) {
-  String tableDescName;
+  std::string tableDescName;
   // When the new field is fixed, add its description name too.
   if (type == RecordInterface::Fixed) {
     tableDescName = value.tableDesc().getType();
@@ -217,7 +219,8 @@ void TableRecordRep::copy_other(const TableRecordRep& other) {
   }
 }
 
-void* TableRecordRep::get_pointer(int whichField, DataType type, const String& recordType) const {
+void* TableRecordRep::get_pointer(int whichField, DataType type,
+                                  const std::string& recordType) const {
   if (recordType != "TableRecord") {
     throw(AipsError("TableRecordRep::get_pointer - field " + desc_p.name(whichField) +
                     " is not of type TableRecord"));
@@ -288,7 +291,8 @@ void TableRecordRep::merge(const TableRecordRep& other, RecordInterface::Duplica
   }
 }
 
-void TableRecordRep::renameTables(const String& newParentName, const String& oldParentName) {
+void TableRecordRep::renameTables(const std::string& newParentName,
+                                  const std::string& oldParentName) {
   for (unsigned int i = 0; i < nused_p; i++) {
     if (desc_p.type(i) == TpTable) {
       static_cast<TableKeyword*>(data_p[i])->renameTable(newParentName, oldParentName);
@@ -323,7 +327,7 @@ bool TableRecordRep::areTablesMultiUsed() const {
   return false;
 }
 
-void TableRecordRep::print(std::ostream& os, int maxNrValues, const String& indent) const {
+void TableRecordRep::print(std::ostream& os, int maxNrValues, const std::string& indent) const {
   for (unsigned int i = 0; i < nused_p; i++) {
     os << indent << desc_p.name(i) << ": ";
     if (desc_p.type(i) == TpRecord) {
@@ -367,7 +371,7 @@ void TableRecordRep::putData(AipsIO& os, const TableAttr& parentAttr) const {
 void TableRecordRep::getRecord(AipsIO& os, int& recordType, const TableAttr& parentAttr) {
   // Support reading scalar, array, and table keyword sets as records.
   unsigned int version;
-  String type = os.getNextType();
+  std::string type = os.getNextType();
   if (type == "ScalarKeywordSet") {
     version = os.getstart("ScalarKeywordSet");
     getTableKeySet(os, version, parentAttr, 0);
@@ -402,7 +406,7 @@ void TableRecordRep::getData(AipsIO& os, unsigned int version, const TableAttr& 
         static_cast<TableRecord*>(data_p[i])->getData(os, version, parentAttr);
       }
     } else if (type == TpTable) {
-      String name;
+      std::string name;
       os >> name;
       static_cast<TableKeyword*>(data_p[i])->set(name, parentAttr);
     } else {
@@ -436,7 +440,7 @@ void TableRecordRep::getTableKeySet(AipsIO& os, unsigned int version, const Tabl
     getArrayKeys(os);
   }
   if (type > 1) {
-    String key, name;
+    std::string key, name;
     unsigned int i, n;
     os >> n;
     for (i = 0; i < n; i++) {

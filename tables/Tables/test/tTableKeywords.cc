@@ -31,6 +31,7 @@
 #include <casacore/casa/OS/Directory.h>
 #include <casacore/casa/iostream.h>
 #include <unistd.h>
+#include <string>
 
 #include <casacore/casa/namespace.h>
 // This program tests some aspects of the table keywords, mainly
@@ -65,7 +66,7 @@ void createTables() {
   subtab3.rwKeywordSet().defineTable("SubTab4", subtab4);
 }
 
-void readTables(const String& name, bool swap) {
+void readTables(const std::string& name, bool swap) {
   // Reconstruct the main table.
   // Get the sub table from the keyword .
   Table tab(name, Table::Update);
@@ -88,7 +89,7 @@ void readTables(const String& name, bool swap) {
   }
 }
 
-void renameTables(const String& newName, const String& oldName) {
+void renameTables(const std::string& newName, const std::string& oldName) {
   Table tab(oldName, Table::Update);
   tab.rename(newName, Table::New);
   tab.flush();
@@ -104,7 +105,7 @@ void renameTables(const String& newName, const String& oldName) {
   Table tab2(newName);
 }
 
-void copyTables(const String& newName, const String& oldName) {
+void copyTables(const std::string& newName, const std::string& oldName) {
   Table tab(oldName);
   tab.copy(newName, Table::New);
   // Try to open the table with the old name (should succeed).

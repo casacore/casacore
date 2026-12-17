@@ -30,6 +30,8 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Containers/RecordField.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -126,10 +128,10 @@ class SDFeedHandler {
   RORecordFieldPtr<double> intervalField_p, timeField_p, scaReceptorAngleField_p;
   RORecordFieldPtr<Array<double>> beamOffsetField_p, positionField_p, receptorAngleField_p;
   RORecordFieldPtr<Array<Complex>> polResponseField_p;
-  RORecordFieldPtr<String> polarizationTypeField_p;
+  RORecordFieldPtr<std::string> polarizationTypeField_p;
 
   // get the polarization type from the stokes vector
-  void stokesToPolType(const Vector<int> &stokes, Vector<String> &polType);
+  void stokesToPolType(const Vector<int> &stokes, Vector<std::string> &polType);
 
   // cleanup everything
   void clearAll();

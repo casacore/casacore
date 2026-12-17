@@ -28,7 +28,8 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -74,18 +75,18 @@ class MaskSpecifier {
   // # is converted to a Bool by the compiler.
   // <group>
   MaskSpecifier(const char* maskName) : itsFlag(false), itsName(maskName) {}
-  MaskSpecifier(const String& maskName) : itsFlag(false), itsName(maskName) {}
+  MaskSpecifier(const std::string& maskName) : itsFlag(false), itsName(maskName) {}
   // </group>
 
   // Give the flag or name.
   // <group>
   bool useDefault() const { return itsFlag; }
-  const String& name() const { return itsName; }
+  const std::string& name() const { return itsName; }
   // </group>
 
  private:
   bool itsFlag;
-  String itsName;
+  std::string itsName;
 };
 
 }  // namespace casacore

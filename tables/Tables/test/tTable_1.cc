@@ -33,6 +33,8 @@
 #include <casacore/casa/sstream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary> Test program for the SetupNewTable class </summary>
 
 // This program tests the class SetupNewTable and related classes.
@@ -65,7 +67,7 @@ void a(unsigned int nrrow) {
   td.addColumn(ScalarColumnDesc<int>("ac"));
   td.addColumn(ScalarColumnDesc<unsigned int>("ad", "comment for ad"));
   td.addColumn(ScalarColumnDesc<float>("ae"));
-  td.addColumn(ScalarColumnDesc<String>("af"));
+  td.addColumn(ScalarColumnDesc<std::string>("af"));
   td.addColumn(ArrayColumnDesc<float>("arr2", 0));
 
   // Now create a new table from the description.

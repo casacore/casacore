@@ -35,6 +35,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main(int argc, const char* argv[]) {
   try {
     // enable input in no-prompt mode
@@ -57,7 +59,7 @@ int main(int argc, const char* argv[]) {
     inputs.readArguments(argc, argv);
 
     // get and check the input file specification
-    String msin(inputs.getString("ms"));
+    std::string msin(inputs.getString("ms"));
     if (msin == "") {
       msin = inputs.getString("in");
     }
@@ -74,7 +76,7 @@ int main(int argc, const char* argv[]) {
     }
 
     // Get the fitsfile name.
-    String fitsfile(inputs.getString("fitsfile"));
+    std::string fitsfile(inputs.getString("fitsfile"));
     if (fitsfile == "") {
       fitsfile = inputs.getString("out");
     }
@@ -88,7 +90,7 @@ int main(int argc, const char* argv[]) {
     }
 
     // Get the column name.
-    String column(inputs.getString("column"));
+    std::string column(inputs.getString("column"));
 
     // Get the writesyscal.
     bool writeSyscal(inputs.getBool("writesyscal"));

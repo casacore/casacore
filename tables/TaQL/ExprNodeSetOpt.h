@@ -30,6 +30,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/TaQL/ExprNodeRep.h>
 #include <unordered_map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -67,14 +68,14 @@ class TableExprNodeSetOptBase : public TableExprNodeRep {
   // <group>
   bool contains(const TableExprId& id, int64_t value) override;
   bool contains(const TableExprId& id, double value) override;
-  bool contains(const TableExprId& id, String value) override;
+  bool contains(const TableExprId& id, std::string value) override;
   // </group>
   // Tell for each array value if the set contains that value.
   // It calls the scalar <src>contains</src> function for each value.
   // <group>
   MArray<bool> contains(const TableExprId& id, const MArray<int64_t>& value) override;
   MArray<bool> contains(const TableExprId& id, const MArray<double>& value) override;
-  MArray<bool> contains(const TableExprId& id, const MArray<String>& value) override;
+  MArray<bool> contains(const TableExprId& id, const MArray<std::string>& value) override;
   // </group>
   // Tell which key matches a value. -1 = no match.
   // The default implementations throw a 'not implemented' exception.
@@ -83,7 +84,7 @@ class TableExprNodeSetOptBase : public TableExprNodeRep {
   // <group>
   virtual int64_t find(int64_t value) const;
   virtual int64_t find(double value) const;
-  virtual int64_t find(String value) const;
+  virtual int64_t find(std::string value) const;
   // </group>
  private:
   // Explicitly hide base function to prevent warning
@@ -251,7 +252,7 @@ class TableExprNodeSetOptContSet : public TableExprNodeSetOptContSetBase<T> {
  public:
   TableExprNodeSetOptContSet(const TableExprNodeSet& orig, const std::vector<T>& starts,
                              const std::vector<T>& ends, LeftComp leftCmp, RightComp rightCmp,
-                             const String& cmpType);
+                             const std::string& cmpType);
   // Show the node.
   void show(ostream& os, unsigned int indent) const override;
   // Tell which interval contains a value. -1 = no match.
@@ -260,7 +261,7 @@ class TableExprNodeSetOptContSet : public TableExprNodeSetOptContSetBase<T> {
  private:
   LeftComp itsLeftCmp;
   RightComp itsRightCmp;
-  String itsCmpType;
+  std::string itsCmpType;
   // Explicitly hide base function to prevent warning
   using TableExprNodeSetOptBase::find;
 };

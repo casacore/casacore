@@ -32,6 +32,8 @@
 #include <casacore/measures/Measures/MeasRef.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -179,7 +181,7 @@ class ArrayMeasColumn : public TableMeasColumn {
   ArrayMeasColumn();
 
   // Create the ArrayMeasColumn from the table and column Name.
-  ArrayMeasColumn(const Table& tab, const String& columnName);
+  ArrayMeasColumn(const Table& tab, const std::string& columnName);
 
   // Copy constructor (copy semantics).
   ArrayMeasColumn(const ArrayMeasColumn<M>& that);
@@ -190,7 +192,7 @@ class ArrayMeasColumn : public TableMeasColumn {
   void reference(const ArrayMeasColumn<M>& that);
 
   // Attach a column to the object.
-  void attach(const Table& tab, const String& columnName);
+  void attach(const Table& tab, const std::string& columnName);
 
   // Get the Measure array in the specified row.  For get() the supplied
   // array's shape should match the shape in the row unless resize is true.
@@ -248,8 +250,8 @@ class ArrayMeasColumn : public TableMeasColumn {
   ScalarColumn<int>* itsRefIntCol;
   ArrayColumn<int>* itsArrRefIntCol;
   // # Its MeasRef column when references are variable and stored as Strings.
-  ScalarColumn<String>* itsRefStrCol;
-  ArrayColumn<String>* itsArrRefStrCol;
+  ScalarColumn<std::string>* itsRefStrCol;
+  ArrayColumn<std::string>* itsArrRefStrCol;
   // # Column containing its variable offsets.  Only applicable if the
   // # measure references have offsets and they are variable.
   ScalarMeasColumn<M>* itsOffsetCol;

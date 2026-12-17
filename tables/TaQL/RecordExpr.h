@@ -32,6 +32,8 @@
 #include <casacore/casa/Containers/RecordInterface.h>
 #include <casacore/casa/Containers/RecordDesc.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -58,7 +60,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // Make a record expression node for the given field in the record description.
 // <group>
 TableExprNode makeRecordExpr(const RecordDesc& desc, int fieldNumber);
-TableExprNode makeRecordExpr(const RecordDesc& desc, const String& fieldName);
+TableExprNode makeRecordExpr(const RecordDesc& desc, const std::string& fieldName);
 // </group>
 
 // Make a record expression node for the given field in the record.
@@ -72,7 +74,7 @@ inline TableExprNode makeRecordExpr(const RecordInterface& record, int fieldNumb
 // in the record itself, the name must define the 'path' to the field
 // in the subrecord by preceeding the field name with the name(s) of the
 // subrecord(s) separated by dots. E.g. <src>sub1.sub2.fld</src>
-TableExprNode makeRecordExpr(const RecordInterface& record, const String& fieldName);
+TableExprNode makeRecordExpr(const RecordInterface& record, const std::string& fieldName);
 // </group>
 
 }  // namespace casacore

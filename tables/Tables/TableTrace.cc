@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/Tables/TableTrace.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/ColumnDesc.h>
 #include <casacore/tables/Tables/RefRows.h>
 #include <casacore/tables/Tables/TableError.h>
@@ -32,6 +33,8 @@
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/System/AipsrcValue.h>
 #include <casacore/casa/OS/Path.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -44,9 +47,9 @@ int TableTrace::theirDoTrace = 0;
 int TableTrace::theirOper = 0;
 int TableTrace::theirColType = 0;
 std::vector<Regex> TableTrace::theirColumns;
-std::vector<String> TableTrace::theirTables;
+std::vector<std::string> TableTrace::theirTables;
 
-int TableTrace::traceTable(const String& tableName, char oper) {
+int TableTrace::traceTable(const std::string& tableName, char oper) {
   // Open trace file if not done yet.
   std::call_once(theirCallOnceFlag, initTracing);
   int tabid = -1;
@@ -57,7 +60,7 @@ int TableTrace::traceTable(const String& tableName, char oper) {
     int id = tabid;
     if (tabid < 0) {
       // Find a free table entry. If none, append.
-      tabid = findTable(String());
+      tabid = findTable(std::string());
       if (tabid < 0) {
         tabid = theirTables.size();
         theirTables.push_back(tableName);
@@ -74,7 +77,7 @@ int TableTrace::traceTable(const String& tableName, char oper) {
   return tabid;
 }
 
-void TableTrace::traceClose(const String& tableName) {
+void TableTrace::traceClose(const std::string& tableName) {
   std::call_once(theirCallOnceFlag, initTracing);
   if (theirDoTrace > 0) {
     std::lock_guard<std::mutex> locker(theirMutex);
@@ -84,13 +87,13 @@ void TableTrace::traceClose(const String& tableName) {
       *theirStream << "**ERROR** unknown table";
     } else {
       // Free entry.
-      theirTables[tabid] = String();
+      theirTables[tabid] = std::string();
     }
     *theirStream << endl;
   }
 }
 
-void TableTrace::traceFile(int tabid, const String& oper) {
+void TableTrace::traceFile(int tabid, const std::string& oper) {
   std::call_once(theirCallOnceFlag, initTracing);
   if (theirDoTrace > 0) {
     writeTraceFirst(tabid, '*' + oper + '*', 't');
@@ -98,7 +101,7 @@ void TableTrace::traceFile(int tabid, const String& oper) {
   }
 }
 
-void TableTrace::traceRefTable(const String& parentName, char oper) {
+void TableTrace::traceRefTable(const std::string& parentName, char oper) {
   std::call_once(theirCallOnceFlag, initTracing);
   if (theirDoTrace > 1) {
     int tabid = findTable(parentName);
@@ -128,7 +131,7 @@ int TableTrace::traceColumn(const ColumnDesc& cd) {
   return traceCol;
 }
 
-int TableTrace::findTable(const String& name) {
+int TableTrace::findTable(const std::string& name) {
   for (size_t i = 0; i < theirTables.size(); ++i) {
     if (theirTables[i] == name) {
       return i;
@@ -137,7 +140,7 @@ int TableTrace::findTable(const String& name) {
   return -1;
 }
 
-void TableTrace::writeTraceFirst(int tabid, const String& name, char oper) {
+void TableTrace::writeTraceFirst(int tabid, const std::string& name, char oper) {
   // Get current time.
   MVTime time((Time()));
   time.print(*theirStream, MVTime::Format(MVTime::TIME, 9));
@@ -169,34 +172,35 @@ void TableTrace::writeSlice(const IPosition& blc, const IPosition& trc, const IP
   showContainer(*theirStream, inc);
 }
 
-void TableTrace::trace(int tabid, const String& columnName, char oper) {
+void TableTrace::trace(int tabid, const std::string& columnName, char oper) {
   writeTraceFirst(tabid, columnName, oper);
   *theirStream << '*' << endl;
 }
-void TableTrace::trace(int tabid, const String& columnName, char oper, int64_t row) {
+void TableTrace::trace(int tabid, const std::string& columnName, char oper, int64_t row) {
   writeTraceFirst(tabid, columnName, oper);
   *theirStream << row << endl;
 }
-void TableTrace::trace(int tabid, const String& columnName, char oper, const RefRows& rownrs) {
+void TableTrace::trace(int tabid, const std::string& columnName, char oper, const RefRows& rownrs) {
   writeTraceFirst(tabid, columnName, oper);
   writeRefRows(rownrs);
   *theirStream << endl;
 }
 
-void TableTrace::trace(int tabid, const String& columnName, char oper, const IPosition& shape) {
+void TableTrace::trace(int tabid, const std::string& columnName, char oper,
+                       const IPosition& shape) {
   writeTraceFirst(tabid, columnName, oper);
   *theirStream << "* ";
   showContainer(*theirStream, shape);
   *theirStream << endl;
 }
-void TableTrace::trace(int tabid, const String& columnName, char oper, int64_t row,
+void TableTrace::trace(int tabid, const std::string& columnName, char oper, int64_t row,
                        const IPosition& shape) {
   writeTraceFirst(tabid, columnName, oper);
   *theirStream << row << ' ';
   showContainer(*theirStream, shape);
   *theirStream << endl;
 }
-void TableTrace::trace(int tabid, const String& columnName, char oper, const RefRows& rownrs,
+void TableTrace::trace(int tabid, const std::string& columnName, char oper, const RefRows& rownrs,
                        const IPosition& shape) {
   writeTraceFirst(tabid, columnName, oper);
   writeRefRows(rownrs);
@@ -205,7 +209,7 @@ void TableTrace::trace(int tabid, const String& columnName, char oper, const Ref
   *theirStream << endl;
 }
 
-void TableTrace::trace(int tabid, const String& columnName, char oper, const IPosition& shape,
+void TableTrace::trace(int tabid, const std::string& columnName, char oper, const IPosition& shape,
                        const IPosition& blc, const IPosition& trc, const IPosition& inc) {
   writeTraceFirst(tabid, columnName, oper);
   *theirStream << "* ";
@@ -213,7 +217,7 @@ void TableTrace::trace(int tabid, const String& columnName, char oper, const IPo
   writeSlice(blc, trc, inc);
   *theirStream << endl;
 }
-void TableTrace::trace(int tabid, const String& columnName, char oper, int64_t row,
+void TableTrace::trace(int tabid, const std::string& columnName, char oper, int64_t row,
                        const IPosition& shape, const IPosition& blc, const IPosition& trc,
                        const IPosition& inc) {
   writeTraceFirst(tabid, columnName, oper);
@@ -222,7 +226,7 @@ void TableTrace::trace(int tabid, const String& columnName, char oper, int64_t r
   writeSlice(blc, trc, inc);
   *theirStream << endl;
 }
-void TableTrace::trace(int tabid, const String& columnName, char oper, const RefRows& rownrs,
+void TableTrace::trace(int tabid, const std::string& columnName, char oper, const RefRows& rownrs,
                        const IPosition& shape, const IPosition& blc, const IPosition& trc,
                        const IPosition& inc) {
   writeTraceFirst(tabid, columnName, oper);
@@ -237,15 +241,15 @@ void TableTrace::initTracing() {
   // Set initially to no tracing.
   theirDoTrace = -1;
   // Get the file name.
-  String fname;
-  AipsrcValue<String>::find(fname, "table.trace.filename", "");
+  std::string fname;
+  AipsrcValue<std::string>::find(fname, "table.trace.filename", "");
   if (!fname.empty()) {
     if (fname == "stdout") {
       theirStream = &std::cout;
     } else if (fname == "stderr") {
       theirStream = &std::cerr;
     } else {
-      String expName = Path(fname).expandedName();
+      std::string expName = Path(fname).expandedName();
       theirTraceFile.open(fname.c_str());
       if (!theirTraceFile) {
         throw TableError("Could not open table column trace file " + fname);
@@ -262,8 +266,8 @@ void TableTrace::initTracing() {
 
 void TableTrace::initOper() {
   // Get the operations to trace.
-  String operStr;
-  AipsrcValue<String>::find(operStr, "table.trace.operation", "");
+  std::string operStr;
+  AipsrcValue<std::string>::find(operStr, "table.trace.operation", "");
   if (!operStr.empty()) {
     ToLowerCaseInPlace(operStr);
     for (unsigned int i = 0; i < operStr.size(); ++i) {
@@ -280,10 +284,10 @@ void TableTrace::initOper() {
 
 void TableTrace::initColumn() {
   // Get the patterns telling which columns to trace.
-  String typeStr;
-  AipsrcValue<String>::find(typeStr, "table.trace.columntype", "");
-  String colStr;
-  AipsrcValue<String>::find(colStr, "table.trace.column", "");
+  std::string typeStr;
+  AipsrcValue<std::string>::find(typeStr, "table.trace.columntype", "");
+  std::string colStr;
+  AipsrcValue<std::string>::find(colStr, "table.trace.column", "");
   if (!typeStr.empty()) {
     ToLowerCaseInPlace(typeStr);
     for (unsigned int i = 0; i < typeStr.size(); ++i) {
@@ -299,7 +303,7 @@ void TableTrace::initColumn() {
     // If nothing specified, default is array columns.
     theirColType = 2;
   }
-  Vector<String> cols = stringToVector(colStr, ',');
+  Vector<std::string> cols = stringToVector(colStr, ',');
   theirColumns.reserve(cols.size());
   for (unsigned int i = 0; i < cols.size(); ++i) {
     if (!cols[i].empty()) {

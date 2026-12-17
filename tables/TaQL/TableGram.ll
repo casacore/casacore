@@ -30,6 +30,7 @@
 %option nounput
 
 %{
+#include <string>
 #undef YY_INPUT
 #define YY_INPUT(buf,result,max_size) result=tableGramInput(buf,max_size)
 
@@ -531,7 +532,7 @@ PATTREX   {OPERREX}{WHITE}({PATTEX}|{DISTEX})
 <EXPRstate>{PATTREX} {
             tableGramPosition() += yyleng;
             lvalp->valre = new TaQLRegexNode(
-                new TaQLRegexNodeRep (String(TableGramtext,yyleng)));
+                new TaQLRegexNodeRep (std::string(TableGramtext,yyleng)));
             TaQLNode::theirNodesCreated.push_back (lvalp->valre);
             return REGEX;
           }
@@ -660,7 +661,7 @@ PATTREX   {OPERREX}{WHITE}({PATTEX}|{DISTEX})
             tableGramPosition() += yyleng;
             double v = tableGramParseTime (TableGramtext);
             lvalp->val = new TaQLConstNode(
-                new TaQLConstNodeRep (v, String("rad")));
+                new TaQLConstNodeRep (v, "rad"));
             TaQLNode::theirNodesCreated.push_back (lvalp->val);
             return LITERAL;
           }
@@ -670,7 +671,7 @@ PATTREX   {OPERREX}{WHITE}({PATTEX}|{DISTEX})
             char unit[32];
             sscanf (TableGramtext, "%lf%31s", &v, unit);
             lvalp->val = new TaQLConstNode(
-                new TaQLConstNodeRep (v, String(unit)));
+                new TaQLConstNodeRep (v, unit));
             TaQLNode::theirNodesCreated.push_back (lvalp->val);
             return LITERAL;
           }
@@ -716,7 +717,7 @@ PATTREX   {OPERREX}{WHITE}({PATTEX}|{DISTEX})
             yyless(3);     /* unput everything but ALL */
             tableGramPosition() += yyleng;
             lvalp->val = new TaQLConstNode(
-                new TaQLConstNodeRep (String("ALL")));
+                new TaQLConstNodeRep (std::string("ALL")));
             TaQLNode::theirNodesCreated.push_back (lvalp->val);
             return NAME;
           }

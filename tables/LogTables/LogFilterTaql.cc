@@ -26,9 +26,11 @@
 #include <casacore/tables/LogTables/LogFilterTaql.h>
 #include <casacore/tables/LogTables/LogFilterExpr.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-LogFilterTaql::LogFilterTaql(const String& expr) : expr_p(nullptr) {
+LogFilterTaql::LogFilterTaql(const std::string& expr) : expr_p(nullptr) {
   expr_p = new LogFilterExpr(expr);
 }
 

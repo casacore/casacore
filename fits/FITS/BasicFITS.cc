@@ -35,19 +35,21 @@
 
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-Array<float> ReadFITS(const char *FileName, bool &ok, String &ErrorMessage, String *unitName,
-                      Vector<String> *axisNames, Vector<float> *refPixel,
-                      Vector<float> *refLocation, Vector<float> *delta,
-                      std::map<String, double> *keywords, String *objectName) {
+Array<float> ReadFITS(const char *FileName, bool &ok, std::string &ErrorMessage,
+                      std::string *unitName, Vector<std::string> *axisNames,
+                      Vector<float> *refPixel, Vector<float> *refLocation, Vector<float> *delta,
+                      std::map<std::string, double> *keywords, std::string *objectName) {
   Array<float> data;
 
   ok = true;
   FitsInput infile(FileName, FITS::Disk);
   if (infile.err()) {
     ok = false;
-    ErrorMessage = String("Cannot open file ") + String(FileName);
+    ErrorMessage = std::string("Cannot open file ") + FileName;
     return data;
   }
   if (infile.rectype() != FITS::HDURecord || infile.hdutype() != FITS::PrimaryArrayHDU) {
@@ -92,14 +94,14 @@ Array<float> ReadFITS(const char *FileName, bool &ok, String &ErrorMessage, Stri
   return data;
 }
 
-bool WriteFITS(const char *FileName, const Array<float> &array, String &ErrorMessage,
-               const char *unitName, const Vector<String> *axisNames, const Vector<float> *refPixel,
-               const Vector<float> *refLocation, const Vector<float> *delta,
-               const std::map<String, double> *keywords, const char *objectName, int BITPIX,
-               float minPix, float maxPix) {
+bool WriteFITS(const char *FileName, const Array<float> &array, std::string &ErrorMessage,
+               const char *unitName, const Vector<std::string> *axisNames,
+               const Vector<float> *refPixel, const Vector<float> *refLocation,
+               const Vector<float> *delta, const std::map<std::string, double> *keywords,
+               const char *objectName, int BITPIX, float minPix, float maxPix) {
   FitsOutput outfile(FileName, FITS::Disk);
   if (outfile.err()) {
-    ErrorMessage = String("Cannot open file for writing: ") + String(FileName);
+    ErrorMessage = std::string("Cannot open file for writing: ") + FileName;
     return false;
   }
 
@@ -137,7 +139,7 @@ bool WriteFITS(const char *FileName, const Array<float> &array, String &ErrorMes
   }
   if (axisNames) {
     if (axisNames->nelements() != array.ndim()) {
-      ErrorMessage = String("axisNames wrong length");
+      ErrorMessage = "axisNames wrong length";
       return false;
     }
     for (int i = 0; i < int(array.ndim()); i++) {
@@ -146,7 +148,7 @@ bool WriteFITS(const char *FileName, const Array<float> &array, String &ErrorMes
   }
   if (refPixel) {
     if (refPixel->nelements() != array.ndim()) {
-      ErrorMessage = String("refPixel wrong length");
+      ErrorMessage = "refPixel wrong length";
       return false;
     }
     for (int i = 0; i < int(array.ndim()); i++) {
@@ -155,7 +157,7 @@ bool WriteFITS(const char *FileName, const Array<float> &array, String &ErrorMes
   }
   if (refLocation) {
     if (refLocation->nelements() != array.ndim()) {
-      ErrorMessage = String("refLocation wrong length");
+      ErrorMessage = "refLocation wrong length";
       return false;
     }
     for (int i = 0; i < int(array.ndim()); i++) {
@@ -164,7 +166,7 @@ bool WriteFITS(const char *FileName, const Array<float> &array, String &ErrorMes
   }
   if (delta) {
     if (delta->nelements() != array.ndim()) {
-      ErrorMessage = String("delta wrong length");
+      ErrorMessage = "delta wrong length";
       return false;
     }
     for (int i = 0; i < int(array.ndim()); i++) {
@@ -173,7 +175,7 @@ bool WriteFITS(const char *FileName, const Array<float> &array, String &ErrorMes
   }
   if (keywords) {
     for (const auto &elem : *keywords) {
-      String key(elem.first);
+      std::string key(elem.first);
       double val(elem.second);
       // FITS requires upper case, length=8 (or less) keywords
       ToUpperCaseInPlace(key);

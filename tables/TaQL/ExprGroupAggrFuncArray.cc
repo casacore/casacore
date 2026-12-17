@@ -35,6 +35,7 @@
 #include <casacore/tables/TaQL/MArrayLogical.h>
 #include <vector>
 #include <limits>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -430,7 +431,7 @@ double TableExprGroupFractileArrayDouble::getDouble(const vector<TableExprId>& i
     throw TableInvExpr(
         "Cannot compute gfractile; "
         "probably too many data - " +
-        String(x.what()));
+        std::string(x.what()));
   }
 }
 

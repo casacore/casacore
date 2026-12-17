@@ -33,6 +33,7 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <iostream>
 #include <cstdlib>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -54,7 +55,7 @@ void doScalar() {
   AlwaysAssertExit(!JsonValue(1).isNull());
   AlwaysAssertExit(!JsonValue(1.).isNull());
   AlwaysAssertExit(!JsonValue(DComplex()).isNull());
-  AlwaysAssertExit(!JsonValue(String()).isNull());
+  AlwaysAssertExit(!JsonValue(std::string()).isNull());
   AlwaysAssertExit(JsonValue(true).dataType() == TpBool);
   AlwaysAssertExit(JsonValue(1).dataType() == TpInt64);
   AlwaysAssertExit(JsonValue(1.).dataType() == TpDouble);

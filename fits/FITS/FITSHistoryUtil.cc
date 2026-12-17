@@ -39,9 +39,11 @@
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-unsigned int FITSHistoryUtil::getHistoryGroup(Vector<String> &strings, String &groupType,
+unsigned int FITSHistoryUtil::getHistoryGroup(Vector<std::string> &strings, std::string &groupType,
                                               ConstFitsKeywordList &in) {
   LogIO os;
   os << LogOrigin("FITSHistoryUtil", "getHistoryGroup", WHERE);
@@ -49,7 +51,7 @@ unsigned int FITSHistoryUtil::getHistoryGroup(Vector<String> &strings, String &g
   groupType = "";
   const Regex groupstart("^ *[Cc][Aa][Ss][Aa] *[Ss][Tt][Aa][Rr][Tt] *");
   const Regex groupend("^ *[Cc][Aa][Ss][Aa] *[Ed][Nn][Dd]");
-  const String empty;
+  const std::string empty;
 
   // if in is at the top, strangely enough, this gets the first kw
   // if curr() is used, the first kw would be parsed twice
@@ -57,7 +59,7 @@ unsigned int FITSHistoryUtil::getHistoryGroup(Vector<String> &strings, String &g
   unsigned int nFound = 0;
   bool foundStart = false;
 
-  String tmp;
+  std::string tmp;
   while (key) {
     if (key->type() == FITS::NOVALUE && key->kw().name() == FITS::HISTORY) {
       // Found a history card.
@@ -122,8 +124,8 @@ unsigned int FITSHistoryUtil::getHistoryGroup(Vector<String> &strings, String &g
   return nFound;
 }
 
-void FITSHistoryUtil::addHistoryGroup(FitsKeywordList &out, const vector<String> &strings,
-                                      unsigned int nstrings, const String &groupType) {
+void FITSHistoryUtil::addHistoryGroup(FitsKeywordList &out, const vector<std::string> &strings,
+                                      unsigned int nstrings, const std::string &groupType) {
   LogIO os;
   os << LogOrigin("FITSHistoryUtil", "addHistoryGroup", WHERE);
   if (nstrings > strings.size()) {
@@ -135,16 +137,16 @@ void FITSHistoryUtil::addHistoryGroup(FitsKeywordList &out, const vector<String>
   }
 
   if (groupType != "") {
-    String tmp = String("CASA START ") + groupType;
+    std::string tmp = "CASA START " + groupType;
     out.history(tmp.c_str());
   }
 
   const int maxlen = 72;  // 80 - length('HISTORY ');
 
-  String tmp;
+  std::string tmp;
   for (unsigned int i = 0; i < nstrings; i++) {
     // Break at \n if any.
-    Vector<String> lines = stringToVector(strings[i], '\n');
+    Vector<std::string> lines = stringToVector(strings[i], '\n');
     for (unsigned int j = 0; j < lines.nelements(); j++) {
       if (int(lines(j).length()) <= maxlen) {
         out.history(lines(j).c_str());
@@ -177,11 +179,11 @@ void FITSHistoryUtil::addHistoryGroup(FitsKeywordList &out, const vector<String>
   }
 
   if (groupType != "") {
-    out.history((String("CASA END ") + groupType).c_str());
+    out.history(("CASA END " + groupType).c_str());
   }
 }
 
-void FITSHistoryUtil::fromHISTORY(LoggerHolder &logger, const Vector<String> &history,
+void FITSHistoryUtil::fromHISTORY(LoggerHolder &logger, const Vector<std::string> &history,
                                   unsigned int nstrings, bool aipsppFormat) {
   LogIO os;
   os << LogOrigin("FITSHistoryUtil", "fromHistory", WHERE);
@@ -198,8 +200,8 @@ void FITSHistoryUtil::fromHISTORY(LoggerHolder &logger, const Vector<String> &hi
     Regex objectIDPattern("OBJID='.*'");
     MVTime time;
     MEpoch::Types timeSystem;  // we don't care about this for log files!
-    String date, priority, message, location, location2, objid, objid2;
-    String tmp, msg;
+    std::string date, priority, message, location, location2, objid, objid2;
+    std::string tmp, msg;
     double dtime;
     for (unsigned int i = 0; i < nstrings / 2; i++) {
       // The message is the easy part.
@@ -259,20 +261,20 @@ void FITSHistoryUtil::fromHISTORY(LoggerHolder &logger, const Vector<String> &hi
     // Regular FITS HISTORY.
 
     for (unsigned int i = 0; i < nstrings; i++) {
-      sink.writeLocally(-1.0, history(i), String(""), String(""), String(""));
+      sink.writeLocally(-1.0, history(i), std::string(""), std::string(""), std::string(""));
     }
   }
 }
 
-unsigned int FITSHistoryUtil::toHISTORY(vector<String> &history, bool &aipsppFormat,
+unsigned int FITSHistoryUtil::toHISTORY(vector<std::string> &history, bool &aipsppFormat,
                                         unsigned int &nstrings, unsigned int firstLine,
                                         const LoggerHolder &logger) {
-  String priority, message, location, id;
+  std::string priority, message, location, id;
   double timeInSec;
   history.resize(0);
   nstrings = 0;
   bool thisLineFormat;
-  String tmp1, tmp2;
+  std::string tmp1, tmp2;
   //
   unsigned int line = 0;
   for (LoggerHolder::const_iterator iter = logger.begin(); iter != logger.end(); iter++, line++) {

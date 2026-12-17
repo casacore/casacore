@@ -39,6 +39,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary> Test program for class VACEngine </summary>
 
 // This program tests the virtual column engine VACEngine.
@@ -73,7 +75,7 @@ void a() {
   td.comment() = "A test of class TableDesc";
   td.addColumn(ArrayColumnDesc<int>("x"));
   td.addColumn(ArrayColumnDesc<float>("y"));
-  td.addColumn(ArrayColumnDesc<String>("z"));
+  td.addColumn(ArrayColumnDesc<std::string>("z"));
   td.addColumn(ArrayColumnDesc<VACExample>("colA"));
 
   // Now create a new table from the description.
@@ -104,12 +106,12 @@ void a() {
 }
 
 void checkArrs(int st, int len, const Array<int>& x, const Array<float>& y,
-               const Array<String>& z) {
+               const Array<std::string>& z) {
   unsigned int sz = len;
   AlwaysAssertExit(x.size() == sz && y.size() == sz && z.size() == sz);
   AlwaysAssertExit(x.ndim() == 1 && y.ndim() == 1 && z.ndim() == 1);
   for (int j = 0; j < len; ++j) {
-    String expz = std::to_string(st + j + 2);
+    std::string expz = std::to_string(st + j + 2);
     AlwaysAssertExit(x.data()[j] == st + j);
     AlwaysAssertExit(y.data()[j] == st + j + 1);
     AlwaysAssertExit(z.data()[j] == expz);
@@ -120,7 +122,7 @@ void checkVac(int st, int len, const Array<VACExample>& vac) {
   AlwaysAssertExit(vac.size() == static_cast<unsigned int>(len));
   AlwaysAssertExit(vac.ndim() == 1);
   for (int j = 0; j < len; ++j) {
-    String expz = std::to_string(st + j + 2);
+    std::string expz = std::to_string(st + j + 2);
     AlwaysAssertExit(vac.data()[j].x() == st + j);
     AlwaysAssertExit(vac.data()[j].y() == st + j + 1);
     AlwaysAssertExit(vac.data()[j].z() == expz);
@@ -133,13 +135,13 @@ void b() {
   Table tab("tVACEngine_tmp.data");
   ArrayColumn<int> colx(tab, "x");
   ArrayColumn<float> coly(tab, "y");
-  ArrayColumn<String> colz(tab, "z");
+  ArrayColumn<std::string> colz(tab, "z");
   ArrayColumn<VACExample> colA(tab, "colA");
   for (int i = 0; i < 10; i++) {
     cout << "get row " << i << endl;
     Array<int> x = colx.get(i);
     Array<float> y = coly.get(i);
-    Array<String> z = colz.get(i);
+    Array<std::string> z = colz.get(i);
     Array<VACExample> vac = colA.get(i);
     checkArrs(i, i, x, y, z);
     checkVac(i, i, vac);

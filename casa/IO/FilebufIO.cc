@@ -30,7 +30,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <unistd.h>
 #include <fcntl.h>
-#include <errno.h>                 // needed for errno
+#include <errno.h>  // needed for errno
+#include <string>
 #include <casacore/casa/string.h>  // needed for strerror
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -99,7 +100,7 @@ void FilebufIO::fillSeekable() {
   itsOffset = curOff;
 }
 
-String FilebufIO::fileName() const { return ""; }
+std::string FilebufIO::fileName() const { return ""; }
 
 void FilebufIO::flush() {
   if (itsDirty) {
@@ -133,8 +134,7 @@ void FilebufIO::writeBuffer(int64_t offset, const char* buf, int64_t size) {
     if (::traceWRITE(itsFile, const_cast<char*>(buf), size) != size) {
       int error = errno;
       itsSeekOffset = -1;
-      throw AipsError(String("FilebufIO: write error for file ") + fileName() + ": " +
-                      strerror(error));
+      throw AipsError("FilebufIO: write error for file " + fileName() + ": " + strerror(error));
     }
     itsSeekOffset += size;
   }
@@ -148,14 +148,12 @@ int64_t FilebufIO::readBuffer(int64_t offset, char* buf, int64_t size, bool thro
   if (bytesRead < 0) {
     const int error = errno;
     itsSeekOffset = -1;
-    throw AipsError(String("FilebufIO::read error for file ") + fileName() + ": " +
-                    strerror(error));
+    throw AipsError("FilebufIO::read error for file " + fileName() + ": " + strerror(error));
   }
   if (bytesRead != size && throwException) {
     itsSeekOffset = -1;
     throw AipsError("FilebufIO::read - incorrect number of bytes (" + std::to_string(bytesRead) +
-                    " out of " + std::to_string(size) + ") read for file " +
-                    std::string(fileName()));
+                    " out of " + std::to_string(size) + ") read for file " + fileName());
   }
   itsSeekOffset += bytesRead;
   return bytesRead;

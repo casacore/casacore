@@ -30,6 +30,7 @@
 #include <casacore/images/Images/MaskSpecifier.h>
 #include <casacore/casa/Containers/Block.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -88,7 +89,7 @@ class ImageOpener {
 
   // Return the type of an image with the given name.  Will throw an
   // exception if file does not exist.
-  static ImageTypes imageType(const String& fileName);
+  static ImageTypes imageType(const std::string& fileName);
 
   // Define the signature of a function opening an image.
   // Each basic image class (like FITSImage) must have a static open function
@@ -97,7 +98,7 @@ class ImageOpener {
   // In this way a function like openImage can create any image object
   // without the need that all image classes are in the images package.
   // The LogIO object can be used for possible error reporting or logging.
-  typedef LatticeBase* OpenImageFunction(const String& fileName, const MaskSpecifier&);
+  typedef LatticeBase* OpenImageFunction(const std::string& fileName, const MaskSpecifier&);
 
   // Register an openImageFunction.
   static void registerOpenImageFunction(ImageTypes, OpenImageFunction*);
@@ -108,29 +109,31 @@ class ImageOpener {
   // Non-Casacore image types must have been registered to be known.
   // Note that class ImageProxy has a function to open an image from a file
   // or from an image expression.
-  static LatticeBase* openImage(const String& fileName, const MaskSpecifier& = MaskSpecifier());
+  static LatticeBase* openImage(const std::string& fileName,
+                                const MaskSpecifier& = MaskSpecifier());
 
   // Open a Casacore paged image of any data type.
-  static LatticeBase* openPagedImage(const String& fileName,
+  static LatticeBase* openPagedImage(const std::string& fileName,
                                      const MaskSpecifier& = MaskSpecifier());
 
   // Open an HDF5 paged image of any data type.
-  static LatticeBase* openHDF5Image(const String& fileName, const MaskSpecifier& = MaskSpecifier());
+  static LatticeBase* openHDF5Image(const std::string& fileName,
+                                    const MaskSpecifier& = MaskSpecifier());
 
   // Open a persistent image concatenation of any type.
-  static LatticeBase* openImageConcat(const String& fileName);
+  static LatticeBase* openImageConcat(const std::string& fileName);
 
   // Open a persistent image expression of any type.
   // It reads the file written by ImageExpr::save.
-  static LatticeBase* openImageExpr(const String& fileName);
+  static LatticeBase* openImageExpr(const std::string& fileName);
 
   // Parse an image expression and return the ImageExpr<T> object for it.
   // The block of nodes represents optional $i arguments in the expression.
   // The JsonKVMap gives the keys found in a persistent image.expr file.
-  static LatticeBase* openExpr(const String& expr, const Block<LatticeExprNode>& nodes,
-                               const String& fileName = String());
-  static LatticeBase* openExpr(const String& expr, const Block<LatticeExprNode>& nodes,
-                               const String& fileName, const JsonKVMap&);
+  static LatticeBase* openExpr(const std::string& expr, const Block<LatticeExprNode>& nodes,
+                               const std::string& fileName = std::string());
+  static LatticeBase* openExpr(const std::string& expr, const Block<LatticeExprNode>& nodes,
+                               const std::string& fileName, const JsonKVMap&);
 
  private:
   // Mapping of the image type to an openImage function.

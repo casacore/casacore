@@ -33,6 +33,8 @@
 #include <casacore/casa/stdio.h>  // for snprintf
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary> Test program for the StManArrayFile class </summary>
 
 // This program tests the class StManArrayFile.
@@ -83,7 +85,7 @@ void a(bool canonical, unsigned int version, int64_t& off1, int64_t& off2, int64
   bool bbuf[10000];
   int ibuf[10000];
   Complex cbuf[10000];
-  String sbuf[10000];
+  std::string sbuf[10000];
   char str[16];
   for (unsigned int i = 0; i < 10000; i++) {
     if (i % 3 == 0) {
@@ -103,7 +105,7 @@ void a(bool canonical, unsigned int version, int64_t& off1, int64_t& off2, int64
   cout << "Length=" << io.length() << endl;
   // # Note that because the data is not written here (but a bit later),
   // # valgrind gives an uninitialized error when the buffer gets written.
-  l3 = io.putShape(IPosition(2, 2000, 5), off3, static_cast<String*>(nullptr));
+  l3 = io.putShape(IPosition(2, 2000, 5), off3, static_cast<std::string*>(nullptr));
   cout << l3 << " " << off3 << endl;
   cout << "Length=" << io.length() << endl;
   if (version > 0) {
@@ -138,7 +140,7 @@ void b(bool canonical, int64_t off1, int64_t off2, int64_t off3, int64_t off4, i
   bool bbuf[10000];
   int ibuf[10000];
   Complex cbuf[10000];
-  String sbuf[10000], sbufo[10000];
+  std::string sbuf[10000], sbufo[10000];
   char str[16];
   int i;
   for (i = 0; i < 10000; i++) {
@@ -162,7 +164,7 @@ void b(bool canonical, int64_t off1, int64_t off2, int64_t off3, int64_t off4, i
   cout << l4 << " " << shp << " " << nref << endl;
   shp4 = shp;
   cout << "Length=" << io.length() << endl;
-  cout << io.putShape(IPosition(2, 10, 5), offs, static_cast<String*>(nullptr));
+  cout << io.putShape(IPosition(2, 10, 5), offs, static_cast<std::string*>(nullptr));
   cout << " " << offs << endl;
   cout << "Length=" << io.length() << endl;
   io.get(off3 + l3, 0, 4096, sbufo);
@@ -204,7 +206,7 @@ void b(bool canonical, int64_t off1, int64_t off2, int64_t off3, int64_t off4, i
   unsigned int lc2 = io.putShape(shp2, offc2, static_cast<Complex*>(nullptr));
   cout << "copy to " << lc2 << " " << offc2 << endl;
   io.copyArrayComplex(offc2 + lc2, off2 + l2, shp2.product());
-  unsigned int lc3 = io.putShape(shp3, offc3, static_cast<String*>(nullptr));
+  unsigned int lc3 = io.putShape(shp3, offc3, static_cast<std::string*>(nullptr));
   cout << "copy to " << lc3 << " " << offc3 << endl;
   io.copyArrayString(offc3 + lc3, off3 + l3, shp3.product());
   unsigned int lc4 = io.putShape(shp4, offc4, static_cast<bool*>(nullptr));
@@ -221,7 +223,7 @@ void c(bool canonical, int64_t off1, int64_t off2, int64_t off3, int64_t off4) {
   bool bbuf[10000];
   int ibuf[10000];
   Complex cbuf[10000];
-  String sbuf[10000], sbufo[10000];
+  std::string sbuf[10000], sbufo[10000];
   char str[16];
   unsigned int i;
   for (i = 0; i < 10000; i++) {

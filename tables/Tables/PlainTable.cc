@@ -41,6 +41,7 @@
 #include <casacore/casa/OS/File.h>
 #include <casacore/casa/System/AipsrcValue.h>
 #include <time.h>  //# for nanosleep
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -156,9 +157,10 @@ void PlainTable::PlainTableCommon(SetupNewTable& newtab, rownr_t nrrow, bool ini
   }
 }
 
-PlainTable::PlainTable(AipsIO&, unsigned int version, const String& tabname, const String& type,
-                       rownr_t nrrow, int opt, const TableLock& lockOptions,
-                       const TSMOption& tsmOption, bool addToCache, unsigned int locknr)
+PlainTable::PlainTable(AipsIO&, unsigned int version, const std::string& tabname,
+                       const std::string& type, rownr_t nrrow, int opt,
+                       const TableLock& lockOptions, const TSMOption& tsmOption, bool addToCache,
+                       unsigned int locknr)
     : BaseTable(tabname, opt, nrrow),
       tableChanged_p(false),
       addToCache_p(addToCache),
@@ -195,7 +197,7 @@ PlainTable::PlainTable(AipsIO&, unsigned int version, const String& tabname, con
   // # Probably stdio should not be used, but class RegularFileIO or
   // # FilebufIO should do its own buffering and have a sync function.
   AipsIO ios(Table::fileName(tabname), ByteIO::Old);
-  String tp;
+  std::string tp;
   version = ios.getstart("Table");
   if (version > 3) {
     throw TableError("PlainTable version " + std::to_string(version) +
@@ -345,7 +347,7 @@ void PlainTable::reopenRW() {
 
 void PlainTable::changeTiledDataOnly() { changeTiledDataOnly_ = true; }
 
-void PlainTable::renameSubTables(const String& newName, const String& oldName) {
+void PlainTable::renameSubTables(const std::string& newName, const std::string& oldName) {
   rwKeywordSet().renameTables(newName, oldName);
   colSetPtr_p->renameTables(newName, oldName);
 }
@@ -563,7 +565,7 @@ TableRecord& PlainTable::rwKeywordSet() {
 BaseColumn* PlainTable::getColumn(unsigned int columnIndex) const {
   return colSetPtr_p->getColumn(columnIndex);
 }
-BaseColumn* PlainTable::getColumn(const String& columnName) const {
+BaseColumn* PlainTable::getColumn(const std::string& columnName) const {
   return colSetPtr_p->getColumn(columnName);
 }
 
@@ -571,7 +573,7 @@ BaseColumn* PlainTable::getColumn(const String& columnName) const {
 // # of rows and columns is possible.
 bool PlainTable::canAddRow() const { return colSetPtr_p->canAddRow(); }
 bool PlainTable::canRemoveRow() const { return colSetPtr_p->canRemoveRow(); }
-bool PlainTable::canRemoveColumn(const Vector<String>& columnNames) const {
+bool PlainTable::canRemoveColumn(const Vector<std::string>& columnNames) const {
   if (!checkRemoveColumn(columnNames, false)) {
     return false;
   }
@@ -579,7 +581,7 @@ bool PlainTable::canRemoveColumn(const Vector<String>& columnNames) const {
 }
 
 // # Renaming a column is possible.
-bool PlainTable::canRenameColumn(const String& columnName) const {
+bool PlainTable::canRenameColumn(const std::string& columnName) const {
   return colSetPtr_p->canRenameColumn(columnName);
 }
 
@@ -617,8 +619,8 @@ void PlainTable::addColumn(const ColumnDesc& columnDesc, bool) {
   colSetPtr_p->addColumn(columnDesc, bigEndian_p, tsmOption_p, tab);
   tableChanged_p = true;
 }
-void PlainTable::addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
-                           bool) {
+void PlainTable::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager,
+                           bool byName, bool) {
   checkWritable("addColumn");
   Table tab(this);
   colSetPtr_p->addColumn(columnDesc, dataManager, byName, bigEndian_p, tsmOption_p, tab);
@@ -637,25 +639,25 @@ void PlainTable::addColumn(const TableDesc& tableDesc, const DataManager& dataMa
   tableChanged_p = true;
 }
 
-void PlainTable::removeColumn(const Vector<String>& columnNames) {
+void PlainTable::removeColumn(const Vector<std::string>& columnNames) {
   checkWritable("removeColumn");
   colSetPtr_p->removeColumn(columnNames);
   tableChanged_p = true;
 }
 
-void PlainTable::renameColumn(const String& newName, const String& oldName) {
+void PlainTable::renameColumn(const std::string& newName, const std::string& oldName) {
   checkWritable("renameColumn");
   colSetPtr_p->renameColumn(newName, oldName);
   tableChanged_p = true;
 }
 
-void PlainTable::renameHypercolumn(const String& newName, const String& oldName) {
+void PlainTable::renameHypercolumn(const std::string& newName, const std::string& oldName) {
   checkWritable("renameHyperColumn");
   tdescPtr_p->renameHypercolumn(newName, oldName);
   tableChanged_p = true;
 }
 
-DataManager* PlainTable::findDataManager(const String& name, bool byColumn) const {
+DataManager* PlainTable::findDataManager(const std::string& name, bool byColumn) const {
   return colSetPtr_p->findDataManager(name, byColumn);
 }
 
@@ -680,9 +682,9 @@ ByteIO::OpenOption PlainTable::toAipsIOFoption(int tabOpt) {
 void PlainTable::setEndian(int endianFormat) {
   int endOpt = endianFormat;
   if (endOpt == Table::AipsrcEndian) {
-    String opt;
+    std::string opt;
     // Default "big" was used until version 10.1203.00.
-    AipsrcValue<String>::find(opt, "table.endianformat", "local");
+    AipsrcValue<std::string>::find(opt, "table.endianformat", "local");
     ToLowerCaseInPlace(opt);
     if (opt == "big") {
       endOpt = Table::BigEndian;
@@ -704,7 +706,8 @@ void PlainTable::setEndian(int endianFormat) {
 
 void PlainTable::checkWritable(const char* func) const {
   if (!isWritable()) {
-    throw(TableInvOper("Table::" + String(func) + "; table " + tableName() + " is not writable"));
+    throw(TableInvOper("Table::" + std::string(func) + "; table " + tableName() +
+                       " is not writable"));
   }
 }
 

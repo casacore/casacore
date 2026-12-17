@@ -37,6 +37,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -114,8 +116,8 @@ bool LELLattice<T>::prepareScalarExpr() {
 }
 
 template <class T>
-String LELLattice<T>::className() const {
-  return String("LELLattice");
+std::string LELLattice<T>::className() const {
+  return "LELLattice";
 }
 
 template <class T>

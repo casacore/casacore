@@ -31,6 +31,8 @@
 #include <casacore/tables/DataMan/BaseMappedArrayEngine.h>
 #include <casacore/tables/Tables/TableRecord.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -78,7 +80,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // The virtual column data type class has to contain several functions.
 // The example shows how they can be implemented.
 // <dl>
-//  <dt> <src>static String dataTypeId();</src>
+//  <dt> <src>static std::string dataTypeId();</src>
 //  <dd> has to give the (unique) name of the class.
 //  <dt> <src>static IPosition shape();</src>
 //  <dd> This has to return the full shape of the elements in the virtual.
@@ -411,7 +413,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //  <li> default constructor
 //  <li> copy constructor
 //  <li> assignment operator
-//  <li> <src>static String dataTypeId();</src>
+//  <li> <src>static std::string dataTypeId();</src>
 //  <li> <src>static IPosition shape();</src>
 //  <li> <src>static void* newCopyInfo (const TableRecord& record, const IPosition&
 //  virtualElementShape);</src> <li> <src>static void deleteCopyInfo (void* copyInfo);</src> <li>
@@ -454,7 +456,7 @@ class RetypedArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType>
   // StoredColumnName is the name of the column where the converted
   // data will be put and must have data type StoredType.
   // The virtual column using this engine must have data type VirtualType.
-  RetypedArrayEngine(const String& virtualColumnName, const String& storedColumnName);
+  RetypedArrayEngine(const std::string& virtualColumnName, const std::string& storedColumnName);
 
   // Construct an engine to map a virtual column containing arrays with
   // an arbitrary data type to arrays in a stored column.
@@ -464,7 +466,7 @@ class RetypedArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType>
   // The shape and record provided is handed to the newCopyInfo function
   // in the VirtualType class. It can be used to determine how an element
   // has to be handled when the stored data is incomplete.
-  RetypedArrayEngine(const String& virtualColumnName, const String& storedColumnName,
+  RetypedArrayEngine(const std::string& virtualColumnName, const std::string& storedColumnName,
                      const IPosition& virtualElementShape, const TableRecord& extraInformation);
 
   // Construct from a record specification as created by getmanagerSpec().
@@ -478,17 +480,17 @@ class RetypedArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType>
       const RetypedArrayEngine<VirtualType, StoredType>&) = delete;
 
   // Return the type name of the engine (i.e. its class name).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Get the name given to the engine (is the virtual column name).
-  virtual String dataManagerName() const;
+  virtual std::string dataManagerName() const;
 
   // Record a record containing data manager specifications.
   virtual Record dataManagerSpec() const;
 
   // Return the name of the class.
   // This includes the names of the template arguments.
-  static String className();
+  static std::string className();
 
   // Register the class name and the static makeObject "constructor".
   // This will make the engine known to the table system.
@@ -576,7 +578,7 @@ class RetypedArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType>
   // If the engine is commonly used, its registration can be added
   // to the registerAllCtor function in DataManReg.cc.
   // That function gets automatically invoked by the table system.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 };
 
 }  // namespace casacore

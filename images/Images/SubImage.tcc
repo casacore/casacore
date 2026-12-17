@@ -38,6 +38,8 @@
 
 #include <casacore/casa/Arrays.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -177,7 +179,7 @@ void SubImage<T>::setMembers(const Slicer& slicer) {
 }
 
 template <class T>
-String SubImage<T>::imageType() const {
+std::string SubImage<T>::imageType() const {
   return "SubImage";
 }
 
@@ -284,7 +286,7 @@ void SubImage<T>::resize(const TiledShape&) {
 }
 
 template <class T>
-String SubImage<T>::name(bool stripPath) const {
+std::string SubImage<T>::name(bool stripPath) const {
   return itsImagePtr->name(stripPath);
 }
 

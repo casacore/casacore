@@ -32,6 +32,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 WCConcatenation::WCConcatenation(const Block<const ImageRegion*>& regions, const WCBox& extendBox)
@@ -138,11 +140,11 @@ LCRegion* WCConcatenation::doToLCRegion(const CoordinateSystem& cSys, const IPos
   return extptr;
 }
 
-String WCConcatenation::className() { return "WCConcatenation"; }
+std::string WCConcatenation::className() { return "WCConcatenation"; }
 
-String WCConcatenation::type() const { return className(); }
+std::string WCConcatenation::type() const { return className(); }
 
-TableRecord WCConcatenation::toRecord(const String& tableName) const {
+TableRecord WCConcatenation::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("regions", makeRecord(tableName));
@@ -150,7 +152,7 @@ TableRecord WCConcatenation::toRecord(const String& tableName) const {
   return rec;
 }
 
-WCConcatenation* WCConcatenation::fromRecord(const TableRecord& rec, const String& tableName) {
+WCConcatenation* WCConcatenation::fromRecord(const TableRecord& rec, const std::string& tableName) {
   Block<const WCRegion*> regions;
   unmakeRecord(regions, rec.asRecord("regions"), tableName);
   WCRegion* boxptr = WCRegion::fromRecord(rec.asRecord("box"), tableName);

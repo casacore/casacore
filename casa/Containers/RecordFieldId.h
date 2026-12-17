@@ -28,7 +28,8 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -89,7 +90,6 @@ class RecordFieldId {
 
   // Construct it from a field name.
   // <group>
-  RecordFieldId(const String& name);
   RecordFieldId(const std::string& name);
   RecordFieldId(const char* name);
   // </group>
@@ -98,7 +98,7 @@ class RecordFieldId {
   int fieldNumber() const;
 
   // Get the field name.
-  const String& fieldName() const;
+  const std::string& fieldName() const;
 
   // Is the id given by name?
   bool byName() const;
@@ -106,13 +106,10 @@ class RecordFieldId {
  private:
   bool byName_p;
   int number_p;
-  String name_p;
+  std::string name_p;
 };
 
 inline RecordFieldId::RecordFieldId(int fieldNumber) : byName_p(false), number_p(fieldNumber) {}
-
-inline RecordFieldId::RecordFieldId(const String& fieldName)
-    : byName_p(true), number_p(-1), name_p(fieldName) {}
 
 inline RecordFieldId::RecordFieldId(const std::string& fieldName)
     : byName_p(true), number_p(-1), name_p(fieldName) {}
@@ -122,7 +119,7 @@ inline RecordFieldId::RecordFieldId(const char* fieldName)
 
 inline int RecordFieldId::fieldNumber() const { return number_p; }
 
-inline const String& RecordFieldId::fieldName() const { return name_p; }
+inline const std::string& RecordFieldId::fieldName() const { return name_p; }
 
 inline bool RecordFieldId::byName() const { return byName_p; }
 

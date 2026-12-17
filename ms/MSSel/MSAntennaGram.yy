@@ -26,6 +26,7 @@
 */
 
 %{
+#include <string>
   using namespace casacore;
 %}
 
@@ -37,8 +38,8 @@
   double dval;
   Vector<int>* iv;
   std::vector<double>* dv;
-  std::vector<String>* ds;
-  Vector<String>* is;
+  std::vector<std::string>* ds;
+  Vector<std::string>* is;
 }
 
 
@@ -96,7 +97,7 @@
 
   int MSAntennaGramlex (YYSTYPE*);
   bool MSAntennaGramNegate=false;
-  void reportError(char *token,String source=String(""))
+  void reportError(char *token,std::string source = {})
   {
     LogIO logIO;
     ostringstream Mesg,tok;
@@ -439,14 +440,14 @@ antatstation: antcomp AT stationcomp
 
 blregexlist: BLREGEX
               {
-                $$ = new std::vector<String>();
-                $$->push_back (String($1));
+                $$ = new std::vector<std::string>();
+                $$->emplace_back($1);
                 free ($1);
 	      }
            | blregexlist COMMA BLREGEX
               {
 		$$ = $1;
-		$$->push_back (String($3));
+		$$->emplace_back($3);
 		free ($3);
 	      }
 

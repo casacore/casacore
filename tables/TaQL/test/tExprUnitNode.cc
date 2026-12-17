@@ -30,13 +30,15 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for unit handling in selection expressions.
 // </summary>
 
 bool foundError = false;
 
-void checkScaBool(const String& str, const TableExprId& exprid, const TableExprNode& expr,
+void checkScaBool(const std::string& str, const TableExprId& exprid, const TableExprNode& expr,
                   const bool& value) {
   cout << "checkScaBool " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpBool);
@@ -49,7 +51,7 @@ void checkScaBool(const String& str, const TableExprId& exprid, const TableExprN
   }
 }
 
-void checkScaInt(const String& str, const TableExprId& exprid, const TableExprNode& expr,
+void checkScaInt(const std::string& str, const TableExprId& exprid, const TableExprNode& expr,
                  const int& value) {
   cout << "checkScaInt " << str << endl;
   AlwaysAssertExit(expr.dataType() == TpInt64);
@@ -62,8 +64,8 @@ void checkScaInt(const String& str, const TableExprId& exprid, const TableExprNo
   }
 }
 
-void checkScaDouble(const String& str, const TableExprId& exprid, const TableExprNode& expr,
-                    const double& value, const String& unit) {
+void checkScaDouble(const std::string& str, const TableExprId& exprid, const TableExprNode& expr,
+                    const double& value, const std::string& unit) {
   cout << "checkScaDouble " << str << ' ' << expr.unit().getName() << endl;
   AlwaysAssertExit(expr.dataType() == TpDouble);
   AlwaysAssertExit(expr.unit().getName() == unit);

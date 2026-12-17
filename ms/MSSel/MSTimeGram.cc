@@ -38,6 +38,8 @@
 #include <casacore/ms/MSSel/MSSelectableMainColumn.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
 
+#include <string>
+
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
 // # Bison defines WHERE, which is also defined in LogOrigin.h (which
@@ -79,7 +81,7 @@ extern MSTimeParse* thisMSTParser;
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
 //----------------------------------------------------------------------------
 
-int baseMSTimeGramParseCommand(MSTimeParse* parser, const String& command,
+int baseMSTimeGramParseCommand(MSTimeParse* parser, const std::string& command,
                                Matrix<double>& selectedTimeList) {
   int ret;
   try {
@@ -92,7 +94,7 @@ int baseMSTimeGramParseCommand(MSTimeParse* parser, const String& command,
     ret = MSTimeGramparse();  // parse command string
     selectedTimeList = parser->selectedTimes();
   } catch (MSSelectionTimeError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msTimeGramPosition() + 1, command);
     x.addMessage(newMesgs);
     throw;
@@ -100,7 +102,7 @@ int baseMSTimeGramParseCommand(MSTimeParse* parser, const String& command,
   return ret;
 }
 
-int msTimeGramParseCommand(const MeasurementSet* ms, const String& command,
+int msTimeGramParseCommand(const MeasurementSet* ms, const std::string& command,
                            const TableExprNode& colAsTEN,
                            MSSelectableMainColumn& msMainColInterface,
                            const TableExprNode& otherTens, Matrix<double>& selectedTimeList) {
@@ -116,7 +118,7 @@ int msTimeGramParseCommand(const MeasurementSet* ms, const String& command,
   return ret;
 }
 
-int msTimeGramParseCommand(const MeasurementSet* ms, const String& command,
+int msTimeGramParseCommand(const MeasurementSet* ms, const std::string& command,
                            const TableExprNode& otherTens, Matrix<double>& selectedTimeList) {
   MSTimeParse* thisParser = new MSTimeParse(ms, otherTens);
   int ret;
@@ -150,7 +152,7 @@ int msTimeGramParseCommand(const MeasurementSet* ms, const String& command,
   //   }
   // return ret;
 }
-int msTimeGramParseCommand(const MeasurementSet* ms, const String& command,
+int msTimeGramParseCommand(const MeasurementSet* ms, const std::string& command,
                            const TableExprNode& otherTens) {
   Matrix<double> timeList;
   int ret;
@@ -164,7 +166,7 @@ int msTimeGramParseCommand(const MeasurementSet* ms, const String& command,
     MSTimeParse::thisMSTParser = &parser;
     ret = MSTimeGramparse();  // parse command string
   } catch (MSSelectionTimeError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msTimeGramPosition() + 1, command);
     x.addMessage(newMesgs);
     throw;
@@ -197,11 +199,11 @@ int msTimeGramInput(char* buf, int max_size) {
 //----------------------------------------------------------------------------
 void MSTimeGramerror(const char*) {
   throw(MSSelectionTimeParseError("MSSelection time error: Parse error at or near token '" +
-                                  String(MSTimeGramtext) + "'"));
+                                  std::string(MSTimeGramtext) + "'"));
 }
 
-String msTimeGramRemoveEscapes(const String& in) {
-  String out;
+std::string msTimeGramRemoveEscapes(const std::string& in) {
+  std::string out;
   int leng = in.length();
   for (int i = 0; i < leng; i++) {
     if (in[i] == '\\') {

@@ -35,6 +35,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -84,7 +86,7 @@ ImageInterface<T>* ExtendImage<T>::cloneII() const {
 }
 
 template <class T>
-String ExtendImage<T>::imageType() const {
+std::string ExtendImage<T>::imageType() const {
   return "ExtendImage";
 }
 
@@ -143,7 +145,7 @@ void ExtendImage<T>::resize(const TiledShape&) {
 }
 
 template <class T>
-String ExtendImage<T>::name(bool stripPath) const {
+std::string ExtendImage<T>::name(bool stripPath) const {
   return itsImagePtr->name(stripPath);
 }
 

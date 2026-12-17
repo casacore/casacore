@@ -30,7 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/TiledStMan.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -188,9 +189,9 @@ class TiledShapeStMan : public TiledStMan {
   // the name of the arguments in uppercase. If not defined, their
   // default value is used.
   // <group>
-  TiledShapeStMan(const String& hypercolumnName, const IPosition& defaultTileShape,
+  TiledShapeStMan(const std::string& hypercolumnName, const IPosition& defaultTileShape,
                   uint64_t maximumCacheSize = 0);
-  TiledShapeStMan(const String& hypercolumnName, const Record& spec);
+  TiledShapeStMan(const std::string& hypercolumnName, const Record& spec);
   // </group>
 
   ~TiledShapeStMan();
@@ -206,7 +207,7 @@ class TiledShapeStMan : public TiledStMan {
   virtual DataManager* clone() const;
 
   // Get the type name of the data manager (i.e. TiledShapeStMan).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Return a record containing data manager specifications and info.
   virtual Record dataManagerSpec() const;
@@ -228,7 +229,7 @@ class TiledShapeStMan : public TiledStMan {
 
   // Make the object from the type name string.
   // This function gets registered in the DataManager "constructor" map.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 
  private:
   // Create a TiledShapeStMan.
@@ -270,7 +271,7 @@ class TiledShapeStMan : public TiledStMan {
   virtual TSMCube* getHypercube(rownr_t rownr, IPosition& position);
 
   // Check if the hypercolumn definition fits this storage manager.
-  virtual void setupCheck(const TableDesc& tableDesc, const Vector<String>& dataNames) const;
+  virtual void setupCheck(const TableDesc& tableDesc, const Vector<std::string>& dataNames) const;
 
   // Flush and optionally fsync the data.
   // It returns a true status if it had to flush (i.e. if data have changed).

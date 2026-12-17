@@ -32,12 +32,13 @@
 #include <casacore/casa/Utilities/Compare.h>
 #include <casacore/casa/Containers/Block.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class TableColumn;
 class RefTable;
-class String;
 
 // <summary>
 // Base class for table iterator
@@ -90,7 +91,7 @@ class BaseTableIterator {
   // iteration boundary. This improves performance in general but will
   // break existing applications that change the comparison objects
   // (cmpObjs) between iterations.
-  BaseTableIterator(const std::shared_ptr<BaseTable>&, const Block<String>& columnNames,
+  BaseTableIterator(const std::shared_ptr<BaseTable>&, const Block<std::string>& columnNames,
                     const Block<std::shared_ptr<BaseCompare>>& cmpObjs, const Block<int>& orders,
                     int option, bool cacheIterationBoundaries = false);
 
@@ -115,13 +116,13 @@ class BaseTableIterator {
   // comparison function) to terminate the most recent call to next()
   // Enables clients to sense iteration boundary properties
   // and organize associated iterations
-  inline const String& keyChangeAtLastNext() const { return keyChangeAtLastNext_p; }
+  inline const std::string& keyChangeAtLastNext() const { return keyChangeAtLastNext_p; }
 
  protected:
   std::shared_ptr<BaseTable> sortTab_p;  // # Table sorted in iteration order
   rownr_t lastRow_p;                     // # last row used from reftab
   unsigned int nrkeys_p;                 // # nr of columns in group
-  String keyChangeAtLastNext_p;          // # name of column that terminated most recent next()
+  std::string keyChangeAtLastNext_p;     // # name of column that terminated most recent next()
   Block<BaseColumn*> colPtr_p;           // # pointer to column objects
   Block<std::shared_ptr<BaseCompare>> cmpObj_p;  // # comparison object per column
 

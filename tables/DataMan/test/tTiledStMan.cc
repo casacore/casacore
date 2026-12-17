@@ -31,6 +31,8 @@
 #include <casacore/casa/sstream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for TiledStMan class.
 // </summary>
@@ -40,7 +42,7 @@
 // compares the results with the reference output file.
 
 void doIt(unsigned int tileSize);
-IPosition getVec(unsigned int nrdim, const String& prompt);
+IPosition getVec(unsigned int nrdim, const std::string& prompt);
 
 int main(int argc, const char* argv[]) {
   // Get the command line arguments as cube shape, tile shape.
@@ -76,10 +78,10 @@ void doIt(unsigned int tileSize) {
   }
 }
 
-IPosition getVec(unsigned int nrdim, const String& prompt) {
+IPosition getVec(unsigned int nrdim, const std::string& prompt) {
   while (true) {
     cout << prompt;
-    String str;
+    std::string str;
     cin >> str;
     if (str == "end") {
       return IPosition();

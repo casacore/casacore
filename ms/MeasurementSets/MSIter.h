@@ -35,9 +35,10 @@
 #include <casacore/measures/Measures/MPosition.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
 #include <casacore/casa/Utilities/Compare.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/scimath/Mathematics/SquareMatrix.h>
 #include <casacore/scimath/Mathematics/RigidVector.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -208,11 +209,11 @@ class MSIter {
   // all possible values of ANTENNA1 for the first DDId, then it will start
   // the iterations for the second DDId and so on.
   MSIter(const MeasurementSet& ms,
-         const std::vector<std::pair<String, std::shared_ptr<BaseCompare>>>& sortColumns);
+         const std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>>& sortColumns);
 
   // Same as above with multiple MSs as input.
   MSIter(const Block<MeasurementSet>& mss,
-         const std::vector<std::pair<String, std::shared_ptr<BaseCompare>>>& sortColumns);
+         const std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>>& sortColumns);
 
   // Copy construct. This calls the assigment operator.
   MSIter(const MSIter& other);
@@ -243,7 +244,7 @@ class MSIter {
   virtual MSIter& operator++();
 
   // Report Name of slowest column that changes at end of current iteration
-  const String& keyChange() const;
+  const std::string& keyChange() const;
 
   // Return the current Table iteration
   Table table() const;
@@ -352,7 +353,7 @@ class MSIter {
   const Cube<double>& receptorAngles() const;
 
   // Return a string mount identifier for each antenna
-  const Vector<String>& antennaMounts() const;
+  const Vector<std::string>& antennaMounts() const;
 
   // Return a cube containing pairs of coordinate offset for each receptor
   // of each feed (values are in radians, coordinate system is fixed with
@@ -391,14 +392,15 @@ class MSIter {
   const MDirection phaseCenter(const int fldID, const double timeStamp) const;
 
   // return FIELD table associated current fieldname and sourcename respectively
-  const String& fieldName() const;
-  const String& sourceName() const;
+  const std::string& fieldName() const;
+  const std::string& sourceName() const;
 
  protected:
   // handle the construction details
   void construct(const Block<int>& sortColumns, bool addDefaultSortColumns);
   // handle the construction details using explicit comparison functions
-  void construct(const std::vector<std::pair<String, std::shared_ptr<BaseCompare>>>& sortColumns);
+  void construct(
+      const std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>>& sortColumns);
   // advance the iteration
   void advance();
   // set the iteration state
@@ -432,8 +434,8 @@ class MSIter {
   std::shared_ptr<MSColumns> msc_p;
   Table curTable_p;
   int curArrayIdFirst_p, lastArrayId_p, curSourceIdFirst_p;
-  mutable String curFieldNameFirst_p;
-  String curSourceNameFirst_p;
+  mutable std::string curFieldNameFirst_p;
+  std::string curSourceNameFirst_p;
   mutable int curFieldIdFirst_p;
   int lastFieldId_p;
   // These variables point to the current (as in this iteration)
@@ -475,7 +477,7 @@ class MSIter {
   mutable Vector<SquareMatrix<Complex, 2>> CJonesFeed0_p;  // a temporary reference
                                                            // similar to receptorAngle_p
   mutable Matrix<SquareMatrix<Complex, 2>> CJones_p;
-  Vector<String> antennaMounts_p;                      // a string mount identifier for each
+  Vector<std::string> antennaMounts_p;                 // a string mount identifier for each
                                                        // antenna (e.g. EQUATORIAL, ALT-AZ,...)
   mutable Cube<RigidVector<double, 2>> beamOffsets_p;  // angular offsets (two values for
                                                        // each element of the cube in radians)
@@ -567,7 +569,7 @@ inline const Cube<double>& MSIter::receptorAngles() const {
   if (!feedInfoCached_p) setFeedInfo();
   return receptorAngles_p;
 }
-inline const Vector<String>& MSIter::antennaMounts() const { return antennaMounts_p; }
+inline const Vector<std::string>& MSIter::antennaMounts() const { return antennaMounts_p; }
 inline const Cube<RigidVector<double, 2>>& MSIter::getBeamOffsets() const {
   if (!feedInfoCached_p) setFeedInfo();
   return beamOffsets_p;

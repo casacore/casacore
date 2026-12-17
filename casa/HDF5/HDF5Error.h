@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # This header file defines the error classes belonging to the table
@@ -53,7 +55,7 @@ class HDF5Error : public AipsError {
   // The default constructor generates the message "HDF5 error".
   HDF5Error(Category c = GENERAL);
   // Construct with given message.
-  HDF5Error(const String& message, Category c = GENERAL);
+  HDF5Error(const std::string& message, Category c = GENERAL);
   ~HDF5Error() noexcept;
 };
 

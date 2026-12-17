@@ -37,6 +37,8 @@
 #include <casacore/measures/Measures/MeasComet.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Representation class
@@ -140,7 +142,7 @@ void MeasFrame::resetEpoch(const MVEpoch &val) {
     rep->epval->set(val);
     rep->mymcf->resetEpoch();
   } else {
-    errorReset(String("Epoch"));
+    errorReset(std::string("Epoch"));
   }
 }
 
@@ -151,7 +153,7 @@ void MeasFrame::resetEpoch(const Measure &val) {
     rep.Unfreeze(state);
     makeEpoch();
   } else {
-    errorReset(String("Epoch"));
+    errorReset(std::string("Epoch"));
   }
 }
 
@@ -166,7 +168,7 @@ void MeasFrame::resetPosition(const MVPosition &val) {
     rep->posval->set(val);
     rep->mymcf->resetPosition();
   } else {
-    errorReset(String("Position"));
+    errorReset(std::string("Position"));
   }
 }
 
@@ -177,7 +179,7 @@ void MeasFrame::resetPosition(const Measure &val) {
     rep.Unfreeze(state);
     makePosition();
   } else {
-    errorReset(String("Position"));
+    errorReset(std::string("Position"));
   }
 }
 
@@ -192,7 +194,7 @@ void MeasFrame::resetDirection(const MVDirection &val) {
     rep->dirval->set(val);
     rep->mymcf->resetDirection();
   } else {
-    errorReset(String("Direction"));
+    errorReset(std::string("Direction"));
   }
 }
 
@@ -203,7 +205,7 @@ void MeasFrame::resetDirection(const Measure &val) {
     rep.Unfreeze(state);
     makeDirection();
   } else {
-    errorReset(String("Direction"));
+    errorReset(std::string("Direction"));
   }
 }
 
@@ -220,7 +222,7 @@ void MeasFrame::resetRadialVelocity(const MVRadialVelocity &val) {
     rep->radval->set(val);
     rep->mymcf->resetRadialVelocity();
   } else {
-    errorReset(String("RadialVelocity"));
+    errorReset(std::string("RadialVelocity"));
   }
 }
 
@@ -231,7 +233,7 @@ void MeasFrame::resetRadialVelocity(const Measure &val) {
     rep.Unfreeze(state);
     makeRadialVelocity();
   } else {
-    errorReset(String("RadialVelocity"));
+    errorReset(std::string("RadialVelocity"));
   }
 }
 
@@ -239,7 +241,7 @@ void MeasFrame::resetComet(const MeasComet &val) {
   if (rep && rep->comval) {
     fill(&val);
   } else {
-    errorReset(String("Comet"));
+    errorReset(std::string("Comet"));
   }
 }
 
@@ -464,7 +466,7 @@ void MeasFrame::makeRadialVelocity() { rep->mymcf->makeRadialVelocity(*this); }
 
 void MeasFrame::makeComet() { rep->mymcf->makeComet(); }
 
-void MeasFrame::errorReset(const String &txt) {
+void MeasFrame::errorReset(const std::string &txt) {
   throw(AipsError("Attempt to reset non-existent frame member " + txt));
 }
 

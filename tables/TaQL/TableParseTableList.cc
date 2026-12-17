@@ -35,10 +35,12 @@
 #include <casacore/casa/Containers/ValueHolder.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TableParsePair::TableParsePair(const Table& table, int tabnr, const String& name,
-                               const String& shorthand, int joinIndex)
+TableParsePair::TableParsePair(const Table& table, int tabnr, const std::string& name,
+                               const std::string& shorthand, int joinIndex)
     : tabnr_p(tabnr),
       joinIndex_p(joinIndex),
       name_p(name),
@@ -50,8 +52,8 @@ TableExprInfo TableParsePair::getTableInfo() const {
 }
 
 // # Construct a TableParse object and add it to the container.
-Table TableParseTableList::addTable(int tabnr, const String& name, const Table& ftab,
-                                    const String& shorthand, bool addToFromList,
+Table TableParseTableList::addTable(int tabnr, const std::string& name, const Table& ftab,
+                                    const std::string& shorthand, bool addToFromList,
                                     const std::vector<const Table*>& tempTables,
                                     const std::vector<TableParseQuery*>& stack, int joinIndex) {
   Table table = TableParseUtil::getTable(tabnr, name, ftab, tempTables, stack);
@@ -77,7 +79,7 @@ void TableParseTableList::replaceTable(const Table& table) {
   itsFromTables[0].replaceTable(table);
 }
 
-TableParsePair TableParseTableList::findTable(const String& shorthand, bool doWith,
+TableParsePair TableParseTableList::findTable(const std::string& shorthand, bool doWith,
                                               const std::vector<TableParseQuery*>& stack) {
   TableParsePair tab;
   for (int i = stack.size() - 1; i >= 0; i--) {
@@ -89,7 +91,7 @@ TableParsePair TableParseTableList::findTable(const String& shorthand, bool doWi
   return tab;
 }
 
-TableParsePair TableParseTableList::findTable(const String& shorthand, bool doWith) const {
+TableParsePair TableParseTableList::findTable(const std::string& shorthand, bool doWith) const {
   // # If no shorthand given, first table is taken (if there).
   for (unsigned int i = 0; i < itsFromTables.size(); i++) {
     if (itsFromTables[i].test(shorthand)) {

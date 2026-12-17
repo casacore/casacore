@@ -358,8 +358,8 @@ int main() {
       LSQaips lsq6;
       lsq6 = lsq5;
       lsq6.solve(sol1);
-      sd1 = lsq5.getSD();
-      mu1 = lsq5.getWeightedSD();
+      sd1 = lsq6.getSD();
+      mu1 = lsq6.getWeightedSD();
       for (unsigned int i = 0; i < 6; i++) {
         cout << "Sol" << i << ": " << Y(sol1[i], 1e-12) << ", " << Y(sd1, 0.0006) << ", "
              << Y(mu1, 0.0006) << endl;
@@ -451,8 +451,8 @@ int main() {
     lsqc1.invert(nr);
     showdt(lsqc1);
     lsqc1.solve(sol);
-    mu = lsq5.getSD();
-    me = lsq5.getWeightedSD();
+    mu = lsqc1.getSD();
+    me = lsqc1.getWeightedSD();
     cout << "Sol";
     for (unsigned int i4 = 0; i4 < 2 * N; i4++) {
       cout << ": " << sol[i4];
@@ -484,8 +484,8 @@ int main() {
       unsigned int nr;
       lsqc1.invert(nr);
       lsqc1.solve(sol);
-      mu = lsq5.getSD();
-      me = lsq5.getWeightedSD();
+      mu = lsqc1.getSD();
+      me = lsqc1.getWeightedSD();
       cout << "Sol";
       for (unsigned int i4 = 0; i4 < 2 * N; i4++) {
         cout << ": " << sol[i4];

@@ -34,6 +34,8 @@
 #include <casacore/measures/Measures/MConvertBase.h>
 #include <casacore/measures/Measures/MFrequency.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -42,7 +44,6 @@ class MDoppler;
 class MVPosition;
 class MVDirection;
 class Aberration;
-class String;
 
 // # Typedefs
 
@@ -101,7 +102,7 @@ class MCFrequency : public MCBase {
 
   // # Member functions
   //  Show the state of the conversion engine (mainly for debugging purposes)
-  static String showState();
+  static std::string showState();
 
  private:
   // # Enumerations

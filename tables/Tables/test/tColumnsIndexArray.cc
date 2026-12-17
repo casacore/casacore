@@ -41,6 +41,8 @@
 #include <casacore/casa/stdio.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the ColumnsIndexArray class
 // </summary>
@@ -52,7 +54,7 @@ void a() {
   td.comment() = "A test of class Table";
   td.addColumn(ArrayColumnDesc<int>("aint"));
   td.addColumn(ArrayColumnDesc<unsigned int>("auint"));
-  td.addColumn(ArrayColumnDesc<String>("astring"));
+  td.addColumn(ArrayColumnDesc<std::string>("astring"));
 
   // Now create a new table from the description.
   const int nrrow = 10;
@@ -60,12 +62,12 @@ void a() {
   Table tab(newtab, nrrow);
   ArrayColumn<int> aint(tab, "aint");
   ArrayColumn<unsigned int> auint(tab, "auint");
-  ArrayColumn<String> astring(tab, "astring");
+  ArrayColumn<std::string> astring(tab, "astring");
   Array<int> arri(IPosition(1, 3));
   indgen(arri);
   Array<unsigned int> arrui(IPosition(1, 3));
   indgen(arrui);
-  Array<String> arrstr(IPosition(1, 3));
+  Array<std::string> arrstr(IPosition(1, 3));
   arrstr = "aa";
   for (int i = 0; i < nrrow; i++) {
     if (i % 2 == 0) {
@@ -88,7 +90,7 @@ void b() {
   AlwaysAssertExit(!colInx9.isUnique());
   RecordFieldPtr<int> aint(colInx3.accessKey(), "aint");
   RecordFieldPtr<unsigned int> auint(colInx4.accessKey(), "auint");
-  RecordFieldPtr<String> astring(colInx9.accessKey(), "astring");
+  RecordFieldPtr<std::string> astring(colInx9.accessKey(), "astring");
   Record rec;
   bool found;
   // Find the 15 values.

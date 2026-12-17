@@ -28,7 +28,8 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -169,7 +170,7 @@ class TableInfo {
   // Create the object reading it from the given file name.
   // If the file does not exist, type, subtype and readme are
   // initialized to a blank string.
-  explicit TableInfo(const String& fileName);
+  explicit TableInfo(const std::string& fileName);
 
   // Create a TableInfo object of one of the predefined types.
   // This is a centralised way of setting the Table type only.
@@ -185,21 +186,21 @@ class TableInfo {
 
   // Get the table (sub)type.
   // <group>
-  const String& type() const;
-  const String& subType() const;
+  const std::string& type() const;
+  const std::string& subType() const;
   // </group>
 
   // Get the readme.
-  const String& readme() const;
+  const std::string& readme() const;
 
   // Set the table (sub)type.
-  void setType(const String& type);
-  void setSubType(const String& subType);
+  void setType(const std::string& type);
+  void setSubType(const std::string& subType);
 
   // Convert the Type enumerator to a type and subType string
   // <group>
-  static String type(Type tableType);
-  static String subType(Type tableType);
+  static std::string type(Type tableType);
+  static std::string subType(Type tableType);
   // </group>
 
   // Clear the readme.
@@ -207,21 +208,21 @@ class TableInfo {
 
   // Add a line to the readme.
   // It will itself add a newline character ('\n') to the end of the line.
-  void readmeAddLine(const String& readmeLine);
+  void readmeAddLine(const std::string& readmeLine);
 
   // Write the TableInfo object.
-  void flush(const String& fileName);
+  void flush(const std::string& fileName);
 
  private:
-  String type_p;
-  String subType_p;
-  String readme_p;
+  std::string type_p;
+  std::string subType_p;
+  std::string readme_p;
   bool writeIt_p;  // true = object has changed, so has to be written
 };
 
-inline const String& TableInfo::type() const { return type_p; }
-inline const String& TableInfo::subType() const { return subType_p; }
-inline const String& TableInfo::readme() const { return readme_p; }
+inline const std::string& TableInfo::type() const { return type_p; }
+inline const std::string& TableInfo::subType() const { return subType_p; }
+inline const std::string& TableInfo::readme() const { return readme_p; }
 
 }  // namespace casacore
 

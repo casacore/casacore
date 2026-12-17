@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/aips.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/ms/MSOper/MSMetaData.h>
 
@@ -40,6 +41,7 @@
 
 #include <casacore/casa/BasicSL/STLIO.h>
 #include <iomanip>
+#include <string>
 
 #include <casacore/casa/namespace.h>
 
@@ -54,9 +56,9 @@ void _printSet(const std::set<unsigned int>& set) {
   cout << std::endl;
 }
 
-void _printSet(const std::set<String>& set) {
-  const std::set<String>::const_iterator end = set.end();
-  for (std::set<String>::const_iterator iter = set.begin(); iter != end; ++iter) {
+void _printSet(const std::set<std::string>& set) {
+  const std::set<std::string>::const_iterator end = set.end();
+  for (std::set<std::string>::const_iterator iter = set.begin(); iter != end; ++iter) {
     if (iter != set.begin()) {
       cout << ", ";
     }
@@ -120,41 +122,42 @@ void testIt(MSMetaData& md) {
     AlwaysAssert(scans == exp, AipsError);
     cout << "*** cache size " << md.getCache() << std::endl;
   }
-  std::set<String> uniqueIntents;
+  std::set<std::string> uniqueIntents;
   cout << "*** test getIntentsForScan()" << std::endl;
   ScanKey scanKey;
   scanKey.obsID = 0;
   scanKey.arrayID = 0;
   for (std::set<int>::const_iterator scanNum = scans.begin(); scanNum != scans.end(); ++scanNum) {
     scanKey.scan = *scanNum;
-    std::set<String> intents = md.getIntentsForScan(scanKey);
-    std::set<String> exp;
+    std::set<std::string> intents = md.getIntentsForScan(scanKey);
+    std::set<std::string> exp;
 
     if (*scanNum == 1 || *scanNum == 5 || *scanNum == 8) {
-      String mystr[] = {"CALIBRATE_POINTING#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+      std::string mystr[] = {"CALIBRATE_POINTING#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 2);
     } else if (*scanNum == 2) {
-      String mystr[] = {"CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE", "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
-                        "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+      std::string mystr[] = {"CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
+                             "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
+                             "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 4);
     } else if (*scanNum == 3 || *scanNum == 6 || *scanNum == 9 || *scanNum == 11 ||
                *scanNum == 13 || *scanNum == 15 || *scanNum == 17 || *scanNum == 19 ||
                *scanNum == 22 || *scanNum == 24 || *scanNum == 26 || *scanNum == 29 ||
                *scanNum == 31) {
-      String mystr[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                        "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+      std::string mystr[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
+                             "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 4);
     } else if (*scanNum == 4) {
-      String mystr[] = {"CALIBRATE_BANDPASS#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
-                        "CALIBRATE_WVR#ON_SOURCE"};
+      std::string mystr[] = {"CALIBRATE_BANDPASS#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
+                             "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 3);
     } else if (*scanNum == 7) {
-      String mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
-                        "CALIBRATE_WVR#ON_SOURCE"};
+      std::string mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
+                             "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 3);
     } else if (*scanNum == 10 || *scanNum == 14 || *scanNum == 18 || *scanNum == 21 ||
                *scanNum == 25 || *scanNum == 28 || *scanNum == 32) {
-      String mystr[] = {"CALIBRATE_PHASE#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+      std::string mystr[] = {"CALIBRATE_PHASE#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 2);
     } else if (*scanNum == 12 || *scanNum == 16 || *scanNum == 20 || *scanNum == 23 ||
                *scanNum == 27 || *scanNum == 30) {
@@ -194,35 +197,35 @@ void testIt(MSMetaData& md) {
   AlwaysAssert(md.nSpw(false) == 40, AipsError);
   cout << "*** test getIntentsForSpw()" << std::endl;
   for (unsigned int spw = 0; spw < nSpw; ++spw) {
-    std::set<String> exp;
+    std::set<std::string> exp;
     if (spw == 0) {
-      String mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE",
-                        "CALIBRATE_ATMOSPHERE#OFF_SOURCE",
-                        "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                        "CALIBRATE_BANDPASS#ON_SOURCE",
-                        "CALIBRATE_PHASE#ON_SOURCE",
-                        "CALIBRATE_POINTING#ON_SOURCE",
-                        "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
-                        "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
-                        "CALIBRATE_WVR#OFF_SOURCE",
-                        "CALIBRATE_WVR#ON_SOURCE",
-                        "OBSERVE_TARGET#ON_SOURCE"};
+      std::string mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE",
+                             "CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                             "CALIBRATE_ATMOSPHERE#ON_SOURCE",
+                             "CALIBRATE_BANDPASS#ON_SOURCE",
+                             "CALIBRATE_PHASE#ON_SOURCE",
+                             "CALIBRATE_POINTING#ON_SOURCE",
+                             "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
+                             "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
+                             "CALIBRATE_WVR#OFF_SOURCE",
+                             "CALIBRATE_WVR#ON_SOURCE",
+                             "OBSERVE_TARGET#ON_SOURCE"};
       exp.insert(mystr, mystr + 11);
     } else if (spw < 9) {
-      String mystr[] = {"CALIBRATE_POINTING#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+      std::string mystr[] = {"CALIBRATE_POINTING#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 2);
     } else if (spw < 17) {
-      String mystr[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
-                        "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                        "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
-                        "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
-                        "CALIBRATE_WVR#OFF_SOURCE",
-                        "CALIBRATE_WVR#ON_SOURCE"};
+      std::string mystr[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                             "CALIBRATE_ATMOSPHERE#ON_SOURCE",
+                             "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
+                             "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
+                             "CALIBRATE_WVR#OFF_SOURCE",
+                             "CALIBRATE_WVR#ON_SOURCE"};
       exp.insert(mystr, mystr + 6);
     } else if (spw < 25) {
-      String mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE", "CALIBRATE_BANDPASS#ON_SOURCE",
-                        "CALIBRATE_PHASE#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE",
-                        "OBSERVE_TARGET#ON_SOURCE"};
+      std::string mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE", "CALIBRATE_BANDPASS#ON_SOURCE",
+                             "CALIBRATE_PHASE#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE",
+                             "OBSERVE_TARGET#ON_SOURCE"};
       exp.insert(mystr, mystr + 5);
     }
     AlwaysAssert(md.getIntentsForSpw(spw) == exp, AipsError);
@@ -233,7 +236,7 @@ void testIt(MSMetaData& md) {
     AlwaysAssert(nFields == 6, AipsError);
     cout << "*** test getSpwsForField() and getFieldsToSpwsMap()" << std::endl;
     std::map<int, std::set<unsigned int>> mymap = md.getFieldsToSpwsMap();
-    String names[] = {"3C279", "J1337-129", "Titan", "J1625-254", "V866 Sco", "RNO 90"};
+    std::string names[] = {"3C279", "J1337-129", "Titan", "J1625-254", "V866 Sco", "RNO 90"};
     for (unsigned int i = 0; i < nFields; ++i) {
       std::set<unsigned int> exp;
       if (i == 0 || i == 3) {
@@ -263,22 +266,22 @@ void testIt(MSMetaData& md) {
     cout << "*** test getFieldIDsForSpw()" << std::endl;
     for (unsigned int i = 0; i < md.nSpw(true); ++i) {
       std::set<int> exp;
-      std::set<String> expNames;
+      std::set<std::string> expNames;
       if (i == 0) {
         unsigned int myints[] = {0, 1, 2, 3, 4, 5};
         exp.insert(myints, myints + 6);
-        String mystr[] = {"3C279", "J1337-129", "Titan", "J1625-254", "V866 Sco", "RNO 90"};
+        std::string mystr[] = {"3C279", "J1337-129", "Titan", "J1625-254", "V866 Sco", "RNO 90"};
         expNames.insert(mystr, mystr + 6);
 
       } else if (i < 9) {
         unsigned int myints[] = {0, 1, 3};
         exp.insert(myints, myints + 3);
-        String mystr[] = {"3C279", "J1337-129", "J1625-254"};
+        std::string mystr[] = {"3C279", "J1337-129", "J1625-254"};
         expNames.insert(mystr, mystr + 3);
       } else if (i < 25) {
         unsigned int myints[] = {0, 2, 3, 4, 5};
         exp.insert(myints, myints + 5);
-        String mystr[] = {"3C279", "Titan", "J1625-254", "V866 Sco", "RNO 90"
+        std::string mystr[] = {"3C279", "Titan", "J1625-254", "V866 Sco", "RNO 90"
 
         };
         expNames.insert(mystr, mystr + 5);
@@ -369,17 +372,17 @@ void testIt(MSMetaData& md) {
       cout << "*** test nAntennas()" << std::endl;
       AlwaysAssert(md.nAntennas() == 15, AipsError);
       cout << "*** test getAntennaName()" << std::endl;
-      String name;
-      String expnames[] = {"DA43", "DA44", "DV02", "DV03", "DV05", "DV07", "DV08", "DV10",
-                           "DV12", "DV13", "DV14", "DV15", "DV16", "DV17", "DV18"};
+      std::string name;
+      std::string expnames[] = {"DA43", "DA44", "DV02", "DV03", "DV05", "DV07", "DV08", "DV10",
+                                "DV12", "DV13", "DV14", "DV15", "DV16", "DV17", "DV18"};
       for (unsigned int i = 0; i < md.nAntennas(); ++i) {
         vector<unsigned int> ids(1);
         ids[0] = i;
-        std::map<String, std::set<unsigned int>> mymap;
+        std::map<std::string, std::set<unsigned int>> mymap;
         AlwaysAssert(md.getAntennaNames(mymap, ids)[0] == expnames[i], AipsError);
       }
       cout << "*** test getAntennaID()" << std::endl;
-      std::map<String, std::set<unsigned int>> mymap;
+      std::map<std::string, std::set<unsigned int>> mymap;
       for (unsigned int i = 0; i < md.nAntennas(); ++i) {
         vector<unsigned int> ids(1);
         ids[0] = i;
@@ -510,8 +513,8 @@ void testIt(MSMetaData& md) {
     }
     {
       cout << "*** test getScansForIntent()" << std::endl;
-      std::set<String> intents = md.getIntents();
-      for (std::set<String>::const_iterator intent = intents.begin(); intent != intents.end();
+      std::set<std::string> intents = md.getIntents();
+      for (std::set<std::string>::const_iterator intent = intents.begin(); intent != intents.end();
            ++intent) {
         std::set<int> expec;
         if (*intent == "CALIBRATE_AMPLI#ON_SOURCE") {
@@ -595,12 +598,12 @@ void testIt(MSMetaData& md) {
       for (unsigned int i = 0; i < 6; ++i) {
         std::set<int> expec;
         expec.insert(i);
-        String name = i == 0   ? "3C279"
-                      : i == 1 ? "J1337-129"
-                      : i == 2 ? "Titan"
-                      : i == 3 ? "J1625-254"
-                      : i == 4 ? "V866 Sco"
-                               : "RNO 90";
+        std::string name = i == 0   ? "3C279"
+                           : i == 1 ? "J1337-129"
+                           : i == 2 ? "Titan"
+                           : i == 3 ? "J1625-254"
+                           : i == 4 ? "V866 Sco"
+                                    : "RNO 90";
         AlwaysAssert(md.getFieldIDsForField(name) == expec, AipsError);
       }
     }
@@ -608,7 +611,7 @@ void testIt(MSMetaData& md) {
       cout << "*** test getScansForField()" << std::endl;
       for (unsigned int i = 0; i < 6; ++i) {
         std::set<int> expec;
-        String name;
+        std::string name;
         switch (i) {
           case 0: {
             name = "3C279";
@@ -703,9 +706,9 @@ void testIt(MSMetaData& md) {
     }
     {
       cout << "*** test getFieldsForIntent() and getIntentToFieldsMap()" << std::endl;
-      std::map<String, std::set<int>> mymap = md.getIntentToFieldsMap();
-      std::set<String> intents = md.getIntents();
-      for (std::set<String>::const_iterator intent = intents.begin(); intent != intents.end();
+      std::map<std::string, std::set<int>> mymap = md.getIntentToFieldsMap();
+      std::set<std::string> intents = md.getIntents();
+      for (std::set<std::string>::const_iterator intent = intents.begin(); intent != intents.end();
            ++intent) {
         std::set<int> expec;
         if (*intent == "CALIBRATE_AMPLI#ON_SOURCE") {
@@ -739,7 +742,7 @@ void testIt(MSMetaData& md) {
     {
       cout << "*** test getFieldNamesForFieldIDs()" << std::endl;
       for (unsigned int i = 0; i < md.nFields(); ++i) {
-        String name;
+        std::string name;
         switch (i) {
           case 0:
             name = "3C279";
@@ -762,7 +765,7 @@ void testIt(MSMetaData& md) {
           default:
             throw AipsError("Unknown field ID");
         }
-        String got = md.getFieldNamesForFieldIDs(vector<unsigned int>(1, i))[0];
+        std::string got = md.getFieldNamesForFieldIDs(vector<unsigned int>(1, i))[0];
         cout << "*** expec " << name << " got " << got << std::endl;
         AlwaysAssert(got == name, AipsError);
       }
@@ -794,7 +797,7 @@ void testIt(MSMetaData& md) {
     }
     {
       cout << "*** test getObservatoryNames()" << std::endl;
-      vector<String> names = md.getObservatoryNames();
+      vector<std::string> names = md.getObservatoryNames();
       AlwaysAssert(names.size() == 1, AipsError);
       AlwaysAssert(names[0] == "ALMA", AipsError);
     }
@@ -821,14 +824,14 @@ void testIt(MSMetaData& md) {
       ids[0] = 2;
       ids[1] = 4;
       ids[2] = 3;
-      vector<String> stations = md.getAntennaStations(ids);
+      vector<std::string> stations = md.getAntennaStations(ids);
       AlwaysAssert(stations[0] == "A077" && stations[1] == "A082" && stations[2] == "A137",
                    AipsError);
-      vector<String> names(3);
+      vector<std::string> names(3);
       names[0] = "DV02";
       names[1] = "DV05";
       names[2] = "DV03";
-      vector<vector<String>> stationsByName = md.getAntennaStations(names);
+      vector<vector<std::string>> stationsByName = md.getAntennaStations(names);
       AlwaysAssert(stationsByName[0][0] == "A077" && stationsByName[1][0] == "A082" &&
                        stationsByName[2][0] == "A137",
                    AipsError);
@@ -843,51 +846,53 @@ void testIt(MSMetaData& md) {
       unsigned int nFields = md.nFields();
       const auto fieldNames = md.getFieldNames();
       for (unsigned int i = 0; i < nFields; ++i) {
-        std::set<String> expec;
+        std::set<std::string> expec;
         switch (i) {
           case 0: {
-            String mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
-                             "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                             "CALIBRATE_BANDPASS#ON_SOURCE",
-                             "CALIBRATE_PHASE#ON_SOURCE",
-                             "CALIBRATE_POINTING#ON_SOURCE",
-                             "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
-                             "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
-                             "CALIBRATE_WVR#OFF_SOURCE",
-                             "CALIBRATE_WVR#ON_SOURCE"};
+            std::string mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                                  "CALIBRATE_ATMOSPHERE#ON_SOURCE",
+                                  "CALIBRATE_BANDPASS#ON_SOURCE",
+                                  "CALIBRATE_PHASE#ON_SOURCE",
+                                  "CALIBRATE_POINTING#ON_SOURCE",
+                                  "CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
+                                  "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE",
+                                  "CALIBRATE_WVR#OFF_SOURCE",
+                                  "CALIBRATE_WVR#ON_SOURCE"};
             expec.insert(mine, mine + 9);
             break;
           }
           case 1: {
-            String mine[] = {"CALIBRATE_POINTING#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+            std::string mine[] = {"CALIBRATE_POINTING#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
             expec.insert(mine, mine + 2);
             break;
           }
           case 2: {
-            String mine[] = {"CALIBRATE_AMPLI#ON_SOURCE",      "CALIBRATE_ATMOSPHERE#OFF_SOURCE",
-                             "CALIBRATE_ATMOSPHERE#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
-                             "CALIBRATE_WVR#OFF_SOURCE",       "CALIBRATE_WVR#ON_SOURCE"};
+            std::string mine[] = {
+                "CALIBRATE_AMPLI#ON_SOURCE",      "CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                "CALIBRATE_ATMOSPHERE#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
+                "CALIBRATE_WVR#OFF_SOURCE",       "CALIBRATE_WVR#ON_SOURCE"};
             expec.insert(mine, mine + 6);
             break;
           }
           case 3: {
-            String mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                             "CALIBRATE_PHASE#ON_SOURCE",       "CALIBRATE_POINTING#ON_SOURCE",
-                             "CALIBRATE_WVR#OFF_SOURCE",        "CALIBRATE_WVR#ON_SOURCE"};
+            std::string mine[] = {
+                "CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
+                "CALIBRATE_PHASE#ON_SOURCE",       "CALIBRATE_POINTING#ON_SOURCE",
+                "CALIBRATE_WVR#OFF_SOURCE",        "CALIBRATE_WVR#ON_SOURCE"};
             expec.insert(mine, mine + 6);
             break;
           }
           case 4: {
-            String mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                             "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE",
-                             "OBSERVE_TARGET#ON_SOURCE"};
+            std::string mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                                  "CALIBRATE_ATMOSPHERE#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
+                                  "CALIBRATE_WVR#ON_SOURCE", "OBSERVE_TARGET#ON_SOURCE"};
             expec.insert(mine, mine + 5);
             break;
           }
           case 5: {
-            String mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                             "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE",
-                             "OBSERVE_TARGET#ON_SOURCE"};
+            std::string mine[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                                  "CALIBRATE_ATMOSPHERE#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
+                                  "CALIBRATE_WVR#ON_SOURCE", "OBSERVE_TARGET#ON_SOURCE"};
             expec.insert(mine, mine + 5);
             break;
           }
@@ -1046,7 +1051,7 @@ void testIt(MSMetaData& md) {
     }
     {
       cout << "*** Test getCorrBits" << std::endl;
-      vector<String> cb = md.getCorrBits();
+      vector<std::string> cb = md.getCorrBits();
       for (const auto& el : cb) {
         AlwaysAssert(el == "UNKNOWN", AipsError);
       }
@@ -1054,8 +1059,8 @@ void testIt(MSMetaData& md) {
     {
       cout << "*** Test getFieldsForSourceMap" << std::endl;
       std::map<int, std::set<int>> res = md.getFieldsForSourceMap();
-      std::map<int, std::set<String>> res2 = md.getFieldNamesForSourceMap();
-      String names[] = {"3C279", "J1337-129", "Titan", "J1625-254", "V866 Sco", "RNO 90"};
+      std::map<int, std::set<std::string>> res2 = md.getFieldNamesForSourceMap();
+      std::string names[] = {"3C279", "J1337-129", "Titan", "J1625-254", "V866 Sco", "RNO 90"};
       AlwaysAssert(res.size() == 6, AipsError);
       AlwaysAssert(res2.size() == 6, AipsError);
       for (int i = 0; i < 6; ++i) {
@@ -1084,9 +1089,9 @@ void testIt(MSMetaData& md) {
     }
     {
       cout << "*** test getTimesForIntent" << std::endl;
-      std::set<String> intents = md.getIntents();
-      std::set<String>::const_iterator intent = intents.begin();
-      std::set<String>::const_iterator end = intents.end();
+      std::set<std::string> intents = md.getIntents();
+      std::set<std::string>::const_iterator intent = intents.begin();
+      std::set<std::string>::const_iterator end = intents.end();
       while (intent != end) {
         std::set<double> times = md.getTimesForIntent(*intent);
         unsigned int nTimes = times.size();
@@ -1122,19 +1127,19 @@ void testIt(MSMetaData& md) {
       }
       {
         cout << "*** test getProjects()" << std::endl;
-        vector<String> projects = md.getProjects();
+        vector<std::string> projects = md.getProjects();
         AlwaysAssert(projects.size() == 1, AipsError);
         AlwaysAssert(projects[0] == "T.B.D.", AipsError);
       }
       {
         cout << "*** test getObservers()" << std::endl;
-        vector<String> observers = md.getObservers();
+        vector<std::string> observers = md.getObservers();
         AlwaysAssert(observers.size() == 1, AipsError);
         AlwaysAssert(observers[0] == "csalyk", AipsError);
       }
       {
         cout << "*** test getSchedules()" << std::endl;
-        vector<vector<String>> schedules = md.getSchedules();
+        vector<vector<std::string>> schedules = md.getSchedules();
         AlwaysAssert(schedules.size() == 1, AipsError);
         AlwaysAssert(schedules[0].size() == 2, AipsError);
         AlwaysAssert(schedules[0][0] == "SchedulingBlock uid://A002/X391d0b/X5e", AipsError);
@@ -1262,8 +1267,8 @@ void testIt(MSMetaData& md) {
     }
     {
       cout << "*** test getSourceNames()" << std::endl;
-      vector<String> sourceNames = md.getSourceNames();
-      String expec[] = {
+      vector<std::string> sourceNames = md.getSourceNames();
+      std::string expec[] = {
           "3C279",     "3C279",     "3C279",     "3C279",     "3C279",     "3C279",     "3C279",
           "3C279",     "3C279",     "3C279",     "3C279",     "3C279",     "3C279",     "3C279",
           "3C279",     "3C279",     "3C279",     "3C279",     "3C279",     "3C279",     "3C279",
@@ -1536,12 +1541,12 @@ void testIt(MSMetaData& md) {
     }
     {
       cout << "*** test getFieldNames()" << std::endl;
-      vector<String> fnames = md.getFieldNames();
-      String z[] = {"3C279", "J1337-129", "Titan", "J1625-254", "V866 Sco", "RNO 90"};
-      vector<String> expec(z, z + 6);
-      vector<String>::const_iterator iter = fnames.begin();
-      vector<String>::const_iterator end = fnames.end();
-      vector<String>::const_iterator eIter = expec.begin();
+      vector<std::string> fnames = md.getFieldNames();
+      std::string z[] = {"3C279", "J1337-129", "Titan", "J1625-254", "V866 Sco", "RNO 90"};
+      vector<std::string> expec(z, z + 6);
+      vector<std::string>::const_iterator iter = fnames.begin();
+      vector<std::string>::const_iterator end = fnames.end();
+      vector<std::string>::const_iterator eIter = expec.begin();
       while (iter != end) {
         AlwaysAssert(*iter == *eIter, AipsError);
         ++iter;
@@ -1673,9 +1678,9 @@ void testIt(MSMetaData& md) {
     }
     {
       cout << "test getTransitions()" << std::endl;
-      std::map<SourceKey, std::shared_ptr<vector<String>>> rfs = md.getTransitions();
-      std::map<SourceKey, std::shared_ptr<vector<String>>>::const_iterator iter = rfs.begin();
-      std::map<SourceKey, std::shared_ptr<vector<String>>>::const_iterator end = rfs.end();
+      std::map<SourceKey, std::shared_ptr<vector<std::string>>> rfs = md.getTransitions();
+      std::map<SourceKey, std::shared_ptr<vector<std::string>>>::const_iterator iter = rfs.begin();
+      std::map<SourceKey, std::shared_ptr<vector<std::string>>>::const_iterator end = rfs.end();
       while (iter != end) {
         if (iter->second) {
           AlwaysAssert(iter->first.id == 0 && iter->first.spw == 34, AipsError);
@@ -1743,37 +1748,38 @@ void testIt(MSMetaData& md) {
       std::set<SubScanKey> sskeys = md.getSubScanKeys(arrayKey);
       std::set<SubScanKey>::const_iterator ssiter = sskeys.begin();
       std::set<SubScanKey>::const_iterator ssend = sskeys.end();
-      std::shared_ptr<const std::map<SubScanKey, std::set<String>>> mymap =
+      std::shared_ptr<const std::map<SubScanKey, std::set<std::string>>> mymap =
           md.getSubScanToIntentsMap();
       for (; ssiter != ssend; ++ssiter) {
-        std::set<String> intents = md.getIntentsForSubScan(*ssiter);
-        std::set<String> exp;
+        std::set<std::string> intents = md.getIntentsForSubScan(*ssiter);
+        std::set<std::string> exp;
         int scan = ssiter->scan;
         if (scan == 1 || scan == 5 || scan == 8) {
-          String mystr[] = {"CALIBRATE_POINTING#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+          std::string mystr[] = {"CALIBRATE_POINTING#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
           exp.insert(mystr, mystr + 2);
         } else if (scan == 2) {
-          String mystr[] = {"CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
-                            "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
-                            "CALIBRATE_WVR#ON_SOURCE"};
+          std::string mystr[] = {"CALIBRATE_SIDEBAND_RATIO#OFF_SOURCE",
+                                 "CALIBRATE_SIDEBAND_RATIO#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
+                                 "CALIBRATE_WVR#ON_SOURCE"};
           exp.insert(mystr, mystr + 4);
         } else if (scan == 3 || scan == 6 || scan == 9 || scan == 11 || scan == 13 || scan == 15 ||
                    scan == 17 || scan == 19 || scan == 22 || scan == 24 || scan == 26 ||
                    scan == 29 || scan == 31) {
-          String mystr[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE", "CALIBRATE_ATMOSPHERE#ON_SOURCE",
-                            "CALIBRATE_WVR#OFF_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+          std::string mystr[] = {"CALIBRATE_ATMOSPHERE#OFF_SOURCE",
+                                 "CALIBRATE_ATMOSPHERE#ON_SOURCE", "CALIBRATE_WVR#OFF_SOURCE",
+                                 "CALIBRATE_WVR#ON_SOURCE"};
           exp.insert(mystr, mystr + 4);
         } else if (scan == 4) {
-          String mystr[] = {"CALIBRATE_BANDPASS#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
-                            "CALIBRATE_WVR#ON_SOURCE"};
+          std::string mystr[] = {"CALIBRATE_BANDPASS#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
+                                 "CALIBRATE_WVR#ON_SOURCE"};
           exp.insert(mystr, mystr + 3);
         } else if (scan == 7) {
-          String mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
-                            "CALIBRATE_WVR#ON_SOURCE"};
+          std::string mystr[] = {"CALIBRATE_AMPLI#ON_SOURCE", "CALIBRATE_PHASE#ON_SOURCE",
+                                 "CALIBRATE_WVR#ON_SOURCE"};
           exp.insert(mystr, mystr + 3);
         } else if (scan == 10 || scan == 14 || scan == 18 || scan == 21 || scan == 25 ||
                    scan == 28 || scan == 32) {
-          String mystr[] = {"CALIBRATE_PHASE#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
+          std::string mystr[] = {"CALIBRATE_PHASE#ON_SOURCE", "CALIBRATE_WVR#ON_SOURCE"};
           exp.insert(mystr, mystr + 2);
         } else if (scan == 12 || scan == 16 || scan == 20 || scan == 23 || scan == 27 ||
                    scan == 30) {
@@ -1884,8 +1890,8 @@ void testIt(MSMetaData& md) {
     }
     {
       cout << "*** test getFieldCodes()" << std::endl;
-      Vector<String> codes = Vector<String>(md.getFieldCodes());
-      AlwaysAssert(allEQ(codes, String("none")), AipsError);
+      Vector<std::string> codes = Vector<std::string>(md.getFieldCodes());
+      AlwaysAssert(allEQ(codes, std::string("none")), AipsError);
     }
     {
       cout << "*** test getUniqueDataDescIDs()" << std::endl;
@@ -2001,9 +2007,9 @@ void testIt(MSMetaData& md) {
 
 int main() {
   try {
-    String* parts = new String[2];
-    split(EnvironmentVariable::get("CASAPATH"), parts, 2, String(" "));
-    String datadir = parts[0] + "/data/";
+    std::string* parts = new std::string[2];
+    split(EnvironmentVariable::get("CASAPATH"), parts, 2, " ");
+    std::string datadir = parts[0] + "/data/";
     delete[] parts;
     casacore::MeasurementSet ms(datadir + "regression/unittest/MSMetaData/MSMetaData.ms");
     cout << "*** test on-demand constructor" << std::endl;

@@ -30,10 +30,11 @@
 #include <casacore/casa/aips.h>
 #include <casacore/lattices/LEL/LatticeExpr.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/stdvector.h>
 #include <casacore/casa/HDF5/HDF5File.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -207,10 +208,11 @@ class ImageExprParse {
   // <br> If a directory name is given, it is used instead of the working
   // directory for relative file names.
   // <group>
-  static LatticeExprNode command(const String& str, const String& dirName = String());
-  static LatticeExprNode command(const String& str, const Block<LatticeExprNode>& tempLattices,
+  static LatticeExprNode command(const std::string& str,
+                                 const std::string& dirName = std::string());
+  static LatticeExprNode command(const std::string& str, const Block<LatticeExprNode>& tempLattices,
                                  const Block<const ImageRegion*>& tempRegions,
-                                 const String& dirName = String());
+                                 const std::string& dirName = std::string());
   // </group>
 
   // Construct a literal object for the given type.
@@ -222,7 +224,7 @@ class ImageExprParse {
   ImageExprParse(const Complex& value);
   ImageExprParse(const DComplex& value);
   ImageExprParse(const char* value);
-  ImageExprParse(const String& value);
+  ImageExprParse(const std::string& value);
   // </group>
 
   // Make a LatticeExprNode for a function.
@@ -265,7 +267,7 @@ class ImageExprParse {
   static IPosition makeBinning(const LatticeExprNode& values);
 
   // Get the names of the images used in the expression.
-  static const vector<String>& getImageNames() { return theirNames; }
+  static const vector<std::string>& getImageNames() { return theirNames; }
 
   // Set the static node object (used by the .y file).
   static void setNode(const LatticeExprNode& node) { theirNode = node; }
@@ -278,20 +280,20 @@ class ImageExprParse {
   // </group>
 
   // A function to test addDir. It first sets the directory.
-  static String setAddDir(const String& dirName, const String& fileName);
+  static std::string setAddDir(const std::string& dirName, const std::string& fileName);
 
  private:
   // If a directory was given, prepend it to the file name if relative.
-  static String addDir(const String& fileName);
+  static std::string addDir(const std::string& fileName);
 
   // Try if the name represent a lattice or image.
   // Return false if not.
-  bool tryLatticeNode(LatticeExprNode& node, const String& name) const;
+  bool tryLatticeNode(LatticeExprNode& node, const std::string& name) const;
 
   // Make the node from the image name and a mask name.
   // The mask name can be NOMASK (case insensitive) meaning that no mask
   // is applied to the image.
-  LatticeExprNode makeImageNode(const String& name, const String& mask) const;
+  LatticeExprNode makeImageNode(const std::string& name, const std::string& mask) const;
 
   // Callback function for RegionHandlerTable to get the table to be used.
   static Table& getRegionTable(void*, bool);
@@ -304,17 +306,17 @@ class ImageExprParse {
 
   // # The names of the images used in the expression.
   // # and the level of nesting.
-  static vector<String> theirNames;
+  static vector<std::string> theirNames;
   static int theirLevel;
 
   DataType itsType;
-  bool itsBval;       // # boolean literal
-  int itsIval;        // # integer literal
-  float itsFval;      // # Float literal
-  double itsDval;     // # Double literal
-  Complex itsCval;    // # Complex literal
-  DComplex itsDCval;  // # DComplex literal
-  String itsSval;     // # lattice name; function name
+  bool itsBval;         // # boolean literal
+  int itsIval;          // # integer literal
+  float itsFval;        // # Float literal
+  double itsDval;       // # Double literal
+  Complex itsCval;      // # Complex literal
+  DComplex itsDCval;    // # DComplex literal
+  std::string itsSval;  // # lattice name; function name
 };
 
 }  // namespace casacore

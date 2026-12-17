@@ -28,7 +28,8 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -159,7 +160,8 @@ class Projection {
   Projection(Projection::Type which = CAR);
 
   // Construct a projection from FITS CTYPE keywords
-  Projection(const String &ctypeLin, const String &ctypeLat, const Vector<double> &parameters);
+  Projection(const std::string &ctypeLin, const std::string &ctypeLat,
+             const Vector<double> &parameters);
 
   // Construct a projection which needs parameters. The parameter vector must be
   // the length of the required number of parameters.
@@ -179,13 +181,13 @@ class Projection {
 
   // What is the type of this projection as a String (e.g. "SIN").
   // <group>
-  String name() const;
-  static String name(Projection::Type proj);
+  std::string name() const;
+  static std::string name(Projection::Type proj);
   // </group>
 
   // Turn a projection type name into a Type.
   // Returns N_PROJ if the projection is not known.
-  static Projection::Type type(const String &name);
+  static Projection::Type type(const std::string &name);
 
   // How many parameters does this projection have at most?
   // What is the minimum number of parameters that have to be supplied?
@@ -207,7 +209,7 @@ class Projection {
   Vector<double> parameters_p;
 
   void validate(const bool verbose = false);
-  Projection::Type type(String &ctypeLong, String &ctypeLat) const;
+  Projection::Type type(std::string &ctypeLong, std::string &ctypeLat) const;
 };
 
 // #---------- Inlines --------------------------------------------------------------

@@ -49,7 +49,6 @@ using casacore::FITSKeywordUtil;
 using casacore::IPosition;
 using casacore::Matrix;
 using casacore::Record;
-using casacore::String;
 using casacore::Vector;
 
 namespace {
@@ -65,7 +64,7 @@ Matrix<double> makeMatrix() {
   return mat;
 }
 
-Vector<String> makeStringArray() { return Vector<String>{"Hello", "World"}; }
+Vector<std::string> makeStringArray() { return Vector<std::string>{"Hello", "World"}; }
 
 // Converts a record to a FITS keyword list and reads it back into a record,
 // ignoring the SIMPLE keyword that is added by makeKeywordList().
@@ -74,7 +73,7 @@ bool roundTrip(const Record& input, Record& output) {
   FitsKeywordList list = FITSKeywordUtil::makeKeywordList();
   const bool add_ok = FITSKeywordUtil::addKeywords(list, input);
   ConstFitsKeywordList list_ro(list);
-  const Vector<String> ignore{"simple"};
+  const Vector<std::string> ignore{"simple"};
   BOOST_REQUIRE(FITSKeywordUtil::getKeywords(output, list_ro, ignore));
   return add_ok;
 }
@@ -83,7 +82,7 @@ bool roundTrip(const Record& input, Record& output) {
 bool readKeywords(FitsKeywordList& keywords, Record& output) {
   keywords.end();
   ConstFitsKeywordList input(keywords);
-  const Vector<String> ignore;
+  const Vector<std::string> ignore;
   return FITSKeywordUtil::getKeywords(output, input, ignore);
 }
 
@@ -198,7 +197,7 @@ BOOST_AUTO_TEST_CASE(round_trip) {
 
   // Fetch the keywords into another Record, suppressing "simple" and "world".
   Record new_keywords;
-  const Vector<String> ignore{"world", "simple"};
+  const Vector<std::string> ignore{"world", "simple"};
   ConstFitsKeywordList native_list_ro(native_list);
   BOOST_REQUIRE(FITSKeywordUtil::getKeywords(new_keywords, native_list_ro, ignore));
 
@@ -207,9 +206,9 @@ BOOST_AUTO_TEST_CASE(round_trip) {
   //   comment* and history* fields
   // and alongname will have been truncated to alongnam.
   for (unsigned int i = 0; i < keywords.nfields(); i++) {
-    const String in_name = keywords.name(i);
+    const std::string in_name = keywords.name(i);
     BOOST_TEST_CONTEXT("field " << in_name) {
-      const String out_name = in_name == "alongname" ? String("alongnam") : in_name;
+      const std::string out_name = in_name == "alongname" ? std::string("alongnam") : in_name;
       const int out_field = new_keywords.fieldNumber(out_name);
       if (in_name == "world" || std::regex_search(in_name, std::regex("^comment")) ||
           std::regex_search(in_name, std::regex("^history"))) {
@@ -227,7 +226,7 @@ BOOST_AUTO_TEST_CASE(remove_keywords) {
   keywords.define("tarray", Vector<double>{1.0, 2.0});
   keywords.define("tarray2", 3.0);
   keywords.define("other", 4.0);
-  const Vector<String> remove{"tarray.*"};
+  const Vector<std::string> remove{"tarray.*"};
   FITSKeywordUtil::removeKeywords(keywords, remove);
   BOOST_CHECK_EQUAL(keywords.nfields(), 1u);
   BOOST_CHECK_GE(keywords.fieldNumber("other"), 0);
@@ -235,7 +234,7 @@ BOOST_AUTO_TEST_CASE(remove_keywords) {
 
 BOOST_AUTO_TEST_CASE(tdim) {
   IPosition ipos;
-  String tdim("(128,4,2)");
+  std::string tdim("(128,4,2)");
   BOOST_REQUIRE(FITSKeywordUtil::fromTDIM(ipos, tdim));
   BOOST_CHECK_EQUAL(ipos, IPosition(3, 128, 4, 2));
 
@@ -282,7 +281,7 @@ BOOST_AUTO_TEST_CASE(matrix_name_too_long) {
   BOOST_CHECK_GT(result.nfields(), 0u);
   // all fields should not contain "mat" but should contain "ma"
   for (unsigned int i = 0; i < result.nfields(); i++) {
-    const String name = result.name(i);
+    const std::string name = result.name(i);
     BOOST_CHECK(!std::regex_search(name, std::regex("^mat")));
     BOOST_CHECK(std::regex_search(name, std::regex("^ma")));
   }

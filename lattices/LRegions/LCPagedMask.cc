@@ -30,11 +30,13 @@
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCPagedMask::LCPagedMask() {}
 
-LCPagedMask::LCPagedMask(const TiledShape& latticShape, const String& tableName)
+LCPagedMask::LCPagedMask(const TiledShape& latticShape, const std::string& tableName)
     : LCRegionSingle(latticShape.shape()),
       itsBox(IPosition(latticShape.shape().nelements(), 0), latticShape.shape() - 1,
              latticShape.shape()) {
@@ -43,7 +45,8 @@ LCPagedMask::LCPagedMask(const TiledShape& latticShape, const String& tableName)
   setMaskPtr(itsMask);
 }
 
-LCPagedMask::LCPagedMask(const TiledShape& maskShape, const LCBox& box, const String& tableName)
+LCPagedMask::LCPagedMask(const TiledShape& maskShape, const LCBox& box,
+                         const std::string& tableName)
     : LCRegionSingle(box.latticeShape()), itsBox(box) {
   // Check if box shape and mask shape are equal.
   if (itsBox.shape() != maskShape.shape()) {
@@ -139,11 +142,11 @@ void LCPagedMask::handleDelete() {
   tab.markForDelete();
 }
 
-void LCPagedMask::handleRename(const String& newName, bool overwrite) {
+void LCPagedMask::handleRename(const std::string& newName, bool overwrite) {
   // Rename the underlying table.
   // Make sure the directory does not change.
   Table tab(itsMask.tableName(), Table::Update);
-  String newnm = Path(tab.tableName()).dirName() + '/' + newName;
+  std::string newnm = Path(tab.tableName()).dirName() + '/' + newName;
   if (overwrite) {
     tab.rename(newnm, Table::New);
   } else {
@@ -174,11 +177,11 @@ LCRegion* LCPagedMask::doTranslate(const Vector<float>&, const IPosition&) const
   return nullptr;
 }
 
-String LCPagedMask::className() { return "LCPagedMask"; }
+std::string LCPagedMask::className() { return "LCPagedMask"; }
 
-String LCPagedMask::type() const { return className(); }
+std::string LCPagedMask::type() const { return className(); }
 
-TableRecord LCPagedMask::toRecord(const String& tableName) const {
+TableRecord LCPagedMask::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineTable("mask", itsMask.table());
@@ -186,7 +189,7 @@ TableRecord LCPagedMask::toRecord(const String& tableName) const {
   return rec;
 }
 
-LCPagedMask* LCPagedMask::fromRecord(const TableRecord& rec, const String& tableName) {
+LCPagedMask* LCPagedMask::fromRecord(const TableRecord& rec, const std::string& tableName) {
   TableLock lockOptions(TableLock::AutoNoReadLocking);
   if (rec.tableAttributes("mask").lockOptions().readLocking()) {
     lockOptions = TableLock::AutoLocking;

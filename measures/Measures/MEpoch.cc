@@ -28,6 +28,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/measures/Measures/MEpoch.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -58,10 +60,10 @@ MEpoch::~MEpoch() {}
 
 // # Member functions
 
-const String &MEpoch::tellMe() const { return MEpoch::showMe(); }
+const std::string &MEpoch::tellMe() const { return MEpoch::showMe(); }
 
-const String &MEpoch::showMe() {
-  static const String name("Epoch");
+const std::string &MEpoch::showMe() {
+  static const std::string name("Epoch");
   return name;
 }
 
@@ -77,22 +79,24 @@ MEpoch::Types MEpoch::castType(unsigned int tp) {
   return static_cast<MEpoch::Types>(tp);
 }
 
-const String &MEpoch::showType(MEpoch::Types tp) {
-  static const String tname[MEpoch::N_Types] = {"LAST", "LMST", "GMST1", "GAST", "UT1", "UT2",
-                                                "UTC",  "TAI",  "TDT",   "TCG",  "TDB", "TCB"};
+const std::string &MEpoch::showType(MEpoch::Types tp) {
+  static const std::string tname[MEpoch::N_Types] = {"LAST", "LMST", "GMST1", "GAST", "UT1", "UT2",
+                                                     "UTC",  "TAI",  "TDT",   "TCG",  "TDB", "TCB"};
 
   MEpoch::checkMyTypes();
   return tname[tp & ~MEpoch::EXTRA];
 }
 
-const String &MEpoch::showType(unsigned int tp) { return MEpoch::showType(MEpoch::castType(tp)); }
+const std::string &MEpoch::showType(unsigned int tp) {
+  return MEpoch::showType(MEpoch::castType(tp));
+}
 
-const String *MEpoch::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
+const std::string *MEpoch::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 17;
   static const int N_extra = 0;
-  static const String tname[N_name] = {"LAST", "LMST", "GMST1", "GAST", "UT1", "UT2",
-                                       "UTC",  "TAI",  "TDT",   "TCG",  "TDB", "TCB",
-                                       "IAT",  "GMST", "TT",    "ET",   "UT"};
+  static const std::string tname[N_name] = {"LAST", "LMST", "GMST1", "GAST", "UT1", "UT2",
+                                            "UTC",  "TAI",  "TDT",   "TCG",  "TDB", "TCB",
+                                            "IAT",  "GMST", "TT",    "ET",   "UT"};
 
   static const unsigned int oname[N_name] = {
       MEpoch::LAST, MEpoch::LMST,  MEpoch::GMST1, MEpoch::GAST, MEpoch::UT1, MEpoch::UT2,
@@ -106,7 +110,7 @@ const String *MEpoch::allMyTypes(int &nall, int &nextra, const unsigned int *&ty
   return tname;
 }
 
-const String *MEpoch::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *MEpoch::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
   return MEpoch::allMyTypes(nall, nextra, typ);
 }
 
@@ -119,7 +123,7 @@ void MEpoch::checkMyTypes() {
     first = false;
     int nall, nex;
     const unsigned int *typ;
-    const String *const tps = MEpoch::allMyTypes(nall, nex, typ);
+    const std::string *const tps = MEpoch::allMyTypes(nall, nex, typ);
     MEpoch::Types tp;
     for (int i = 0; i < nall; i++) {
       AlwaysAssert(MEpoch::getType(tp, MEpoch::showType(typ[i])) && tp == int(typ[i]) &&
@@ -132,10 +136,10 @@ void MEpoch::checkMyTypes() {
   }
 }
 
-bool MEpoch::getType(MEpoch::Types &tp, const String &in) {
+bool MEpoch::getType(MEpoch::Types &tp, const std::string &in) {
   const unsigned int *oname;
   int nall, nex;
-  const String *tname = MEpoch::allMyTypes(nall, nex, oname);
+  const std::string *tname = MEpoch::allMyTypes(nall, nex, oname);
 
   int i = Measure::giveMe(in, nall, tname);
 
@@ -146,7 +150,7 @@ bool MEpoch::getType(MEpoch::Types &tp, const String &in) {
   return true;
 }
 
-bool MEpoch::giveMe(MEpoch::Ref &mr, const String &in) {
+bool MEpoch::giveMe(MEpoch::Ref &mr, const std::string &in) {
   MEpoch::Types tp;
   if (MEpoch::getType(tp, in))
     mr = MEpoch::Ref(tp);
@@ -163,9 +167,9 @@ bool MEpoch::setOffset(const Measure &in) {
   return true;
 }
 
-bool MEpoch::setRefString(const String &in) {
+bool MEpoch::setRefString(const std::string &in) {
   MEpoch::Types tp;
-  String x = in;
+  std::string x = in;
   bool raze = false;
   if (x.starts_with("r_") || x.starts_with("R_")) {
     raze = true;
@@ -183,11 +187,11 @@ bool MEpoch::setRefString(const String &in) {
   return false;
 }
 
-const String &MEpoch::getDefaultType() const { return MEpoch::showType(MEpoch::DEFAULT); }
+const std::string &MEpoch::getDefaultType() const { return MEpoch::showType(MEpoch::DEFAULT); }
 
-String MEpoch::getRefString() const {
-  String x;
-  if ((ref.getType() & MEpoch::RAZE) != 0) x = String("R_");
+std::string MEpoch::getRefString() const {
+  std::string x;
+  if ((ref.getType() & MEpoch::RAZE) != 0) x = "R_";
   x += MEpoch::showType(ref.getType());
   return x;
 }

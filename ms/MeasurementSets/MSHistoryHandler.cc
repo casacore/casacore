@@ -30,9 +30,11 @@
 #include <casacore/ms/MeasurementSets/MSColumns.h>
 #include <casacore/casa/ostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-MSHistoryHandler::MSHistoryHandler(MeasurementSet& ms, const String& app) {
+MSHistoryHandler::MSHistoryHandler(MeasurementSet& ms, const std::string& app) {
   histTable_p = ms.history();
   msHistCol_p = new MSHistoryColumns(histTable_p);
   application_p = app;
@@ -53,8 +55,9 @@ MSHistoryHandler::~MSHistoryHandler() {
   delete msHistCol_p;
 }
 
-void MSHistoryHandler::addMessage(MeasurementSet& ms, const String& message, const String& app,
-                                  const String& cliComm, const String& origin) {
+void MSHistoryHandler::addMessage(MeasurementSet& ms, const std::string& message,
+                                  const std::string& app, const std::string& cliComm,
+                                  const std::string& origin) {
   if (message.length() == 0 && cliComm.length() == 0) {
     // No need to record an entry.
     return;
@@ -75,7 +78,7 @@ void MSHistoryHandler::addMessage(MeasurementSet& ms, const String& message, con
   }
   msHistCol.message().put(row, message);
   msHistCol.application().put(row, app);
-  Vector<String> cliseq(1);
+  Vector<std::string> cliseq(1);
   cliseq[0] = cliComm;
   msHistCol.cliCommand().put(row, cliseq);
   cliseq[0] = "";
@@ -83,8 +86,8 @@ void MSHistoryHandler::addMessage(MeasurementSet& ms, const String& message, con
   histTable.flush();
 }
 
-void MSHistoryHandler::addMessage(const String& message, const String& cliComm,
-                                  const String& origin) {
+void MSHistoryHandler::addMessage(const std::string& message, const std::string& cliComm,
+                                  const std::string& origin) {
   if (message.length() == 0 && cliComm.length() == 0) {
     // No need to record an entry.
     return;
@@ -104,14 +107,14 @@ void MSHistoryHandler::addMessage(const String& message, const String& cliComm,
   }
   msHistCol_p->message().put(row, message);
   msHistCol_p->application().put(row, application_p);
-  Vector<String> cliseq(1);
+  Vector<std::string> cliseq(1);
   cliseq[0] = cliComm;
   msHistCol_p->cliCommand().put(row, cliseq);
   cliseq[0] = "";
   msHistCol_p->appParams().put(row, cliseq);
 }
 
-void MSHistoryHandler::addMessage(LogSinkInterface& sink, const String& cliComm) {
+void MSHistoryHandler::addMessage(LogSinkInterface& sink, const std::string& cliComm) {
   rownr_t row = histTable_p.nrow();
   rownr_t newrows = sink.nelements();
   if (newrows == 0 && cliComm.length() == 0) {
@@ -119,8 +122,8 @@ void MSHistoryHandler::addMessage(LogSinkInterface& sink, const String& cliComm)
     return;
   }
   if (newrows == 0) {  // cliComm.length() > 0
-    String m("");
-    String o("MSHistoryHandler::addMessage()");
+    std::string m("");
+    std::string o("MSHistoryHandler::addMessage()");
     this->addMessage(m, cliComm, o);
   }
   histTable_p.addRow(newrows);
@@ -131,7 +134,7 @@ void MSHistoryHandler::addMessage(LogSinkInterface& sink, const String& cliComm)
     msHistCol_p->origin().put(row, sink.getLocation(k));
     msHistCol_p->message().put(row, sink.getMessage(k));
     msHistCol_p->application().put(row, application_p);
-    Vector<String> cliseq(1);
+    Vector<std::string> cliseq(1);
     cliseq[0] = cliComm;
     msHistCol_p->cliCommand().put(row, cliseq);
     cliseq[0] = "";
@@ -142,13 +145,13 @@ void MSHistoryHandler::addMessage(LogSinkInterface& sink, const String& cliComm)
   sink.clearLocally();
 }
 
-void MSHistoryHandler::addMessage(LogIO& os, const String& cliComm) {
+void MSHistoryHandler::addMessage(LogIO& os, const std::string& cliComm) {
   addMessage(os.localSink(), cliComm);
 }
 
-void MSHistoryHandler::cliCommand(const String& cliComm) {
-  String m("");
-  String o("MSHistoryHandler::cliCommand()");
+void MSHistoryHandler::cliCommand(const std::string& cliComm) {
+  std::string m("");
+  std::string o("MSHistoryHandler::cliCommand()");
   this->addMessage(m, cliComm, o);
 }
 
@@ -157,10 +160,10 @@ void MSHistoryHandler::cliCommand(LogSinkInterface& sink) {
   unsigned int numCliComm = sink.nelements();
   if (numCliComm == 0) return;
 
-  String emptyMessage("");
+  std::string emptyMessage("");
   rownr_t row = histTable_p.nrow();
   histTable_p.addRow();
-  Vector<String> cliComm(numCliComm);
+  Vector<std::string> cliComm(numCliComm);
   for (unsigned int k = 0; k < numCliComm; ++k) {
     cliComm[k] = sink.getMessage(k);
   }
@@ -171,7 +174,7 @@ void MSHistoryHandler::cliCommand(LogSinkInterface& sink) {
   msHistCol_p->cliCommand().put(row, cliComm);
   msHistCol_p->message().put(row, emptyMessage);
   msHistCol_p->application().put(row, application_p);
-  Vector<String> dum(1);
+  Vector<std::string> dum(1);
   dum[0] = "";
   msHistCol_p->appParams().put(row, dum);
 

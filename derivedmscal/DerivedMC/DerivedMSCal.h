@@ -31,6 +31,8 @@
 #include <casacore/derivedmscal/DerivedMC/MSCalEngine.h>
 #include <casacore/tables/DataMan/VirtColEng.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -145,7 +147,7 @@ class DerivedMSCal : public VirtualColumnEngine {
   virtual void prepare();
 
   // Get the type name of the data manager (i.e. DerivedMSCal).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Record a record containing data manager specifications.
   virtual Record dataManagerSpec() const;
@@ -160,7 +162,7 @@ class DerivedMSCal : public VirtualColumnEngine {
   // This function gets registered in the DataManager "constructor" map.
   // The caller has to delete the object.
   // The dataManName is not used.
-  static DataManager* makeObject(const String& dataManName, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManName, const Record& spec);
 
   // Register the class name and the static makeObject "constructor".
   // This will make the engine known to the table system.
@@ -185,11 +187,11 @@ class DerivedMSCal : public VirtualColumnEngine {
   // The caller has to delete the newly created object.
   // <group>
   // Create a scalar column.
-  virtual DataManagerColumn* makeScalarColumn(const String& aName, int aDataType,
-                                              const String& aDataTypeID);
+  virtual DataManagerColumn* makeScalarColumn(const std::string& aName, int aDataType,
+                                              const std::string& aDataTypeID);
   // Create an indirect array column.
-  virtual DataManagerColumn* makeIndArrColumn(const String& aName, int aDataType,
-                                              const String& aDataTypeID);
+  virtual DataManagerColumn* makeIndArrColumn(const std::string& aName, int aDataType,
+                                              const std::string& aDataTypeID);
   // </group>
 
   // # Declare member variables.

@@ -26,6 +26,8 @@
 #include <casacore/meas/MeasUDF/EpochEngine.h>
 #include <casacore/meas/MeasUDF/PositionEngine.h>
 
+#include <string>
+
 namespace casacore {
 
 EpochEngine::EpochEngine() : itsPositionEngine(nullptr) {}
@@ -71,8 +73,8 @@ void EpochEngine::handleEpoch(vector<TENShPtr>& args, unsigned int& argnr) {
   adaptForConstant(itsConstants.shape());
 }
 
-String EpochEngine::stripMeasType(const String& type) {
-  String str(type);
+std::string EpochEngine::stripMeasType(const std::string& type) {
+  std::string str(type);
   itsSidFrac = false;
   // F_ (or F-) indicates a full time, thus no sidereal fraction.
   if (str.size() >= 2 && str[0] == 'F' && (str[1] == '-' || str[1] == '_')) {

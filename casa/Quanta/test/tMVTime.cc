@@ -31,12 +31,14 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 void showTime(MVTime time, unsigned int format, unsigned int prec) {
   cout << MVTime::Format(format, prec) << time << endl;
 }
 
-void checkTime(const String& str, unsigned int yy, unsigned int mm, unsigned int dd, unsigned int h,
-               unsigned int m, unsigned int s, double ss, bool chk = true) {
+void checkTime(const std::string& str, unsigned int yy, unsigned int mm, unsigned int dd,
+               unsigned int h, unsigned int m, unsigned int s, double ss, bool chk = true) {
   Quantity q;
   AlwaysAssertExit(MVTime::read(q, str, chk));
   MVTime mvtm(q);
@@ -53,7 +55,7 @@ void checkTime(const String& str, unsigned int yy, unsigned int mm, unsigned int
   AlwaysAssertExit(nearAbs(tm.dseconds(), s + ss, 1e-4));
 }
 
-void checkExcp(const String& str) {
+void checkExcp(const std::string& str) {
   Quantity q;
   bool ok = false;
   try {

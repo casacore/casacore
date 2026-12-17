@@ -30,9 +30,11 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main() {
   const int ntests = 32;
-  String p[ntests];
+  std::string p[ntests];
   p[0] = "^().+|$";
   p[1] = "\\,";
   p[2] = "{a,{ab,cd}efg,b}";

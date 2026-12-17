@@ -24,9 +24,12 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/meas/MeasUDF/DirectionEngine.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/meas/MeasUDF/EpochEngine.h>
 #include <casacore/meas/MeasUDF/PositionEngine.h>
 #include <casacore/tables/TaQL/ExprUnitNode.h>
+
+#include <string>
 
 namespace casacore {
 
@@ -132,17 +135,17 @@ void DirectionEngine::handleNames(const TENShPtr& operand) {
         "Object names given as directions in a MEAS function "
         "must be constant values");
   }
-  Array<String> names = operand->getStringAS(0).array();
+  Array<std::string> names = operand->getStringAS(0).array();
   itsConstants.resize(names.shape());
   itsH.resize(names.size());
   for (unsigned int i = 0; i < names.size(); ++i) {
-    String name(names.data()[i]);
+    std::string name(names.data()[i]);
     ToUpperCaseInPlace(name);
     itsH[i] = 0;
     if (name.substr(0, 3) == "SUN") {
       // Determine which part of the sun has to be used for rise/set times.
       // The offset in itsH is first given in degrees.
-      String ext(name.substr(3));
+      std::string ext(name.substr(3));
       name = "SUN";
       itsH[i] = -0.833;  // default is -UR
       if (!ext.empty()) {
@@ -173,7 +176,7 @@ void DirectionEngine::handleNames(const TENShPtr& operand) {
         }
       }
     } else if (name.substr(0, 4) == "MOON") {
-      String ext(name.substr(4));
+      std::string ext(name.substr(4));
       name = "MOON";
       itsH[i] = -0.833;  // default is -UR
       if (!ext.empty()) {

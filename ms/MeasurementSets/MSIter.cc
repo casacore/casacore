@@ -43,6 +43,8 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 int MSInterval::comp(const void* obj1, const void* obj2) const {
@@ -81,7 +83,7 @@ MSIter::MSIter()
     : nMS_p(0), storeSorted_p(false), prevFirstTimeStamp_p(-1.0), allBeamOffsetsZero_p(true) {}
 
 MSIter::MSIter(const MeasurementSet& ms,
-               const std::vector<std::pair<String, std::shared_ptr<BaseCompare>>>& sortColumns)
+               const std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>>& sortColumns)
     : timeInSort_p(false),
       arrayInSort_p(false),
       ddInSort_p(false),
@@ -107,7 +109,7 @@ MSIter::MSIter(const MeasurementSet& ms,
 }
 
 MSIter::MSIter(const Block<MeasurementSet>& mss,
-               const std::vector<std::pair<String, std::shared_ptr<BaseCompare>>>& sortColumns)
+               const std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>>& sortColumns)
     : bms_p(mss),
       timeInSort_p(false),
       arrayInSort_p(false),
@@ -132,7 +134,7 @@ MSIter::MSIter(const Block<MeasurementSet>& mss,
 }
 
 void MSIter::construct(
-    const std::vector<std::pair<String, std::shared_ptr<BaseCompare>>>& sortColumns) {
+    const std::vector<std::pair<std::string, std::shared_ptr<BaseCompare>>>& sortColumns) {
   nMS_p = bms_p.nelements();
   if (nMS_p == 0) throw(AipsError("MSIter::construct -  No input MeasurementSets"));
   for (size_t i = 0; i < nMS_p; i++) {
@@ -144,7 +146,7 @@ void MSIter::construct(
   tabIterAtStart_p.resize(nMS_p);
 
   // Creating the sorting members to be pass to the TableIterator constructor
-  Block<String> sortColumnNames;
+  Block<std::string> sortColumnNames;
   Block<std::shared_ptr<BaseCompare>> sortCompareFunctions;
 
   sortColumnNames.resize(sortColumns.size());
@@ -257,7 +259,7 @@ void MSIter::construct(const Block<int>& sortColumns, bool addDefaultSortColumns
   // any sortColumns
   if (sortColumns.nelements() == 0 && bms_p[0].keywordSet().isDefined("SORT_COLUMNS")) {
     // note that we use the order of the first MS for all MS's
-    Vector<String> colNames = bms_p[0].keywordSet().asArrayString("SORT_COLUMNS");
+    Vector<std::string> colNames = bms_p[0].keywordSet().asArrayString("SORT_COLUMNS");
     size_t n = colNames.nelements();
     cols.resize(n);
     for (size_t i = 0; i < n; i++) cols[i] = MS::columnType(colNames(i));
@@ -289,7 +291,7 @@ void MSIter::construct(const Block<int>& sortColumns, bool addDefaultSortColumns
       throw(AipsError("MSIter() - invalid sort column"));
     }
   }
-  Block<String> columns;
+  Block<std::string> columns;
 
   size_t iCol = 0;
   if (addDefaultSortColumns) {
@@ -352,7 +354,7 @@ void MSIter::construct(const Block<int>& sortColumns, bool addDefaultSortColumns
         !bms_p[i].keywordSet().isDefined("SORTED_TABLE") ||
         bms_p[i].keywordSet().asArrayString("SORT_COLUMNS").nelements() != columns.nelements() ||
         !allEQ(bms_p[i].keywordSet().asArrayString("SORT_COLUMNS"),
-               Vector<String>(columns.begin(), columns.end()))) {
+               Vector<std::string>(columns.begin(), columns.end()))) {
       // if not, sort and store it (if possible)
       store = (bms_p[i].isWritable() && (bms_p[i].tableType() != Table::Memory));
     } else {
@@ -368,7 +370,7 @@ void MSIter::construct(const Block<int>& sortColumns, bool addDefaultSortColumns
         } else {
           // check if #rows in input table is the same as the base table
           // i.e., this is the entire table, if so, use sorted version instead
-          String anttab = bms_p[i].antenna().tableName();  // see comments below
+          std::string anttab = bms_p[i].antenna().tableName();  // see comments below
           Table base(anttab.erase(anttab.length() - 8));
           if (base.nrow() == bms_p[i].nrow()) {
             useSorted = true;
@@ -394,12 +396,12 @@ void MSIter::construct(const Block<int>& sortColumns, bool addDefaultSortColumns
       // subtable (the ms used here might be a reference table)
       // There is no table function to get this, so we use the name of
       // the antenna subtable to get at it.
-      String anttab = bms_p[i].antenna().tableName();
+      std::string anttab = bms_p[i].antenna().tableName();
       sorted.rename(anttab.erase(anttab.length() - 7) + "SORTED_TABLE", Table::New);
       sorted.flush();
       bms_p[i].rwKeywordSet().defineTable("SORTED_TABLE", sorted);
       bms_p[i].rwKeywordSet().define("SORT_COLUMNS",
-                                     Vector<String>(columns.begin(), columns.end()));
+                                     Vector<std::string>(columns.begin(), columns.end()));
     }
 
     // create the iterator for each MS
@@ -683,7 +685,7 @@ void MSIter::setMSInfo() {
     msc_p = std::make_shared<MSColumns>(bms_p[curMS_p]);
 
     // determine the reference frame position
-    String observatory;
+    std::string observatory;
     if (msc_p->observation().nrow() > 0) {
       observatory = msc_p->observation().telescopeName()(msc_p->observationId()(0));
     }
@@ -759,7 +761,7 @@ void MSIter::setFeedInfo() const {
     else {
       // check if any antennas appear more than once
       // check for each spectral window and feed in turn..
-      Block<String> cols(2);
+      Block<std::string> cols(2);
       cols[0] = MSFeed::columnName(MSFeed::SPECTRAL_WINDOW_ID);
       cols[1] = MSFeed::columnName(MSFeed::FEED_ID);
       bool unique = true;
@@ -872,7 +874,7 @@ void MSIter::setFieldInfo() const {
   curFieldIdFirst_p = colField_p(0);
 }
 
-const String& MSIter::fieldName() const {
+const std::string& MSIter::fieldName() const {
   if (newFieldId_p) {
     if (curFieldIdFirst_p == -1) setFieldInfo();
     curFieldNameFirst_p = msc_p->field().name()(curFieldIdFirst_p);
@@ -881,7 +883,7 @@ const String& MSIter::fieldName() const {
   return curFieldNameFirst_p;
 }
 
-const String& MSIter::sourceName() const {
+const std::string& MSIter::sourceName() const {
   if (newFieldId_p) {
     // Retrieve source name, if specified.
     This->curSourceNameFirst_p = "";
@@ -958,6 +960,6 @@ void MSIter::getSpwInFreqRange(Block<Vector<int>>& spw, Block<Vector<int>>& star
 }
 
 // Report Name of slowest column that changes at end of current iteration
-const String& MSIter::keyChange() const { return tabIter_p[curMS_p]->keyChangeAtLastNext(); }
+const std::string& MSIter::keyChange() const { return tabIter_p[curMS_p]->keyChangeAtLastNext(); }
 
 }  // namespace casacore

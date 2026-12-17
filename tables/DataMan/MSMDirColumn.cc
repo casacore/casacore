@@ -29,10 +29,12 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/Slicer.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Utilities/Copy.h>
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/string.h>  // for memcpy
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -78,7 +80,8 @@ void MSMDirColumn::getArrayV(rownr_t rownr, ArrayBase& arr) {
   bool deleteIt;
   void* data = arr.getVStorage(deleteIt);
   if (dtype() == TpString) {
-    objcopy(static_cast<String*>(data), static_cast<const String*>(getArrayPtr(rownr)), nrelem_p);
+    objcopy(static_cast<std::string*>(data), static_cast<const std::string*>(getArrayPtr(rownr)),
+            nrelem_p);
   } else {
     memcpy(static_cast<char*>(data), static_cast<const char*>(getArrayPtr(rownr)),
            elemSize() * nrelem_p);
@@ -90,7 +93,8 @@ void MSMDirColumn::putArrayV(rownr_t rownr, const ArrayBase& arr) {
   bool deleteIt;
   const void* data = arr.getVStorage(deleteIt);
   if (dtype() == TpString) {
-    objcopy(static_cast<String*>(getArrayPtr(rownr)), static_cast<const String*>(data), nrelem_p);
+    objcopy(static_cast<std::string*>(getArrayPtr(rownr)), static_cast<const std::string*>(data),
+            nrelem_p);
   } else {
     memcpy(static_cast<char*>(getArrayPtr(rownr)), static_cast<const char*>(data),
            elemSize() * nrelem_p);
@@ -135,7 +139,7 @@ void MSMDirColumn::getSliceV(rownr_t rownr, const Slicer& slicer, ArrayBase& arr
       doGetSlice(rownr, slicer, static_cast<Array<DComplex>&>(arr));
       break;
     case TpString:
-      doGetSlice(rownr, slicer, static_cast<Array<String>&>(arr));
+      doGetSlice(rownr, slicer, static_cast<Array<std::string>&>(arr));
       break;
     default:
       throw(DataManInvDT("MSMDirColumn::getSlice"));
@@ -178,7 +182,7 @@ void MSMDirColumn::putSliceV(rownr_t rownr, const Slicer& slicer, const ArrayBas
       doPutSlice(rownr, slicer, static_cast<const Array<DComplex>&>(arr));
       break;
     case TpString:
-      doPutSlice(rownr, slicer, static_cast<const Array<String>&>(arr));
+      doPutSlice(rownr, slicer, static_cast<const Array<std::string>&>(arr));
       break;
     default:
       throw(DataManInvDT("MSMDirColumn::getSlice"));

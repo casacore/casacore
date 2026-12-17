@@ -254,7 +254,7 @@ bool Casarc::get(const std::string &keyword, std::string &value) {
 std::string Casarc::get(const std::string &keyword) {
   sync();
   std::map<std::string, std::string>::iterator iter = rcmap.find(keyword);
-  if (iter == rcmap.end()) return std::string("");
+  if (iter == rcmap.end()) return "";
   return iter->second;
 }
 

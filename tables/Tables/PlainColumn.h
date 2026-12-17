@@ -33,6 +33,8 @@
 #include <casacore/tables/Tables/ColumnSet.h>
 #include <casacore/tables/Tables/TableRecord.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -134,9 +136,9 @@ class PlainColumn : public BaseColumn {
   DataManager* dataManPtr_p;        // # Pointer to data manager.
   DataManagerColumn* dataColPtr_p;  // # Pointer to column in data manager.
   ColumnSet* colSetPtr_p;
-  String originalName_p;  // # Column name before any rename
-  bool rtraceColumn_p;    // # trace reads of the column?
-  bool wtraceColumn_p;    // # trace writes of the column?
+  std::string originalName_p;  // # Column name before any rename
+  bool rtraceColumn_p;         // # trace reads of the column?
+  bool wtraceColumn_p;         // # trace writes of the column?
 
   // Get the trace-id of the table.
   int traceId() const { return colSetPtr_p->traceId(); }
@@ -156,8 +158,8 @@ class PlainColumn : public BaseColumn {
   // The void* version is a no-op for other values.
   // <group>
   void checkValueLength(const void*) const;
-  void checkValueLength(const String* value) const;
-  void checkValueLength(const Array<String>* value) const;
+  void checkValueLength(const std::string* value) const;
+  void checkValueLength(const Array<std::string>* value) const;
   // </group>
 
   // Lock the table before reading or writing.

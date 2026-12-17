@@ -27,6 +27,8 @@
 #include <casacore/casa/Logging/LogOrigin.h>
 #include <casacore/fits/FITS/FITSReader.h>
 
+#include <string>
+
 namespace casacore {
 
 // Display basic info and the keyword list
@@ -66,7 +68,7 @@ void showHDU(HeaderDataUnit *h) {
       oss << "ERROR!";
     } else {
       oss << x->name();
-      m = String(x->name()).length();
+      m = std::string(x->name()).length();
       if (x->index() != 0) {
         oss << x->index();
         m += std::to_string(x->index()).length();

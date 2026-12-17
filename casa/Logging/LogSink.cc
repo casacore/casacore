@@ -35,14 +35,16 @@
 
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 std::shared_ptr<LogSink::LsiIntermediate> LogSink::global_sink_p;
 std::once_flag LogSink::theirCallOnceFlag;
 
-String LogSink::localId() { return String("LogSink"); }
+std::string LogSink::localId() { return "LogSink"; }
 
-String LogSink::id() const { return String("LogSink"); }
+std::string LogSink::id() const { return "LogSink"; }
 
 LogSink::LogSink(LogMessage::Priority filter, bool nullSink)
     : LogSinkInterface(LogFilter(filter)), useGlobalSink_p(true) {
@@ -169,10 +171,10 @@ void LogSink::postGloballyThenThrow(const LogMessage &message) {
 unsigned int LogSink::nelements() const { return local_sink_p->nelements(); }
 
 double LogSink::getTime(unsigned int i) const { return local_sink_p->getTime(i); }
-String LogSink::getPriority(unsigned int i) const { return local_sink_p->getPriority(i); }
-String LogSink::getMessage(unsigned int i) const { return local_sink_p->getMessage(i); }
-String LogSink::getLocation(unsigned int i) const { return local_sink_p->getLocation(i); }
-String LogSink::getObjectID(unsigned int i) const { return local_sink_p->getObjectID(i); }
+std::string LogSink::getPriority(unsigned int i) const { return local_sink_p->getPriority(i); }
+std::string LogSink::getMessage(unsigned int i) const { return local_sink_p->getMessage(i); }
+std::string LogSink::getLocation(unsigned int i) const { return local_sink_p->getLocation(i); }
+std::string LogSink::getObjectID(unsigned int i) const { return local_sink_p->getObjectID(i); }
 
 const LogFilterInterface &LogSink::filter() const { return this->LogSinkInterface::filter(); }
 
@@ -213,8 +215,8 @@ bool LogSink::postLocally(const LogMessage &message) {
   }
 }
 
-void LogSink::writeLocally(double time, const String &message, const String &priority,
-                           const String &location, const String &objectID) {
+void LogSink::writeLocally(double time, const std::string &message, const std::string &priority,
+                           const std::string &location, const std::string &objectID) {
   local_sink_p->writeLocally(time, message, priority, location, objectID);
 }
 

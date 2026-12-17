@@ -51,6 +51,7 @@
 #include <casacore/casa/stdlib.h>
 #include <casacore/casa/sstream.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -136,7 +137,7 @@ bool ImageStatistics<T>::setNewImage(const ImageInterface<T>& image, bool clone)
 }
 
 template <class T>
-bool ImageStatistics<T>::_getBeamArea(Array<double>& beamArea, String& msg) const {
+bool ImageStatistics<T>::_getBeamArea(Array<double>& beamArea, std::string& msg) const {
   ImageInfo ii = pInImage_p->imageInfo();
   bool hasMultiBeams = ii.hasMultipleBeams();
   bool hasSingleBeam = !hasMultiBeams && ii.hasBeam();
@@ -150,7 +151,7 @@ bool ImageStatistics<T>::_getBeamArea(Array<double>& beamArea, String& msg) cons
     msg = "Image does not have a direction coordinate";
     return false;
   } else {
-    String imageUnits = pInImage_p->units().getName();
+    std::string imageUnits = pInImage_p->units().getName();
     ToUpperCaseInPlace(imageUnits);
     if (!StringContains(imageUnits, "JY/BEAM")) {
       msg = "Image brightness units not conformant with Jy/beam";
@@ -278,7 +279,7 @@ bool ImageStatistics<T>::listStats(bool hasBeam, const IPosition& dPos,
   // Write the pixel and world coordinate of the higher order display axes to the logger
 
   if (displayAxes_p.nelements() > 1) {
-    String hLabel, xLabel;
+    std::string hLabel, xLabel;
     getLabels(hLabel, xLabel, dPos);
     os_p << hLabel << endl;
   }
@@ -286,7 +287,7 @@ bool ImageStatistics<T>::listStats(bool hasBeam, const IPosition& dPos,
   // Find the width of the field into which we are going to write the coordinate value
   // of the first display axis.  Do this by formatting a dummy value.
 
-  Vector<String> sWorld(1);
+  Vector<std::string> sWorld(1);
   Vector<double> pixels(1);
   pixels(0) = 1.0;
   IPosition blc(pInImage_p->ndim(), 0);
@@ -294,7 +295,7 @@ bool ImageStatistics<T>::listStats(bool hasBeam, const IPosition& dPos,
 
   CoordinateSystem cSys = pInImage_p->coordinates();
   ImageUtilities::pixToWorld(sWorld, cSys, displayAxes_p(0), cursorAxes_p, blc, trc, pixels, -1);
-  String cName = ImageUtilities::shortAxisName(cSys.worldAxisNames()(displayAxes_p(0)));
+  std::string cName = ImageUtilities::shortAxisName(cSys.worldAxisNames()(displayAxes_p(0)));
   int oCWidth = max(static_cast<unsigned int>(cName.length()),
                     static_cast<unsigned int>(sWorld(0).length())) +
                 1;
@@ -412,25 +413,25 @@ void ImageStatistics<T>::displayStats(AccumType nPts, AccumType sum, AccumType m
   const int oPrec = 6;
   setStream(os_p.output(), oPrec);
   Unit bunit = pInImage_p->units();
-  String sbunit = bunit.getName();
+  std::string sbunit = bunit.getName();
   Quantity uSquared(1, bunit);
   uSquared *= uSquared;
-  String bunitSquared = uSquared.getUnit();
+  std::string bunitSquared = uSquared.getUnit();
 
   ///////////////////////////////////////////////////////////////////////
   //                 Do Values Section
   ///////////////////////////////////////////////////////////////////////
-  vector<String> messages;
+  vector<std::string> messages;
   messages.push_back("Values --- ");
   ostringstream oss;
   if (_canDoFlux()) {
     Array<double> beamArea;
-    String msg;
+    std::string msg;
     bool hasBeam = _getBeamArea(beamArea, msg);
     bool isFluxDensity;
     Quantum<AccumType> qFlux = _flux(isFluxDensity, sum, hasBeam ? *(beamArea.begin()) : 0);
     AccumType val = qFlux.getValue();
-    String unit = qFlux.getFullUnit().getName();
+    std::string unit = qFlux.getFullUnit().getName();
     oss << "         -- flux" << (isFluxDensity ? " density" : "")
         << " [flux]:" << (isFluxDensity ? "" : "        ") << "                    " << val << " "
         << unit;
@@ -532,7 +533,7 @@ void ImageStatistics<T>::displayStats(AccumType nPts, AccumType sum, AccumType m
     priorities[priorities.size() - 1] = LogIO::WARN;
   }
   Vector<LogIO::Command>::const_iterator jiter = priorities.begin();
-  for (vector<String>::const_iterator iter = messages.begin(); iter != messages.end();
+  for (vector<std::string>::const_iterator iter = messages.begin(); iter != messages.end();
        iter++, jiter++) {
     os_p << *jiter << *iter << LogIO::POST;
     if (_recordMessages) {
@@ -547,10 +548,10 @@ Quantum<typename ImageStatistics<T>::AccumType> ImageStatistics<T>::_flux(
   ThrowIf(!_canDoFlux(), "This object cannot be used to determine flux densities");
   isFluxDensity = true;
   Quantum<AccumType> flux(0, "");
-  String sbunit = pInImage_p->units().getName();
+  std::string sbunit = pInImage_p->units().getName();
   bool intensityBeamBased = false;
   if (StringContains(sbunit, "K")) {
-    String areaUnit = "arcsec2";
+    std::string areaUnit = "arcsec2";
     flux.setUnit(sbunit + "." + areaUnit);
     flux.setValue(
         sum * pInImage_p->coordinates().directionCoordinate().getPixelArea().getValue(areaUnit));
@@ -632,10 +633,10 @@ template <class T>
 bool ImageStatistics<T>::_computeFlux(Array<AccumType>& flux, const Array<AccumType>& npts,
                                       const Array<AccumType>& sum) {
   Array<double> beamArea;
-  String msg;
+  std::string msg;
   bool gotBeamArea = _getBeamArea(beamArea, msg);
   if (!gotBeamArea) {
-    String unit = pInImage_p->units().getName();
+    std::string unit = pInImage_p->units().getName();
     ToLowerCaseInPlace(unit);
     if (StringContains(unit, "/beam") && !pInImage_p->imageInfo().hasMultipleBeams()) {
       os_p << LogIO::WARN << "Unable to compute flux density: " << msg << LogIO::POST;
@@ -671,7 +672,7 @@ template <class T>
 bool ImageStatistics<T>::_computeFlux(Quantum<AccumType>& flux, AccumType sum, const IPosition& pos,
                                       bool posInLattice) {
   Array<double> beamArea;
-  String msg;
+  std::string msg;
   bool unused;
   if (_getBeamArea(beamArea, msg)) {
     IPosition beamPos = pos;
@@ -680,7 +681,7 @@ bool ImageStatistics<T>::_computeFlux(Quantum<AccumType>& flux, AccumType sum, c
     }
     flux = _flux(unused, sum, beamArea(beamPos)).getValue();
   } else {
-    String unit = pInImage_p->units().getName();
+    std::string unit = pInImage_p->units().getName();
     ToLowerCaseInPlace(unit);
     if (StringContains(unit, "/beam")) {
       return false;
@@ -696,7 +697,7 @@ bool ImageStatistics<T>::_canDoFlux() const {
   if (!csys.hasDirectionCoordinate()) {
     return false;
   }
-  String unit = pInImage_p->units().getName();
+  std::string unit = pInImage_p->units().getName();
   bool unitOK = unit.find('K') != std::string::npos ||
                 (pInImage_p->imageInfo().hasBeam() && StringContains(unit, "/beam"));
   if (!unitOK) {
@@ -767,7 +768,8 @@ int ImageStatistics<T>::getPrecision() const {
 }
 
 template <class T>
-void ImageStatistics<T>::getLabels(String& hLabel, String& xLabel, const IPosition& dPos) const
+void ImageStatistics<T>::getLabels(std::string& hLabel, std::string& xLabel,
+                                   const IPosition& dPos) const
 //
 // Get labels for top of plot and listing for the higher order axes
 // and get the label for the X-axis when plotting
@@ -776,18 +778,18 @@ void ImageStatistics<T>::getLabels(String& hLabel, String& xLabel, const IPositi
   CoordinateSystem cSys = pInImage_p->coordinates();
   xLabel = cSys.worldAxisNames()(displayAxes_p(0)) + " (pixels)";
 
-  hLabel = String("");
+  hLabel = "";
   const unsigned int nDisplayAxes = displayAxes_p.nelements();
   ostringstream oss;
   if (nDisplayAxes > 1) {
-    Vector<String> sWorld(1);
+    Vector<std::string> sWorld(1);
     Vector<double> pixels(1);
     IPosition blc(pInImage_p->ndim(), 0);
     IPosition trc(pInImage_p->shape() - 1);
 
     for (unsigned int j = 1; j < nDisplayAxes; j++) {
       int worldAxis = cSys.pixelAxisToWorldAxis(displayAxes_p(j));
-      String name = cSys.worldAxisNames()(worldAxis);
+      std::string name = cSys.worldAxisNames()(worldAxis);
       pixels(0) = double(locInLattice(dPos, false)(j));
 
       if (!ImageUtilities::pixToWorld(sWorld, cSys, displayAxes_p(j), cursorAxes_p, blc, trc,
@@ -810,8 +812,8 @@ void ImageStatistics<T>::listMinMax(ostringstream& osMin, ostringstream& osMax, 
     // of min/max relative to the start of the parent lattice
 
     CoordinateSystem cSys(pInImage_p->coordinates());
-    String minPosString = CoordinateUtil::formatCoordinate(minPos_p, cSys);
-    String maxPosString = CoordinateUtil::formatCoordinate(maxPos_p, cSys);
+    std::string minPosString = CoordinateUtil::formatCoordinate(minPos_p, cSys);
+    std::string maxPosString = CoordinateUtil::formatCoordinate(maxPos_p, cSys);
     //
     os_p << "Minimum value ";
     os_p.output() << setw(oWidth) << osMin.str();

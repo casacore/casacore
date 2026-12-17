@@ -40,6 +40,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main(int argc, const char* argv[]) {
   try {
     Input inputs(1);
@@ -52,7 +54,7 @@ int main(int argc, const char* argv[]) {
     inputs.create("save", "False", "Save output ?");
     inputs.create("shape", "-10", "Shape");
     inputs.readArguments(argc, argv);
-    const String in = inputs.getString("in");
+    const std::string in = inputs.getString("in");
     const bool save = inputs.getBool("save");
     const Block<int> factorsU(inputs.getIntArray("factors"));
     const Block<int> shapeU(inputs.getIntArray("shape"));
@@ -105,12 +107,12 @@ int main(int argc, const char* argv[]) {
     {
       ImageInterface<float>* pImOut = nullptr;
       if (save) {
-        pImOut = new PagedImage<float>(shapeOut, cSysOut, String("outFile"));
+        pImOut = new PagedImage<float>(shapeOut, cSysOut, std::string("outFile"));
       } else {
         pImOut = new TempImage<float>(shapeOut, cSysOut, maxMBInMemory);
       }
       cerr << "Nice shapes = " << rebinner.niceCursorShape() << pImOut->niceCursorShape() << endl;
-      String maskName = pImOut->makeUniqueRegionName(String("mask"), 0);
+      std::string maskName = pImOut->makeUniqueRegionName(std::string("mask"), 0);
       pImOut->makeMask(maskName, true, true, true, true);
 
       // Do it

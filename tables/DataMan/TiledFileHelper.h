@@ -31,6 +31,8 @@
 #include <casacore/tables/DataMan/TiledStMan.h>
 #include <casacore/tables/Tables/TableDesc.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -69,8 +71,8 @@ class TiledFileHelper : public TiledStMan {
  public:
   // Create a TiledFileHelper object.
   // Tell if the data is stored in big or little endian canonical format.
-  TiledFileHelper(const String& fileName, const IPosition& shape, DataType dtype, const TSMOption&,
-                  bool writable, bool bigEndian);
+  TiledFileHelper(const std::string& fileName, const IPosition& shape, DataType dtype,
+                  const TSMOption&, bool writable, bool bigEndian);
 
   ~TiledFileHelper();
 
@@ -85,7 +87,7 @@ class TiledFileHelper : public TiledStMan {
   TSMFile* file() { return fileSet_p[0]; }
 
   // Return the class name.
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // These functions are pure virtual, but not needed here.
   // They throw an exception.

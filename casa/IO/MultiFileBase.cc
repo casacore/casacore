@@ -35,6 +35,7 @@
 #include <sys/stat.h>               // needed for stat or stat64
 #include <string.h>
 #include <stdlib.h>  // for posix_memalign
+#include <string>
 
 // # The alignment needed for O_DIRECT.
 #define mfb_od_align (size_t(4096))
@@ -68,7 +69,7 @@ void getInfoVersion1(AipsIO& ios, std::vector<MultiFileInfo>& info) {
   ios.getend();
 }
 
-MultiFileBase::MultiFileBase(const String& name, int blockSize, bool useODirect)
+MultiFileBase::MultiFileBase(const std::string& name, int blockSize, bool useODirect)
     : itsBlockSize(blockSize),
       itsNrBlock(0),
       itsHdrCounter(0),
@@ -82,7 +83,7 @@ MultiFileBase::MultiFileBase(const String& name, int blockSize, bool useODirect)
   itsName = Path(name).expandedName();
 }
 
-std::shared_ptr<MultiFileBase> MultiFileBase::openMF(const String& fileName) {
+std::shared_ptr<MultiFileBase> MultiFileBase::openMF(const std::string& fileName) {
   if (HDF5File::isHDF5(fileName)) {
     return std::make_shared<MultiHDF5>(fileName, ByteIO::Old);
   }
@@ -109,7 +110,7 @@ MultiFileBase::~MultiFileBase() {
   itsInfo.clear();
 }
 
-int MultiFileBase::openFile(const String& name) {
+int MultiFileBase::openFile(const std::string& name) {
   int id = fileId(name, true);
   if (itsInfo[id].buffer) {
     throw AipsError("MFFileIO: logical file " + name + " already opened in " + itsName);
@@ -119,7 +120,7 @@ int MultiFileBase::openFile(const String& name) {
   return id;
 }
 
-int MultiFileBase::createFile(const String& name, ByteIO::OpenOption opt) {
+int MultiFileBase::createFile(const std::string& name, ByteIO::OpenOption opt) {
   int id = fileId(name, false);
   if (id >= 0) {
     if (opt == ByteIO::NewNoReplace) {
@@ -316,12 +317,12 @@ void MultiFileBase::resync() {
   readHeader();
 }
 
-int MultiFileBase::addFile(const String& fname) {
+int MultiFileBase::addFile(const std::string& fname) {
   if (fname.empty()) {
     throw AipsError("MultiFileBase::addFile - empty file name given");
   }
   // Only use the basename part (to avoid directory rename problems).
-  String bname = Path(fname).baseName();
+  std::string bname = Path(fname).baseName();
   // Check that file name is not used yet.
   // Also determine (last) free file slot.
   unsigned int inx = itsInfo.size();
@@ -345,9 +346,9 @@ int MultiFileBase::addFile(const String& fname) {
   return inx;
 }
 
-int MultiFileBase::fileId(const String& fname, bool throwExcp) const {
+int MultiFileBase::fileId(const std::string& fname, bool throwExcp) const {
   // Only use the basename part (to avoid directory rename problems).
-  String bname = Path(fname).baseName();
+  std::string bname = Path(fname).baseName();
   for (size_t i = 0; i < itsInfo.size(); ++i) {
     if (bname == itsInfo[i].name) {
       return i;

@@ -25,14 +25,15 @@
 
 // # Includes
 #include <casacore/casa/Json/JsonOut.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Containers/Record.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <typename T>
-inline void JsonOut::write(const String& name, T value, const String& comment) {
+inline void JsonOut::write(const std::string& name, T value, const std::string& comment) {
   writeComment(comment);
   putName(name);
   writeKV(name, value);
@@ -40,12 +41,12 @@ inline void JsonOut::write(const String& name, T value, const String& comment) {
 }
 
 template <typename T>
-inline void JsonOut::writeKV(const String&, T value) {
+inline void JsonOut::writeKV(const std::string&, T value) {
   put(value);
 }
 
 template <typename T>
-inline void JsonOut::writeKV(const String& name, const Array<T>& value) {
+inline void JsonOut::writeKV(const std::string& name, const Array<T>& value) {
   // Use extra indentation for possible continuation lines.
   putArray(value, indentValue(itsIndent, name), true);
 }
@@ -56,15 +57,17 @@ inline void JsonOut::put(T value) {
 }
 
 template <typename T>
-inline void JsonOut::putArray(const Array<T>& arr, const String& indent, bool firstLine) {
+inline void JsonOut::putArray(const Array<T>& arr, const std::string& indent, bool firstLine) {
   putArray(arr, indent, firstLine, false);
 }
-inline void JsonOut::putArray(const Array<String>& arr, const String& indent, bool firstLine) {
+inline void JsonOut::putArray(const Array<std::string>& arr, const std::string& indent,
+                              bool firstLine) {
   putArray(arr, indent, firstLine, true);
 }
 
 template <typename T>
-void JsonOut::putArray(const Array<T>& arr, const String& indent, bool firstLine, bool valueEndl) {
+void JsonOut::putArray(const Array<T>& arr, const std::string& indent, bool firstLine,
+                       bool valueEndl) {
   if (!firstLine) itsStream << indent;
   itsStream << '[';
   bool first = true;

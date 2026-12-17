@@ -31,6 +31,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCRegion::LCRegion() {}
@@ -71,7 +73,7 @@ LCRegion::~LCRegion() {}
 Lattice<bool>* LCRegion::clone() const { return cloneRegion(); }
 
 void LCRegion::handleDelete() {}
-void LCRegion::handleRename(const String&, bool) {}
+void LCRegion::handleRename(const std::string&, bool) {}
 
 LCRegion* LCRegion::translate(const IPosition& translateVector,
                               const IPosition& newLatticeShape) const {
@@ -133,7 +135,7 @@ IPosition LCRegion::expand(const IPosition& index) const {
   return result;
 }
 
-void LCRegion::defineRecordFields(RecordInterface& record, const String& className) const {
+void LCRegion::defineRecordFields(RecordInterface& record, const std::string& className) const {
   record.define("isRegion", int(RegionType::LC));
   record.define("name", className);
   record.define("comment", itsComment);

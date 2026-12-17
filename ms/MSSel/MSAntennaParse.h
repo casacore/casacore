@@ -32,6 +32,7 @@
 #include <casacore/ms/MSSel/MSSelectionErrorHandler.h>
 #include <casacore/casa/Arrays/Matrix.h>
 #include <bitset>
+#include <string>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -123,20 +124,20 @@ class MSAntennaParse : public MSParse {
                                         bool negate = false);
 
   // Select by name or station number.
-  const TableExprNode* selectNameOrStation(const Vector<String>& antenna,
+  const TableExprNode* selectNameOrStation(const Vector<std::string>& antenna,
                                            BaselineListType baselineType = CrossOnly,
                                            bool negate = false);
-  const TableExprNode* selectNameOrStation(const Vector<String>& antenna1,
-                                           const Vector<String>& antenna2,
+  const TableExprNode* selectNameOrStation(const Vector<std::string>& antenna1,
+                                           const Vector<std::string>& antenna2,
                                            BaselineListType baselineType = CrossOnly,
                                            bool negate = false);
 
-  const TableExprNode* selectNameOrStation(const String& antenna1, const String& antenna2,
+  const TableExprNode* selectNameOrStation(const std::string& antenna1, const std::string& antenna2,
                                            BaselineListType baselineType = CrossOnly,
                                            bool negate = false);
 
   // Selection on baseline regex
-  const TableExprNode* selectBLRegex(const std::vector<String>& lengths, bool negate = false);
+  const TableExprNode* selectBLRegex(const std::vector<std::string>& lengths, bool negate = false);
 
   // Selection on baseline length
   const TableExprNode* selectLength(const std::vector<double>& lengths, bool negate = false);
@@ -179,7 +180,7 @@ class MSAntennaParse : public MSParse {
 
  private:
   TableExprNode node_p;
-  const String colName1, colName2;
+  const std::string colName1, colName2;
   Vector<int> ant1List, ant2List;
   Matrix<int> baselineList;
   MSAntenna msSubTable_p;

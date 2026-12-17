@@ -9,6 +9,7 @@
 
 #include <memory>
 #include <stdexcept>
+#include <string>
 
 namespace casacore {
 
@@ -19,7 +20,7 @@ class AntennaPairStManColumn;
  */
 class AntennaPairStMan final : public DataManager {
  public:
-  AntennaPairStMan(const String &, const Record &);
+  AntennaPairStMan(const std::string &, const Record &);
 
   /**
    * The columns are not copied: the new manager will be empty.
@@ -32,11 +33,11 @@ class AntennaPairStMan final : public DataManager {
 
   DataManager *clone() const final { return new AntennaPairStMan(*this); }
 
-  static DataManager *makeObject(const String &name, const Record &spec) {
+  static DataManager *makeObject(const std::string &name, const Record &spec) {
     return new AntennaPairStMan(name, spec);
   }
 
-  String dataManagerType() const final { return "AntennaPairStMan"; }
+  std::string dataManagerType() const final { return "AntennaPairStMan"; }
 
   Record dataManagerSpec() const final { return Record(); }
 
@@ -49,16 +50,16 @@ class AntennaPairStMan final : public DataManager {
 
   rownr_t open64(rownr_t nRow, AipsIO &) final;
 
-  DataManagerColumn *makeScalarColumn(const String &name, int dataType,
-                                      const String &dataTypeID) final;
+  DataManagerColumn *makeScalarColumn(const std::string &name, int dataType,
+                                      const std::string &dataTypeID) final;
 
-  DataManagerColumn *makeDirArrColumn(const String &, int, const String &) final {
+  DataManagerColumn *makeDirArrColumn(const std::string &, int, const std::string &) final {
     throw std::runtime_error(
         "makeDirArrColumn() called on a AntennaPairStMan. AntennaPairStMan can "
         "only make scalar columns");
   }
 
-  DataManagerColumn *makeIndArrColumn(const String &, int, const String &) final {
+  DataManagerColumn *makeIndArrColumn(const std::string &, int, const std::string &) final {
     throw std::runtime_error(
         "makeIndArrColumn() called on a AntennaPairStMan. AntennaPairStMan can "
         "only make scalar columns");

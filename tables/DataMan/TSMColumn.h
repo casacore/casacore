@@ -30,7 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/StManColumnBase.h>
 #include <casacore/casa/Arrays/IPosition.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -94,7 +95,7 @@ class TSMColumn : public StManColumnBase {
  public:
   // Create a column of the given type.
   // It will maintain a pointer to its parent storage manager.
-  TSMColumn(TiledStMan* stman, int dataType, const String& columnName);
+  TSMColumn(TiledStMan* stman, int dataType, const std::string& columnName);
 
   // Frees up the storage.
   virtual ~TSMColumn();
@@ -103,7 +104,7 @@ class TSMColumn : public StManColumnBase {
   TSMColumn& operator=(const TSMColumn&) = delete;
 
   // Get the name of the column.
-  const String& columnName() const;
+  const std::string& columnName() const;
 
   // Return the data type of the column.
   virtual int dataType() const;
@@ -137,7 +138,7 @@ class TSMColumn : public StManColumnBase {
   // The data type of the data (as defined in DataType.h).
   int dtype_p;
   // The name of the column.
-  String name_p;
+  std::string name_p;
   // The fixed shape of the column.
   IPosition columnShape_p;
   // The specialized column object (i.e. data, coordinate or id).
@@ -147,7 +148,7 @@ class TSMColumn : public StManColumnBase {
   TSMColumn(const TSMColumn& that);
 };
 
-inline const String& TSMColumn::columnName() const { return name_p; }
+inline const std::string& TSMColumn::columnName() const { return name_p; }
 
 inline const IPosition& TSMColumn::shapeColumn() const { return columnShape_p; }
 

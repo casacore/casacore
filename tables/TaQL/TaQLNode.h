@@ -35,6 +35,7 @@
 #include <mutex>
 #include <vector>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -105,7 +106,7 @@ class TaQLNode {
   // Parse a TaQL command and return the result.
   // An exception is thrown in case of parse errors.
   // The parse tree is deleted by function clearNodeCreated.
-  static TaQLNode parse(const String& command);
+  static TaQLNode parse(const std::string& command);
 
   // Does the envelope contain a letter?
   bool isValid() const { return bool(itsRep); }
@@ -173,7 +174,7 @@ class TaQLConstNode : public TaQLNode {
  public:
   explicit TaQLConstNode(TaQLConstNodeRep* rep);
   void setIsTableName();
-  const String& getString() const;
+  const std::string& getString() const;
 
  private:
   TaQLConstNodeRep* itsNRep;
@@ -193,7 +194,7 @@ class TaQLConstNode : public TaQLNode {
 class TaQLRegexNode : public TaQLNode {
  public:
   explicit TaQLRegexNode(TaQLRegexNodeRep* rep);
-  const String& getString() const;
+  const std::string& getString() const;
   bool caseInsensitive() const;
   bool negate() const;
 
@@ -220,9 +221,9 @@ class TaQLMultiNode : public TaQLNode {
   void add(const TaQLNode& node);
   void add(TaQLNodeRep* noderep);
   void setIsSetOrArray();
-  void setPPFix(const String& prefix, const String& postfix);
-  void setSeparator(const String& sep);
-  void setSeparator(unsigned int incr, const String& sep);
+  void setPPFix(const std::string& prefix, const std::string& postfix);
+  void setSeparator(const std::string& sep);
+  void setSeparator(unsigned int incr, const std::string& sep);
   const TaQLMultiNodeRep* getMultiRep() const { return itsNRep; }
 
  private:

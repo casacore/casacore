@@ -185,7 +185,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // these have been converted to radians by the constructor.  We can set the native units
 // to degrees if we wish as follows:
 // <srcblock>
-//    Vector<String> units(2); units = "deg";                       //  9
+//    Vector<std::string> units(2); units = "deg";                       //  9
 //    radec.setWorldAxisUnits(units);                               // 10
 // </srcblock>
 // The increment and reference value are updated appropriately.
