@@ -31,6 +31,8 @@
 #include <casacore/tables/Tables/TableLockData.h>
 #include <casacore/tables/Tables/TableSyncData.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -72,7 +74,7 @@ class ExternalLockSync {
   // Create the <src>LockFile</src> object and acquire a read or write
   // lock when permanent locking is in effect.
   // It throws an exception when acquiring the lock failed.
-  void makeLock(const String& tableName, bool create, FileLocker::LockType);
+  void makeLock(const std::string& tableName, bool create, FileLocker::LockType);
 
   // Acquire a read or write lock (when needed).
   // Nattempts==0 indicates that it has to wait until the lock is acquired.

@@ -26,6 +26,8 @@
 #include <casacore/meas/MeasUDF/PositionEngine.h>
 #include <casacore/measures/Measures/MeasTable.h>
 
+#include <string>
+
 namespace casacore {
 
 PositionEngine::PositionEngine() : itsValueType(0) {}
@@ -98,9 +100,9 @@ void PositionEngine::handlePosition(int toValueType, const std::vector<TENShPtr>
   adaptForConstant(itsConstants.shape(), abs(toValueType));
 }
 
-String PositionEngine::stripMeasType(const String& typex) {
+std::string PositionEngine::stripMeasType(const std::string& typex) {
   itsValueType = 0;
-  String type(typex);
+  std::string type(typex);
   unsigned lens = type.size();
   const char* suffices[] = {"XYZ", "LLH", "LL", "LONLAT", "H", "HEIGHT"};
   const char* units[] = {"m", "", "rad", "rad", "m", "m"};
@@ -272,7 +274,7 @@ void PositionEngine::handleObservatory(const TENShPtr& operand) {
         "An observatory name used as position in a MEAS function"
         " must be a constant string");
   }
-  Array<String> names = operand->getStringAS(0).array();
+  Array<std::string> names = operand->getStringAS(0).array();
   itsConstants.resize(names.shape());
   for (unsigned int i = 0; i < names.size(); ++i) {
     if (!MeasTable::Observatory(itsConstants.data()[i], names.data()[i])) {

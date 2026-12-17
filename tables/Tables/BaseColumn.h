@@ -33,6 +33,7 @@
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -234,13 +235,13 @@ class BaseColumn {
   void getScalar(rownr_t rownr, double& value) const;
   void getScalar(rownr_t rownr, Complex& value) const;
   void getScalar(rownr_t rownr, DComplex& value) const;
-  void getScalar(rownr_t rownr, String& value) const;
+  void getScalar(rownr_t rownr, std::string& value) const;
   void getScalar(rownr_t rownr, TableRecord& value) const;
   // </group>
 
   // Get a scalar for the other data types.
   // The given data type id must match the data type id of this column.
-  void getScalar(rownr_t rownr, void* value, const String& dataTypeId) const;
+  void getScalar(rownr_t rownr, void* value, const std::string& dataTypeId) const;
 
   // Put the value into the row and convert it from the given type.
   // This can only be used for scalar columns with a standard data type.
@@ -256,8 +257,8 @@ class BaseColumn {
   void putScalar(rownr_t rownr, const double& value);
   void putScalar(rownr_t rownr, const Complex& value);
   void putScalar(rownr_t rownr, const DComplex& value);
-  void putScalar(rownr_t rownr, const String& value);
-  void putScalar(rownr_t rownr, const char* value) { putScalar(rownr, String(value)); }
+  void putScalar(rownr_t rownr, const std::string& value);
+  void putScalar(rownr_t rownr, const char* value) { putScalar(rownr, std::string(value)); }
   void putScalar(rownr_t rownr, const TableRecord& value);
   // </group>
 
@@ -292,8 +293,8 @@ class BaseColumn {
   // <group>
   void throwGetScalar() const;
   void throwPutScalar() const;
-  void throwGetType(const String& type) const;
-  void throwPutType(const String& type) const;
+  void throwGetType(const std::string& type) const;
+  void throwPutType(const std::string& type) const;
   // </group>
 
   // # Data members

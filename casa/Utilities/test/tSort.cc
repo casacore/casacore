@@ -32,6 +32,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // This program test the class Sort.
 // It sorts some data in ascending and/or descending order.
 // The results are written to stdout. A script executing this program,
@@ -45,7 +47,7 @@ void sortit(int opt) {
   double ard[10];
   struct Ts {
     double ad;
-    String as;
+    std::string as;
   };
   Ts arts[10];
   for (i = 0; i < 10; i++) {

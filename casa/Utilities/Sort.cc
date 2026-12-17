@@ -26,12 +26,14 @@
 #include <casacore/casa/Utilities/Sort.tcc>
 #include <casacore/casa/Utilities/GenSort.h>
 #include <casacore/casa/Utilities/ValType.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Utilities/SortError.h>
 #include <casacore/casa/Arrays/Vector.h>
 /// #include <casacore/casa/Containers/BlockIO.h>
 
 #include <casacore/casa/stdlib.h>  // for rand
+#include <string>
+
 #ifdef _OPENMP
 #include <omp.h>
 #endif
@@ -95,9 +97,9 @@ unsigned int SortKey::tryGenSort(Vector<unsigned int>& indexVector, unsigned int
                                                           opt);
     }
   } else if (dtype == TpString) {
-    if (incr_p == sizeof(String)) {
-      return GenSortIndirect<String, unsigned int>::sort(indexVector, (String*)data_p, nrrec, ord,
-                                                         opt);
+    if (incr_p == sizeof(std::string)) {
+      return GenSortIndirect<std::string, unsigned int>::sort(indexVector, (std::string*)data_p,
+                                                              nrrec, ord, opt);
     }
   }
   return 0;
@@ -129,8 +131,9 @@ uint64_t SortKey::tryGenSort(Vector<uint64_t>& indexVector, uint64_t nrrec, int 
                                                       opt);
     }
   } else if (dtype == TpString) {
-    if (incr_p == sizeof(String)) {
-      return GenSortIndirect<String, uint64_t>::sort(indexVector, (String*)data_p, nrrec, ord, opt);
+    if (incr_p == sizeof(std::string)) {
+      return GenSortIndirect<std::string, uint64_t>::sort(indexVector, (std::string*)data_p, nrrec,
+                                                          ord, opt);
     }
   }
   return 0;

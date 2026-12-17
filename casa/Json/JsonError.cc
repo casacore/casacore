@@ -25,9 +25,11 @@
 
 #include <casacore/casa/Json/JsonError.h>
 
+#include <string>
+
 namespace casacore {
 
-JsonError::JsonError(const String& message) : AipsError("Json error: " + message) {}
+JsonError::JsonError(const std::string& message) : AipsError("Json error: " + message) {}
 
 JsonError::~JsonError() noexcept {}
 

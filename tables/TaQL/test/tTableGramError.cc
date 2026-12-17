@@ -29,9 +29,11 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // Run a table command which should fail.
 // Return 1 if not failing.
-int errCmd(const String& cmd) {
+int errCmd(const std::string& cmd) {
   cout << cmd << endl;
   try {
     tableCommand(cmd);

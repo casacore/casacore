@@ -26,6 +26,7 @@
 // # Includes
 
 #include <casacore/fits/FITS/FITSTable.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/fits/FITS/SDFITSTable.h>
 #include <casacore/casa/Inputs/Input.h>
 #include <casacore/casa/Exceptions/Error.h>
@@ -37,6 +38,8 @@
 #include <casacore/casa/stdio.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main(int argc, const char* argv[]) {
   try {
     Input inputs(1);
@@ -56,9 +59,9 @@ int main(int argc, const char* argv[]) {
 
     inputs.readArguments(argc, argv);
 
-    String inputFilename = inputs.getString("input");
-    String outputFilename = inputs.getString("output");
-    String storageManagerType = inputs.getString("storage");
+    std::string inputFilename = inputs.getString("input");
+    std::string outputFilename = inputs.getString("output");
+    std::string storageManagerType = inputs.getString("storage");
     int whichHDU = inputs.getInt("which_hdu");
     bool sdfits = inputs.getBool("sdfits");
 
@@ -104,7 +107,7 @@ int main(int argc, const char* argv[]) {
     // and if sdfits is true, that most likely means we don't want to see them
 
     if (sdfits) {
-      Vector<String> cols(td.columnNames());
+      Vector<std::string> cols(td.columnNames());
       for (unsigned int i = 0; i < cols.nelements(); i++) {
         if (RegexMatches(cols(i), Regex("^TDIM.*"))) {
           td.removeColumn(cols(i));

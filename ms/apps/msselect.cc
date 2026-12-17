@@ -31,11 +31,13 @@
 #include <casacore/casa/OS/SymLink.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <iostream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
 
-void select(const String& msin, const String& out, const String& baseline, bool deep) {
+void select(const std::string& msin, const std::string& out, const std::string& baseline,
+            bool deep) {
   MeasurementSet ms(msin);
   MSSelection select;
   // Set given selection strings.
@@ -65,7 +67,7 @@ void select(const String& msin, const String& out, const String& baseline, bool 
 
 // Copy (or symlink) directories that are not a subtable.
 // In that way possible instrument and sky model tables can be copied.
-void copyOtherDirs(const String& msName, const String& outName, bool deep) {
+void copyOtherDirs(const std::string& msName, const std::string& outName, bool deep) {
   // Get all table keywords.
   Table tab(msName);
   const TableRecord& keys = tab.keywordSet();
@@ -76,7 +78,7 @@ void copyOtherDirs(const String& msName, const String& outName, bool deep) {
     // Test if a directory basename (also via a symlink) is a subtable.
     // If not, it is an extra directory that needs to be copied.
     if (iter.file().isDirectory()) {
-      String bname = iter.file().path().baseName();
+      std::string bname = iter.file().path().baseName();
       if (!(keys.isDefined(bname) && keys.dataType(bname) == TpTable)) {
         if (deep) {
           Directory sdir(iter.file());
@@ -124,12 +126,12 @@ int main(int argc, char* argv[]) {
     inputs.readArguments(argc, argv);
 
     // Get and check the input specification.
-    String msin(inputs.getString("in"));
+    std::string msin(inputs.getString("in"));
     if (msin.empty()) {
       throw AipsError(" an input MeasurementSet must be given");
     }
     // Get the output name.
-    String out(inputs.getString("out"));
+    std::string out(inputs.getString("out"));
     if (out.empty()) {
       throw AipsError(" an output table name must be given");
     }

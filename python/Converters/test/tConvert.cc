@@ -34,6 +34,8 @@
 
 #include <boost/python.hpp>
 
+#include <string>
+
 using namespace boost::python;
 
 namespace casacore {
@@ -73,14 +75,14 @@ struct TConvert {
     cout << "DComplex " << in << endl;
     return in;
   }
-  String teststring(const String& in) {
+  std::string teststring(const std::string& in) {
     cout << "String " << in << endl;
-    String out = in;
+    std::string out = in;
     return out;
   }
-  String testunicode(const String& in) {
+  std::string testunicode(const std::string& in) {
     cout << "Unicode " << in << endl;
-    String out = in;
+    std::string out = in;
     return out;
   }
   Record testrecord(const Record& in) {
@@ -105,7 +107,7 @@ struct TConvert {
     cout << "VecComplex " << in << endl;
     return in;
   }
-  Vector<String> testvecstr(const Vector<String>& in) {
+  Vector<std::string> testvecstr(const Vector<std::string>& in) {
     cout << "VecStr " << in << endl;
     return in;
   }

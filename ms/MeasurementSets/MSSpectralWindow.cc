@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSSpectralWindow.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/TableRecord.h>
@@ -37,11 +36,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSSpectralWindow::MSSpectralWindow() : hasBeenDestroyed_p(true) {}
 
-MSSpectralWindow::MSSpectralWindow(const String &tableName, TableOption option)
+MSSpectralWindow::MSSpectralWindow(const std::string &tableName, TableOption option)
     : MSTable<MSSpectralWindowEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -50,7 +51,7 @@ MSSpectralWindow::MSSpectralWindow(const String &tableName, TableOption option)
                   "table is not a valid MSSpectralWindow"));
 }
 
-MSSpectralWindow::MSSpectralWindow(const String &tableName, const String &tableDescName,
+MSSpectralWindow::MSSpectralWindow(const std::string &tableName, const std::string &tableDescName,
                                    TableOption option)
     : MSTable<MSSpectralWindowEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
@@ -189,8 +190,8 @@ MSTableMaps MSSpectralWindow::initMaps() {
   return maps;
 }
 
-MSSpectralWindow MSSpectralWindow::referenceCopy(const String &newTableName,
-                                                 const Block<String> &writableColumns) const {
+MSSpectralWindow MSSpectralWindow::referenceCopy(const std::string &newTableName,
+                                                 const Block<std::string> &writableColumns) const {
   return MSSpectralWindow(
       MSTable<MSSpectralWindowEnums>::referenceCopy(newTableName, writableColumns));
 }

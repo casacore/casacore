@@ -36,6 +36,7 @@
 #include <casacore/casa/OS/Timer.h>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -56,7 +57,7 @@ void readFile() {
   AlwaysAssertExit(!mfile.isWritable());
   showMultiFile(mfile);
   for (unsigned int i = 0; i < mfile.info().size(); ++i) {
-    String nm = "file" + std::to_string(i);
+    std::string nm = "file" + std::to_string(i);
     cout << nm << ' ' << mfile.fileId(nm, false) << endl;
   }
 }

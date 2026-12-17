@@ -33,8 +33,9 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/Record.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -76,7 +77,7 @@ class TableParseProject {
   const TableDesc& tableDesc() const { return *tableDesc_p; }
 
   // Get the projected column names.
-  const Block<String>& getColumnNames() const { return columnNames_p; }
+  const Block<std::string>& getColumnNames() const { return columnNames_p; }
 
   // Get the projected column expressions.
   const Block<TableExprNode>& getColumnExpr() const { return columnExpr_p; }
@@ -99,12 +100,12 @@ class TableParseProject {
   void setStoredColumns();
 
   // Add a column to the list of column names.
-  void handleColumn(int stringType, const String& name, const TableExprNode& expr,
-                    const String& newName, const String& newNameMask, const String& newDtype,
-                    TableParseQuery&);
+  void handleColumn(int stringType, const std::string& name, const TableExprNode& expr,
+                    const std::string& newName, const std::string& newNameMask,
+                    const std::string& newDtype, TableParseQuery&);
 
   // Handle the selection of a wildcarded column name.
-  void handleWildColumn(int stringType, const String& name);
+  void handleWildColumn(int stringType, const std::string& name);
 
   // Finish the additions to the block of column names
   // by removing the deleted empty names and creating Expr objects as needed.
@@ -112,8 +113,8 @@ class TableParseProject {
   Table handleColumnFinish(bool distinct, bool hasResultSet, TableParseQuery&);
 
   // Keep the column specification in a create table command.
-  void handleColSpec(const String& columnName, const String& likeColName, const String& dataType,
-                     const Record& spec, bool isCOrder);
+  void handleColSpec(const std::string& columnName, const std::string& likeColName,
+                     const std::string& dataType, const Record& spec, bool isCOrder);
 
   // Add columns to the table of ALTER TABLE.
   // The column descriptions have already been added to tableDesc_p.
@@ -128,7 +129,7 @@ class TableParseProject {
   // Find the keyword or column name and create a TableExprNode from it.
   // If <src>tryProj=True</src> it is first tried if the column is a coluymn
   // in the projected table (i.e., result from the SELECT part).
-  TableExprNode handleKeyCol(const String& name, bool tryProj, TableParseQuery&);
+  TableExprNode handleKeyCol(const std::string& name, bool tryProj, TableParseQuery&);
 
   // Make the table projection using the selected columns.
   // The columns in the resulting table are renamed if a new name was given.
@@ -157,21 +158,22 @@ class TableParseProject {
 
   // Make a data type from the string.
   // It checks if it is compatible with the given (expression) data type.
-  DataType makeDataType(DataType dtype, const String& dtstr, const String& colName);
+  DataType makeDataType(DataType dtype, const std::string& dtstr, const std::string& colName);
 
   // Add the description of a column to the table description.
   // ndim < 0 means a scalar column.
-  void addColumnDesc(TableDesc& td, DataType dtype, const String& colName, int options, int ndim,
-                     const IPosition& shape, const String& dmType, const String& dmGroup,
-                     const String& comment, const TableRecord& keywordSet,
-                     const Vector<String>& unitName, const Record& attributes);
+  void addColumnDesc(TableDesc& td, DataType dtype, const std::string& colName, int options,
+                     int ndim, const IPosition& shape, const std::string& dmType,
+                     const std::string& dmGroup, const std::string& comment,
+                     const TableRecord& keywordSet, const Vector<std::string>& unitName,
+                     const Record& attributes);
 
   // Find the ColumnDesc and data manager info of another column (a LIKE column).
   // The LIKE column name can be qualified to use another table.
   // It sets the new column name in the data manager info.
   // An exception is thrown if colName is invalid or unknown.
-  std::pair<ColumnDesc, Record> findColumnInfo(const String& colName,
-                                               const String& newColName) const;
+  std::pair<ColumnDesc, Record> findColumnInfo(const std::string& colName,
+                                               const std::string& newColName) const;
 
   // # Data members.
   const TableParseTableList& tableList_p;
@@ -180,15 +182,15 @@ class TableParseProject {
   std::shared_ptr<TableDesc> tableDesc_p;
   Record dminfo_p;
   // # Block of selected column names (new name in case of select).
-  Block<String> columnNames_p;
+  Block<std::string> columnNames_p;
   // # Block of selected mask column names (for masked arrays).
-  Block<String> columnNameMasks_p;
+  Block<std::string> columnNameMasks_p;
   // # Block of selected column expressions.
   Block<TableExprNode> columnExpr_p;
   // # The old name for a selected column.
-  Block<String> columnOldNames_p;
+  Block<std::string> columnOldNames_p;
   // # The new data type for a column.
-  Block<String> columnDtypes_p;
+  Block<std::string> columnDtypes_p;
   // # The keywords used in a column.
   Block<TableRecord> columnKeywords_p;
   // # Number of real expressions used in selected columns.
@@ -199,7 +201,7 @@ class TableParseProject {
   // # The first table used when creating a column object.
   // # All other tables used for them should have the same size.
   Table firstColTable_p;
-  String firstColName_p;
+  std::string firstColName_p;
 };
 
 }  // namespace casacore

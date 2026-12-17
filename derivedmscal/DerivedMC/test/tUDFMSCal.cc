@@ -30,6 +30,7 @@
 #include <casacore/tables/TaQL/TableParse.h>
 #include <iostream>
 #include <sstream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -61,7 +62,7 @@ void createTable() {
   // Fill the ANTENNA subtable.
   Table anttab(ms.antenna());
   anttab.addRow(nant);
-  ScalarColumn<String> namecol(anttab, "NAME");
+  ScalarColumn<std::string> namecol(anttab, "NAME");
   for (unsigned int i = 0; i < nant; ++i) {
     ostringstream ostr;
     ostr << "RT" << i;
@@ -69,7 +70,7 @@ void createTable() {
   }
 }
 
-void showSelection(const String& where) {
+void showSelection(const std::string& where) {
   Table tab = tableCommand("select from tUDFMSCal_tmp.tab where " + where).table();
   Vector<int> a1(ScalarColumn<int>(tab, "ANTENNA1").getColumn());
   Vector<int> a2(ScalarColumn<int>(tab, "ANTENNA2").getColumn());

@@ -29,11 +29,13 @@
 #include <casacore/casa/HDF5/HDF5Error.h>
 #include <casacore/casa/OS/RegularFile.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 #ifdef HAVE_HDF5
 
-HDF5File::HDF5File(const String& name, ByteIO::OpenOption option)
+HDF5File::HDF5File(const std::string& name, ByteIO::OpenOption option)
     : itsOption(option), itsDelete(false) {
   // Disable automatic printing of errors.
   H5Eset_auto2(H5E_DEFAULT, NULL, NULL);
@@ -50,7 +52,7 @@ HDF5File::~HDF5File() {
   }
 }
 
-bool HDF5File::isHDF5(const String& name) {
+bool HDF5File::isHDF5(const std::string& name) {
   // Disable automatic printing of errors.
   H5Eset_auto2(H5E_DEFAULT, NULL, NULL);
   return H5Fis_hdf5(name.c_str());
@@ -136,7 +138,7 @@ void HDF5File::doOpen() {
 
 #else
 
-HDF5File::HDF5File(const String& name, ByteIO::OpenOption option)
+HDF5File::HDF5File(const std::string& name, ByteIO::OpenOption option)
     : itsOption(option), itsDelete(false) {
   setName(name);
   doOpen();
@@ -144,7 +146,7 @@ HDF5File::HDF5File(const String& name, ByteIO::OpenOption option)
 
 HDF5File::~HDF5File() {}
 
-bool HDF5File::isHDF5(const String&) { return false; }
+bool HDF5File::isHDF5(const std::string&) { return false; }
 
 void HDF5File::reopenRW() {}
 

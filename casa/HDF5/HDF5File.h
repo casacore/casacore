@@ -29,8 +29,9 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/casa/HDF5/HDF5Object.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/IO/ByteIO.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -69,14 +70,14 @@ class HDF5File : public HDF5Object {
   // or environment variables in it will be expanded).
   // The ByteIO option determines if the file will be created,
   // opened for input and/or output, or possibly deleted by the destructor.
-  explicit HDF5File(const String& name, ByteIO::OpenOption = ByteIO::Old);
+  explicit HDF5File(const std::string& name, ByteIO::OpenOption = ByteIO::Old);
 
   // The destructor closes the file and deletes it when it was opened
   // using ByteIO::Scratch or ByteIO::Delete.
   ~HDF5File();
 
   // Test if the file with the given name is an HDF5 file.
-  static bool isHDF5(const String& name);
+  static bool isHDF5(const std::string& name);
 
   // Reopen the underlying file for read/write access.
   // Nothing will be done if the stream is writable already.
@@ -116,7 +117,7 @@ class HDF5File : public HDF5Object {
 
   // # Data members
   ByteIO::OpenOption itsOption;
-  String itsName;
+  std::string itsName;
   bool itsDelete;
 
  private:

@@ -30,6 +30,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LatticeIndexer::LatticeIndexer()
@@ -337,41 +339,41 @@ bool LatticeIndexer::ok() const {
   }
   if (itsAxisInc.nelements() != itsNdim) {
     str << "increments " << itsAxisInc << " are the wrong dimension (ie. not " << itsNdim << ')';
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   for (unsigned int j = 0; j < itsNdim; j++) {
     if (itsAxisInc(j) <= 0 || itsAxisInc(j) > itsFullShape(j)) {
       str << "axis increments " << itsAxisInc << " are negative OR larger than lattice shape "
           << itsFullShape;
-      throw AipsError(String(str.str()));
+      throw AipsError(std::string(str.str()));
       return false;
     }
   }
   if (itsOffset.nelements() != itsNdim) {
     str << "offset " << itsOffset << " is the wrong dimension (ie. not " << itsNdim << ')';
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   for (unsigned int k = 0; k < itsNdim; k++) {
     if (itsOffset(k) < 0 || itsOffset(k) >= itsFullShape(k)) {
       str << "offset " << itsOffset << " is larger than lattice shape " << itsFullShape
           << " or negative";
-      throw AipsError(String(str.str()));
+      throw AipsError(std::string(str.str()));
       return false;
     }
   }
   if (itsShape.nelements() != itsNdim) {
     str << "sub-lattice shape " << itsShape << " has wrong number of dimensions (ie. not "
         << itsNdim << ')';
-    throw AipsError(String(str.str()));
+    throw AipsError(std::string(str.str()));
     return false;
   }
   for (unsigned int m = 0; m < itsNdim; m++) {
     if (itsShape(m) <= 0 || itsShape > itsFullShape(m)) {
       str << "sub-lattice shape " << itsShape
           << " is less than or equal to zero or larger than lattice shape " << itsFullShape;
-      throw AipsError(String(str.str()));
+      throw AipsError(std::string(str.str()));
       return false;
     }
   }

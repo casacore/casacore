@@ -30,6 +30,8 @@
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LELUnaryBool::LELUnaryBool(const LELUnaryEnums::Operation op,
@@ -90,7 +92,7 @@ bool LELUnaryBool::prepareScalarExpr() {
   return LELInterface<bool>::replaceScalarExpr(pExpr_p);
 }
 
-String LELUnaryBool::className() const { return String("LELUnaryBool"); }
+std::string LELUnaryBool::className() const { return "LELUnaryBool"; }
 
 bool LELUnaryBool::lock(FileLocker::LockType type, unsigned int nattempts) {
   return pExpr_p->lock(type, nattempts);

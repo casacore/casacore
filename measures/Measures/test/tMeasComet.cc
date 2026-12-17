@@ -36,7 +36,6 @@
 #include <casacore/measures/Measures/MDirection.h>
 #include <casacore/measures/Measures/MCDirection.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/Quanta/MVRadialVelocity.h>
 #include <casacore/casa/Quanta/MVPosition.h>

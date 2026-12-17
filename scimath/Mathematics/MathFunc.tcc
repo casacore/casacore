@@ -30,6 +30,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/scimath/Mathematics/MathFunc.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 //
@@ -105,7 +107,7 @@ MathFunc<T>::MathFunc(FUNCTYPE type) {
 }
 
 template <class T>
-MathFunc<T>::MathFunc(String& type, Vector<double>& args) {
+MathFunc<T>::MathFunc(std::string& type, Vector<double>& args) {
   if (type == "MOD_KB")
     object = new Mod_KB_Conv<T>((T)args(0), (T)args(1), (T)args(2), (T)args(3));
   else if (type == "GAUSSIAN")

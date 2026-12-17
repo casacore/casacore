@@ -33,6 +33,8 @@
 #include <casacore/measures/Measures/MCEpoch.h>
 #include <casacore/measures/Measures/MeasConvert.h>
 
+#include <string>
+
 namespace casacore {
 
 // # Forward declarations
@@ -112,7 +114,7 @@ class EpochEngine : public MeasEngine<MEpoch> {
 
  private:
   // Strip a possible prefix from the epoch type.
-  virtual String stripMeasType(const String& type);
+  virtual std::string stripMeasType(const std::string& type);
   virtual void handleValues(TableExprNode& operand, const TableExprId& id, Array<MEpoch>& epochs);
 
   // # Data members.

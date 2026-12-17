@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/BaseMappedArrayEngine.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary> Non-templated Helper class to handle the mask. </summary>
@@ -40,26 +42,27 @@ class BFEngineMask {
   explicit BFEngineMask(unsigned int mask = 0xffffffff);
 
   // Form the mask from the given keywords defining the bits.
-  BFEngineMask(const Array<String>& keys, unsigned int defaultMask);
+  BFEngineMask(const Array<std::string>& keys, unsigned int defaultMask);
 
   // Make the mask from the given keywords defining the bits.
   void makeMask(const TableColumn& column);
 
   // Form the read mask from the specification.
   // If keywords are given, the mask is formed from them.
-  void fromRecord(const RecordInterface& spec, const TableColumn& column, const String& prefix);
+  void fromRecord(const RecordInterface& spec, const TableColumn& column,
+                  const std::string& prefix);
 
   // Store the info in a Record.
-  void toRecord(RecordInterface& spec, const String& prefix) const;
+  void toRecord(RecordInterface& spec, const std::string& prefix) const;
 
   // Get the mask.
   unsigned int getMask() const { return itsMask; }
 
   // Get the mask keywords.
-  const Array<String>& getKeys() const { return itsMaskKeys; }
+  const Array<std::string>& getKeys() const { return itsMaskKeys; }
 
  private:
-  Array<String> itsMaskKeys;
+  Array<std::string> itsMaskKeys;
   unsigned int itsMask;
 };
 
@@ -179,7 +182,7 @@ class BitFlagsEngine : public BaseMappedArrayEngine<bool, StoredType> {
   // <br>A mask can be given that specifies which bits to use in the mapping
   // from StoredType to Bool. Similarly a mask can be given defining which
   // bits to set when mapping from Bool to StoredType.
-  BitFlagsEngine(const String& virtualColumnName, const String& storedColumnName,
+  BitFlagsEngine(const std::string& virtualColumnName, const std::string& storedColumnName,
                  StoredType readMask = StoredType(0xffffffff), StoredType writeMask = 1);
 
   // Construct an engine to map integer arrays in a column to Bool arrays.
@@ -193,8 +196,8 @@ class BitFlagsEngine : public BaseMappedArrayEngine<bool, StoredType> {
   // Each keyword should be an integer defining one or more bits and can be
   // seen as a symbolic name. The keyword values are or-ed to form the mask.
   // The keywords are stored in a subrecord of keyword FLAGSETS.
-  BitFlagsEngine(const String& virtualColumnName, const String& storedColumnName,
-                 const Array<String>& readMaskKeys, const Array<String>& writeMaskKeys);
+  BitFlagsEngine(const std::string& virtualColumnName, const std::string& storedColumnName,
+                 const Array<std::string>& readMaskKeys, const Array<std::string>& writeMaskKeys);
 
   // Construct from a record specification as created by dataManagerSpec().
   BitFlagsEngine(const Record& spec);
@@ -206,10 +209,10 @@ class BitFlagsEngine : public BaseMappedArrayEngine<bool, StoredType> {
   BitFlagsEngine<StoredType>& operator=(const BitFlagsEngine<StoredType>&) = delete;
 
   // Return the type name of the engine (i.e. its class name).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Get the name given to the engine (is the virtual column name).
-  virtual String dataManagerName() const;
+  virtual std::string dataManagerName() const;
 
   // Record a record containing data manager specifications.
   virtual Record dataManagerSpec() const;
@@ -228,7 +231,7 @@ class BitFlagsEngine : public BaseMappedArrayEngine<bool, StoredType> {
 
   // Return the name of the class.
   // This includes the names of the template arguments.
-  static String className();
+  static std::string className();
 
   // Register the class name and the static makeObject "constructor".
   // This will make the engine known to the table system.
@@ -340,7 +343,7 @@ class BitFlagsEngine : public BaseMappedArrayEngine<bool, StoredType> {
   // If the engine is commonly used, its registration can be added
   // to the registerAllCtor function in DataManReg.cc.
   // That function gets automatically invoked by the table system.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 
  private:
   BFEngineMask itsBFEReadMask;

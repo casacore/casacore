@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/derivedmscal/DerivedMC/MSCalEngine.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/measures/Measures/MeasTable.h>
@@ -39,6 +40,8 @@
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/BasicSL/Constants.h>
 #include <casacore/casa/Utilities/Assert.h>
+
+#include <string>
 
 namespace casacore {
 
@@ -160,7 +163,7 @@ void MSCalEngine::setDirection(const MDirection& dir) {
   itsReadFieldDir = false;
 }
 
-void MSCalEngine::setDirColName(const String& colName) {
+void MSCalEngine::setDirColName(const std::string& colName) {
   itsDirColName = colName;
   itsReadFieldDir = true;
 }
@@ -314,12 +317,12 @@ void MSCalEngine::init() {
   bool fndObs = false;
   if (!obsTab.isNull()) {
     if (obsTab.nrow() > 0) {
-      String telescope = ScalarColumn<String>(obsTab, "TELESCOPE_NAME")(0);
+      std::string telescope = ScalarColumn<std::string>(obsTab, "TELESCOPE_NAME")(0);
       fndObs = MeasTable::Observatory(itsArrayPos, telescope);
     }
   }
   if (!fndObs && itsTable.keywordSet().isDefined("TELESCOPE_NAME")) {
-    String telescope = itsTable.keywordSet().asString("TELESCOPE_NAME");
+    std::string telescope = itsTable.keywordSet().asString("TELESCOPE_NAME");
     fndObs = MeasTable::Observatory(itsArrayPos, telescope);
   }
   if (!fndObs && itsAntPos.size() > 0) {
@@ -363,7 +366,7 @@ void MSCalEngine::fillAntPos(int calDescId, int calInx) {
     tab = getSubTable(calDescId, "ANTENNA");
   }
   ScalarMeasColumn<MPosition> posCol(tab, "POSITION");
-  ScalarColumn<String> mountCol(tab, "MOUNT");
+  ScalarColumn<std::string> mountCol(tab, "MOUNT");
   vector<MPosition>& antPos = itsAntPos[calInx];
   vector<int>& mounts = itsMount[calInx];
   vector<MBaseline>& antMB = itsAntMB[calInx];
@@ -373,7 +376,7 @@ void MSCalEngine::fillAntPos(int calDescId, int calInx) {
   mounts.reserve(tab.nrow());
   antMB.reserve(tab.nrow());
   for (rownr_t i = 0; i < tab.nrow(); ++i) {
-    String mount = mountCol(i);
+    std::string mount = mountCol(i);
     ToLowerCaseInPlace(mount);
     int mountType = 0;
     if (mount.substr(0, 6) == "alt-az") {
@@ -422,11 +425,11 @@ void MSCalEngine::fillCalDesc() {
   // occur multiple times (for different spwid).
   // Each MS has its own subtables (ANTENNA, FIELD, etc.).
   Table tab(itsTable.keywordSet().asTable("CAL_DESC"));
-  ScalarColumn<String> nameCol(tab, "MS_NAME");
+  ScalarColumn<std::string> nameCol(tab, "MS_NAME");
   // Handle CAL_DESC_IDs not seen so far.
   itsCalIdMap.reserve(tab.nrow());
   for (rownr_t i = itsCalIdMap.size(); i < tab.nrow(); ++i) {
-    String msName = nameCol(i);
+    std::string msName = nameCol(i);
     int inx = itsCalMap.size();
     map<std::string, int>::iterator iter = itsCalMap.find(msName);
     if (iter == itsCalMap.end()) {
@@ -447,13 +450,13 @@ void MSCalEngine::fillCalDesc() {
   itsFieldDir.resize(itsCalMap.size());
 }
 
-Table MSCalEngine::getSubTable(int calDescId, const String& subTabName, bool mustExist) {
+Table MSCalEngine::getSubTable(int calDescId, const std::string& subTabName, bool mustExist) {
   // If defined, open a subtable in the MS referred to by the name in the
   // MS_NAME column of the CAL_DESC subtable.
   Table calDescTab(itsTable.keywordSet().asTable("CAL_DESC"));
-  ScalarColumn<String> nameCol(calDescTab, "MS_NAME");
+  ScalarColumn<std::string> nameCol(calDescTab, "MS_NAME");
   // If the path is relative, use the CalTable's directory.
-  String msName = nameCol(calDescId);
+  std::string msName = nameCol(calDescId);
   if (msName.empty()) {
     throw DataManError("MSCalEngine: no MS name given in CAL_DESC table");
   }

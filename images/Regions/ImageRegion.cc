@@ -39,9 +39,10 @@
 #include <casacore/coordinates/Coordinates/CoordinateUtil.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -92,7 +93,7 @@ bool ImageRegion::operator==(const LattRegionHolder& other) const {
   return true;
 }
 
-ImageRegion* ImageRegion::fromLatticeExpression(const String& latticeExpression) {
+ImageRegion* ImageRegion::fromLatticeExpression(const std::string& latticeExpression) {
   if (latticeExpression.empty()) {
     return nullptr;
   }
@@ -176,7 +177,7 @@ LCRegion* ImageRegion::toLCRegion(const CoordinateSystem& cSys, const IPosition&
   return region;
 }
 
-TableRecord ImageRegion::toRecord(const String& tableName) const {
+TableRecord ImageRegion::toRecord(const std::string& tableName) const {
   TableRecord record;
   if (isLCRegion()) {
     return asLCRegion().toRecord(tableName);
@@ -187,7 +188,7 @@ TableRecord ImageRegion::toRecord(const String& tableName) const {
   return asLCSlicer().toRecord(tableName);
 }
 
-ImageRegion* ImageRegion::fromRecord(const TableRecord& record, const String& tableName) {
+ImageRegion* ImageRegion::fromRecord(const TableRecord& record, const std::string& tableName) {
   // See if this is a region record.
   if (!record.isDefined("isRegion")) {
     throw(

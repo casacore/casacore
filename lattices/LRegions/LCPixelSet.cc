@@ -29,6 +29,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCPixelSet::LCPixelSet() {}
@@ -77,11 +79,11 @@ LCRegion* LCPixelSet::doTranslate(const Vector<float>& translateVector,
   return regPtr;
 }
 
-String LCPixelSet::className() { return "LCPixelSet"; }
+std::string LCPixelSet::className() { return "LCPixelSet"; }
 
-String LCPixelSet::type() const { return className(); }
+std::string LCPixelSet::type() const { return className(); }
 
-TableRecord LCPixelSet::toRecord(const String& tableName) const {
+TableRecord LCPixelSet::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.define("mask", maskArray());
@@ -89,7 +91,7 @@ TableRecord LCPixelSet::toRecord(const String& tableName) const {
   return rec;
 }
 
-LCPixelSet* LCPixelSet::fromRecord(const TableRecord& rec, const String& tableName) {
+LCPixelSet* LCPixelSet::fromRecord(const TableRecord& rec, const std::string& tableName) {
   LCBox* boxPtr = (LCBox*)(LCRegion::fromRecord(rec.asRecord("box"), tableName));
   LCPixelSet* regPtr = new LCPixelSet(rec.toArrayBool("mask"), *boxPtr);
   delete boxPtr;

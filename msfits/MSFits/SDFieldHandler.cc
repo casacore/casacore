@@ -35,10 +35,12 @@
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/tables/Tables/ColumnsIndex.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -101,7 +103,7 @@ void SDFieldHandler::resetRow(const Record &row) {
   initRow(dummyCols, row);
 }
 
-void SDFieldHandler::fill(const Record &, const String &name, int directionRefType,
+void SDFieldHandler::fill(const Record &, const std::string &name, int directionRefType,
                           const Matrix<double> &directionPoly, double time, int sourceId) {
   // don't bother unless there is something there
   if (msField_p) {

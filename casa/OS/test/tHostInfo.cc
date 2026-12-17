@@ -30,7 +30,6 @@
 
 #include <casacore/casa/OS/HostInfo.h>
 #include <casacore/casa/System/Aipsrc.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/iostream.h>
 

@@ -33,6 +33,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 void test0();
 void test1();
 void test2();
@@ -322,7 +324,7 @@ void test2() {
   {
     const unsigned int n = 4;
     CoordinateSystem cSys;
-    Vector<String> names(n);
+    Vector<std::string> names(n);
     names(0) = "axis0";
     names(1) = "axis1";
     names(2) = "axis2";
@@ -346,7 +348,7 @@ void test2() {
   {
     const unsigned int n = 2;
     CoordinateSystem cSys;
-    Vector<String> names(n);
+    Vector<std::string> names(n);
     names(0) = "axis0";
     names(1) = "axis1";
     IPosition shape(n, 100);
@@ -604,7 +606,7 @@ void test4()
   bool doWorld = true;
   bool doAbs = true;
   bool doVel = false;
-  String label;
+  std::string label;
   //
   for (unsigned int i = 0; i < cSys.nCoordinates(); i++) {
     Coordinate::Type cType = cSys.type(i);
@@ -631,8 +633,8 @@ void test4()
 void test5() {
   CoordinateSystem csys = CoordinateUtil::defaultCoords4D();
   IPosition pos(4, 0);
-  String form = CoordinateUtil::formatCoordinate(pos, csys);
-  String expec = "00:00:00.000, +00.00.00.000, I, 1.415e+09Hz";
+  std::string form = CoordinateUtil::formatCoordinate(pos, csys);
+  std::string expec = "00:00:00.000, +00.00.00.000, I, 1.415e+09Hz";
   AlwaysAssert(form == expec, AipsError);
   bool thrown = false;
   try {

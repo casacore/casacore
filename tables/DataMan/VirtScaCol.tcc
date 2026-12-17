@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Utilities/ValTypeId.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -43,7 +45,7 @@ int VirtualScalarColumn<T>::dataType() const {
 }
 
 template <class T>
-String VirtualScalarColumn<T>::dataTypeId() const {
+std::string VirtualScalarColumn<T>::dataTypeId() const {
   return valDataTypeId(static_cast<T*>(nullptr));
 }
 

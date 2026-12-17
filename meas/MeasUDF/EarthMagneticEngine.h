@@ -34,6 +34,8 @@
 #include <casacore/measures/Measures/MCEarthMagnetic.h>
 #include <casacore/measures/Measures/MeasConvert.h>
 
+#include <string>
+
 namespace casacore {
 
 // # Forward declarations
@@ -176,7 +178,7 @@ class EarthMagneticEngine : public MeasEngine<MEarthMagnetic> {
 
  private:
   // Strip a possible suffix from the reference type.
-  virtual String stripMeasType(const String& type);
+  virtual std::string stripMeasType(const std::string& type);
   virtual void deriveAttr(const Unit& unit, int nval);
   virtual void setValueType(int valueType);
   // Make an MEarthMagnetic from xyz or length,angles.

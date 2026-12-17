@@ -24,7 +24,6 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 
 #include <casacore/tables/TaQL/ExprNode.h>
@@ -54,6 +53,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main(int argc, const char* argv[]) {
   if (argc != 2) {
     cout << "Usage: " << argv[0] << " MS_filename" << std::endl;
@@ -61,7 +62,7 @@ int main(int argc, const char* argv[]) {
   }
   try {
     cout << "before ms constructor called " << std::endl;
-    const String msName = argv[1];
+    const std::string msName = argv[1];
     MeasurementSet ms(msName);
     MeasurementSet* mssel;
     cout << "Original table has rows " << ms.nrow() << std::endl;

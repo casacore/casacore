@@ -33,7 +33,8 @@
 #include <casacore/tables/DataMan/TiledStMan.h>
 #include <casacore/tables/DataMan/TSMCube.h>
 #include <casacore/casa/Arrays/IPosition.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -112,7 +113,7 @@ class TSMIdColumn : public TSMColumn {
   void getdouble(rownr_t rownr, double* dataPtr) override { GetGeneric(rownr, dataPtr); }
   void getComplex(rownr_t rownr, Complex* dataPtr) override { GetGeneric(rownr, dataPtr); }
   void getDComplex(rownr_t rownr, DComplex* dataPtr) override { GetGeneric(rownr, dataPtr); }
-  void getString(rownr_t rownr, String* dataPtr) override { GetGeneric(rownr, dataPtr); }
+  void getString(rownr_t rownr, std::string* dataPtr) override { GetGeneric(rownr, dataPtr); }
   // </group>
 
   // Put a scalar value in the given row.
@@ -130,7 +131,7 @@ class TSMIdColumn : public TSMColumn {
   void putdouble(rownr_t rownr, const double* dataPtr) override { PutGeneric(rownr, dataPtr); }
   void putComplex(rownr_t rownr, const Complex* dataPtr) override { PutGeneric(rownr, dataPtr); }
   void putDComplex(rownr_t rownr, const DComplex* dataPtr) override { PutGeneric(rownr, dataPtr); }
-  void putString(rownr_t rownr, const String* dataPtr) override { PutGeneric(rownr, dataPtr); }
+  void putString(rownr_t rownr, const std::string* dataPtr) override { PutGeneric(rownr, dataPtr); }
   // </group>
 
  private:

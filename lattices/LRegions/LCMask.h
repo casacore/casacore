@@ -31,6 +31,8 @@
 #include <casacore/lattices/LRegions/LCBox.h>
 #include <casacore/lattices/Lattices/Lattice.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -164,14 +166,14 @@ class LCMask : public LCRegionSingle {
   void reopen() override;
 
   // Get the class name (to store in the record).
-  static String className();
+  static std::string className();
 
   // Region type. Returns class name.
-  String type() const override;
+  std::string type() const override;
 
   // Convert the (derived) object to a record.
   // This cannot be done and results in an exception.
-  TableRecord toRecord(const String& tableName) const override;
+  TableRecord toRecord(const std::string& tableName) const override;
 
   // An LCMask is writable if the underlying Lattice is.
   bool isWritable() const override;

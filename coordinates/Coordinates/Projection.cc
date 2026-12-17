@@ -29,6 +29,8 @@
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 Projection::Projection(Projection::Type which) : which_p(which), parameters_p(0) { validate(); }
@@ -38,10 +40,10 @@ Projection::Projection(Projection::Type which, const Vector<double> &parameters)
   validate();
 }
 
-Projection::Projection(const String &ctypeLon, const String &ctypeLat,
+Projection::Projection(const std::string &ctypeLon, const std::string &ctypeLat,
                        const Vector<double> &parameters) {
-  String t1(ctypeLon);
-  String t2(ctypeLat);
+  std::string t1(ctypeLon);
+  std::string t2(ctypeLat);
   which_p = type(t1, t2);
   if (which_p == N_PROJ) {
     throw(AipsError("No celestial projection found in CTYPE keywords"));
@@ -71,9 +73,9 @@ Projection::~Projection() {
   // Nothing
 }
 
-String Projection::name() const { return name(which_p); }
+std::string Projection::name() const { return name(which_p); }
 
-String Projection::name(Projection::Type proj) {
+std::string Projection::name(Projection::Type proj) {
   switch (proj) {
     case AZP:
       return "AZP";
@@ -135,7 +137,7 @@ String Projection::name(Projection::Type proj) {
   return "An impossible error has occurred! NOTREACHED";
 }
 
-Projection::Type Projection::type(const String &name) {
+Projection::Type Projection::type(const std::string &name) {
   Projection::Type retval = N_PROJ;
   if (name == "AZP") {
     retval = AZP;
@@ -408,13 +410,13 @@ void Projection::validate(const bool verbose) {
   return;
 }
 
-Projection::Type Projection::type(String &ctypeLong, String &ctypeLat) const {
+Projection::Type Projection::type(std::string &ctypeLong, std::string &ctypeLat) const {
   // Strip trailing spaces
   RTrimInPlace(ctypeLong, kExtendedWhiteSpaceCharacters);
   RTrimInPlace(ctypeLat, kExtendedWhiteSpaceCharacters);
 
-  String proj1(ctypeLong.size() > 4 ? ctypeLong.substr(4) : "");
-  String proj2(ctypeLat.size() > 4 ? ctypeLat.substr(4) : "");
+  std::string proj1(ctypeLong.size() > 4 ? ctypeLong.substr(4) : "");
+  std::string proj2(ctypeLat.size() > 4 ? ctypeLat.substr(4) : "");
 
   // Get rid of leading -'s
   LTrimInPlace(proj1, '-');

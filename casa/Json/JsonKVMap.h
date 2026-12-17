@@ -29,6 +29,7 @@
 #include <casacore/casa/Json/JsonValue.h>
 #include <map>
 #include <iosfwd>
+#include <string>
 
 namespace casacore {
 
@@ -67,11 +68,11 @@ class ValueHolder;
 // #   <li>
 // # </todo>
 
-class JsonKVMap : public std::map<String, JsonValue> {
+class JsonKVMap : public std::map<std::string, JsonValue> {
  public:
   // Define the iterator types.
-  typedef std::map<String, JsonValue>::const_iterator const_iterator;
-  typedef std::map<String, JsonValue>::iterator iterator;
+  typedef std::map<std::string, JsonValue>::const_iterator const_iterator;
+  typedef std::map<std::string, JsonValue>::iterator iterator;
 
   // Construct an empty map.
   JsonKVMap();
@@ -85,19 +86,19 @@ class JsonKVMap : public std::map<String, JsonValue> {
   JsonKVMap& operator=(const JsonKVMap& that);
 
   // Is a key defined?
-  bool isDefined(const String& name) const { return find(name) != end(); }
+  bool isDefined(const std::string& name) const { return find(name) != end(); }
 
   // Get the value of a key. An exception is thrown if undefined.
-  const JsonValue& get(const String& name) const;
+  const JsonValue& get(const std::string& name) const;
 
   // \name Get the typed value of a key
   // Use the default if not existing.
   // <group>
-  bool getBool(const String& name, bool defVal) const;
-  int64_t getInt(const String& name, int64_t defVal) const;
-  double getDouble(const String& name, double defVal) const;
-  DComplex getDComplex(const String& name, const DComplex& defVal) const;
-  const String& getString(const String& name, const String& defVal) const;
+  bool getBool(const std::string& name, bool defVal) const;
+  int64_t getInt(const std::string& name, int64_t defVal) const;
+  double getDouble(const std::string& name, double defVal) const;
+  DComplex getDComplex(const std::string& name, const DComplex& defVal) const;
+  const std::string& getString(const std::string& name, const std::string& defVal) const;
   // </group>
 
   // Convert the map to a Record.

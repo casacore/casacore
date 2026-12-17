@@ -122,7 +122,7 @@ void test_NewMSSimulator_RandomAntenna() {
   int nAntMax = 10;
   for (int nAnt = 2; nAnt <= nAntMax; ++nAnt) {
     casacore::Vector<double> x(nAnt), y(nAnt), z(nAnt), diam(nAnt), offset(nAnt);
-    casacore::Vector<casacore::String> mount(nAnt), name(nAnt), pad(nAnt);
+    casacore::Vector<std::string> mount(nAnt), name(nAnt), pad(nAnt);
 
     std::uniform_real_distribution<> dist(0., 100.);
     std::generate(x.begin(), x.end(), [&]() { return dist(rng); });

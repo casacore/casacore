@@ -29,12 +29,14 @@
 #include <casacore/casa/OS/Path.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCHDF5Mask::LCHDF5Mask() {}
 
 LCHDF5Mask::LCHDF5Mask(const TiledShape& latticeShape, const std::shared_ptr<HDF5File>& file,
-                       const String& maskName)
+                       const std::string& maskName)
     : LCRegionSingle(latticeShape.shape()),
       itsBox(IPosition(latticeShape.shape().nelements(), 0), latticeShape.shape() - 1,
              latticeShape.shape()) {
@@ -44,7 +46,7 @@ LCHDF5Mask::LCHDF5Mask(const TiledShape& latticeShape, const std::shared_ptr<HDF
 }
 
 LCHDF5Mask::LCHDF5Mask(const TiledShape& maskShape, const LCBox& box,
-                       const std::shared_ptr<HDF5File>& file, const String& maskName)
+                       const std::shared_ptr<HDF5File>& file, const std::string& maskName)
     : LCRegionSingle(box.latticeShape()), itsBox(box) {
   // Check if box shape and mask shape are equal.
   if (itsBox.shape() != maskShape.shape()) {
@@ -119,11 +121,11 @@ LCRegion* LCHDF5Mask::doTranslate(const Vector<float>&, const IPosition&) const 
   return nullptr;
 }
 
-String LCHDF5Mask::className() { return "LCHDF5Mask"; }
+std::string LCHDF5Mask::className() { return "LCHDF5Mask"; }
 
-String LCHDF5Mask::type() const { return className(); }
+std::string LCHDF5Mask::type() const { return className(); }
 
-TableRecord LCHDF5Mask::toRecord(const String& tableName) const {
+TableRecord LCHDF5Mask::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.define("filename", itsMask.file()->getName());
@@ -132,7 +134,7 @@ TableRecord LCHDF5Mask::toRecord(const String& tableName) const {
   return rec;
 }
 
-LCHDF5Mask* LCHDF5Mask::fromRecord(const TableRecord& rec, const String& tableName) {
+LCHDF5Mask* LCHDF5Mask::fromRecord(const TableRecord& rec, const std::string& tableName) {
   HDF5Lattice<bool> mask(rec.asString("filename"), rec.asString("maskname"), "masks");
   LCBox* boxPtr = (LCBox*)(LCRegion::fromRecord(rec.asRecord("box"), tableName));
   LCHDF5Mask* regPtr = new LCHDF5Mask(mask, *boxPtr);

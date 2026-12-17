@@ -30,6 +30,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 RecordInterface::RecordInterface()
@@ -59,9 +61,9 @@ void RecordInterface::throwIfFixed() const {
   }
 }
 
-void RecordInterface::checkName(const String& fieldName, DataType type) const {
+void RecordInterface::checkName(const std::string& fieldName, DataType type) const {
   if (checkFunction_p != nullptr) {
-    String message;
+    std::string message;
     if (!checkFunction_p(fieldName, type, checkArgument_p, message)) {
       throw(AipsError("Record field " + fieldName + " cannot be added: " + message));
     }
@@ -96,7 +98,7 @@ int RecordInterface::idToNumber(const RecordFieldId& id) const {
   return whichField;
 }
 
-String RecordInterface::name(const RecordFieldId& id) const {
+std::string RecordInterface::name(const RecordFieldId& id) const {
   return description().name(idToNumber(id));
 }
 
@@ -139,7 +141,7 @@ void RecordInterface::defineField(const RecordFieldId& id, DataType type, const 
   int whichField = newIdToNumber(id);
   if (whichField < 0) {
     throwIfFixed();
-    String name;
+    std::string name;
     if (id.byName()) {
       name = id.fieldName();
     } else {
@@ -180,7 +182,7 @@ void RecordInterface::define(const RecordFieldId& id, const Complex& value) {
 void RecordInterface::define(const RecordFieldId& id, const DComplex& value) {
   defineField(id, TpDComplex, &value);
 }
-void RecordInterface::define(const RecordFieldId& id, const String& value) {
+void RecordInterface::define(const RecordFieldId& id, const std::string& value) {
   defineField(id, TpString, &value);
 }
 void RecordInterface::define(const RecordFieldId& id, const Array<bool>& value, bool fixedShape) {
@@ -218,7 +220,8 @@ void RecordInterface::define(const RecordFieldId& id, const Array<DComplex>& val
                              bool fixedShape) {
   defineField(id, TpArrayDComplex, value.shape(), fixedShape, &value);
 }
-void RecordInterface::define(const RecordFieldId& id, const Array<String>& value, bool fixedShape) {
+void RecordInterface::define(const RecordFieldId& id, const Array<std::string>& value,
+                             bool fixedShape) {
   defineField(id, TpArrayString, value.shape(), fixedShape, &value);
 }
 
@@ -238,7 +241,9 @@ void RecordInterface::get(const RecordFieldId& id, Complex& value) const { value
 void RecordInterface::get(const RecordFieldId& id, DComplex& value) const {
   value = asDComplex(id);
 }
-void RecordInterface::get(const RecordFieldId& id, String& value) const { value = asString(id); }
+void RecordInterface::get(const RecordFieldId& id, std::string& value) const {
+  value = asString(id);
+}
 void RecordInterface::get(const RecordFieldId& id, Array<bool>& value) const {
   Array<bool> array = toArrayBool(id);
   value.resize(array.shape());
@@ -289,8 +294,8 @@ void RecordInterface::get(const RecordFieldId& id, Array<DComplex>& value) const
   value.resize(array.shape());
   value = array;
 }
-void RecordInterface::get(const RecordFieldId& id, Array<String>& value) const {
-  Array<String> array = toArrayString(id);
+void RecordInterface::get(const RecordFieldId& id, Array<std::string>& value) const {
+  Array<std::string> array = toArrayString(id);
   value.resize(array.shape());
   value = array;
 }
@@ -503,9 +508,9 @@ DComplex RecordInterface::asDComplex(const RecordFieldId& id) const {
   }
   return *(const DComplex*)get_pointer(whichField, TpDComplex);
 }
-const String& RecordInterface::asString(const RecordFieldId& id) const {
+const std::string& RecordInterface::asString(const RecordFieldId& id) const {
   int whichField = idToNumber(id);
-  return *(const String*)get_pointer(whichField, TpString);
+  return *(const std::string*)get_pointer(whichField, TpString);
 }
 const Array<bool>& RecordInterface::asArrayBool(const RecordFieldId& id) const {
   int whichField = idToNumber(id);
@@ -547,9 +552,9 @@ const Array<DComplex>& RecordInterface::asArrayDComplex(const RecordFieldId& id)
   int whichField = idToNumber(id);
   return *(const Array<DComplex>*)get_pointer(whichField, TpArrayDComplex);
 }
-const Array<String>& RecordInterface::asArrayString(const RecordFieldId& id) const {
+const Array<std::string>& RecordInterface::asArrayString(const RecordFieldId& id) const {
   int whichField = idToNumber(id);
-  return *(const Array<String>*)get_pointer(whichField, TpArrayString);
+  return *(const Array<std::string>*)get_pointer(whichField, TpArrayString);
 }
 
 }  // namespace casacore

@@ -25,6 +25,7 @@
 
 // # Includes
 #include <casacore/fits/FITS/BinTable.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/fits/FITS/fits.h>
 #include <casacore/fits/FITS/hdu.h>
 #include <casacore/tables/Tables/Table.h>
@@ -46,6 +47,8 @@
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/stdio.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -169,7 +172,7 @@ BinaryTable::BinaryTable(FitsInput &fitsin, FITSErrorHandler errhandler, bool us
   ConstFitsKeywordList &kwl = kwlist();
   kwl.first();
   const FitsKeyword *kw;
-  String kwname;
+  std::string kwname;
   // will hold the index portion for indexed keywords, this should be
   // more than enough space
   char index[11];
@@ -181,7 +184,7 @@ BinaryTable::BinaryTable(FitsInput &fitsin, FITSErrorHandler errhandler, bool us
       // if it is indexed, add the index to the keyword
       if (kw->isindexed()) {
         snprintf(index, sizeof(index), "%i", kw->index());
-        kwname = kwname + String(index);
+        kwname = kwname + index;
       }
       //		first check if this keyword exists in kwSet
       if (kwSet.isDefined(kwname)) {
@@ -231,14 +234,14 @@ BinaryTable::BinaryTable(FitsInput &fitsin, FITSErrorHandler errhandler, bool us
   //		get some things to remember
   int nfield = (int)tfields();
   nelem = new int[nfield];
-  colNames = new std::map<int, String>();
+  colNames = new std::map<int, std::string>();
 
   AlwaysAssert(nelem, AipsError);
   //		loop over the number of fields in the FITS table
   for (int i = 0; i < nfield; i++) {
     nelem[i] = field(i).nelements();
     //		check if the column name exists
-    String colname(ttype(i));
+    std::string colname(ttype(i));
     //               remove trailing spaces
     RTrimInPlace(colname, ' ');
     if (td.isColumn(colname)) {
@@ -252,7 +255,7 @@ BinaryTable::BinaryTable(FitsInput &fitsin, FITSErrorHandler errhandler, bool us
     } else if (td.keywordSet().isDefined(colname)) {
       //          rename the offending keyword,
       //          the column name takes precedence!
-      String newname = colname + "-keyword";
+      std::string newname = colname + "-keyword";
       // 	   cout << "Duplicate name (keyword & column) : " << ttype(i)
       // 	       << " keyword will be renamed " << newname << endl;
       td.rwKeywordSet().renameField(newname, colname);
@@ -305,7 +308,7 @@ BinaryTable::BinaryTable(FitsInput &fitsin, FITSErrorHandler errhandler, bool us
       case FITS::CHAR:
       case FITS::STRING:
         //		a CHAR and STRING type is always a string, never an array
-        td.addColumn(ScalarColumnDesc<String>(colname, ""));
+        td.addColumn(ScalarColumnDesc<std::string>(colname, ""));
         break;
       case FITS::FLOAT:
         if (isArray) {
@@ -359,7 +362,7 @@ BinaryTable::BinaryTable(FitsInput &fitsin, FITSErrorHandler errhandler, bool us
             break;
           // an array of chars is just a scalar String
           case FITS::CHAR:
-            td.addColumn(ScalarColumnDesc<String>(colname, ""));
+            td.addColumn(ScalarColumnDesc<std::string>(colname, ""));
             break;
           case FITS::FLOAT:
             td.addColumn(ArrayColumnDesc<float>(colname, ""));
@@ -407,7 +410,7 @@ BinaryTable::BinaryTable(FitsInput &fitsin, FITSErrorHandler errhandler, bool us
   // all of these should be scalars
   if (sdfits) {
     // first, remove duplicates - true columns take precedence
-    Vector<String> duplicates(kwSet.nfields());
+    Vector<std::string> duplicates(kwSet.nfields());
     unsigned int count = 0;
     unsigned int field;
     for (field = 0; field < kwSet.nfields(); field++) {
@@ -449,7 +452,7 @@ BinaryTable::BinaryTable(FitsInput &fitsin, FITSErrorHandler errhandler, bool us
           td.addColumn(ScalarColumnDesc<Complex>(kwSet.name(field), kwSet.comment(field)));
           break;
         case TpString:
-          td.addColumn(ScalarColumnDesc<String>(kwSet.name(field), kwSet.comment(field)));
+          td.addColumn(ScalarColumnDesc<std::string>(kwSet.name(field), kwSet.comment(field)));
           break;
         default:
           throw(AipsError("Impossible virtual column type"));
@@ -535,7 +538,7 @@ void BinaryTable::fillRow() {
         while (length > 0 && (cptr[length - 1] == '\0' || cptr[length - 1] == ' ')) {
           length--;
         }
-        tabcol.putScalar(0, String(cptr, length));
+        tabcol.putScalar(0, std::string(cptr, length));
       } break;
       case FITS::SHORT: {
         FitsField<short> thisfield = *(FitsField<short> *)&field(j);
@@ -714,7 +717,7 @@ void BinaryTable::fillRow() {
           case FITS::CHAR: {
             char *vptr = (char *)(vaptr_p[j]);
             FITS::f2l(vptr, (void *)(theheap_p + thisva.offset()), thisva.num());
-            tabcol.putScalar(0, String(vptr, thisva.num()));
+            tabcol.putScalar(0, std::string(vptr, thisva.num()));
           } break;
           case FITS::SHORT: {
             short *vptr = (short *)(vaptr_p[j]);
@@ -923,7 +926,7 @@ BinaryTable::~BinaryTable() {
   colNames = nullptr;
 }
 
-Table BinaryTable::fullTable(const String &tabname, const Table::TableOption taboptn,
+Table BinaryTable::fullTable(const std::string &tabname, const Table::TableOption taboptn,
                              bool useIncrSM) {
   SetupNewTable newtab(tabname, getDescriptor(), taboptn);
   if (useIncrSM) {

@@ -34,13 +34,14 @@
 #include <casacore/scimath/Functionals/FunctionParam.h>
 #include <casacore/scimath/Functionals/FunctionTraits.h>
 
+#include <string>
+
 // # Forward declarations
 #include <casacore/casa/iosfwd.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
-class String;
 class RecordInterface;
 
 // <summary> Numerical functional interface class
@@ -259,7 +260,7 @@ class Function : public Functional<typename FunctionTraits<T>::ArgType, U>,
   // # Member functions
   //  Specify the name associated with the function (default will be
   //  <src>unknown</src>)
-  virtual const String &name() const;
+  virtual const std::string &name() const;
   // Manipulate the mask associated with the nth parameter
   // (e.g. to indicate whether the parameter is adjustable or
   // nonadjustable).

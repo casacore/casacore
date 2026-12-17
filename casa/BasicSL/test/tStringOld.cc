@@ -32,28 +32,28 @@
 #include <casacore/casa/stdlib.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
+#include <algorithm>
 #include <unordered_set>
+#include <string>
 
 #include <casacore/casa/namespace.h>
 
 namespace {
 // Generally used variables
-String X = "Hello";
-String Y = "world";
-String N = "123";
-String c;
+std::string X = "Hello";
+std::string Y = "world";
+std::string N = "123";
+std::string c;
 const char* s = ",";
 Regex r("e[a-z]*o");
 }  // namespace
 
-#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
-
 void decltest() {
-  String x;
+  std::string x;
   cout << "an empty String:" << x << endl;
   AlwaysAssertExit(x == "");
 
-  String y = "Hello";
+  std::string y = "Hello";
   cout << "A string initialized to Hello:" << y << endl;
   AlwaysAssertExit(y == "Hello");
 
@@ -61,21 +61,21 @@ void decltest() {
   AlwaysAssertExit(y == "Hello\n");
   y = "Hello";
 
-  String a = y;
+  std::string a = y;
   cout << "A string initialized to previous string:" << a << endl;
   AlwaysAssertExit(a == "Hello");
   AlwaysAssertExit(a == y);
 
-  String b(a.at(1, 2));
-  cout << "A string initialized to previous string.at(1, 2):" << b << endl;
+  std::string b(a.substr(1, 2));
+  cout << "A string initialized to previous string.substr(1, 2):" << b << endl;
   AlwaysAssertExit(b == "el");
 
   char ch = '@';
-  String z(ch);
+  std::string z(1, ch);
   cout << "A string initialized to @:" << z << endl;
   AlwaysAssertExit(z == "@");
 
-  String n = "20";
+  std::string n = "20";
   cout << "A string initialized to dec(20):" << n << endl;
   AlwaysAssertExit(n == "20");
 
@@ -87,9 +87,9 @@ void decltest() {
 }
 
 void cattest() {
-  String x = X;
-  String y = Y;
-  String z = x + y;
+  std::string x = X;
+  std::string y = Y;
+  std::string z = x + y;
   cout << "z = x + y = " << z << endl;
   AlwaysAssertExit(z == "Helloworld");
 
@@ -99,46 +99,46 @@ void cattest() {
 
   y = Y;
   x = X;
-  y.prepend(x);
-  cout << "y.prepend(x); y = " << y << endl;
+  y.insert(0, x);
+  cout << "y.insert(0, x); y = " << y << endl;
   AlwaysAssertExit(y == "Helloworld");
 
   x = X;
   y = Y;
-  z = x + s + ' ' + y.at("w") + y.after("w") + ".";
-  cout << "z = x + s +  + y.at(w) + y.after(w) + . = " << z << endl;
+  z = x + s + ' ' + y.substr(y.find('w')) + ".";
+  cout << "z = x + s +  + y.substr(y.find(w)) + . = " << z << endl;
   AlwaysAssertExit(z == "Hello, world.");
 }
 
 void comparetest() {
-  String x = X;
-  String y = Y;
-  String n = N;
-  String z = x + y;
+  std::string x = X;
+  std::string y = Y;
+  std::string n = N;
+  std::string z = x + y;
 
   AlwaysAssertExit(x != y);
   AlwaysAssertExit(x == "Hello");
-  AlwaysAssertExit(x != z.at(0, 4));
+  AlwaysAssertExit(x != z.substr(0, 4));
   AlwaysAssertExit(x < y);
-  AlwaysAssertExit(!(x >= z.at(0, 6)));
-  AlwaysAssertExit(x.contains("He"));
-  AlwaysAssertExit(z.contains(x));
-  AlwaysAssertExit(x.contains(r));
+  AlwaysAssertExit(!(x >= z.substr(0, 6)));
+  AlwaysAssertExit(StringContains(x, "He"));
+  AlwaysAssertExit(StringContains(z, x));
+  AlwaysAssertExit(RegexIndex(x, r) != std::string::npos);
 
-  AlwaysAssertExit(!(x.matches(r)));
-  AlwaysAssertExit(x.matches(RXalpha));
-  AlwaysAssertExit(!(n.matches(RXalpha)));
-  AlwaysAssertExit(n.matches(RXint));
-  AlwaysAssertExit(n.matches(RXdouble));
+  AlwaysAssertExit(!(RegexMatches(x, r)));
+  AlwaysAssertExit(RegexMatches(x, RXalpha));
+  AlwaysAssertExit(!(RegexMatches(n, RXalpha)));
+  AlwaysAssertExit(RegexMatches(n, RXint));
+  AlwaysAssertExit(RegexMatches(n, RXdouble));
 
-  AlwaysAssertExit(x.index("lo") == 3);
-  AlwaysAssertExit(x.index("l", 2) == 2);
-  AlwaysAssertExit(x.index("l", -1) == 3);  // negative pos!
-  AlwaysAssertExit(x.index(r) == 1);
-  AlwaysAssertExit(x.index(r, -2) == 1);
+  AlwaysAssertExit(x.find("lo") == 3);
+  AlwaysAssertExit(x.find('l', 2) == 2);
+  AlwaysAssertExit(x.rfind('l') == 3);
+  AlwaysAssertExit(RegexIndex(x, r) == 1);
+  AlwaysAssertExit(RegexIndex(x, r, -2) == 1);
 
-  AlwaysAssertExit(x.contains("el", 1));
-  AlwaysAssertExit(x.contains("el"));
+  AlwaysAssertExit(x.find("el", 1) != std::string::npos);
+  AlwaysAssertExit(StringContains(x, "el"));
 
   AlwaysAssertExit(common_prefix(x, "Help") == "Hel");
   AlwaysAssertExit(common_suffix(x, "to") == "o");
@@ -151,103 +151,103 @@ void comparetest() {
 }
 
 void substrtest() {
-  String x = X;
+  std::string x = X;
 
   char ch = x[0];
   cout << "ch = x[0] = " << ch << endl;
   AlwaysAssertExit(ch == 'H');
 
-  String z = x.at(2, 3);
-  cout << "z = x.at(2, 3) = " << z << endl;
+  std::string z = x.substr(2, 3);
+  cout << "z = x.substr(2, 3) = " << z << endl;
   AlwaysAssertExit(z.length() == 3);
   AlwaysAssertExit(z == "llo");
 
-  String z1 = x.at(2, 4);
-  cout << "z1 = x.at(2, 4) = " << z1 << endl;
+  std::string z1 = x.substr(2, 4);
+  cout << "z1 = x.substr(2, 4) = " << z1 << endl;
   AlwaysAssertExit(z1.length() == 3);
   AlwaysAssertExit(z1 == "llo");
 
-  String z2 = x.at(5, 3);
-  cout << "z2 = x.at(5, 3) = " << z2 << endl;
+  std::string z2 = x.substr(5, 3);
+  cout << "z2 = x.substr(5, 3) = \"" << z2 << "\"" << endl;
   AlwaysAssertExit(z2.length() == 0);
   AlwaysAssertExit(z2 == "");
 
-  x.at(2, 2) = "r";
-  cout << "x.at(2, 2) = r; x = " << x << endl;
+  x.replace(2, 2, "r");
+  cout << "x.replace(2, 2, r); x = " << x << endl;
   AlwaysAssertExit(x == "Hero");
 
   x = X;
-  x.at(0, 1) = "j";
-  cout << "x.at(0, 1) = j; x = " << x << endl;
+  x.replace(0, 1, "j");
+  cout << "x.replace(0, 1, j); x = " << x << endl;
   AlwaysAssertExit(x == "jello");
 
   x = X;
-  x.at("He") = "je";
-  cout << "x.at(He) = je; x = " << x << endl;
+  x.replace(x.find("He"), 2, "je");
+  cout << "x.replace(x.find(He), 2, je); x = " << x << endl;
   AlwaysAssertExit(x == "jello");
 
   x = X;
-  x.at("l", -1) = "i";
-  cout << "x.at(l, -1) = i; x = " << x << endl;
+  x.replace(x.rfind('l'), 1, "i");
+  cout << "x.replace(x.rfind(l), 1, i); x = " << x << endl;
   AlwaysAssertExit(x == "Helio");
 
   x = X;
-  z = x.at(r);
-  cout << "z = x.at(r) = " << z << endl;
+  z = RegexSubStr(x, r);
+  cout << "z = RegexSubStr(x, r) = " << z << endl;
   AlwaysAssertExit(z == "ello");
 
-  z = x.before("o");
-  cout << "z = x.before(o) = " << z << endl;
+  z = GetStringUpToExcluding(x, "o");
+  cout << "z = GetStringUpToExcluding(x, o) = " << z << endl;
   AlwaysAssertExit(z == "Hell");
-  x.before("ll") = "Bri";
-  cout << "x.before(ll) = Bri; x = " << x << endl;
+  x.replace(0, x.find("ll"), "Bri");
+  cout << "x.replace(0, x.find(ll), Bri); x = " << x << endl;
   AlwaysAssertExit(x == "Brillo");
 
   x = X;
-  z = x.before(2);
-  cout << "z = x.before(2) = " << z << endl;
+  z = x.substr(0, 2);
+  cout << "z = x.substr(0, 2) = " << z << endl;
   AlwaysAssertExit(z == "He");
 
-  z = x.after("Hel");
-  cout << "z = x.after(Hel) = " << z << endl;
+  z = GetStringAfter(x, "Hel");
+  cout << "z = GetStringAfter(x, Hel) = " << z << endl;
   AlwaysAssertExit(z == "lo");
-  x.after("Hel") = "p";
-  cout << "x.after(Hel) = p; x = " << x << endl;
+  x.replace(x.find("Hel") + 3, std::string::npos, "p");
+  cout << "x.replace(x.find(Hel) + 3, npos, p); x = " << x << endl;
   AlwaysAssertExit(x == "Help");
 
   x = X;
-  z = x.after(3);
-  cout << "z = x.after(3) = " << z << endl;
+  z = x.substr(4);
+  cout << "z = x.substr(4) = " << z << endl;
   AlwaysAssertExit(z == "o");
 
   z = "  a bc";
-  z = z.after(RXwhite);
-  cout << "z =   a bc; z = z.after(RXwhite); z =" << z << endl;
+  z.erase(0, RegexSubStr(z, RXwhite).size());
+  cout << "z =   a bc; z.erase(0, RegexSubStr(z, RXwhite).size()); z =" << z << endl;
   AlwaysAssertExit(z == "a bc");
 }
 
 void utiltest() {
-  String x = X;
+  std::string x = X;
 
-  int matches = x.gsub("l", "ll");
+  size_t matches = ReplaceAllInPlace(x, "l", "ll");
 
-  cout << "x.gsub(l, ll); x = " << x << endl;
+  cout << "ReplaceAllInPlace(x, l, ll); x = " << x << endl;
   AlwaysAssertExit(matches == 2);
   AlwaysAssertExit(x == "Hellllo");
 
   x = X;
-  matches = x.gsub(r, "ello should have been replaced by this string");
-  cout << "x.gsub(r, ...); x = " << x << endl;
+  matches = RegexReplaceAll(x, r, "ello should have been replaced by this string");
+  cout << "RegexReplaceAll(x, r, ...); x = " << x << endl;
   AlwaysAssertExit(matches == 1);
   AlwaysAssertExit(x == "Hello should have been replaced by this string");
 
-  matches = x.gsub(RXwhite, "#");
-  cout << "x.gsub(RXwhite, #); x = " << x << endl;
+  matches = RegexReplaceAll(x, RXwhite, "#");
+  cout << "RegexReplaceAll(x, RXwhite, #); x = " << x << endl;
   AlwaysAssertExit(matches == 7);
 
-  String z = X + Y;
-  z.del("loworl");
-  cout << "z = x+y; z.del(loworl); z = " << z << endl;
+  std::string z = X + Y;
+  EraseStringFrom(z, "loworl");
+  cout << "z = x+y; EraseStringFrom(z, loworl); z = " << z << endl;
   AlwaysAssertExit(z == "Held");
 
   x = X;
@@ -255,8 +255,8 @@ void utiltest() {
   cout << "reverse(x) = " << z << endl;
   AlwaysAssertExit(z == "olleH");
 
-  x.reverse();
-  cout << "x.reverse() = " << x << endl;
+  std::reverse(x.begin(), x.end());
+  cout << "std::reverse(x.begin(), x.end()) = " << x << endl;
   AlwaysAssertExit(x == z);
 
   x = X;
@@ -279,9 +279,9 @@ void utiltest() {
 }
 
 void splittest() {
-  String z = "This string\thas\nfive words";
+  std::string z = "This string\thas\nfive words";
   cout << "z = " << z << endl;
-  String w[10];
+  std::string w[10];
   int nw = split(z, w, 10, RXwhite);
   AlwaysAssertExit(nw == 5);
   cout << "from split(z, RXwhite, w, 10), n words = " << nw << ":\n";
@@ -301,41 +301,40 @@ void splittest() {
 }
 
 void iotest() {
-  String z = "Della and the Dealer\n and a dog named Jake,\n and a cat named Kalamazoo";
+  std::string z = "Della and the Dealer\n and a dog named Jake,\n and a cat named Kalamazoo";
   cout << "word =" << z << " ";
   cout << "length = " << z.length() << endl;
   ostringstream os;
   os << "Test stream: " << "length = " << z.length();
-  String zx(os);
+  std::string zx = os.str();
   cout << zx << endl;
 }
 
-void identitytest(String a, String b) {
-  String x = a;
-  String y = b;
+void identitytest(std::string a, std::string b) {
+  std::string x = a;
+  std::string y = b;
   x += b;
-  y.prepend(a);
+  y.insert(0, a);
   AlwaysAssertExit((a + b) == x);
   AlwaysAssertExit((a + b) == y);
   AlwaysAssertExit(x == y);
-  AlwaysAssertExit(x.after(a) == b);
-  AlwaysAssertExit(x.before(b, 4) == a);
-  AlwaysAssertExit(x.from(a) == x);
-  AlwaysAssertExit(x.through(b, x.size()) == x);
-  AlwaysAssertExit(x.at(a) == a);
-  AlwaysAssertExit(x.at(b) == b);
+  AlwaysAssertExit(GetStringAfter(x, a) == b);
+  AlwaysAssertExit(GetStringUpToExcluding(x, b, 4) == a);
+  AlwaysAssertExit(GetStringFrom(x, a) == x);
+  AlwaysAssertExit(GetStringUpToIncluding(x, b, x.size()) == x);
+  AlwaysAssertExit(x.substr(x.find(a), a.size()) == a);
+  AlwaysAssertExit(x.substr(x.find(b), b.size()) == b);
 
   AlwaysAssertExit(reverse(x) == reverse(b) + reverse(a));
 
   AlwaysAssertExit((a + b + a) == (a + (b + a)));
 
-  ///  x.del(b, -1);
-  x.del(b);
+  EraseStringFrom(x, b);
   AlwaysAssertExit(x == a);
 
-  y.before(b, 2) = b;
+  y.replace(0, y.find(b, 2), b);
   AlwaysAssertExit(y == (b + b));
-  y.at(b) = a;
+  y.replace(y.find(b), b.size(), a);
   AlwaysAssertExit(y == (a + b));
 
   x = a + reverse(a);
@@ -343,28 +342,28 @@ void identitytest(String a, String b) {
     y = x;
     x += x;
     AlwaysAssertExit(x == reverse(x));
-    AlwaysAssertExit(x.index(y) == 0);
+    AlwaysAssertExit(x.find(y) == 0);
   }
 }
 
 void freqtest() {
-  String x = "Hello World";
-  String y = x.at(0, 5);
-  AlwaysAssertExit(x.freq('l') == 3);   // Char
-  AlwaysAssertExit(x.freq("lo") == 1);  // Char*
-  AlwaysAssertExit(x.freq(x) == 1);     // String
-  AlwaysAssertExit(x.freq(y) == 1);     // SubString
+  std::string x = "Hello World";
+  std::string y = x.substr(0, 5);
+  AlwaysAssertExit(std::count(x.begin(), x.end(), 'l') == 3);
+  AlwaysAssertExit(SubStringCount(x, "lo") == 1);
+  AlwaysAssertExit(SubStringCount(x, x) == 1);
+  AlwaysAssertExit(SubStringCount(x, y) == 1);
 }
 
 void toDouble() {
-  String x = "1.5";
-  double y = String::toDouble(x);
+  std::string x = "1.5";
+  double y = StringToDouble(x);
   AlwaysAssertExit(y == 1.5);
   x = "frodo";
-  AlwaysAssertExit(String::toDouble(x) == 0);
+  AlwaysAssertExit(StringToDouble(x) == 0);
   bool ok = false;
   try {
-    y = String::toDouble(x, true);
+    y = StringToDouble(x, true);
   } catch (const std::exception&) {
     ok = true;
   }
@@ -372,14 +371,14 @@ void toDouble() {
 }
 
 void toFloat() {
-  String x = "1.5";
-  float y = String::toFloat(x);
+  std::string x = "1.5";
+  float y = StringToFloat(x);
   AlwaysAssertExit(y == 1.5);
   x = "1.5 aa";
-  AlwaysAssertExit(String::toFloat(x) == 1.5);
+  AlwaysAssertExit(StringToFloat(x) == 1.5);
   bool ok = false;
   try {
-    y = String::toFloat(x, true);
+    y = StringToFloat(x, true);
   } catch (const std::exception&) {
     ok = true;
   }
@@ -387,17 +386,17 @@ void toFloat() {
 }
 
 void toInt() {
-  String x = "4";
-  int y = String::toInt(x);
+  std::string x = "4";
+  int y = StringToInt(x);
   AlwaysAssertExit(y == 4);
   x = "-12";
-  y = String::toInt(x);
+  y = StringToInt(x);
   AlwaysAssertExit(y == -12);
   x = "6.9999";
-  AlwaysAssertExit(String::toInt(x) == 6);
+  AlwaysAssertExit(StringToInt(x) == 6);
   bool ok = false;
   try {
-    y = String::toInt(x, true);
+    y = StringToInt(x, true);
   } catch (const std::exception&) {
     ok = true;
   }
@@ -405,53 +404,29 @@ void toInt() {
 }
 
 void trim() {
-  String myString = "\t  \t  \n\r  my string \n\r \t ";
-  myString.trim();
+  std::string myString = "\t  \t  \n\r  my string \n\r \t ";
+  TrimInPlace(myString);
   AlwaysAssertExit(myString == "my string");
   myString = "\t  \t  \n\r  my string";
-  myString.trim();
+  TrimInPlace(myString);
   AlwaysAssertExit(myString == "my string");
   myString = "my string \n\r \t ";
-  myString.trim();
+  TrimInPlace(myString);
   AlwaysAssertExit(myString == "my string");
   myString = "\n \t\t\r  ";
-  myString.trim();
+  TrimInPlace(myString);
   AlwaysAssertExit(myString.empty());
   myString = "    ";
-  myString.trim();
+  TrimInPlace(myString);
   AlwaysAssertExit(myString.empty());
 }
 
 void startsWith() {
-  String myString = "Gozer the Destroyer";
-  AlwaysAssertExit(myString.startsWith("G"));
-  AlwaysAssertExit(myString.startsWith("Gozer t"));
-  AlwaysAssertExit(!myString.startsWith("oz"));
+  std::string myString = "Gozer the Destroyer";
+  AlwaysAssertExit(myString.starts_with("G"));
+  AlwaysAssertExit(myString.starts_with("Gozer t"));
+  AlwaysAssertExit(!myString.starts_with("oz"));
 }
-
-/* void hashtest()
-{
-  String *xp, a, x[] = {
-   "Hello World",
-   "Me and you and the dog named boo",
-   "a",
-   "b",
-   "aa",
-   "bb",
-   "A",
-   ""
-  };
-
-  //# remove cout's of hash values because they can differ between arch's
-  for (xp=x; xp->length() > 0; xp++)  xp->hash();
-  //  cout << "hash(" << *xp << ") = " << xp->hash() << endl;
-
-
-  a = ""; a.hash();
-  //  cout << "hash() = " << a.hash() << endl;
-
-}
-*/
 
 int main() {
   decltest();
@@ -466,7 +441,6 @@ int main() {
   identitytest(X + Y + N + X + Y + N,
                "A string that will be used in identitytest but is otherwise "
                "just another useless string.");
-  ///  hashtest();
   iotest();
   toDouble();
   toFloat();
@@ -474,8 +448,8 @@ int main() {
   trim();
   startsWith();
   {
-    // Test to see if String hash works.
-    std::unordered_set<String> sset;
+    // Test that strings work as keys in unordered sets.
+    std::unordered_set<std::string> sset;
     sset.insert("abc");
     AlwaysAssertExit(sset.size() == 1);
     AlwaysAssertExit(sset.find("abc") != sset.end());

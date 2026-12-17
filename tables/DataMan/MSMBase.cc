@@ -30,11 +30,13 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSMBase::MSMBase() : DataManager(), nrrow_p(0), nrrowCreate_p(0), colSet_p(0), hasPut_p(false) {}
 
-MSMBase::MSMBase(const String& storageManagerName)
+MSMBase::MSMBase(const std::string& storageManagerName)
     : DataManager(),
       stmanName_p(storageManagerName),
       nrrow_p(0),
@@ -42,7 +44,7 @@ MSMBase::MSMBase(const String& storageManagerName)
       colSet_p(0),
       hasPut_p(false) {}
 
-MSMBase::MSMBase(const String& storageManagerName, const Record&)
+MSMBase::MSMBase(const std::string& storageManagerName, const Record&)
     : DataManager(),
       stmanName_p(storageManagerName),
       nrrow_p(0),
@@ -61,14 +63,14 @@ DataManager* MSMBase::clone() const {
   return smp;
 }
 
-DataManager* MSMBase::makeObject(const String& storageManagerName, const Record& spec) {
+DataManager* MSMBase::makeObject(const std::string& storageManagerName, const Record& spec) {
   MSMBase* smp = new MSMBase(storageManagerName, spec);
   return smp;
 }
 
-String MSMBase::dataManagerType() const { return "MemoryStMan"; }
+std::string MSMBase::dataManagerType() const { return "MemoryStMan"; }
 
-String MSMBase::dataManagerName() const { return stmanName_p; }
+std::string MSMBase::dataManagerName() const { return stmanName_p; }
 
 // # Does the storage manager allow to add rows? (yes)
 bool MSMBase::canAddRow() const { return true; }
@@ -82,8 +84,8 @@ bool MSMBase::canAddColumn() const { return true; }
 // # Does the storage manager allow to delete columns? (yes)
 bool MSMBase::canRemoveColumn() const { return true; }
 
-DataManagerColumn* MSMBase::makeScalarColumn(const String& columnName, int dataType,
-                                             const String&) {
+DataManagerColumn* MSMBase::makeScalarColumn(const std::string& columnName, int dataType,
+                                             const std::string&) {
   // # Check if data type is not TpOther.
   throwDataTypeOther(columnName, dataType);
   // # Extend colSet_p block if needed.
@@ -94,8 +96,8 @@ DataManagerColumn* MSMBase::makeScalarColumn(const String& columnName, int dataT
   colSet_p[ncolumn()] = colp;
   return colp;
 }
-DataManagerColumn* MSMBase::makeDirArrColumn(const String& columnName, int dataType,
-                                             const String&) {
+DataManagerColumn* MSMBase::makeDirArrColumn(const std::string& columnName, int dataType,
+                                             const std::string&) {
   // # Check if data type is not TpOther.
   throwDataTypeOther(columnName, dataType);
   // # Extend colSet_p block if needed.
@@ -106,8 +108,8 @@ DataManagerColumn* MSMBase::makeDirArrColumn(const String& columnName, int dataT
   colSet_p[ncolumn()] = colp;
   return colp;
 }
-DataManagerColumn* MSMBase::makeIndArrColumn(const String& columnName, int dataType,
-                                             const String&) {
+DataManagerColumn* MSMBase::makeIndArrColumn(const std::string& columnName, int dataType,
+                                             const std::string&) {
   // # Check if data type is not TpOther.
   throwDataTypeOther(columnName, dataType);
   // # Extend colSet_p block if needed.

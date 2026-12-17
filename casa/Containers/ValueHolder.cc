@@ -30,6 +30,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ValueHolder::ValueHolder(bool value) : itsRep(new ValueHolderRep(value)) {}
@@ -43,8 +45,8 @@ ValueHolder::ValueHolder(float value) : itsRep(new ValueHolderRep(value)) {}
 ValueHolder::ValueHolder(double value) : itsRep(new ValueHolderRep(value)) {}
 ValueHolder::ValueHolder(const Complex& value) : itsRep(new ValueHolderRep(value)) {}
 ValueHolder::ValueHolder(const DComplex& value) : itsRep(new ValueHolderRep(value)) {}
-ValueHolder::ValueHolder(const char* value) : itsRep(new ValueHolderRep(String(value))) {}
-ValueHolder::ValueHolder(const String& value) : itsRep(new ValueHolderRep(value)) {}
+ValueHolder::ValueHolder(const char* value) : itsRep(new ValueHolderRep(std::string(value))) {}
+ValueHolder::ValueHolder(const std::string& value) : itsRep(new ValueHolderRep(value)) {}
 ValueHolder::ValueHolder(const Array<bool>& value) : itsRep(new ValueHolderRep(value)) {}
 ValueHolder::ValueHolder(const Array<unsigned char>& value) : itsRep(new ValueHolderRep(value)) {}
 ValueHolder::ValueHolder(const Array<short>& value) : itsRep(new ValueHolderRep(value)) {}
@@ -56,7 +58,7 @@ ValueHolder::ValueHolder(const Array<float>& value) : itsRep(new ValueHolderRep(
 ValueHolder::ValueHolder(const Array<double>& value) : itsRep(new ValueHolderRep(value)) {}
 ValueHolder::ValueHolder(const Array<Complex>& value) : itsRep(new ValueHolderRep(value)) {}
 ValueHolder::ValueHolder(const Array<DComplex>& value) : itsRep(new ValueHolderRep(value)) {}
-ValueHolder::ValueHolder(const Array<String>& value) : itsRep(new ValueHolderRep(value)) {}
+ValueHolder::ValueHolder(const Array<std::string>& value) : itsRep(new ValueHolderRep(value)) {}
 ValueHolder::ValueHolder(const Record& value) : itsRep(new ValueHolderRep(value)) {}
 ValueHolder::ValueHolder(unsigned int ndim, bool dummy) : itsRep(new ValueHolderRep(ndim, dummy)) {}
 

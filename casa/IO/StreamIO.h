@@ -29,9 +29,9 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/ByteIO.h>
 
-namespace casacore {  // # NAMESPACE CASACORE - BEGIN
+#include <string>
 
-class String;
+namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>Class for IO on connection oriented socket</summary>
 
@@ -64,7 +64,7 @@ class StreamIO : public ByteIO {
   // Construct a stream that is attached to the specified host on the specified
   // portnumber. Name lookup is not currently done so that the dotted quad
   // notation must be used.
-  StreamIO(const String& hostname, unsigned short portNumber);
+  StreamIO(const std::string& hostname, unsigned short portNumber);
 
   // The destructor closes the file.
   virtual ~StreamIO();

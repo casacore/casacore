@@ -39,12 +39,14 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for the ConcatTable class
 // </summary>
 
 // First build a description.
-void fill(const String& name, const String& name2, int stval) {
+void fill(const std::string& name, const std::string& name2, int stval) {
   const int nrrow = 10;
   {
     // Build the table description.
@@ -58,7 +60,7 @@ void fill(const String& name, const String& name2, int stval) {
     td.addColumn(ScalarColumnDesc<double>("adouble"));
     td.addColumn(ScalarColumnDesc<Complex>("acomplex"));
     td.addColumn(ScalarColumnDesc<DComplex>("adcomplex"));
-    td.addColumn(ScalarColumnDesc<String>("astring"));
+    td.addColumn(ScalarColumnDesc<std::string>("astring"));
     // Now create a new table from the description.
     SetupNewTable newtab(name, td, Table::New);
     Table tab(newtab, nrrow);
@@ -87,7 +89,7 @@ void fill(const String& name, const String& name2, int stval) {
   ScalarColumn<double> adouble(tab, "adouble");
   ScalarColumn<Complex> acomplex(tab, "acomplex");
   ScalarColumn<DComplex> adcomplex(tab, "adcomplex");
-  ScalarColumn<String> astring(tab, "astring");
+  ScalarColumn<std::string> astring(tab, "astring");
   char str[16];
   for (int i = 0; i < nrrow; i++) {
     abool.put(i, (stval % 2 == 0));
@@ -106,7 +108,7 @@ void fill(const String& name, const String& name2, int stval) {
   {
     // Create another ConcatTable and make it persistent.
     if (!name2.empty()) {
-      Table tab(Block<String>(1, name));
+      Table tab(Block<std::string>(1, name));
       AlwaysAssertExit(tab.keywordSet().nfields() == 2);
       tab.rwKeywordSet().define("key3", "def");
       tab.rwKeywordSet().define("key4", 3.14);
@@ -138,7 +140,7 @@ void checkTable(const Table& tab, unsigned int nkey, unsigned int nsubrow, int s
   ScalarColumn<double> adouble(tab, "adouble");
   ScalarColumn<Complex> acomplex(tab, "acomplex");
   ScalarColumn<DComplex> adcomplex(tab, "adcomplex");
-  ScalarColumn<String> astring(tab, "astring");
+  ScalarColumn<std::string> astring(tab, "astring");
   char str[8];
   // Values are stored as: 0 1 2 5 6 7 8 9 3 4
   for (unsigned int i = 0; i < tab.nrow(); i++) {
@@ -167,11 +169,11 @@ void checkTable(const Table& tab, unsigned int nkey, unsigned int nsubrow, int s
   }
 }
 
-void check(const String& name, unsigned int nkey, int stval) {
+void check(const std::string& name, unsigned int nkey, int stval) {
   checkTable(Table(name), nkey, 10, stval);
 }
 
-void checkComb(const String& name1, const String& name2, unsigned int nkey, int stval) {
+void checkComb(const std::string& name1, const std::string& name2, unsigned int nkey, int stval) {
   Block<Table> tabs(2);
   tabs[0] = Table(name1);
   tabs[1] = Table(name2);
@@ -179,7 +181,7 @@ void checkComb(const String& name1, const String& name2, unsigned int nkey, int 
   checkTable(tab, nkey, 10, stval, true, 20);
 }
 
-void checkSplit(const String& name, unsigned int nkey, int stval) {
+void checkSplit(const std::string& name, unsigned int nkey, int stval) {
   Table tab(name);
   // Split and concatenate the table such that we get the original order.
   // Values are stored as: 0 1 2 5 6 7 8 9 3 4
@@ -190,7 +192,7 @@ void checkSplit(const String& name, unsigned int nkey, int stval) {
   checkTable(Table(tabs), nkey, 10, stval, false);
 }
 
-void checkFull(const String& name, int stval) {
+void checkFull(const std::string& name, int stval) {
   Table tab(name);
   // Make a ConcatTable of a table for each row.
   Block<Table> tabs(10);
@@ -198,7 +200,7 @@ void checkFull(const String& name, int stval) {
     tabs[i] = tab(tab.nodeRownr() == i);
   }
   // Concatenate the subtable, so we get a subtable of 10*10 rows.
-  Table ctab(tabs, Block<String>(1, "keysub"));
+  Table ctab(tabs, Block<std::string>(1, "keysub"));
   checkTable(ctab, 3, 100, stval);
   // Check each subtable.
   Table subtab = ctab.keywordSet().asTable("keysub");
@@ -209,9 +211,9 @@ void checkFull(const String& name, int stval) {
   }
 }
 
-void fillSub(const String& name, const String& subname) {
+void fillSub(const std::string& name, const std::string& subname) {
   Table tab(name, Table::Update);
-  fill(subname, String(), 21);
+  fill(subname, std::string(), 21);
   Table subtab(subname);
   tab.rwKeywordSet().defineTable("keysub", subtab);
 }

@@ -26,18 +26,20 @@
 // Regex class implementation
 
 #include <casacore/casa/Utilities/Regex.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
+#include <cctype>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/stdexcept.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/vector.h>
 #include <stdlib.h>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 Regex::Regex() {}
 
-Regex::Regex(const String& str, bool fast, bool toECMAScript) : itsStr(str) {
+Regex::Regex(const std::string& str, bool fast, bool toECMAScript) : itsStr(str) {
   // Make the possible exception thrown by regex a bit more clear.
   try {
     std::regex::flag_type flags = std::regex::ECMAScript;
@@ -54,87 +56,88 @@ Regex::Regex(const String& str, bool fast, bool toECMAScript) : itsStr(str) {
   }
 }
 
-void Regex::operator=(const String& str) {
+void Regex::operator=(const std::string& str) {
   std::regex::operator=(Regex(str));
   itsStr = str;
 }
 
-String::size_type Regex::match(const char* s, String::size_type len, String::size_type pos) const {
+std::string::size_type Regex::match(const char* s, std::string::size_type len,
+                                    std::string::size_type pos) const {
   int ps = static_cast<int>(pos);
   if (ps < 0) {
     ps += len;
   }
-  if (ps < 0) return String::npos;
+  if (ps < 0) return std::string::npos;
   // A zero-length string can match .*
   // Therefore try fullMatch for such a case.
   if (ps == static_cast<int>(len) && fullMatch(s + ps, 0)) {
     return 0;
   }
-  if (ps >= static_cast<int>(len)) return String::npos;
+  if (ps >= static_cast<int>(len)) return std::string::npos;
   int matchlen;
-  String::size_type res = search(s, len, matchlen, ps);
-  if (res != String::npos) {
+  std::string::size_type res = search(s, len, matchlen, ps);
+  if (res != std::string::npos) {
     if (static_cast<int>(res) == ps) {
       res = matchlen;
     } else {
-      res = String::npos;  // no match from start on
+      res = std::string::npos;  // no match from start on
     }
   }
   return res;
 }
 
-bool Regex::fullMatch(const char* s, String::size_type len) const {
+bool Regex::fullMatch(const char* s, std::string::size_type len) const {
   return std::regex_match(s, s + len, *this);
 }
 
-String::size_type Regex::search(const char* s, String::size_type len, int& matchlen,
-                                int pos) const {
+std::string::size_type Regex::search(const char* s, std::string::size_type len, int& matchlen,
+                                     int pos) const {
   // Searching from the end means trying to match from the end on.
   if (pos < 0) {
     return searchBack(s, len, matchlen, -pos);
   }
-  if (pos >= static_cast<int>(len)) return String::npos;
+  if (pos >= static_cast<int>(len)) return std::string::npos;
   std::cmatch result;
   if (std::regex_search(s + pos, s + len, result, *this)) {
     matchlen = result.length(0);
     return pos + result.position(0);  // start position of match
   }
   matchlen = 0;
-  return String::npos;  // no match
+  return std::string::npos;  // no match
 }
 
-String::size_type Regex::searchBack(const char* s, String::size_type len, int& matchlen,
-                                    unsigned int pos) const {
+std::string::size_type Regex::searchBack(const char* s, std::string::size_type len, int& matchlen,
+                                         unsigned int pos) const {
   if (pos >= len) {
-    return String::npos;
+    return std::string::npos;
   }
   for (int p = len - pos; p >= 0; --p) {
-    String::size_type ml = match(s, len, p);
-    if (ml != String::npos) {
+    std::string::size_type ml = match(s, len, p);
+    if (ml != std::string::npos) {
       matchlen = ml;
       return p;
     }
   }
   matchlen = 0;
-  return String::npos;  // no match
+  return std::string::npos;  // no match
 }
 
-String::size_type Regex::find(const char* s, String::size_type len, int& matchlen,
-                              String::size_type pos) const {
+std::string::size_type Regex::find(const char* s, std::string::size_type len, int& matchlen,
+                                   std::string::size_type pos) const {
   int xpos = pos;
-  if (xpos < 0) return String::npos;
+  if (xpos < 0) return std::string::npos;
   return search(s, len, matchlen, xpos);
 }
 
 ostream& operator<<(ostream& ios, const Regex& exp) { return ios << exp.itsStr; }
 
-String Regex::toEcma(const String& rx) {
+std::string Regex::toEcma(const std::string& rx) {
   int inbrcount = -1;
   bool inBracket = false;
   bool charClass = false;
   bool escaped = false;
   unsigned int pattLeng = rx.length();
-  String result;
+  std::string result;
   result.reserve(rx.size());
   for (unsigned int i = 0; i < pattLeng; i++) {
     char c = rx[i];
@@ -208,7 +211,7 @@ String Regex::toEcma(const String& rx) {
   return result;
 }
 
-String Regex::fromPattern(const String& pattern) {
+std::string Regex::fromPattern(const std::string& pattern) {
   enum CState { stream, bracketopen, escapechar };
   unsigned int bracecount = 0;
   int inbrcount = -1;
@@ -216,7 +219,7 @@ String Regex::fromPattern(const String& pattern) {
   bool charClass = false;
   vector<int> emptySubStr;
   unsigned int pattLeng = pattern.length();
-  String result;
+  std::string result;
   result.reserve(3 * pattLeng);
   CState state = stream;
   for (unsigned int i = 0; i < pattLeng; i++) {
@@ -346,13 +349,13 @@ String Regex::fromPattern(const String& pattern) {
   return result;
 }
 
-String Regex::fromSQLPattern(const String& pattern) {
+std::string Regex::fromSQLPattern(const std::string& pattern) {
   // In SQL a % is 0 or more characters and _ is a single character.
   // AFAIK there are no special escape characters.
   // So simply replace them by * and %.
   // Escape all special regex characters.
   unsigned int strLeng = pattern.length();
-  String result;
+  std::string result;
   result.reserve(2 * strLeng);
   for (unsigned int i = 0; i < strLeng; i++) {
     char c = pattern[i];
@@ -388,9 +391,9 @@ String Regex::fromSQLPattern(const String& pattern) {
   return result;
 }
 
-String Regex::fromString(const String& str) {
+std::string Regex::fromString(const std::string& str) {
   unsigned int strLeng = str.length();
-  String result;
+  std::string result;
   result.reserve(2 * strLeng);
   for (unsigned int i = 0; i < strLeng; i++) {
     char c = str[i];
@@ -418,9 +421,9 @@ String Regex::fromString(const String& str) {
   return result;
 }
 
-String Regex::makeCaseInsensitive(const String& str) {
+std::string Regex::makeCaseInsensitive(const std::string& str) {
   unsigned int strLeng = str.length();
-  String result;
+  std::string result;
   result.reserve(4 * strLeng);
   bool inBracket = false;
   bool openBracket = false;

@@ -50,6 +50,8 @@
 #include <casacore/casa/fstream.h>  // needed for file IO
 #include <casacore/casa/sstream.h>  // needed for internal IO
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 const int lineSize = 32768;
@@ -208,7 +210,7 @@ void ReadAsciiTable::getTypes(const IPosition& shape, const char* in, int leng, 
 }
 
 // # Convert a string to a Bool
-bool ReadAsciiTable::makeBool(const String& str) {
+bool ReadAsciiTable::makeBool(const std::string& str) {
   if (str.length() == 0 || str == "0" || str[0] == 'F' || str[0] == 'f' || str[0] == 'N' ||
       str[0] == 'n') {
     return false;
@@ -225,7 +227,7 @@ void ReadAsciiTable::handleKeyset(int lineSize, char* string1, char* first, char
   TableRecord keyset;
 
   // Get the column name in case it is a column keywordset.
-  String colName;
+  std::string colName;
   int atl = 0;
   getNext(string1, lineSize, first, atl, ' ');
   int d4 = getNext(string1, lineSize, second, atl, ' ');
@@ -259,8 +261,8 @@ void ReadAsciiTable::handleKeyset(int lineSize, char* string1, char* first, char
       throw AipsError("ReadAsciiTable: no keyword name or type in line " +
                       std::to_string(lineNumber) + " of " + fileName);
     }
-    String keyName = String(first);
-    String keyType = String(second);
+    std::string keyName = std::string(first);
+    std::string keyType = std::string(second);
     ToUpperCaseInPlace(keyType);
     if (keyset.isDefined(keyName)) {
       logger << LogIO::WARN << "Keyword " << keyName << " skipped because defined twice in "
@@ -336,13 +338,13 @@ void ReadAsciiTable::handleKeyset(int lineSize, char* string1, char* first, char
           }
         } break;
         case RATString: {
-          Block<String> values;
+          Block<std::string> values;
           IPosition shp = getArray(string1, lineSize, first, at3, separator, keyShape, varAxis,
                                    keyRAT, &values);
           if (!shpDefined && shp(0) == 1) {
             keyset.define(keyName, values[0]);
           } else {
-            Array<String> array(shp, values.storage(), SHARE);
+            Array<std::string> array(shp, values.storage(), SHARE);
             keyset.define(keyName, array);
           }
         } break;
@@ -381,11 +383,11 @@ void ReadAsciiTable::handleKeyset(int lineSize, char* string1, char* first, char
   }
 }
 
-int ReadAsciiTable::getTypeShape(const String& typestr, IPosition& shape, int& type) {
+int ReadAsciiTable::getTypeShape(const std::string& typestr, IPosition& shape, int& type) {
   shape.resize(0);
   int varAxis = -1;
   // Split at each comma.
-  Vector<String> vec = stringToVector(typestr);
+  Vector<std::string> vec = stringToVector(typestr);
   // The first value can be something like I10, so find first digit.
   // It should have a type before the first digit.
   size_t pos = vec(0).find_first_of("0123456789");
@@ -393,9 +395,9 @@ int ReadAsciiTable::getTypeShape(const String& typestr, IPosition& shape, int& t
     throw AipsError("ReadAsciiTable: no type info in type string '" + typestr + "'");
   }
   // Get type without shape info.
-  String tp = vec(0).substr(0, pos);
+  std::string tp = vec(0).substr(0, pos);
   if (pos == std::string::npos) {
-    vec(0) = String();
+    vec(0) = std::string();
     // Clear vector if no shape given at all.
     if (vec.nelements() == 1) {
       vec.resize(0);
@@ -456,14 +458,14 @@ int ReadAsciiTable::getTypeShape(const String& typestr, IPosition& shape, int& t
   return varAxis;
 }
 
-double ReadAsciiTable::stringToPos(const String& str, bool isDMS) {
+double ReadAsciiTable::stringToPos(const std::string& str, bool isDMS) {
   // This function is a bit more relaxed than MVAngle::read.
   // It allows whitespace. Furthermore it allows whitespace as separator.
-  String strc(str);
+  std::string strc(str);
   ToLowerCaseInPlace(strc);
   // Remove blanks and insert : if only blanks.
   // Insert 0 if nothing between separators.
-  String pos;
+  std::string pos;
   bool foundBlanks = false;
   bool needSep = false;
   bool needNum = true;
@@ -499,7 +501,7 @@ double ReadAsciiTable::stringToPos(const String& str, bool isDMS) {
   double val = res.getValue("rad");
   // If the string contains :, it was treated as HMS.
   // So divide by 15 if it is in fact DMS.
-  if (isDMS && pos.find(':') != String::npos) {
+  if (isDMS && pos.find(':') != std::string::npos) {
     val /= 15.;
   }
   return val;
@@ -517,10 +519,10 @@ bool ReadAsciiTable::getValue(char* string1, int lineSize, char* first, int& at1
     first[0] = '\0';
   }
   if (more) {
-    String dum(first, done1);
+    std::string dum(first, done1);
     switch (type) {
       case RATBool:
-        *(bool*)value = makeBool(String(first, done1));
+        *(bool*)value = makeBool(std::string(first, done1));
         break;
       case RATShort:
         if (done1 > 0) {
@@ -551,13 +553,13 @@ bool ReadAsciiTable::getValue(char* string1, int lineSize, char* first, int& at1
         }
         break;
       case RATString:
-        *(String*)value = String(first, done1);
+        *(std::string*)value = std::string(first, done1);
         break;
       case RATDMS:
-        *(double*)value = stringToPos(String(first, done1), true);
+        *(double*)value = stringToPos(std::string(first, done1), true);
         break;
       case RATHMS:
-        *(double*)value = stringToPos(String(first, done1), false);
+        *(double*)value = stringToPos(std::string(first, done1), false);
         break;
       case RATComX:
         if (done1 > 0) {
@@ -565,7 +567,7 @@ bool ReadAsciiTable::getValue(char* string1, int lineSize, char* first, int& at1
         }
         done1 = getNext(string1, lineSize, first, at1, separator);
         if (done1 > 0) {
-          String dum2(first, done1);
+          std::string dum2(first, done1);
           istringstream(dum2) >> f2;
         }
         *(Complex*)value = Complex(f1, f2);
@@ -576,7 +578,7 @@ bool ReadAsciiTable::getValue(char* string1, int lineSize, char* first, int& at1
         }
         done1 = getNext(string1, lineSize, first, at1, separator);
         if (done1 > 0) {
-          String dum2(first, done1);
+          std::string dum2(first, done1);
           istringstream(dum2) >> d2;
         }
         *(DComplex*)value = DComplex(d1, d2);
@@ -587,7 +589,7 @@ bool ReadAsciiTable::getValue(char* string1, int lineSize, char* first, int& at1
         }
         done1 = getNext(string1, lineSize, first, at1, separator);
         if (done1 > 0) {
-          String dum2(first, done1);
+          std::string dum2(first, done1);
           istringstream(dum2) >> f2;
         }
         f2 *= 3.14159265 / 180.0;
@@ -599,7 +601,7 @@ bool ReadAsciiTable::getValue(char* string1, int lineSize, char* first, int& at1
         }
         done1 = getNext(string1, lineSize, first, at1, separator);
         if (done1 > 0) {
-          String dum2(first, done1);
+          std::string dum2(first, done1);
           istringstream(dum2) >> d2;
         }
         d2 *= 3.14159265 / 180.0;
@@ -641,7 +643,7 @@ void ReadAsciiTable::handleScalar(char* string1, int lineSize, char* first, int&
       tabcol.putScalar(rownr, value);
     } break;
     case RATString: {
-      String value;
+      std::string value;
       getValue(string1, lineSize, first, at1, separator, type, &value);
       tabcol.putScalar(rownr, value);
     } break;
@@ -795,10 +797,10 @@ IPosition ReadAsciiTable::getArray(char* string1, int lineSize, char* first, int
       }
     } break;
     case RATString: {
-      Block<String>& data = *(Block<String>*)valueBlock;
+      Block<std::string>& data = *(Block<std::string>*)valueBlock;
       data.resize(nelem);
-      data = String();
-      String value;
+      data = std::string();
+      std::string value;
       while (getValue(string1, lineSize, first, at1, separator, type, &value)) {
         if (nfound == data.nelements()) {
           data.resize(2 * nfound, true, true);
@@ -815,7 +817,7 @@ IPosition ReadAsciiTable::getArray(char* string1, int lineSize, char* first, int
           if (nelem > data.nelements()) {
             data.resize(nelem, true, true);
           }
-          objset(&data[nfound], String(), nelem - nfound);
+          objset(&data[nfound], std::string(), nelem - nfound);
         }
       }
     } break;
@@ -917,11 +919,11 @@ void ReadAsciiTable::handleArray(char* string1, int lineSize, char* first, int& 
       ArrayColumn<double>(tabcol).put(rownr, array);
     } break;
     case RATString: {
-      Block<String> data;
+      Block<std::string> data;
       IPosition shp =
           getArray(string1, lineSize, first, at1, separator, shape, varAxis, type, &data);
-      Array<String> array(shp, data.storage(), SHARE);
-      ArrayColumn<String>(tabcol).put(rownr, array);
+      Array<std::string> array(shp, data.storage(), SHARE);
+      ArrayColumn<std::string>(tabcol).put(rownr, array);
     } break;
     case RATComX:
     case RATComZ: {
@@ -942,17 +944,19 @@ void ReadAsciiTable::handleArray(char* string1, int lineSize, char* first, int& 
   }
 }
 
-Table ReadAsciiTable::makeTab(String& formatString, Table::TableType tableType,
-                              const String& headerfile, const String& filein,
-                              const String& tableproto, const String& tablename, bool autoHeader,
-                              const IPosition& autoShape, const Vector<String>& columnNames,
-                              const Vector<String>& dataTypes, char separator, bool testComment,
-                              const Regex& commentMarker, int firstLine, int lastLine) {
+Table ReadAsciiTable::makeTab(std::string& formatString, Table::TableType tableType,
+                              const std::string& headerfile, const std::string& filein,
+                              const std::string& tableproto, const std::string& tablename,
+                              bool autoHeader, const IPosition& autoShape,
+                              const Vector<std::string>& columnNames,
+                              const Vector<std::string>& dataTypes, char separator,
+                              bool testComment, const Regex& commentMarker, int firstLine,
+                              int lastLine) {
   char string1[lineSize], string2[lineSize], stringsav[lineSize];
   char first[lineSize], second[lineSize];
-  Block<String> nameOfColumn(100);
-  Block<String> tstrOfColumn(100);
-  String keyName;
+  Block<std::string> nameOfColumn(100);
+  Block<std::string> tstrOfColumn(100);
+  std::string keyName;
 
   LogIO logger(LogOrigin("readAsciiTable", WHERE));
 
@@ -984,7 +988,7 @@ Table ReadAsciiTable::makeTab(String& formatString, Table::TableType tableType,
   TableDesc td(tableproto, (tableproto.empty() ? TableDesc::Scratch : TableDesc::New));
   ifstream jFile;
   Path headerPath(headerfile);
-  String hdrName = headerPath.expandedName();
+  std::string hdrName = headerPath.expandedName();
   jFile.open(hdrName.c_str(), ios::in);
   if (!jFile) {
     throw AipsError("ReadAsciiTable: file " + hdrName + " not found or unreadable");
@@ -1029,7 +1033,7 @@ Table ReadAsciiTable::makeTab(String& formatString, Table::TableType tableType,
   if (!oneFile) {
     jFile.close();
     Path filePath(filein);
-    String fileName = filePath.expandedName();
+    std::string fileName = filePath.expandedName();
     jFile.open(fileName.c_str(), ios::in);
     if (!jFile) {
       throw AipsError("ReadAsciiTable: input file " + fileName + " not found or unreadable");
@@ -1072,8 +1076,8 @@ Table ReadAsciiTable::makeTab(String& formatString, Table::TableType tableType,
   } else {
     char sep1 = separator;
     char sep2 = separator;
-    if (String(string1).find(separator) == String::npos) sep1 = ' ';
-    if (String(string2).find(separator) == String::npos) sep2 = ' ';
+    if (std::string(string1).find(separator) == std::string::npos) sep1 = ' ';
+    if (std::string(string2).find(separator) == std::string::npos) sep2 = ' ';
     int done1 = 0, done2 = 0, at1 = 0, at2 = 0;
     while (done1 >= 0) {
       done1 = getNext(string1, lineSize, first, at1, sep1);
@@ -1083,8 +1087,8 @@ Table ReadAsciiTable::makeTab(String& formatString, Table::TableType tableType,
           nameOfColumn.resize(2 * nrcol, true, true);
           tstrOfColumn.resize(2 * nrcol, true, true);
         }
-        nameOfColumn[nrcol] = String(first);
-        tstrOfColumn[nrcol] = String(second);
+        nameOfColumn[nrcol] = first;
+        tstrOfColumn[nrcol] = second;
         nrcol++;
       } else if (done1 >= 0 || done2 >= 0) {
         throw AipsError(
@@ -1095,7 +1099,7 @@ Table ReadAsciiTable::makeTab(String& formatString, Table::TableType tableType,
     }
   }
   // Generate a format string.
-  String formStr;
+  std::string formStr;
   for (int i = 0; i < nrcol; ++i) {
     ToUpperCaseInPlace(tstrOfColumn[i]);
     if (!formStr.empty()) {
@@ -1144,10 +1148,10 @@ Table ReadAsciiTable::makeTab(String& formatString, Table::TableType tableType,
         case RATHMS: {
           td.addColumn(ArrayColumnDesc<double>(nameOfColumn[i5], shape, option));
           ColumnDesc& cd = td.rwColumnDesc(nameOfColumn[i5]);
-          cd.rwKeywordSet().define("QuantumUnits", Vector<String>(1, "rad"));
+          cd.rwKeywordSet().define("QuantumUnits", Vector<std::string>(1, "rad"));
         } break;
         case RATString:
-          td.addColumn(ArrayColumnDesc<String>(nameOfColumn[i5], shape, option));
+          td.addColumn(ArrayColumnDesc<std::string>(nameOfColumn[i5], shape, option));
           break;
         case RATComX:
         case RATComZ:
@@ -1178,7 +1182,7 @@ Table ReadAsciiTable::makeTab(String& formatString, Table::TableType tableType,
           td.addColumn(ScalarColumnDesc<double>(nameOfColumn[i5]));
           break;
         case RATString:
-          td.addColumn(ScalarColumnDesc<String>(nameOfColumn[i5]));
+          td.addColumn(ScalarColumnDesc<std::string>(nameOfColumn[i5]));
           break;
         case RATComX:
         case RATComZ:
@@ -1202,7 +1206,7 @@ Table ReadAsciiTable::makeTab(String& formatString, Table::TableType tableType,
   // Write keywordsets.
 
   for (unsigned int i = 0; i < keysets.nfields(); i++) {
-    String colnm = keysets.name(i);
+    std::string colnm = keysets.name(i);
     if (colnm.empty()) {
       tab.rwKeywordSet() = keysets.subRecord(i);
     } else {
@@ -1256,23 +1260,27 @@ Table ReadAsciiTable::makeTab(String& formatString, Table::TableType tableType,
   return tab;
 }
 
-String ReadAsciiTable::doRun(const String& headerfile, const String& filein,
-                             const String& tableproto, const String& tablename, bool autoHeader,
-                             const IPosition& autoShape, const Vector<String>& columnNames,
-                             const Vector<String>& dataTypes, char separator, bool testComment,
-                             const Regex& commentMarker, int firstLine, int lastLine) {
-  String formatString;
+std::string ReadAsciiTable::doRun(const std::string& headerfile, const std::string& filein,
+                                  const std::string& tableproto, const std::string& tablename,
+                                  bool autoHeader, const IPosition& autoShape,
+                                  const Vector<std::string>& columnNames,
+                                  const Vector<std::string>& dataTypes, char separator,
+                                  bool testComment, const Regex& commentMarker, int firstLine,
+                                  int lastLine) {
+  std::string formatString;
   Table tab = makeTab(formatString, Table::Plain, headerfile, filein, tableproto, tablename,
                       autoHeader, autoShape, columnNames, dataTypes, separator, testComment,
                       commentMarker, firstLine, lastLine);
   return formatString;
 }
 
-String ReadAsciiTable::run(const String& headerfile, const String& filein, const String& tableproto,
-                           const String& tablename, bool autoHeader, const IPosition& autoShape,
-                           const Vector<String>& columnNames, const Vector<String>& dataTypes,
-                           char separator, const String& commentMarkerRegex, int firstLine,
-                           int lastLine) {
+std::string ReadAsciiTable::run(const std::string& headerfile, const std::string& filein,
+                                const std::string& tableproto, const std::string& tablename,
+                                bool autoHeader, const IPosition& autoShape,
+                                const Vector<std::string>& columnNames,
+                                const Vector<std::string>& dataTypes, char separator,
+                                const std::string& commentMarkerRegex, int firstLine,
+                                int lastLine) {
   if (firstLine < 1) {
     firstLine = 1;
   }
@@ -1291,12 +1299,13 @@ String ReadAsciiTable::run(const String& headerfile, const String& filein, const
   }
 }
 
-Table ReadAsciiTable::runt(String& formatString, Table::TableType tableType,
-                           const String& headerfile, const String& filein, const String& tableproto,
-                           const String& tablename, bool autoHeader, const IPosition& autoShape,
-                           const Vector<String>& columnNames, const Vector<String>& dataTypes,
-                           char separator, const String& commentMarkerRegex, int firstLine,
-                           int lastLine) {
+Table ReadAsciiTable::runt(std::string& formatString, Table::TableType tableType,
+                           const std::string& headerfile, const std::string& filein,
+                           const std::string& tableproto, const std::string& tablename,
+                           bool autoHeader, const IPosition& autoShape,
+                           const Vector<std::string>& columnNames,
+                           const Vector<std::string>& dataTypes, char separator,
+                           const std::string& commentMarkerRegex, int firstLine, int lastLine) {
   if (firstLine < 1) {
     firstLine = 1;
   }
@@ -1315,75 +1324,79 @@ Table ReadAsciiTable::runt(String& formatString, Table::TableType tableType,
   }
 }
 
-String readAsciiTable(const String& filein, const String& tableproto, const String& tablename,
-                      bool autoHeader, char separator, const String& commentMarkerRegex,
-                      int firstLine, int lastLine, const IPosition& autoShape) {
-  Vector<String> dumvec;
+std::string readAsciiTable(const std::string& filein, const std::string& tableproto,
+                           const std::string& tablename, bool autoHeader, char separator,
+                           const std::string& commentMarkerRegex, int firstLine, int lastLine,
+                           const IPosition& autoShape) {
+  Vector<std::string> dumvec;
   return ReadAsciiTable::run(filein, filein, tableproto, tablename, autoHeader, autoShape, dumvec,
                              dumvec, separator, commentMarkerRegex, firstLine, lastLine);
 }
 
-String readAsciiTable(const String& filein, const String& tableproto, const String& tablename,
-                      const Vector<String>& columnNames, const Vector<String>& dataTypes,
-                      char separator, const String& commentMarkerRegex, int firstLine,
-                      int lastLine) {
+std::string readAsciiTable(const std::string& filein, const std::string& tableproto,
+                           const std::string& tablename, const Vector<std::string>& columnNames,
+                           const Vector<std::string>& dataTypes, char separator,
+                           const std::string& commentMarkerRegex, int firstLine, int lastLine) {
   return ReadAsciiTable::run(filein, filein, tableproto, tablename, false, IPosition(), columnNames,
                              dataTypes, separator, commentMarkerRegex, firstLine, lastLine);
 }
 
-String readAsciiTable(const String& headerfile, const String& filein, const String& tableproto,
-                      const String& tablename, char separator, const String& commentMarkerRegex,
-                      int firstLine, int lastLine) {
-  Vector<String> dumvec;
+std::string readAsciiTable(const std::string& headerfile, const std::string& filein,
+                           const std::string& tableproto, const std::string& tablename,
+                           char separator, const std::string& commentMarkerRegex, int firstLine,
+                           int lastLine) {
+  Vector<std::string> dumvec;
   return ReadAsciiTable::run(headerfile, filein, tableproto, tablename, false, IPosition(), dumvec,
                              dumvec, separator, commentMarkerRegex, firstLine, lastLine);
 }
 
-String readAsciiTable(const String& headerfile, const String& filein, const String& tableproto,
-                      const char* tablename, char separator, const String& commentMarkerRegex,
-                      int firstLine, int lastLine) {
-  Vector<String> dumvec;
-  return ReadAsciiTable::run(headerfile, filein, tableproto, String(tablename), false, IPosition(),
-                             dumvec, dumvec, separator, commentMarkerRegex, firstLine, lastLine);
+std::string readAsciiTable(const std::string& headerfile, const std::string& filein,
+                           const std::string& tableproto, const char* tablename, char separator,
+                           const std::string& commentMarkerRegex, int firstLine, int lastLine) {
+  Vector<std::string> dumvec;
+  return ReadAsciiTable::run(headerfile, filein, tableproto, std::string(tablename), false,
+                             IPosition(), dumvec, dumvec, separator, commentMarkerRegex, firstLine,
+                             lastLine);
 }
 
-Table readAsciiTable(String& formatString, Table::TableType tableType, const String& filein,
-                     const String& tableproto, const String& tablename, bool autoHeader,
-                     char separator, const String& commentMarkerRegex, int firstLine, int lastLine,
+Table readAsciiTable(std::string& formatString, Table::TableType tableType,
+                     const std::string& filein, const std::string& tableproto,
+                     const std::string& tablename, bool autoHeader, char separator,
+                     const std::string& commentMarkerRegex, int firstLine, int lastLine,
                      const IPosition& autoShape) {
-  Vector<String> dumvec;
+  Vector<std::string> dumvec;
   return ReadAsciiTable::runt(formatString, tableType, filein, filein, tableproto, tablename,
                               autoHeader, autoShape, dumvec, dumvec, separator, commentMarkerRegex,
                               firstLine, lastLine);
 }
 
-Table readAsciiTable(String& formatString, Table::TableType tableType, const String& filein,
-                     const String& tableproto, const String& tablename,
-                     const Vector<String>& columnNames, const Vector<String>& dataTypes,
-                     char separator, const String& commentMarkerRegex, int firstLine,
-                     int lastLine) {
+Table readAsciiTable(std::string& formatString, Table::TableType tableType,
+                     const std::string& filein, const std::string& tableproto,
+                     const std::string& tablename, const Vector<std::string>& columnNames,
+                     const Vector<std::string>& dataTypes, char separator,
+                     const std::string& commentMarkerRegex, int firstLine, int lastLine) {
   return ReadAsciiTable::runt(formatString, tableType, filein, filein, tableproto, tablename, false,
                               IPosition(), columnNames, dataTypes, separator, commentMarkerRegex,
                               firstLine, lastLine);
 }
 
-Table readAsciiTable(String& formatString, Table::TableType tableType, const String& headerfile,
-                     const String& filein, const String& tableproto, const String& tablename,
-                     char separator, const String& commentMarkerRegex, int firstLine,
-                     int lastLine) {
-  Vector<String> dumvec;
+Table readAsciiTable(std::string& formatString, Table::TableType tableType,
+                     const std::string& headerfile, const std::string& filein,
+                     const std::string& tableproto, const std::string& tablename, char separator,
+                     const std::string& commentMarkerRegex, int firstLine, int lastLine) {
+  Vector<std::string> dumvec;
   return ReadAsciiTable::runt(formatString, tableType, headerfile, filein, tableproto, tablename,
                               false, IPosition(), dumvec, dumvec, separator, commentMarkerRegex,
                               firstLine, lastLine);
 }
 
-Table readAsciiTable(String& formatString, Table::TableType tableType, const String& headerfile,
-                     const String& filein, const String& tableproto, const char* tablename,
-                     char separator, const String& commentMarkerRegex, int firstLine,
-                     int lastLine) {
-  Vector<String> dumvec;
+Table readAsciiTable(std::string& formatString, Table::TableType tableType,
+                     const std::string& headerfile, const std::string& filein,
+                     const std::string& tableproto, const char* tablename, char separator,
+                     const std::string& commentMarkerRegex, int firstLine, int lastLine) {
+  Vector<std::string> dumvec;
   return ReadAsciiTable::runt(formatString, tableType, headerfile, filein, tableproto,
-                              String(tablename), false, IPosition(), dumvec, dumvec, separator,
+                              std::string(tablename), false, IPosition(), dumvec, dumvec, separator,
                               commentMarkerRegex, firstLine, lastLine);
 }
 

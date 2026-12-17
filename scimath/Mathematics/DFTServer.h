@@ -35,6 +35,8 @@
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/casa/math.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -52,7 +54,7 @@ class DFTError : public AipsError {
  public:
   DFTError() : AipsError("DFTError") {}
   DFTError(const char *m) : AipsError(m) {}
-  DFTError(const String &m) : AipsError(m) {}
+  DFTError(const std::string &m) : AipsError(m) {}
 
   virtual ~DFTError() noexcept {}
 };

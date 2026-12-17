@@ -30,13 +30,15 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main() {
-  String myname = "tmp.im";
+  std::string myname = "tmp.im";
   int ret = 0;
   try {
     PagedImage<float> im(TiledShape(IPosition(4, 1)), CoordinateUtil::defaultCoords4D(), myname);
     im.flush();
-    vector<String> names;
+    vector<std::string> names;
     names.push_back("tmp.im");
     names.push_back("'tmp.im'");
     names.push_back("'./tmp.im'");
@@ -47,7 +49,7 @@ int main() {
     unsigned int lastGood = 3;
     for (unsigned int i = 0; i < names.size(); i++) {
       for (unsigned int j = 0; j < names.size(); j++) {
-        String expr = names[i] + " == " + names[j];
+        std::string expr = names[i] + " == " + names[j];
         try {
           ImageRegion* z = ImageRegion::fromLatticeExpression(expr);
           AlwaysAssert(z && i <= lastGood && j <= lastGood, AipsError);

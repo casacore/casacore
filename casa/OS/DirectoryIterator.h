@@ -33,6 +33,7 @@
 #include <casacore/casa/Utilities/Regex.h>
 
 #include <dirent.h>  // needed for DIR
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -125,7 +126,7 @@ class DirectoryIterator {
 
   // Returns the file name at the current position.
   // <br>An exception is thrown if the iterator is already past the end.
-  String name() const;
+  std::string name() const;
 
   // Returns a File object for the file at the current position.
   // Note that this adds the path of the directory to get the

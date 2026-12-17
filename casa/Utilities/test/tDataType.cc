@@ -24,13 +24,14 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/Utilities/DataType.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Quanta/Quantum.h>
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 void simpleTests() {
   // First check the << operator
   {
@@ -204,7 +205,7 @@ void simpleTests() {
   AlwaysAssertExit(whatType<double>() == TpDouble);
   AlwaysAssertExit(whatType<Complex>() == TpComplex);
   AlwaysAssertExit(whatType<DComplex>() == TpDComplex);
-  AlwaysAssertExit(whatType<String>() == TpString);
+  AlwaysAssertExit(whatType<std::string>() == TpString);
   AlwaysAssertExit(whatType<Table>() == TpTable);
   AlwaysAssertExit(whatType<Array<bool>>() == TpArrayBool);
   AlwaysAssertExit(whatType<Array<char>>() == TpArrayChar);
@@ -218,7 +219,7 @@ void simpleTests() {
   AlwaysAssertExit(whatType<Array<double>>() == TpArrayDouble);
   AlwaysAssertExit(whatType<Array<Complex>>() == TpArrayComplex);
   AlwaysAssertExit(whatType<Array<DComplex>>() == TpArrayDComplex);
-  AlwaysAssertExit(whatType<Array<String>>() == TpArrayString);
+  AlwaysAssertExit(whatType<Array<std::string>>() == TpArrayString);
   AlwaysAssertExit(whatType<Record>() == TpRecord);
   AlwaysAssertExit(whatType<Quantity>() == TpQuantity);
   AlwaysAssertExit(whatType<Array<Quantity>>() == TpArrayQuantity);

@@ -26,6 +26,7 @@
 // # Includes
 
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSSelection.h>
 #include <casacore/tables/Tables/TableIter.h>
 #include <casacore/tables/Tables/TableRecord.h>
@@ -43,6 +44,8 @@
 #include <casacore/casa/Inputs/Input.h>
 #include <casacore/casa/OS/Timer.h>
 #include <casacore/casa/OS/OMP.h>
+
+#include <string>
 
 using namespace casacore;
 
@@ -62,12 +65,12 @@ int myNChan;
 int myCacheSizeData;
 int myCacheSizeFlag;
 int myCacheSizeWeight;
-String myMsName;
-String myBaselines;
-String mySelection;
-Vector<String> myIterCols1;
-Vector<String> myIterCols2;
-Vector<String> mySortCols;
+std::string myMsName;
+std::string myBaselines;
+std::string mySelection;
+Vector<std::string> myIterCols1;
+Vector<std::string> myIterCols2;
+Vector<std::string> mySortCols;
 
 void showHelp() {
   cout << "The program reads one or more MeasurementSets" << std::endl;
@@ -143,16 +146,16 @@ bool readParms(int argc, char* argv[]) {
   if (mySortCols.size() == 1 && mySortCols[0] == ".") {
     mySortCols.resize(myIterCols1.size() + myIterCols2.size());
     std::copy(myIterCols1.begin(), myIterCols1.end(), mySortCols.begin());
-    Vector<String> scols(
+    Vector<std::string> scols(
         mySortCols(Slice(myIterCols1.size(), mySortCols.size() - myIterCols1.size())));
     std::copy(myIterCols2.begin(), myIterCols2.end(), scols.begin());
   }
   return true;
 }
 
-String makeMSName(int seqnr, const String& msName) {
-  String name;
-  if (msName.find("%d") != String::npos) {
+std::string makeMSName(int seqnr, const std::string& msName) {
+  std::string name;
+  if (msName.find("%d") != std::string::npos) {
     name = FormatString(msName.c_str(), seqnr);
   } else {
     name = msName;
@@ -192,7 +195,7 @@ void showParmsHDF5(const IPosition& tileShape, unsigned int tileSize, unsigned i
 }
 
 void showParms() {
-  String name = makeMSName(0, myMsName);
+  std::string name = makeMSName(0, myMsName);
   if (!Table::isReadable(name)) {
     myIsHDF5 = true;
     return;
@@ -207,7 +210,7 @@ void showParms() {
   if (!tab.tableDesc().isColumn("WEIGHT_SPECTRUM")) {
     myReadWeightSpectrum = false;
   }
-  Block<String> parts = tab.getPartNames();
+  Block<std::string> parts = tab.getPartNames();
   cout << " nms       = " << myNPart << "    " << myMsName;
   if (parts.size() > 1) {
     cout << "   (MultiMS with " << parts.size() << " MSs)";
@@ -414,9 +417,9 @@ int64_t readSteps(MeasurementSet& ms, int64_t& niter) {
   }
   // Read with iteration (outer and/or inner).
   int64_t nrow = 0;
-  Block<String> itercols1(myIterCols1.size());
+  Block<std::string> itercols1(myIterCols1.size());
   std::copy(myIterCols1.begin(), myIterCols1.end(), itercols1.begin());
-  Block<String> itercols2(myIterCols2.size());
+  Block<std::string> itercols2(myIterCols2.size());
   std::copy(myIterCols2.begin(), myIterCols2.end(), itercols2.begin());
   TableIterator iter1(ms, itercols1, TableIterator::Ascending, TableIterator::NoSort);
   while (!iter1.pastEnd()) {
@@ -506,7 +509,7 @@ void showCacheStatistics(const MeasurementSet& ms) {
   }
 }
 
-void setTSMCacheSize(const Table& tab, const String& columnName, int cacheSize) {
+void setTSMCacheSize(const Table& tab, const std::string& columnName, int cacheSize) {
   if (cacheSize > 0) {
     ROTiledStManAccessor acc(tab, columnName, true);
     for (unsigned int i = 0; i < acc.nhypercubes(); ++i) {
@@ -666,13 +669,13 @@ int64_t readStepsHDF5(const std::shared_ptr<HDF5DataSet>& hflag,
   return shape[2];
 }
 
-std::vector<int64_t> doHDF5(int seqnr, const String& name) {
+std::vector<int64_t> doHDF5(int seqnr, const std::string& name) {
   Timer timer;
   std::vector<int64_t> res(2);
   res[0] = 0;
   HDF5File hfile(name, ByteIO::Old);
   // There is a group per spectral window. Get all groups.
-  std::vector<String> groupNames(HDF5Group::linkNames(hfile));
+  std::vector<std::string> groupNames(HDF5Group::linkNames(hfile));
   for (unsigned int i = 0; i < groupNames.size(); ++i) {
     HDF5Group hspw(hfile, groupNames[i]);
     // Get the attributes.
@@ -731,17 +734,17 @@ std::vector<int64_t> doHDF5(int seqnr, const String& name) {
     int64_t nrow = readStepsHDF5(hflag, hdata, hfloatdata, hweightspectrum, ntoread, niter);
     res[0] += nrow;
     timer.show("Read " + std::to_string(nrow) + " rows (in " + std::to_string(niter) +
-               " iterations) from MS " + std::string(name));
+               " iterations) from MS " + name);
   }
   res[1] = res[0];
   return res;
 }
 
-std::vector<int64_t> doOne(int seqnr, const String& msName) {
+std::vector<int64_t> doOne(int seqnr, const std::string& msName) {
   // Form the MS name.
   // If it contains %d, use that to fill in the seqnr.
   // Otherwise append _seqnr to the name (unless a single part is done).
-  String name = makeMSName(seqnr, msName);
+  std::string name = makeMSName(seqnr, msName);
   if (myIsHDF5) {
     return doHDF5(seqnr, name);
   }
@@ -782,7 +785,7 @@ std::vector<int64_t> doOne(int seqnr, const String& msName) {
   }
   res[1] = tab.nrow();
   if (!mySortCols.empty()) {
-    Block<String> keys(mySortCols.size());
+    Block<std::string> keys(mySortCols.size());
     std::copy(mySortCols.begin(), mySortCols.end(), keys.begin());
     tab = tab.sort(keys);
     timer.show("sort    ");
@@ -792,7 +795,7 @@ std::vector<int64_t> doOne(int seqnr, const String& msName) {
   int64_t niter;
   int64_t nrow = readSteps(ms, niter);
   timer.show("Read " + std::to_string(nrow) + " rows (in " + std::to_string(niter) +
-             " iterations) from MS " + std::string(msName));
+             " iterations) from MS " + msName);
   if (seqnr == 0) {
     showCacheStatistics(ms);
   }

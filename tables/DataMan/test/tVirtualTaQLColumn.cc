@@ -49,6 +49,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary> Test program for class VirtualTaQLColumn </summary>
 
 // This program tests the virtual column engine VirtualTaQLColumn.
@@ -94,13 +96,13 @@ TableDesc makeDesc() {
   td.addColumn(ScalarColumnDesc<int>("ac"));
   td.addColumn(ScalarColumnDesc<unsigned int>("ad", "comment for ad"));
   td.addColumn(ScalarColumnDesc<float>("ae"));
-  td.addColumn(ScalarColumnDesc<String>("af"));
+  td.addColumn(ScalarColumnDesc<std::string>("af"));
   td.addColumn(ScalarColumnDesc<DComplex>("ag"));
   td.addColumn(ScalarColumnDesc<int>("acalcc"));
   td.addColumn(ScalarColumnDesc<float>("acalc"));
   td.addColumn(ScalarColumnDesc<Complex>("acalc2"));
   td.addColumn(ScalarColumnDesc<short>("acalc3"));
-  ScalarColumnDesc<String> acalcaf("acalcaf");
+  ScalarColumnDesc<std::string> acalcaf("acalcaf");
   acalcaf.setMaxLength(4);
   td.addColumn(acalcaf);
   td.addColumn(ArrayColumnDesc<float>("arr1", 3, ColumnDesc::Direct));
@@ -137,7 +139,7 @@ void a(const TableDesc& td) {
   ScalarColumn<int> ac(tab, "ac");
   ScalarColumn<unsigned int> ad(tab, "ad");
   ScalarColumn<float> ae(tab, "ae");
-  ScalarColumn<String> af(tab, "af");
+  ScalarColumn<std::string> af(tab, "af");
   TableColumn ag1(tab, "ag");
   ScalarColumn<DComplex> ag(tab, "ag");
   ArrayColumn<float> arr1(tab, "arr1");
@@ -172,14 +174,14 @@ void check(const Table& tab, bool showname) {
   ScalarColumn<int> ac(tab, "ac");
   ScalarColumn<unsigned int> ad(tab, "ad");
   ScalarColumn<float> ae(tab, "ae");
-  ScalarColumn<String> af(tab, "af");
+  ScalarColumn<std::string> af(tab, "af");
   ScalarColumn<DComplex> ag(tab, "ag");
   ScalarColumn<int> acalcc(tab, "acalcc");
   ScalarColumn<float> acalc(tab, "acalc");
   ScalarColumn<Complex> acalc2(tab, "acalc2");
   ScalarColumn<short> acalc3(tab, "acalc3");
   ScalarColumn<float> acalc4(tab, "acalc4");
-  ScalarColumn<String> acalcaf(tab, "acalcaf");
+  ScalarColumn<std::string> acalcaf(tab, "acalcaf");
   ArrayColumn<float> arr1(tab, "arr1");
   ArrayColumn<float> arr2(tab, "arr2");
   ArrayColumn<float> arr3(tab, "arr3");
@@ -191,7 +193,7 @@ void check(const Table& tab, bool showname) {
   unsigned int adval;
   float aeval, acalcval, acalc4val;
   int acalccval;
-  String afval, acalcafval;
+  std::string afval, acalcafval;
   DComplex agval;
   Complex acalc2val;
   char str[8];
@@ -220,8 +222,8 @@ void check(const Table& tab, bool showname) {
     snprintf(str, sizeof(str), "V%i_", i);
     if (abval != i || acval != i + 1 || int(adval) != i + 2 || aeval != i + 3 || afval != str ||
         agval != DComplex(i + 2) || acalccval != 10 ||
-        static_cast<std::string&>(acalcafval) != (afval + "1234").substr(0, 4) ||
-        acalcval != abval + 10 || acalc3val != abval * acval) {
+        acalcafval != (afval + "1234").substr(0, 4) || acalcval != abval + 10 ||
+        acalc3val != abval * acval) {
       cout << "error in row " << i << ": " << abval << ", " << acval << ", " << adval << ", "
            << aeval << ", " << afval << ", " << agval << ", " << acalcval << ", " << acalc3val
            << endl;

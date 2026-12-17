@@ -25,7 +25,6 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/VectorIter.h>
 #include <casacore/casa/Arrays/VectorSTLIterator.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
@@ -48,7 +47,9 @@
 
 #include <casacore/casa/namespace.h>
 
-void convert(String fitsName, String msName) {
+#include <string>
+
+void convert(std::string fitsName, std::string msName) {
   if (!Table::isReadable(msName)) {
     cout << "Converting FITS file called " << fitsName << " to and MS called " << msName << endl;
     MSFitsInput msfitsin(msName, fitsName);
@@ -63,8 +64,8 @@ int main(int argc, const char* argv[]) {
   inputs.create("fits", "", "Initial fits file");
   inputs.readArguments(argc, argv);
 
-  const String fitsName = inputs.getString("fits");
-  String msName = inputs.getString("ms");
+  const std::string fitsName = inputs.getString("fits");
+  std::string msName = inputs.getString("ms");
 
   if (msName.length() == 0) msName = "3C273XC1_tmp.ms";
   if (fitsName.length() != 0) convert(fitsName, msName);

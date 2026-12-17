@@ -28,10 +28,11 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/scimath/Functionals/Function.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -145,8 +146,8 @@ class CombiParam : public Function<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("combi");
+  virtual const std::string &name() const {
+    static std::string x("combi");
     return x;
   }
 

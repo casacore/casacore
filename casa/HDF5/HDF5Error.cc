@@ -25,10 +25,12 @@
 
 #include <casacore/casa/HDF5/HDF5Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 HDF5Error::HDF5Error(Category c) : AipsError("HDF5 error", c) {}
-HDF5Error::HDF5Error(const String& str, Category c) : AipsError("HDF5 error: " + str, c) {}
+HDF5Error::HDF5Error(const std::string& str, Category c) : AipsError("HDF5 error: " + str, c) {}
 HDF5Error::~HDF5Error() noexcept {}
 
 }  // namespace casacore

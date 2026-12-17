@@ -32,6 +32,8 @@
 #include <casacore/ms/MSSel/MSSelectionErrorHandler.h>
 #include <casacore/casa/Arrays/Matrix.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -137,7 +139,7 @@ class MSFeedParse : public MSParse {
 
  private:
   TableExprNode node_p;
-  const String colName1, colName2;
+  const std::string colName1, colName2;
   Vector<int> feed1List, feed2List;
   Matrix<int> feedPairList;
   MSFeed msSubTable_p;

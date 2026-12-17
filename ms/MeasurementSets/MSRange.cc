@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSRange.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSSelector.h>
 
 #include <casacore/casa/Containers/Record.h>
@@ -43,6 +44,8 @@
 #include <casacore/casa/Utilities/GenSort.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/iostream.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -107,13 +110,13 @@ bool MSRange::checkShapes() {
   return constantShape_p;
 }
 
-Record MSRange::range(const Vector<String>& items, bool useFlags, bool oneBased) {
+Record MSRange::range(const Vector<std::string>& items, bool useFlags, bool oneBased) {
   LogIO os;
   int n = items.nelements();
   Vector<int> keys(n);
   // translate strings to enums
   int k = 0;
-  String keyword;
+  std::string keyword;
   for (int i = 0; i < n; i++) {
     keyword = downcase(items(i));
     keys(k) = MSS::field(keyword);
@@ -144,7 +147,7 @@ Record MSRange::range(const Vector<int>& keys, bool useFlags, bool oneBased) {
   Matrix<double> uvw;
   bool shapeChangesWarning = false;
   int n = keys.nelements();
-  String keyword;
+  std::string keyword;
   for (int i = 0; i < n; i++) {
     // get the enum and the keyword value
     MSS::Field fld = MSS::Field(keys(i));
@@ -182,7 +185,7 @@ Record MSRange::range(const Vector<int>& keys, bool useFlags, bool oneBased) {
         if (checkShapes()) {
           Matrix<int> corrTypes = msc.polarization().corrType().getColumnCells(RowNumbers(polId_p));
           if (fld == MSS::CORR_NAMES) {
-            Matrix<String> names(corrTypes.shape());
+            Matrix<std::string> names(corrTypes.shape());
             for (rownr_t k = 0; k < names.nrow(); k++) {
               for (unsigned int j = 0; j < names.ncolumn(); j++) {
                 names(k, j) = Stokes::name(Stokes::type(corrTypes(k, j)));
@@ -385,7 +388,7 @@ Record MSRange::range(const Vector<int>& keys, bool useFlags, bool oneBased) {
                 funcSel[funcType] = want(funcType, dataType);
               }
               minMax(minmax, funcSel, colData1, colData2, msc.flag(), dataType, useFlags);
-              String name;
+              std::string name;
               switch (dataType) {
                 case Corrected:
                   name = "corrected_";
@@ -404,7 +407,7 @@ Record MSRange::range(const Vector<int>& keys, bool useFlags, bool oneBased) {
                   break;
                 default:;
               }
-              Vector<String> funcName(4);
+              Vector<std::string> funcName(4);
               funcName(Amp) = "amplitude";
               funcName(Phase) = "phase";
               funcName(Real) = "real";
@@ -461,7 +464,7 @@ void MSRange::setBlockSize(int blockSize) {
   if (blockSize > 0) blockSize_p = blockSize;
 }
 
-void MSRange::scalarRange(Record& out, const String& item, const ScalarColumn<int>& id,
+void MSRange::scalarRange(Record& out, const std::string& item, const ScalarColumn<int>& id,
                           bool oneBased) {
   Vector<int> ids = scalarRange(id);
   if (oneBased) ids += 1;

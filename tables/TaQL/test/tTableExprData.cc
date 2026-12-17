@@ -33,6 +33,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for class TableExprData.
 // </summary>
@@ -45,7 +47,7 @@
 class MyTestClass : public TableExprData {
  public:
   // Constructor checks if both vectors have equal length.
-  MyTestClass(const Vector<int>& fld1, const Vector<String>& fld2)
+  MyTestClass(const Vector<int>& fld1, const Vector<std::string>& fld2)
       : itsFld1(fld1), itsFld2(fld2), itsEntry(0) {
     AlwaysAssert(fld1.nelements() == fld2.nelements(), AipsError);
   }
@@ -61,7 +63,7 @@ class MyTestClass : public TableExprData {
         throw AipsError();
     }
   }
-  virtual String getString(const Block<int>& fieldNrs) const {
+  virtual std::string getString(const Block<int>& fieldNrs) const {
     switch (fieldNrs[0]) {
       case 1:
         return itsFld2(itsEntry);
@@ -91,11 +93,11 @@ class MyTestClass : public TableExprData {
 
  private:
   Vector<int> itsFld1;
-  Vector<String> itsFld2;
+  Vector<std::string> itsFld2;
   unsigned int itsEntry;
 };
 
-Vector<unsigned int> findMatches(const Vector<int>& fld1, const Vector<String>& fld2) {
+Vector<unsigned int> findMatches(const Vector<int>& fld1, const Vector<std::string>& fld2) {
   // Make some expression.
   // First create a Record to make the names and types known.
   Record rec(MyTestClass::makeRecord());
@@ -131,7 +133,7 @@ int main() {
     fld1(1) = 10;
     fld1(2) = 11;
     fld1(3) = 20;
-    Vector<String> fld2(4);
+    Vector<std::string> fld2(4);
     fld2(0) = "xxx";
     fld2(1) = "";
     fld2(2) = "axxxa";

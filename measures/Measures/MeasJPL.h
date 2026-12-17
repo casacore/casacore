@@ -35,11 +35,11 @@
 #include <casacore/casa/Containers/RecordField.h>
 
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class MVEpoch;
 
 // <summary> Interface to JPL DE tables </summary>
@@ -187,7 +187,7 @@ class MeasJPL {
   // Get indicated special constant
   static bool getConst(double &res, MeasJPL::Files which, MeasJPL::Codes what);
   // Get filed constant with name nam
-  static bool getConst(double &res, MeasJPL::Files which, const String &nam);
+  static bool getConst(double &res, MeasJPL::Files which, const std::string &nam);
 
   // Close the set of JPL tables only. Only call it last at end of program.
   static void closeMeas();
@@ -230,7 +230,7 @@ class MeasJPL {
   // Interval in days (i.e., date step between subsequent rows)
   static int dmjd[N_Files];
   // File names
-  static const String tp[N_Files];
+  static const std::string tp[N_Files];
   // Index in record
   static int idx[N_Files][3][13];
   // Dates of the data read in buffer.

@@ -36,6 +36,7 @@
 #include <cstddef>    // for ptrdiff_t
 #include <algorithm>  // for std:min/max
 #include <type_traits>
+#include <string>
 
 // # For index checking
 #if defined(AIPS_ARRAY_INDEX_CHECK)
@@ -713,7 +714,7 @@ extern template class Block<float>;
 extern template class Block<double>;
 extern template class Block<Complex>;
 extern template class Block<DComplex>;
-extern template class Block<String>;
+extern template class Block<std::string>;
 extern template class Block<void *>;
 
 }  // namespace casacore

@@ -37,6 +37,8 @@
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class MSPointing;
@@ -95,7 +97,7 @@ class MSPointingColumns {
   ScalarQuantColumn<double>& timeQuant() { return timeQuant_p; }
   ScalarColumn<double>& interval() { return interval_p; }
   ScalarQuantColumn<double>& intervalQuant() { return intervalQuant_p; }
-  ScalarColumn<String>& name() { return name_p; }
+  ScalarColumn<std::string>& name() { return name_p; }
   ScalarColumn<int>& numPoly() { return numPoly_p; }
   ScalarColumn<double>& timeOrigin() { return timeOrigin_p; }
   ScalarQuantColumn<double>& timeOriginQuant() { return timeOriginQuant_p; }
@@ -133,7 +135,7 @@ class MSPointingColumns {
   const ScalarMeasColumn<MEpoch>& timeMeas() const { return timeMeas_p; }
   const ScalarColumn<double>& interval() const { return interval_p; }
   const ScalarQuantColumn<double>& intervalQuant() const { return intervalQuant_p; }
-  const ScalarColumn<String>& name() const { return name_p; }
+  const ScalarColumn<std::string>& name() const { return name_p; }
   const ScalarColumn<int>& numPoly() const { return numPoly_p; }
   const ScalarColumn<double>& timeOrigin() const { return timeOrigin_p; }
   const ScalarQuantColumn<double>& timeOriginQuant() const { return timeOriginQuant_p; }
@@ -221,7 +223,7 @@ class MSPointingColumns {
   ScalarColumn<int> antennaId_p;
   ArrayColumn<double> direction_p;
   ScalarColumn<double> interval_p;
-  ScalarColumn<String> name_p;
+  ScalarColumn<std::string> name_p;
   ScalarColumn<int> numPoly_p;
   ArrayColumn<double> target_p;
   ScalarColumn<double> time_p;

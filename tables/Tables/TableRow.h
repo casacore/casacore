@@ -31,8 +31,10 @@
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/ArrayFwd.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -100,7 +102,7 @@ class TableColumn;
 // // Open the table as readonly and define a row object containing
 // // the given columns.
 // // Note that the function stringToVector is a very convenient
-// // way to construct a Vector<String>.
+// // way to construct a Vector<std::string>.
 // // Show the description of the fields in the row.
 // Table table("Some.table");
 // ROTableRow row (table, stringToVector("col1,col2,col3"));
@@ -117,7 +119,7 @@ class TableColumn;
 // // objects could be used as follows.
 // // This is faster than the previous method, because it avoids a name
 // // lookup for each iteration.
-// RORecordFieldPtr<String> col1(row.record(), "col1");
+// RORecordFieldPtr<std::string> col1(row.record(), "col1");
 // RORecordFieldPtr<double> col2(row.record(), "col2");
 // RORecordFieldPtr<Array<Int> > col3(row.record(), "col3");
 // for (rownr_t i=0; i<table.nrow(); i++) {
@@ -167,7 +169,7 @@ class ROTableRow {
   // <br>
   // When exclude=True, all columns except the given columns are taken.
   // In that case an unknown name does not result in an exception.
-  ROTableRow(const Table& table, const Vector<String>& columnNames, bool exclude = false);
+  ROTableRow(const Table& table, const Vector<std::string>& columnNames, bool exclude = false);
 
   // Copy constructor (copy semantics).
   ROTableRow(const ROTableRow&);
@@ -193,7 +195,7 @@ class ROTableRow {
   // Get a vector consisting of all columns names.
   // This can, for instance, be used to construct a TableRow object
   // with the same columns in another table.
-  Vector<String> columnNames() const;
+  Vector<std::string> columnNames() const;
 
   // Get the values of all columns used from the given row.
   // When the given row number equals the current one, nothing
@@ -223,7 +225,8 @@ class ROTableRow {
   // Create the record, column, and field objects for the given columns.
   // The writable flag determines if writable or readonly
   // TableColumn objects will be created.
-  void create(const Table& table, const Vector<String>& columnNames, bool exclude, bool writable);
+  void create(const Table& table, const Vector<std::string>& columnNames, bool exclude,
+              bool writable);
 
   // Put the values found in the internal TableRecord at the given row.
   // This is a helper function for class TableRow.
@@ -265,7 +268,8 @@ class ROTableRow {
   void init();
 
   // Make a RecordDesc from the table with some excluded column names.
-  void makeDescExclude(RecordDesc& description, const Vector<String>& columnNames, bool writable);
+  void makeDescExclude(RecordDesc& description, const Vector<std::string>& columnNames,
+                       bool writable);
 
   // Add a column to the record.
   // When skipOther is true, columns with a non-standard data type
@@ -328,7 +332,7 @@ class ROTableRow {
 //      E.g.
 //      <srcblock>
 //         TableRow row (someTable, stringToVector("col1,col2,col3"));
-//         RecordFieldPtr<String> col1(row.record(), "col1");
+//         RecordFieldPtr<std::string> col1(row.record(), "col1");
 //         RecordFieldPtr<double> col2(row.record(), "col2");
 //         RecordFieldPtr<Array<Int> > col3(row.record(), "col3");
 //         for (rownr_t i=0; i<n; i++) {
@@ -363,7 +367,7 @@ class ROTableRow {
 // // Open the new table (with 10 rows) and define a row object containing
 // // values from the given column.
 // // Note that the function stringToVector is a very convenient
-// // way to construct a Vector<String>.
+// // way to construct a Vector<std::string>.
 // SetupNewTable newtab(tableDesc, Table::new);
 // Table table(newtab, 10);
 // TableRow row (table, stringToVector("col1,col2,col3,col4"));
@@ -414,7 +418,7 @@ class TableRow : public ROTableRow {
   // When exclude=True, all columns except the given columns are taken.
   // In that case an unknown name does not result in an exception
   // and non-writable columns are simply skipped.
-  TableRow(const Table& table, const Vector<String>& columnNames, bool exclude = false);
+  TableRow(const Table& table, const Vector<std::string>& columnNames, bool exclude = false);
 
   // Copy constructor (copy semantics).
   TableRow(const TableRow&);

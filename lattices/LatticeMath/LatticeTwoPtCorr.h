@@ -29,6 +29,8 @@
 // # Includes
 #include <casacore/casa/aips.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -39,7 +41,6 @@ template <class T>
 class Lattice;
 class IPosition;
 class LogIO;
-class String;
 
 // <summary>
 // Compute two point auto-correlation functions from a lattice
@@ -110,8 +111,8 @@ class LatticeTwoPtCorr {
 
   // Helper functions to convert method types to and from strings
   // <group>
-  static Method fromString(const String& method);
-  static String toString(Method method);
+  static Method fromString(const std::string& method);
+  static std::string toString(Method method);
   // </group>
 
  private:

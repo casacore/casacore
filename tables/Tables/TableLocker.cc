@@ -26,6 +26,8 @@
 #include <casacore/tables/Tables/TableLocker.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableLocker::TableLocker(Table& table, FileLocker::LockType type, unsigned int nattempts)
@@ -37,7 +39,7 @@ TableLocker::TableLocker(Table& table, FileLocker::LockType type, unsigned int n
     } else {
       // Acquire the lock.
       if (!itsTable.lock(type, nattempts)) {
-        String str = "write";
+        std::string str = "write";
         if (type == FileLocker::Read) {
           str = "read";
         }

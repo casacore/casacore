@@ -25,11 +25,13 @@
 
 #include <casacore/meas/MeasUDF/DopplerUDF.h>
 
+#include <string>
+
 namespace casacore {
 
 DopplerUDF::DopplerUDF() {}
 
-UDFBase* DopplerUDF::makeDOPPLER(const String&) { return new DopplerUDF(); }
+UDFBase* DopplerUDF::makeDOPPLER(const std::string&) { return new DopplerUDF(); }
 
 void DopplerUDF::setup(const Table&, const TaQLStyle&) {
   if (operands().size() < 1) {

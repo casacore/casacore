@@ -29,6 +29,8 @@
 #include <casacore/casa/Containers/RecordInterface.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableMeasType::TableMeasType() : itsNtypes(0), itsStypes(nullptr), itsTyps(nullptr) {}
@@ -60,9 +62,9 @@ TableMeasType& TableMeasType::operator=(const TableMeasType& that) {
   return *this;
 }
 
-const String& TableMeasType::type() const { return itsMeasHolder.asMeasure().tellMe(); }
+const std::string& TableMeasType::type() const { return itsMeasHolder.asMeasure().tellMe(); }
 
-unsigned int TableMeasType::refCode(const String& refString) const {
+unsigned int TableMeasType::refCode(const std::string& refString) const {
   int i;
   for (i = 0; i < itsNtypes; i++) {
     if (itsStypes[i] == refString) {
@@ -76,7 +78,7 @@ unsigned int TableMeasType::refCode(const String& refString) const {
   return itsTyps[i];
 }
 
-const String& TableMeasType::refType(unsigned int refCode) const {
+const std::string& TableMeasType::refType(unsigned int refCode) const {
   int i;
   for (i = 0; i < itsNtypes; i++) {
     if (itsTyps[i] == refCode) {
@@ -85,13 +87,13 @@ const String& TableMeasType::refType(unsigned int refCode) const {
   }
   if (i >= itsNtypes) {
     throw(AipsError("TableMeasDescBase::refType - refCode " + std::to_string(refCode) +
-                    " unknown for measure" + std::string(type())));
+                    " unknown for measure" + type()));
   }
   return itsStypes[i];
 }
 
 void TableMeasType::toRecord(RecordInterface& rec) {
-  String error;
+  std::string error;
   itsMeasHolder.toType(error, rec);
 }
 

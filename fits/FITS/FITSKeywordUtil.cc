@@ -46,11 +46,12 @@
 #include <ctype.h>
 #include <casacore/casa/stdlib.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Do a reverse lookup since the FITS classes need it.
-static bool findReservedName(FITS::ReservedName &name, const String &basename) {
+static bool findReservedName(FITS::ReservedName &name, const std::string &basename) {
   const unsigned int n = FITS::ResWord.no();
 
   for (unsigned int i = 0; i < n; i++) {
@@ -62,7 +63,7 @@ static bool findReservedName(FITS::ReservedName &name, const String &basename) {
   return false;
 }
 
-static void splitKW1D(String &name, int &num, String &fullName) {
+static void splitKW1D(std::string &name, int &num, std::string &fullName) {
   name = "";
 
   int where = fullName.length();  // Where to split the number and base name
@@ -73,7 +74,7 @@ static void splitKW1D(String &name, int &num, String &fullName) {
   // where now points to the start of the numerical part - its
   // also the length of the number of characters before that
   name = fullName.substr(0, where);
-  String snum = fullName.substr(where, (fullName.length() - where));
+  std::string snum = fullName.substr(where, (fullName.length() - where));
   num = atol(snum.c_str());
 }
 
@@ -82,13 +83,13 @@ static void splitKW1D(String &name, int &num, String &fullName) {
 // underscore is directly preceded by a (row) number, like in PC1_2.
 // Names like NO_BAND or NO_IF, that match the matrix keyword regular expression
 // but have no row number, are scalar keywords.
-static bool hasMatrixIndices(const String &fullName) {
+static bool hasMatrixIndices(const std::string &fullName) {
   const size_t underscore = fullName.find('_');
-  return underscore == String::npos ||
+  return underscore == std::string::npos ||
          (underscore > 0 && isdigit(static_cast<unsigned char>(fullName[underscore - 1])));
 }
 
-static bool splitKW2D(String &name, int &nrow, int &ncol, String &fullName) {
+static bool splitKW2D(std::string &name, int &nrow, int &ncol, std::string &fullName) {
   name = "";
 
   const size_t where2 = fullName.find('_');
@@ -108,9 +109,9 @@ static bool splitKW2D(String &name, int &nrow, int &ncol, String &fullName) {
       return false;
     }
     name = fullName.substr(0, where);
-    String snum1 = fullName.substr(where, where2 - where);
+    std::string snum1 = fullName.substr(where, where2 - where);
     // don't use the last digit if there are three
-    String snum2 = fullName.substr(where2 + 1, 2);
+    std::string snum2 = fullName.substr(where2 + 1, 2);
     nrow = atol(snum1.c_str());
     ncol = atol(snum2.c_str());
   } else {  // old matrix syntax
@@ -129,8 +130,8 @@ static bool splitKW2D(String &name, int &nrow, int &ncol, String &fullName) {
       // 2D arrays must be xxxyyy and so there must be 6 digits
       return false;
     }
-    String snum1 = fullName.substr(where, 3);
-    String snum2 = fullName.substr(where + 3, 3);
+    std::string snum1 = fullName.substr(where, 3);
+    std::string snum2 = fullName.substr(where + 3, 3);
     nrow = atol(snum1.c_str());
     ncol = atol(snum2.c_str());
   }
@@ -162,7 +163,7 @@ bool FITSKeywordUtil::addKeywords(FitsKeywordList &out, const RecordInterface &i
   while (i < n) {
     DataType type = in.type(i);
     if (isScalar(type)) {
-      String name = upcase(in.name(i));
+      std::string name = upcase(in.name(i));
       if (name.length() > 8) {
         // silently truncate COMMENT* and HISTORY* - the addCommand and addHistory
         // functions keep them unique in the RecordInterface by adding a random trailing
@@ -175,7 +176,7 @@ bool FITSKeywordUtil::addKeywords(FitsKeywordList &out, const RecordInterface &i
         name = name.substr(0, 8);
       }
       // comments are automatically truncated by the FITS classes
-      String comment = in.comment(i);
+      std::string comment = in.comment(i);
       switch (type) {
         case TpBool: {
           bool val;
@@ -208,7 +209,7 @@ bool FITSKeywordUtil::addKeywords(FitsKeywordList &out, const RecordInterface &i
           out.mk(name.c_str(), val, comment.c_str());
         } break;
         case TpString: {
-          String val;
+          std::string val;
           in.get(i, val);
           if (std::regex_search(name, commentName)) {
             if (val == "") {
@@ -302,7 +303,7 @@ bool FITSKeywordUtil::addKeywords(FitsKeywordList &out, const RecordInterface &i
                << " - the first 999 elements will be used." << LogIO::POST;
             ok = false;
           }
-          String slen = std::to_string(length);
+          std::string slen = std::to_string(length);
           if (in.name(j).length() + slen.length() > 8) {
             os << LogIO::SEVERE << "Name is too long for array field " << in.name(j)
                << " - name will be truncated to first "
@@ -317,8 +318,8 @@ bool FITSKeywordUtil::addKeywords(FitsKeywordList &out, const RecordInterface &i
       for (int k = 0; k < length; k++) {
         for (unsigned int j = start; j < end; j++) {
           DataType type = in.type(j);
-          String name = upcase(in.name(j));
-          String num;
+          std::string name = upcase(in.name(j));
+          std::string num;
           if (ndim == 2) {
             if (name.length() > 2) name = name.substr(0, 2);
             // Form i_j name
@@ -408,11 +409,11 @@ bool FITSKeywordUtil::addKeywords(FitsKeywordList &out, const RecordInterface &i
               val.putStorage(storage, deleteIt);
             } break;
             case TpArrayString: {
-              Array<String> val;
+              Array<std::string> val;
               in.get(j, val);
               bool deleteIt;
-              String *storage = val.getStorage(deleteIt);
-              String thisVal = storage[k];
+              std::string *storage = val.getStorage(deleteIt);
+              std::string thisVal = storage[k];
               if (thisVal.length() > 68) {
                 os << LogIO::SEVERE << "Value of keyword " << name.c_str()
                    << " will be truncated at 68 characters." << LogIO::POST;
@@ -452,7 +453,7 @@ bool FITSKeywordUtil::addKeywords(FitsKeywordList &out, const RecordInterface &i
 }
 
 bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in,
-                                  const Vector<String> &ignore, bool ignoreHistory) {
+                                  const Vector<std::string> &ignore, bool ignoreHistory) {
   bool ok = true;
 
   LogIO os(LogOrigin("FITSKeywordUtil", "getKeywords", WHERE));
@@ -468,7 +469,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
   const std::regex crota("crota");
   const Regex trailing(" *$");
   const std::regex cd("^cd[0-9]+[_][0-9]+");
-  const String empty;
+  const std::string empty;
 
   // The complication in this function springs from the fact that we want to
   // combine all the indexed and matrix (i.e. PCiiijjj or PCii_jja) keywords
@@ -489,19 +490,19 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
   // CD is another special case.  It is left as scalar keywords to be interpreted
   // by the CoordinateSystem methods according to rules coded there.
 
-  std::map<String, int> min1D, max1D, min2Drow, min2Dcol, max2Drow, max2Dcol;
+  std::map<std::string, int> min1D, max1D, min2Drow, min2Dcol, max2Drow, max2Dcol;
 
   // this may be a bug in fits that it isn't in.curr()
   const FitsKeyword *key = in.next();
   //
   bool foundCROTA = false;
-  String baseCROTA;
+  std::string baseCROTA;
 
   int naxis = -1;
   int maxis = -1;
 
   while (key) {
-    String name = downcase(key->name());
+    std::string name = downcase(key->name());
     if (name == "naxis" && !key->isindexed()) {
       if (key->type() == FITS::LONG) {
         naxis = key->asInt();
@@ -523,7 +524,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
          std::regex_search(name, kw2Dmodern)) &&
         !std::regex_search(name, cd) && hasMatrixIndices(name)) {
       int nrow, ncol;
-      String base;
+      std::string base;
       if (!splitKW2D(base, nrow, ncol, name)) {
         os << LogIO::SEVERE << "Illegal matrix keyword " << name << LogIO::EXCEPTION;
       }
@@ -543,7 +544,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
       }
     } else if ((key->isindexed() || std::regex_search(name, kw1D)) &&
                !std::regex_search(name, cd)) {
-      String base;
+      std::string base;
       int num;
       if (key->isindexed()) {
         base = name;
@@ -580,7 +581,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
   in.first();
   key = in.next();  // I think it's a bug in FITS that this isn't in.curr()
   while (key) {
-    String fullName = downcase(key->name());
+    std::string fullName = downcase(key->name());
 
     // Naxis and Maxis are special - it is both a scalar keywords and an
     // indexed keyword. If we have both ignore the scalar version.
@@ -594,7 +595,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
          std::regex_search(fullName, kw2Dmodern)) &&
         !std::regex_search(fullName, cd) && hasMatrixIndices(fullName)) {
       int thisRow, thisCol;
-      String base;
+      std::string base;
       splitKW2D(base, thisRow, thisCol, fullName);
       thisRow -= min2Drow[base];
       thisCol -= min2Dcol[base];
@@ -626,7 +627,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
                << ". Continuing." << LogIO::POST;
             break;
           }
-          Matrix<String> mat;
+          Matrix<std::string> mat;
           if (!out.isDefined(base)) {
             mat.resize(nrow, ncol);
             mat = "";
@@ -637,7 +638,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
           // with trailing blank spaces, but they do.  Trailing blanks
           // are not significant in FITS keywords.
           // at any rate, we need to remove them.
-          String tmp = key->asString();
+          std::string tmp = key->asString();
           RegexReplaceAll(tmp, trailing, empty);
           mat(thisRow, thisCol) = tmp;
           out.define(base, mat);
@@ -734,7 +735,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
       }
     } else if (key->isindexed() ||
                (std::regex_search(fullName, kw1D) && !std::regex_search(fullName, cd))) {
-      String base;
+      std::string base;
       int num;
       if (key->isindexed()) {
         base = fullName;
@@ -780,19 +781,19 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
                << ". Continuing." << LogIO::POST;
             break;
           }
-          String tmp = key->asString();
+          std::string tmp = key->asString();
           // I think its a bug that that the FITS classes leave keywords
           // with trailing blank spaces, but they do.  Trailing blanks
           // are not significant in FITS keywords.
           // at any rate, we need to remove them
           RegexReplaceAll(tmp, trailing, empty);
           if (!out.isDefined(base)) {
-            Vector<String> vec(max1D[base] - min1D[base] + 1);
+            Vector<std::string> vec(max1D[base] - min1D[base] + 1);
             vec = "";
             vec(offset) = tmp;
             out.define(base, vec);
           } else {
-            Vector<String> vec;
+            Vector<std::string> vec;
             out.get(base, vec);
             nelm = vec.size();
             if (offset < nelm) {
@@ -951,7 +952,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
           out.define(fullName, key->asBool());
           break;
         case FITS::STRING: {
-          String tmp = key->asString();
+          std::string tmp = key->asString();
           // I think its a bug that that the FITS classes leave keywords
           // with trailing blank spaces, but they do.  Trailing blanks
           // are not significant in FITS keywords.
@@ -997,7 +998,7 @@ bool FITSKeywordUtil::getKeywords(RecordInterface &out, ConstFitsKeywordList &in
   return ok;
 }
 
-void FITSKeywordUtil::removeKeywords(RecordInterface &out, const Vector<String> &ignore) {
+void FITSKeywordUtil::removeKeywords(RecordInterface &out, const Vector<std::string> &ignore) {
   LogIO os(LogOrigin("FITSKeywordUtil", "removeKeywords", WHERE));
 
   const int nregex = ignore.nelements();
@@ -1010,7 +1011,7 @@ void FITSKeywordUtil::removeKeywords(RecordInterface &out, const Vector<String> 
   const int nfields = out.nfields();
   // Go backwards because removing a field causes the previous fields to
   // be renumbered.
-  String nametmp;
+  std::string nametmp;
   for (i = nfields - 1; i >= 0; i--) {
     nametmp = out.name(i);
     for (int j = 0; j < nregex; j++) {
@@ -1022,7 +1023,7 @@ void FITSKeywordUtil::removeKeywords(RecordInterface &out, const Vector<String> 
   }
 }
 
-bool FITSKeywordUtil::fromTDIM(IPosition &shape, const String &tdim) {
+bool FITSKeywordUtil::fromTDIM(IPosition &shape, const std::string &tdim) {
   bool ok = true;
   // verify that it has the right form
   // whitespace ( anything ) whitespace
@@ -1032,7 +1033,7 @@ bool FITSKeywordUtil::fromTDIM(IPosition &shape, const String &tdim) {
     fields = GetStringAfter(fields, "(");
     fields = GetStringUpToExcluding(fields, ")");
     int nelem = std::count(fields.begin(), fields.end(), ',') + 1;
-    String *carrst = new String[nelem];
+    std::string *carrst = new std::string[nelem];
     if (split(fields, carrst, nelem, ',') != nelem) {
       ok = false;
     } else {
@@ -1048,7 +1049,7 @@ bool FITSKeywordUtil::fromTDIM(IPosition &shape, const String &tdim) {
   return ok;
 }
 
-bool FITSKeywordUtil::toTDIM(String &tdim, const IPosition &shape) {
+bool FITSKeywordUtil::toTDIM(std::string &tdim, const IPosition &shape) {
   bool ok = true;
 
   ostringstream ostr;
@@ -1065,7 +1066,7 @@ bool FITSKeywordUtil::toTDIM(String &tdim, const IPosition &shape) {
   return ok;
 }
 
-static void addText(RecordInterface &header, const String &comment, const char *leader) {
+static void addText(RecordInterface &header, const std::string &comment, const char *leader) {
   static MLCG random;
   static bool init = false;
   if (!init) {
@@ -1074,10 +1075,10 @@ static void addText(RecordInterface &header, const String &comment, const char *
     random.seed1(long(now.modifiedJulianDay() * 86400.0));
   }
 
-  Vector<String> lines = stringToVector(comment, '\n');
+  Vector<std::string> lines = stringToVector(comment, '\n');
   // Use a random number to prevent a CUBIC behaviour:
   //   (N cards * N passes through the following loop * N for isDefined)
-  String keyname;
+  std::string keyname;
   for (unsigned int i = 0; i < lines.nelements(); i++) {
     int offset = static_cast<int>(random.asuInt());
     do {
@@ -1090,11 +1091,11 @@ static void addText(RecordInterface &header, const String &comment, const char *
   }
 }
 
-void FITSKeywordUtil::addComment(RecordInterface &header, const String &comment) {
+void FITSKeywordUtil::addComment(RecordInterface &header, const std::string &comment) {
   addText(header, comment, "comment");
 }
 
-void FITSKeywordUtil::addHistory(RecordInterface &header, const String &comment) {
+void FITSKeywordUtil::addHistory(RecordInterface &header, const std::string &comment) {
   addText(header, comment, "history");
 }
 

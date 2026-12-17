@@ -28,6 +28,8 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/BaseSinkSource.h>
+
+#include <string>
 // # The following should be a forward declaration. But our Complex & DComplex
 // # classes are a typedef hence this does not work. Replace the following with
 // # forward declarations when Complex and DComplex are no longer typedefs.
@@ -36,7 +38,6 @@
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class TypeIO;
-class String;
 
 // <summary>Class for write-only access to data in a given format.</summary>
 
@@ -124,7 +125,7 @@ class ByteSink : virtual public BaseSinkSource {
   ByteSink& operator<<(double value);
   ByteSink& operator<<(const Complex& value);
   ByteSink& operator<<(const DComplex& value);
-  ByteSink& operator<<(const String& value);
+  ByteSink& operator<<(const std::string& value);
   ByteSink& operator<<(const char* value);
   // </group>
 
@@ -144,7 +145,7 @@ class ByteSink : virtual public BaseSinkSource {
   void write(size_t nvalues, const double* value);
   void write(size_t nvalues, const Complex* value);
   void write(size_t nvalues, const DComplex* value);
-  void write(size_t nvalues, const String* value);
+  void write(size_t nvalues, const std::string* value);
   // </group>
 };
 

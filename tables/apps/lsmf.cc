@@ -31,11 +31,12 @@
 #include <vector>
 #include <stdexcept>
 #include <iostream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
 
-void show(const std::shared_ptr<MultiFileBase>& mfile, bool showbl, const String& mftype) {
+void show(const std::shared_ptr<MultiFileBase>& mfile, bool showbl, const std::string& mftype) {
   cout << endl;
   cout << mftype << " = " << mfile->fileName() << endl;
   cout << "  blocksize = " << mfile->blockSize() << "    nfile = " << mfile->nfile()
@@ -55,10 +56,10 @@ void show(const std::shared_ptr<MultiFileBase>& mfile, bool showbl, const String
 
 int main(int argc, char* argv[]) {
   try {
-    vector<String> fname;
+    vector<std::string> fname;
     bool showbl = false;
     for (int argnr = 1; argnr < argc; ++argnr) {
-      if (String(argv[argnr]) == "-b") {
+      if (std::string(argv[argnr]) == "-b") {
         showbl = true;
       } else {
         fname.push_back(argv[argnr]);
@@ -70,7 +71,7 @@ int main(int argc, char* argv[]) {
       return 0;
     }
     // Open each multifile and show internal files and sizes.
-    for (vector<String>::const_iterator iter = fname.begin(); iter != fname.end(); ++iter) {
+    for (vector<std::string>::const_iterator iter = fname.begin(); iter != fname.end(); ++iter) {
       if (iter->empty()) {
         cerr << "lsmf: Empty file name given" << endl;
       } else {

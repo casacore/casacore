@@ -34,7 +34,8 @@
 #include <casacore/casa/BasicSL/Constants.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -50,7 +51,7 @@ class MathFuncError : public AipsError {
  public:
   MathFuncError() : AipsError("MathFuncError") {}
   MathFuncError(const char *m) : AipsError(m) {}
-  MathFuncError(const String &m) : AipsError(m) {}
+  MathFuncError(const std::string &m) : AipsError(m) {}
 
   virtual ~MathFuncError() noexcept {}
 };
@@ -119,7 +120,7 @@ enum FUNCTYPE { UNARY, GAUSSIAN, KB, MOD_KB, SINC, SPHEROIDAL, EXP_SINC };
 // </synopsis>
 
 struct FuncId {
-  String name;
+  std::string name;
   Vector<double> args;
 };
 
@@ -154,7 +155,7 @@ class MathFunc {
   MathFunc(FUNCTYPE);
   // accept up to 4 arguments, the first being the support radius
   MathFunc(FUNCTYPE, T cutoff, T arg1 = 1.0e+30, T arg2 = 1.0e+30, T arg3 = 1.0e+30);
-  MathFunc(String &, Vector<double> &);
+  MathFunc(std::string &, Vector<double> &);
   MathFunc(const MathFunc<T> &);  // Copy constructor
   MathFunc(MathFunc<T> *);
 

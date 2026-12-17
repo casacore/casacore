@@ -31,6 +31,7 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -139,11 +140,11 @@ class SSMIndex {
   // An exception is thrown if not found.
   // It also sets the first and last row number fitting in that bucket.
   void find(rownr_t aRowNumber, unsigned int& aBucketNr, rownr_t& aStartRow, rownr_t& anEndRow,
-            const String& colName) const;
+            const std::string& colName) const;
 
  private:
   // Get the index of the bucket containing the given row.
-  unsigned int getIndex(rownr_t aRowNr, const String& colName) const;
+  unsigned int getIndex(rownr_t aRowNr, const std::string& colName) const;
 
   // # Pointer to specific Storage Manager.
   SSMBase* itsSSMPtr;

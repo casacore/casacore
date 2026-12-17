@@ -30,6 +30,8 @@
 #include <casacore/tables/TaQL/MArrayMath.h>
 #include <casacore/casa/Quanta/MVTime.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Implement the arithmetic operators for each data type.
@@ -86,7 +88,7 @@ MArray<DComplex> TableExprNodeArrayPlusDComplex::getArrayDComplex(const TableExp
 TableExprNodeArrayPlusString::TableExprNodeArrayPlusString(const TableExprNodeRep& node)
     : TableExprNodeArrayPlus(NTString, node) {}
 TableExprNodeArrayPlusString::~TableExprNodeArrayPlusString() {}
-MArray<String> TableExprNodeArrayPlusString::getArrayString(const TableExprId& id) {
+MArray<std::string> TableExprNodeArrayPlusString::getArrayString(const TableExprId& id) {
   switch (argtype_p) {
     case ArrSca:
       return lnode_p->getArrayString(id) + rnode_p->getString(id);

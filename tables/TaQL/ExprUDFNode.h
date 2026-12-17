@@ -31,6 +31,8 @@
 #include <casacore/tables/TaQL/ExprNodeRep.h>
 #include <casacore/tables/TaQL/UDFBase.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -104,7 +106,7 @@ class TableExprUDFNode : public TableExprNodeMulti {
   int64_t getInt(const TableExprId& id) override;
   double getDouble(const TableExprId& id) override;
   DComplex getDComplex(const TableExprId& id) override;
-  String getString(const TableExprId& id) override;
+  std::string getString(const TableExprId& id) override;
   TaqlRegex getRegex(const TableExprId& id) override;
   MVTime getDate(const TableExprId& id) override;
   // </group>

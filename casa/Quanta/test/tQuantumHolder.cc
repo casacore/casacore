@@ -36,19 +36,21 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     cout << "Test QuantumHolder  " << endl;
     cout << "----------------------------------------------------" << endl;
 
-    String error;
+    std::string error;
     QuantumHolder q00, q01;
     Quantity x00(12.5, "km/s");
     Quantum<float> x01(30.3, "Jy/a");
     Quantum<int> x02(2, "pc3/d");
-    String s00("12:30:00");
-    String s01("-97.8 Mpc/a");
-    String s02("12.5JY");
+    std::string s00("12:30:00");
+    std::string s01("-97.8 Mpc/a");
+    std::string s02("12.5JY");
     Record y00;
 
     cout << "Input quantity:              " << (QBase &)x00 << endl;

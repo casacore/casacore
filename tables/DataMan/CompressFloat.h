@@ -32,6 +32,8 @@
 #include <casacore/tables/Tables/ScalarColumn.h>
 #include <casacore/casa/Arrays/Array.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -140,8 +142,8 @@ class CompressFloat : public BaseMappedArrayEngine<float, short> {
   // StoredColumnName is the name of the column where the scaled
   // data will be put and must have data type Short.
   // The virtual column using this engine must have data type Float.
-  CompressFloat(const String& virtualColumnName, const String& storedColumnName, float scale,
-                float offset = 0);
+  CompressFloat(const std::string& virtualColumnName, const std::string& storedColumnName,
+                float scale, float offset = 0);
 
   // Construct an engine to scale the arrays in a column.
   // The scale and offset values are taken from a column with
@@ -153,8 +155,8 @@ class CompressFloat : public BaseMappedArrayEngine<float, short> {
   // StoredColumnName is the name of the column where the scaled
   // data will be put and must have data type Short.
   // The virtual column using this engine must have data type Float.
-  CompressFloat(const String& virtualColumnName, const String& storedColumnName,
-                const String& scaleColumnName, const String& offsetColumnName,
+  CompressFloat(const std::string& virtualColumnName, const std::string& storedColumnName,
+                const std::string& scaleColumnName, const std::string& offsetColumnName,
                 bool autoScale = true);
 
   // Construct from a record specification as created by getmanagerSpec().
@@ -167,17 +169,17 @@ class CompressFloat : public BaseMappedArrayEngine<float, short> {
   CompressFloat& operator=(const CompressFloat&) = delete;
 
   // Return the type name of the engine (i.e. its class name).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Get the name given to the engine (is the virtual column name).
-  virtual String dataManagerName() const;
+  virtual std::string dataManagerName() const;
 
   // Record a record containing data manager specifications.
   virtual Record dataManagerSpec() const;
 
   // Return the name of the class.
   // This includes the names of the template arguments.
-  static String className();
+  static std::string className();
 
   // Register the class name and the static makeObject "constructor".
   // This will make the engine known to the table system.
@@ -281,8 +283,8 @@ class CompressFloat : public BaseMappedArrayEngine<float, short> {
   void scaleColumnOnPut(const Array<float>& array, Array<short>& target);
 
   // # Now define the data members.
-  String scaleName_p;                   // # name of scale column
-  String offsetName_p;                  // # name of offset column
+  std::string scaleName_p;              // # name of scale column
+  std::string offsetName_p;             // # name of offset column
   float scale_p;                        // # fixed scale factor
   float offset_p;                       // # fixed offset value
   bool fixed_p;                         // # scale/offset is fixed
@@ -322,7 +324,7 @@ class CompressFloat : public BaseMappedArrayEngine<float, short> {
   // If the engine is commonly used, its registration can be added
   // to the registerAllCtor function in DataManager.cc.
   // That function gets automatically invoked by the table system.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 };
 
 inline float CompressFloat::getScale(rownr_t rownr) {

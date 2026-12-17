@@ -34,6 +34,7 @@
 #include <mutex>
 #include <ostream>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -96,42 +97,42 @@ class TableTrace {
 
   // If needed, write a trace message for table open or create.
   // It adds the table to the map and returns the table-id.
-  static int traceTable(const String& tableName, char oper);
+  static int traceTable(const std::string& tableName, char oper);
 
   // If needed, trace closing a table.
   // It removes the table from the map.
-  static void traceClose(const String& tableName);
+  static void traceClose(const std::string& tableName);
 
   // If needed, trace an operation on a table.
-  static void traceFile(int tabid, const String& oper);
+  static void traceFile(int tabid, const std::string& oper);
 
   // If needed, write a trace message for reftable open, create, or close.
-  static void traceRefTable(const String& parentName, char oper);
+  static void traceRefTable(const std::string& parentName, char oper);
 
   // If needed, write a trace message
   // Write a trace message for a scalar column.
-  static void trace(int tabid, const String& columnName, char oper);
+  static void trace(int tabid, const std::string& columnName, char oper);
   // Write a trace message for a scalar row.
-  static void trace(int tabid, const String& columnName, char oper, int64_t row);
+  static void trace(int tabid, const std::string& columnName, char oper, int64_t row);
   // Write a trace message for ranges of scalar rows.
-  static void trace(int tabid, const String& columnName, char oper, const RefRows& rownrs);
+  static void trace(int tabid, const std::string& columnName, char oper, const RefRows& rownrs);
   // Write a trace message for an array column.
-  static void trace(int tabid, const String& columnName, char oper, const IPosition& shape);
+  static void trace(int tabid, const std::string& columnName, char oper, const IPosition& shape);
   // Write a trace message for an array row.
-  static void trace(int tabid, const String& columnName, char oper, int64_t row,
+  static void trace(int tabid, const std::string& columnName, char oper, int64_t row,
                     const IPosition& shape);
   // Write a trace message for ranges of array rows.
-  static void trace(int tabid, const String& columnName, char oper, const RefRows& rownrs,
+  static void trace(int tabid, const std::string& columnName, char oper, const RefRows& rownrs,
                     const IPosition& shape);
   // Write a trace message for an array column slice.
-  static void trace(int tabid, const String& columnName, char oper, const IPosition& shape,
+  static void trace(int tabid, const std::string& columnName, char oper, const IPosition& shape,
                     const IPosition& blc, const IPosition& trc, const IPosition& inc);
   // Write a trace message for an array row slice.
-  static void trace(int tabid, const String& columnName, char oper, int64_t row,
+  static void trace(int tabid, const std::string& columnName, char oper, int64_t row,
                     const IPosition& shape, const IPosition& blc, const IPosition& trc,
                     const IPosition& inc);
   // Write a trace message for ranges of array rows slice.
-  static void trace(int tabid, const String& columnName, char oper, const RefRows& rownrs,
+  static void trace(int tabid, const std::string& columnName, char oper, const RefRows& rownrs,
                     const IPosition& shape, const IPosition& blc, const IPosition& trc,
                     const IPosition& inc);
 
@@ -142,10 +143,10 @@ class TableTrace {
   static void initColumn();
 
   // Find the table name in the vector. -1 is returned if not found.
-  static int findTable(const String& name);
+  static int findTable(const std::string& name);
 
   // Write the first part of the trace message.
-  static void writeTraceFirst(int tabid, const String& name, char oper);
+  static void writeTraceFirst(int tabid, const std::string& name, char oper);
 
   // Write the RefRows as vector of rows or slices.
   static void writeRefRows(const RefRows& rownrs);
@@ -162,7 +163,7 @@ class TableTrace {
   static int theirOper;     // # 1=rtrace 2=wtrace
   static int theirColType;  // # 1=scalar 2=array 4=record
   static std::vector<Regex> theirColumns;
-  static std::vector<String> theirTables;
+  static std::vector<std::string> theirTables;
 };
 
 }  // namespace casacore

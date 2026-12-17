@@ -28,7 +28,8 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -67,8 +68,8 @@ class TableExprNode;
 // <group name=MSStateGramFunctions>
 
 // Declare the bison parser (is implemented by bison command).
-int msStateGramParseCommand(const MeasurementSet* ms, const String& command);
-int msStateGramParseCommand(const MeasurementSet* ms, const String& command, Vector<int>&);
+int msStateGramParseCommand(const MeasurementSet* ms, const std::string& command);
+int msStateGramParseCommand(const MeasurementSet* ms, const std::string& command, Vector<int>&);
 
 // The yyerror function for the parser.
 // It throws an exception with the current token.

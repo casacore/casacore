@@ -27,6 +27,7 @@
 #define SCIMATH_CLASSICALQUANTILECOMPUTER_TCC
 
 #include <casacore/scimath/StatsFramework/ClassicalQuantileComputer.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/aipsxtype.h>
 #include <casacore/casa/BasicSL/Constants.h>

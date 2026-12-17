@@ -30,6 +30,8 @@
 #include <casacore/scimath/Functionals/SimButterworthBandpass.h>
 #include <casacore/scimath/Functionals/FunctionMarshallable.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -83,8 +85,8 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 template <class T>
 class MarshButterworthBandpass : public SimButterworthBandpass<T>, public FunctionMarshallable {
  public:
-  static const String FUNCTYPE;
-  static const String FUNCFIELDS[];
+  static const std::string FUNCTYPE;
+  static const std::string FUNCFIELDS[];
 
   // definitions of the fields stored in a serialized Record.  The
   // actual string names are stored in FUNCFIELDS

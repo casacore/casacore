@@ -33,14 +33,15 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/ValTypeId.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class S, class T>
-MappedArrayEngine<S, T>::MappedArrayEngine(const String& virtualColumnName,
-                                           const String& storedColumnName)
+MappedArrayEngine<S, T>::MappedArrayEngine(const std::string& virtualColumnName,
+                                           const std::string& storedColumnName)
     : BaseMappedArrayEngine<S, T>(virtualColumnName, storedColumnName) {}
 
 template <class S, class T>
@@ -66,19 +67,19 @@ DataManager* MappedArrayEngine<S, T>::clone() const {
 
 // # Return the type name of the engine (i.e. its class name).
 template <class S, class T>
-String MappedArrayEngine<S, T>::dataManagerType() const {
+std::string MappedArrayEngine<S, T>::dataManagerType() const {
   return className();
 }
 // # Return the class name.
 // # Get the data type names using class ValType.
 template <class S, class T>
-String MappedArrayEngine<S, T>::className() {
+std::string MappedArrayEngine<S, T>::className() {
   return "MappedArrayEngine<" + valDataTypeId(static_cast<S*>(0)) + "," +
          valDataTypeId(static_cast<T*>(0)) + ">";
 }
 
 template <class S, class T>
-String MappedArrayEngine<S, T>::dataManagerName() const {
+std::string MappedArrayEngine<S, T>::dataManagerName() const {
   return virtualName();
 }
 
@@ -91,7 +92,7 @@ Record MappedArrayEngine<S, T>::dataManagerSpec() const {
 }
 
 template <class S, class T>
-DataManager* MappedArrayEngine<S, T>::makeObject(const String&, const Record& spec) {
+DataManager* MappedArrayEngine<S, T>::makeObject(const std::string&, const Record& spec) {
   DataManager* dmPtr = new MappedArrayEngine<S, T>(spec);
   return dmPtr;
 }

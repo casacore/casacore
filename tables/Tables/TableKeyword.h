@@ -29,7 +29,8 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/TableAttr.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -120,14 +121,14 @@ class TableKeyword {
   // When the tableDescName is empty the keyword is variable structured.
   // Otherwise it is fixed structured, meaning that only tables with a
   // description of that name can be assigned to this keyword.
-  TableKeyword(const String& tableDescName);
+  TableKeyword(const std::string& tableDescName);
 
   // Construct a TableKeyword from a Table.
   // <br>
   // When the tableDescName is empty the keyword is variable structured.
   // Otherwise it is fixed structured, meaning that only tables with a
   // description of that name can be assigned to this keyword.
-  TableKeyword(const Table& table, const String& tableDescName);
+  TableKeyword(const Table& table, const std::string& tableDescName);
 
   // Copy constructor (full copy semantics).
   TableKeyword(const TableKeyword& that);
@@ -143,7 +144,7 @@ class TableKeyword {
 
   // Set the name of the table and the writable switch.
   // This is used when reading back a keyword.
-  void set(const String& name, const TableAttr& parentAttr);
+  void set(const std::string& name, const TableAttr& parentAttr);
 
   // Set the keyword to read/write access.
   // If the table is already open, it will be reopened with read/write
@@ -156,12 +157,12 @@ class TableKeyword {
   bool isMultiUsed(bool checkSubTables) const;
 
   // Get the name of the table.
-  const String& tableName() const;
+  const std::string& tableName() const;
 
   // Get the name of the table relative to parent table.
   // <group>
-  String tableName(const String& parentName) const;
-  String tableName(const TableAttr& parentAttr) const { return tableName(parentAttr.name()); }
+  std::string tableName(const std::string& parentName) const;
+  std::string tableName(const TableAttr& parentAttr) const { return tableName(parentAttr.name()); }
   // </group>
 
   // Get the table.
@@ -183,7 +184,7 @@ class TableKeyword {
   void flush(bool fsync) const;
 
   // Rename the table if its path contains the old parent table name.
-  void renameTable(const String& newParentName, const String& oldParentName);
+  void renameTable(const std::string& newParentName, const std::string& oldParentName);
 
   // Test if the table in other conforms this table keyword.
   // It conforms when this description name is blank or matches the
@@ -200,10 +201,10 @@ class TableKeyword {
  private:
   Table* table_p;
   TableAttr attr_p;
-  String tableDescName_p;
+  std::string tableDescName_p;
 };
 
-inline const String& TableKeyword::tableName() const { return attr_p.name(); }
+inline const std::string& TableKeyword::tableName() const { return attr_p.name(); }
 
 inline bool TableKeyword::isFixed() const { return (!tableDescName_p.empty()); }
 

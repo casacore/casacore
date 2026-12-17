@@ -27,9 +27,11 @@
 #include <casacore/casa/Logging/LogFilter.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-String LogSinkInterface::localId() { return String("LogSinkInterface"); }
+std::string LogSinkInterface::localId() { return "LogSinkInterface"; }
 
 LogSinkInterface::LogSinkInterface() : filter_p(new LogFilter()) {
   // Nothing
@@ -63,19 +65,19 @@ double LogSinkInterface::getTime(unsigned int) const {
   throw AipsError("LogSinkInterface::getTime - no such message");
   return 0;
 }
-String LogSinkInterface::getPriority(unsigned int) const {
+std::string LogSinkInterface::getPriority(unsigned int) const {
   throw AipsError("LogSinkInterface::getPriority - no such message");
   return "";
 }
-String LogSinkInterface::getMessage(unsigned int) const {
+std::string LogSinkInterface::getMessage(unsigned int) const {
   throw AipsError("LogSinkInterface::getMessage - no such message");
   return "";
 }
-String LogSinkInterface::getLocation(unsigned int) const {
+std::string LogSinkInterface::getLocation(unsigned int) const {
   throw AipsError("LogSinkInterface::getLocation - no such message");
   return "";
 }
-String LogSinkInterface::getObjectID(unsigned int) const {
+std::string LogSinkInterface::getObjectID(unsigned int) const {
   throw AipsError("LogSinkInterface::getObjectID - no such message");
   return "";
 }
@@ -97,8 +99,8 @@ void LogSinkInterface::cerrToo(bool) {
   // Defult implementation is to do nothing.
 }
 
-void LogSinkInterface::writeLocally(double, const String &, const String &, const String &,
-                                    const String &) {}
+void LogSinkInterface::writeLocally(double, const std::string &, const std::string &,
+                                    const std::string &, const std::string &) {}
 
 void LogSinkInterface::clearLocally() {}
 

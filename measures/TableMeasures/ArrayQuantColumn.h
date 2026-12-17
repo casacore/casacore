@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Quanta/Quantum.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -39,7 +41,6 @@ template <class T>
 class ArrayColumn;
 template <class T>
 class ScalarColumn;
-class String;
 
 // <summary>
 // Provides read/write access to Array Quantum columns in Tables.
@@ -127,14 +128,14 @@ class ArrayQuantColumn {
 
   // Create the ArrayQuantColumn from the supplied table and column name.
   // The default unit for data retrieved is the unit in which they were stored.
-  ArrayQuantColumn(const Table& tab, const String& columnName);
+  ArrayQuantColumn(const Table& tab, const std::string& columnName);
 
   // Create the ArrayQuantColumn from the supplied table and column name.
   // The default unit for data retrieved is the given unit (the data is
   // converted as needed).
   // <group>
-  ArrayQuantColumn(const Table& tab, const String& columnName, const Unit&);
-  ArrayQuantColumn(const Table& tab, const String& columnName, const Vector<Unit>&);
+  ArrayQuantColumn(const Table& tab, const std::string& columnName, const Unit&);
+  ArrayQuantColumn(const Table& tab, const std::string& columnName, const Vector<Unit>&);
   // </group>
 
   // Copy constructor (copy semantics).
@@ -148,9 +149,9 @@ class ArrayQuantColumn {
   // Attach a column to the object. Optionally supply a default unit.
   // which has the same meaning as the constructor unit argument.
   // <group name="attach">
-  void attach(const Table& tab, const String& columnName);
-  void attach(const Table& tab, const String& columnName, const Unit&);
-  void attach(const Table& tab, const String& columnName, const Vector<Unit>&);
+  void attach(const Table& tab, const std::string& columnName);
+  void attach(const Table& tab, const std::string& columnName, const Unit&);
+  void attach(const Table& tab, const std::string& columnName, const Vector<Unit>&);
   // </group>
 
   // Get the quantum array in the specified row.
@@ -194,7 +195,7 @@ class ArrayQuantColumn {
 
   // Returns the column's units as a vector of strings.
   // An empty vector is returned if the column has no fixed units.
-  Vector<String> getUnits() const;
+  Vector<std::string> getUnits() const;
 
   // Test if the object is null.
   bool isNull() const { return (itsDataCol == nullptr); }
@@ -208,24 +209,24 @@ class ArrayQuantColumn {
 
   // Get access to itsUnitsCol.
   // <group>
-  const ArrayColumn<String>* arrUnitsCol() const { return itsArrUnitsCol; }
-  const ScalarColumn<String>* scaUnitsCol() const { return itsScaUnitsCol; }
+  const ArrayColumn<std::string>* arrUnitsCol() const { return itsArrUnitsCol; }
+  const ScalarColumn<std::string>* scaUnitsCol() const { return itsScaUnitsCol; }
   // </group>
 
  private:
   // # The underlying data column stores the quantum column's data.
   ArrayColumn<T>* itsDataCol;
   // # Variable units array column if applicable.
-  ArrayColumn<String>* itsArrUnitsCol;
+  ArrayColumn<std::string>* itsArrUnitsCol;
   // # Variable units scalar column if applicable.
-  ScalarColumn<String>* itsScaUnitsCol;
+  ScalarColumn<std::string>* itsScaUnitsCol;
   // # Units to retrieve the data in.
   Vector<Unit> itsUnitOut;
   // # Convert unit when getting data?
   bool itsConvOut;
 
   // Initialize the ArrayQuantColumn from the specified table and column.
-  void init(const Table& tab, const String& columnName);
+  void init(const Table& tab, const std::string& columnName);
 
   // Deletes allocated memory etc. Called by ~tor and any member which needs
   // to reallocate data.

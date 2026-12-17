@@ -38,10 +38,10 @@
 #include <casacore/tables/TaQL/ExprNode.h>
 #include <casacore/tables/TaQL/ExprGroup.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Sort.h>
 #include <casacore/casa/Containers/Block.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -173,8 +173,8 @@ class TableParseQuery {
                     const std::vector<TableParseQuery*>& stack);
 
   // Keep the column specification in a create table command.
-  void handleColSpec(const String& columnName, const String& likeColName, const String& dataType,
-                     const Record& spec, bool isCOrder = false);
+  void handleColSpec(const std::string& columnName, const std::string& likeColName,
+                     const std::string& dataType, const Record& spec, bool isCOrder = false);
 
   // Reopen the table (for update) used in the ALTER TABLE command.
   void handleAltTab();
@@ -189,13 +189,13 @@ class TableParseQuery {
   // Add a keyword or replace a keyword with a value.
   // The keyword can be a table or column keyword (col::key).
   // The data type string can be empty leaving the data type unchanged.
-  void handleSetKey(const String& name, const String& dtype, const ValueHolder& value);
+  void handleSetKey(const std::string& name, const std::string& dtype, const ValueHolder& value);
 
   // Rename a table or column keyword.
-  void handleRenameKey(const String& oldName, const String& newName);
+  void handleRenameKey(const std::string& oldName, const std::string& newName);
 
   // Remove a table or column keyword.
-  void handleRemoveKey(const String& name);
+  void handleRemoveKey(const std::string& name);
 
   // Keep the update expressions.
   void handleUpdate();
@@ -234,24 +234,26 @@ class TableParseQuery {
   // Find the keyword or column name and create a TableExprNode from it.
   // If <src>tryProj=True</src> it is first tried if the column is a column
   // in the projected table (i.e., result from the SELECT part).
-  TableExprNode handleKeyCol(const String& name, bool tryProj);
+  TableExprNode handleKeyCol(const std::string& name, bool tryProj);
 
   // Handle a slice operator.
   static TableExprNode handleSlice(const TableExprNode& array, const TableExprNodeSet& indices,
                                    const TaQLStyle&);
 
   // Handle a function.
-  TableExprNode handleFunc(const String& name, const TableExprNodeSet& arguments, const TaQLStyle&);
+  TableExprNode handleFunc(const std::string& name, const TableExprNodeSet& arguments,
+                           const TaQLStyle&);
 
   // Add a column to the list of column names.
-  void handleColumn(int type, const String& name, const TableExprNode& expr, const String& newName,
-                    const String& nameMask, const String& newDtype);
+  void handleColumn(int type, const std::string& name, const TableExprNode& expr,
+                    const std::string& newName, const std::string& nameMask,
+                    const std::string& newDtype);
 
   // Finish the addition of columns to the list of column names.
   void handleColumnFinish(bool distinct);
 
   // Handle the name and type given in a GIVING clause.
-  void handleGiving(const String& name, const Record& type);
+  void handleGiving(const std::string& name, const Record& type);
 
   // Handle the set given in a GIVING clause.
   void handleGiving(const TableExprNodeSet&);
@@ -264,13 +266,13 @@ class TableParseQuery {
 
   // Add a keyword or replace a keyword with the value of another keyword.
   // The keywords can be table or column keywords (col::key).
-  ValueHolder getRecFld(const String& name);
+  ValueHolder getRecFld(const std::string& name);
 
   // Split the given name into optional shorthand, column and fields.
   // Find the keywordset for it and fill in the final keyword name.
   // It is a helper function for handleSetKey, etc.
   // If update=True, rwKeywordSet() is used to ensure the table is updated.
-  TableRecord& findKeyword(const String& name, String& keyName, bool update = true);
+  TableRecord& findKeyword(const std::string& name, std::string& keyName, bool update = true);
 
   // Add an update object.
   void addUpdate(const std::shared_ptr<TableParseUpdate>& upd) { update_p.push_back(upd); }
@@ -285,13 +287,13 @@ class TableParseQuery {
   void setDMInfo(const Record& dminfo) { tableProject_p.setDMInfo(dminfo); }
 
   // Get the projected column names.
-  const Block<String>& getColumnNames() const { return tableProject_p.getColumnNames(); }
+  const Block<std::string>& getColumnNames() const { return tableProject_p.getColumnNames(); }
 
   // Get the resulting table.
   const Table& getTable() const { return table_p; }
 
   // Show the structure of fromTables_p[0] using the options given in parts[2:].
-  String getTableStructure(const Vector<String>& parts, const TaQLStyle& style);
+  std::string getTableStructure(const Vector<std::string>& parts, const TaQLStyle& style);
 
   // Add a column node to applySelNodes_p.
   void addApplySelNode(const TableExprNode& node) { applySelNodes_p.push_back(node); }
@@ -331,7 +333,7 @@ class TableParseQuery {
   Table doProjectExpr(bool useSel, const std::shared_ptr<TableExprGroupResult>& groups);
 
   // Create a subtable (used by createTable).
-  Table createSubTable(const String& subtableName, const TableDesc& td, int64_t nrow,
+  Table createSubTable(const std::string& subtableName, const TableDesc& td, int64_t nrow,
                        const Record& dmInfo, const std::vector<const Table*>& tempTables,
                        const std::vector<TableParseQuery*>& stack);
 
@@ -382,7 +384,7 @@ class TableParseQuery {
   // # Object holding the info of table projection (i.e., column selection).
   TableParseProject tableProject_p;
   // # Name and type of the resulting table (from GIVING part).
-  String resultName_p;
+  std::string resultName_p;
   unsigned int resultType_p;  // # 0-unknown 1=memory 2=scratch 3=plain
   bool resultCreated_p;       // # Has the result table been created?
   StorageOption storageOption_p;

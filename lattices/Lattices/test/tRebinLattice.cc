@@ -37,7 +37,6 @@
 #include <casacore/lattices/Lattices/LatticeUtilities.h>
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Utilities/Assert.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>

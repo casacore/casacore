@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/BaseMappedArrayEngine.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -133,7 +135,7 @@ class MappedArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType> 
   // StoredColumnName is the name of the column where the mapped
   // data will be put and must have data type StoredType.
   // The virtual column using this engine must have data type VirtualType.
-  MappedArrayEngine(const String& virtualColumnName, const String& storedColumnName);
+  MappedArrayEngine(const std::string& virtualColumnName, const std::string& storedColumnName);
 
   // Construct from a record specification as created by dataManagerSpec().
   MappedArrayEngine(const Record& spec);
@@ -146,17 +148,17 @@ class MappedArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType> 
       const MappedArrayEngine<VirtualType, StoredType>&) = delete;
 
   // Return the type name of the engine (i.e. its class name).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Get the name given to the engine (is the virtual column name).
-  virtual String dataManagerName() const;
+  virtual std::string dataManagerName() const;
 
   // Record a record containing data manager specifications.
   virtual Record dataManagerSpec() const;
 
   // Return the name of the class.
   // This includes the names of the template arguments.
-  static String className();
+  static std::string className();
 
   // Register the class name and the static makeObject "constructor".
   // This will make the engine known to the table system.
@@ -187,7 +189,7 @@ class MappedArrayEngine : public BaseMappedArrayEngine<VirtualType, StoredType> 
   // If the engine is commonly used, its registration can be added
   // to the registerAllCtor function in DataManReg.cc.
   // That function gets automatically invoked by the table system.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 };
 
 }  // namespace casacore

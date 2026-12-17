@@ -29,11 +29,12 @@
 #include <casacore/casa/Arrays/Matrix.h>
 #include <casacore/scimath/Mathematics/MatrixMathLA.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-LinearXform* LinearXform::fourierInvert(String& errMsg, const Vector<bool>& axes,
+LinearXform* LinearXform::fourierInvert(std::string& errMsg, const Vector<bool>& axes,
                                         const Vector<double>& crpix,
                                         const Vector<double>& scale) const {
   if (axes.nelements() != nWorldAxes()) {

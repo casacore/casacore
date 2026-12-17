@@ -38,7 +38,6 @@ class IPosition;
 class LCRegion;
 class LCSlicer;
 class WCRegion;
-class String;
 class TableRecord;
 
 // <summary>

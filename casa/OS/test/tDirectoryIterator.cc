@@ -24,11 +24,11 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/OS/DirectoryIterator.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions.h>
 #include <casacore/casa/iostream.h>
 #include <map>
+#include <string>
 
 #include <casacore/casa/namespace.h>
 // <summary>
@@ -55,20 +55,20 @@ void doIt(bool doExcp) {
   // Define the possible names and if found.
   // This is needed, because in Linux2.4 the order of readdir is not
   // alphabetical (but hash order).
-  std::map<String, bool> usedNames;
+  std::map<std::string, bool> usedNames;
   usedNames["a"] = false;
   usedNames["ca"] = false;
   usedNames["ca.cc"] = false;
-  String firstName;
+  std::string firstName;
   Directory dir("tDirectoryIterator_tmp");
   DirectoryIterator iter(dir, Regex(".*a.*"));
   for (int i = 0; i < 3; ++i) {
     AlwaysAssertExit(!iter.pastEnd());
-    String nm = iter.name();
+    std::string nm = iter.name();
     if (i == 0) {
       firstName = nm;
     }
-    std::map<String, bool>::iterator uniter = usedNames.find(nm);
+    std::map<std::string, bool>::iterator uniter = usedNames.find(nm);
     AlwaysAssertExit(uniter != usedNames.end());
     AlwaysAssertExit(uniter->second == false);
     uniter->second = true;

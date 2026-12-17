@@ -43,6 +43,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     cout << "Test measure class Muvw" << endl;
@@ -188,7 +190,7 @@ int main() {
     cout << "Exercise all Muvw function" << endl;
     {
       Muvw mb(mvb0, Muvw::B1950);
-      String s0("azel");
+      std::string s0("azel");
       Muvw::Types tp;
       Muvw::Ref mr;
       cout << "getType:        " << Muvw::getType(tp, s0) << ", ";

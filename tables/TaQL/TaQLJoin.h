@@ -30,6 +30,7 @@
 #include <casacore/tables/TaQL/ExprDerNode.h>
 #include <casacore/tables/TaQL/ExprNodeSetOpt.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -217,7 +218,7 @@ class TaQLJoinColumn : public TableExprNodeRep {
   MArray<int64_t> getArrayInt(const TableExprId& id) override;
   MArray<double> getArrayDouble(const TableExprId& id) override;
   MArray<DComplex> getArrayDComplex(const TableExprId& id) override;
-  MArray<String> getArrayString(const TableExprId& id) override;
+  MArray<std::string> getArrayString(const TableExprId& id) override;
   MArray<MVTime> getArrayDate(const TableExprId& id) override;
   // </group>
 
@@ -293,11 +294,11 @@ class TaQLJoinColumnString : public TaQLJoinColumn {
  public:
   TaQLJoinColumnString(const TENShPtr& columnNode, const TableParseJoin&);
   ~TaQLJoinColumnString() override = default;
-  String getString(const TableExprId& id) override;
+  std::string getString(const TableExprId& id) override;
   void clear() override;
 
  private:
-  Vector<String> itsData;
+  Vector<std::string> itsData;
 };
 
 class TaQLJoinColumnDate : public TaQLJoinColumn {

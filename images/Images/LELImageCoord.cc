@@ -36,6 +36,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LELImageCoord::LELImageCoord() {}
@@ -51,7 +53,7 @@ LELImageCoord::~LELImageCoord() {}
 
 bool LELImageCoord::hasCoordinates() const { return true; }
 
-String LELImageCoord::classname() const { return "LELImageCoord"; }
+std::string LELImageCoord::classname() const { return "LELImageCoord"; }
 
 unsigned int LELImageCoord::getSpectralInfo(Vector<double>& worldCoordinates,
                                             const IPosition& shape) const {

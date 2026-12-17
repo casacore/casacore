@@ -29,6 +29,8 @@
 #include <casacore/scimath/Mathematics/HistAcc.h>
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/Arrays.h>
+
+#include <string>
 // #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/iomanip.h>
@@ -456,7 +458,7 @@ void HistAcc<T>::emptyBinsWithLessThan(const unsigned int nmin) {
 // `Print' histogram to the given o-stream:
 
 template <class T>
-void HistAcc<T>::printHistogram(ostream& os, const String& caption) {
+void HistAcc<T>::printHistogram(ostream& os, const std::string& caption) {
   if (itsAutoDefineMode) {
     autoDefineBins();
   }

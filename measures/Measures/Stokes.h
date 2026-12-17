@@ -27,9 +27,9 @@
 #define MEASURES_STOKES_H
 
 #include <optional>
+#include <string>
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays/Vector.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -131,14 +131,14 @@ class Stokes {
   //		it is an unrecognized string.  The valid strings are the
   //		same as the characters used in the enum above (i.e.
   //		"I" returns Stokes::I, "Linear" returns Stokes::Linear, etc).
-  static StokesTypes type(const String& stokesName);
+  static StokesTypes type(const std::string& stokesName);
 
   //		convert StokesTypes to String, Stokes::Undefined returns
   //		"??".
-  static String name(StokesTypes stokesType);
+  static std::string name(StokesTypes stokesType);
 
   // get all recognized stokes names in no guaranteed order.
-  static Vector<String> allNames(bool includeUndefined = false);
+  static Vector<std::string> allNames(bool includeUndefined = false);
 
   //              map StokesTypes to receptor number (0 or 1) for the
   //              interferometric correlation products.
