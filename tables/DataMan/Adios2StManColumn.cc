@@ -29,6 +29,99 @@
 
 namespace casacore {
 
+Adios2StManCache::Adios2StManCache(std::vector<BlockRange> blocks, std::size_t budgetBytes): 
+  itsBlocks(std::move(blocks)), itsBudgetBytes(budgetBytes) {
+    // sort and check the table here
+    std::sort(itsBlocks.begin(), itsBlocks.end(), [](const BlockRange &a, const BlockRange &b) {
+      return a.start < b.start;
+    });
+    // Do some basic checks on the blocks to ensure they are valid and non-overlapping
+    for (std::size_t i = 0; i < itsBlocks.size(); ++i) {
+      if(itsBlocks[i].rows == 0) {
+        std::cerr << "Warning: Block " << i << " has zero rows. Cache can't be used." << std::endl;
+        itsBlocks.clear();
+        break;
+      }
+      if (itsBlocks[i].start > itsBlocks[i].start + itsBlocks[i].rows) {
+        std::cerr << "Warning: Block " << i << " has an invalid range. Cache can't be used." << std::endl;
+        itsBlocks.clear();
+        break;
+      }
+      if (i > 0 && itsBlocks[i].start < itsBlocks[i - 1].start + itsBlocks[i - 1].rows) {
+        std::cerr << "Warning: Block " << i << " overlaps with the previous block. Cache can't be used." << std::endl;
+        itsBlocks.clear();
+        break;
+      }
+    }
+    itsCache = {};
+    std::cout << "Adios2StManCache initialized with " << itsBlocks.size() << " blocks and budget of "
+              << itsBudgetBytes << " bytes." << std::endl;
+}
+
+BlockRange Adios2StManCache::getBlock(rownr_t rownr) const {
+  if (this->itsLastBlock.rows != 0 && rownr >= this->itsLastBlock.start && rownr < this->itsLastBlock.start + this->itsLastBlock.rows) {
+    return this->itsLastBlock;
+  }
+  for (const auto &block : itsBlocks) {
+    if (rownr >= block.start && rownr < block.start + block.rows) {
+      return block;
+    }
+  }
+  return {0, 0}; // Not found
+}
+
+bool Adios2StManCache::readFromCache(rownr_t rownr, ArrayBase &data) {
+  BlockRange itsBlock = this->getBlock(rownr);
+  if (itsBlock.rows == 0) {
+    return false; // Not found in any block
+  }
+  this->itsLastBlock = itsBlock; // Cache the last block for faster lookups
+  auto block = this->itsCache.find(itsBlock.start);
+  if (block != this->itsCache.end()) {
+    // Cache hit
+    bool deleteIt;
+    const std::size_t rowBytes = block->second.data.size() / itsBlock.rows;
+    void *dataPtr = data.getVStorage(deleteIt);
+    std::memcpy(dataPtr, block->second.data.data() + (rownr - itsBlock.start) * rowBytes, rowBytes);
+    block->second.used = ++this->itsTick; // Update usage for LRU
+    data.putVStorage(dataPtr, deleteIt);
+    return true;
+  }
+  return false;
+}
+
+void Adios2StManCache::evictLRU() {
+  if (itsCache.empty()) {
+    return;
+  }
+  auto lru = std::min_element(itsCache.begin(), itsCache.end(),
+                              [](const auto &a, const auto &b) { return a.second.used < b.second.used; });
+  if (lru != itsCache.end()) {
+    this->currentCacheSize -= lru->second.data.size();
+    itsCache.erase(lru);
+  }
+}
+
+void Adios2StManCache::writeToCache(rownr_t rownr, std::vector<char> &&chunk) {
+  // Evict least recently used items if necessary
+  while (!itsCache.empty() && currentCacheSize + chunk.size() > itsBudgetBytes){
+    if (chunk.size() > itsBudgetBytes && !itsWarnedOversize) {
+      itsWarnedOversize = true;
+      std::cerr << "Warning: a block of " << chunk.size() << " bytes is larger than the cache budget of "
+              << itsBudgetBytes << " bytes, so only one block is cached at a time. Raise "
+              << "table.adios2.maxcachesizemb (in MiB) in a casarc file, or call "
+              << "setMaximumCacheSize, to cache more." << std::endl;
+    }
+    this->evictLRU();
+  }
+
+  // Insert the new chunk into the cache
+  CacheValue value{std::move(chunk), ++this->itsTick};
+  this->currentCacheSize += value.data.size();
+  const rownr_t blockStart = this->getBlock(rownr).start;
+  this->itsCache[blockStart] = std::move(value);
+}
+
 Adios2StManColumn::Adios2StManColumn(Adios2StMan::impl *aParent, int aDataType,
                                      std::string aColName, std::shared_ptr<adios2::IO> aAdiosIO)
     : StManColumnBase(aDataType),
@@ -107,6 +200,18 @@ void Adios2StManColumn::arrayVToSelection(rownr_t rownr) {
   }
 }
 
+void Adios2StManColumn::chunkToSelection(rownr_t rownr, rownr_t nRows) {
+  if (!isShapeFixed) {
+    throw std::runtime_error("chunkToSelection requires fixed shape");
+  }
+  itsAdiosStart[0] = rownr;
+  itsAdiosCount[0] = nRows;
+  for (size_t i = 1; i < itsAdiosShape.size(); ++i) {
+    itsAdiosStart[i] = 0;
+    itsAdiosCount[i] = itsAdiosShape[i];
+  }
+}
+
 void Adios2StManColumn::arrayColumnVToSelection() {
   itsAdiosStart[0] = 0;
   itsAdiosCount[0] = itsStManPtr->getNrRows();
@@ -169,6 +274,36 @@ void Adios2StManColumn::putArrayV(rownr_t rownr, const ArrayBase &data) {
 }
 
 void Adios2StManColumn::getArrayV(rownr_t rownr, ArrayBase &data) {
+  if (!isShapeFixed) {
+    arrayVToSelection(rownr);
+    fromAdios(&data);
+    return;
+  }
+  if (Adios2StManColumn::itsCache == nullptr) {
+    const std::vector<BlockRange> blocks = getBlocks();
+    // 100MB budget is the default, but can be overridden by the aipsrc key table.adios2.maxcachesizemb
+    const std::size_t budgetBytes = itsStManPtr->cacheBudgetBytes();
+    Adios2StManColumn::itsCache = std::make_unique<Adios2StManCache>(blocks, budgetBytes);
+  }
+  // Do a cache lookup first, if not found, read the chunk from ADIOS2 and store it in the cache
+  if (itsCache->readFromCache(rownr, data)) {
+    return;
+  }
+  const BlockRange block = itsCache->getBlock(rownr);
+  if (block.rows != 0) {
+    const size_t cellElems = itsCasaShape.product();
+    // elemSize() gets the size of the data type in bytes
+    std::vector<char> chunk(block.rows * cellElems * elemSize());
+    chunkToSelection(block.start, block.rows);
+    fromAdios(static_cast<void *>(chunk.data()), 0);
+    itsCache->writeToCache(rownr, std::move(chunk));
+    if (itsCache->readFromCache(rownr, data)) {
+      return;
+    }
+    std::cerr << "Adios2StManColumn::getArrayV: Failed to read from cache after writing." << std::endl;
+  }
+  // If all else fails, fall back to reading directly from ADIOS2.
+  // Will read the entire chunk from ADIOS2, but will not store it in the cache.
   arrayVToSelection(rownr);
   fromAdios(&data);
 }
