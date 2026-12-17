@@ -242,11 +242,7 @@ unsigned int Path::getMaxPathNameSize() {
   // pathMax is not defined(<0) then pathconf sets pathMax,
   // if this doesn't work pathMax will get the value of PATH_MAX_GUESS
   if (pathMax == 0) {
-#if defined(AIPS_CRAY_PGI)
-    pathMax = PATH_MAX_GUESS;
-#else
     pathMax = pathconf("/", _PC_PATH_MAX) < 0 ? pathMax : PATH_MAX_GUESS;
-#endif
   }
   return pathMax;
 }
@@ -255,11 +251,7 @@ unsigned int Path::getMaxNameSize() {
   // nameMax is not defined (<0) then pathconf sets nameMax,
   // if this doesn't work nameMax will get the value of PATH_MAX_GUESS
   if (nameMax == 0) {
-#if defined(AIPS_CRAY_PGI)
-    nameMax = NAME_MAX_GUESS;
-#else
     nameMax = pathconf("/", _PC_NAME_MAX) < 0 ? nameMax : NAME_MAX_GUESS;
-#endif
   }
   return nameMax;
 }
@@ -296,9 +288,6 @@ std::string Path::expandName(const std::string& inString) const {
         // of "~name"
         // This cannot be done on the CRAY XT3 CATAMOUNT as it
         // does not support sockets.
-#ifdef AIPS_CRAY_PGI
-        tempString.prepend("~");
-#else
         passwd* passWd = getpwnam(temp.c_str());
         if (passWd != nullptr) {
           tempString.erase(0, cursor);
@@ -307,7 +296,6 @@ std::string Path::expandName(const std::string& inString) const {
         } else {
           tempString.insert(0, "~");
         }
-#endif
       }
     }
     i = 0;

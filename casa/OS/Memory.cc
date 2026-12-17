@@ -29,12 +29,9 @@
 #include <casacore/casa/OS/Memory.h>
 #include <casacore/casa/OS/malloc.h>
 
-#if defined(AIPS_DARWIN) || defined(AIPS_CRAY_PGI)
+#if defined(AIPS_DARWIN)
 #include <sys/time.h>
 #include <sys/resource.h>
-#if defined(AIPS_CRAY_PGI)
-#include <unistd.h>
-#endif
 #else
 #include <malloc.h>
 #endif
@@ -84,7 +81,7 @@ void Memory::setMemoryOptions() {
 #endif
 }
 
-#if defined(AIPS_DARWIN) || defined(AIPS_CRAY_PGI)
+#if defined(AIPS_DARWIN)
 int Memory::setMemoryOption(int, int) {
   return 0;
 #else

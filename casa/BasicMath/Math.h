@@ -31,11 +31,6 @@
 #include <casacore/casa/math.h>
 #include <casacore/casa/stdlib.h>
 
-// On some systems the following is needed to get the finite function
-#if defined(AIPS_SOLARIS) || defined(AIPS_IRIX)
-#include <ieeefp.h>
-#endif
-
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>

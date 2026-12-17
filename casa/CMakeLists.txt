@@ -520,11 +520,7 @@ OS/File.h
 OS/HostInfoBsd.h
 OS/HostInfoDarwin.h
 OS/HostInfo.h
-OS/HostInfoHpux.h
-OS/HostInfoIrix.h
 OS/HostInfoLinux.h
-OS/HostInfoOsf1.h
-OS/HostInfoSolaris.h
 OS/IBMConversion.h
 OS/IBMDataConversion.h
 OS/LECanonicalConversion.h

@@ -35,9 +35,6 @@
 
 #ifndef CASA_NOTAPE
 // No tape support on Cray XT3 and OS-X 10.6
-#if defined(AIPS_CRAY_PGI)
-#define CASA_NOTAPE 1
-#endif
 #if defined(__APPLE__)
 // MAC_OS_X_VERSION_MAX_ALLOWED reflects the version of the SDK being used
 #include <AvailabilityMacros.h>
@@ -50,7 +47,7 @@
 #endif
 #ifndef CASA_NOTAPE
 #include <sys/mtio.h>  // needed for ioctl
-#if defined(AIPS_SOLARIS) || defined(AIPS_DARWIN)
+#if defined(AIPS_DARWIN)
 #include <sys/ioctl.h>  // needed for ioctl
 #include <sys/types.h>  // needed for ioctl
 #endif
@@ -121,15 +118,6 @@ int64_t TapeIO::read(int64_t size, void* buf, bool throwException) {
   if (bytesRead != size && throwException) {
     throw(AipsError("TapeIO::read - incorrect number of bytes read"));
   }
-#if defined(AIPS_SOLARIS)
-  // I assume a read of zero means we have hit the end of file. Solaris
-  // requires an explicit skip to the next file UNLESS the bsd compatible
-  // devices are used. The bsd compatible devices have a 'b' in the device
-  // name. This test may fail if symlinks to the tape device are used.
-  if (bytesRead == 0 && size != 0 && !Path(itsDeviceName).baseName().contains('b')) {
-    skip(1);
-  }
-#endif
   return bytesRead;
 }
 
@@ -193,14 +181,10 @@ void TapeIO::setVariableBlockSize() {
 #endif
 }
 
-#if (defined(AIPS_SOLARIS) || defined(AIPS_LINUX)) && !defined(CASA_NOTAPE)
+#if defined(AIPS_LINUX) && !defined(CASA_NOTAPE)
 void TapeIO::setBlockSize(unsigned int sizeInBytes) {
   struct mtop tapeCommand;
-#if defined(AIPS_LINUX)
   tapeCommand.mt_op = MTSETBLK;
-#else
-  tapeCommand.mt_op = MTSRSZ;
-#endif
   tapeCommand.mt_count = sizeInBytes;
   int error = ::ioctl(itsDevice, MTIOCTOP, &tapeCommand);
   if (error != 0) {
@@ -213,8 +197,7 @@ void TapeIO::setBlockSize(unsigned int) {
 }
 
 unsigned int TapeIO::getBlockSize() const {
-#if (defined(AIPS_SOLARIS) || defined(AIPS_LINUX)) && !defined(CASA_NOTAPE)
-#if defined(AIPS_LINUX)
+#if defined(AIPS_LINUX) && !defined(CASA_NOTAPE)
   struct mtget tapeInquiry;
   int error = ::ioctl(itsDevice, MTIOCGET, &tapeInquiry);
   if (error != 0) {
@@ -222,18 +205,6 @@ unsigned int TapeIO::getBlockSize() const {
                     strerror(errno)));
   }
   return tapeInquiry.mt_dsreg & MT_ST_BLKSIZE_MASK;
-#else
-  struct mtdrivetype tapeInfo;
-  struct mtdrivetype_request tapeInquiry;
-  tapeInquiry.size = sizeof(struct mtdrivetype);
-  tapeInquiry.mtdtp = &tapeInfo;
-  int error = ::ioctl(itsDevice, MTIOCGETDRIVETYPE, &tapeInquiry);
-  if (error != 0) {
-    throw(AipsError(std::string("TapeIO::setVariableBlockSize - error returned by ioctl: ") +
-                    strerror(errno)));
-  }
-  return tapeInfo.bsize;
-#endif
 #else
   return 0;
 #endif

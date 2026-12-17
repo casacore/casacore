@@ -29,12 +29,10 @@
 #include <casacore/casa/Exceptions/Error.h>
 
 // # No socket support on Cray XT3 Catamount (yet)
-#ifndef AIPS_CRAY_PGI
 #include <netinet/in.h>
 #include <arpa/inet.h>   // Definition of sockaddr_in
 #include <sys/socket.h>  // Definition of sockaddr & socket function
 #include <netdb.h>
-#endif
 #include <unistd.h>  // needed for ::close
 #include <cstring>   //# for memcpy with gcc-4.3
 #include <string>
@@ -43,9 +41,6 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 StreamIO::StreamIO(const std::string& hostname, unsigned short portNumber)
     : ByteIO(), itsSockDesc(-1) {
-#ifdef AIPS_CRAY_PGI
-  throw AipsError("StreamIO is not supported on Cray XT3");
-#else
   // Do hostname lookup!
   struct sockaddr_in serverInfo;
   memset(&serverInfo, 0, sizeof(serverInfo));
@@ -70,7 +65,6 @@ StreamIO::StreamIO(const std::string& hostname, unsigned short portNumber)
     throw(AipsError("StreamIO::StreamIO - cannot connect to host " + hostname + " on port " +
                     std::to_string(portNumber)));
   }
-#endif
 }
 
 StreamIO::~StreamIO() {

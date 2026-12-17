@@ -30,20 +30,11 @@
 #include <casacore/casa/OS/HostInfo.h>
 #include <string>
 
-#if defined(AIPS_SOLARIS) || defined(_AIX) || defined(AIPS_IRIX)
-#include <sys/time.h>
-#elif defined(AIPS_OSF)
-#include <sys/timers.h>
-#include <time.h>
-#elif defined(AIPS_LINUX)
+#if defined(AIPS_LINUX)
 #include <time.h>
 #include <sys/timeb.h>
 #else
 #include <sys/timeb.h>
-#endif
-
-#if defined(AIPS_SOLARIS) || defined(AIPS_IRIX)
-extern time_t altzone;  // Not declared in all <time.h> files.
 #endif
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
@@ -597,9 +588,7 @@ static int isDST() {
 
 // Returns the difference, in seconds, between UTC and local time.
 // Negative values are west of GMT, positive are east.
-#if defined(AIPS_SOLARIS) || defined(AIPS_IRIX)
-int Time::timeZoneSeconds() { return isDST() ? -altzone : -timezone; }
-#elif defined(AIPS_OSF) || defined(AIPS_DARWIN) || defined(AIPS_BSD)
+#if defined(AIPS_DARWIN) || defined(AIPS_BSD)
 int Time::timeZoneSeconds() {
   time_t tim = time(NULL);
   struct tm *tm_info = localtime(&tim);

@@ -32,23 +32,9 @@
 // # Forward declarations
 #include <casacore/casa/iosfwd.h>
 
-#if defined(DOS) || defined(MSDOS)
-#include <sys/timeb.h>
-extern "C" {
-#include <time.h>
-}
-
-#elif defined(AIPS_SOLARIS) || defined(AIPS_IRIX) || defined(AIPS_OSF) || defined(__hpux__) || \
-    defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
-#if defined(AIPS_CRAY_PGI)
-#include <sys/time.h>
-#include <sys/resource.h>
-#include <unistd.h>
-extern "C" int getrusage(int, struct rusage *);
-#else
+#if defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
 #include <sys/times.h>
 #include <unistd.h>
-#endif
 
 #else
 #include <sys/timeb.h>
@@ -180,19 +166,9 @@ class Timer {
   double all_usec() const;
 
  private:
-#if defined(DOS) || defined(MSDOS)
-  clock_t usage0;
-  timeb real0;  // # elapsed real time at last mark
-#elif defined(AIPS_SOLARIS) || defined(AIPS_IRIX) || defined(AIPS_OSF) || defined(__hpux__) || \
-    defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
-#if defined(AIPS_CRAY_PGI)
-  // struct timeval usage0;
-  rusage usage0;         // # rusage structure at last mark
-  struct timeval real0;  // # elapsed real time at last mark
-#else
+#if defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
   tms usage0;     // # tms structure at last mark
   clock_t real0;  // # elapsed real time at last mark
-#endif
 #else
   rusage usage0;  // # rusage structure at last mark
   timeb real0;    // # elapsed real time at last mark

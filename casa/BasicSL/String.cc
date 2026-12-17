@@ -50,14 +50,6 @@ std::string FormatString(const char *picture, ...) {
   return result;
 }
 
-#if defined(AIPS_SUN_NATIVE)
-int ToUpper(int a) { return toupper(a); }
-int ToLower(int a) { return tolower(a); }
-#else
-#define ToUpper toupper
-#define ToLower tolower
-#endif
-
 bool RegexMatches(const std::string &str, const Regex &r, int pos) {
   const size_t l = (pos < 0) ? -pos : str.length() - pos;
   if (l > str.length()) return false;
@@ -116,13 +108,13 @@ std::string reverse(const std::string &str) {
 
 std::string upcase(const std::string &str) {
   std::string s(str);
-  std::transform(s.begin(), s.end(), s.begin(), ToUpper);
+  std::transform(s.begin(), s.end(), s.begin(), toupper);
   return s;
 }
 
 std::string downcase(const std::string &str) {
   std::string s(str);
-  std::transform(s.begin(), s.end(), s.begin(), ToLower);
+  std::transform(s.begin(), s.end(), s.begin(), tolower);
   return s;
 }
 

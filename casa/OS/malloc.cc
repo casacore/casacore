@@ -1368,9 +1368,6 @@ extern void* sbrk(ptrdiff_t);
 #if USE_LOCKS
 #ifndef WIN32
 #include <pthread.h>
-#if defined(__SVR4) && defined(__sun) /* solaris */
-#include <thread.h>
-#endif /* solaris */
 #else
 #ifndef _M_AMD64
 /* These are already defined on AMD64 builds */
@@ -1708,15 +1705,11 @@ static FORCEINLINE int pthread_acquire_lock(MLOCK_T* sl) {
       }
     }
     if ((++spins & SPINS_PER_YIELD) == 0) {
-#if defined(__SVR4) && defined(__sun) /* solaris */
-      thr_yield();
-#else
 #if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
       sched_yield();
 #else  /* no-op yield on unknown systems */
       ;
 #endif /* __linux__ || __FreeBSD__ || __APPLE__ */
-#endif /* solaris */
     }
   }
 }

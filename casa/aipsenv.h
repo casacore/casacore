@@ -30,62 +30,7 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-// Set if compiler supports C++11 or newer
-#if __cplusplus >= 201103L
-#define AIPS_CXX11
-#endif
-
-// Set if compiler supports C++14 or newer
-#if __cplusplus >= 201402L
-#define AIPS_CXX11
-#define AIPS_CXX14
-#endif
-
-// Set if GCC compiler is used.
-#if defined(AIPS_GCC)
-#undef AIPS_GCC
-#endif
-#if defined(__GNUC__)
-#define AIPS_GCC
-#endif
-
 // Alternate project compiler
-#if defined(__sgi)
-#if defined(_MIPS_SZPTR) && (_MIPS_SZPTR == 64)
-#define AIPS_64B
-#endif
-#endif
-
-// Alternate project compiler
-#if defined(AIPS_SUN_NATIVE)
-#undef AIPS_SUN_NATIVE
-#endif
-#if defined(__SUNPRO_CC)
-#define AIPS_SUN_NATIVE
-#endif
-
-#if defined(AIPS_SOLARIS)
-#undef AIPS_SOLARIS
-#endif
-#if defined(__sun)
-#define AIPS_SOLARIS
-#endif
-
-#if defined(AIPS_HP)
-#undef AIPS_HP
-#endif
-#if defined(__hp)
-#define AIPS_HP
-#endif
-
-#if defined(AIPS_ALPHA)
-#undef AIPS_ALPHA
-#endif
-#if defined(__alpha)
-#define AIPS_ALPHA
-#define AIPS_64B
-#endif
-
 #if defined(AIPS_BSD)
 #undef AIPS_BSD
 #endif
@@ -101,45 +46,11 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 #define AIPS_LINUX
 #endif
 
-#if defined(AIPS_KAI)
-#undef AIPS_KAI
-#endif
-#if defined(__kai)
-#define AIPS_KAI
-#endif
-
-#if defined(AIPS_AIX)
-#undef AIPS_AIX
-#endif
-#if defined(_AIX)
-#define AIPS_AIX
-#endif
-
 #if defined(AIPS_INTELCC)
 #undef AIPS_INTELCC
 #endif
 #if defined(__INTEL_COMPILER)
 #define AIPS_INTELCC
-#endif
-
-#if defined(AIPS_CRAY_PGI)
-#undef AIPS_CRAY_PGI
-#endif
-#if defined(__QK_USER__)
-#define AIPS_CRAY_PGI
-#if !defined(AIPS_NOLARGEFILE)
-#define AIPS_NOLARGEFILE
-#endif
-#if !defined(AIPS_NO_LEA_MALLOC)
-#define AIPS_NO_LEA_MALLOC
-#endif
-#endif
-
-#if defined(AIPS_CRAY_CATAMOUNT)
-#undef AIPS_CRAY_CATAMOUNT
-#endif
-#if defined(__LIB_CATAMOUNT__)
-#define AIPS_CRAY_CATAMOUNT
 #endif
 
 #if (defined(__ia64) || defined(__x86_64__) || defined(__aarch64__))
@@ -178,8 +89,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 #endif
 #else
 //  Automatically configure for known LITTLE ENDIAN systems
-#if (defined(AIPS_ALPHA) || defined(AIPS_I386) || defined(__x86_64__) || defined(__ARMEL__) || \
-     defined(__AARCH64EL__))
+#if (defined(AIPS_I386) || defined(__x86_64__) || defined(__ARMEL__) || defined(__AARCH64EL__))
 #define AIPS_LITTLE_ENDIAN
 #endif
 #endif

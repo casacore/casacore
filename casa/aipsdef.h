@@ -64,7 +64,7 @@ extern bool aips_debug_on;
 #endif
 
 // The restrict keyword is supported by some compilers only.
-#if !defined(AIPS_KAICC) && !defined(AIPS_INTELCC)
+#if !defined(AIPS_INTELCC)
 #if !defined(restrict)
 #define restrict
 #endif

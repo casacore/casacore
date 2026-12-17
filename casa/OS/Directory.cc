@@ -27,28 +27,11 @@
 #include <casacore/casa/OS/Directory.h>
 #include <casacore/casa/BasicSL/String.h>
 
-#if defined(AIPS_SOLARIS) || defined(AIPS_OSF)
-#if defined(AIPS_OSF)
-extern "C" {  // missing in system include file
-#endif
-#if defined(AIPS_SOLARIS)
-#undef _FILE_OFFSET_BITS
-#undef _LARGEFILE_SOURCE
-#endif
-#include <sys/statvfs.h>  // needed for statvfs
-#if defined(AIPS_OSF)
-}
-#endif
-#define statfs statvfs
-#elif defined(AIPS_DARWIN) || defined(AIPS_BSD)
+#if defined(AIPS_DARWIN) || defined(AIPS_BSD)
 #include <sys/param.h>
 #include <sys/mount.h>
 #else
 #include <sys/vfs.h>
-#if defined(AIPS_IRIX)
-#include <sys/statfs.h>
-#define f_bavail f_bfree
-#endif
 #endif
 
 #include <casacore/casa/OS/DirectoryIterator.h>
@@ -147,9 +130,6 @@ bool Directory::isEmpty() const {
 }
 
 double Directory::freeSpace() const {
-#if defined(AIPS_CRAY_PGI)
-  return 1e37;
-#else
   struct statfs buf;
 #if defined(AIPS_IRIX)
   if (statfs(itsFile.path().expandedName().c_str(), &buf, sizeof(buf), 0) < 0) {
@@ -160,14 +140,13 @@ double Directory::freeSpace() const {
                     strerror(errno)));
   }
   double bsize = buf.f_bsize;
-#if defined(AIPS_SOLARIS) || defined(AIPS_OSF)
+#if defined(AIPS_OSF)
   // # The fragment size usually contains the true block size.
   if (buf.f_frsize > 0) {
     bsize = buf.f_frsize;
   }
 #endif
   return bsize * buf.f_bavail;
-#endif
 }
 
 void Directory::create(bool overwrite) {
@@ -256,11 +235,6 @@ void Directory::copy(const Path& target, bool overwrite, bool setUserWritePermis
     SymLink(targetFile).remove();
   }
   // Copy the entire directory recursively using the system function cp.
-#if defined(AIPS_CRAY_PGI)
-  // On the Cray XT3 the system call is not supported, so we have to
-  // do it ourselves.
-  copyRecursive(targetName.expandedName());
-#else
   std::string command("cp -r '");
   command += itsFile.path().expandedName() + "' '" + targetName.expandedName() + "'";
   int result = system(command.c_str());
@@ -279,7 +253,6 @@ void Directory::copy(const Path& target, bool overwrite, bool setUserWritePermis
     if (result != 0)
       throw AipsError("Executing chmod command returned an error. Command was: " + command);
   }
-#endif
 }
 
 void Directory::copyRecursive(const std::string& target) const {

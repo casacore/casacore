@@ -29,9 +29,6 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Inputs/Input.h>
 #include <casacore/casa/OS/Timer.h>
-#if defined(AIPS_SOLARIS) || defined(AIPS_IRIX)
-#include <ieeefp.h>
-#endif
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/iomanip.h>
 
@@ -41,13 +38,7 @@
 
 inline bool isNaN_isnan(float val) { return (std::isnan(double(val))); }
 
-inline bool isNaN_isnanf(const float &val) {
-#if defined(AIPS_SOLARIS) || defined(AIPS_IRIX)
-  return (isnanf(val));
-#else
-  return (isnanfmacro(&val));
-#endif
-}
+inline bool isNaN_isnanf(const float &val) { return (isnanfmacro(&val)); }
 
 inline bool isNaN_ref(const float &x) {
   return (((*(int *)&(x) & 0x7f800000) == 0x7f800000) &&
