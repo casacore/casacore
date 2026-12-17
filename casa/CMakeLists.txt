@@ -151,7 +151,6 @@ OS/MemoryTrace.cc
 OS/LECanonicalConversion.cc
 OS/LECanonicalDataConversion.cc
 OS/LittleEndianConversion.cc
-OS/malloc.cc
 OS/Memory.cc
 OS/MemoryTrace.cc
 OS/ModcompConversion.cc
@@ -530,7 +529,6 @@ OS/IBMDataConversion.h
 OS/LECanonicalConversion.h
 OS/LECanonicalDataConversion.h
 OS/LittleEndianConversion.h
-OS/malloc.h
 OS/Memory.h
 OS/MemoryTrace.h
 OS/ModcompConversion.h
