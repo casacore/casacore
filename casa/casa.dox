@@ -58,7 +58,6 @@ namespace casacore {
 // Cmake option is given.
 //
 // A few pre-STL classes still exist though.
-// Regex and String are derived from their STL counterparts because
-// they add functionality.
+// Regex adds functionality on top of std::regex. Strings use std::string.
 
 }

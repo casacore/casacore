@@ -35,13 +35,15 @@
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Arrays/IPosition.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class StorageType>
 void ReadFITSin(PrimaryArray<StorageType> &fitsdata, Array<float> &data, bool &ok,
-                String &ErrorMessage, String *unitName, Vector<String> *axisNames,
+                std::string &ErrorMessage, std::string *unitName, Vector<std::string> *axisNames,
                 Vector<float> *refPixel, Vector<float> *refLocation, Vector<float> *delta,
-                std::map<String, double> *keywords, String *objectName) {
+                std::map<std::string, double> *keywords, std::string *objectName) {
   IPosition shape;
   bool deleteIt;
 
@@ -89,7 +91,7 @@ void ReadFITSin(PrimaryArray<StorageType> &fitsdata, Array<float> &data, bool &o
     }
   }
   if (keywords) {
-    String kwname;
+    std::string kwname;
     ConstFitsKeywordList &kwl = fitsdata.kwlist();
     kwl.first();
     const FitsKeyword *next = kwl.next();
@@ -122,7 +124,7 @@ void ReadFITSin(PrimaryArray<StorageType> &fitsdata, Array<float> &data, bool &o
     // This would not be necessary if ContFitsKeywordList had an exists()
     const FitsKeyword *kw = fitsdata.kwlist()(FITS::OBJECT);
     if (kw) {
-      (*objectName) = String(kw->asString(), kw->valStrlen());
+      (*objectName) = std::string(kw->asString(), kw->valStrlen());
     } else {
       (*objectName) = "";
     }

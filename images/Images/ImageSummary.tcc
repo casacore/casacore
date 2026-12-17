@@ -53,6 +53,8 @@
 
 #include <casacore/images/Images/ImageSummary.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -118,13 +120,13 @@ IPosition ImageSummary<T>::tileShape() const
 }
 
 template <class T>
-Vector<String> ImageSummary<T>::axisNames(bool pixelOrder) const {
-  Vector<String> tmp(cSys_p.worldAxisNames());
+Vector<std::string> ImageSummary<T>::axisNames(bool pixelOrder) const {
+  Vector<std::string> tmp(cSys_p.worldAxisNames());
   if (!pixelOrder) return tmp.copy();
   //
   // Every pixel axs must have a world axis, so don't check for removal
   //
-  Vector<String> tmp2(cSys_p.nPixelAxes());
+  Vector<std::string> tmp2(cSys_p.nPixelAxes());
   for (unsigned int pixelAxis = 0; pixelAxis < cSys_p.nPixelAxes(); pixelAxis++) {
     int worldAxis = cSys_p.pixelAxisToWorldAxis(pixelAxis);
     tmp2(pixelAxis) = tmp(worldAxis);
@@ -174,13 +176,13 @@ Vector<double> ImageSummary<T>::axisIncrements(bool pixelOrder) const {
 }
 
 template <class T>
-Vector<String> ImageSummary<T>::axisUnits(bool pixelOrder) const {
-  Vector<String> tmp(cSys_p.worldAxisUnits());
+Vector<std::string> ImageSummary<T>::axisUnits(bool pixelOrder) const {
+  Vector<std::string> tmp(cSys_p.worldAxisUnits());
   if (!pixelOrder) return tmp.copy();
   //
   // Every pixel axs must have a world axis, so don't check for removal
   //
-  Vector<String> tmp2(cSys_p.nPixelAxes());
+  Vector<std::string> tmp2(cSys_p.nPixelAxes());
   for (unsigned int pixelAxis = 0; pixelAxis < cSys_p.nPixelAxes(); pixelAxis++) {
     int worldAxis = cSys_p.pixelAxisToWorldAxis(pixelAxis);
     tmp2(pixelAxis) = tmp(worldAxis);
@@ -194,34 +196,34 @@ Unit ImageSummary<T>::units() const {
 }
 
 template <class T>
-String ImageSummary<T>::name() const {
+std::string ImageSummary<T>::name() const {
   const bool stripPath = true;
-  String name = pImage_p->name(stripPath);
+  std::string name = pImage_p->name(stripPath);
   if (name.length() == 0) {
-    name = String("Temporary_image");
+    name = "Temporary_image";
   }
   return name;
 }
 
 template <class T>
-String ImageSummary<T>::observer() const {
+std::string ImageSummary<T>::observer() const {
   return obsInfo_p.observer();
 }
 
 template <class T>
-String ImageSummary<T>::obsDate(MEpoch& epoch) const {
+std::string ImageSummary<T>::obsDate(MEpoch& epoch) const {
   epoch = obsInfo_p.obsDate();
   MVTime time = MVTime(epoch.getValue());
   return time.string(MVTime::YMD);
 }
 
 template <class T>
-String ImageSummary<T>::telescope() const {
+std::string ImageSummary<T>::telescope() const {
   return obsInfo_p.telescope();
 }
 
 template <class T>
-bool ImageSummary<T>::restFrequency(String& restFreqString, Quantum<double>& restFreq) const {
+bool ImageSummary<T>::restFrequency(std::string& restFreqString, Quantum<double>& restFreq) const {
   bool ok = false;
   int spectralAxis = CoordinateUtil::findSpectralAxis(cSys_p);
   if (spectralAxis >= 0) {
@@ -251,7 +253,8 @@ bool ImageSummary<T>::restFrequency(String& restFreqString, Quantum<double>& res
 }
 
 template <class T>
-bool ImageSummary<T>::frequencySystem(String& freqTypeString, MFrequency::Types& freqType) const {
+bool ImageSummary<T>::frequencySystem(std::string& freqTypeString,
+                                      MFrequency::Types& freqType) const {
   bool ok;
   int spectralAxis = CoordinateUtil::findSpectralAxis(cSys_p);
   if (spectralAxis >= 0) {
@@ -269,7 +272,8 @@ bool ImageSummary<T>::frequencySystem(String& freqTypeString, MFrequency::Types&
 }
 
 template <class T>
-bool ImageSummary<T>::directionSystem(String& dirTypeString, MDirection::Types& dirType) const {
+bool ImageSummary<T>::directionSystem(std::string& dirTypeString,
+                                      MDirection::Types& dirType) const {
   bool ok;
   Vector<int> pixelAxes, worldAxes;
   int coordinate;
@@ -295,28 +299,28 @@ bool ImageSummary<T>::hasAMask() const
 }
 
 template <class T>
-Vector<String> ImageSummary<T>::maskNames() const {
+Vector<std::string> ImageSummary<T>::maskNames() const {
   return pImage_p->regionNames(RegionHandler::Masks);
 }
 
 template <class T>
-Vector<String> ImageSummary<T>::regionNames() const {
+Vector<std::string> ImageSummary<T>::regionNames() const {
   return pImage_p->regionNames(RegionHandler::Regions);
 }
 
 template <class T>
-String ImageSummary<T>::defaultMaskName() const {
+std::string ImageSummary<T>::defaultMaskName() const {
   return pImage_p->getDefaultMask();
 }
 
 template <class T>
-String ImageSummary<T>::imageType() const {
+std::string ImageSummary<T>::imageType() const {
   return pImage_p->imageType();
 }
 
 template <class T>
-Vector<String> ImageSummary<T>::list(LogIO& os, const MDoppler::Types velocityType,
-                                     bool postLocally, const bool verbose) {
+Vector<std::string> ImageSummary<T>::list(LogIO& os, const MDoppler::Types velocityType,
+                                          bool postLocally, const bool verbose) {
   os << LogIO::NORMAL << endl;
   MEpoch epoch;
   obsDate(epoch);
@@ -328,7 +332,7 @@ Vector<String> ImageSummary<T>::list(LogIO& os, const MDoppler::Types velocityTy
   os << "Image type       : " << imageType() << endl;
   os << "Image quantity   : " << ImageInfo::imageType(imageInfo_p.imageType()) << endl;
   //
-  String list = makeMasksString();
+  std::string list = makeMasksString();
   os << "Pixel mask(s)    : " << list << endl;
   //
   list = makeRegionsString();
@@ -368,7 +372,8 @@ Vector<String> ImageSummary<T>::list(LogIO& os, const MDoppler::Types velocityTy
   // List CoordinateSystem.  The messages that were posted locally will
   // be still be stored in the sink and this function will fish them out.
 
-  const Vector<String>& messages = cSys_p.list(os, velocityType, shape(), tileShape(), postLocally);
+  const Vector<std::string>& messages =
+      cSys_p.list(os, velocityType, shape(), tileShape(), postLocally);
   return messages;
 }
 
@@ -380,15 +385,15 @@ bool ImageSummary<T>::setNewImage(const ImageInterface<T>& image) {
 }
 
 template <class T>
-String ImageSummary<T>::makeMasksString() const {
-  const String defaultMask = defaultMaskName();
-  const Vector<String> masks = maskNames();
+std::string ImageSummary<T>::makeMasksString() const {
+  const std::string defaultMask = defaultMaskName();
+  const Vector<std::string> masks = maskNames();
   const unsigned int nMasks = masks.nelements();
   if (nMasks == 0) {
     if (hasAMask()) {
-      return String("Parent is masked");
+      return "Parent is masked";
     } else {
-      return String("None");
+      return "None";
     }
   }
   //
@@ -416,10 +421,10 @@ String ImageSummary<T>::makeMasksString() const {
 }
 
 template <class T>
-String ImageSummary<T>::makeRegionsString() const {
-  const Vector<String> regions = regionNames();
+std::string ImageSummary<T>::makeRegionsString() const {
+  const Vector<std::string> regions = regionNames();
   const unsigned int nRegions = regions.nelements();
-  if (nRegions == 0) return String("None");
+  if (nRegions == 0) return "None";
   //
   ostringstream oss;
   unsigned int j = 0;

@@ -32,14 +32,15 @@
 #include <unistd.h>
 #include <errno.h>
 #include <cstring>
+#include <string>
 
 namespace casacore {
 
 MMapfdIO::MMapfdIO() : itsFileSize(0), itsPosition(0), itsPtr(nullptr), itsIsWritable(false) {}
 
-MMapfdIO::MMapfdIO(int fd, const String& fileName) : itsPtr(nullptr) { map(fd, fileName); }
+MMapfdIO::MMapfdIO(int fd, const std::string& fileName) : itsPtr(nullptr) { map(fd, fileName); }
 
-void MMapfdIO::map(int fd, const String& fileName) {
+void MMapfdIO::map(int fd, const std::string& fileName) {
   attach(fd, fileName);
   // Keep writable switch because it is used quite often.
   itsIsWritable = isWritable();

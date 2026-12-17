@@ -27,9 +27,11 @@
 #include <casacore/casa/HDF5/HDF5File.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-DataType hdf5imagePixelType(const String& fileName) {
+DataType hdf5imagePixelType(const std::string& fileName) {
   DataType retval = TpOther;
   if (HDF5File::isHDF5(fileName)) {
     try {
@@ -43,7 +45,7 @@ DataType hdf5imagePixelType(const String& fileName) {
   return retval;
 }
 
-bool isHDF5Image(const String& fileName) {
+bool isHDF5Image(const std::string& fileName) {
   // It is an image if it is an HDF5 file with group /coordinfo.
   bool retval = false;
   if (HDF5File::isHDF5(fileName)) {

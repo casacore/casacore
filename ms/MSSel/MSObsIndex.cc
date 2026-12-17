@@ -29,6 +29,8 @@
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/Arrays/ArrayUtil.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 //-------------------------------------------------------------------------
@@ -53,7 +55,7 @@ MSObservationIndex::MSObservationIndex(const MSObservation& observationTable)
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSObservationIndex::matchProjectCode(const String& projectCode) {
+Vector<int> MSObservationIndex::matchProjectCode(const std::string& projectCode) {
   // Match a project code
   // Input:
   //    projectCode        const String&            Project code

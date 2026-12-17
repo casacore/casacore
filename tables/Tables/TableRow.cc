@@ -37,6 +37,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ROTableRow::ROTableRow() : itsRecord(nullptr) { init(); }
@@ -46,7 +48,7 @@ ROTableRow::ROTableRow(const Table& table, bool storedColumnsOnly) : itsRecord(n
   create(table, storedColumnsOnly, false);
 }
 
-ROTableRow::ROTableRow(const Table& table, const Vector<String>& columnNames, bool exclude)
+ROTableRow::ROTableRow(const Table& table, const Vector<std::string>& columnNames, bool exclude)
     : itsRecord(nullptr) {
   init();
   create(table, columnNames, exclude, false);
@@ -82,10 +84,10 @@ void ROTableRow::copy(const ROTableRow& that) {
   }
 }
 
-Vector<String> ROTableRow::columnNames() const {
+Vector<std::string> ROTableRow::columnNames() const {
   const RecordDesc& desc = itsRecord->description();
   unsigned int nfield = desc.nfields();
-  Vector<String> names(nfield);
+  Vector<std::string> names(nfield);
   for (unsigned int i = 0; i < nfield; i++) {
     names(i) = desc.name(i);
   }
@@ -181,12 +183,12 @@ void ROTableRow::deleteObjects() {
         delete (RecordFieldPtr<Array<DComplex>>*)(itsFields[i]);
         break;
       case TpString:
-        delete (ScalarColumn<String>*)(itsColumns[i]);
-        delete (RecordFieldPtr<String>*)(itsFields[i]);
+        delete (ScalarColumn<std::string>*)(itsColumns[i]);
+        delete (RecordFieldPtr<std::string>*)(itsFields[i]);
         break;
       case TpArrayString:
-        delete (ArrayColumn<String>*)(itsColumns[i]);
-        delete (RecordFieldPtr<Array<String>>*)(itsFields[i]);
+        delete (ArrayColumn<std::string>*)(itsColumns[i]);
+        delete (RecordFieldPtr<Array<std::string>>*)(itsFields[i]);
         break;
       case TpRecord:
         delete (ScalarColumn<TableRecord>*)(itsColumns[i]);
@@ -239,7 +241,7 @@ void ROTableRow::create(const Table& table, bool storedColumnsOnly, bool writabl
   makeObjects(description);
 }
 
-void ROTableRow::create(const Table& table, const Vector<String>& columnNames, bool exclude,
+void ROTableRow::create(const Table& table, const Vector<std::string>& columnNames, bool exclude,
                         bool writable) {
   itsTable = table;
   // Loop through all column names.
@@ -257,7 +259,7 @@ void ROTableRow::create(const Table& table, const Vector<String>& columnNames, b
   makeObjects(description);
 }
 
-void ROTableRow::makeDescExclude(RecordDesc& description, const Vector<String>& columnNames,
+void ROTableRow::makeDescExclude(RecordDesc& description, const Vector<std::string>& columnNames,
                                  bool writable) {
   // Loop through all columns in the table.
   // Add it to the RecordDesc when the column is writable or
@@ -267,7 +269,7 @@ void ROTableRow::makeDescExclude(RecordDesc& description, const Vector<String>& 
   const TableDesc& tableDesc = itsTable.tableDesc();
   for (unsigned int i = 0; i < nrcol; i++) {
     if (!writable || itsTable.isColumnWritable(i)) {
-      const String& name = tableDesc[i].name();
+      const std::string& name = tableDesc[i].name();
       bool found = false;
       for (unsigned int j = 0; j < nrexcl; j++) {
         if (name == columnNames(j)) {
@@ -300,7 +302,7 @@ void ROTableRow::makeObjects(const RecordDesc& description) {
   // This makes a fast data copy possible.
   unsigned int nrfield = description.nfields();
   for (unsigned int i = 0; i < nrfield; i++) {
-    const String& name = description.name(i);
+    const std::string& name = description.name(i);
     TableColumn* tabColPtr = new TableColumn(itsTable, name);
     itsTabCols[i] = tabColPtr;
     switch (description.type(i)) {
@@ -345,8 +347,8 @@ void ROTableRow::makeObjects(const RecordDesc& description) {
         itsFields[i] = new RecordFieldPtr<DComplex>(*itsRecord, i);
         break;
       case TpString:
-        itsColumns[i] = new ScalarColumn<String>(itsTable, name);
-        itsFields[i] = new RecordFieldPtr<String>(*itsRecord, i);
+        itsColumns[i] = new ScalarColumn<std::string>(itsTable, name);
+        itsFields[i] = new RecordFieldPtr<std::string>(*itsRecord, i);
         break;
       case TpRecord:
         itsColumns[i] = new ScalarColumn<TableRecord>(itsTable, name);
@@ -393,8 +395,8 @@ void ROTableRow::makeObjects(const RecordDesc& description) {
         itsFields[i] = new RecordFieldPtr<Array<DComplex>>(*itsRecord, i);
         break;
       case TpArrayString:
-        itsColumns[i] = new ArrayColumn<String>(itsTable, name);
-        itsFields[i] = new RecordFieldPtr<Array<String>>(*itsRecord, i);
+        itsColumns[i] = new ArrayColumn<std::string>(itsTable, name);
+        itsFields[i] = new RecordFieldPtr<Array<std::string>>(*itsRecord, i);
         break;
       default:
         throw(
@@ -554,16 +556,16 @@ const TableRecord& ROTableRow::get(rownr_t rownr, bool alwaysRead) const {
         }
         break;
       case TpString:
-        (*(const ScalarColumn<String>*)(itsColumns[i]))
-            .get(rownr, *(*(RecordFieldPtr<String>*)itsFields[i]));
+        (*(const ScalarColumn<std::string>*)(itsColumns[i]))
+            .get(rownr, *(*(RecordFieldPtr<std::string>*)itsFields[i]));
         break;
       case TpArrayString:
         if (isDefined) {
-          (*(const ArrayColumn<String>*)(itsColumns[i]))
-              .get(rownr, *(*(RecordFieldPtr<Array<String>>*)itsFields[i]), true);
+          (*(const ArrayColumn<std::string>*)(itsColumns[i]))
+              .get(rownr, *(*(RecordFieldPtr<Array<std::string>>*)itsFields[i]), true);
         } else {
-          (*(RecordFieldPtr<Array<String>>*)(itsFields[i]))
-              .define(Array<String>(IPosition(ndim, 0)));
+          (*(RecordFieldPtr<Array<std::string>>*)(itsFields[i]))
+              .define(Array<std::string>(IPosition(ndim, 0)));
         }
         break;
       case TpRecord:
@@ -667,10 +669,11 @@ void ROTableRow::putField(rownr_t rownr, const TableRecord& record, int whichCol
       PutFieldArray<DComplex>(rownr, record, whichColumn, whichField);
       break;
     case TpString:
-      (*(ScalarColumn<String>*)(itsColumns[whichColumn])).put(rownr, record.asString(whichField));
+      (*(ScalarColumn<std::string>*)(itsColumns[whichColumn]))
+          .put(rownr, record.asString(whichField));
       break;
     case TpArrayString:
-      PutFieldArray<String>(rownr, record, whichColumn, whichField);
+      PutFieldArray<std::string>(rownr, record, whichColumn, whichField);
       break;
     case TpRecord:
       (*(ScalarColumn<TableRecord>*)(itsColumns[whichColumn]))
@@ -767,12 +770,12 @@ void ROTableRow::putRecord(rownr_t rownr) {
             .put(rownr, (*(RecordFieldPtr<Array<DComplex>>*)itsFields[i]).get());
         break;
       case TpString:
-        (*(ScalarColumn<String>*)(itsColumns[i]))
-            .put(rownr, (*(RecordFieldPtr<String>*)itsFields[i]).get());
+        (*(ScalarColumn<std::string>*)(itsColumns[i]))
+            .put(rownr, (*(RecordFieldPtr<std::string>*)itsFields[i]).get());
         break;
       case TpArrayString:
-        (*(ArrayColumn<String>*)(itsColumns[i]))
-            .put(rownr, (*(RecordFieldPtr<Array<String>>*)itsFields[i]).get());
+        (*(ArrayColumn<std::string>*)(itsColumns[i]))
+            .put(rownr, (*(RecordFieldPtr<Array<std::string>>*)itsFields[i]).get());
         break;
       case TpRecord:
         (*(ScalarColumn<TableRecord>*)(itsColumns[i]))
@@ -796,7 +799,7 @@ TableRow::TableRow(const Table& table, bool storedColumnsOnly) : ROTableRow() {
   create(table, storedColumnsOnly, true);
 }
 
-TableRow::TableRow(const Table& table, const Vector<String>& columnNames, bool exclude)
+TableRow::TableRow(const Table& table, const Vector<std::string>& columnNames, bool exclude)
     : ROTableRow() {
   if (!table.isWritable()) {
     throw(TableError("TableRow cannot be used: table is not writable"));

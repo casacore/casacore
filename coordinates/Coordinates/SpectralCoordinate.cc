@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/coordinates/Coordinates/SpectralCoordinate.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/coordinates/Coordinates/TabularCoordinate.h>
 #include <casacore/coordinates/Coordinates/LinearXform.h>
 #include <casacore/coordinates/Coordinates/LinearCoordinate.h>
@@ -49,6 +50,8 @@
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SpectralCoordinate::SpectralCoordinate()
@@ -70,7 +73,7 @@ SpectralCoordinate::SpectralCoordinate()
   restfreqs_p(0) = 0.0;
   makeVelocityMachine(velUnit_p, velType_p, unit_p, type_p, restfreqs_p(restfreqIdx_p));
   //
-  makeWCS(wcs_p, String("FREQ"), 0.0, 0.0, 1.0, 1.0, restfreqs_p(0));
+  makeWCS(wcs_p, std::string("FREQ"), 0.0, 0.0, 1.0, 1.0, restfreqs_p(0));
   to_hz_p = 1.0;
   to_m_p = 0.001;
   nativeType_p = SpectralCoordinate::FREQ;
@@ -100,7 +103,7 @@ SpectralCoordinate::SpectralCoordinate(MFrequency::Types type, double refVal, do
   //
   makeVelocityMachine(velUnit_p, velType_p, unit_p, type_p, restfreqs_p(restfreqIdx_p));
   //
-  makeWCS(wcs_p, String("FREQ"), refPix, refVal, inc, 1.0, restfreqs_p(0));
+  makeWCS(wcs_p, std::string("FREQ"), refPix, refVal, inc, 1.0, restfreqs_p(0));
   to_hz_p = 1.0;
   to_m_p = 0.001;
   nativeType_p = SpectralCoordinate::FREQ;
@@ -142,7 +145,7 @@ SpectralCoordinate::SpectralCoordinate(MFrequency::Types type, const Quantum<dou
   //
   makeVelocityMachine(velUnit_p, velType_p, unit_p, type_p, restfreqs_p(restfreqIdx_p));
   //
-  makeWCS(wcs_p, String("FREQ"), refPix, refVal.getValue(hz), inc.getValue(hz), 1.0,
+  makeWCS(wcs_p, std::string("FREQ"), refPix, refVal.getValue(hz), inc.getValue(hz), 1.0,
           restfreqs_p(0));
   to_hz_p = 1.0;
   to_m_p = 0.001;
@@ -216,7 +219,7 @@ SpectralCoordinate::SpectralCoordinate(MFrequency::Types type, const Quantum<Vec
 }
 
 SpectralCoordinate::SpectralCoordinate(MFrequency::Types freqType, MDoppler::Types velType,
-                                       const Vector<double>& velocities, const String& velUnit,
+                                       const Vector<double>& velocities, const std::string& velUnit,
                                        double restFrequency)
     : Coordinate(),
       type_p(freqType),
@@ -237,7 +240,7 @@ SpectralCoordinate::SpectralCoordinate(MFrequency::Types freqType, MDoppler::Typ
 
   // Convert to frequency
 
-  makeVelocityMachine(velUnit, velType, String("Hz"), freqType, restFrequency);
+  makeVelocityMachine(velUnit, velType, std::string("Hz"), freqType, restFrequency);
   Quantum<Vector<double>> frequencies = pVelocityMachine_p->makeFrequency(velocities);
 
   _setTabulatedFrequencies(frequencies.getValue());
@@ -258,8 +261,9 @@ SpectralCoordinate::SpectralCoordinate(MFrequency::Types freqType, MDoppler::Typ
 }
 
 SpectralCoordinate::SpectralCoordinate(MFrequency::Types freqType,
-                                       const Vector<double>& wavelengths, const String& waveUnit,
-                                       double restFrequency, bool inAir)
+                                       const Vector<double>& wavelengths,
+                                       const std::string& waveUnit, double restFrequency,
+                                       bool inAir)
     : Coordinate(),
       type_p(freqType),
       conversionType_p(type_p),
@@ -379,7 +383,7 @@ SpectralCoordinate::~SpectralCoordinate() {
 
 Coordinate::Type SpectralCoordinate::type() const { return Coordinate::SPECTRAL; }
 
-String SpectralCoordinate::showType() const { return String("Spectral"); }
+std::string SpectralCoordinate::showType() const { return "Spectral"; }
 
 unsigned int SpectralCoordinate::nPixelAxes() const { return 1; }
 
@@ -517,14 +521,14 @@ bool SpectralCoordinate::toPixelMany(Matrix<double>& pixel, const Matrix<double>
   return ok;
 }
 
-Vector<String> SpectralCoordinate::worldAxisNames() const {
-  Vector<String> tmp(1);
+Vector<std::string> SpectralCoordinate::worldAxisNames() const {
+  Vector<std::string> tmp(1);
   tmp[0] = axisName_p;
   return tmp;
 }
 
-Vector<String> SpectralCoordinate::worldAxisUnits() const {
-  Vector<String> tmp(1);
+Vector<std::string> SpectralCoordinate::worldAxisUnits() const {
+  Vector<std::string> tmp(1);
   tmp(0) = unit_p.getName();
   return tmp;
 }
@@ -583,7 +587,7 @@ Vector<double> SpectralCoordinate::referenceValue() const {
   return value;
 }
 
-bool SpectralCoordinate::setWorldAxisNames(const Vector<String>& names) {
+bool SpectralCoordinate::setWorldAxisNames(const Vector<std::string>& names) {
   bool ok = (names.nelements() == 1);
   if (!ok) {
     set_error("names vector must be of length 1");
@@ -593,7 +597,7 @@ bool SpectralCoordinate::setWorldAxisNames(const Vector<String>& names) {
   return ok;
 }
 
-bool SpectralCoordinate::setWorldAxisUnits(const Vector<String>& units) {
+bool SpectralCoordinate::setWorldAxisUnits(const Vector<std::string>& units) {
   if (!(units.nelements() == 1)) {
     set_error("units vector must be of length 1");
     return false;
@@ -601,7 +605,7 @@ bool SpectralCoordinate::setWorldAxisUnits(const Vector<String>& units) {
 
   // Find scale factor to convert old to new
 
-  String error;
+  std::string error;
   Vector<double> factor;
   bool ok = find_scale_factor(error, factor, units, worldAxisUnits());
   if (ok) {
@@ -633,8 +637,8 @@ bool SpectralCoordinate::setWorldAxisUnits(const Vector<String>& units) {
   return ok;
 }
 
-bool SpectralCoordinate::setVelocity(const String& velUnit, MDoppler::Types velType) {
-  static const Unit unitsKMS_b(String("km/s"));
+bool SpectralCoordinate::setVelocity(const std::string& velUnit, MDoppler::Types velType) {
+  static const Unit unitsKMS_b(std::string("km/s"));
   if (!velUnit.empty()) {
     Unit unit(velUnit);
     if (unit != unitsKMS_b) {
@@ -649,10 +653,10 @@ bool SpectralCoordinate::setVelocity(const String& velUnit, MDoppler::Types velT
   return true;
 }
 
-bool SpectralCoordinate::setWavelengthUnit(const String& waveUnit) {
-  static const Unit unitsM_b(String("m"));
+bool SpectralCoordinate::setWavelengthUnit(const std::string& waveUnit) {
+  static const Unit unitsM_b(std::string("m"));
 
-  String wu = waveUnit;
+  std::string wu = waveUnit;
 
   if (wu.empty()) {
     wu = "mm";  // the default
@@ -663,10 +667,10 @@ bool SpectralCoordinate::setWavelengthUnit(const String& waveUnit) {
     return false;
   }
 
-  String error;
+  std::string error;
   Vector<double> factor;
-  Vector<String> outUnit(1, "m");
-  Vector<String> inUnit(1, wu);
+  Vector<std::string> outUnit(1, "m");
+  Vector<std::string> inUnit(1, wu);
   if (!find_scale_factor(error, factor, outUnit, inUnit)) {
     set_error(error);
     return false;
@@ -686,27 +690,27 @@ bool SpectralCoordinate::setNativeType(const SpectralCoordinate::SpecType spcTyp
 
 // static bool stringtoSpecType(SpecType &specType, const String &stypeString) const;
 // String SpectralCoordinate::specTypetoString(SpecType specType)
-bool SpectralCoordinate::specTypetoString(String& stypeString, const SpecType& specType) {
+bool SpectralCoordinate::specTypetoString(std::string& stypeString, const SpecType& specType) {
   bool rvalue = true;
 
   switch (specType) {
     case FREQ:
-      stypeString = String("frequency");
+      stypeString = "frequency";
       break;
     case VRAD:
-      stypeString = String("radio velocity");
+      stypeString = "radio velocity";
       break;
     case VOPT:
-      stypeString = String("optical velocity");
+      stypeString = "optical velocity";
       break;
     case BETA:
-      stypeString = String("true");
+      stypeString = "true";
       break;
     case WAVE:
-      stypeString = String("wavelength");
+      stypeString = "wavelength";
       break;
     case AWAV:
-      stypeString = String("air wavelength");
+      stypeString = "air wavelength";
       break;
     default:
       rvalue = false;
@@ -717,7 +721,7 @@ bool SpectralCoordinate::specTypetoString(String& stypeString, const SpecType& s
 
 // static bool stringtoSpecType(SpecType &specType, const String &stypeString) const;
 // SpectralCoordinate::SpecType SpectralCoordinate::stringtoSpecType(String stypeString)
-bool SpectralCoordinate::stringtoSpecType(SpecType& specType, const String& stypeString) {
+bool SpectralCoordinate::stringtoSpecType(SpecType& specType, const std::string& stypeString) {
   if (!stypeString.compare("frequency")) {
     specType = FREQ;
     return true;
@@ -898,7 +902,7 @@ void SpectralCoordinate::setFrequencySystem(MFrequency::Types type, bool verbose
   MFrequency::Types oldType = type_p;
   type_p = type;
   deleteVelocityMachine();
-  makeVelocityMachine(String("km/s"), velType_p, unit_p, type_p, restfreqs_p(restfreqIdx_p));
+  makeVelocityMachine(std::string("km/s"), velType_p, unit_p, type_p, restfreqs_p(restfreqIdx_p));
 
   // The conversion machines are no longer viable. However, it is
   // is risky to re-create the machines with the new type_p.  This
@@ -947,8 +951,8 @@ bool SpectralCoordinate::transformFrequencySystem(MFrequency::Types type, const 
 
     if (pixelValues().nelements() > 1) {  // we have a tabular spectral coordinate
 
-      Vector<String> oldunits(worldAxisUnits());
-      Vector<String> tmpunits(1, "Hz");  // need freqs in Hz for setTabulatedFrequencies
+      Vector<std::string> oldunits(worldAxisUnits());
+      Vector<std::string> tmpunits(1, "Hz");  // need freqs in Hz for setTabulatedFrequencies
       setWorldAxisUnits(tmpunits);
       Vector<double> tpixels = _tabular->pixelValues();
       Vector<double> newFreqs(tpixels.size());
@@ -1122,7 +1126,7 @@ bool SpectralCoordinate::near(const Coordinate& other, const Vector<int>& exclud
   ostringstream oss;
   if (!exclude) {
     if (axisName_p != sCoord.axisName_p) {
-      set_error(String("The SpectralCoordinates have differing axis names"));
+      set_error(std::string("The SpectralCoordinates have differing axis names"));
       return false;
     }
   }
@@ -1130,7 +1134,7 @@ bool SpectralCoordinate::near(const Coordinate& other, const Vector<int>& exclud
   // Unit
 
   if (unit_p != sCoord.unit_p) {
-    set_error(String("The SpectralCoordinates have differing units"));
+    set_error(std::string("The SpectralCoordinates have differing units"));
     return false;
   }
 
@@ -1141,7 +1145,7 @@ bool SpectralCoordinate::near(const Coordinate& other, const Vector<int>& exclud
     const Vector<double>& thatVal = sCoord.referenceValue();
     if (!exclude) {
       if (!casacore::near(thisVal[0], thatVal[0])) {
-        set_error(String("The SpectralCoordinates have differing reference values"));
+        set_error(std::string("The SpectralCoordinates have differing reference values"));
         return false;
       }
     }
@@ -1153,7 +1157,7 @@ bool SpectralCoordinate::near(const Coordinate& other, const Vector<int>& exclud
     LinearXform thisVal(referencePixel(), increment(), linearTransform());
     LinearXform thatVal(sCoord.referencePixel(), sCoord.increment(), sCoord.linearTransform());
     if (!(thisVal.near(thatVal, excludeAxes))) {
-      set_error(String("The SpectralCoordinates have differing LinearXform components"));
+      set_error(std::string("The SpectralCoordinates have differing LinearXform components"));
       return false;
     }
   }
@@ -1173,10 +1177,10 @@ bool SpectralCoordinate::near(const Coordinate& other, const Vector<int>& exclud
   return true;
 }
 
-bool SpectralCoordinate::save(RecordInterface& container, const String& fieldName) const {
+bool SpectralCoordinate::save(RecordInterface& container, const std::string& fieldName) const {
   bool ok = (!container.isDefined(fieldName));
   if (ok) {
-    String system = MFrequency::showType(type_p);
+    std::string system = MFrequency::showType(type_p);
     //
     Record subrec;
     subrec.define("version", 2);  // Original unversioned was v 1 !
@@ -1203,7 +1207,7 @@ bool SpectralCoordinate::save(RecordInterface& container, const String& fieldNam
 
     // Conversion machine state
 
-    String error;
+    std::string error;
     Record subrec2;
     {
       MeasureHolder mh(direction_p);
@@ -1223,7 +1227,7 @@ bool SpectralCoordinate::save(RecordInterface& container, const String& fieldNam
       mh.toRecord(error, subrec3);
       subrec2.defineRecord("epoch", subrec3);
     }
-    String conversionType = MFrequency::showType(conversionType_p);
+    std::string conversionType = MFrequency::showType(conversionType_p);
     subrec2.define("system", conversionType);
     subrec.defineRecord("conversion", subrec2);
     //
@@ -1233,7 +1237,7 @@ bool SpectralCoordinate::save(RecordInterface& container, const String& fieldNam
 }
 
 SpectralCoordinate* SpectralCoordinate::restore(const RecordInterface& container,
-                                                const String& fieldName)
+                                                const std::string& fieldName)
 //
 // The SpectralCOordinate changed from always holding a TabularCoordinate
 // (which held either a tabular or non-tabular coordinate) to holding a
@@ -1269,7 +1273,7 @@ SpectralCoordinate* SpectralCoordinate::restoreVersion1(const RecordInterface& s
     return nullptr;
   }
   //
-  String system;
+  std::string system;
   subrec.get("system", system);
   MFrequency::Types freqSys;
 
@@ -1298,7 +1302,7 @@ SpectralCoordinate* SpectralCoordinate::restoreVersion1(const RecordInterface& s
 
   // Get stuff
 
-  String unit = pTabular->worldAxisUnits()(0);
+  std::string unit = pTabular->worldAxisUnits()(0);
 
   // Create new SpectralCoordinate  (will be in Hz regarldess of unit)
 
@@ -1335,7 +1339,7 @@ SpectralCoordinate* SpectralCoordinate::restoreVersion1(const RecordInterface& s
   delete pTabular;
   pTabular = nullptr;
   //
-  String formatUnit("");
+  std::string formatUnit("");
   if (subrec.isDefined("formatUnit")) {  // optional
     formatUnit = subrec.asString("formatUnit");
   }
@@ -1366,7 +1370,7 @@ SpectralCoordinate* SpectralCoordinate::restoreVersion2(const RecordInterface& s
     return nullptr;
   }
   //
-  String system;
+  std::string system;
   subrec.get("system", system);
   MFrequency::Types freqSys;
   //
@@ -1387,7 +1391,7 @@ SpectralCoordinate* SpectralCoordinate::restoreVersion2(const RecordInterface& s
 
   // Get unit
 
-  String unit;
+  std::string unit;
   if (!subrec.isDefined("unit")) {
     return nullptr;
   }
@@ -1395,7 +1399,7 @@ SpectralCoordinate* SpectralCoordinate::restoreVersion2(const RecordInterface& s
 
   // Get name
 
-  String name;
+  std::string name;
   if (!subrec.isDefined("name")) {
     return nullptr;
   }
@@ -1426,7 +1430,7 @@ SpectralCoordinate* SpectralCoordinate::restoreVersion2(const RecordInterface& s
     pTabular = nullptr;
   } else if (subrec.isDefined("wcs")) {
     double crval, crpix, cdelt, pc;
-    String ctype;
+    std::string ctype;
     if (!wcsRestore(crval, crpix, cdelt, pc, ctype, subrec.asRecord("wcs"))) return nullptr;
 
     // Make SC, will be in Hz regardless of units
@@ -1445,7 +1449,7 @@ SpectralCoordinate* SpectralCoordinate::restoreVersion2(const RecordInterface& s
 
   // Now set the actual units which will reset all of the (correct ?) internals
 
-  Vector<String> tmp(1);
+  Vector<std::string> tmp(1);
   tmp[0] = unit;
   pSpectral->setWorldAxisUnits(tmp);
 
@@ -1454,7 +1458,7 @@ SpectralCoordinate* SpectralCoordinate::restoreVersion2(const RecordInterface& s
   tmp[0] = name;
   pSpectral->setWorldAxisNames(tmp);
   //
-  String formatUnit("");
+  std::string formatUnit("");
   if (subrec.isDefined("formatUnit")) {  // optional
     formatUnit = subrec.asString("formatUnit");
   }
@@ -1480,7 +1484,7 @@ SpectralCoordinate* SpectralCoordinate::restoreVersion2(const RecordInterface& s
 
   // Wavelength conversion
 
-  String waveUnit("mm");
+  std::string waveUnit("mm");
   if (subrec.isDefined("waveUnit")) {  // optional
     formatUnit = subrec.asString("waveUnit");
   }
@@ -1504,7 +1508,7 @@ void SpectralCoordinate::restoreVelocity(SpectralCoordinate*& pSpectral,
   // velType was added after the initial deployment so its optional
 
   MDoppler::Types velType = MDoppler::RADIO;  // Must match what's defined
-  String velUnit("km/s");                     // in  Constructors
+  std::string velUnit("km/s");                // in  Constructors
   if (subrec.isDefined("velType")) {          // optional
     velType = static_cast<MDoppler::Types>(subrec.asInt("velType"));
   } else if (subrec.isDefined("prefVelType")) {  // name changed
@@ -1555,13 +1559,13 @@ void SpectralCoordinate::restoreConversion(SpectralCoordinate*& pSpectral,
   if (subrec.isDefined("conversion")) {
     Record subrec2 = subrec.asRecord("conversion");
     //
-    String tmp = subrec2.asString("system");
+    std::string tmp = subrec2.asString("system");
     MFrequency::Types conversionFreqSys;
     if (!MFrequency::getType(conversionFreqSys, tmp)) {
       conversionFreqSys = pSpectral->frequencySystem();
     }
     //
-    String error;
+    std::string error;
     MeasureHolder mhD;
     if (!mhD.fromRecord(error, subrec2.asRecord("direction"))) {
       delete pSpectral;
@@ -1622,7 +1626,7 @@ void SpectralCoordinate::toFITS(RecordInterface& header, unsigned int whichAxis,
                    header.shape("cdelt")(0) > int(whichAxis),
                AipsError);
 
-  Vector<String> ctype, cunit;
+  Vector<std::string> ctype, cunit;
 
   header.get("ctype", ctype);
   Vector<double> crval(header.toArrayDouble("crval"));
@@ -1637,7 +1641,7 @@ void SpectralCoordinate::toFITS(RecordInterface& header, unsigned int whichAxis,
     header.get("cunit", cunit);
   }
 
-  String Ctype, Cunit, Specsys;
+  std::string Ctype, Cunit, Specsys;
   double Crval, Cdelt, Crpix, Altrval, Altrpix;
   int Velref;
   bool HaveAlt;
@@ -1825,12 +1829,12 @@ Coordinate* SpectralCoordinate::makeFourierCoordinate(const Vector<bool>& axes,
     return nullptr;
   }
   //
-  const Vector<String>& units = worldAxisUnits();
-  const Vector<String>& names = worldAxisNames();
+  const Vector<std::string>& units = worldAxisUnits();
+  const Vector<std::string>& names = worldAxisNames();
   //
-  Vector<String> unitsCanon(units.copy());
-  Vector<String> unitsOut(units.copy());
-  Vector<String> namesOut(names.copy());
+  Vector<std::string> unitsCanon(units.copy());
+  Vector<std::string> unitsOut(units.copy());
+  Vector<std::string> namesOut(names.copy());
   //
   fourierUnits(namesOut[0], unitsOut[0], unitsCanon[0], Coordinate::SPECTRAL, 0, units[0],
                names[0]);
@@ -1881,10 +1885,10 @@ void SpectralCoordinate::deleteConversionMachines() {
   }
 }
 
-bool SpectralCoordinate::setFormatUnit(const String& unit) {
-  const Unit unitHZ(String("Hz"));
-  const Unit unitKMS(String("km/s"));
-  const Unit unitM(String("m"));
+bool SpectralCoordinate::setFormatUnit(const std::string& unit) {
+  const Unit unitHZ(std::string("Hz"));
+  const Unit unitKMS(std::string("km/s"));
+  const Unit unitM(std::string("m"));
   Unit t(unit);
   if (t != unitHZ && t != unitKMS && t != unitM) {
     return false;
@@ -1894,9 +1898,10 @@ bool SpectralCoordinate::setFormatUnit(const String& unit) {
   return true;
 }
 
-String SpectralCoordinate::format(String& units, Coordinate::formatType format, double worldValue,
-                                  unsigned int worldAxis, bool isAbsolute, bool showAsAbsolute,
-                                  int precision, bool usePrecForMixed) const {
+std::string SpectralCoordinate::format(std::string& units, Coordinate::formatType format,
+                                       double worldValue, unsigned int worldAxis, bool isAbsolute,
+                                       bool showAsAbsolute, int precision,
+                                       bool usePrecForMixed) const {
   AlwaysAssert(worldAxis < nWorldAxes(), AipsError);
 
   // Check format
@@ -1915,9 +1920,9 @@ String SpectralCoordinate::format(String& units, Coordinate::formatType format, 
   // then see if they are velocity.  If so, convert to
   // desired units.
 
-  static const Unit unitsHZ(String("Hz"));
-  static const Unit unitsKMS_c(String("km/s"));
-  static const Unit unitsM_c(String("m"));
+  static const Unit unitsHZ(std::string("Hz"));
+  static const Unit unitsKMS_c(std::string("km/s"));
+  static const Unit unitsM_c(std::string("m"));
   static Quantum<double> qVel;
   //   static Quantum<Double> qFreq;
   static Vector<double> vWave;
@@ -1930,7 +1935,7 @@ String SpectralCoordinate::format(String& units, Coordinate::formatType format, 
   }
   Unit unit(units);
   //
-  String theString;
+  std::string theString;
   if (units.empty() || unit == unitsHZ) {
     // Requested unit is empty or consistent with Hz.
 
@@ -2057,13 +2062,13 @@ void SpectralCoordinate::checkFormat(Coordinate::formatType& format, const bool)
 
 const Vector<double>& SpectralCoordinate::restFrequencies() const { return restfreqs_p; }
 
-String SpectralCoordinate::formatRestFrequencies() const {
+std::string SpectralCoordinate::formatRestFrequencies() const {
   const Vector<double>& rfs = restFrequencies();
   double rf = restFrequency();
-  String unit = worldAxisUnits()(0);
+  std::string unit = worldAxisUnits()(0);
   const unsigned int n = rfs.nelements();
   //
-  if (n == 0) return String("");
+  if (n == 0) return "";
 
   // It should never be that the active rest frequency is zero
   // but there is more than one.  Zero is often used when making
@@ -2092,8 +2097,8 @@ String SpectralCoordinate::formatRestFrequencies() const {
   return oss.str();
 }
 
-void SpectralCoordinate::makeWCS(::wcsprm& wcs, const String& ctype, double refPix, double refVal,
-                                 double inc, double pc, double restFreq) {
+void SpectralCoordinate::makeWCS(::wcsprm& wcs, const std::string& ctype, double refPix,
+                                 double refVal, double inc, double pc, double restFreq) {
   wcs.flag = -1;
   init_wcs(wcs, 1);
 
@@ -2118,14 +2123,14 @@ void SpectralCoordinate::makeWCS(::wcsprm& wcs, const String& ctype, double refP
 }
 
 bool SpectralCoordinate::wcsSave(RecordInterface& rec, const ::wcsprm& wcs,
-                                 const String& fieldName) const
+                                 const std::string& fieldName) const
 //
 // Save the things that come out of the wcs structure
 //
 {
   bool ok = (!rec.isDefined(fieldName));
   //
-  String ctype(wcs.ctype[0], 9);
+  std::string ctype(wcs.ctype[0], 9);
   if (ok) {
     Record subrec;
     subrec.define("crval", referenceValue()(0));
@@ -2140,7 +2145,7 @@ bool SpectralCoordinate::wcsSave(RecordInterface& rec, const ::wcsprm& wcs,
 }
 
 bool SpectralCoordinate::wcsRestore(double& crval, double& crpix, double& cdelt, double& pc,
-                                    String& ctype, const RecordInterface& rec) {
+                                    std::string& ctype, const RecordInterface& rec) {
   if (rec.isDefined("crval")) {
     rec.get("crval", crval);
   } else {

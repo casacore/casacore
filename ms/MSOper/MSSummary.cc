@@ -25,6 +25,7 @@
 // #
 
 #include <casacore/casa/aips.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Arrays.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Arrays/ArrayLogical.h>
@@ -59,6 +60,8 @@
 #include <casacore/casa/iomanip.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 //
@@ -81,7 +84,7 @@ MSSummary::MSSummary(const MeasurementSet* ms, float maxCacheMB)
       _listUnflaggedRowCount(false),
       _cacheSizeMB(maxCacheMB) {}
 
-MSSummary::MSSummary(const MeasurementSet* ms, const String msname, float maxCacheMB)
+MSSummary::MSSummary(const MeasurementSet* ms, const std::string msname, float maxCacheMB)
     : pMS(ms),
       _msmd(new MSMetaData(ms, maxCacheMB)),
       dashlin1(replicate("-", 80)),
@@ -111,7 +114,7 @@ int64_t MSSummary::nrow() const { return _msmd->nRows(); }
 //
 // Get ms name
 //
-String MSSummary::name() const {
+std::string MSSummary::name() const {
   if (!msname_p.empty()) return msname_p;
 
   return pMS->tableName();
@@ -226,7 +229,7 @@ void MSSummary::listMain(LogIO& os, Record& outRec, bool verbose, bool fillRecor
   MVTime startMVT(startTime / 86400.0), stopMVT(stopTime / 86400.0);
 
   MSMainColumns msmc(*pMS);
-  String timeref = msmc.time().keywordSet().subRecord("MEASINFO").asString("Ref");
+  std::string timeref = msmc.time().keywordSet().subRecord("MEASINFO").asString("Ref");
   // Output info
   os << "Data records: " << nrow() << "       Total elapsed time = " << exposTime << " seconds"
      << std::endl
@@ -258,13 +261,13 @@ void MSSummary::listMain(LogIO& os, Record& outRec, bool verbose, bool fillRecor
 
   // Field names:
   MSFieldColumns field(pMS->field());
-  Vector<String> fieldnames(field.name().getColumn());
+  Vector<std::string> fieldnames(field.name().getColumn());
   nVisPerField_.resize(fieldnames.nelements());
   nVisPerField_ = 0;
 
   // Observing Mode (State Table)
   MSStateColumns state(pMS->state());
-  Vector<String> obsModes(state.obsMode().getColumn());
+  Vector<std::string> obsModes(state.obsMode().getColumn());
 
   // Spw Ids
   MSDataDescColumns dd(pMS->dataDescription());
@@ -281,7 +284,7 @@ void MSSummary::listMain(LogIO& os, Record& outRec, bool verbose, bool fillRecor
   // Int widthInttim = 7;
 
   // Set up iteration over OBSID and ARRID:
-  Block<String> icols(2);
+  Block<std::string> icols(2);
   icols[0] = "OBSERVATION_ID";
   icols[1] = "ARRAY_ID";
   // TableIterator obsarriter(mstab,icols);
@@ -296,7 +299,7 @@ void MSSummary::listMain(LogIO& os, Record& outRec, bool verbose, bool fillRecor
       _msmd->getScanToTimeRangeMap();
   std::shared_ptr<const std::map<SubScanKey, MSMetaData::SubScanProperties>> ssprops =
       _msmd->getSubScanProperties(true);
-  std::shared_ptr<const std::map<SubScanKey, std::set<String>>> ssToIntents =
+  std::shared_ptr<const std::map<SubScanKey, std::set<std::string>>> ssToIntents =
       _msmd->getSubScanToIntentsMap();
   std::shared_ptr<const map<SubScanKey, rownr_t>> nrowMap = _msmd->getNRowMap(MSMetaData::BOTH);
   for (; iter != end; ++iter) {
@@ -306,7 +309,7 @@ void MSSummary::listMain(LogIO& os, Record& outRec, bool verbose, bool fillRecor
       // Report OBSID and ARRID, and header for listing:
       os << std::endl << "   ObservationID = " << obsid;
       os << "         ArrayID = " << arrid << std::endl;
-      String datetime = "  Date        Timerange                ";
+      std::string datetime = "  Date        Timerange                ";
       datetime.replace(24, 1, "(");
       datetime.replace(25, timeref.length(), timeref);
       datetime.replace(25 + timeref.length(), 1, ")");
@@ -340,7 +343,7 @@ void MSSummary::listMain(LogIO& os, Record& outRec, bool verbose, bool fillRecor
       double etime = timerange.second;
       double day = floor(MVTime(btime / C::day).day());
       const std::set<unsigned int>& spw = props.spws;
-      String name = fieldnames(siter->fieldID);
+      std::string name = fieldnames(siter->fieldID);
       if (verbose) {
         os.output().setf(ios::right, ios::adjustfield);
         os.output().width(widthLead);
@@ -399,7 +402,7 @@ void MSSummary::listMain(LogIO& os, Record& outRec, bool verbose, bool fillRecor
           os << intToScanMap.find(*spwiter)->second.getValue("s");
         }
         os << "] ";
-        const std::set<String>& intents = ssToIntents->find(*siter)->second;
+        const std::set<std::string>& intents = ssToIntents->find(*siter)->second;
         if (!intents.empty()) {
           os << intents;
         }
@@ -413,7 +416,7 @@ void MSSummary::listMain(LogIO& os, Record& outRec, bool verbose, bool fillRecor
         }
         Record scanRecord;
         Record subScanRecord;
-        String scanrecid = "scan_" + std::to_string(siter->scan);
+        std::string scanrecid = "scan_" + std::to_string(siter->scan);
         if (outRec.isDefined(scanrecid)) {
           scanRecord = outRec.asrwRecord(scanrecid);
           outRec.removeField(scanrecid);
@@ -461,7 +464,7 @@ void MSSummary::getScanSummary(Record& outRec) const {
   MVTime startMVT(startTime / 86400.0), stopMVT(stopTime / 86400.0);
 
   MSMainColumns msmc(*pMS);
-  String timeref = msmc.time().keywordSet().subRecord("MEASINFO").asString("Ref");
+  std::string timeref = msmc.time().keywordSet().subRecord("MEASINFO").asString("Ref");
   // outRec.define("numrecords", nrow());
   // outRec.define("IntegrationTime", exposTime);
   // outRec.define("BeginTime", startTime/C::day);
@@ -482,7 +485,7 @@ void MSSummary::getScanSummary(Record& outRec) const {
 
   // Field names:
   MSFieldColumns field(pMS->field());
-  Vector<String> fieldnames(field.name().getColumn());
+  Vector<std::string> fieldnames(field.name().getColumn());
   nVisPerField_.resize(fieldnames.nelements());
   nVisPerField_ = 0;
 
@@ -491,7 +494,7 @@ void MSSummary::getScanSummary(Record& outRec) const {
   Vector<int> specwindids(dd.spectralWindowId().getColumn());
 
   // Set up iteration over OBSID and ARRID:
-  Block<String> icols(2);
+  Block<std::string> icols(2);
   icols[0] = "OBSERVATION_ID";
   icols[1] = "ARRAY_ID";
   TableIterator obsarriter(mstab, icols);
@@ -507,7 +510,7 @@ void MSSummary::getScanSummary(Record& outRec) const {
     // Report OBSID and ARRID, and header for listing:
     //     os << std::endl << "   ObservationID = " << obsid;
     //     os << "         ArrayID = " << arrid << std::endl;
-    String datetime = "  Date        Timerange                ";
+    std::string datetime = "  Date        Timerange                ";
     datetime.replace(24, 1, "(");
     datetime.replace(25, timeref.length(), timeref);
     datetime.replace(25 + timeref.length(), 1, ")");
@@ -515,7 +518,7 @@ void MSSummary::getScanSummary(Record& outRec) const {
     //     os << "Scan  FldId FieldName    nVis   Int(s)   SpwIds" << std::endl;
 
     // Setup iteration over timestamps within this iteration:
-    Block<String> jcols(2);
+    Block<std::string> jcols(2);
     jcols[0] = "SCAN_NUMBER";
     jcols[1] = "TIME";
     TableIterator stiter(obsarrtab, jcols);
@@ -626,7 +629,7 @@ void MSSummary::getScanSummary(Record& outRec) const {
 
           Record scanRecord;
           Record subScanRecord;
-          String scanrecid = std::to_string(lastscan);
+          std::string scanrecid = std::to_string(lastscan);
           if (outRec.isDefined(scanrecid)) {
             scanRecord = outRec.asrwRecord(scanrecid);
             outRec.removeField(scanrecid);
@@ -696,7 +699,7 @@ void MSSummary::getScanSummary(Record& outRec) const {
     // Print out final scan's times, fields, ddis
     Record scanRecord;
     Record subScanRecord;
-    String scanrecid = std::to_string(lastscan);
+    std::string scanrecid = std::to_string(lastscan);
     if (outRec.isDefined(scanrecid)) {
       scanRecord = outRec.asrwRecord(scanrecid);
       outRec.removeField(scanrecid);
@@ -729,9 +732,9 @@ void MSSummary::listAntenna(LogIO& os, bool verbose) const {
   // Determine antennas  present in the main table
   const std::set<int>& antIds = _msmd->getUniqueAntennaIDs();
   unsigned int nAnt = antIds.size();
-  std::map<String, std::set<unsigned int>> namesToIDsMap;
-  vector<String> names = _msmd->getAntennaNames(namesToIDsMap);
-  vector<String> stations = _msmd->getAntennaStations();
+  std::map<std::string, std::set<unsigned int>> namesToIDsMap;
+  vector<std::string> names = _msmd->getAntennaNames(namesToIDsMap);
+  vector<std::string> stations = _msmd->getAntennaStations();
   if (verbose) {
     // Detailed antenna list
     std::string title;
@@ -844,7 +847,7 @@ void MSSummary::listAntenna(LogIO& os, bool verbose) const {
   } else {
     // Horizontal list of the stations names:
     os << "Antennas: " << nAnt << " 'name'='station' " << std::endl;
-    String line, leader;
+    std::string line, leader;
     int last = *antIds.begin() - 1;
     std::set<int>::const_iterator iter = antIds.begin();
     std::set<int>::const_iterator end = antIds.end();
@@ -990,8 +993,8 @@ void MSSummary::listField(LogIO& os, Record& outrec, bool verbose, bool fillReco
     }
     os << std::endl;
     // loop through fields
-    vector<String> fieldNames = _msmd->getFieldNames();
-    vector<String> codes = _msmd->getFieldCodes();
+    vector<std::string> fieldNames = _msmd->getFieldNames();
+    vector<std::string> codes = _msmd->getFieldCodes();
     std::set<int>::const_iterator fiter = uniqueFields.begin();
     std::set<int>::const_iterator fend = uniqueFields.end();
     vector<int> sourceIDs = _msmd->getFieldTableSourceIDs();
@@ -1003,7 +1006,7 @@ void MSSummary::listField(LogIO& os, Record& outrec, bool verbose, bool fillReco
         MDirection mRaDec = phaseDirs[fld];
         MVAngle mvRa = mRaDec.getAngle().getValue()(0);
         MVAngle mvDec = mRaDec.getAngle().getValue()(1);
-        String name = fieldNames[fld];
+        std::string name = fieldNames[fld];
         if (name.length() > 20) {
           name.replace(19, 1, "*");
         }
@@ -1045,7 +1048,7 @@ void MSSummary::listField(LogIO& os, Record& outrec, bool verbose, bool fillReco
           fieldrec.define("code", codes[fld]);
           MeasureHolder mh(mRaDec);
           Record dirrec;
-          String err;
+          std::string err;
           mh.toRecord(err, dirrec);
           fieldrec.defineRecord("direction", dirrec);
           std::string fieldrecid = "field_" + std::to_string(fld);
@@ -1119,7 +1122,7 @@ void MSSummary::listObservation(LogIO& os, bool verbose) const {
   os << LogIO::POST;
 }
 
-String formatTime(const double time) {
+std::string formatTime(const double time) {
   MVTime mvtime(Quantity(time, "s"));
   Time t = mvtime.getTime();
   std::ostringstream os;
@@ -1137,9 +1140,9 @@ void MSSummary::listHistory(LogIO& os) const {
     unsigned int nmessages = msHis.time().nrow();
     os << "History table entries: " << nmessages << std::endl << LogIO::POST;
     const ScalarColumn<double>& theTimes((msHis.time()));
-    const ScalarColumn<String>& messOrigin((msHis.origin()));
-    const ScalarColumn<String>& messString((msHis.message()));
-    const ScalarColumn<String>& messPriority((msHis.priority()));
+    const ScalarColumn<std::string>& messOrigin((msHis.origin()));
+    const ScalarColumn<std::string>& messString((msHis.message()));
+    const ScalarColumn<std::string>& messPriority((msHis.priority()));
     for (unsigned int i = 0; i < nmessages; i++) {
       Quantity tmpq(theTimes(i), "s");
       MVTime mvtime(tmpq);
@@ -1236,7 +1239,7 @@ void MSSummary::listSource(LogIO& os, bool verbose) const {
         MDirection mRaDec = msSC.directionMeas()(row);
         MVAngle mvRa = mRaDec.getAngle().getValue()(0);
         MVAngle mvDec = mRaDec.getAngle().getValue()(1);
-        String name = msSC.name()(row);
+        std::string name = msSC.name()(row);
         if (name.length() > 20) name.replace(19, 1, "*");
 
         os.output().setf(ios::left, ios::adjustfield);
@@ -1491,9 +1494,9 @@ void MSSummary::listSpectralAndPolInfo(LogIO& os, bool, bool) const {
     os << " (" << uniqueSpws.size() << " unique spectral windows and ";
     os << uniquePolIDs.size() << " unique polarization setups)" << std::endl;
 
-    vector<String> names = _msmd->getSpwNames();
+    vector<std::string> names = _msmd->getSpwNames();
     int widthName = 5;
-    for (vector<String>::const_iterator iter = names.begin(); iter != names.end(); ++iter) {
+    for (vector<std::string>::const_iterator iter = names.begin(); iter != names.end(); ++iter) {
       widthName = max(widthName, (int)iter->size());
     }
     // Define the column widths
@@ -1692,7 +1695,7 @@ void MSSummary::listTables(LogIO& os, bool verbose) const {
   tableRows(16) = (pMS->sysCal().isNull() ? -1 : (int64_t)pMS->sysCal().nrow());
   tableRows(17) = (pMS->weather().isNull() ? -1 : (int64_t)pMS->weather().nrow());
 
-  Vector<String> rowStrings(18), tableStrings(18);
+  Vector<std::string> rowStrings(18), tableStrings(18);
   rowStrings = " rows";
   tableStrings(0) = "MAIN";
   tableStrings(1) = "ANTENNA";

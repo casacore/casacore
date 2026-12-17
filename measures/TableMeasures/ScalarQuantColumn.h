@@ -30,13 +30,14 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Quanta/Quantum.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class Table;
 template <class T>
 class ScalarColumn;
-class String;
 class Unit;
 
 // <summary>
@@ -126,12 +127,12 @@ class ScalarQuantColumn {
 
   // Create the ScalarQuantColumn from the specified table and column name.
   // The default unit for data retrieved is the unit in which they were stored.
-  ScalarQuantColumn(const Table& tab, const String& columnName);
+  ScalarQuantColumn(const Table& tab, const std::string& columnName);
 
   // Create the ScalarQuantColumn from the specified table and column name.
   // The default unit for data retrieved is the given unit (the data is
   // converted as needed).
-  ScalarQuantColumn(const Table& tab, const String& columnName, const Unit&);
+  ScalarQuantColumn(const Table& tab, const std::string& columnName, const Unit&);
 
   // Copy constructor (copy semantics).
   ScalarQuantColumn(const ScalarQuantColumn<T>& that);
@@ -144,8 +145,8 @@ class ScalarQuantColumn {
   // Attach a column to the object. Optionally supply a default unit
   // which has the same meaning as the constructor unit argument.
   // <group name="attach">
-  void attach(const Table& tab, const String& columnName);
-  void attach(const Table& tab, const String& columnName, const Unit&);
+  void attach(const Table& tab, const std::string& columnName);
+  void attach(const Table& tab, const std::string& columnName, const Unit&);
   // </group>
 
   // Get the quantum stored in the specified row.
@@ -179,7 +180,7 @@ class ScalarQuantColumn {
 
   // Returns the column's value for Units as a string.
   // An empty string is returned if the column has variable units.
-  const String& getUnits() const { return itsUnit.getName(); }
+  const std::string& getUnits() const { return itsUnit.getName(); }
 
   // Test if the object is null.
   bool isNull() const { return (itsDataCol == nullptr); }
@@ -200,13 +201,13 @@ class ScalarQuantColumn {
   Unit itsUnit;
 
   // Get access to itsUnitsCol.
-  const ScalarColumn<String>* unitsCol() const { return itsUnitsCol; }
+  const ScalarColumn<std::string>* unitsCol() const { return itsUnitsCol; }
 
  private:
   // # The underlying data column stores the quantum column's data.
   ScalarColumn<T>* itsDataCol;
   // # Variable units column if applicable.
-  ScalarColumn<String>* itsUnitsCol;
+  ScalarColumn<std::string>* itsUnitsCol;
   // # Unit to retrieve the data in.
   Unit itsUnitOut;
   // # Convert unit when getting data?
@@ -220,7 +221,7 @@ class ScalarQuantColumn {
   bool operator==(const ScalarQuantColumn<T>& that);
 
   // Initialize the ScalarQuantColumn from the specified table and column.
-  void init(const Table& tab, const String& columnName);
+  void init(const Table& tab, const std::string& columnName);
 
   // Deletes allocated memory etc. Called by destructor and any member
   // which needs to reallocate data.

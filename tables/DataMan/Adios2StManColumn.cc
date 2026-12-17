@@ -25,16 +25,18 @@
 
 #include "Adios2StManColumn.h"
 
+#include <string>
+
 namespace casacore {
 
-Adios2StManColumn::Adios2StManColumn(Adios2StMan::impl *aParent, int aDataType, String aColName,
-                                     std::shared_ptr<adios2::IO> aAdiosIO)
+Adios2StManColumn::Adios2StManColumn(Adios2StMan::impl *aParent, int aDataType,
+                                     std::string aColName, std::shared_ptr<adios2::IO> aAdiosIO)
     : StManColumnBase(aDataType),
       itsStManPtr(aParent),
       itsColumnName(aColName),
       itsAdiosIO(aAdiosIO) {}
 
-String Adios2StManColumn::getColumnName() { return itsColumnName; }
+std::string Adios2StManColumn::getColumnName() { return itsColumnName; }
 
 void Adios2StManColumn::setShapeColumn(const IPosition &aShape) {
   isShapeFixed = true;
@@ -362,8 +364,8 @@ void Adios2StManColumnT<std::string>::create(std::shared_ptr<adios2::Engine> aAd
   itsAdiosEngine = aAdiosEngine;
 }
 
-void Adios2StManColumn::putString(rownr_t rownr, const String *dataPtr) {
-  std::string variableName = static_cast<std::string>(itsColumnName) + std::to_string(rownr);
+void Adios2StManColumn::putString(rownr_t rownr, const std::string *dataPtr) {
+  std::string variableName = itsColumnName + std::to_string(rownr);
   adios2::Variable<std::string> v = itsAdiosIO->InquireVariable<std::string>(variableName);
   if (!v) {
     v = itsAdiosIO->DefineVariable<std::string>(variableName);
@@ -371,8 +373,8 @@ void Adios2StManColumn::putString(rownr_t rownr, const String *dataPtr) {
   itsAdiosEngine->Put(v, reinterpret_cast<const std::string *>(dataPtr), adios2::Mode::Sync);
 }
 
-void Adios2StManColumn::getString(rownr_t rownr, String *dataPtr) {
-  std::string variableName = static_cast<std::string>(itsColumnName) + std::to_string(rownr);
+void Adios2StManColumn::getString(rownr_t rownr, std::string *dataPtr) {
+  std::string variableName = itsColumnName + std::to_string(rownr);
   adios2::Variable<std::string> v = itsAdiosIO->InquireVariable<std::string>(variableName);
   if (v) {
     itsAdiosEngine->Get(v, reinterpret_cast<std::string *>(dataPtr), adios2::Mode::Sync);
@@ -380,10 +382,10 @@ void Adios2StManColumn::getString(rownr_t rownr, String *dataPtr) {
 }
 
 void Adios2StManColumnString::putArrayV(rownr_t rownr, const ArrayBase &data) {
-  String combined;
+  std::string combined;
   bool deleteIt;
-  auto *arrayPtr = reinterpret_cast<const Array<String> *>(&data);
-  const String *dataPtr = arrayPtr->getStorage(deleteIt);
+  auto *arrayPtr = reinterpret_cast<const Array<std::string> *>(&data);
+  const std::string *dataPtr = arrayPtr->getStorage(deleteIt);
   for (auto &i : *arrayPtr) {
     combined = combined + i + itsStringArrayBarrier;
   }
@@ -392,11 +394,11 @@ void Adios2StManColumnString::putArrayV(rownr_t rownr, const ArrayBase &data) {
 }
 
 void Adios2StManColumnString::getArrayV(rownr_t rownr, ArrayBase &data) {
-  String combined;
+  std::string combined;
   getString(rownr, &combined);
   bool deleteIt;
-  auto *arrayPtr = reinterpret_cast<Array<String> *>(&data);
-  String *dataPtr = arrayPtr->getStorage(deleteIt);
+  auto *arrayPtr = reinterpret_cast<Array<std::string> *>(&data);
+  std::string *dataPtr = arrayPtr->getStorage(deleteIt);
   size_t pos = 0;
   for (auto &i : *arrayPtr) {
     size_t found = combined.find(itsStringArrayBarrier, pos);

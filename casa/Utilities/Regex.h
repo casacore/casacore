@@ -30,7 +30,9 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/iosfwd.h>
 #include <regex>
-#include <casacore/casa/BasicSL/String.h>
+#include <string>
+#include <algorithm>
+#include <string_view>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -206,58 +208,58 @@ class Regex : public std::regex {
   // syntax to the new ECMAScript syntax.
   // If fast=True, matching efficiency is preferred over efficiency constructing
   // the regex object.
-  explicit Regex(const String& exp, bool fast = false, bool toECMAScript = true);
+  explicit Regex(const std::string& exp, bool fast = false, bool toECMAScript = true);
 
   // Construct a new regex (using the default Regex constructor arguments).
-  void operator=(const String& str);
+  void operator=(const std::string& str);
 
   // Convert the possibly old-style regex to the Ecma regex which means
   // that unescaped [ and ] inside a bracket expression will be escaped and
   // that a numeric character after a backreference is enclosed in brackets
   // (otherwise the backreference uses multiple characters).
-  static String toEcma(const String& rx);
+  static std::string toEcma(const std::string& rx);
 
   // Convert a shell-like pattern to a regular expression string.
   // This is useful for people who are more familiar with patterns
   // than with regular expressions.
-  static String fromPattern(const String& pattern);
+  static std::string fromPattern(const std::string& pattern);
 
   // Convert an SQL-like pattern to a regular expression string.
   // This is useful TaQL which mimics SQL.
-  static String fromSQLPattern(const String& pattern);
+  static std::string fromSQLPattern(const std::string& pattern);
 
   // Convert a normal string to a regular expression string.
   // This consists of escaping the special characters.
   // This is useful when one wants to provide a normal string
   // (which may contain special characters) to a function working
   // on regular expressions.
-  static String fromString(const String& str);
+  static std::string fromString(const std::string& str);
 
   // Create a case-insensitive regular expression string from the given
   // regular expression string.
   // It does it by inserting the lowercase and uppercase version of
   // characters in the input string into the output string.
-  static String makeCaseInsensitive(const String& str);
+  static std::string makeCaseInsensitive(const std::string& str);
 
   // Get the regular expression string.
-  const String& regexp() const { return itsStr; }
+  const std::string& regexp() const { return itsStr; }
 
   // Test if the regular expression matches (first part of) string <src>s</src>.
   // The return value gives the length of the matching string part,
-  // or String::npos if there is no match or an error.
+  // or <src>std::string::npos</src> if there is no match or an error.
   // The string has <src>len</src> characters and the test starts at
   // position <src>pos</src>. The string may contain null characters.
   // Negative p is allowed to define the start from the end.
   //
   // <note role=tip>
-  // Use the appropriate <linkto class=String>String</linkto> functions
-  // to test if a string matches a regular expression.
+  // Use <src>RegexMatches</src> to test if a string matches a regular expression.
   // <src>Regex::match</src> is pretty low-level.
   // </note>
-  String::size_type match(const char* s, String::size_type len, String::size_type pos = 0) const;
+  std::string::size_type match(const char* s, std::string::size_type len,
+                               std::string::size_type pos = 0) const;
 
   // Test if the regular expression matches the entire string.
-  bool fullMatch(const char* s, String::size_type len) const;
+  bool fullMatch(const char* s, std::string::size_type len) const;
 
   // Test if the regular expression occurs anywhere in string <src>s</src>.
   // The return value gives the position of the first substring
@@ -267,25 +269,25 @@ class Regex : public std::regex {
   // position <src>pos</src>. The string may contain null characters.
   // If the pos given is negative, the search starts -pos from the end.
   // <note role=tip>
-  // Use the appropriate <linkto class=String>String</linkto> functions
-  // to test if a regular expression occurs in a string.
+  // Use <src>RegexIndex</src> to check where a regular expression occurs in a string.
   // <src>Regex::search</src> is pretty low-level.
   // </note>
   // <group>
-  String::size_type search(const char* s, String::size_type len, int& matchlen, int pos = 0) const;
-  String::size_type find(const char* s, String::size_type len, int& matchlen,
-                         String::size_type pos = 0) const;
+  std::string::size_type search(const char* s, std::string::size_type len, int& matchlen,
+                                int pos = 0) const;
+  std::string::size_type find(const char* s, std::string::size_type len, int& matchlen,
+                              std::string::size_type pos = 0) const;
   // </group>
 
   // Search backwards.
-  String::size_type searchBack(const char* s, String::size_type len, int& matchlen,
-                               unsigned int pos) const;
+  std::string::size_type searchBack(const char* s, std::string::size_type len, int& matchlen,
+                                    unsigned int pos) const;
 
   // Write the regex string.
   friend ostream& operator<<(ostream& ios, const Regex& exp);
 
  protected:
-  String itsStr;  // the reg. exp. string
+  std::string itsStr;  // the reg. exp. string
 };
 
 // some built in regular expressions

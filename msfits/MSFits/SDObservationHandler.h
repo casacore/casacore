@@ -31,6 +31,8 @@
 #include <casacore/tables/Tables/ScalarColumn.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -39,7 +41,6 @@ class MeasurementSet;
 class MSObservation;
 class MSObservationColumns;
 class Record;
-class String;
 
 // <summary>
 // </summary>
@@ -107,7 +108,7 @@ class SDObservationHandler {
   void resetRow(const Record &row);
 
   // fill - a new row is added only when necessary
-  void fill(const Record &row, const String &telescopeName, const Vector<double> &timeRange);
+  void fill(const Record &row, const std::string &telescopeName, const Vector<double> &timeRange);
 
   // get the current observation ID
   int observationId() { return rownr_p; }
@@ -117,7 +118,7 @@ class SDObservationHandler {
 
  private:
   ColumnsIndex *index_p;
-  RecordFieldPtr<String> telescopeKey_p, observerKey_p, projectKey_p, ns_obsidKey_p;
+  RecordFieldPtr<std::string> telescopeKey_p, observerKey_p, projectKey_p, ns_obsidKey_p;
   RecordFieldPtr<double> releaseDateKey_p;
   RecordFieldPtr<bool> flagRowKey_p;
 
@@ -126,10 +127,10 @@ class SDObservationHandler {
 
   int rownr_p;
 
-  ScalarColumn<String> nsObsIdCol_p;
+  ScalarColumn<std::string> nsObsIdCol_p;
 
   // pointers to fields in record, only used if attached
-  RORecordFieldPtr<String> observer_p, projid_p, obsid_p;
+  RORecordFieldPtr<std::string> observer_p, projid_p, obsid_p;
   RORecordFieldPtr<double> releaseDate_p;
   RORecordFieldPtr<bool> flagRow_p;
   RORecordFieldPtr<Array<double>> timeRange_p;

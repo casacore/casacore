@@ -30,7 +30,6 @@
 #include <casacore/tables/Tables/TVecScaCol.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
 #include <casacore/tables/Tables/TableError.h>
-#include <casacore/casa/BasicSL/String.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 

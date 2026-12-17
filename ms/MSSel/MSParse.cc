@@ -28,6 +28,8 @@
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/ostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MeasurementSet* MSParse::ms_p = nullptr;
@@ -37,13 +39,13 @@ MSSelectableTable* MSParse::msInterface_p = nullptr;
 MSParse::MSParse() : tempMSInterface_p(nullptr) { tempMSInterface_p = new MSInterface(); }
 
 // # Constructor with given ms name.
-MSParse::MSParse(const MeasurementSet* ms, const String& shorthand)
+MSParse::MSParse(const MeasurementSet* ms, const std::string& shorthand)
     : shorthand_p(shorthand), tempMSInterface_p(nullptr) {
   ms_p = const_cast<MeasurementSet*>(ms);
   tempMSInterface_p = new MSInterface(*ms);
 }
 
-MSParse::MSParse(const MSSelectableTable* msLike, const String& shorthand)
+MSParse::MSParse(const MSSelectableTable* msLike, const std::string& shorthand)
     : shorthand_p(shorthand), tempMSInterface_p(nullptr) {
   msInterface_p = const_cast<MSSelectableTable*>(msLike);
 }
@@ -60,9 +62,9 @@ MSParse& MSParse::operator=(const MSParse& that) {
   return *this;
 }
 
-bool MSParse::test(const String& str) const { return (shorthand_p == str ? true : false); }
+bool MSParse::test(const std::string& str) const { return (shorthand_p == str ? true : false); }
 
-String& MSParse::shorthand() { return shorthand_p; }
+std::string& MSParse::shorthand() { return shorthand_p; }
 
 MeasurementSet* MSParse::ms() {
   if (msInterface_p != nullptr)

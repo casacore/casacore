@@ -36,6 +36,8 @@
 #include <casacore/casa/Containers/ValueHolder.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 namespace TableParseUtil {
@@ -63,7 +65,7 @@ namespace TableParseUtil {
 // so usually something like my.ms::ANTENNA is the only 'complicated' spec used.
 // Note that splitting on a dot as in option 7) is done after trying that part as an
 // ordinary table name to handle .. in a case such as '../my.tab::SUB' correctly.
-Table getTable(int tabnr, const String& name, const Table& ftab,
+Table getTable(int tabnr, const std::string& name, const Table& ftab,
                const std::vector<const Table*>& tempTables,
                const std::vector<TableParseQuery*>& stack, bool alwaysOpen) {
   // A table from a nested query.
@@ -74,10 +76,11 @@ Table getTable(int tabnr, const String& name, const Table& ftab,
   Table table;
   unsigned int stSub = 0;
   unsigned int stPart = 0;
-  Vector<String> subs = stringToVector(name, std::regex("::"));
+  Vector<std::string> subs = stringToVector(name, std::regex("::"));
   // No part, except first one, can be empty (unless :: is given).
   if (name != "::") {
-    if (subs.size() == 0 || (subs.size() > 1 && anyEQ(subs(Slice(1, subs.size() - 1)), String()))) {
+    if (subs.size() == 0 ||
+        (subs.size() > 1 && anyEQ(subs(Slice(1, subs.size() - 1)), std::string()))) {
       throw TableInvExpr("'" + name + "' is an invalid table name specification");
     }
   }
@@ -86,7 +89,7 @@ Table getTable(int tabnr, const String& name, const Table& ftab,
   // An empty part means that an ordinary table name such as ../tab might be given.
   // If not, it must indicate the first available table in a previous query.
   stPart = 1;  // indicate first part is handled.
-  Vector<String> parts = stringToVector(subs[0], '.');
+  Vector<std::string> parts = stringToVector(subs[0], '.');
   if (parts.size() == 0 || parts[0].empty()) {
     if (!subs[0].empty()) {
       if (Table::isReadable(subs[0])) {
@@ -97,7 +100,7 @@ Table getTable(int tabnr, const String& name, const Table& ftab,
     }
     if (table.isNull()) {
       // Not a table name. Try it as first table in previous query.
-      table = TableParseTableList::findTable(String(), true, stack).table();
+      table = TableParseTableList::findTable(std::string(), true, stack).table();
       if (table.isNull()) {
         throw TableInvExpr(":: or . is invalid in table name " + name +
                            ": no previous table available");
@@ -136,7 +139,7 @@ Table getTable(int tabnr, const String& name, const Table& ftab,
   // first part might need to be skipped because already processed.
   const TableRecord* keywords = &(table.keywordSet());
   for (unsigned int k = stSub; k < subs.size(); ++k) {
-    Vector<String> parts = stringToVector(subs[k], '.');
+    Vector<std::string> parts = stringToVector(subs[k], '.');
     for (unsigned int p = stPart; p < parts.size(); ++p) {
       // See if the first part is a column name. If so, it must be the last part
       // in this name, but not be the last name.
@@ -184,13 +187,13 @@ Table getTable(int tabnr, const String& name, const Table& ftab,
 // For columns one can go a bit further by accepting something like:
 //  col.subtable[select expression resulting in scalar]
 // which is something for the far away future.
-bool splitName(String& shorthand, String& columnName, Vector<String>& fieldNames,
-               const String& name, bool checkError, bool isKeyword, bool allowNoKey) {
+bool splitName(std::string& shorthand, std::string& columnName, Vector<std::string>& fieldNames,
+               const std::string& name, bool checkError, bool isKeyword, bool allowNoKey) {
   // # Make a copy, because some String functions are non-const.
   // # Usually the name consists of a columnName only, so use that.
   // # A keyword is given if :: is part of the name or if isKeyword is set.
   columnName = name;
-  String restName;
+  std::string restName;
   bool isKey = isKeyword;
   const size_t sep_index = columnName.find("::");
   if (sep_index != std::string::npos) {
@@ -201,7 +204,7 @@ bool splitName(String& shorthand, String& columnName, Vector<String>& fieldNames
     // It is a keyword, but no ::.
     restName = columnName;
   }
-  Vector<String> fldNam;
+  Vector<std::string> fldNam;
   unsigned int stfld = 0;
   shorthand = "";
   if (isKey) {
@@ -221,7 +224,7 @@ bool splitName(String& shorthand, String& columnName, Vector<String>& fieldNames
     if (sep_index == std::string::npos || sep_index == 0) {
       columnName = "";
     } else {
-      Vector<String> scNames = stringToVector(columnName.substr(0, sep_index), '.');
+      Vector<std::string> scNames = stringToVector(columnName.substr(0, sep_index), '.');
       switch (scNames.size()) {
         case 2:
           shorthand = scNames(0);
@@ -285,24 +288,24 @@ bool splitName(String& shorthand, String& columnName, Vector<String>& fieldNames
   return isKey;
 }
 
-Table openParentTable(const String& fullName, const String& subTableName,
+Table openParentTable(const std::string& fullName, const std::string& subTableName,
                       const std::vector<const Table*>& tempTables,
                       const std::vector<TableParseQuery*>& stack) {
   // Remove ::subtableName from the full table name to get the parent's name.
-  String tableName(fullName.substr(0, fullName.size() - subTableName.size() - 2));
+  std::string tableName(fullName.substr(0, fullName.size() - subTableName.size() - 2));
   // Open the parent table.
   Table parent = getTable(-1, tableName, Table(), tempTables, stack, true);
   // Create the subtable and define the keyword in the parent referring it.
-  String parentName = parent.tableName();
+  std::string parentName = parent.tableName();
   if (parentName.empty()) {
     throw TableInvExpr("Parent table in " + fullName + " seems to be transient");
   }
   return parent;
 }
 
-void setRecFld(RecordInterface& rec, const String& name, const String& dtype,
+void setRecFld(RecordInterface& rec, const std::string& name, const std::string& dtype,
                const ValueHolder& vh) {
-  String type = getTypeString(dtype, vh.dataType());
+  std::string type = getTypeString(dtype, vh.dataType());
   if (isScalar(vh.dataType())) {
     if (type == "B") {
       rec.define(name, vh.asBool());
@@ -364,8 +367,8 @@ void setRecFld(RecordInterface& rec, const String& name, const String& dtype,
   }
 }
 
-String getTypeString(const String& typeStr, DataType type) {
-  String out = typeStr;
+std::string getTypeString(const std::string& typeStr, DataType type) {
+  std::string out = typeStr;
   if (out.empty()) {
     switch (type) {
       case TpBool:
@@ -426,11 +429,11 @@ String getTypeString(const String& typeStr, DataType type) {
   return out;
 }
 
-Block<String> getStoredColumns(const Table& tab) {
-  Block<String> names;
+Block<std::string> getStoredColumns(const Table& tab) {
+  Block<std::string> names;
   const TableDesc& tdesc = tab.tableDesc();
   for (unsigned int i = 0; i < tdesc.ncolumn(); i++) {
-    const String& colnm = tdesc[i].name();
+    const std::string& colnm = tdesc[i].name();
     if (tab.isColumnStored(colnm)) {
       unsigned int inx = names.size();
       names.resize(inx + 1);
@@ -497,7 +500,7 @@ TableExprNode getColSet(const Table& table) {
         break;
       case TpString:
         tsnptr = std::make_shared<TableExprNodeArrayConstString>(
-            ScalarColumn<String>(tabcol).getColumn());
+            ScalarColumn<std::string>(tabcol).getColumn());
         break;
       default:
         throw(TableInvExpr("Nested query column " + colDesc.name() + " has unknown data type"));
@@ -549,7 +552,7 @@ TableExprNode getColSet(const Table& table) {
         break;
       case TpString:
         tsnptr = std::make_shared<TableExprNodeArrayConstString>(
-            ArrayColumn<String>(tabcol).getColumn());
+            ArrayColumn<std::string>(tabcol).getColumn());
         break;
       default:
         throw(TableInvExpr("Nested query column " + colDesc.name() + " has unknown data type"));

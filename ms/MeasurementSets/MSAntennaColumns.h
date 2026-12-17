@@ -34,7 +34,8 @@
 #include <casacore/measures/TableMeasures/ScalarQuantColumn.h>
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -86,16 +87,16 @@ class MSAntennaColumns {
   ScalarColumn<double>& dishDiameter() { return dishDiameter_p; }
   ScalarQuantColumn<double>& dishDiameterQuant() { return dishDiameterQuant_p; }
   ScalarColumn<bool>& flagRow() { return flagRow_p; }
-  ScalarColumn<String>& mount() { return mount_p; }
-  ScalarColumn<String>& name() { return name_p; }
+  ScalarColumn<std::string>& mount() { return mount_p; }
+  ScalarColumn<std::string>& name() { return name_p; }
   ArrayColumn<double>& offset() { return offset_p; }
   ArrayQuantColumn<double>& offsetQuant() { return offsetQuant_p; }
   ScalarMeasColumn<MPosition>& offsetMeas() { return offsetMeas_p; }
   ArrayColumn<double>& position() { return position_p; }
   ArrayQuantColumn<double>& positionQuant() { return positionQuant_p; }
   ScalarMeasColumn<MPosition>& positionMeas() { return positionMeas_p; }
-  ScalarColumn<String>& station() { return station_p; }
-  ScalarColumn<String>& type() { return type_p; }
+  ScalarColumn<std::string>& station() { return station_p; }
+  ScalarColumn<std::string>& type() { return type_p; }
   // </group>
 
   // Const access to required columns
@@ -103,16 +104,16 @@ class MSAntennaColumns {
   const ScalarColumn<double>& dishDiameter() const { return dishDiameter_p; }
   const ScalarQuantColumn<double>& dishDiameterQuant() const { return dishDiameterQuant_p; }
   const ScalarColumn<bool>& flagRow() const { return flagRow_p; }
-  const ScalarColumn<String>& mount() const { return mount_p; }
-  const ScalarColumn<String>& name() const { return name_p; }
+  const ScalarColumn<std::string>& mount() const { return mount_p; }
+  const ScalarColumn<std::string>& name() const { return name_p; }
   const ArrayColumn<double>& offset() const { return offset_p; }
   const ArrayQuantColumn<double>& offsetQuant() const { return offsetQuant_p; }
   const ScalarMeasColumn<MPosition>& offsetMeas() const { return offsetMeas_p; }
   const ArrayColumn<double>& position() const { return position_p; }
   const ArrayQuantColumn<double>& positionQuant() const { return positionQuant_p; }
   const ScalarMeasColumn<MPosition>& positionMeas() const { return positionMeas_p; }
-  const ScalarColumn<String>& station() const { return station_p; }
-  const ScalarColumn<String>& type() const { return type_p; }
+  const ScalarColumn<std::string>& station() const { return station_p; }
+  const ScalarColumn<std::string>& type() const { return type_p; }
   // </group>
 
   // Access to optional columns
@@ -159,13 +160,13 @@ class MSAntennaColumns {
 
   // Same as the previous function except that the antenna name must also
   // match.
-  int64_t matchAntenna(const String& antName, const MPosition& antennaPos,
+  int64_t matchAntenna(const std::string& antName, const MPosition& antennaPos,
                        const Quantum<double>& tolerance, int64_t tryRow = -1);
 
   // Same as the previous function except that the station name must also
   // match.
-  int64_t matchAntennaAndStation(const String& antName,
-                                 const String& stationName,  // ignored when empty
+  int64_t matchAntennaAndStation(const std::string& antName,
+                                 const std::string& stationName,  // ignored when empty
                                  const MPosition& antennaPos, const Quantum<double>& tolerance,
                                  int64_t tryRow = -1);
 
@@ -188,19 +189,19 @@ class MSAntennaColumns {
 
   // # Functions which check the supplied values against the relevant column and
   // # the specified row.
-  bool matchName(rownr_t row, const String& antName) const;
-  bool matchStation(rownr_t row, const String& stationName) const;
+  bool matchName(rownr_t row, const std::string& antName) const;
+  bool matchStation(rownr_t row, const std::string& stationName) const;
   bool matchPosition(rownr_t row, const Vector<double>& antPosInM, const double tolInM) const;
 
   // # required columns
   ScalarColumn<double> dishDiameter_p;
   ScalarColumn<bool> flagRow_p;
-  ScalarColumn<String> mount_p;
-  ScalarColumn<String> name_p;
+  ScalarColumn<std::string> mount_p;
+  ScalarColumn<std::string> name_p;
   ArrayColumn<double> offset_p;
   ArrayColumn<double> position_p;
-  ScalarColumn<String> station_p;
-  ScalarColumn<String> type_p;
+  ScalarColumn<std::string> station_p;
+  ScalarColumn<std::string> type_p;
   // # optional columns
   ArrayColumn<double> meanOrbit_p;
   ScalarColumn<int> orbitId_p;

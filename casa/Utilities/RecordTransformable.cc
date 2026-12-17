@@ -24,7 +24,8 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/Utilities/RecordTransformable.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -32,13 +33,13 @@ RecordTransformable::~RecordTransformable() {
   // Nothing
 }
 
-bool RecordTransformable::fromString(String &error, const String &) {
+bool RecordTransformable::fromString(std::string &error, const std::string &) {
   error += "Cannot initialise this object from a string\n";
   return false;
 }
 
-const String &RecordTransformable::ident() const {
-  static String myid = String();
+const std::string &RecordTransformable::ident() const {
+  static std::string myid = std::string();
   return myid;
 }
 

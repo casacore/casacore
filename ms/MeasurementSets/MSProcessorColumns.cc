@@ -27,7 +27,8 @@
 #include <casacore/ms/MeasurementSets/MSProcessor.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -48,7 +49,7 @@ void MSProcessorColumns::attach(const MSProcessor& msProcessor) {
 
 void MSProcessorColumns::attachOptionalCols(const MSProcessor& msProcessor) {
   const ColumnDescSet& cds = msProcessor.tableDesc().columnDescSet();
-  const String& passId = MSProcessor::columnName(MSProcessor::PASS_ID);
+  const std::string& passId = MSProcessor::columnName(MSProcessor::PASS_ID);
   if (cds.isDefined(passId)) passId_p.attach(msProcessor, passId);
 }
 

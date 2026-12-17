@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/ms/MSSel/MSSelection.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Get the intersection or union of IDs (such as FieldId).
@@ -38,54 +40,57 @@ Vector<int> set_intersection(const Vector<int>& v1, const Vector<int>& v2);
 Vector<int> set_union(const Vector<int>& v1, const Vector<int>& v2);
 
 // Collective selection returning a selected MS.
-bool mssSetData(const MeasurementSet& ms, MeasurementSet& selectedMS, const String& outMSName = "",
-                const String& timeExpr = "", const String& antennaExpr = "",
-                const String& fieldExpr = "", const String& spwExpr = "",
-                const String& uvDistExpr = "", const String& taQLExpr = "",
-                const String& polnExpr = "", const String& scanExpr = "",
-                const String& arrayExpr = "", const String& stateExpr = "",
-                const String& obsExpr = "", MSSelection* mss = NULL);
+bool mssSetData(const MeasurementSet& ms, MeasurementSet& selectedMS,
+                const std::string& outMSName = "", const std::string& timeExpr = "",
+                const std::string& antennaExpr = "", const std::string& fieldExpr = "",
+                const std::string& spwExpr = "", const std::string& uvDistExpr = "",
+                const std::string& taQLExpr = "", const std::string& polnExpr = "",
+                const std::string& scanExpr = "", const std::string& arrayExpr = "",
+                const std::string& stateExpr = "", const std::string& obsExpr = "",
+                MSSelection* mss = NULL);
 
 // Added feedExpr
-bool mssSetData2(const MeasurementSet& ms, MeasurementSet& selectedMS, const String& outMSName = "",
-                 const String& timeExpr = "", const String& antennaExpr = "",
-                 const String& fieldExpr = "", const String& spwExpr = "",
-                 const String& uvDistExpr = "", const String& taQLExpr = "",
-                 const String& polnExpr = "", const String& scanExpr = "",
-                 const String& arrayExpr = "", const String& stateExpr = "",
-                 const String& obsExpr = "", const String& feedExpr = "", MSSelection* mss = NULL);
+bool mssSetData2(const MeasurementSet& ms, MeasurementSet& selectedMS,
+                 const std::string& outMSName = "", const std::string& timeExpr = "",
+                 const std::string& antennaExpr = "", const std::string& fieldExpr = "",
+                 const std::string& spwExpr = "", const std::string& uvDistExpr = "",
+                 const std::string& taQLExpr = "", const std::string& polnExpr = "",
+                 const std::string& scanExpr = "", const std::string& arrayExpr = "",
+                 const std::string& stateExpr = "", const std::string& obsExpr = "",
+                 const std::string& feedExpr = "", MSSelection* mss = NULL);
 
 // Collective selection also returning in-row (corr/chan) slices
 bool mssSetData(const MeasurementSet& ms, MeasurementSet& selectedMS,
                 Vector<Vector<Slice>>& chanSlices, Vector<Vector<Slice>>& corrSlices,
-                const String& outMSName = "", const String& timeExpr = "",
-                const String& antennaExpr = "", const String& fieldExpr = "",
-                const String& spwExpr = "", const String& uvDistExpr = "",
-                const String& taQLExpr = "", const String& polnExpr = "",
-                const String& scanExpr = "", const String& arrayExpr = "",
-                const String& stateExpr = "", const String& obsExpr = "",
+                const std::string& outMSName = "", const std::string& timeExpr = "",
+                const std::string& antennaExpr = "", const std::string& fieldExpr = "",
+                const std::string& spwExpr = "", const std::string& uvDistExpr = "",
+                const std::string& taQLExpr = "", const std::string& polnExpr = "",
+                const std::string& scanExpr = "", const std::string& arrayExpr = "",
+                const std::string& stateExpr = "", const std::string& obsExpr = "",
                 const int defaultChanStep = 1, MSSelection* mss = NULL);
 
 // Added feedExpr
 bool mssSetData2(const MeasurementSet& ms, MeasurementSet& selectedMS,
                  Vector<Vector<Slice>>& chanSlices, Vector<Vector<Slice>>& corrSlices,
-                 const String& outMSName = "", const String& timeExpr = "",
-                 const String& antennaExpr = "", const String& fieldExpr = "",
-                 const String& spwExpr = "", const String& uvDistExpr = "",
-                 const String& taQLExpr = "", const String& polnExpr = "",
-                 const String& scanExpr = "", const String& arrayExpr = "",
-                 const String& stateExpr = "", const String& obsExpr = "",
-                 const String& feedExpr = "", const int defaultChanStep = 1,
+                 const std::string& outMSName = "", const std::string& timeExpr = "",
+                 const std::string& antennaExpr = "", const std::string& fieldExpr = "",
+                 const std::string& spwExpr = "", const std::string& uvDistExpr = "",
+                 const std::string& taQLExpr = "", const std::string& polnExpr = "",
+                 const std::string& scanExpr = "", const std::string& arrayExpr = "",
+                 const std::string& stateExpr = "", const std::string& obsExpr = "",
+                 const std::string& feedExpr = "", const int defaultChanStep = 1,
                  MSSelection* mss = NULL);
 
 bool getSelectedTable(Table& selectedTab, const Table& baseTab, TableExprNode& fullTEN,
-                      const String& outName);
+                      const std::string& outName);
 
 Record mssSelectedIndices(MSSelection& mss, const MeasurementSet* ms);
 
-String stripWhite(const String& str, bool onlyends = true);
-int tokenize(const String& str, const String& sep, Vector<String>& tokens, bool upCase = false);
-Vector<String>& split(const String& s, char delim, Vector<String>& elems);
+std::string stripWhite(const std::string& str, bool onlyends = true);
+int tokenize(const std::string& str, const std::string& sep, Vector<std::string>& tokens,
+             bool upCase = false);
+Vector<std::string>& split(const std::string& s, char delim, Vector<std::string>& elems);
 }  // namespace casacore
 
 #endif

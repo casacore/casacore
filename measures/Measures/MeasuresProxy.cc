@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/measures/Measures/MeasuresProxy.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/measures/Measures.h>
 #include <casacore/measures/Measures/MCEpoch.h>
 #include <casacore/measures/Measures/MCPosition.h>
@@ -44,13 +45,15 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 MeasuresProxy::MeasuresProxy() : pcomet_p(nullptr) { ; }
 
 MeasuresProxy::~MeasuresProxy() { delete pcomet_p; }
 
-String MeasuresProxy::getMeasureType(const Record &in) {
+std::string MeasuresProxy::getMeasureType(const Record &in) {
   // bool b;
-  String out;
+  std::string out;
   if (in.isDefined("type")) {
     out = "???";  // b = GlishArray(in.get("type")).get(out);
   } else {
@@ -67,7 +70,7 @@ bool MeasuresProxy::doFrame(const MeasureHolder &in) {
   return false;
 }
 
-bool MeasuresProxy::doFrame(const String &in) {
+bool MeasuresProxy::doFrame(const std::string &in) {
   try {
     delete pcomet_p;
     pcomet_p = nullptr;
@@ -88,8 +91,8 @@ bool MeasuresProxy::doFrame(const String &in) {
   return true;
 }
 
-String MeasuresProxy::dirshow(const Record &rec) {
-  String out;
+std::string MeasuresProxy::dirshow(const Record &rec) {
+  std::string out;
   MeasureHolder mh = rec2mh(rec);
   if (mh.isMeasure()) {
     ostringstream os;
@@ -102,12 +105,12 @@ String MeasuresProxy::dirshow(const Record &rec) {
 }
 
 // Convert measures
-bool MeasuresProxy::makeMeasure(String &error, MeasureHolder &out, const MeasureHolder &in,
-                                const String &outref, const Record &off) {
+bool MeasuresProxy::makeMeasure(std::string &error, MeasureHolder &out, const MeasureHolder &in,
+                                const std::string &outref, const Record &off) {
   MeasureHolder mo;
   if (off.nfields() > 0) {
     if (!mo.fromRecord(error, off)) {
-      error += String("Non-measure type offset in measure conversion\n");
+      error += "Non-measure type offset in measure conversion\n";
       return false;
     }
     mo.asMeasure().getRefPtr()->set(frame_p);
@@ -117,7 +120,7 @@ bool MeasuresProxy::makeMeasure(String &error, MeasureHolder &out, const Measure
     if (in.isMEpoch()) {
       MEpoch::Ref outRef;
       MEpoch::Types tp;
-      String x = outref;
+      std::string x = outref;
       bool raze = false;
       if (x.starts_with("r_") || x.starts_with("R_")) {
         raze = true;
@@ -361,7 +364,7 @@ bool MeasuresProxy::makeMeasure(String &error, MeasureHolder &out, const Measure
 }
 
 // Make uvw from baselines
-bool MeasuresProxy::toUvw(String &error, MeasureHolder &out, Vector<double> &xyz,
+bool MeasuresProxy::toUvw(std::string &error, MeasureHolder &out, Vector<double> &xyz,
                           Vector<double> &dot, const MeasureHolder &in) {
   if (!in.isMBaseline()) {
     error += "Trying to convert non-baseline to uvw\n";
@@ -417,7 +420,7 @@ bool MeasuresProxy::toUvw(String &error, MeasureHolder &out, Vector<double> &xyz
 }
 
 // Expand positions to baselines
-bool MeasuresProxy::expandIt(String &error, MeasureHolder &out, Vector<double> &xyz,
+bool MeasuresProxy::expandIt(std::string &error, MeasureHolder &out, Vector<double> &xyz,
                              const MeasureHolder &in) {
   if (!in.isMuvw()) {
     error += "Trying to expand non-baseline type\n";
@@ -454,7 +457,7 @@ bool MeasuresProxy::expandIt(String &error, MeasureHolder &out, Vector<double> &
 
 MeasureHolder MeasuresProxy::rec2mh(const Record &rec) {
   MeasureHolder mh;
-  String err;
+  std::string err;
   if (!mh.fromRecord(err, rec)) {
     throw AipsError(err);
   }
@@ -463,17 +466,17 @@ MeasureHolder MeasuresProxy::rec2mh(const Record &rec) {
 
 Record MeasuresProxy::mh2rec(const MeasureHolder &mh) {
   Record rec;
-  String err;
+  std::string err;
   if (!mh.toRecord(err, rec)) {
     throw AipsError(err);
   }
   return rec;
 }
 
-Record MeasuresProxy::measure(const Record &rec, const String &str, const Record &form) {
+Record MeasuresProxy::measure(const Record &rec, const std::string &str, const Record &form) {
   MeasureHolder mhout;
   const MeasureHolder &mhin = rec2mh(rec);
-  String err;
+  std::string err;
   if (!makeMeasure(err, mhout, mhin, str, form)) {
     throw AipsError(err);
   }
@@ -486,7 +489,7 @@ bool MeasuresProxy::doframe(const Record &rec) {
   return doFrame(mh);
 }
 
-Record MeasuresProxy::doptorv(const Record &rec, const String &str) {
+Record MeasuresProxy::doptorv(const Record &rec, const std::string &str) {
   MeasureHolder mh = rec2mh(rec);
   MeasureHolder mhout;
   MRadialVelocity::Ref outRef;
@@ -506,7 +509,7 @@ Record MeasuresProxy::doptorv(const Record &rec, const String &str) {
   }
   return mh2rec(mhout);
 }
-Record MeasuresProxy::doptofreq(const Record &rec, const String &str, const Quantity &form) {
+Record MeasuresProxy::doptofreq(const Record &rec, const std::string &str, const Quantity &form) {
   MeasureHolder mh = rec2mh(rec);
   MeasureHolder mhout;
   MFrequency::Ref outRef;
@@ -576,25 +579,25 @@ Record MeasuresProxy::torest(const Record &rec, const Record &dop) {
   return mh2rec(mhout);
 }
 
-String MeasuresProxy::vec2str(const Vector<String> &lst) {
-  String out;
+std::string MeasuresProxy::vec2str(const Vector<std::string> &lst) {
+  std::string out;
   if (lst.nelements() > 0) {
     // Note in next one the const throw away, since join does not accept
-    // const String src[]
+    // const std::string src[]
     bool deleteIt;
-    String *storage = const_cast<String *>(lst.getStorage(deleteIt));
-    const String *cstorage = storage;
-    out = join(storage, lst.nelements(), String(" "));
+    std::string *storage = const_cast<std::string *>(lst.getStorage(deleteIt));
+    const std::string *cstorage = storage;
+    out = join(storage, lst.nelements(), " ");
     lst.freeStorage(cstorage, deleteIt);
   }
   return out;
 }
 
-Vector<String> MeasuresProxy::obslist() { return MeasTable::Observatories(); }
+Vector<std::string> MeasuresProxy::obslist() { return MeasTable::Observatories(); }
 
-Vector<String> MeasuresProxy::srclist() { return MeasTable::Sources(); }
+Vector<std::string> MeasuresProxy::srclist() { return MeasTable::Sources(); }
 
-Record MeasuresProxy::observatory(const String &str) {
+Record MeasuresProxy::observatory(const std::string &str) {
   MPosition obs;
   if (!MeasTable::Observatory(obs, str)) {
     throw(AipsError("Unknown observatory asked for."));
@@ -603,7 +606,7 @@ Record MeasuresProxy::observatory(const String &str) {
   return mh2rec(mh);
 }
 
-Record MeasuresProxy::source(const String &str) {
+Record MeasuresProxy::source(const std::string &str) {
   MDirection src;
   if (!MeasTable::Source(src, str)) {
     throw(AipsError("Unknown source asked for."));
@@ -635,23 +638,23 @@ Record MeasuresProxy::alltyp(const Record &rec) {
   Record outrec;
   int nall, nex;
   const unsigned int *typ;
-  const String *tall = mh.asMeasure().allTypes(nall, nex, typ);
-  Vector<String> tcod(nall - nex);
-  Vector<String> text(nex);
+  const std::string *tall = mh.asMeasure().allTypes(nall, nex, typ);
+  Vector<std::string> tcod(nall - nex);
+  Vector<std::string> text(nex);
   for (int i = 0; i < nall; i++) {
     if (i < nall - nex)
       tcod(i) = tall[i];
     else
       text(i - nall + nex) = tall[i];
   }
-  outrec.define(String("normal"), tcod);
-  outrec.define(String("extra"), text);
+  outrec.define(std::string("normal"), tcod);
+  outrec.define(std::string("extra"), text);
   return outrec;
 }
 
-Vector<String> MeasuresProxy::linelist() { return MeasTable::Lines(); }
+Vector<std::string> MeasuresProxy::linelist() { return MeasTable::Lines(); }
 
-Record MeasuresProxy::line(const String &str) {
+Record MeasuresProxy::line(const std::string &str) {
   MFrequency line;
   if (!MeasTable::Line(line, str)) {
     throw(AipsError("Unknown line asked for."));
@@ -698,7 +701,7 @@ Record MeasuresProxy::uvw(const Record &mhrec) {
   MeasureHolder mhout;
   Vector<double> res;
   Vector<double> xres;
-  String err;
+  std::string err;
   if (!toUvw(err, mhout, xres, res, mhin)) throw(AipsError(err));
   Record r0;
   mhout.toRecord(err, r0);
@@ -719,7 +722,7 @@ Record MeasuresProxy::expand(const Record &mhrec) {
   MeasureHolder mhin = rec2mh(mhrec);
   MeasureHolder mhout;
   Vector<double> xres;
-  String err;
+  std::string err;
   if (!expandIt(err, mhout, xres, mhin)) throw(AipsError(err));
   QuantumHolder qh0(Quantum<Vector<double>>(xres, "m"));
   Record r0, r1;
@@ -733,7 +736,7 @@ Record MeasuresProxy::expand(const Record &mhrec) {
 
   // framecomet
   case 14: {
-    Parameter<String> val(parameters, valName,
+    Parameter<std::string> val(parameters, valName,
                           ParameterSet::In);
     Parameter<Bool> returnval(parameters, returnvalName,
                               ParameterSet::Out);
@@ -743,7 +746,7 @@ Record MeasuresProxy::expand(const Record &mhrec) {
 
   // cometname
   case 15: {
-    Parameter<String> returnval(parameters, returnvalName,
+    Parameter<std::string> returnval(parameters, returnvalName,
                                 ParameterSet::Out);
     if (runMethod) {
       if (pcomet_p) returnval() = pcomet_p->getName();
@@ -768,17 +771,17 @@ Record MeasuresProxy::expand(const Record &mhrec) {
 
   // comettype
   case 17: {
-    Parameter<String> returnval(parameters, returnvalName,
+    Parameter<std::string> returnval(parameters, returnvalName,
                                 ParameterSet::Out);
     if (runMethod) {
       if (pcomet_p) {
         if (pcomet_p->getType() == MDirection::TOPO) {
-          returnval() = String("TOPO");
+          returnval() = std::string("TOPO");
         } else {
-          returnval() = String("APP");
+          returnval() = std::string("APP");
         }
       } else {
-        returnval() = String("none");
+        returnval() = std::string("none");
       }
     }
   }

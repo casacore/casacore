@@ -38,6 +38,7 @@
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/casa/Quanta/MVTime.h>
 #include <iostream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -63,7 +64,7 @@ void testScalar(bool asDirCos) {
                 .getValue();
     }
     /// cout << "meas=" << dir << endl;
-    String funcStr = (asDirCos ? "dircos('APP'," : "app(");
+    std::string funcStr = (asDirCos ? "dircos('APP'," : "app(");
     TableExprNode node(tableCommand("calc meas." + funcStr +
                                     "185.425833deg, 31.799167deg,'B1950',"
                                     "mjdtodate(50217.625d),'UTC',"
@@ -91,7 +92,7 @@ void testScalar(bool asDirCos) {
                 .getValue();
     }
     /// cout << "meas=" << dir << endl;
-    String funcStr = (asDirCos ? "dircos('j2000'," : "j2000(");
+    std::string funcStr = (asDirCos ? "dircos('j2000'," : "j2000(");
     TableExprNode node(tableCommand("calc meas." + funcStr +
                                     "[185.425833deg, 31.799167deg],"
                                     "'B1950')deg")
@@ -111,8 +112,8 @@ void testScalar(bool asDirCos) {
       dir = coord.getValue().getAngle("deg").getValue();
     }
     /// cout << "meas=" << dir << endl;
-    String funcStr = (asDirCos ? "dircos('b1950'," : "b1950(");
-    String funcStr2 = (!asDirCos ? "dircos('galactic'," : "galactic(");
+    std::string funcStr = (asDirCos ? "dircos('b1950'," : "b1950(");
+    std::string funcStr2 = (!asDirCos ? "dircos('galactic'," : "galactic(");
     TableExprNode node(tableCommand("calc meas." + funcStr + "meas." + funcStr2 +
                                     "[185.425833deg, 31.799167deg],"
                                     "'B1950'))deg")
@@ -139,7 +140,7 @@ void testScalar(bool asDirCos) {
 void testArray(bool asDirCos) {
   cout << "test arrays as " << (asDirCos ? "dircos" : "angles") << " ..." << endl;
   // Convert a few directions from J2000.
-  String funcStr = (asDirCos ? "dircos('APP'," : "app(");
+  std::string funcStr = (asDirCos ? "dircos('APP'," : "app(");
   TableExprNode node1(tableCommand("calc meas." + funcStr +
                                    "[185.425833deg, 31.799167deg,"
                                    "175.425833deg, 41.799167deg,"
@@ -235,7 +236,7 @@ void testColumn(bool asDirCos) {
   /// endl;
   /// }
   // Convert a few directions from J2000.
-  String funcStr = (asDirCos ? "dircos('APP'," : "app(");
+  std::string funcStr = (asDirCos ? "dircos('APP'," : "app(");
   TableExprNode node1(tableCommand("using style python calc meas." + funcStr +
                                    "DIR[0,],TIME,POS1)deg "
                                    "from tDirectionEngine_tmp.tab")
@@ -323,7 +324,7 @@ void testRiset() {
                                   "10Aug2010/13:12:11, 'WSRT'))")
                          .node());
   AlwaysAssertExit(node.getNodeRep()->isConstant());
-  Array<String> arr = node.getArrayString(0);
+  Array<std::string> arr = node.getArrayString(0);
   AlwaysAssertExit(arr.shape() == IPosition(4, 2, 2, 1, 1));
   AlwaysAssertExit(arr.data()[0] == "2010/08/10/04:06:04");
   AlwaysAssertExit(arr.data()[1] == "2010/08/10/19:10:42");
@@ -331,7 +332,7 @@ void testRiset() {
   AlwaysAssertExit(arr.data()[3] == "2010/08/10/18:59:10");
 }
 
-int checkErr(const String& command) {
+int checkErr(const std::string& command) {
   bool fail = false;
   try {
     TableExprNode node(tableCommand(command).node());

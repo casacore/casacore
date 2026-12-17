@@ -30,11 +30,12 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/Slicer.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/OS/CanonicalConversion.h>
 #include <casacore/casa/OS/LECanonicalConversion.h>
 #include <casacore/tables/DataMan/DataManError.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -97,12 +98,8 @@ void SSMIndColumn::setShapeColumn(const IPosition& aShape) {
 
 void SSMIndColumn::setShape(rownr_t aRowNr, const IPosition& aShape) {
   // Get the current entry. If none, make empty one.
-  StIndArray* aPtr = getArrayPtr(aRowNr);
-  if (aPtr == nullptr) {
+  if (getArrayPtr(aRowNr) == nullptr) {
     itsIndArray = StIndArray(0);
-  } else {
-    // Note that getArrayPtr sets itsIndArray (which is equal to aPtr).
-    aPtr->getShape(*itsIosFile);
   }
   // put the new shape (if changed)
   // when changed put the file offset
@@ -134,9 +131,9 @@ StIndArray* SSMIndColumn::getArrayPtr(rownr_t aRowNr) {
 StIndArray* SSMIndColumn::getShape(rownr_t aRowNr) {
   StIndArray* aPtr = getArrayPtr(aRowNr);
   if (aPtr == nullptr) {
-    throw DataManInvOper("SSMIndColumn::getShape: no array in row " +
-                         String(std::to_string(aRowNr)) + " in column " + columnName() +
-                         " of table " + itsSSMPtr->table().tableName());
+    throw DataManInvOper("SSMIndColumn::getShape: no array in row " + std::to_string(aRowNr) +
+                         " in column " + columnName() + " of table " +
+                         itsSSMPtr->table().tableName());
   }
   aPtr->getShape(*itsIosFile);
   return aPtr;

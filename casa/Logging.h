@@ -98,9 +98,9 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //
 // The first issue that the application programmer has to decide is whether
 // to use logging at all, or if instead he should put his messages into a
-// <linkto class="String">String</linkto> or an <src>ostream</src>. It is
+// <src>std::string</src> or an <src>ostream</src>. It is
 // never wrong to use log messages, however it is reasonable for low level
-// classes to use <src>String</src>s or <src>ostream</src>s, since the
+// classes to use <src>std::string</src>s or <src>ostream</src>s, since the
 // caller of that class will have the opportunity to put the text in a log
 // message if he decides that's the most appropriate thing to do. Note that
 // it is always wrong to write directly to <src>cout</src> or

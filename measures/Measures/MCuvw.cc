@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Statics
@@ -603,7 +605,7 @@ void MCuvw::doConvert(MVuvw &in, MRBase &inref, MRBase &outref, const MConvertBa
   }  // for
 }
 
-String MCuvw::showState() {
+std::string MCuvw::showState() {
   std::call_once(theirInitOnceFlag, doFillState);
   return MCBase::showState(MCuvw::FromTo_p[0], Muvw::N_Types, MCuvw::N_Routes, MCuvw::ToRef_p);
 }

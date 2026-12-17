@@ -34,6 +34,8 @@
 #include <casacore/casa/Utilities/COWPtr.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -264,10 +266,10 @@ class TableRecord : public RecordInterface {
   // </group>
 
   // Get the comment for this field.
-  virtual const String& comment(const RecordFieldId&) const;
+  virtual const std::string& comment(const RecordFieldId&) const;
 
   // Set the comment for this field.
-  virtual void setComment(const RecordFieldId&, const String& comment);
+  virtual void setComment(const RecordFieldId&, const std::string& comment);
 
   // Describes the current structure of this TableRecord.
   const RecordDesc& description() const;
@@ -304,7 +306,7 @@ class TableRecord : public RecordInterface {
 
   // Get the field number from the field name.
   // -1 is returned if the field name is unknown.
-  virtual int fieldNumber(const String& fieldName) const;
+  virtual int fieldNumber(const std::string& fieldName) const;
 
   // Get the data type of this field.
   virtual DataType type(int whichField) const;
@@ -318,7 +320,7 @@ class TableRecord : public RecordInterface {
   void removeField(const RecordFieldId&);
 
   // Rename the given field.
-  void renameField(const String& newName, const RecordFieldId&);
+  void renameField(const std::string& newName, const RecordFieldId&);
 
   // Define a value for the given field.
   // When the field is unknown, it will be added to the record.
@@ -386,7 +388,7 @@ class TableRecord : public RecordInterface {
   void flushTables(bool fsync = false) const;
 
   // Rename the subtables with a path containing the old parent table name.
-  void renameTables(const String& newParentName, const String& oldParentName);
+  void renameTables(const std::string& newParentName, const std::string& oldParentName);
 
   // Are subtables used in other processes.
   bool areTablesMultiUsed() const;
@@ -420,7 +422,7 @@ class TableRecord : public RecordInterface {
   // Print the contents of the record.
   // Only the first <src>maxNrValues</src> of an array will be printed.
   // A value < 0 means the entire array.
-  virtual void print(std::ostream&, int maxNrValues = 25, const String& indent = "") const;
+  virtual void print(std::ostream&, int maxNrValues = 25, const std::string& indent = "") const;
 
   // Reopen possible tables in keywords as read/write.
   // Tables are not reopened if they are not writable.
@@ -448,7 +450,7 @@ class TableRecord : public RecordInterface {
   // correct field.
   // <group>
   virtual void* get_pointer(int whichField, DataType type) const;
-  virtual void* get_pointer(int whichField, DataType type, const String& recordType) const;
+  virtual void* get_pointer(int whichField, DataType type, const std::string& recordType) const;
   // </group>
 
   // Return a const reference to the underlying TableRecordRep.
@@ -460,7 +462,7 @@ class TableRecord : public RecordInterface {
   TableRecordRep& rwRef();
 
   // Add a field to the record.
-  virtual void addDataField(const String& name, DataType type, const IPosition& shape,
+  virtual void addDataField(const std::string& name, DataType type, const IPosition& shape,
                             bool fixedShape, const void* value);
 
   // Define a value in the given field.
@@ -508,7 +510,8 @@ inline void TableRecord::closeTables() const { ref().closeTables(); }
 
 inline void TableRecord::flushTables(bool fsync) const { ref().flushTables(fsync); }
 
-inline void TableRecord::renameTables(const String& newParentName, const String& oldParentName) {
+inline void TableRecord::renameTables(const std::string& newParentName,
+                                      const std::string& oldParentName) {
   rwRef().renameTables(newParentName, oldParentName);
 }
 

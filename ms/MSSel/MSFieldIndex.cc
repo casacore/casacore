@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MSSel/MSFieldIndex.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/casa/Arrays/MaskedArray.h>
 #include <casacore/casa/Arrays/ArrayMath.h>
@@ -31,6 +32,8 @@
 #include <casacore/casa/Arrays/ArrayUtil.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/ms/MSSel/MSSelectionTools.h>
+
+#include <string>
 // #include <casacore/casa/Logging/LogIO.h>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -53,7 +56,7 @@ MSFieldIndex::MSFieldIndex(const MSField& field) : msFieldCols_p(field) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSFieldIndex::matchFieldRegexOrPattern(const String& pattern, const bool regex) {
+Vector<int> MSFieldIndex::matchFieldRegexOrPattern(const std::string& pattern, const bool regex) {
   Vector<int> IDs;
   IDs = matchFieldNameRegexOrPattern(pattern, regex);
   if (IDs.nelements() == 0) IDs = matchFieldCodeRegexOrPattern(pattern, regex);
@@ -61,7 +64,8 @@ Vector<int> MSFieldIndex::matchFieldRegexOrPattern(const String& pattern, const 
 }
 //-------------------------------------------------------------------------
 
-Vector<int> MSFieldIndex::matchFieldNameRegexOrPattern(const String& pattern, const bool regex) {
+Vector<int> MSFieldIndex::matchFieldNameRegexOrPattern(const std::string& pattern,
+                                                       const bool regex) {
   // Match a field name to a set of field id's
   // Input:
   //    name             const String&            Field name to match
@@ -71,7 +75,7 @@ Vector<int> MSFieldIndex::matchFieldNameRegexOrPattern(const String& pattern, co
   int pos = 0;
   Regex reg;
   //   String strippedPattern = stripWhite(pattern);
-  const String& strippedPattern = pattern;
+  const std::string& strippedPattern = pattern;
   try {
     if (regex)
       reg = strippedPattern;
@@ -84,13 +88,13 @@ Vector<int> MSFieldIndex::matchFieldNameRegexOrPattern(const String& pattern, co
     throw(MSSelectionFieldParseError(Mesg.str().c_str()));
   }
   //    cerr << "Pattern = " << strippedPattern << "  Regex = " << reg.regexp() << std::endl;
-  Vector<String> names = msFieldCols_p.name().getColumn();
+  Vector<std::string> names = msFieldCols_p.name().getColumn();
   Vector<bool> flagRow = msFieldCols_p.flagRow().getColumn();
   IPosition sh(names.shape());
   LogicalArray maskArray(sh, false);
   IPosition i = sh;
   for (i(0) = 0; i(0) < sh(0); i(0)++) {
-    String sname = stripWhite(names(i));  // Strip leading and trailing blanks
+    std::string sname = stripWhite(names(i));  // Strip leading and trailing blanks
     int ret = RegexMatches(sname, reg, pos);
     maskArray(i) = ((ret > 0) && !flagRow(i));
   }
@@ -105,7 +109,8 @@ Vector<int> MSFieldIndex::maskFieldIDs(const Vector<int>& ids) {
 }
 //-------------------------------------------------------------------------
 
-Vector<int> MSFieldIndex::matchFieldCodeRegexOrPattern(const String& pattern, const bool regex) {
+Vector<int> MSFieldIndex::matchFieldCodeRegexOrPattern(const std::string& pattern,
+                                                       const bool regex) {
   // Match a field name to a set of field id's
   // Input:
   //    name             const String&            Field name to match
@@ -121,7 +126,7 @@ Vector<int> MSFieldIndex::matchFieldCodeRegexOrPattern(const String& pattern, co
 
   //    cerr << "Pattern = " << pattern << "  Regex = " << reg.regexp() << std::endl;
   Vector<bool> flagRow = msFieldCols_p.flagRow().getColumn();
-  Vector<String> codes = msFieldCols_p.code().getColumn();
+  Vector<std::string> codes = msFieldCols_p.code().getColumn();
   IPosition sh(codes.shape());
   LogicalArray maskArray(sh, false);
   IPosition i = sh;
@@ -135,7 +140,7 @@ Vector<int> MSFieldIndex::matchFieldCodeRegexOrPattern(const String& pattern, co
 }
 
 //-------------------------------------------------------------------------
-Vector<int> MSFieldIndex::matchFieldNameOrCode(const String& name) {
+Vector<int> MSFieldIndex::matchFieldNameOrCode(const std::string& name) {
   Vector<int> IDs;
   IDs = matchFieldName(name);
   if (IDs.nelements() == 0) IDs = matchFieldCode(name);
@@ -143,17 +148,17 @@ Vector<int> MSFieldIndex::matchFieldNameOrCode(const String& name) {
 }
 //-------------------------------------------------------------------------
 
-Vector<int> MSFieldIndex::matchFieldName(const String& name) {
+Vector<int> MSFieldIndex::matchFieldName(const std::string& name) {
   // Match a field name to a set of field id's
   // Input:
   //    name             const String&            Field name to match
   // Output:
   //    matchFieldName   Vector<Int>              Matching field id's
   //
-  Vector<String> strippedNames = msFieldCols_p.name().getColumn();
+  Vector<std::string> strippedNames = msFieldCols_p.name().getColumn();
   IPosition sh = strippedNames.shape();
   for (int i = 0; i < sh(0); i++) {
-    String name = strippedNames(i);
+    std::string name = strippedNames(i);
     strippedNames(i) = stripWhite(name);
   }
 
@@ -165,18 +170,18 @@ Vector<int> MSFieldIndex::matchFieldName(const String& name) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSFieldIndex::matchFieldCode(const String& code) {
+Vector<int> MSFieldIndex::matchFieldCode(const std::string& code) {
   // Match a field code to a set of field id's
   // Input:
   //    code             const String&            Field code to match
   // Output:
   //    matchFieldCode   Vector<Int>              Matching field id's
   //
-  Vector<String> strippedCodes = msFieldCols_p.code().getColumn();
+  Vector<std::string> strippedCodes = msFieldCols_p.code().getColumn();
   int n = strippedCodes.shape()(0);
 
   for (int i = 0; i < n; i++) {
-    String name = strippedCodes(i);
+    std::string name = strippedCodes(i);
     strippedCodes(i) = stripWhite(name);
   }
 
@@ -187,7 +192,7 @@ Vector<int> MSFieldIndex::matchFieldCode(const String& code) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSFieldIndex::matchSubFieldName(const String& name) {
+Vector<int> MSFieldIndex::matchSubFieldName(const std::string& name) {
   // Match a field name to a set of field id's
   // Input:
   //    name             const String&            Field name to match
@@ -195,7 +200,7 @@ Vector<int> MSFieldIndex::matchSubFieldName(const String& name) {
   //    matchFieldName   Vector<Int>              Matching field id's
   //
 
-  Vector<String> fieldnames = msFieldCols_p.name().getColumn();
+  Vector<std::string> fieldnames = msFieldCols_p.name().getColumn();
   unsigned int len = fieldnames.nelements();
   Vector<bool> matchfieldnames(len, false);
   for (unsigned int j = 0; j < len; j++) {
@@ -208,10 +213,10 @@ Vector<int> MSFieldIndex::matchSubFieldName(const String& name) {
 
 //-------------------------------------------------------------------------
 
-Vector<int> MSFieldIndex::matchFieldName(const Vector<String>& names) {
+Vector<int> MSFieldIndex::matchFieldName(const Vector<std::string>& names) {
   // Match a set of field names to a set of field id's
   // Input:
-  //    names            const Vector<String>&    Field names to match
+  //    names            const Vector<std::string>&    Field names to match
   // Output:
   //    matchFieldNames  Vector<Int>              Matching field id's
   //

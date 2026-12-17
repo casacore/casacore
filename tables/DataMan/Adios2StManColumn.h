@@ -27,6 +27,7 @@
 #define ADIOS2STMANCOLUMN_H
 
 #include <unordered_map>
+#include <string>
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/tables/DataMan/StManColumnBase.h>
 #include <casacore/tables/Tables/RefRows.h>
@@ -37,7 +38,7 @@ namespace casacore {
 
 class Adios2StManColumn : public StManColumnBase {
  public:
-  Adios2StManColumn(Adios2StMan::impl *aParent, int aDataType, String aColName,
+  Adios2StManColumn(Adios2StMan::impl *aParent, int aDataType, std::string aColName,
                     std::shared_ptr<adios2::IO> aAdiosIO);
 
   virtual void create(std::shared_ptr<adios2::Engine> aAdiosEngine, char aOpenMode) = 0;
@@ -48,7 +49,7 @@ class Adios2StManColumn : public StManColumnBase {
 
   int getDataTypeSize();
   int getDataType();
-  String getColumnName();
+  std::string getColumnName();
 
  protected:
   // scalar get/put
@@ -63,7 +64,7 @@ class Adios2StManColumn : public StManColumnBase {
   virtual void getdouble(rownr_t aRowNr, double *aDataPtr) override;
   virtual void getComplex(rownr_t aRowNr, Complex *aDataPtr) override;
   virtual void getDComplex(rownr_t aRowNr, DComplex *aDataPtr) override;
-  virtual void getString(rownr_t aRowNr, String *aDataPtr) override;
+  virtual void getString(rownr_t aRowNr, std::string *aDataPtr) override;
 
   virtual void putBool(rownr_t aRowNr, const bool *aDataPtr) override;
   virtual void putuChar(rownr_t aRowNr, const unsigned char *aDataPtr) override;
@@ -76,7 +77,7 @@ class Adios2StManColumn : public StManColumnBase {
   virtual void putdouble(rownr_t aRowNr, const double *aDataPtr) override;
   virtual void putComplex(rownr_t aRowNr, const Complex *aDataPtr) override;
   virtual void putDComplex(rownr_t aRowNr, const DComplex *aDataPtr) override;
-  virtual void putString(rownr_t aRowNr, const String *aDataPtr) override;
+  virtual void putString(rownr_t aRowNr, const std::string *aDataPtr) override;
 
   // The rest of the get and put functions
   virtual void getScalarColumnV(ArrayBase &dataPtr) override;
@@ -141,7 +142,7 @@ class Adios2StManColumn : public StManColumnBase {
 
   Adios2StMan::impl *itsStManPtr;
 
-  String itsColumnName;
+  std::string itsColumnName;
   IPosition itsCasaShape;
   std::unordered_map<rownr_t, IPosition> itsCasaShapes;
   bool isShapeFixed = false;
@@ -217,7 +218,7 @@ class Adios2StManColumnString : public Adios2StManColumnT<std::string> {
                             const ArrayBase & /*data*/);
 
  private:
-  const String itsStringArrayBarrier = "ADIOS2BARRIER";
+  const std::string itsStringArrayBarrier = "ADIOS2BARRIER";
 };  // class Adios2StManColumnString
 
 }  // namespace casacore

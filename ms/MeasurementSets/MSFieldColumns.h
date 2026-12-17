@@ -39,8 +39,8 @@
 #include <casacore/measures/TableMeasures/ScalarQuantColumn.h>
 #include <casacore/tables/Tables/ArrayColumn.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -97,11 +97,11 @@ class MSFieldColumns {
   // same name, without the Col suffix, that will do the interpolation for
   // you.
   // <group>
-  ScalarColumn<String>& code() { return code_p; }
+  ScalarColumn<std::string>& code() { return code_p; }
   ArrayColumn<double>& delayDir() { return delayDir_p; }
   ArrayMeasColumn<MDirection>& delayDirMeasCol() { return delayDirMeas_p; }
   ScalarColumn<bool>& flagRow() { return flagRow_p; }
-  ScalarColumn<String>& name() { return name_p; }
+  ScalarColumn<std::string>& name() { return name_p; }
   ScalarColumn<int>& numPoly() { return numPoly_p; }
   ArrayColumn<double>& phaseDir() { return phaseDir_p; }
   ArrayMeasColumn<MDirection>& phaseDirMeasCol() { return phaseDirMeas_p; }
@@ -115,11 +115,11 @@ class MSFieldColumns {
 
   // Const access to required columns
   // <group>
-  const ScalarColumn<String>& code() const { return code_p; }
+  const ScalarColumn<std::string>& code() const { return code_p; }
   const ArrayColumn<double>& delayDir() const { return delayDir_p; }
   const ArrayMeasColumn<MDirection>& delayDirMeasCol() const { return delayDirMeas_p; }
   const ScalarColumn<bool>& flagRow() const { return flagRow_p; }
-  const ScalarColumn<String>& name() const { return name_p; }
+  const ScalarColumn<std::string>& name() const { return name_p; }
   const ScalarColumn<int>& numPoly() const { return numPoly_p; }
   const ArrayColumn<double>& phaseDir() const { return phaseDir_p; }
   const ArrayMeasColumn<MDirection>& phaseDirMeasCol() const { return phaseDirMeas_p; }
@@ -194,7 +194,7 @@ class MSFieldColumns {
   MRadialVelocity radVelMeas(rownr_t row, double time = 0) const;
   Quantity rho(rownr_t row, double time = 0) const;
   bool needInterTime(rownr_t row) const;
-  String ephemPath(rownr_t row) const;
+  std::string ephemPath(rownr_t row) const;
 
   // </group>
 
@@ -263,13 +263,13 @@ class MSFieldColumns {
                const MEpoch originEpoch) const;
 
   // # MeasComet data
-  String measCometsPath_p;
+  std::string measCometsPath_p;
   Vector<MeasComet*> measCometsV_p;
   std::map<int, int> ephIdToMeasComet_p;
 
   // # required columns
-  ScalarColumn<String> name_p;
-  ScalarColumn<String> code_p;
+  ScalarColumn<std::string> name_p;
+  ScalarColumn<std::string> code_p;
   ScalarColumn<double> time_p;
   ScalarColumn<int> numPoly_p;
   ArrayColumn<double> delayDir_p;

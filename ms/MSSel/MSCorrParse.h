@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/ms/MSSel/MSParse.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -90,7 +92,7 @@ class MSCorrParse : public MSParse {
 
   //  ~MSCorrParse() {if (node_p) delete node_p;node_p=nullptr;}
   // MS selection
-  const TableExprNode* selectCorrType(const String& corrType);
+  const TableExprNode* selectCorrType(const std::string& corrType);
 
   // Get table expression node object.
   static const TableExprNode* node();

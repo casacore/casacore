@@ -31,6 +31,8 @@
 #include <casacore/casa/Containers/ValueHolder.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -82,11 +84,11 @@ namespace casacore {
 //   // Get access to attibute group LOFAR_SOURCE.
 //   ImageAttrGroup& lofarSource = attrHandler.openGroup ("LOFAR_SOURCE");
 //   // Get the names of all attributes in this group.
-//   Vector<String> attrNames = lofarSource.attrNames();
+//   Vector<std::string> attrNames = lofarSource.attrNames();
 //   // Get the value of the ATTRNAME attribute (if there).
 //   if (lofarSource.hasAttr ("ATTRNAME)) {
 //     ValueHolder vh (lofarSource.getData ("ATTRNAME"));
-//     Vector<String> name = vh.asString();
+//     Vector<std::string> name = vh.asString();
 //   }
 // </srcblock>
 // The following example shows how to add a group and attribute.
@@ -121,37 +123,37 @@ class ImageAttrGroup {
   virtual unsigned int nrows() const = 0;
 
   // Test if an attribute exists.
-  virtual bool hasAttr(const String& attrName) const = 0;
+  virtual bool hasAttr(const std::string& attrName) const = 0;
 
   // Get all attribute names.
-  virtual Vector<String> attrNames() const = 0;
+  virtual Vector<std::string> attrNames() const = 0;
 
   // Get the datatype of a attribute.
   // It returns TpOther if the attribute is not defined.
-  virtual DataType dataType(const String& attrName) const = 0;
+  virtual DataType dataType(const std::string& attrName) const = 0;
 
   // Get the data of the given attribute in the given row
-  virtual ValueHolder getData(const String& attrName, unsigned int rownr) = 0;
+  virtual ValueHolder getData(const std::string& attrName, unsigned int rownr) = 0;
 
   // Get the data of all attributes in a rows.
   virtual Record getDataRow(unsigned int rownr) = 0;
 
   // Get the possible units of the values.
   // An empty vector is returned if the attribute has no units.
-  virtual Vector<String> getUnit(const String& attrName) = 0;
+  virtual Vector<std::string> getUnit(const std::string& attrName) = 0;
 
   // Get the possible measure info as type and Ref.
   // An empty vector is returned if the attribute has no MEASINFO.
-  virtual Vector<String> getMeasInfo(const String& attrName) = 0;
+  virtual Vector<std::string> getMeasInfo(const std::string& attrName) = 0;
 
   // Put the data of the given attribute in the given row.
   // If the row or attribute is new, it will be added. Note that the
   // new row must be directly after the last row in the group.
   // <br>If not empty, the units and MEASINFO will be put as column keywords.
   // The MEASINFO vector must be given as type,Ref.
-  virtual void putData(const String& attrName, unsigned int rownr, const ValueHolder& data,
-                       const Vector<String>& units = Vector<String>(),
-                       const Vector<String>& measInfo = Vector<String>()) = 0;
+  virtual void putData(const std::string& attrName, unsigned int rownr, const ValueHolder& data,
+                       const Vector<std::string>& units = Vector<std::string>(),
+                       const Vector<std::string>& measInfo = Vector<std::string>()) = 0;
 };
 
 }  // namespace casacore

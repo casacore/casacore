@@ -32,6 +32,8 @@
 #include <casacore/casa/Containers/ValueHolder.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -73,11 +75,11 @@ namespace casacore {
 //   // Get access to the attibute handler.
 //   ImageAttrHandler& attrHandler = myimage.attrHandler();
 //   // Get the names of all attribute groups.
-//   Vector<String> groupNames = attrHandler.groupNames();
+//   Vector<std::string> groupNames = attrHandler.groupNames();
 //   // Create a new group and define an attribute defining Freq in Hz.
 //   ImageAttrGroup& newGroup = attrHandler.createGroup ("NEW_GROUP");
 //   newGroup.putAttr ("Freq", ValueHolder(Vector<Double>(1, 1e7)),
-//                     Vector<String>(1,"Hz"));
+//                     Vector<std::string>(1,"Hz"));
 // </srcblock>
 // </example>
 //
@@ -98,23 +100,23 @@ class ImageAttrHandler {
 
   // Test if the given attribute group is present.
   // The default implementation returns false.
-  virtual bool hasGroup(const String& name);
+  virtual bool hasGroup(const std::string& name);
 
   // Get all attribute group names.
   // The default implementation returns an empty vector.
-  virtual Vector<String> groupNames() const;
+  virtual Vector<std::string> groupNames() const;
 
   // Get access to a group.
   // The default implementation throws an exception.
-  virtual ImageAttrGroup& openGroup(const String& groupName);
+  virtual ImageAttrGroup& openGroup(const std::string& groupName);
 
   // Create an attribute group with the given name.
   // The default implementation throws an exception.
-  virtual ImageAttrGroup& createGroup(const String& groupName);
+  virtual ImageAttrGroup& createGroup(const std::string& groupName);
 
   // Close the group with the given name.
   // The default implementation does nothing.
-  virtual void closeGroup(const String& groupName);
+  virtual void closeGroup(const std::string& groupName);
 };
 
 }  // namespace casacore

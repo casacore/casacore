@@ -27,11 +27,13 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LatticeBase::~LatticeBase() {}
 
-String LatticeBase::imageType() const { return "Lattice"; }
+std::string LatticeBase::imageType() const { return "Lattice"; }
 
 bool LatticeBase::isPersistent() const { return false; }
 
@@ -41,7 +43,7 @@ bool LatticeBase::canReferenceArray() const { return false; }
 
 bool LatticeBase::isWritable() const { return true; }
 
-void LatticeBase::save(const String&) const {
+void LatticeBase::save(const std::string&) const {
   throw AipsError(imageType() + "::save is not implemented");
 }
 
@@ -53,7 +55,7 @@ void LatticeBase::flush() {}
 void LatticeBase::tempClose() {}
 void LatticeBase::reopen() {}
 
-String LatticeBase::name(bool) const { return ""; }
+std::string LatticeBase::name(bool) const { return ""; }
 
 unsigned int LatticeBase::ndim() const { return shape().nelements(); }
 

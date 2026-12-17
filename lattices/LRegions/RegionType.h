@@ -27,7 +27,8 @@
 #define LATTICES_REGIONTYPE_H
 
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -81,7 +82,7 @@ class RegionType {
     nAbsRelTypes
   };
 
-  static AbsRelType absRelTypeFromString(const String& absreltype);
+  static AbsRelType absRelTypeFromString(const std::string& absreltype);
 };
 
 }  // namespace casacore

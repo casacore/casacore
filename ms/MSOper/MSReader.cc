@@ -35,6 +35,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSReader::MSReader(const MeasurementSet &ms)
@@ -185,7 +187,7 @@ MSReader::MSReader(const MeasurementSet &ms)
   // This table is required
   itsFlagCmdId = itsTabId.at("FLAG_CMD");
   DebugAssert(itsFlagCmdId >= 0, AipsError);
-  itsIndexes[itsFlagCmdId] = MSTableIndex(itsMS.flagCmd(), Vector<String>());
+  itsIndexes[itsFlagCmdId] = MSTableIndex(itsMS.flagCmd(), Vector<std::string>());
   itsTabRows[itsFlagCmdId] = ROTableRow(itsMS.flagCmd());
   handledTab(itsFlagCmdId) = true;
 
@@ -279,14 +281,14 @@ MSReader::MSReader(const MeasurementSet &ms)
   }
 
   // and now, for everything not handled above, also fill in itsTableNames
-  Vector<String> tableNames(idCount);
+  Vector<std::string> tableNames(idCount);
   for (const auto &x : itsTabId) {
     int tabId = x.second;
     if (tabId >= 0) {
-      String tabName = x.first;
+      std::string tabName = x.first;
       tableNames(tabId) = tabName;
       if (!handledTab(tabId)) {
-        itsIndexes[tabId].attach(kwSet.asTable(tabName), Vector<String>());
+        itsIndexes[tabId].attach(kwSet.asTable(tabName), Vector<std::string>());
         itsTabRows[tabId] = ROTableRow(kwSet.asTable(tabName));
         handledTab(tabId) = true;
       }
@@ -531,20 +533,20 @@ void MSReader::gotoRow(rownr_t which) {
   }
 }
 
-const RecordInterface &MSReader::tableRow(const String &name) const {
+const RecordInterface &MSReader::tableRow(const std::string &name) const {
   if (itsTabId.find(name) == itsTabId.end()) return emptyRecord;
   int tabId = itsTabId.at(name);
   return itsTabRows[tabId].record();
 }
 
-int64_t MSReader::rowNumber(const String &name) const {
+int64_t MSReader::rowNumber(const std::string &name) const {
   if (itsTabId.find(name) == itsTabId.end()) return -1;
   int tabId = itsTabId.at(name);
   return itsRowNumbers[tabId];
 }
 
 // Return a reference to the named subtable
-const Table &MSReader::table(const String &name) const {
+const Table &MSReader::table(const std::string &name) const {
   if (itsTabId.find(name) == itsTabId.end()) return emptyTable;
   int tabId = itsTabId.at(name);
   return itsTabRows[tabId].table();

@@ -30,6 +30,8 @@
 #include <casacore/ms/MeasurementSets/MSTable.h>
 #include <casacore/ms/MeasurementSets/MSFlagCmdEnums.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -85,8 +87,9 @@ class MSFlagCmd : public MSFlagCmdEnums, public MSTable<MSFlagCmdEnums> {
   //   <li> AipsError
   // </thrown>
   // <group name=tableLikeConstructors>
-  MSFlagCmd(const String &tableName, TableOption = Table::Old);
-  MSFlagCmd(const String &tableName, const String &tableDescName, TableOption = Table::Old);
+  MSFlagCmd(const std::string &tableName, TableOption = Table::Old);
+  MSFlagCmd(const std::string &tableName, const std::string &tableDescName,
+            TableOption = Table::Old);
   MSFlagCmd(SetupNewTable &newTab, rownr_t nrrow = 0, bool initialize = false);
   MSFlagCmd(const Table &table);
   MSFlagCmd(const MSFlagCmd &other);
@@ -110,7 +113,8 @@ class MSFlagCmd : public MSFlagCmdEnums, public MSTable<MSFlagCmdEnums> {
   // column. The mentioned columns all use the AipsIO storage manager.
   // This function is inherited from MSTable and unlikely to be of use,
   // except in the class MeasurementSet (see comment there)..
-  MSFlagCmd referenceCopy(const String &newTableName, const Block<String> &writableColumns) const;
+  MSFlagCmd referenceCopy(const std::string &newTableName,
+                          const Block<std::string> &writableColumns) const;
 
   // Initialize the statics appropriately. This does not need to be
   // called by users, it is called by the implementation class

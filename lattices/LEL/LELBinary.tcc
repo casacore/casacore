@@ -35,6 +35,8 @@
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -182,8 +184,8 @@ bool LELBinary<T>::prepareScalarExpr() {
 }
 
 template <class T>
-String LELBinary<T>::className() const {
-  return String("LELBinary");
+std::string LELBinary<T>::className() const {
+  return "LELBinary";
 }
 
 template <class T>
@@ -375,8 +377,8 @@ bool LELBinaryCmp<T>::prepareScalarExpr() {
 }
 
 template <class T>
-String LELBinaryCmp<T>::className() const {
-  return String("LELBinaryCmp");
+std::string LELBinaryCmp<T>::className() const {
+  return "LELBinaryCmp";
 }
 
 template <class T>

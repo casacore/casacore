@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSPolarization.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -36,11 +35,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSPolarization::MSPolarization() : hasBeenDestroyed_p(true) {}
 
-MSPolarization::MSPolarization(const String &tableName, TableOption option)
+MSPolarization::MSPolarization(const std::string &tableName, TableOption option)
     : MSTable<MSPolarizationEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -49,7 +50,7 @@ MSPolarization::MSPolarization(const String &tableName, TableOption option)
                   "table is not a valid MSPolarization"));
 }
 
-MSPolarization::MSPolarization(const String &tableName, const String &tableDescName,
+MSPolarization::MSPolarization(const std::string &tableName, const std::string &tableDescName,
                                TableOption option)
     : MSTable<MSPolarizationEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
@@ -143,8 +144,8 @@ MSTableMaps MSPolarization::initMaps() {
   return maps;
 }
 
-MSPolarization MSPolarization::referenceCopy(const String &newTableName,
-                                             const Block<String> &writableColumns) const {
+MSPolarization MSPolarization::referenceCopy(const std::string &newTableName,
+                                             const Block<std::string> &writableColumns) const {
   return MSPolarization(MSTable<MSPolarizationEnums>::referenceCopy(newTableName, writableColumns));
 }
 

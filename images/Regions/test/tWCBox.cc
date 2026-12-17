@@ -33,12 +33,13 @@
 #include <casacore/lattices/LRegions/LCBox.h>
 #include <casacore/lattices/LRegions/RegionType.h>
 #include <casacore/tables/Tables/TableRecord.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 void setValues(IPosition& blcI, IPosition& trcI, IPosition& shape, LCBox& checkBox,
                Vector<Quantum<double>>& wBlc, Vector<Quantum<double>>& wTrc,
                const CoordinateSystem& cSys);
@@ -155,7 +156,7 @@ int main() {
       //      cout << "[ra,dec,freq], [ra,dec,freq]" << endl;
       //      cout << "'   '   Hz     deg  deg Hz " << endl;
       CoordinateSystem cSys2(cSys);
-      Vector<String> units = cSys2.worldAxisUnits();
+      Vector<std::string> units = cSys2.worldAxisUnits();
       units(0) = "deg";
       units(1) = "deg";
       AlwaysAssert(cSys2.setWorldAxisUnits(units), AipsError);

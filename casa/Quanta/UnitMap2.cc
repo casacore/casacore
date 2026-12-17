@@ -27,35 +27,37 @@
 
 #include <casacore/casa/Quanta/UnitMap.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Initialise the maps
 void UnitMap::initUMPrefix(UMaps& maps) {
-  map<String, UnitName>& mapPref = maps.mapPref;
-  mapPref.insert(map<String, UnitName>::value_type("Q", UnitName("Q", C::quetta, "quetta")));
-  mapPref.insert(map<String, UnitName>::value_type("R", UnitName("R", C::ronna, "ronna")));
-  mapPref.insert(map<String, UnitName>::value_type("Y", UnitName("Y", C::yotta, "yotta")));
-  mapPref.insert(map<String, UnitName>::value_type("Z", UnitName("Z", C::zetta, "zetta")));
-  mapPref.insert(map<String, UnitName>::value_type("E", UnitName("E", C::exa, "exa")));
-  mapPref.insert(map<String, UnitName>::value_type("P", UnitName("P", C::peta, "peta")));
-  mapPref.insert(map<String, UnitName>::value_type("T", UnitName("T", C::tera, "tera")));
-  mapPref.insert(map<String, UnitName>::value_type("G", UnitName("G", C::giga, "giga")));
-  mapPref.insert(map<String, UnitName>::value_type("M", UnitName("M", C::mega, "mega")));
-  mapPref.insert(map<String, UnitName>::value_type("k", UnitName("k", C::kilo, "kilo")));
-  mapPref.insert(map<String, UnitName>::value_type("h", UnitName("h", C::hecto, "hecto")));
-  mapPref.insert(map<String, UnitName>::value_type("da", UnitName("da", C::deka, "deka")));
-  mapPref.insert(map<String, UnitName>::value_type("d", UnitName("d", C::deci, "deci")));
-  mapPref.insert(map<String, UnitName>::value_type("c", UnitName("c", C::centi, "centi")));
-  mapPref.insert(map<String, UnitName>::value_type("m", UnitName("m", C::milli, "milli")));
-  mapPref.insert(map<String, UnitName>::value_type("u", UnitName("u", C::micro, "micro")));
-  mapPref.insert(map<String, UnitName>::value_type("n", UnitName("n", C::nano, "nano")));
-  mapPref.insert(map<String, UnitName>::value_type("p", UnitName("p", C::pico, "pico")));
-  mapPref.insert(map<String, UnitName>::value_type("f", UnitName("f", C::femto, "femto")));
-  mapPref.insert(map<String, UnitName>::value_type("a", UnitName("a", C::atto, "atto")));
-  mapPref.insert(map<String, UnitName>::value_type("z", UnitName("z", C::zepto, "zepto")));
-  mapPref.insert(map<String, UnitName>::value_type("y", UnitName("y", C::yocto, "yocto")));
-  mapPref.insert(map<String, UnitName>::value_type("r", UnitName("r", C::ronto, "ronto")));
-  mapPref.insert(map<String, UnitName>::value_type("q", UnitName("q", C::quecto, "quecto")));
+  map<std::string, UnitName>& mapPref = maps.mapPref;
+  mapPref.insert(map<std::string, UnitName>::value_type("Q", UnitName("Q", C::quetta, "quetta")));
+  mapPref.insert(map<std::string, UnitName>::value_type("R", UnitName("R", C::ronna, "ronna")));
+  mapPref.insert(map<std::string, UnitName>::value_type("Y", UnitName("Y", C::yotta, "yotta")));
+  mapPref.insert(map<std::string, UnitName>::value_type("Z", UnitName("Z", C::zetta, "zetta")));
+  mapPref.insert(map<std::string, UnitName>::value_type("E", UnitName("E", C::exa, "exa")));
+  mapPref.insert(map<std::string, UnitName>::value_type("P", UnitName("P", C::peta, "peta")));
+  mapPref.insert(map<std::string, UnitName>::value_type("T", UnitName("T", C::tera, "tera")));
+  mapPref.insert(map<std::string, UnitName>::value_type("G", UnitName("G", C::giga, "giga")));
+  mapPref.insert(map<std::string, UnitName>::value_type("M", UnitName("M", C::mega, "mega")));
+  mapPref.insert(map<std::string, UnitName>::value_type("k", UnitName("k", C::kilo, "kilo")));
+  mapPref.insert(map<std::string, UnitName>::value_type("h", UnitName("h", C::hecto, "hecto")));
+  mapPref.insert(map<std::string, UnitName>::value_type("da", UnitName("da", C::deka, "deka")));
+  mapPref.insert(map<std::string, UnitName>::value_type("d", UnitName("d", C::deci, "deci")));
+  mapPref.insert(map<std::string, UnitName>::value_type("c", UnitName("c", C::centi, "centi")));
+  mapPref.insert(map<std::string, UnitName>::value_type("m", UnitName("m", C::milli, "milli")));
+  mapPref.insert(map<std::string, UnitName>::value_type("u", UnitName("u", C::micro, "micro")));
+  mapPref.insert(map<std::string, UnitName>::value_type("n", UnitName("n", C::nano, "nano")));
+  mapPref.insert(map<std::string, UnitName>::value_type("p", UnitName("p", C::pico, "pico")));
+  mapPref.insert(map<std::string, UnitName>::value_type("f", UnitName("f", C::femto, "femto")));
+  mapPref.insert(map<std::string, UnitName>::value_type("a", UnitName("a", C::atto, "atto")));
+  mapPref.insert(map<std::string, UnitName>::value_type("z", UnitName("z", C::zepto, "zepto")));
+  mapPref.insert(map<std::string, UnitName>::value_type("y", UnitName("y", C::yocto, "yocto")));
+  mapPref.insert(map<std::string, UnitName>::value_type("r", UnitName("r", C::ronto, "ronto")));
+  mapPref.insert(map<std::string, UnitName>::value_type("q", UnitName("q", C::quecto, "quecto")));
 }
 
 }  // namespace casacore

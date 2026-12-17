@@ -24,9 +24,10 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/IO/ByteSource.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/IO/TypeIO.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -112,7 +113,7 @@ ByteSource& ByteSource::operator>>(DComplex& value) {
   return *this;
 }
 
-ByteSource& ByteSource::operator>>(String& value) {
+ByteSource& ByteSource::operator>>(std::string& value) {
   itsTypeIO->read(1, &value);
   return *this;
 }
@@ -143,6 +144,6 @@ void ByteSource::read(size_t nvalues, Complex* value) { itsTypeIO->read(nvalues,
 
 void ByteSource::read(size_t nvalues, DComplex* value) { itsTypeIO->read(nvalues, value); }
 
-void ByteSource::read(size_t nvalues, String* value) { itsTypeIO->read(nvalues, value); }
+void ByteSource::read(size_t nvalues, std::string* value) { itsTypeIO->read(nvalues, value); }
 
 }  // namespace casacore

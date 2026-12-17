@@ -26,22 +26,25 @@
 // # Includes
 
 #include <casacore/casa/System/AipsrcVector.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-bool AipsrcVector<bool>::find(Vector<bool> &value, const String &keyword) {
-  String res;
+bool AipsrcVector<bool>::find(Vector<bool> &value, const std::string &keyword) {
+  std::string res;
   bool x = Aipsrc::find(res, keyword, 0);
   if (x) {
     const Regex ws("[ 	]+");
     const std::regex tTrue("^([tT]|[yY]|[1-9])");
     RegexReplaceAll(res, ws, " ");
     int m = std::count(res.begin(), res.end(), ' ') + 1;
-    String *nres = new String[m];
+    std::string *nres = new std::string[m];
     m = split(res, nres, m, " ");
     value = Vector<bool>(m);
     for (int i = 0; i < m; i++) {
@@ -52,12 +55,12 @@ bool AipsrcVector<bool>::find(Vector<bool> &value, const String &keyword) {
   return x;
 }
 
-bool AipsrcVector<bool>::find(Vector<bool> &value, const String &keyword,
+bool AipsrcVector<bool>::find(Vector<bool> &value, const std::string &keyword,
                               const Vector<bool> &deflt) {
   return (find(value, keyword) ? true : (value = deflt, false));
 }
 
-unsigned int AipsrcVector<bool>::registerRC(const String &keyword, const Vector<bool> &deflt) {
+unsigned int AipsrcVector<bool>::registerRC(const std::string &keyword, const Vector<bool> &deflt) {
   std::lock_guard<std::mutex> lock(theirMutex);
   const unsigned int n = Aipsrc::registerRC(keyword, ntlst);
   if (n > tlst.size()) tlst.resize(n);

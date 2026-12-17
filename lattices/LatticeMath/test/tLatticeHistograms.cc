@@ -31,7 +31,6 @@
 #include <casacore/casa/Inputs/Input.h>
 #include <casacore/casa/Logging.h>
 #include <casacore/scimath/Mathematics/NumericTraits.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/lattices/Lattices/ArrayLattice.h>
 #include <casacore/lattices/LatticeMath/LatticeHistograms.h>

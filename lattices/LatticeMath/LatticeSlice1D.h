@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/iosstrfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -39,7 +41,6 @@ class MaskedLattice;
 class IPosition;
 class Interpolate2D;
 class PixelCurve1D;
-class String;
 
 // <summary>
 // Extract a 1-D slice from a Lattice
@@ -128,7 +129,7 @@ class LatticeSlice1D {
   // Recover interpolation method
   Method interpolationMethod() const { return itsMethod; };
 
-  static Method stringToMethod(const String& method);
+  static Method stringToMethod(const std::string& method);
 
  private:
   // Check the suppliec curve is valid.

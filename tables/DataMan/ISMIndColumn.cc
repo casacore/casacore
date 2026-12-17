@@ -30,13 +30,14 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/Slicer.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/OS/CanonicalConversion.h>
 #include <casacore/casa/OS/LECanonicalConversion.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
 #include <casacore/casa/stdio.h>  // for snprintf
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -50,7 +51,7 @@ ISMIndColumn::ISMIndColumn(ISMBase* smptr, int dataType, unsigned int colnr)
 ISMIndColumn::~ISMIndColumn() { clear(); }
 
 void ISMIndColumn::clear() {
-  delete (int64_t*)lastValue_p;
+  delete reinterpret_cast<int64_t*>(lastValue_p);
   lastValue_p = nullptr;
   if (stmanPtr_p->version() < 3) {
     delete iosfile_p;
@@ -66,7 +67,7 @@ void ISMIndColumn::doCreate(ISMBucket* bucket) {
   init(ByteIO::New);
   // Insert a dummy zero offset as the first value.
   lastRowPut_p = 0;
-  *(int64_t*)lastValue_p = 0;
+  *reinterpret_cast<int64_t*>(lastValue_p) = 0;
   char* buffer = stmanPtr_p->tempBuffer();
   unsigned int leng = writeFunc_p(buffer, lastValue_p, 1);
   bucket->addData(colnr_p, 0, 0, buffer, leng);
@@ -115,7 +116,7 @@ void ISMIndColumn::setShape(rownr_t rownr, const IPosition& shape) {
 StIndArray* ISMIndColumn::getArrayPtr(rownr_t rownr) {
   if (isLastValueInvalid(rownr)) {
     getValue(rownr, lastValue_p, false);
-    int64_t offset = *(int64_t*)lastValue_p;
+    int64_t offset = *reinterpret_cast<int64_t*>(lastValue_p);
     if (offset != 0) {
       indArray_p = StIndArray(offset);
       foundArray_p = true;
@@ -134,7 +135,7 @@ StIndArray* ISMIndColumn::getArrayPtr(rownr_t rownr) {
 StIndArray* ISMIndColumn::getShape(rownr_t rownr) {
   StIndArray* ptr = getArrayPtr(rownr);
   if (ptr == nullptr) {
-    throw DataManInvOper("ISM: no array in row " + String(std::to_string(rownr)) + " in column " +
+    throw DataManInvOper("ISM: no array in row " + std::to_string(rownr) + " in column " +
                          columnName() + " of " + stmanPtr_p->fileName());
   }
   ptr->getShape(*iosfile_p);
@@ -193,7 +194,9 @@ StIndArray* ISMIndColumn::putArrayPtr(rownr_t rownr, const IPosition& shape, boo
       // The value is not shared, so we can replace it.
       ptr->setShape(*iosfile_p, dataType(), shape);
       int64_t offset = ptr->fileOffset();
-      putValue(rownr, &offset);
+      if (offset != *reinterpret_cast<int64_t*>(lastValue_p)) {
+        putValue(rownr, &offset);
+      }
       return ptr;
     }
   }

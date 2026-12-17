@@ -33,6 +33,8 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Arrays/Slicer.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprNodeSet::TableExprNodeSet()
@@ -288,7 +290,7 @@ TENShPtr TableExprNodeSet::toConstArray() const {
       tsnptr = std::make_shared<TableExprNodeArrayConstDComplex>(toArray<DComplex>(0));
       break;
     case NTString:
-      tsnptr = std::make_shared<TableExprNodeArrayConstString>(toArray<String>(0));
+      tsnptr = std::make_shared<TableExprNodeArrayConstString>(toArray<std::string>(0));
       break;
     case NTDate:
       tsnptr = std::make_shared<TableExprNodeArrayConstDate>(toArray<MVTime>(0));
@@ -310,8 +312,8 @@ MArray<double> TableExprNodeSet::getArrayDouble(const TableExprId& id) {
 MArray<DComplex> TableExprNodeSet::getArrayDComplex(const TableExprId& id) {
   return toArray<DComplex>(id);
 }
-MArray<String> TableExprNodeSet::getArrayString(const TableExprId& id) {
-  return toArray<String>(id);
+MArray<std::string> TableExprNodeSet::getArrayString(const TableExprId& id) {
+  return toArray<std::string>(id);
 }
 MArray<MVTime> TableExprNodeSet::getArrayDate(const TableExprId& id) { return toArray<MVTime>(id); }
 
@@ -351,7 +353,7 @@ bool TableExprNodeSet::contains(const TableExprId& id, DComplex value) {
   }
   return result;
 }
-bool TableExprNodeSet::contains(const TableExprId& id, String value) {
+bool TableExprNodeSet::contains(const TableExprId& id, std::string value) {
   bool result = false;
   size_t n = itsElems.size();
   for (size_t i = 0; i < n; i++) {
@@ -429,11 +431,11 @@ MArray<bool> TableExprNodeSet::contains(const TableExprId& id, const MArray<DCom
   result.putStorage(out, deleteOut);
   return MArray<bool>(result, value.mask());
 }
-MArray<bool> TableExprNodeSet::contains(const TableExprId& id, const MArray<String>& value) {
+MArray<bool> TableExprNodeSet::contains(const TableExprId& id, const MArray<std::string>& value) {
   Array<bool> result(value.shape());
   result.set(false);
   bool deleteIn, deleteOut;
-  const String* in = value.array().getStorage(deleteIn);
+  const std::string* in = value.array().getStorage(deleteIn);
   bool* out = result.getStorage(deleteOut);
   size_t nval = value.size();
   size_t n = itsElems.size();

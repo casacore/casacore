@@ -42,12 +42,16 @@
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/casa/OS/File.h>
+#include <casacore/casa/IO/MultiFileBase.h>
+#include <casacore/tables/Tables/StorageOption.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the StandardStMan storage manager
 // </summary>
@@ -69,7 +73,7 @@ void deleteRow(const unsigned int aRow);
 void deleteRows(const Vector<rownr_t>& aNrRows);
 
 // delete a Column
-void deleteColumn(const String aColumn);
+void deleteColumn(const std::string aColumn);
 
 // delete a column && put it back again
 void deleteAndRestore();
@@ -95,7 +99,7 @@ void putColumnTest();
 // Test writing and updating an indirect array.
 void testInd() {
   cout << endl << "testInd ..." << endl;
-  String tabName = "tStandardStMan_tmp.tabind";
+  std::string tabName = "tStandardStMan_tmp.tabind";
   Array<int> arr1(IPosition(2, 3, 4));
   Array<int> arr2(IPosition(2, 3, 5));
   indgen(arr1);
@@ -128,8 +132,8 @@ void testInd() {
 
 void testInd2() {
   cout << endl << "testInd2 ..." << endl;
-  String tabName = "tStandardStMan_tmp.tabind2";
-  String colName = "Test";
+  std::string tabName = "tStandardStMan_tmp.tabind2";
+  std::string colName = "Test";
   TableRecord rec;
   rec.define("j", "x");
   {
@@ -161,6 +165,61 @@ void testInd2() {
     cout << "rec1 " << rec1;
     cout << "size " << file.size() << endl;
   }
+}
+
+// Check if the file holding indirect arrays exists, either as a regular
+// file or as a logical file in a MultiFile.
+bool hasArrayFile(const std::string& tabName, bool useMultiFile) {
+  if (useMultiFile) {
+    return MultiFileBase::openMF(tabName + "/table.mf")->fileId("table.f1i", false) >= 0;
+  }
+  return File(tabName + "/table.f1i").exists();
+}
+
+// Test that removing the data manager also removes its indirect array file.
+void testRemoveIndArrayFile(StorageOption::Option option) {
+  const std::string tabName("tStandardStMan_tmp.rmind");
+  const bool useMultiFile = (option == StorageOption::MultiFile);
+  {
+    TableDesc td;
+    td.addColumn(ScalarColumnDesc<int>("keep"));
+    td.addColumn(ArrayColumnDesc<float>("ind1"));
+    td.addColumn(ArrayColumnDesc<float>("ind2"));
+    SetupNewTable newtab(tabName, td, Table::New, StorageOption(option));
+    StandardStMan stman1("stman1");
+    StandardStMan stman2("stman2");
+    newtab.bindColumn("keep", stman1);
+    newtab.bindColumn("ind1", stman2);
+    newtab.bindColumn("ind2", stman2);
+    Table tab(newtab, 10);
+    ArrayColumn<float> ind1(tab, "ind1");
+    ArrayColumn<float> ind2(tab, "ind2");
+    for (rownr_t i = 0; i < tab.nrow(); i++) {
+      ind1.put(i, Vector<float>(100, 1));
+      ind2.put(i, Vector<float>(100, 2));
+    }
+  }
+  AlwaysAssertExit(hasArrayFile(tabName, useMultiFile));
+  {
+    // The data manager is still in use, so its array file must be kept.
+    Table tab(tabName, Table::Update);
+    tab.removeColumn("ind1");
+  }
+  AlwaysAssertExit(hasArrayFile(tabName, useMultiFile));
+  {
+    Table tab(tabName, Table::Update);
+    ArrayColumn<float> ind2(tab, "ind2");
+    AlwaysAssertExit(allEQ(ind2(9), Vector<float>(100, 2)));
+    tab.removeColumn("ind2");
+  }
+  AlwaysAssertExit(!hasArrayFile(tabName, useMultiFile));
+  {
+    // The table must still be usable.
+    Table tab(tabName);
+    AlwaysAssertExit(tab.nrow() == 10);
+    ScalarColumn<int>(tab, "keep")(9);
+  }
+  Table(tabName, Table::Update).markForDelete();
 }
 
 int main(int argc, const char* argv[]) {
@@ -210,6 +269,9 @@ int main(int argc, const char* argv[]) {
     // increase the file size.
     testInd();
     testInd2();
+
+    testRemoveIndArrayFile(StorageOption::SepFile);
+    testRemoveIndArrayFile(StorageOption::MultiFile);
 
   } catch (std::exception& x) {
     cout << "Caught an exception: " << x.what() << endl;
@@ -276,10 +338,10 @@ void info(const Table aTable) {
       }
     } else if (aTable.tableDesc().columnDesc(i).dataType() == TpString) {
       if (aTable.tableDesc().columnNames()(i) == "Col-9") {
-        ArrayColumn<String> ad(aTable, aTable.tableDesc().columnNames()(i));
+        ArrayColumn<std::string> ad(aTable, aTable.tableDesc().columnNames()(i));
         cout << ad.getColumn() << endl;
       } else {
-        ScalarColumn<String> ad(aTable, aTable.tableDesc().columnNames()(i));
+        ScalarColumn<std::string> ad(aTable, aTable.tableDesc().columnNames()(i));
         cout << ad.getColumn() << endl;
       }
     } else {
@@ -389,7 +451,7 @@ void deleteRows(const Vector<rownr_t>& aNrRows) {
   info(aTable);
 }
 
-void deleteColumn(const String aColumn) {
+void deleteColumn(const std::string aColumn) {
   Table aTable = Table("tStandardStMan_tmp.data", Table::Update);
 
   cout << "Try to remove Column:" << aColumn << endl;
@@ -446,7 +508,7 @@ void addColumn(DataType aDataType) {
   Table aTable = Table("tStandardStMan_tmp.data", Table::Update);
   ScalarColumn<bool> ad;
   ScalarColumn<DComplex> ae;
-  ScalarColumn<String> aj;
+  ScalarColumn<std::string> aj;
 
   switch (aDataType) {
     case TpBool:
@@ -490,13 +552,13 @@ void addColumn(DataType aDataType) {
     case TpString: {
       cout << "Try to add a string Column: Col-10 and fill it. " << endl;
 
-      aTable.addColumn(ScalarColumnDesc<String>("Col-10"));
+      aTable.addColumn(ScalarColumnDesc<std::string>("Col-10"));
 
       if (aTable.tableDesc().isColumn("Col-10")) {
         aj.attach(aTable, "Col-10");
       }
 
-      String aString("String-1");
+      std::string aString("String-1");
 
       // fill new column with data
       for (unsigned int i = 0; i < aTable.nrow(); i++) {
@@ -563,13 +625,13 @@ void addDirectArrays() {
 
 void addIndStringArray() {
   Table aTable = Table("tStandardStMan_tmp.data", Table::Update);
-  ArrayColumn<String> ai;
+  ArrayColumn<std::string> ai;
 
   cout << "Trying to add an  indirect String Array Column." << endl;
 
-  aTable.addColumn(ArrayColumnDesc<String>("Col-9"));
+  aTable.addColumn(ArrayColumnDesc<std::string>("Col-9"));
 
-  Vector<String> arrs(5);
+  Vector<std::string> arrs(5);
   arrs(0) = "Start-1";
   arrs(1) = "Start-2";
   arrs(2) = "Start-3";

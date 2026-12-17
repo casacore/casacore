@@ -37,6 +37,25 @@ add_subdirectory (apps)
 #the tests
 add_subdirectory (FITS/test ${EXCL_ALL})
 
+set (unittestfiles
+  FITS/test/tFITSKeywordUtil.cc
+)
+
+find_package(Boost 1.73 COMPONENTS unit_test_framework)
+if(Boost_FOUND)
+  include_directories(${Boost_INCLUDE_DIR})
+
+  add_executable (fitstests ${unittestfiles})
+  add_pch_support(fitstests)
+  target_link_libraries(fitstests
+    PRIVATE
+      casa_fits
+      Boost::unit_test_framework
+  )
+  add_test (fitstests ${CMAKE_SOURCE_DIR}/cmake/cmake_assay ./fitstests)
+  add_dependencies(check fitstests)
+endif(Boost_FOUND)
+
 install (TARGETS casa_fits
 LIBRARY DESTINATION lib${LIB_SUFFIX}
 ARCHIVE DESTINATION lib${LIB_SUFFIX}

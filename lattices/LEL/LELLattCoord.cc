@@ -31,6 +31,8 @@
 #include <casacore/lattices/Lattices/RebinLattice.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LELLattCoord::LELLattCoord() {}
@@ -39,7 +41,7 @@ LELLattCoord::~LELLattCoord() {}
 
 bool LELLattCoord::hasCoordinates() const { return false; }
 
-String LELLattCoord::classname() const { return "LELLattCoord"; }
+std::string LELLattCoord::classname() const { return "LELLattCoord"; }
 
 int LELLattCoord::compare(const LELLattCoordBase&) const { return 0; }
 

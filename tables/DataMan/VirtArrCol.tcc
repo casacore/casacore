@@ -36,6 +36,8 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/Utilities/ValTypeId.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -47,7 +49,7 @@ int VirtualArrayColumn<T>::dataType() const {
 }
 
 template <class T>
-String VirtualArrayColumn<T>::dataTypeId() const {
+std::string VirtualArrayColumn<T>::dataTypeId() const {
   return valDataTypeId(static_cast<T*>(nullptr));
 }
 

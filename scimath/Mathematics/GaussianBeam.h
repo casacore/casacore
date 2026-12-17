@@ -28,6 +28,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Quanta/Quantum.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -120,7 +122,7 @@ class GaussianBeam {
   bool isNull() const;
 
   // returns GassianBeam.
-  static const String& className();
+  static const std::string& className();
 
   Record toRecord() const;
 
@@ -138,7 +140,7 @@ class GaussianBeam {
   Vector<Quantity> toVector(const bool unwrap = true) const;
 
   // convert stored Quantities to the specified units
-  void convert(const String& majUnit, const String& minUnit, const String& paUnit);
+  void convert(const std::string& majUnit, const std::string& minUnit, const std::string& paUnit);
 
  protected:
   Quantity _major, _minor, _pa;

@@ -31,10 +31,11 @@
 #include <casacore/casa/iosfwd.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class Unit;
 class MeasValue;
 class MRBase;
@@ -290,7 +291,7 @@ class Measure {
   virtual bool setOffset(const Measure &in) = 0;
   //
   // Check the type of derived Measure entity (e.g. "Epoch")
-  virtual bool areYou(const String &tp) const = 0;
+  virtual bool areYou(const std::string &tp) const = 0;
   // All should have:
   // Assert that we are the correct Measure type
   // <thrown>
@@ -299,10 +300,10 @@ class Measure {
   // Each Measure should have:
   // <src> static void assure(const Measure &in); </src>
   // <group>
-  virtual void assured(const String &tp) const = 0;
+  virtual void assured(const std::string &tp) const = 0;
   // </group>
   // Tell me your Measure type (e.g. "Epoch")
-  virtual const String &tellMe() const = 0;
+  virtual const std::string &tellMe() const = 0;
 
   // Each Measure should have the following static methods to give its
   // name (e.g. Epoch) or reference type (e.g. UTC):<br>
@@ -317,7 +318,7 @@ class Measure {
   //    static const String &showType(Measure::Types tp);
   // </srcblock>
   // <group>
-  virtual String getRefString() const = 0;
+  virtual std::string getRefString() const = 0;
   // </group>
   // Tell me if you are a pure model (e.g. a planet)
   virtual bool isModel() const;
@@ -336,9 +337,9 @@ class Measure {
   //
   // Set the reference type to the specified String. false if illegal
   // string, reference set to DEFAULT.
-  virtual bool setRefString(const String &in) = 0;
+  virtual bool setRefString(const std::string &in) = 0;
   // Get the default reference type
-  virtual const String &getDefaultType() const = 0;
+  virtual const std::string &getDefaultType() const = 0;
   // Get a list of all known reference codes. nall returns the number in list,
   // nextra the number of specials (like planets) that should be at
   // end of list). typ returns the list of corresponding types.
@@ -348,7 +349,7 @@ class Measure {
   //			              const uInt *&typ);
   // </srcblock>
   // <group>
-  virtual const String *allTypes(int &nall, int &nextra, const unsigned int *&typ) const;
+  virtual const std::string *allTypes(int &nall, int &nextra, const unsigned int *&typ) const;
   // </group>
   //
   // Check if all internal tables of types (both enum and String) are
@@ -370,7 +371,7 @@ class Measure {
   // strings to check against (tname), and its length (N_name). The check
   // is case insensitive and mini-max. A return value less than N_name indicates
   // success.
-  static unsigned int giveMe(const String &in, int N_name, const String tname[]);
+  static unsigned int giveMe(const std::string &in, int N_name, const std::string tname[]);
   // Each class should have a function to return its reference:
   // <srcblock>
   //  	Measure::Ref getRef() const;

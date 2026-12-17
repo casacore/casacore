@@ -41,13 +41,15 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     cout << "----------------------------------------------------" << endl;
     cout << "Test MeasureHolder  " << endl;
     cout << "----------------------------------------------------" << endl;
 
-    String error;
+    std::string error;
     MeasureHolder q00;
     MDirection x00(Quantity(30, "deg"), Quantity(-40, "deg"));
     Record y00;
@@ -103,7 +105,7 @@ int main() {
   }
 
   try {
-    String error;
+    std::string error;
     MeasureHolder q00;
     MDirection x00(Quantity(30, "deg"), Quantity(-40, "deg"));
     Record y00;
@@ -128,7 +130,7 @@ int main() {
 
   try {
     {
-      String error;
+      std::string error;
       MeasureHolder q00;
       MEpoch x00(Quantity(30456, "d"));
       Record y00;
@@ -147,7 +149,7 @@ int main() {
       cout << "As epoch:      " << q00.asMEpoch() << endl;
     }
     {
-      String error;
+      std::string error;
       MeasureHolder q00;
       MDoppler x00(Quantity(30456, "m/s"));
       Record y00;
@@ -166,7 +168,7 @@ int main() {
       cout << "As Doppler:      " << q00.asMDoppler() << endl;
     }
     {
-      String error;
+      std::string error;
       MeasureHolder q00;
       MFrequency x00(Quantity(30456, "MHz"));
       Record y00;
@@ -185,7 +187,7 @@ int main() {
       cout << "As Frequency:      " << q00.asMFrequency() << endl;
     }
     {
-      String error;
+      std::string error;
       MeasureHolder q00;
       MPosition x00(Quantity(6, "Mm"), Quantity(20, "deg"), Quantity(30, "deg"));
       Record y00;
@@ -204,7 +206,7 @@ int main() {
       cout << "As Position:      " << q00.asMPosition() << endl;
     }
     {
-      String error;
+      std::string error;
       MeasureHolder q00;
       MRadialVelocity x00(Quantity(30456, "m/s"));
       Record y00;
@@ -250,7 +252,7 @@ int main() {
     cout << "0: " << *q00.getMV(0) << endl;
     cout << "1: " << *q00.getMV(1) << endl;
     Record y00;
-    String error;
+    std::string error;
     cout << "Direction:                " << q00.asMeasure() << endl;
     if (q00.toRecord(error, y00)) {
       QuantumHolder q0;

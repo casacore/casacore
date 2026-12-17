@@ -29,6 +29,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/TaQL/UDFBase.h>
 #include <ostream>
+#include <string>
 
 // <group name=DerivedMSCal>
 // This function registers the DerivedMSCal virtual column engine and
@@ -48,13 +49,13 @@ namespace casacore {
 class HelpMsCalUDF : public UDFBase {
  public:
   // Function to create an object.
-  static UDFBase* makeHELP(const String&);
+  static UDFBase* makeHELP(const std::string&);
 
   // Setup the object.
   virtual void setup(const Table&, const TaQLStyle&);
 
   // Get the value.
-  virtual String getString(const TableExprId& id);
+  virtual std::string getString(const TableExprId& id);
 
   // Show the possible functions.
   static void showFuncsDerived(std::ostream&);

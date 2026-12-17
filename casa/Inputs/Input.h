@@ -30,6 +30,7 @@
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/casa/Inputs/Param.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -215,14 +216,15 @@ class Input {
   // The value, help and remaining arguments are all optional.
   // <note> The multiple definitions are to allow default values</note>
   // <group>
-  void create(const String& key);
-  void create(const String& key, const String& value);
-  void create(const String& key, const String& value, const String& help);
-  void create(const String& key, const String& value, const String& help, const String& type);
-  void create(const String& key, const String& value, const String& help, const String& type,
-              const String& range);
-  void create(const String& key, const String& value, const String& help, const String& type,
-              const String& range, const String& unit);
+  void create(const std::string& key);
+  void create(const std::string& key, const std::string& value);
+  void create(const std::string& key, const std::string& value, const std::string& help);
+  void create(const std::string& key, const std::string& value, const std::string& help,
+              const std::string& type);
+  void create(const std::string& key, const std::string& value, const std::string& help,
+              const std::string& type, const std::string& range);
+  void create(const std::string& key, const std::string& value, const std::string& help,
+              const std::string& type, const std::string& range, const std::string& unit);
   // </group>
 
   // Disable the creation of parameters. Highly recommended, but
@@ -234,28 +236,28 @@ class Input {
 
   // Get the double value of the parameter (or 0.0 if unknown key).
   // If the program is in prompt mode, ask the user for the value.
-  double getDouble(const String& key);
+  double getDouble(const std::string& key);
 
   // Get the Block<double> value of the parameter (or default Block if unknown
   // key).
   // If the program is in prompt mode, ask the user for the value.
-  Block<double> getDoubleArray(const String& key);
+  Block<double> getDoubleArray(const std::string& key);
 
   // Get the int value of the parameter (or 0 if unknown key).
   // If the program is in prompt mode, ask the user for the value.
-  int getInt(const String& key);
+  int getInt(const std::string& key);
 
   // Get the Block<int> value of parameter (or default Block if unknown key)
   // If the program is in prompt mode, ask the user for the value.
-  Block<int> getIntArray(const String& key);
+  Block<int> getIntArray(const std::string& key);
 
   // Get the String value of the parameter (or "" if unknown key).
   // If the program is in prompt mode, ask the user for the value.
-  String getString(const String& key);
+  std::string getString(const std::string& key);
 
   // Get the boolean value of the parameter (or FALSE if unknown key).
   // If the program is in prompt mode, ask the user for the value.
-  bool getBool(const String& key);
+  bool getBool(const std::string& key);
 
   // Get the total number of parameters of this program
   int count() const;
@@ -266,15 +268,15 @@ class Input {
   // Set a new value for an existing named parameter
   // Returns FALSE if key is an unknown parameter name.
   // <group>
-  bool put(const String& key, const String& value);
+  bool put(const std::string& key, const std::string& value);
 
   // The single argument is of the form `key=value', where key is a valid
   // parameter name.
-  bool put(const String& keyval);
+  bool put(const std::string& keyval);
   // </group>
 
   // Set version string for announcements
-  void version(const String&);
+  void version(const std::string&);
 
   // Announce program and version.
   void announce();
@@ -286,24 +288,24 @@ class Input {
   // decremented before use. Spaces in ranges are ignored, but otherwise
   // ill-formed strings, or numbers that would fill in beyond the length
   // of the Vector<Bool> results in an exception being thrown.
-  static Vector<bool> makeMaskFromRanges(const String& ranges, unsigned int length,
+  static Vector<bool> makeMaskFromRanges(const std::string& ranges, unsigned int length,
                                          bool oneRelative = false);
 
  private:
   // Get the index of the named parameter (-1 if unknown key).
   // Anywhere from 0.. if a key is found.
-  int getParam(const String& key) const;
+  int getParam(const std::string& key) const;
 
   // Prompt the user for a value for the parameter.
   // If he gives a non-empty answer, set that value.
   void prompt(Param& parameter) const;
 
   // Bind an environment variable to a parameter
-  void envCreate(const char* env, const String& key, const String& def);
+  void envCreate(const char* env, const std::string& key, const std::string& def);
 
   // The actual creation of a new (system/program) parameter
-  void createPar(int, const String&, const String&, const String&, const String&, const String&,
-                 const String&);
+  void createPar(int, const std::string&, const std::string&, const std::string&,
+                 const std::string&, const std::string&, const std::string&);
 
   // output to stdout a listing of all "key=value" pairs.
   void keys();
@@ -312,7 +314,7 @@ class Input {
   std::vector<Param> parList_p;
 
   // version id
-  String version_id;
+  std::string version_id;
 
   // parameter creation allowed?
   bool is_closed;
@@ -324,7 +326,7 @@ class Input {
   int debug_level;
 
   // "prompt" or "keys" indicates the various types of help.
-  String help_mode;
+  std::string help_mode;
 
   // count of program parameters
   int p_count;

@@ -33,6 +33,8 @@
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/iosstrfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -284,7 +286,7 @@ LogIO &operator<<(LogIO &os, const LogOrigin &OR);
 // Accumulate text in the output message. The last entry is for things like
 // <src>endl</src>.
 // <group name=output>
-LogIO &operator<<(LogIO &os, const String &item);
+LogIO &operator<<(LogIO &os, const std::string &item);
 LogIO &operator<<(LogIO &os, const char *item);
 LogIO &operator<<(LogIO &os, double item);
 LogIO &operator<<(LogIO &os, Complex item);

@@ -30,11 +30,13 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableRowProxy::TableRowProxy() : isWritable_p(false) {}
 
-TableRowProxy::TableRowProxy(const TableProxy& tablep, const Vector<String>& columnNames,
+TableRowProxy::TableRowProxy(const TableProxy& tablep, const Vector<std::string>& columnNames,
                              bool exclude)
     : isWritable_p(tablep.isWritable()) {
   if (columnNames.nelements() == 0) {

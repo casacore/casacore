@@ -25,10 +25,12 @@
 
 #include <casacore/fits/FITS/hdu.h>
 #include <casacore/fits/FITS/fitsio.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/string.h>
 #include <casacore/casa/sstream.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -55,7 +57,7 @@ FitsTape9Input::~FitsTape9Input() {}
 FitsTape9Output::~FitsTape9Output() {}
 
 // # Cache used to hold errors from read_header_rec, messages and accompanying error levels
-Block<String> messages_(32);
+Block<std::string> messages_(32);
 Block<int> errLevels_(32);
 unsigned int nerrs_ = 0;
 //============================================================================================
@@ -66,7 +68,7 @@ void readHeaderRecErrHandler(const char *errMessage, FITSError::ErrorLevel sever
     messages_.resize(newSize, true, true);
     errLevels_.resize(newSize, true, true);
   }
-  messages_[nerrs_] = String(errMessage);
+  messages_[nerrs_] = errMessage;
   errLevels_[nerrs_] = int(severity);
   nerrs_++;
 }
@@ -294,8 +296,8 @@ void FitsInput::init() {
 }
 //===============================================================================================
 // return the header of the chdu as a Vector of Strings.
-Vector<String> FitsInput::kwlist_str(bool length80) {
-  Vector<String> cards;
+Vector<std::string> FitsInput::kwlist_str(bool length80) {
+  Vector<std::string> cards;
   if (!m_header_done) {
     cout << "[FitsInput::kwlist_str()] If you need call this method, "
             "you should do so before reading any data from CHDU."
@@ -320,12 +322,12 @@ Vector<String> FitsInput::kwlist_str(bool length80) {
         fits_report_error(stderr, l_status);             // print error report
         errmsg(BADOPER, "[FitsInput::kwlist_str()] Failed to read the card!");
       } else {
-        String onecard(cardImg);
+        std::string onecard(cardImg);
         cards[keynum - 1] = onecard;
       }
     }
     // since keysexist does not count the END keyword, we add it in.
-    String endCard("END");
+    std::string endCard("END");
     cards[l_keysexist] = endCard;
     // set the cfitsio bytepos to what it was at begnning of this method.
     if (l_bytepos < ((m_fptr->Fptr)->filesize)) {
@@ -338,11 +340,11 @@ Vector<String> FitsInput::kwlist_str(bool length80) {
     }
     // The next block is added by Neil Killeen
     if (length80) {
-      String tmp(
+      std::string tmp(
           "                                                                                ");
       //          12345678901234567890123456789012345678901234567890123456789012345678901234567890
       for (unsigned int i = 0; i < cards.nelements(); i++) {
-        String tmp2(tmp);
+        std::string tmp2(tmp);
         tmp2.replace(0, cards(i).length(), cards(i));
         cards(i) = tmp2;
       }

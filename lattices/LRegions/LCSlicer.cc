@@ -33,6 +33,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/sstream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCSlicer::LCSlicer()
@@ -432,11 +434,11 @@ bool LCSlicer::isComplete() const {
   return (!itsIsFractional && itsIsAbsolute && !itsIsUnspecified);
 }
 
-String LCSlicer::className() { return "LCSlicer"; }
+std::string LCSlicer::className() { return "LCSlicer"; }
 
-String LCSlicer::type() const { return className(); }
+std::string LCSlicer::type() const { return className(); }
 
-TableRecord LCSlicer::toRecord(const String&) const {
+TableRecord LCSlicer::toRecord(const std::string&) const {
   TableRecord rec;
   rec.define("isRegion", int(RegionType::ArrSlicer));
   rec.define("name", className());
@@ -464,7 +466,7 @@ TableRecord LCSlicer::toRecord(const String&) const {
   return rec;
 }
 
-LCSlicer* LCSlicer::fromRecord(const TableRecord& rec, const String&) {
+LCSlicer* LCSlicer::fromRecord(const TableRecord& rec, const std::string&) {
   unsigned int i;
   if (!rec.isDefined("isRegion") || rec.asInt("isRegion") != RegionType::ArrSlicer) {
     throw(

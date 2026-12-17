@@ -31,6 +31,8 @@
 #include <casacore/tables/Tables/TableColumn.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -40,7 +42,6 @@ class ColumnSlicer;
 class IPosition;
 class Slice;
 class Slicer;
-class String;
 
 // <summary>
 // Read and write access to an array table column with arbitrary data type
@@ -82,7 +83,7 @@ class ArrayColumnBase : public TableColumn {
   ArrayColumnBase();
 
   // Construct for the given column in the given table.
-  ArrayColumnBase(const Table&, const String& columnName);
+  ArrayColumnBase(const Table&, const std::string& columnName);
 
   // Construct from the given table column.
   // This constructor is useful if first a table column was constructed,
@@ -319,7 +320,7 @@ class ArrayColumnBase : public TableColumn {
   // if <src>resize=True</src>, the array is resized if needed.
   // Otherwise checkShape is used to throw an exception if not conforming.
   void adaptShape(const IPosition& shp, ArrayBase& arr, bool resize, int64_t rownr,
-                  const String& where) const;
+                  const std::string& where) const;
 
   // Throw an exception if the array does not have the expected shape.
   // However, false is returned if noSlicing and canChangeShape_p are true
@@ -327,7 +328,7 @@ class ArrayColumnBase : public TableColumn {
   // The column name is made part of the error message, as well as the rownr
   // if it is not negative (meaning a put of a column).
   bool checkShape(const IPosition& expShape, const IPosition& arrShape, bool noSlicing,
-                  int64_t rownr, const String& where) const;
+                  int64_t rownr, const std::string& where) const;
 
   // A common function used by all functions that can get or put irregular
   // array slices. The functor performs the get or put operation.
@@ -370,7 +371,7 @@ class ColumnSlicer {
   void freeSlicers();
 
   // Check if the slicers match the array shape.
-  String validateParameters() const;
+  std::string validateParameters() const;
 
   // # Data members.
   Vector<Slicer*> dataSlicers_p;

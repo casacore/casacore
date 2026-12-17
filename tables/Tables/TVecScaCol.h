@@ -36,7 +36,6 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 class TableColumn;
 template <class T>
 class ScalarColumn;
-class String;
 
 // <summary>
 // Templated table scalar column vectors

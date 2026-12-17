@@ -32,13 +32,15 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 int main() {
   try {
     unsigned int i;          // Index
     unsigned int nv = 1000;  // Nr of input values
 
-    String captioni(" tHistAcc test for <Int>");
-    String captionf(" tHistAcc test for <Float>");
+    std::string captioni(" tHistAcc test for <Int>");
+    std::string captionf(" tHistAcc test for <Float>");
 
     StatAcc<int> si;    // Statistics accumulator
     StatAcc<float> sf;  // Statistics accumulator

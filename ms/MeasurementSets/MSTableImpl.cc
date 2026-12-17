@@ -57,11 +57,13 @@
 
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-void MSTableImpl::addMeasColumn(TableDesc& td, const String& column, const String& measure,
-                                const String& refCol) {
-  String meas = measure;
+void MSTableImpl::addMeasColumn(TableDesc& td, const std::string& column,
+                                const std::string& measure, const std::string& refCol) {
+  std::string meas = measure;
   ToLowerCaseInPlace(meas);
   TableMeasRefDesc measRef;
   TableMeasValueDesc measVal(td, column);
@@ -105,10 +107,10 @@ void MSTableImpl::addMeasColumn(TableDesc& td, const String& column, const Strin
   }
 }
 
-void MSTableImpl::addColumnToDesc(TableDesc& td, const String& colName, int colDType,
-                                  const String& colComment, const String& colUnit,
-                                  const String& colMeasure, int ndim, const IPosition& shape,
-                                  int option, const String& refCol) {
+void MSTableImpl::addColumnToDesc(TableDesc& td, const std::string& colName, int colDType,
+                                  const std::string& colComment, const std::string& colUnit,
+                                  const std::string& colMeasure, int ndim, const IPosition& shape,
+                                  int option, const std::string& refCol) {
   // if the column already exists, simply return
   // NOTE: this does NOT check for the correct type or number of dimensions
   if (td.isColumn(colName)) return;
@@ -135,7 +137,7 @@ void MSTableImpl::addColumnToDesc(TableDesc& td, const String& colName, int colD
         td.addColumn(ScalarColumnDesc<Complex>(colName, colComment));
         break;
       case TpString:
-        td.addColumn(ScalarColumnDesc<String>(colName, colComment));
+        td.addColumn(ScalarColumnDesc<std::string>(colName, colComment));
         break;
       case TpRecord:
         // note we use TableRecord iso Record, there is no TpTableRecord
@@ -187,7 +189,7 @@ void MSTableImpl::addColumnToDesc(TableDesc& td, const String& colName, int colD
           td.addColumn(ArrayColumnDesc<Complex>(colName, colComment, ndim));
           break;
         case TpArrayString:
-          td.addColumn(ArrayColumnDesc<String>(colName, colComment, ndim));
+          td.addColumn(ArrayColumnDesc<std::string>(colName, colComment, ndim));
           break;
           /*
                       case TpArrayChar:
@@ -234,7 +236,7 @@ void MSTableImpl::addColumnToDesc(TableDesc& td, const String& colName, int colD
           td.addColumn(ArrayColumnDesc<Complex>(colName, colComment, shape, option));
           break;
         case TpArrayString:
-          td.addColumn(ArrayColumnDesc<String>(colName, colComment, shape, option));
+          td.addColumn(ArrayColumnDesc<std::string>(colName, colComment, shape, option));
           break;
           /*
                       case TpArrayChar:
@@ -286,8 +288,8 @@ void MSTableImpl::addColumnToDesc(TableDesc& td, const String& colName, int colD
   }
 }
 
-void MSTableImpl::addKeyToDesc(TableDesc& td, const String& keyName, int keyDType,
-                               const String& keyComment) {
+void MSTableImpl::addKeyToDesc(TableDesc& td, const std::string& keyName, int keyDType,
+                               const std::string& keyComment) {
   switch (keyDType) {
     case TpInt:
       td.rwKeywordSet().define(keyName, int(0));
@@ -315,8 +317,8 @@ void MSTableImpl::addKeyToDesc(TableDesc& td, const String& keyName, int keyDTyp
   }
 }
 
-void MSTableImpl::addColumnCompression(TableDesc& td, const String& colName, bool autoScale,
-                                       const String& type) {
+void MSTableImpl::addColumnCompression(TableDesc& td, const std::string& colName, bool autoScale,
+                                       const std::string& type) {
   // Check if the column name exists in the description.
   // Check it is a Float or Complex array.
   AlwaysAssert(td.isColumn(colName), AipsError);
@@ -351,7 +353,7 @@ SetupNewTable& MSTableImpl::setupCompression(SetupNewTable& newtab) {
   for (unsigned int i = 0; i < td.ncolumn(); i++) {
     const ColumnDesc& cdesc = td[i];
     const TableRecord& keyset = cdesc.keywordSet();
-    String cname;
+    std::string cname;
     if (keyset.isDefined("CompressFloat_AutoScale")) {
       cname = cdesc.name() + "_COMPRESSED";
       CompressFloat engine(cdesc.name(), cname, cdesc.name() + "_SCALE", cdesc.name() + "_OFFSET",
@@ -360,7 +362,7 @@ SetupNewTable& MSTableImpl::setupCompression(SetupNewTable& newtab) {
       newtab.bindColumn(cdesc.name(), engine);
     } else if (keyset.isDefined("CompressComplex_AutoScale")) {
       cname = cdesc.name() + "_COMPRESSED";
-      String type = keyset.asString("CompressComplex_Type");
+      std::string type = keyset.asString("CompressComplex_Type");
       if (type == "SD") {
         CompressComplexSD engine(cdesc.name(), cname, cdesc.name() + "_SCALE",
                                  cdesc.name() + "_OFFSET",
@@ -378,7 +380,7 @@ SetupNewTable& MSTableImpl::setupCompression(SetupNewTable& newtab) {
     // If the column is used in a hypercolumn definition, change it
     // to contain the compressed column.
     if (!cname.empty()) {
-      std::map<String, String> old2new;
+      std::map<std::string, std::string> old2new;
       old2new.insert(std::make_pair(cdesc.name(), cname));
       newtab.adjustHypercolumns(old2new, true);
     }
@@ -386,11 +388,12 @@ SetupNewTable& MSTableImpl::setupCompression(SetupNewTable& newtab) {
   return newtab;
 }
 
-void MSTableImpl::colMapDef(std::map<int, String>& columnMap, std::map<int, int>& colDTypeMap,
-                            std::map<int, String>& colCommentMap, std::map<int, String>& colUnitMap,
-                            std::map<int, String>& colMeasureTypeMap, int col,
-                            const String& colName, int colType, const String& colComment,
-                            const String& colUnit, const String& colMeasureType) {
+void MSTableImpl::colMapDef(std::map<int, std::string>& columnMap, std::map<int, int>& colDTypeMap,
+                            std::map<int, std::string>& colCommentMap,
+                            std::map<int, std::string>& colUnitMap,
+                            std::map<int, std::string>& colMeasureTypeMap, int col,
+                            const std::string& colName, int colType, const std::string& colComment,
+                            const std::string& colUnit, const std::string& colMeasureType) {
   columnMap[col] = colName;
   colDTypeMap[col] = colType;
   colCommentMap[col] = colComment;
@@ -398,9 +401,10 @@ void MSTableImpl::colMapDef(std::map<int, String>& columnMap, std::map<int, int>
   colMeasureTypeMap[col] = colMeasureType;
 }
 
-void MSTableImpl::keyMapDef(std::map<int, String>& keywordMap, std::map<int, int>& keyDTypeMap,
-                            std::map<int, String>& keyCommentMap, int key, const String& keyName,
-                            int keyType, const String& keyComment) {
+void MSTableImpl::keyMapDef(std::map<int, std::string>& keywordMap, std::map<int, int>& keyDTypeMap,
+                            std::map<int, std::string>& keyCommentMap, int key,
+                            const std::string& keyName, int keyType,
+                            const std::string& keyComment) {
   keywordMap[key] = keyName;
   keyDTypeMap[key] = keyType;
   keyCommentMap[key] = keyComment;
@@ -418,7 +422,7 @@ bool MSTableImpl::validate(const TableDesc& tabDesc, const TableDesc& requiredTD
   // the standard values
   bool detail = true;
   unsigned int colnr = 0;
-  Vector<String> colNames(requiredTD.columnNames());
+  Vector<std::string> colNames(requiredTD.columnNames());
   unsigned int ncol = colNames.nelements();
   while (temp && eqDTypes && detail && colnr < ncol) {
     TableRecord keySet = tabDesc[colNames(colnr)].keywordSet();
@@ -478,8 +482,8 @@ bool MSTableImpl::validate(const TableRecord& tabRec, const TableDesc& requiredT
   return temp && eqDTypes;
 }
 
-Table MSTableImpl::referenceCopy(const Table& tab, const String& newTableName,
-                                 const Block<String>& writableColumns) {
+Table MSTableImpl::referenceCopy(const Table& tab, const std::string& newTableName,
+                                 const Block<std::string>& writableColumns) {
   TableDesc td(tab.tableDesc());
   SetupNewTable setup(newTableName, td, Table::New);
   ForwardColumnEngine fwdEngine(tab);

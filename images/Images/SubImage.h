@@ -32,6 +32,8 @@
 #include <casacore/images/Images/ImageInterface.h>
 #include <casacore/casa/Arrays/AxesSpecifier.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -43,7 +45,6 @@ class SubLattice;
 class LatticeNavigator;
 template <class T>
 class LatticeIterInterface;
-class String;
 
 // <summary>
 // A (masked) subset of an ImageInterface object.
@@ -138,7 +139,7 @@ class SubImage : public ImageInterface<T> {
   // </group>
 
   // Get the image type (returns name of derived class).
-  virtual String imageType() const;
+  virtual std::string imageType() const;
 
   // Is the SubImage masked?
   // It is if its parent image or its region is masked.
@@ -208,7 +209,7 @@ class SubImage : public ImageInterface<T> {
   virtual void resize(const TiledShape& newShape);
 
   // Return the name of the parent ImageInterface object.
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // Check class invariants.
   virtual bool ok() const;

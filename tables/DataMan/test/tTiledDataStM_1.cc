@@ -44,6 +44,8 @@
 #include <casacore/casa/sstream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for performance of TiledDataStMan class.
 // </summary>
@@ -85,8 +87,8 @@ void a(const char* argum[]) {
   unsigned int i, nrdim, maxCacheSize;
   istringstream istr0(argum[1]);
   istr0 >> nrdim;
-  Vector<String> cubeV(stringToVector(argum[2]));
-  Vector<String> tileV(stringToVector(argum[3]));
+  Vector<std::string> cubeV(stringToVector(argum[2]));
+  Vector<std::string> tileV(stringToVector(argum[3]));
   istringstream istr1(argum[4]);
   istr1 >> maxCacheSize;
   if (cubeV.nelements() != tileV.nelements()) {

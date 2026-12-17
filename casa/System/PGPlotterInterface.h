@@ -29,10 +29,11 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class Record;
-class String;
 
 // <summary>
 // Abstract base class for PGPLOT style plotting.
@@ -110,7 +111,7 @@ class PGPlotterInterface {
   // puts a message in the message line. By default it sends it to the logger.
   // In any event, this is intended for short helpful messages (e.g.
   // saying which keys to press to mark a spectrum).
-  virtual void message(const String &text);
+  virtual void message(const std::string &text);
 
   // This is not a standard PGPLOT command.  It is only needed for
   // the PGPlotterGlish class which connects to Glish/PGPLOT window
@@ -144,13 +145,13 @@ class PGPlotterInterface {
   virtual void ask(bool flag) = 0;
   virtual void bbuf() = 0;
   virtual void bin(const Vector<float> &x, const Vector<float> &data, bool center) = 0;
-  virtual void box(const String &xopt, float xtick, int nxsub, const String &yopt, float ytick,
-                   int nysub) = 0;
+  virtual void box(const std::string &xopt, float xtick, int nxsub, const std::string &yopt,
+                   float ytick, int nysub) = 0;
   virtual void circ(float xcent, float ycent, float radius) = 0;
   virtual void conb(const Matrix<float> &a, const Vector<float> &c, const Vector<float> &tr,
                     float blank) = 0;
-  virtual void conl(const Matrix<float> &a, float c, const Vector<float> &tr, const String &label,
-                    int intval, int minint) = 0;
+  virtual void conl(const Matrix<float> &a, float c, const Vector<float> &tr,
+                    const std::string &label, int intval, int minint) = 0;
   virtual void cons(const Matrix<float> &a, const Vector<float> &c, const Vector<float> &tr) = 0;
   virtual void cont(const Matrix<float> &a, const Vector<float> &c, bool nc,
                     const Vector<float> &tr) = 0;
@@ -173,14 +174,14 @@ class PGPlotterInterface {
                     int pcflag) = 0;
   virtual void iden() = 0;
   virtual void imag(const Matrix<float> &a, float a1, float a2, const Vector<float> &tr) = 0;
-  virtual void lab(const String &xlbl, const String &ylbl, const String &toplbl) = 0;
+  virtual void lab(const std::string &xlbl, const std::string &ylbl, const std::string &toplbl) = 0;
   virtual void ldev() = 0;
-  virtual Vector<float> len(int units, const String &string) = 0;
+  virtual Vector<float> len(int units, const std::string &string) = 0;
   virtual void line(const Vector<float> &xpts, const Vector<float> &ypts) = 0;
   virtual void move(float x, float y) = 0;
-  virtual void mtxt(const String &side, float disp, float coord, float fjust,
-                    const String &text) = 0;
-  virtual String numb(int mm, int pp, int form) = 0;
+  virtual void mtxt(const std::string &side, float disp, float coord, float fjust,
+                    const std::string &text) = 0;
+  virtual std::string numb(int mm, int pp, int form) = 0;
   virtual void page() = 0;
   virtual void panl(int ix, int iy) = 0;
   virtual void pap(float width, float aspect) = 0;
@@ -188,7 +189,7 @@ class PGPlotterInterface {
   virtual void pnts(const Vector<float> &x, const Vector<float> &y, const Vector<int> symbol) = 0;
   virtual void poly(const Vector<float> &xpts, const Vector<float> &ypts) = 0;
   virtual void pt(const Vector<float> &xpts, const Vector<float> &ypts, int symbol) = 0;
-  virtual void ptxt(float x, float y, float angle, float fjust, const String &text) = 0;
+  virtual void ptxt(float x, float y, float angle, float fjust, const std::string &text) = 0;
   virtual Vector<float> qah() = 0;
   virtual int qcf() = 0;
   virtual float qch() = 0;
@@ -200,13 +201,14 @@ class PGPlotterInterface {
   virtual int qfs() = 0;
   virtual Vector<float> qhs() = 0;
   virtual int qid() = 0;
-  virtual String qinf(const String &item) = 0;
+  virtual std::string qinf(const std::string &item) = 0;
   virtual int qitf() = 0;
   virtual int qls() = 0;
   virtual int qlw() = 0;
   virtual Vector<float> qpos() = 0;
   virtual int qtbg() = 0;
-  virtual Vector<float> qtxt(float x, float y, float angle, float fjust, const String &text) = 0;
+  virtual Vector<float> qtxt(float x, float y, float angle, float fjust,
+                             const std::string &text) = 0;
   virtual Vector<float> qvp(int units) = 0;
   virtual Vector<float> qvsz(int units) = 0;
   virtual Vector<float> qwin() = 0;
@@ -220,7 +222,7 @@ class PGPlotterInterface {
   virtual void sci(int ci) = 0;
   virtual void scir(int icilo, int icihi) = 0;
   virtual void scr(int ci, float cr, float cg, float cb) = 0;
-  virtual void scrn(int ci, const String &name) = 0;
+  virtual void scrn(int ci, const std::string &name) = 0;
   virtual void sfs(int fs) = 0;
   virtual void shls(int ci, float ch, float cl, float cs) = 0;
   virtual void shs(float angle, float sepn, float phase) = 0;
@@ -231,17 +233,17 @@ class PGPlotterInterface {
   virtual void subp(int nxsub, int nysub) = 0;
   virtual void svp(float xleft, float xright, float ybot, float ytop) = 0;
   virtual void swin(float x1, float x2, float y1, float y2) = 0;
-  virtual void tbox(const String &xopt, float xtick, int nxsub, const String &yopt, float ytick,
-                    int nysub) = 0;
-  virtual void text(float x, float y, const String &text) = 0;
+  virtual void tbox(const std::string &xopt, float xtick, int nxsub, const std::string &yopt,
+                    float ytick, int nysub) = 0;
+  virtual void text(float x, float y, const std::string &text) = 0;
   virtual void unsa() = 0;
   virtual void updt() = 0;
   virtual void vect(const Matrix<float> &a, const Matrix<float> &b, float c, int nc,
                     const Vector<float> &tr, float blank) = 0;
   virtual void vsiz(float xleft, float xright, float ybot, float ytop) = 0;
   virtual void vstd() = 0;
-  virtual void wedg(const String &side, float disp, float width, float fg, float bg,
-                    const String &label) = 0;
+  virtual void wedg(const std::string &side, float disp, float width, float fg, float bg,
+                    const std::string &label) = 0;
   virtual void wnad(float x1, float x2, float y1, float y2) = 0;
   // </group>
 };

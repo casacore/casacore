@@ -29,6 +29,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 LCDifference::LCDifference() {}
@@ -65,18 +67,18 @@ LCRegion* LCDifference::doTranslate(const Vector<float>& translateVector,
   return new LCDifference(true, regions);
 }
 
-String LCDifference::className() { return "LCDifference"; }
+std::string LCDifference::className() { return "LCDifference"; }
 
-String LCDifference::type() const { return className(); }
+std::string LCDifference::type() const { return className(); }
 
-TableRecord LCDifference::toRecord(const String& tableName) const {
+TableRecord LCDifference::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("regions", makeRecord(tableName));
   return rec;
 }
 
-LCDifference* LCDifference::fromRecord(const TableRecord& rec, const String& tableName) {
+LCDifference* LCDifference::fromRecord(const TableRecord& rec, const std::string& tableName) {
   Block<const LCRegion*> regions;
   unmakeRecord(regions, rec.asRecord("regions"), tableName);
   return new LCDifference(true, regions);

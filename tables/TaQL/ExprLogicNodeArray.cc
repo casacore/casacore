@@ -30,6 +30,8 @@
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/Utilities/Regex.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprNodeArrayEQBool::TableExprNodeArrayEQBool(const TableExprNodeRep& node)
@@ -111,10 +113,10 @@ TableExprNodeArrayEQRegex::TableExprNodeArrayEQRegex(const TableExprNodeRep& nod
     : TableExprNodeArray(node, NTBool, OtEQ) {}
 TableExprNodeArrayEQRegex::~TableExprNodeArrayEQRegex() {}
 MArray<bool> TableExprNodeArrayEQRegex::getArrayBool(const TableExprId& id) {
-  MArray<String> left = lnode_p->getArrayString(id);
+  MArray<std::string> left = lnode_p->getArrayString(id);
   Array<bool> result(left.shape());
   TaqlRegex regex = rnode_p->getRegex(id);
-  Array<String>::const_iterator liter = left.array().begin();
+  Array<std::string>::const_iterator liter = left.array().begin();
   Array<bool>::contiter riterend = result.cend();
   for (Array<bool>::contiter riter = result.cbegin(); riter != riterend; ++riter, ++liter) {
     *riter = regex.match(*liter);
@@ -216,10 +218,10 @@ TableExprNodeArrayNERegex::TableExprNodeArrayNERegex(const TableExprNodeRep& nod
     : TableExprNodeArray(node, NTBool, OtNE) {}
 TableExprNodeArrayNERegex::~TableExprNodeArrayNERegex() {}
 MArray<bool> TableExprNodeArrayNERegex::getArrayBool(const TableExprId& id) {
-  MArray<String> left = lnode_p->getArrayString(id);
+  MArray<std::string> left = lnode_p->getArrayString(id);
   Array<bool> result(left.shape());
   TaqlRegex regex = rnode_p->getRegex(id);
-  Array<String>::const_iterator liter = left.array().begin();
+  Array<std::string>::const_iterator liter = left.array().begin();
   Array<bool>::contiter riterend = result.cend();
   for (Array<bool>::contiter riter = result.cbegin(); riter != riterend; ++riter, ++liter) {
     *riter = !regex.match(*liter);

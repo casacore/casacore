@@ -29,9 +29,10 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/scimath/Functionals/Function.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -126,8 +127,8 @@ class SPolynomialParam : public Function<T> {
 
   // # Member functions
   //  Give name of function
-  virtual const String &name() const {
-    static String x("spolynomial");
+  virtual const std::string &name() const {
+    static std::string x("spolynomial");
     return x;
   }
 

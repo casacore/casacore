@@ -25,14 +25,16 @@
 
 // # Includes
 #include <casacore/images/Images/ImageAttrGroupHDF5.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/HDF5/HDF5Group.h>
 #include <casacore/casa/HDF5/HDF5Record.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <iomanip>
+#include <string>
 
 namespace casacore {
 
-ImageAttrGroupHDF5::ImageAttrGroupHDF5(const HDF5Group& image, const String& attrName,
+ImageAttrGroupHDF5::ImageAttrGroupHDF5(const HDF5Group& image, const std::string& attrName,
                                        bool isWritable)
     : itsChanged(false), itsCanWrite(isWritable) {
   itsRecord = HDF5Record::readRecord(image, attrName);
@@ -40,7 +42,7 @@ ImageAttrGroupHDF5::ImageAttrGroupHDF5(const HDF5Group& image, const String& att
 
 ImageAttrGroupHDF5::~ImageAttrGroupHDF5() {}
 
-void ImageAttrGroupHDF5::flush(HDF5Group& image, const String& attrName) {
+void ImageAttrGroupHDF5::flush(HDF5Group& image, const std::string& attrName) {
   if (itsChanged) {
     HDF5Record::writeRecord(image, attrName, itsRecord);
     itsChanged = false;
@@ -49,23 +51,23 @@ void ImageAttrGroupHDF5::flush(HDF5Group& image, const String& attrName) {
 
 unsigned int ImageAttrGroupHDF5::nrows() const { return itsRecord.nfields(); }
 
-bool ImageAttrGroupHDF5::hasAttr(const String& attrName) const {
+bool ImageAttrGroupHDF5::hasAttr(const std::string& attrName) const {
   if (itsRecord.empty()) {
     return false;
   }
   return itsRecord.subRecord(0).isDefined(attrName);
 }
 
-Vector<String> ImageAttrGroupHDF5::attrNames() const {
+Vector<std::string> ImageAttrGroupHDF5::attrNames() const {
   if (itsRecord.empty()) {
-    return Vector<String>();
+    return Vector<std::string>();
   }
   const Record& subRecord = itsRecord.subRecord(0);
-  Vector<String> names(subRecord.size());
+  Vector<std::string> names(subRecord.size());
   unsigned int nr = 0;
   for (unsigned int i = 0; i < names.size(); ++i) {
     // Only names not ending in _UNIT or _MEASINFO
-    String name = subRecord.name(i);
+    std::string name = subRecord.name(i);
     if (!((name.size() >= 5 && name.substr(name.size() - 5) == "_UNIT") ||
           (name.size() >= 9 && name.substr(name.size() - 9) == "_MEASINFO"))) {
       names[nr++] = subRecord.name(i);
@@ -75,7 +77,7 @@ Vector<String> ImageAttrGroupHDF5::attrNames() const {
   return names;
 }
 
-DataType ImageAttrGroupHDF5::dataType(const String& attrName) const {
+DataType ImageAttrGroupHDF5::dataType(const std::string& attrName) const {
   if (itsRecord.empty()) {
     return TpOther;
   }
@@ -86,7 +88,7 @@ DataType ImageAttrGroupHDF5::dataType(const String& attrName) const {
   return TpOther;
 }
 
-ValueHolder ImageAttrGroupHDF5::getData(const String& attrName, unsigned int rownr) {
+ValueHolder ImageAttrGroupHDF5::getData(const std::string& attrName, unsigned int rownr) {
   if (rownr >= itsRecord.nfields()) {
     throw AipsError("ImageAttrGroupHDF5: rownr " + ValueToString(rownr) + " does not exist");
   }
@@ -101,29 +103,29 @@ Record ImageAttrGroupHDF5::getDataRow(unsigned int rownr) {
   return itsRecord.subRecord(rownr);
 }
 
-Vector<String> ImageAttrGroupHDF5::getUnit(const String& attrName) {
+Vector<std::string> ImageAttrGroupHDF5::getUnit(const std::string& attrName) {
   if (!itsRecord.empty()) {
     const Record& subRecord = itsRecord.subRecord(0);
     if (subRecord.isDefined(attrName + "_UNIT")) {
       return subRecord.asArrayString(attrName + "_UNIT");
     }
   }
-  return Vector<String>();
+  return Vector<std::string>();
 }
 
-Vector<String> ImageAttrGroupHDF5::getMeasInfo(const String& attrName) {
+Vector<std::string> ImageAttrGroupHDF5::getMeasInfo(const std::string& attrName) {
   if (!itsRecord.empty()) {
     const Record& subRecord = itsRecord.subRecord(0);
     if (subRecord.isDefined(attrName + "_MEASINFO")) {
       return subRecord.asArrayString(attrName + "_MEASINFO");
     }
   }
-  return Vector<String>();
+  return Vector<std::string>();
 }
 
-void ImageAttrGroupHDF5::putData(const String& attrName, unsigned int rownr,
-                                 const ValueHolder& data, const Vector<String>& units,
-                                 const Vector<String>& measInfo) {
+void ImageAttrGroupHDF5::putData(const std::string& attrName, unsigned int rownr,
+                                 const ValueHolder& data, const Vector<std::string>& units,
+                                 const Vector<std::string>& measInfo) {
   if (!itsCanWrite) {
     throw AipsError("ImageAttrGroupHDF5: attribute data cannot be written");
   }
@@ -140,7 +142,7 @@ void ImageAttrGroupHDF5::putData(const String& attrName, unsigned int rownr,
   itsChanged = true;
 }
 
-String makeRowName(unsigned int rownr) {
+std::string makeRowName(unsigned int rownr) {
   std::ostringstream ostr;
   ostr << std::setfill('0') << std::setw(5) << rownr;
   return ostr.str();

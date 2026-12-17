@@ -32,6 +32,8 @@
 #include <casacore/ms/MeasurementSets/MSSource.h>
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSSourceIndex::MSSourceIndex() : MSTableIndex(), msSourceCols_p(nullptr) { ; }
@@ -66,7 +68,7 @@ void MSSourceIndex::attachIds() {
   spwId_p.attachToRecord(accessKey(), "SPECTRAL_WINDOW_ID");
 }
 
-Vector<int> MSSourceIndex::matchSourceName(const String& name) {
+Vector<int> MSSourceIndex::matchSourceName(const std::string& name) {
   // Match a source name to a set of source id's
   // Input:
   //    name             const String&            Source name to match
@@ -82,7 +84,7 @@ Vector<int> MSSourceIndex::matchSourceName(const String& name) {
   return retval;
 }
 
-Vector<int> MSSourceIndex::matchSourceCode(const String& code) {
+Vector<int> MSSourceIndex::matchSourceCode(const std::string& code) {
   // Match a source code to a set of source id's
   // Input:
   //    code             const String&            Source code to match
@@ -103,10 +105,10 @@ RowNumbers MSSourceIndex::getRowNumbersOfSourceID(const int sid) {
   *sourceId = sid;
   return sidIndx.getRowNumbers();
 }
-Vector<int> MSSourceIndex::matchSourceName(const Vector<String>& names) {
+Vector<int> MSSourceIndex::matchSourceName(const Vector<std::string>& names) {
   // Match a set of source names to a set of source id's
   // Input:
-  //    names            const Vector<String>&    Source names to match
+  //    names            const Vector<std::string>&    Source names to match
   // Output:
   //    matchSourceNames Vector<Int>              Matching source id's
   //

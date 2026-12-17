@@ -51,6 +51,8 @@
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/tables/TaQL/ExprNodeArray.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprNode::TableExprNode() : node_p(nullptr) {}
@@ -84,14 +86,11 @@ TableExprNode::TableExprNode(const Complex& val) {
 TableExprNode::TableExprNode(const DComplex& val) {
   node_p = std::make_shared<TableExprNodeConstDComplex>(val);
 }
-TableExprNode::TableExprNode(const String& val) {
+TableExprNode::TableExprNode(const std::string& val) {
   node_p = std::make_shared<TableExprNodeConstString>(val);
 }
-TableExprNode::TableExprNode(const std::string& val) {
-  node_p = std::make_shared<TableExprNodeConstString>(String(val));
-}
 TableExprNode::TableExprNode(const char* val) {
-  node_p = std::make_shared<TableExprNodeConstString>(String(val));
+  node_p = std::make_shared<TableExprNodeConstString>(std::string(val));
 }
 TableExprNode::TableExprNode(const Regex& val) {
   node_p = std::make_shared<TableExprNodeConstRegex>(TaqlRegex(val));
@@ -141,7 +140,7 @@ TableExprNode::TableExprNode(const Array<Complex>& val) {
 TableExprNode::TableExprNode(const Array<DComplex>& val) {
   node_p = std::make_shared<TableExprNodeArrayConstDComplex>(val);
 }
-TableExprNode::TableExprNode(const Array<String>& val) {
+TableExprNode::TableExprNode(const Array<std::string>& val) {
   node_p = std::make_shared<TableExprNodeArrayConstString>(val);
 }
 TableExprNode::TableExprNode(const Array<MVTime>& val) {
@@ -184,7 +183,7 @@ TableExprNode::TableExprNode(const MArray<Complex>& val) {
 TableExprNode::TableExprNode(const MArray<DComplex>& val) {
   node_p = std::make_shared<TableExprNodeArrayConstDComplex>(val);
 }
-TableExprNode::TableExprNode(const MArray<String>& val) {
+TableExprNode::TableExprNode(const MArray<std::string>& val) {
   node_p = std::make_shared<TableExprNodeArrayConstString>(val);
 }
 TableExprNode::TableExprNode(const MArray<MVTime>& val) {
@@ -257,7 +256,7 @@ bool TableExprNode::checkTableSize(const Table& table, bool canBeConst) const {
   return (table.nrow() == TableExprNodeUtil::getCheckNRow(tables));
 }
 
-void TableExprNode::throwInvDT(const String& message) {
+void TableExprNode::throwInvDT(const std::string& message) {
   throw(TableInvExpr("invalid operand data type; " + message));
 }
 
@@ -928,13 +927,13 @@ TableExprNode TableExprNode::operator~() const {
 }
 
 // # Create an expression node for either a keyword or column.
-TableExprNode TableExprNode::keyCol(const TableExprInfo& tabInfo, const String& name,
-                                    const Vector<String>& fieldNames) {
+TableExprNode TableExprNode::keyCol(const TableExprInfo& tabInfo, const std::string& name,
+                                    const Vector<std::string>& fieldNames) {
   if (tabInfo.table().tableDesc().isColumn(name)) {
     return newColumnNode(tabInfo, name, fieldNames);
   } else {
     unsigned int nr = fieldNames.nelements();
-    Vector<String> names(nr + 1);
+    Vector<std::string> names(nr + 1);
     names(Slice(1, nr)) = fieldNames;
     names(0) = name;
     return newKeyConst(tabInfo.table().keywordSet(), names);
@@ -944,8 +943,8 @@ TableExprNode TableExprNode::keyCol(const TableExprInfo& tabInfo, const String& 
 // # Create a column node on behalf of the Table class.
 // # For builtin data types another type of node is created than
 // # for other data types.
-TableExprNode TableExprNode::newColumnNode(const TableExprInfo& tableInfo, const String& name,
-                                           const Vector<String>& fieldNames) {
+TableExprNode TableExprNode::newColumnNode(const TableExprInfo& tableInfo, const std::string& name,
+                                           const Vector<std::string>& fieldNames) {
   // # Get the column description. This throws an exception if
   // # the name is not a column.
   const Table& table = tableInfo.table();
@@ -1018,7 +1017,8 @@ TableExprNode TableExprNode::newColumnNode(const TableExprInfo& tableInfo, const
 
 // Find the last TableRecord of the field names of a keyword.
 TableRecord* TableExprNode::findLastKeyRec(const TableRecord& keyset,
-                                           const Vector<String>& fieldNames, String& fullName) {
+                                           const Vector<std::string>& fieldNames,
+                                           std::string& fullName) {
   const TableRecord* ksPtr = &keyset;
   // All field names, except last one, should be records.
   unsigned int last = fieldNames.size() - 1;
@@ -1046,11 +1046,11 @@ TableRecord* TableExprNode::findLastKeyRec(const TableRecord& keyset,
 // # Create a constant node for a keyword on behalf of the Table class.
 // # The constructor reads in the value and stores it as a constant.
 TableExprNode TableExprNode::newKeyConst(const TableRecord& keyset,
-                                         const Vector<String>& fieldNames) {
+                                         const Vector<std::string>& fieldNames) {
   TENShPtr tsnptr;
-  String fullName;
+  std::string fullName;
   const TableRecord* ks = findLastKeyRec(keyset, fieldNames, fullName);
-  String name = fieldNames[fieldNames.size() - 1];
+  std::string name = fieldNames[fieldNames.size() - 1];
   fullName += '.' + name;
   int fieldnr = ks->fieldNumber(name);
   if (fieldnr < 0) {
@@ -1263,7 +1263,7 @@ TableExprNode TableExprNode::newFunctionNode(TableExprFuncNode::FunctionType fty
   return TableExprNodeRep::replaceConstNode(fnode);
 }
 
-TableExprNode TableExprNode::newUDFNode(const String& name, const TableExprNodeSet& set,
+TableExprNode TableExprNode::newUDFNode(const std::string& name, const TableExprNodeSet& set,
                                         const TableExprInfo& tableInfo, const TaQLStyle& style) {
   // Create the correct UDF object. An exception is thrown if unknown.
   std::shared_ptr<UDFBase> udf(UDFBase::createUDF(name, style));

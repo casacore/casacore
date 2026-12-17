@@ -27,6 +27,7 @@
 #define LATTICES_FIT2D_H
 
 #include <cmath>
+#include <string>
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
 #include <casacore/scimath/Functionals/CompoundFunction.h>
@@ -143,7 +144,7 @@ class Fit2D {
   // Convert mask from a string to a vector.  The string gives the parameters
   // to keep fixed in the fit (f (flux), x (x position), y (y position),
   // a (FWHM major axis), b (FWHM minor axis), p (position angle)
-  static Vector<bool> convertMask(const String fixedmask, Fit2D::Types type);
+  static Vector<bool> convertMask(const std::string fixedmask, Fit2D::Types type);
 
   // Set a pixel selection range.  When the fit is done, only
   // pixels in the specified range are included/excluded.
@@ -211,7 +212,7 @@ class Fit2D {
   //</group>
   // If function fit failed, you will find a message here
   // saying why it failed
-  String errorMessage() const;
+  std::string errorMessage() const;
 
   // Recover solution for either all model components or
   // a specific one.  These functions will return an empty vector
@@ -240,10 +241,10 @@ class Fit2D {
   unsigned int numberPoints() const;
 
   // Return type as a string
-  static String type(Fit2D::Types type);
+  static std::string type(Fit2D::Types type);
 
   // Return string type as enum (min match)
-  static Fit2D::Types type(const String& type);
+  static Fit2D::Types type(const std::string& type);
 
   // Find type of specific model
   Fit2D::Types type(unsigned int which);
@@ -266,7 +267,7 @@ class Fit2D {
   Vector<double> itsSolution;
   Vector<double> itsErrors;
   double itsChiSquared;
-  String itsErrorMessage;
+  std::string itsErrorMessage;
   unsigned int itsNumberPoints;
 
   Vector<unsigned int> itsTypeList;

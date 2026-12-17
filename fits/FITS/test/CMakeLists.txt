@@ -13,7 +13,6 @@ tFITS
 tFITSDateUtil
 tFITSHistoryUtil
 tfits_imgExt2
-tFITSKeywordUtil
 tfits_priGrp
 tfitsread_data
 tfitsskip_all

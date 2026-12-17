@@ -34,6 +34,8 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/BasicMath/ConvertScalar.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T, class F>
@@ -91,7 +93,7 @@ bool LELConvert<T, F>::prepareScalarExpr() {
 }
 
 template <class T, class F>
-String LELConvert<T, F>::className() const {
+std::string LELConvert<T, F>::className() const {
   return "LELConvert";
 }
 

@@ -31,10 +31,11 @@
 #include <casacore/casa/Quanta/UnitDim.h>
 #include <casacore/casa/iosfwd.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class MUString;
 class UnitMap;
 class UMaps;
@@ -186,7 +187,7 @@ class UnitVal {
   // <thrown>
   //   <li> AipsError
   // </thrown>
-  UnitVal(double factor, const String &s, UMaps * = nullptr);
+  UnitVal(double factor, const std::string &s, UMaps * = nullptr);
 
   // Construct a value with a single unit at position specified
   UnitVal(double factor, int pos) { init(factor, pos); }
@@ -238,11 +239,11 @@ class UnitVal {
   // # Helper functions
   //  Convert a unit string to a proper unit value and cache the result. The
   //  function will return false if invalid string specified
-  static bool check(const String &s);
+  static bool check(const std::string &s);
 
   // Convert a unit string to a proper unit value, cache the result and compare
   // the dimension with the specified unit value. false if any of the steps fails
-  static bool check(const String &s, UnitVal &loc);
+  static bool check(const std::string &s, UnitVal &loc);
 
   // # Data members
   //  Some constants to check type of units
@@ -275,7 +276,7 @@ class UnitVal {
 
   // Convert (and check) a unit string to an SI value representation
   // <group>
-  static bool create(const String &s, UnitVal &res, UMaps * = nullptr);
+  static bool create(const std::string &s, UnitVal &res, UMaps * = nullptr);
   static bool create(MUString &str, UnitVal &res, UMaps * = nullptr);
   // </group>
 

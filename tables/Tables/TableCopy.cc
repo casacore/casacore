@@ -37,11 +37,12 @@
 #include <casacore/casa/Utilities/LinearSearch.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/OS/Path.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-Table TableCopy::makeEmptyTable(const String& newName, const Record& dataManagerInfo,
+Table TableCopy::makeEmptyTable(const std::string& newName, const Record& dataManagerInfo,
                                 const Table& tab, Table::TableOption option,
                                 Table::EndianFormat endianFormat, bool replaceTSM, bool noRows,
                                 const StorageOption& stopt) {
@@ -67,7 +68,7 @@ Table TableCopy::makeEmptyTable(const String& newName, const Record& dataManager
   return Table(newtab, (noRows ? 0 : tab.nrow()), false, endianFormat);
 }
 
-Table TableCopy::makeEmptyMemoryTable(const String& newName, const Table& tab, bool noRows) {
+Table TableCopy::makeEmptyMemoryTable(const std::string& newName, const Table& tab, bool noRows) {
   TableDesc tabDesc = tab.actualTableDesc();
   Record dminfo = tab.dataManagerInfo();
   SetupNewTable newtab(newName, tabDesc, Table::New);
@@ -84,10 +85,10 @@ void TableCopy::copyRows(Table& out, const Table& in, rownr_t startout, rownr_t 
   // Get all columns in the output table.
   // If there are multiple columns, only take the stored ones.
   TableRow outrow(out, out.tableDesc().ncolumn() > 1);
-  Vector<String> columns = outrow.columnNames();
+  Vector<std::string> columns = outrow.columnNames();
   const TableDesc& tdesc = in.tableDesc();
   // Only copy the columns that exist in the input table.
-  Vector<String> cols(columns.nelements());
+  Vector<std::string> cols(columns.nelements());
   unsigned int nrcol = 0;
   for (unsigned int i = 0; i < columns.nelements(); i++) {
     if (tdesc.isColumn(columns(i))) {
@@ -117,7 +118,8 @@ void TableCopy::copyInfo(Table& out, const Table& in) {
   out.flushTableInfo();
 }
 
-void TableCopy::copySubTables(Table& out, const Table& in, bool noRows, const Block<String>& omit) {
+void TableCopy::copySubTables(Table& out, const Table& in, bool noRows,
+                              const Block<std::string>& omit) {
   copySubTables(out.rwKeywordSet(), in.keywordSet(), out.tableName(), out.tableType(), in, noRows,
                 omit);
   const TableDesc& outDesc = out.tableDesc();
@@ -125,7 +127,7 @@ void TableCopy::copySubTables(Table& out, const Table& in, bool noRows, const Bl
   for (unsigned int i = 0; i < outDesc.ncolumn(); i++) {
     // Only writable columns can have keywords defined, thus subtables.
     if (out.isColumnWritable(i)) {
-      const String& name = outDesc[i].name();
+      const std::string& name = outDesc[i].name();
       if (inDesc.isColumn(name)) {
         TableColumn outCol(out, name);
         TableColumn inCol(in, name);
@@ -138,8 +140,8 @@ void TableCopy::copySubTables(Table& out, const Table& in, bool noRows, const Bl
 }
 
 void TableCopy::copySubTables(TableRecord& outKeys, const TableRecord& inKeys,
-                              const String& outName, Table::TableType outType, const Table& in,
-                              bool noRows, const Block<String>& omit) {
+                              const std::string& outName, Table::TableType outType, const Table& in,
+                              bool noRows, const Block<std::string>& omit) {
   for (unsigned int i = 0; i < inKeys.nfields(); i++) {
     if (inKeys.type(i) == TpTable) {
       Table inTab = inKeys.asTable(i);
@@ -154,12 +156,12 @@ void TableCopy::copySubTables(TableRecord& outKeys, const TableRecord& inKeys,
       // we do not make a copy. This is needed to avoid the recursive copy
       // of SORTED_TABLE in a MeasurementSet.
       if (inTab.isSameRoot(in)) {
-        String keyName = inKeys.name(i);
+        std::string keyName = inKeys.name(i);
         if (outKeys.isDefined(keyName)) {
           outKeys.removeField(keyName);
         }
       } else {
-        String newName = outName + '/' + Path(inTab.tableName()).baseName();
+        std::string newName = outName + '/' + Path(inTab.tableName()).baseName();
         Table outTab;
         if (outType == Table::Memory) {
           outTab = inTab.copyToMemoryTable(newName, noRows);
@@ -173,8 +175,8 @@ void TableCopy::copySubTables(TableRecord& outKeys, const TableRecord& inKeys,
   }
 }
 
-void TableCopy::cloneColumn(const Table& fromTable, const String& fromColumn, Table& toTable,
-                            const String& newColumn, const String& dataManagerName,
+void TableCopy::cloneColumn(const Table& fromTable, const std::string& fromColumn, Table& toTable,
+                            const std::string& newColumn, const std::string& dataManagerName,
                             const Record& newdmInfo) {
   // Use existing column description and give it the new name.
   ColumnDesc cd(fromTable.tableDesc()[fromColumn]);
@@ -182,14 +184,14 @@ void TableCopy::cloneColumn(const Table& fromTable, const String& fromColumn, Ta
   doCloneColumn(fromTable, fromColumn, toTable, cd, dataManagerName, newdmInfo);
 }
 
-void TableCopy::doCloneColumn(const Table& fromTable, const String& fromColumn, Table& toTable,
-                              const ColumnDesc& newColumn, const String& dataManagerName,
+void TableCopy::doCloneColumn(const Table& fromTable, const std::string& fromColumn, Table& toTable,
+                              const ColumnDesc& newColumn, const std::string& dataManagerName,
                               const Record& newdmInfo) {
   // Use existing column description and give it the new name.
   TableDesc td;
   td.addColumn(newColumn);
   // Get datamanager info of source column.
-  Block<String> selcol(1);
+  Block<std::string> selcol(1);
   selcol[0] = fromColumn;
   // Use the given datamanager info; if empty use that of input column.
   Record dminfo(newdmInfo);
@@ -198,22 +200,22 @@ void TableCopy::doCloneColumn(const Table& fromTable, const String& fromColumn, 
     Table t1(fromTable.project(selcol));
     dminfo = t1.dataManagerInfo();
     // Set the datamanager name if not given.
-    String dmName(dataManagerName);
+    std::string dmName(dataManagerName);
     if (dmName.empty()) {
       dmName = newColumn.name();
     }
     // Adjust the dminfo.
     // It has a subrecord per dataman, thus in this case only 1.
     Record& rec = dminfo.rwSubRecord(0);
-    rec.define("COLUMNS", Vector<String>(1, newColumn.name()));
+    rec.define("COLUMNS", Vector<std::string>(1, newColumn.name()));
     rec.define("NAME", dmName);
   }
   // Now add the column.
   toTable.addColumn(td, dminfo);
 }
 
-void TableCopy::copyColumnData(const Table& tabFrom, const String& colFrom, Table& tabTo,
-                               const String& colTo, bool preserveTileShape) {
+void TableCopy::copyColumnData(const Table& tabFrom, const std::string& colFrom, Table& tabTo,
+                               const std::string& colTo, bool preserveTileShape) {
   AlwaysAssert(tabFrom.nrow() == tabTo.nrow(), AipsError);
   TableColumn incol(tabFrom, colFrom);
   TableColumn outcol(tabTo, colTo);

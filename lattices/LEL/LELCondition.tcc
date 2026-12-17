@@ -33,6 +33,8 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -103,7 +105,7 @@ bool LELCondition<T>::prepareScalarExpr() {
 }
 
 template <class T>
-String LELCondition<T>::className() const {
+std::string LELCondition<T>::className() const {
   return "LELCondition";
 }
 

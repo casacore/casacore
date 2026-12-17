@@ -44,6 +44,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the MemoryStMan storage manager
 // </summary>
@@ -69,7 +71,7 @@ void deleteRow(const unsigned int aRow);
 void deleteRows(const Vector<rownr_t>& aNrRows);
 
 // delete a Column
-void deleteColumn(const String& aColumn);
+void deleteColumn(const std::string& aColumn);
 
 // delete a column && put it back again
 void deleteAndRestore();
@@ -206,10 +208,10 @@ void info(const Table aTable) {
         break;
       case TpString:
         if (cdesc.isArray()) {
-          ArrayColumn<String> ad(aTable, cdesc.name());
+          ArrayColumn<std::string> ad(aTable, cdesc.name());
           cout << ad.getColumn() << endl;
         } else {
-          ScalarColumn<String> ad(aTable, cdesc.name());
+          ScalarColumn<std::string> ad(aTable, cdesc.name());
           cout << ad.getColumn() << endl;
         }
         break;
@@ -258,10 +260,10 @@ void saveData(const Table aTable) {
       }
     } else if (cdesc.dataType() == TpString) {
       if (cdesc.isArray()) {
-        ArrayColumn<String> col(aTable, cdesc.name());
+        ArrayColumn<std::string> col(aTable, cdesc.name());
         theData.define(cdesc.name(), col.getColumn());
       } else {
-        ScalarColumn<String> col(aTable, cdesc.name());
+        ScalarColumn<std::string> col(aTable, cdesc.name());
         theData.define(cdesc.name(), col.getColumn());
       }
     } else {
@@ -272,7 +274,7 @@ void saveData(const Table aTable) {
 
 void restoreData(const Table aTable) {
   for (unsigned int i = 0; i < theData.nfields(); i++) {
-    String name = theData.name(i);
+    std::string name = theData.name(i);
     switch (theData.dataType(i)) {
       case TpArrayInt: {
         const Array<int>& arr = theData.asArrayInt(i);
@@ -319,12 +321,12 @@ void restoreData(const Table aTable) {
         break;
       }
       case TpArrayString: {
-        const Array<String>& arr = theData.asArrayString(i);
+        const Array<std::string>& arr = theData.asArrayString(i);
         if (arr.ndim() > 1) {
-          ArrayColumn<String> col(aTable, name);
+          ArrayColumn<std::string> col(aTable, name);
           col.putColumn(arr);
         } else {
-          ScalarColumn<String> col(aTable, name);
+          ScalarColumn<std::string> col(aTable, name);
           col.putColumn(arr);
         }
         break;
@@ -429,7 +431,7 @@ void deleteRows(const Vector<rownr_t>& aNrRows) {
   saveData(aTable);
 }
 
-void deleteColumn(const String& aColumn) {
+void deleteColumn(const std::string& aColumn) {
   Table aTable = Table("tMemoryStMan_tmp.data", Table::Update);
   restoreData(aTable);
 
@@ -480,7 +482,7 @@ void addColumn(DataType aDataType) {
 
   ScalarColumn<bool> ad;
   ScalarColumn<DComplex> ae;
-  ScalarColumn<String> aj;
+  ScalarColumn<std::string> aj;
 
   switch (aDataType) {
     case TpBool:
@@ -524,13 +526,13 @@ void addColumn(DataType aDataType) {
     case TpString: {
       cout << "Try to add a string Column: Col-10 and fill it. " << endl;
 
-      aTable.addColumn(ScalarColumnDesc<String>("Col-10"));
+      aTable.addColumn(ScalarColumnDesc<std::string>("Col-10"));
 
       if (aTable.tableDesc().isColumn("Col-10")) {
         aj.attach(aTable, "Col-10");
       }
 
-      String aString("String-1");
+      std::string aString("String-1");
 
       // fill new column with data
       for (unsigned int i = 0; i < aTable.nrow(); i++) {
@@ -594,13 +596,13 @@ void addIndStringArray() {
   Table aTable = Table("tMemoryStMan_tmp.data", Table::Update);
   restoreData(aTable);
 
-  ArrayColumn<String> ai;
+  ArrayColumn<std::string> ai;
 
   cout << "Trying to add an  indirect String Array Column." << endl;
 
-  aTable.addColumn(ArrayColumnDesc<String>("Col-9"));
+  aTable.addColumn(ArrayColumnDesc<std::string>("Col-9"));
 
-  Vector<String> arrs(5);
+  Vector<std::string> arrs(5);
   arrs(0) = "Start-1";
   arrs(1) = "Start-2";
   arrs(2) = "Start-3";

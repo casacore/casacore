@@ -36,6 +36,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // program to load an ASCII file into a table
 // </summary>
@@ -44,7 +46,7 @@
 // It calculates mean, median, etc., of the given column, shows them
 // and stores them as keywords.
 
-void calc(Table&, const String&);
+void calc(Table&, const std::string&);
 
 int main(int argc, const char* argv[]) {
   try {
@@ -79,7 +81,7 @@ int main(int argc, const char* argv[]) {
   return 0;  // successfully executed
 }
 
-void calc(Table& tab, const String& name) {
+void calc(Table& tab, const std::string& name) {
   cout << "Computing mean " << name << ", etc." << endl;
   if (!tab.tableDesc().isColumn(name)) {
     cout << "Column " << name << " does not exist" << endl;

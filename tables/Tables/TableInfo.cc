@@ -26,17 +26,18 @@
 // # Includes
 #include <casacore/tables/Tables/TableInfo.h>
 #include <casacore/tables/Tables/PlainTable.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/OS/File.h>
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/fstream.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableInfo::TableInfo() : writeIt_p(true) {}
 
-TableInfo::TableInfo(const String& fileName) : writeIt_p(true) {
-  String absName = Path(fileName).absoluteName();
+TableInfo::TableInfo(const std::string& fileName) : writeIt_p(true) {
+  std::string absName = Path(fileName).absoluteName();
   // check cache first, table may not be flushed yet
   PlainTable* tb = PlainTable::tableCache()(Path(absName).dirName());
   if (tb) {
@@ -57,14 +58,14 @@ TableInfo::TableInfo(const String& fileName) : writeIt_p(true) {
   }
   len = os.gcount();
   if (len > 7) {
-    type_p = String(buf + 7);
+    type_p = (buf + 7);
   }
   if (!os.getline(buf, 1024)) {  // SubType = string
     return;
   }
   len = os.gcount();
   if (len > 10) {
-    subType_p = String(buf + 10);
+    subType_p = (buf + 10);
   }
   if (!os.getline(buf, 1024)) {  // blank string
     return;
@@ -78,7 +79,7 @@ TableInfo::TableInfo(const String& fileName) : writeIt_p(true) {
       buf[len - 1] = '\n';
       buf[len] = '\0';
     }
-    readme_p += String(buf, len);
+    readme_p += std::string(buf, len);
   }
   // The info file existed and is normal.
   // So it does not need to be written.
@@ -105,7 +106,7 @@ TableInfo& TableInfo::operator=(const TableInfo& that) {
 
 TableInfo::~TableInfo() {}
 
-void TableInfo::flush(const String& fileName) {
+void TableInfo::flush(const std::string& fileName) {
   if (writeIt_p) {
     ofstream os(Path(fileName).absoluteName().c_str(), ios::out);
     os << "Type = " << type_p << endl;
@@ -116,12 +117,12 @@ void TableInfo::flush(const String& fileName) {
   }
 }
 
-void TableInfo::setType(const String& type) {
+void TableInfo::setType(const std::string& type) {
   type_p = type;
   writeIt_p = true;
 }
 
-void TableInfo::setSubType(const String& subType) {
+void TableInfo::setSubType(const std::string& subType) {
   subType_p = subType;
   writeIt_p = true;
 }
@@ -131,13 +132,13 @@ void TableInfo::readmeClear() {
   writeIt_p = true;
 }
 
-void TableInfo::readmeAddLine(const String& readmeLine) {
+void TableInfo::readmeAddLine(const std::string& readmeLine) {
   readme_p += readmeLine;
   readme_p += '\n';
   writeIt_p = true;
 }
 
-String TableInfo::type(Type tableType) {
+std::string TableInfo::type(Type tableType) {
   switch (tableType) {
     case PAGEDIMAGE:
       return "Image";
@@ -176,7 +177,7 @@ String TableInfo::type(Type tableType) {
   };
 }
 
-String TableInfo::subType(Type tableType) {
+std::string TableInfo::subType(Type tableType) {
   switch (tableType) {
     case PAGEDIMAGE:
       return "";

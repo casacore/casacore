@@ -33,6 +33,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSDerivedValues::MSDerivedValues() { init(); }
@@ -62,7 +64,7 @@ int MSDerivedValues::setAntennas(const MSAntennaColumns& ac) {
   int nAnt = ac.position().nrow();
 
   mAntPos_p.resize(nAnt);
-  Vector<String> mount(nAnt);
+  Vector<std::string> mount(nAnt);
   Vector<double> avPos(3);
   avPos = 0;
   for (int ant = 0; ant < nAnt; ant++) {
@@ -149,7 +151,7 @@ MSDerivedValues& MSDerivedValues::setRestFrequency(const Quantity& restfrq) {
   return *this;
 }
 
-MSDerivedValues& MSDerivedValues::setAntennaMount(const Vector<String>& mount) {
+MSDerivedValues& MSDerivedValues::setAntennaMount(const Vector<std::string>& mount) {
   int nAnt = mount.nelements();
   if (nAnt > 0) {
     mount_p.resize(nAnt);

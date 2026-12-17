@@ -33,6 +33,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/scimath/Functionals/AbstractFunctionFactory.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -124,21 +126,21 @@ class EclecticFunctionFactory : public FunctionFactory<T> {
 
   // add a factory for creating a specific type of function, associating
   // it with a given "functype" name.
-  void addFactory(const String& type, FunctionFactory<T>* factory, bool own = true);
+  void addFactory(const std::string& type, FunctionFactory<T>* factory, bool own = true);
 
   // return the number of factories that have been loaded thus far.
   int ndefined() { return lookup.ndefined(); }
 
   // return true if a factory with a given "functype" name has been
   // loaded.
-  bool isDefined(const String& type) { return lookup.isDefined(type); }
+  bool isDefined(const std::string& type) { return lookup.isDefined(type); }
 
   // a shallow assignment operator
   EclecticFunctionFactory& operator=(const EclecticFunctionFactory& factory);
 
  protected:
  private:
-  OrderedMap<String, OrderedPair<FunctionFactory<T>*, bool>> lookup;
+  OrderedMap<std::string, OrderedPair<FunctionFactory<T>*, bool>> lookup;
 };
 
 }  // namespace casacore

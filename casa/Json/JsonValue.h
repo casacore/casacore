@@ -28,13 +28,13 @@
 
 // # Includes
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/BasicSL/Complex.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <vector>
 #include <iosfwd>
+#include <string>
 
 namespace casacore {
 
@@ -98,7 +98,7 @@ class JsonValue {
   JsonValue(double);
   JsonValue(const DComplex&);
   JsonValue(const char*);
-  JsonValue(const String&);
+  JsonValue(const std::string&);
   JsonValue(const std::vector<JsonValue>&);
   JsonValue(const JsonKVMap&);
   // </group>
@@ -161,7 +161,7 @@ class JsonValue {
   int64_t getInt() const;
   double getDouble() const;
   DComplex getDComplex() const;
-  const String& getString() const;
+  const std::string& getString() const;
   // </group>
 
   // As above, but get the value as a vector.
@@ -171,7 +171,7 @@ class JsonValue {
   std::vector<int64_t> getVecInt() const;
   std::vector<double> getVecDouble() const;
   std::vector<DComplex> getVecDComplex() const;
-  std::vector<String> getVecString() const;
+  std::vector<std::string> getVecString() const;
   const std::vector<JsonValue>& getVector() const;
   // </group>
 
@@ -185,7 +185,7 @@ class JsonValue {
   Array<int64_t> getArrayInt() const;
   Array<double> getArrayDouble() const;
   Array<DComplex> getArrayDComplex() const;
-  Array<String> getArrayString() const;
+  Array<std::string> getArrayString() const;
   // </group>
 
   // Get functions for templated purposes
@@ -194,12 +194,12 @@ class JsonValue {
   void get(int64_t& value) const { value = getInt(); }
   void get(double& value) const { value = getDouble(); }
   void get(DComplex& value) const { value = getDComplex(); }
-  void get(String& value) const { value = getString(); }
+  void get(std::string& value) const { value = getString(); }
   void get(std::vector<bool>& value) const { value = getVecBool(); }
   void get(std::vector<int64_t>& value) const { value = getVecInt(); }
   void get(std::vector<double>& value) const { value = getVecDouble(); }
   void get(std::vector<DComplex>& value) const { value = getVecDComplex(); }
-  void get(std::vector<String>& value) const { value = getVecString(); }
+  void get(std::vector<std::string>& value) const { value = getVecString(); }
   void get(std::vector<JsonValue>& value) const { value = getVector(); }
   void get(JsonKVMap& value) const;
   // </group>

@@ -27,6 +27,8 @@
 #include <casacore/tables/TaQL/ExprUDFNodeArray.h>
 #include <casacore/tables/TaQL/ExprGroup.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprUDFNodeArray::TableExprUDFNodeArray(const std::shared_ptr<UDFBase>& udf,
@@ -73,7 +75,7 @@ MArray<double> TableExprUDFNodeArray::getArrayDouble(const TableExprId& id) {
 MArray<DComplex> TableExprUDFNodeArray::getArrayDComplex(const TableExprId& id) {
   return itsUDF->getArrayDComplex(id);
 }
-MArray<String> TableExprUDFNodeArray::getArrayString(const TableExprId& id) {
+MArray<std::string> TableExprUDFNodeArray::getArrayString(const TableExprId& id) {
   return itsUDF->getArrayString(id);
 }
 MArray<MVTime> TableExprUDFNodeArray::getArrayDate(const TableExprId& id) {

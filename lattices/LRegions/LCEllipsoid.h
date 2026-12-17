@@ -31,6 +31,8 @@
 #include <casacore/lattices/LRegions/LCRegionFixed.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -128,16 +130,16 @@ class LCEllipsoid : public LCRegionFixed {
   const float& theta() const;
 
   // Get the class name (to store in the record).
-  static String className();
+  static std::string className();
 
   // Get the region type.  Returns className()
-  String type() const override;
+  std::string type() const override;
 
   // Convert the (derived) object to a record.
-  TableRecord toRecord(const String& tableName) const override;
+  TableRecord toRecord(const std::string& tableName) const override;
 
   // Convert correct object from a record.
-  static LCEllipsoid* fromRecord(const TableRecord&, const String& tableName);
+  static LCEllipsoid* fromRecord(const TableRecord&, const std::string& tableName);
 
  protected:
   // Construct another LCBox (for e.g. another lattice) by moving

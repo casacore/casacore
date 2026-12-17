@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Containers/Record.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -58,7 +60,7 @@ class Table;
 // A record object is an object of a class derived from
 // <linkto class=RecordInterface>RecordInterface</linkto>.
 // <src>RecordFieldPtr<T></src> objects can only be instantiated for types `T'
-// which are valid fields of a record object (e.g. Int, float, String,
+// which are valid fields of a record object (e.g. Int, float, std::string,
 // Record, TableRecord). It can, however, NOT be instantiated for
 // a Table field, because Table fields are accessed indirectly via a
 // TableKeyword object. Table fields have to be accessed directly
@@ -148,16 +150,16 @@ class RecordFieldPtr {
   void define(const T& value);
 
   // Get the comment of this field.
-  const String& comment() const;
+  const std::string& comment() const;
 
   // Set the comment for this field.
-  void setComment(const String& comment);
+  void setComment(const std::string& comment);
 
   // Return the fieldnumber of this field.
   int fieldNumber() const { return fieldNumber_p; }
 
   // Return the name of the field.
-  String name() const { return parent_p->name(fieldNumber_p); }
+  std::string name() const { return parent_p->name(fieldNumber_p); }
 
   // Is this field pointer attached to a valid record? Operations which
   // might cause it to become detached are:
@@ -226,7 +228,7 @@ class RORecordFieldPtr {
   const T& operator*() const { return *fieldPtr_p; }
   const T& get() const { return fieldPtr_p.get(); }
 
-  const String& comment() const { return fieldPtr_p.comment(); }
+  const std::string& comment() const { return fieldPtr_p.comment(); }
 
   int fieldNumber() const { return fieldPtr_p.fieldNumber(); }
 

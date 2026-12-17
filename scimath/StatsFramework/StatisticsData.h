@@ -30,10 +30,9 @@
 #include <map>
 #include <set>
 #include <math.h>
+#include <string>
 
 namespace casacore {
-
-class String;
 
 // This class defines the enum of supported statistics types in the statistics
 // framework.
@@ -69,7 +68,7 @@ class StatisticsData {
   static std::map<double, uint64_t> indicesFromFractions(uint64_t npts,
                                                          const std::set<double>& fractions);
 
-  static String toString(STATS stat);
+  static std::string toString(STATS stat);
 };
 
 }  // namespace casacore

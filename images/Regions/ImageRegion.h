@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/lattices/LRegions/LattRegionHolder.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -38,7 +40,6 @@ class IPosition;
 class LCRegion;
 class LCSlicer;
 class WCRegion;
-class String;
 class TableRecord;
 
 // <summary>
@@ -119,7 +120,7 @@ class ImageRegion : public LattRegionHolder {
 
   // Create an ImageRegion from a lattice expression. Returned pointer
   // is created via new(); it is the caller's responsibility to delete it.
-  static ImageRegion* fromLatticeExpression(const String& latticeExpression);
+  static ImageRegion* fromLatticeExpression(const std::string& latticeExpression);
 
   // Create an ImageRegion from a record. The returned pointer is created via
   // new(). It's the callers responsibility to delete it.
@@ -166,10 +167,10 @@ class ImageRegion : public LattRegionHolder {
 
   // Convert the (derived) object to a record.
   // The record can be used to make the object persistent.
-  TableRecord toRecord(const String& tableName) const;
+  TableRecord toRecord(const std::string& tableName) const;
 
   // Convert correct object from a record.
-  static ImageRegion* fromRecord(const TableRecord&, const String& tableName);
+  static ImageRegion* fromRecord(const TableRecord&, const std::string& tableName);
 
   // Form a compound from this and the other region.
   // <group>

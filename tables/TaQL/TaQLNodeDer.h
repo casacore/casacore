@@ -30,12 +30,12 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/TaQL/TaQLNode.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/Containers/Block.h>
 #include <vector>
 #include <iostream>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -51,7 +51,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // </prerequisite>
 // <synopsis>
 // This class is a TaQLNodeRep holding a constant expression or a table name.
-// The types supported are Bool, Int, Double, DComplex, String, and MVTime.
+// The types supported are Bool, Int, Double, DComplex, std::string, and MVTime.
 // Note that a keyword or column name is represented by TaQLKeyColNodeRep.
 // </synopsis>
 
@@ -62,14 +62,14 @@ class TaQLConstNodeRep : public TaQLNodeRep {
   explicit TaQLConstNodeRep(bool value);
   explicit TaQLConstNodeRep(int64_t value);
   explicit TaQLConstNodeRep(double value);
-  explicit TaQLConstNodeRep(double value, const String& unit);
+  explicit TaQLConstNodeRep(double value, const std::string& unit);
   explicit TaQLConstNodeRep(DComplex value);
-  explicit TaQLConstNodeRep(const String& value, bool isTableName = false);
+  explicit TaQLConstNodeRep(const std::string& value, bool isTableName = false);
   explicit TaQLConstNodeRep(const MVTime& value);
-  explicit TaQLConstNodeRep(int64_t value, const String& subTableName);
+  explicit TaQLConstNodeRep(int64_t value, const std::string& subTableName);
   void setIsTableName() { itsIsTableName = true; }
-  const String& getString() const;
-  const String& getUnit() const { return itsUnit; }
+  const std::string& getString() const;
+  const std::string& getUnit() const { return itsUnit; }
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
@@ -81,9 +81,9 @@ class TaQLConstNodeRep : public TaQLNodeRep {
   int64_t itsIValue;
   double itsRValue;
   DComplex itsCValue;
-  String itsSValue;
+  std::string itsSValue;
   MVTime itsTValue;
-  String itsUnit;
+  std::string itsUnit;
 };
 
 // <summary>
@@ -105,15 +105,15 @@ class TaQLConstNodeRep : public TaQLNodeRep {
 
 class TaQLRegexNodeRep : public TaQLNodeRep {
  public:
-  explicit TaQLRegexNodeRep(const String& value);
-  TaQLRegexNodeRep(const String& value, bool caseInsensitive, bool negate, bool ignoreBlanks,
+  explicit TaQLRegexNodeRep(const std::string& value);
+  TaQLRegexNodeRep(const std::string& value, bool caseInsensitive, bool negate, bool ignoreBlanks,
                    int maxDistance);
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
   static TaQLNode restore(AipsIO& aio);
 
-  String itsValue;
+  std::string itsValue;
   bool itsCaseInsensitive;
   bool itsNegate;  // # true means !~
   // # The following members are only used for distance.
@@ -226,14 +226,15 @@ class TaQLBinaryNodeRep : public TaQLNodeRep {
 class TaQLMultiNodeRep : public TaQLNodeRep {
  public:
   explicit TaQLMultiNodeRep(bool isSetOrArray = false);
-  TaQLMultiNodeRep(const String& prefix, const String& postfix, bool isSetOrArray = false);
+  TaQLMultiNodeRep(const std::string& prefix, const std::string& postfix,
+                   bool isSetOrArray = false);
   void setIsSetOrArray() { itsIsSetOrArray = true; }
-  void setPPFix(const String& prefix, const String& postfix) {
+  void setPPFix(const std::string& prefix, const std::string& postfix) {
     itsPrefix = prefix;
     itsPostfix = postfix;
   }
-  void setSeparator(const String& sep) { itsSep = sep; }
-  void setSeparator(unsigned int incr, const String& sep) {
+  void setSeparator(const std::string& sep) { itsSep = sep; }
+  void setSeparator(unsigned int incr, const std::string& sep) {
     itsIncr = incr;
     itsSep2 = sep;
   }
@@ -246,10 +247,10 @@ class TaQLMultiNodeRep : public TaQLNodeRep {
 
   std::vector<TaQLNode> itsNodes;
   bool itsIsSetOrArray;
-  String itsPrefix;
-  String itsPostfix;
-  String itsSep;
-  String itsSep2;
+  std::string itsPrefix;
+  std::string itsPostfix;
+  std::string itsSep;
+  std::string itsSep2;
   unsigned int itsIncr;
 };
 
@@ -269,14 +270,14 @@ class TaQLMultiNodeRep : public TaQLNodeRep {
 
 class TaQLFuncNodeRep : public TaQLNodeRep {
  public:
-  TaQLFuncNodeRep(const String& name);
-  TaQLFuncNodeRep(const String& name, const TaQLMultiNode& args);
+  TaQLFuncNodeRep(const std::string& name);
+  TaQLFuncNodeRep(const std::string& name, const TaQLMultiNode& args);
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
   static TaQLNode restore(AipsIO& aio);
 
-  String itsName;
+  std::string itsName;
   TaQLMultiNode itsArgs;
 };
 
@@ -386,14 +387,14 @@ class TaQLJoinNodeRep : public TaQLNodeRep {
 
 class TaQLKeyColNodeRep : public TaQLNodeRep {
  public:
-  TaQLKeyColNodeRep(const String& name, const String& nameMask = String());
+  TaQLKeyColNodeRep(const std::string& name, const std::string& nameMask = std::string());
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
   static TaQLNode restore(AipsIO& aio);
 
-  String itsName;
-  String itsNameMask;
+  std::string itsName;
+  std::string itsNameMask;
 };
 
 // <summary>
@@ -414,14 +415,14 @@ class TaQLKeyColNodeRep : public TaQLNodeRep {
 
 class TaQLTableNodeRep : public TaQLNodeRep {
  public:
-  TaQLTableNodeRep(const TaQLNode& table, const String& alias);
+  TaQLTableNodeRep(const TaQLNode& table, const std::string& alias);
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
   static TaQLNode restore(AipsIO& aio);
 
   TaQLNode itsTable;
-  String itsAlias;
+  std::string itsAlias;
 };
 
 // <summary>
@@ -444,17 +445,17 @@ class TaQLTableNodeRep : public TaQLNodeRep {
 
 class TaQLColNodeRep : public TaQLNodeRep {
  public:
-  TaQLColNodeRep(const TaQLNode& expr, const String& name, const String& nameMask,
-                 const String& dtype);
+  TaQLColNodeRep(const TaQLNode& expr, const std::string& name, const std::string& nameMask,
+                 const std::string& dtype);
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
   static TaQLNode restore(AipsIO& aio);
 
   TaQLNode itsExpr;
-  String itsName;
-  String itsNameMask;
-  String itsDtype;
+  std::string itsName;
+  std::string itsNameMask;
+  std::string itsDtype;
 };
 
 // <summary>
@@ -616,14 +617,14 @@ class TaQLLimitOffNodeRep : public TaQLNodeRep {
 
 class TaQLGivingNodeRep : public TaQLNodeRep {
  public:
-  explicit TaQLGivingNodeRep(const String& name, const TaQLMultiNode& type);
+  explicit TaQLGivingNodeRep(const std::string& name, const TaQLMultiNode& type);
   explicit TaQLGivingNodeRep(const TaQLMultiNode& exprlist);
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
   static TaQLNode restore(AipsIO& aio);
 
-  String itsName;
+  std::string itsName;
   TaQLMultiNode itsType;
   TaQLMultiNode itsExprList;
 };
@@ -647,18 +648,19 @@ class TaQLGivingNodeRep : public TaQLNodeRep {
 
 class TaQLUpdExprNodeRep : public TaQLNodeRep {
  public:
-  TaQLUpdExprNodeRep(const String& name, const String& nameMask, const TaQLNode& expr);
-  TaQLUpdExprNodeRep(const String& name, const String& nameMask, const TaQLMultiNode& indices,
+  TaQLUpdExprNodeRep(const std::string& name, const std::string& nameMask, const TaQLNode& expr);
+  TaQLUpdExprNodeRep(const std::string& name, const std::string& nameMask,
+                     const TaQLMultiNode& indices, const TaQLNode& expr);
+  TaQLUpdExprNodeRep(const std::string& name, const std::string& nameMask,
+                     const TaQLMultiNode& indices1, const TaQLMultiNode& indices2,
                      const TaQLNode& expr);
-  TaQLUpdExprNodeRep(const String& name, const String& nameMask, const TaQLMultiNode& indices1,
-                     const TaQLMultiNode& indices2, const TaQLNode& expr);
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
   static TaQLNode restore(AipsIO& aio);
 
-  String itsName;
-  String itsNameMask;
+  std::string itsName;
+  std::string itsNameMask;
   TaQLMultiNode itsIndices1;  // # indices or mask
   TaQLMultiNode itsIndices2;  // # mask or indices
   TaQLNode itsExpr;
@@ -956,16 +958,16 @@ class TaQLCreTabNodeRep : public TaQLQueryNodeRep {
 
 class TaQLColSpecNodeRep : public TaQLNodeRep {
  public:
-  TaQLColSpecNodeRep(const String& name, const String& likeCol, const String& dtype,
+  TaQLColSpecNodeRep(const std::string& name, const std::string& likeCol, const std::string& dtype,
                      const TaQLMultiNode& spec);
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
   static TaQLNode restore(AipsIO& aio);
 
-  String itsName;
-  String itsLikeCol;
-  String itsDtype;
+  std::string itsName;
+  std::string itsLikeCol;
+  std::string itsDtype;
   TaQLMultiNode itsSpec;
 };
 
@@ -985,17 +987,17 @@ class TaQLColSpecNodeRep : public TaQLNodeRep {
 
 class TaQLRecFldNodeRep : public TaQLNodeRep {
  public:
-  TaQLRecFldNodeRep(const String& name, const TaQLNode& values, const String& dtype);
-  TaQLRecFldNodeRep(const String& name, const TaQLRecFldNodeRep&);
-  TaQLRecFldNodeRep(const String& name, const String& fromName, const String& dtype);
+  TaQLRecFldNodeRep(const std::string& name, const TaQLNode& values, const std::string& dtype);
+  TaQLRecFldNodeRep(const std::string& name, const TaQLRecFldNodeRep&);
+  TaQLRecFldNodeRep(const std::string& name, const std::string& fromName, const std::string& dtype);
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
   static TaQLNode restore(AipsIO& aio);
 
-  String itsName;
-  String itsFromName;
-  String itsDtype;
+  std::string itsName;
+  std::string itsFromName;
+  std::string itsDtype;
   TaQLNode itsValues;
 };
 
@@ -1015,13 +1017,13 @@ class TaQLRecFldNodeRep : public TaQLNodeRep {
 
 class TaQLUnitNodeRep : public TaQLNodeRep {
  public:
-  TaQLUnitNodeRep(const String& unit, const TaQLNode& child);
+  TaQLUnitNodeRep(const std::string& unit, const TaQLNode& child);
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void show(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
   static TaQLNode restore(AipsIO& aio);
 
-  String itsUnit;
+  std::string itsUnit;
   TaQLNode itsChild;
 };
 
@@ -1172,14 +1174,14 @@ class TaQLAddRowNodeRep : public TaQLNodeRep {
 
 class TaQLConcTabNodeRep : public TaQLQueryNodeRep {
  public:
-  TaQLConcTabNodeRep(const String& tableName, const TaQLMultiNode& tables,
+  TaQLConcTabNodeRep(const std::string& tableName, const TaQLMultiNode& tables,
                      const TaQLMultiNode& subtableNames);
   virtual TaQLNodeResult visit(TaQLNodeVisitor&) const override;
   virtual void showDerived(std::ostream& os) const override;
   virtual void save(AipsIO& aio) const override;
   static TaQLNode restore(AipsIO& aio);
 
-  String itsTableName;
+  std::string itsTableName;
   TaQLMultiNode itsTables;
   TaQLMultiNode itsSubTables;
 };

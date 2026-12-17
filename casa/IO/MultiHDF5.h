@@ -33,6 +33,7 @@
 #include <casacore/casa/HDF5/HDF5File.h>
 #include <casacore/casa/HDF5/HDF5Group.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -101,13 +102,13 @@ class MultiHDF5 : public MultiFileBase {
   // Open or create a MultiHDF5 with the given name.
   // Upon creation the block size can be given. If 0, it uses the block size
   // of the file system the file is on.
-  explicit MultiHDF5(const String& name, ByteIO::OpenOption, int blockSize = 0);
+  explicit MultiHDF5(const std::string& name, ByteIO::OpenOption, int blockSize = 0);
 
   // Open or create a MultiHDF5 which is nested in the given parent.
   // The data are read/written in a group with the given name in the parent.
   // Upon creation the block size can be given. If 0, it uses the block size
   // of the parent.
-  explicit MultiHDF5(const String& name, const std::shared_ptr<MultiFileBase>& parent,
+  explicit MultiHDF5(const std::string& name, const std::shared_ptr<MultiFileBase>& parent,
                      ByteIO::OpenOption, int blockSize = 0);
 
   // The destructor flushes and closes the file.
@@ -120,7 +121,7 @@ class MultiHDF5 : public MultiFileBase {
   // Make the correct MultiFileBase object for a nested file.
   // It creates a new group under which the virtual files are created.
   std::shared_ptr<MultiFileBase> makeNested(const std::shared_ptr<MultiFileBase>& parent,
-                                            const String& name, ByteIO::OpenOption,
+                                            const std::string& name, ByteIO::OpenOption,
                                             int blockSize) const override;
 
   // Open the given logical file and return its file id.

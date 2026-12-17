@@ -47,6 +47,7 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/iostream.h>
 #include <set>
+#include <string>
 
 #include <casacore/casa/namespace.h>
 int main(int argc, const char* argv[]) {
@@ -69,9 +70,9 @@ int main(int argc, const char* argv[]) {
     inputs.create("double", "0", "Double size ?");
     inputs.create("force", "False", "Force regridding ?");
     inputs.readArguments(argc, argv);
-    const String in = inputs.getString("in");
+    const std::string in = inputs.getString("in");
     const bool save = inputs.getBool("save");
-    const String method = inputs.getString("method");
+    const std::string method = inputs.getString("method");
     const Block<int> axesU(inputs.getIntArray("axes"));
     const Block<int> shapeU(inputs.getIntArray("shape"));
     const bool replicate = inputs.getBool("replicate");
@@ -153,11 +154,11 @@ int main(int argc, const char* argv[]) {
     {
       ImageInterface<float>* pImOut = nullptr;
       if (save) {
-        pImOut = new PagedImage<float>(shapeOut, cSysOut, String("outFile"));
+        pImOut = new PagedImage<float>(shapeOut, cSysOut, std::string("outFile"));
       } else {
         pImOut = new TempImage<float>(shapeOut, cSysOut, maxMBInMemory);
       }
-      String maskName = pImOut->makeUniqueRegionName(String("mask"), 0);
+      std::string maskName = pImOut->makeUniqueRegionName(std::string("mask"), 0);
       pImOut->makeMask(maskName, true, true, true, true);
       //
       Interpolate2D::Method emethod = Interpolate2D::stringToMethod(method);
@@ -169,11 +170,11 @@ int main(int argc, const char* argv[]) {
     if (reuse) {
       ImageInterface<float>* pImOut = nullptr;
       if (save) {
-        pImOut = new PagedImage<float>(shapeOut, cSysOut, String("outFileReused"));
+        pImOut = new PagedImage<float>(shapeOut, cSysOut, std::string("outFileReused"));
       } else {
         pImOut = new TempImage<float>(shapeOut, cSysOut, maxMBInMemory);
       }
-      String maskName = pImOut->makeUniqueRegionName(String("mask"), 0);
+      std::string maskName = pImOut->makeUniqueRegionName(std::string("mask"), 0);
       pImOut->makeMask(maskName, true, true, true, true);
       //
       Interpolate2D::Method emethod = Interpolate2D::stringToMethod(method);

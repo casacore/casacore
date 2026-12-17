@@ -34,14 +34,16 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for the expression grammar on a table.
 // </summary>
 
 // This program tests the class RecordGram to do expressions on a table.
 
-void doIt(const String& str) {
-  String name = "$testsrcdir/../../Tables/test/tTable_2.data_v0";
+void doIt(const std::string& str) {
+  std::string name = "$testsrcdir/../../Tables/test/tTable_2.data_v0";
   Table tab(name);
   TableExprNode expr = RecordGram::parse(tab, str);
   cout << str << ": ";
@@ -112,7 +114,7 @@ void doIt(const String& str) {
           break;
         }
         case TpString: {
-          MArray<String> arr;
+          MArray<std::string> arr;
           expr.get(i, arr);
           cout << arr.array();
           break;
@@ -130,7 +132,7 @@ void docomm() {
   while (true) {
     cout << "Table command (q=quit): ";
     cin.getline(comm, 1024);
-    String str(comm);
+    std::string str(comm);
     if (str.empty() || str == "q") break;
     try {
       doIt(str);

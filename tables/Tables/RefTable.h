@@ -29,9 +29,10 @@
 // # Includes
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/BaseTable.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Arrays/Vector.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -87,7 +88,7 @@ class AipsIO;
 //   <li> Maybe not allocating the row number vector for a projection.
 //          This saves space and time, but each rownr conversion will
 //          take a bit more time because it has to test if there is a vector.
-//   <li> Maybe maintain a Vector<String> telling on which columns
+//   <li> Maybe maintain a Vector<std::string> telling on which columns
 //          the table is ordered. This may speed up selection, but
 //          it is hard to check if the order is changed by a put.
 //   <li> Allow to remove a row or column from the RefTable
@@ -124,13 +125,13 @@ class RefTable : public BaseTable {
 
   // Create a reference table object via projection (i.e. column selection).
   // The row number vector is a copy of the given table.
-  RefTable(BaseTable*, const Vector<String>& columnNames);
+  RefTable(BaseTable*, const Vector<std::string>& columnNames);
   // </group>
 
   // Create a reference table out of a file (written by writeRefTable).
   // The referenced table will also be created (if not stored in the cache).
-  RefTable(AipsIO&, const String& name, rownr_t nrrow, int option, const TableLock& lockOptions,
-           const TSMOption& tsmOption);
+  RefTable(AipsIO&, const std::string& name, rownr_t nrrow, int option,
+           const TableLock& lockOptions, const TSMOption& tsmOption);
 
   // The destructor flushes (i.e. writes) the table if it is opened
   // for output and not marked for delete.
@@ -208,12 +209,13 @@ class RefTable : public BaseTable {
 
   // This is doing a shallow copy.
   // It gives an error if the RefTable has not been stored yet.
-  virtual void copy(const String& newName, int tableOption) const;
+  virtual void copy(const std::string& newName, int tableOption) const;
 
   // Copy the table and all its subtables.
   // It copies the contents of each row to get a real copy.
-  virtual void deepCopy(const String& newName, const Record& dataManagerInfo, const StorageOption&,
-                        int tableOption, bool, int endianFormat, bool noRows) const;
+  virtual void deepCopy(const std::string& newName, const Record& dataManagerInfo,
+                        const StorageOption&, int tableOption, bool, int endianFormat,
+                        bool noRows) const;
 
   // It returns the type of the parent table.
   virtual int tableType() const;
@@ -236,7 +238,7 @@ class RefTable : public BaseTable {
   virtual BaseColumn* getColumn(unsigned int columnIndex) const;
 
   // Get a column object using its name.
-  virtual BaseColumn* getColumn(const String& columnName) const;
+  virtual BaseColumn* getColumn(const std::string& columnName) const;
 
   // Test if it is possible to remove a row from this table.
   virtual bool canRemoveRow() const;
@@ -251,7 +253,7 @@ class RefTable : public BaseTable {
   // The column is added to the parent table if told so and if not existing.
   // <group>
   virtual void addColumn(const ColumnDesc& columnDesc, bool addToParent);
-  virtual void addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
+  virtual void addColumn(const ColumnDesc& columnDesc, const std::string& dataManager, bool byName,
                          bool addToParent);
   virtual void addColumn(const ColumnDesc& columnDesc, const DataManager& dataManager,
                          bool addToParent);
@@ -260,22 +262,22 @@ class RefTable : public BaseTable {
   // </group>
 
   // Test if columns can be removed (yes).
-  virtual bool canRemoveColumn(const Vector<String>& columnNames) const;
+  virtual bool canRemoveColumn(const Vector<std::string>& columnNames) const;
 
   // Remove columns.
-  virtual void removeColumn(const Vector<String>& columnNames);
+  virtual void removeColumn(const Vector<std::string>& columnNames);
 
   // Test if a column can be renamed (yes).
-  virtual bool canRenameColumn(const String& columnName) const;
+  virtual bool canRenameColumn(const std::string& columnName) const;
 
   // Rename a column.
-  virtual void renameColumn(const String& newName, const String& oldName);
+  virtual void renameColumn(const std::string& newName, const std::string& oldName);
 
   // Rename a hypercolumn.
-  virtual void renameHypercolumn(const String& newName, const String& oldName);
+  virtual void renameHypercolumn(const std::string& newName, const std::string& oldName);
 
   // Find the data manager with the given name or for the given column.
-  virtual DataManager* findDataManager(const String& name, bool byColumn) const;
+  virtual DataManager* findDataManager(const std::string& name, bool byColumn) const;
 
   // Get a vector of row numbers.
   virtual Vector<rownr_t> rowNumbers() const;
@@ -320,22 +322,22 @@ class RefTable : public BaseTable {
   void refNot(rownr_t nr1, const rownr_t* rows1, rownr_t nrmain);
 
  private:
-  std::shared_ptr<BaseTable> baseTabPtr_p;  // # pointer to parent table
-  bool rowOrd_p;                            // # true = table is in row order
-  Vector<rownr_t> rowStorage_p;             // # row numbers in parent table
-  std::map<String, String> nameMap_p;       // # map to column name in parent
-  std::map<String, RefColumn*> colMap_p;    // # map name to column
-  bool changed_p;                           // # true = changed since last write
+  std::shared_ptr<BaseTable> baseTabPtr_p;       // # pointer to parent table
+  bool rowOrd_p;                                 // # true = table is in row order
+  Vector<rownr_t> rowStorage_p;                  // # row numbers in parent table
+  std::map<std::string, std::string> nameMap_p;  // # map to column name in parent
+  std::map<std::string, RefColumn*> colMap_p;    // # map name to column
+  bool changed_p;                                // # true = changed since last write
 
   // Get the names of the tables this table consists of.
-  virtual void getPartNames(Block<String>& names, bool recursive) const;
+  virtual void getPartNames(Block<std::string>& names, bool recursive) const;
 
   // Show the extra table structure info (name of root table).
   void showStructureExtra(std::ostream&) const;
 
   // Make a table description for the given columns.
   static void makeDesc(TableDesc& desc, const TableDesc& rootDesc,
-                       std::map<String, String>& nameMap, Vector<String>& names);
+                       std::map<std::string, std::string>& nameMap, Vector<std::string>& names);
 
   // Setup the main parts of the object.
   // <br>First create the name map (mapping column name in RefTable to
@@ -345,7 +347,7 @@ class RefTable : public BaseTable {
   // A rename might change the map.
   // <br>Create the RefColumn objects.
   // <br>Create the initial TableInfo as a copy of the original BaseTable.
-  void setup(BaseTable* btp, const Vector<String>& columnNames);
+  void setup(BaseTable* btp, const Vector<std::string>& columnNames);
 
   // Create the RefColumn objects for all columns in the description.
   void makeRefCol();
@@ -354,11 +356,11 @@ class RefTable : public BaseTable {
   void writeRefTable(bool fsync);
 
   // Copy a RefTable that is not persistent. It requires some special logic.
-  void copyRefTable(const String& newName, int tableOption);
+  void copyRefTable(const std::string& newName, int tableOption);
 
   // Check if a column can be added. Return true if it can and must be
   // added to the parent table first.
-  bool checkAddColumn(const String& name, bool addToParent);
+  bool checkAddColumn(const std::string& name, bool addToParent);
 
   // Add a column.
   void addRefCol(const ColumnDesc& cd);

@@ -30,6 +30,8 @@
 #include <casacore/scimath/Functionals/CompiledParam.h>
 #include <casacore/scimath/Functionals/FuncExpression.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -64,7 +66,7 @@ CompiledParam<T> &CompiledParam<T>::operator=(const CompiledParam<T> &other) {
 }
 
 template <class T>
-bool CompiledParam<T>::setFunction(const String &newFunction) {
+bool CompiledParam<T>::setFunction(const std::string &newFunction) {
   // Add the function
   if (functionPtr_p) delete functionPtr_p;
   functionPtr_p = nullptr;

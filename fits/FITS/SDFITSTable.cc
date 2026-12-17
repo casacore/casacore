@@ -31,9 +31,11 @@
 #include <casacore/casa/Arrays/Slice.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-Block<String> SDFITSTable::kwNames;
+Block<std::string> SDFITSTable::kwNames;
 
 void SDFITSTable::init_kwNames() {
   if (kwNames.nelements() != (NUM_CORE_KEYWORDS + 1)) {
@@ -48,7 +50,7 @@ void SDFITSTable::init_kwNames() {
   }
 }
 
-SDFITSTable::CoreKeyword SDFITSTable::coreKeyword(const String& name) {
+SDFITSTable::CoreKeyword SDFITSTable::coreKeyword(const std::string& name) {
   init_kwNames();
   unsigned int i = 0;
   while (i < NUM_CORE_KEYWORDS && kwNames[i] != name) {
@@ -57,12 +59,12 @@ SDFITSTable::CoreKeyword SDFITSTable::coreKeyword(const String& name) {
   return CoreKeyword(i);
 }
 
-String SDFITSTable::coreKeywordName(CoreKeyword kw) {
+std::string SDFITSTable::coreKeywordName(CoreKeyword kw) {
   init_kwNames();
   return kwNames[kw];
 }
 
-SDFITSTable::SDFITSTable(const String& fileName, unsigned int whichHDU)
+SDFITSTable::SDFITSTable(const std::string& fileName, unsigned int whichHDU)
     : FITSTable(fileName, whichHDU), isSDFITS_p(false) {
   // check for valid (core) SDFITS keywords, move keywords to columns
   sdfits_shuffle();
@@ -70,13 +72,13 @@ SDFITSTable::SDFITSTable(const String& fileName, unsigned int whichHDU)
 
 SDFITSTable::~SDFITSTable() { ; }
 
-bool SDFITSTable::reopen(const String& fileName) {
+bool SDFITSTable::reopen(const std::string& fileName) {
   bool result = FITSTable::reopen(fileName);
   if (result) sdfits_shuffle();
   return result;
 }
 
-bool SDFITSTable::isSDFitsColumn(const String& name) {
+bool SDFITSTable::isSDFitsColumn(const std::string& name) {
   bool result;
   // if name is not reserved, return true
   if (!FITS::ResWord.isreserved(name.c_str(), name.length())) {
@@ -110,12 +112,12 @@ void SDFITSTable::sdfits_shuffle() {
   // if its already not valid, no sense going on
   if (isValid()) {
     // shift keywords to row
-    Vector<String> virtCols(keywords().nfields());
+    Vector<std::string> virtCols(keywords().nfields());
     unsigned int virtCount = 0;
     unsigned int i;
     for (i = 0; i < virtCols.nelements(); i++) {
       // is it already duplicated in the row ?
-      String kwName = keywords().name(i);
+      std::string kwName = keywords().name(i);
       // only move them if there is not already a column with the same name
       // true columns always take precedence
       if (isSDFitsColumn(kwName) && !currentRow().isDefined(kwName)) {

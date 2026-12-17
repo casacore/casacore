@@ -49,6 +49,8 @@
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSSpWindowColumns::MSSpWindowColumns() {}
@@ -91,17 +93,17 @@ void MSSpWindowColumns::attach(const MSSpectralWindow& msSpWindow) {
 
 void MSSpWindowColumns::attachOptionalCols(const MSSpectralWindow& msSpWindow) {
   const ColumnDescSet& cds = msSpWindow.tableDesc().columnDescSet();
-  const String& assocNature = MSSpectralWindow::columnName(MSSpectralWindow::ASSOC_NATURE);
+  const std::string& assocNature = MSSpectralWindow::columnName(MSSpectralWindow::ASSOC_NATURE);
   if (cds.isDefined(assocNature)) assocNature_p.attach(msSpWindow, assocNature);
-  const String& assocSpwId = MSSpectralWindow::columnName(MSSpectralWindow::ASSOC_SPW_ID);
+  const std::string& assocSpwId = MSSpectralWindow::columnName(MSSpectralWindow::ASSOC_SPW_ID);
   if (cds.isDefined(assocSpwId)) assocSpwId_p.attach(msSpWindow, assocSpwId);
-  const String& bbcNo = MSSpectralWindow::columnName(MSSpectralWindow::BBC_NO);
+  const std::string& bbcNo = MSSpectralWindow::columnName(MSSpectralWindow::BBC_NO);
   if (cds.isDefined(bbcNo)) bbcNo_p.attach(msSpWindow, bbcNo);
-  const String& bbcSideband = MSSpectralWindow::columnName(MSSpectralWindow::BBC_SIDEBAND);
+  const std::string& bbcSideband = MSSpectralWindow::columnName(MSSpectralWindow::BBC_SIDEBAND);
   if (cds.isDefined(bbcSideband)) bbcSideband_p.attach(msSpWindow, bbcSideband);
-  const String& dopplerId = MSSpectralWindow::columnName(MSSpectralWindow::DOPPLER_ID);
+  const std::string& dopplerId = MSSpectralWindow::columnName(MSSpectralWindow::DOPPLER_ID);
   if (cds.isDefined(dopplerId)) dopplerId_p.attach(msSpWindow, dopplerId);
-  const String& receiverId = MSSpectralWindow::columnName(MSSpectralWindow::RECEIVER_ID);
+  const std::string& receiverId = MSSpectralWindow::columnName(MSSpectralWindow::RECEIVER_ID);
   if (cds.isDefined(receiverId)) receiverId_p.attach(msSpWindow, receiverId);
 }
 
@@ -324,7 +326,7 @@ bool MSSpWindowColumns::matchRefFreqCnvtrd(rownr_t row, MFrequency refFreq, cons
       measFrmTo.set(*(measFrm.direction()));
       // measFrmTo.set( radialVelocity );
       MFrequency::Ref refTo(rowType, measFrmTo);
-      Unit unit(String("Hz"));
+      Unit unit(std::string("Hz"));
       MFrequency::Convert cnvtMachine(unit, refFrom, refTo);
       MFrequency freqFromConverted = cnvtMachine(refFreq);
       refFreqInHzCnvtrd = freqFromConverted.getValue().getValue();
@@ -360,7 +362,7 @@ bool MSSpWindowColumns::matchRefFreqCnvtrd(rownr_t row, MFrequency refFreq, cons
       //  effects is small.
       MFrequency::Ref refTo(refType, measFrmTo);
 
-      Unit unit(String("Hz"));
+      Unit unit(std::string("Hz"));
       MFrequency::Convert cnvtMachine(unit, refFrom, refTo);
       // rowFreq does not have frame info in it. So add it in to see if it will affect anything.
       // did not see any effects of this.
@@ -388,7 +390,7 @@ bool MSSpWindowColumns::matchRefFreqCnvtrd(rownr_t row, MFrequency refFreq, cons
       measFrmTo.set(*(measFrm.direction()));
       // measFrmTo.set( radialVelocity );
       MFrequency::Ref refTo(rowType, measFrmTo);
-      Unit unit(String("Hz"));
+      Unit unit(std::string("Hz"));
       MFrequency::Convert cnvtMachine(unit, refFrom, refTo);
       MFrequency freqFromConverted = cnvtMachine(refFreq);
       refFreqInHzCnvtrd = freqFromConverted.getValue().getValue();

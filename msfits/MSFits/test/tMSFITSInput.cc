@@ -31,9 +31,11 @@
 #include <casacore/casa/BasicSL/STLIO.h>
 #include <casacore/casa/Arrays/ArrayLogical.h>
 
+#include <string>
+
 using namespace casacore;
 
-void removeIfNecessary(const String& msname) {
+void removeIfNecessary(const std::string& msname) {
   Directory d(msname);
   if (d.exists()) {
     d.removeRecursive();
@@ -42,16 +44,16 @@ void removeIfNecessary(const String& msname) {
 
 int main() {
   try {
-    String* parts = new String[2];
-    split(EnvironmentVariable::get("CASAPATH"), parts, 2, String(" "));
-    String datadir = parts[0] + "/data/";
+    std::string* parts = new std::string[2];
+    split(EnvironmentVariable::get("CASAPATH"), parts, 2, " ");
+    std::string datadir = parts[0] + "/data/";
     delete[] parts;
-    String fitsfile = datadir + "regression/unittest/uvfits/1331+305_I.UVFITS";
+    std::string fitsfile = datadir + "regression/unittest/uvfits/1331+305_I.UVFITS";
     if (!File(fitsfile).exists()) {
       cout << "Cannot find test fixture so tests cannot be run" << endl;
       return 0;
     }
-    String msfile = "myoutms.ms";
+    std::string msfile = "myoutms.ms";
     removeIfNecessary(msfile);
     MSFitsInput msfitsin(msfile, fitsfile);
     bool thrown = false;

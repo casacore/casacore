@@ -32,6 +32,8 @@
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/ms/MSSel/MSSelectionErrorHandler.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward
@@ -110,7 +112,7 @@ class MSStateParse : public MSParse {
 
  private:
   static TableExprNode* node_p;
-  const String colName;
+  const std::string colName;
   static Vector<int> idList;
 };
 

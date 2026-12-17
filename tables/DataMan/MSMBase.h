@@ -31,6 +31,8 @@
 #include <casacore/tables/DataMan/DataManager.h>
 #include <casacore/casa/Containers/Block.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -71,8 +73,8 @@ class MSMBase : public DataManager {
   // <br> Note that the 2nd constructor is needed for table creation
   // from a record specification.
   // <group>
-  MSMBase(const String& storageManagerName);
-  MSMBase(const String& storageManagerName, const Record&);
+  MSMBase(const std::string& storageManagerName);
+  MSMBase(const std::string& storageManagerName, const Record&);
   // </group>
 
   virtual ~MSMBase();
@@ -82,10 +84,10 @@ class MSMBase : public DataManager {
   virtual DataManager* clone() const;
 
   // Get the type name of the data manager (i.e. MemoryStMan).
-  virtual String dataManagerType() const;
+  virtual std::string dataManagerType() const;
 
   // Get the name given to this storage manager.
-  virtual String dataManagerName() const;
+  virtual std::string dataManagerName() const;
 
   // Set the hasPut_p flag. In this way the StManAipsIOColumn objects
   // can indicate that data have been put.
@@ -108,7 +110,7 @@ class MSMBase : public DataManager {
 
   // Make the object from the string.
   // This function gets registered in the DataManager "constructor" map.
-  static DataManager* makeObject(const String& dataManagerType, const Record& spec);
+  static DataManager* makeObject(const std::string& dataManagerType, const Record& spec);
 
  private:
   // Flush and optionally fsync the data.
@@ -147,14 +149,14 @@ class MSMBase : public DataManager {
   // Create a column in the storage manager on behalf of a table column.
   // <group>
   // Create a scalar column.
-  virtual DataManagerColumn* makeScalarColumn(const String& name, int dataType,
-                                              const String& dataTypeID);
+  virtual DataManagerColumn* makeScalarColumn(const std::string& name, int dataType,
+                                              const std::string& dataTypeID);
   // Create a direct array column.
-  virtual DataManagerColumn* makeDirArrColumn(const String& name, int dataType,
-                                              const String& dataTypeID);
+  virtual DataManagerColumn* makeDirArrColumn(const std::string& name, int dataType,
+                                              const std::string& dataTypeID);
   // Create an indirect array column.
-  virtual DataManagerColumn* makeIndArrColumn(const String& name, int dataType,
-                                              const String& dataTypeID);
+  virtual DataManagerColumn* makeIndArrColumn(const std::string& name, int dataType,
+                                              const std::string& dataTypeID);
   // </group>
 
   // The MemoryStMan wants to do reallocateColumn.
@@ -174,7 +176,7 @@ class MSMBase : public DataManager {
 
  protected:
   // Name given by user to this storage manager.
-  String stmanName_p;
+  std::string stmanName_p;
   // The number of rows in the columns.
   rownr_t nrrow_p;
   // The number of rows in create().

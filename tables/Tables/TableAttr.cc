@@ -27,6 +27,8 @@
 #include <casacore/tables/Tables/TableAttr.h>
 #include <casacore/tables/Tables/Table.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableAttr::TableAttr() : openWritable_p(false) {}
@@ -36,10 +38,10 @@ TableAttr::TableAttr(const Table& table)
       openWritable_p(table.isWritable()),
       lockOptions_p(table.lockOptions()) {}
 
-TableAttr::TableAttr(const String& name, bool openWritable)
+TableAttr::TableAttr(const std::string& name, bool openWritable)
     : name_p(name), openWritable_p(openWritable) {}
 
-TableAttr::TableAttr(const String& name, bool openWritable, const TableLock& lockOptions)
+TableAttr::TableAttr(const std::string& name, bool openWritable, const TableLock& lockOptions)
     : name_p(name), openWritable_p(openWritable), lockOptions_p(lockOptions) {}
 
 TableAttr::TableAttr(const TableAttr& that)

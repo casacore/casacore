@@ -32,6 +32,7 @@
 #include <casacore/casa/iosfwd.h>
 #include <memory>
 #include <mutex>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -171,9 +172,9 @@ class LogSink : public LogSinkInterface {
   // They are not implemented, so compiler should give warning.
   // The 3rd argument is added to make it different from current
   // version which is still in the system library.
-  LogSink(const LogFilterInterface &filter, const String &fileName, int n = 0);
+  LogSink(const LogFilterInterface &filter, const std::string &fileName, int n = 0);
   LogSink(const LogFilterInterface &filter, const char *fileName, int n = 0);
-  LogSink(LogMessage::Priority, const String &fileName, int n = 0);
+  LogSink(LogMessage::Priority, const std::string &fileName, int n = 0);
   LogSink(LogMessage::Priority, const char *fileName, int n = 0);
 
   ~LogSink();
@@ -208,16 +209,16 @@ class LogSink : public LogSinkInterface {
   // Get given part of the i-th message from the local sink.
   // <group>
   virtual double getTime(unsigned int i) const;
-  virtual String getPriority(unsigned int i) const;
-  virtual String getMessage(unsigned int i) const;
-  virtual String getLocation(unsigned int i) const;
-  virtual String getObjectID(unsigned int i) const;
+  virtual std::string getPriority(unsigned int i) const;
+  virtual std::string getMessage(unsigned int i) const;
+  virtual std::string getLocation(unsigned int i) const;
+  virtual std::string getObjectID(unsigned int i) const;
   // </group>
 
   // Write a message (usually from another logsink) into the local one.
   // The default implementation does nothing.
-  virtual void writeLocally(double time, const String &message, const String &priority,
-                            const String &location, const String &objectID);
+  virtual void writeLocally(double time, const std::string &message, const std::string &priority,
+                            const std::string &location, const std::string &objectID);
 
   // Clear the local sink (i.e. remove all messages from it).
   virtual void clearLocally();
@@ -250,9 +251,9 @@ class LogSink : public LogSinkInterface {
   virtual void flush(bool global = true);
 
   // Returns the id for this class...
-  static String localId();
+  static std::string localId();
   // Returns the id of the LogSink in use...
-  String id() const;
+  std::string id() const;
 
  private:
   // LsiIntermediate is a helper class to allow LogSinkInterface to implement

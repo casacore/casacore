@@ -36,6 +36,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -365,7 +367,7 @@ void LatticeIterInterface<T>::allocateBuffer() {
 
 template <class T>
 bool LatticeIterInterface<T>::ok() const {
-  String message;
+  std::string message;
   bool flag = true;
   // Check that we have a pointer to a cursor and not a NULL pointer.
   if (itsCurPtr == nullptr) {

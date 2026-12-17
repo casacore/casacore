@@ -36,6 +36,8 @@
 #include <casacore/casa/OS/CanonicalConversion.h>
 #include <casacore/casa/OS/LECanonicalConversion.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 SSMColumn::SSMColumn(SSMBase* aParent, int aDataType, unsigned int aColNr)
@@ -212,7 +214,7 @@ void SSMColumn::getDComplex(rownr_t aRowNr, DComplex* aValue) {
   *aValue = static_cast<DComplex*>(itsData)[aRowNr - columnCache().start()];
 }
 
-void SSMColumn::getString(rownr_t aRowNr, String* aValue) {
+void SSMColumn::getString(rownr_t aRowNr, std::string* aValue) {
   if (itsMaxLen > 0) {
     // Allocate the maximum number of characters needed
     // The +1 is to correct for the incorrect use of the chars() function
@@ -352,7 +354,7 @@ void SSMColumn::putDComplex(rownr_t aRowNr, const DComplex* aValue) {
   }
 }
 
-void SSMColumn::putString(rownr_t aRowNr, const String* aValue) {
+void SSMColumn::putString(rownr_t aRowNr, const std::string* aValue) {
   // Fixed length strings are written directly.
   if (itsMaxLen > 0) {
     rownr_t aStartRow;
@@ -398,7 +400,7 @@ void SSMColumn::putValue(rownr_t aRowNr, const void* aValue) {
   itsSSMPtr->setBucketDirty();
 }
 
-void SSMColumn::putValueShortString(rownr_t aRowNr, const void* aValue, const String& string) {
+void SSMColumn::putValueShortString(rownr_t aRowNr, const void* aValue, const std::string& string) {
   rownr_t aStartRow;
   rownr_t anEndRow;
   char* aDummy;
@@ -412,7 +414,7 @@ void SSMColumn::putValueShortString(rownr_t aRowNr, const void* aValue, const St
 
 void SSMColumn::getScalarColumnV(ArrayBase& aDataPtr) {
   if (dtype() == TpString) {
-    Vector<String>& vec = static_cast<Vector<String>&>(aDataPtr);
+    Vector<std::string>& vec = static_cast<Vector<std::string>&>(aDataPtr);
     for (uint64_t i = 0; i < aDataPtr.nelements(); i++) {
       getString(i, &(vec[i]));
     }
@@ -444,7 +446,7 @@ void SSMColumn::getColumnValue(void* anArray, rownr_t aNrRows) {
 
 void SSMColumn::putScalarColumnV(const ArrayBase& aDataPtr) {
   if (dtype() == TpString) {
-    const Vector<String>& vec = static_cast<const Vector<String>&>(aDataPtr);
+    const Vector<std::string>& vec = static_cast<const Vector<std::string>&>(aDataPtr);
     for (uint64_t i = 0; i < aDataPtr.nelements(); i++) {
       putString(i, &(vec[i]));
     }
