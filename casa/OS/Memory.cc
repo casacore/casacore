@@ -27,7 +27,6 @@
 #include <casacore/casa/aips.h>
 
 #include <casacore/casa/OS/Memory.h>
-#include <casacore/casa/OS/malloc.h>
 
 #if defined(AIPS_DARWIN) || defined(AIPS_CRAY_PGI)
 #include <sys/time.h>
