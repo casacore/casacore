@@ -29,6 +29,8 @@
 #include <casacore/casa/Containers/RecordField.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -102,12 +104,12 @@ inline void RecordFieldPtr<TableRecord>::define(const TableRecord& value) {
 }
 
 template <class T>
-const String& RecordFieldPtr<T>::comment() const {
+const std::string& RecordFieldPtr<T>::comment() const {
   return parent_p->comment(fieldNumber_p);
 }
 
 template <class T>
-void RecordFieldPtr<T>::setComment(const String& comment) {
+void RecordFieldPtr<T>::setComment(const std::string& comment) {
   parent_p->setComment(fieldNumber_p, comment);
 }
 

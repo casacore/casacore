@@ -27,6 +27,8 @@
 #include <casacore/measures/Measures/Stokes.h>
 #include <casacore/casa/BasicSL/String.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 Stokes::StokesTypes Stokes::type(int stokesNumber) {
@@ -37,9 +39,9 @@ Stokes::StokesTypes Stokes::type(int stokesNumber) {
   return val;
 }
 
-Stokes::StokesTypes Stokes::type(const String &stokesName) {
+Stokes::StokesTypes Stokes::type(const std::string &stokesName) {
   StokesTypes val = Undefined;
-  String name = stokesName;
+  std::string name = stokesName;
   ToUpperCaseInPlace(name);
   if (name == "I")
     val = I;
@@ -108,8 +110,8 @@ Stokes::StokesTypes Stokes::type(const String &stokesName) {
   return val;
 }
 
-String Stokes::name(StokesTypes stokesType) {
-  String stokesName;
+std::string Stokes::name(StokesTypes stokesType) {
+  std::string stokesName;
   switch (stokesType) {
     case Undefined:
       stokesName = "??";
@@ -214,9 +216,9 @@ String Stokes::name(StokesTypes stokesType) {
   return stokesName;
 }
 
-Vector<String> Stokes::allNames(bool includeUndefined) {
+Vector<std::string> Stokes::allNames(bool includeUndefined) {
   unsigned int size = includeUndefined ? NumberOfTypes : NumberOfTypes - 1;
-  Vector<String> names(size);
+  Vector<std::string> names(size);
   unsigned int idx = 0;
   for (unsigned int i = 0; i < NumberOfTypes; i++) {
     if (includeUndefined || (StokesTypes)i != Undefined) {

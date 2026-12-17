@@ -36,6 +36,7 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <cstring>  //# for memmove with gcc-4.3
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -83,7 +84,7 @@ void RecordRep::restructure(const RecordDesc& newDescription, bool recursive) {
   }
 }
 
-int RecordRep::fieldNumber(const String& name) const { return desc_p.fieldNumber(name); }
+int RecordRep::fieldNumber(const std::string& name) const { return desc_p.fieldNumber(name); }
 
 void RecordRep::addDataPtr(void* ptr) {
   if (nused_p >= data_p.nelements()) {
@@ -117,7 +118,7 @@ void RecordRep::removeField(int whichField) {
   removeFieldFromDesc(whichField);
 }
 
-void RecordRep::addFieldToDesc(const String& name, DataType type, const IPosition& shape,
+void RecordRep::addFieldToDesc(const std::string& name, DataType type, const IPosition& shape,
                                bool fixedShape) {
   if (fixedShape) {
     desc_p.addField(name, type, shape);
@@ -128,7 +129,7 @@ void RecordRep::addFieldToDesc(const String& name, DataType type, const IPositio
 
 void RecordRep::removeFieldFromDesc(int whichField) { desc_p.removeField(whichField); }
 
-void RecordRep::addDataField(const String& name, DataType type, const IPosition& shape,
+void RecordRep::addDataField(const std::string& name, DataType type, const IPosition& shape,
                              bool fixedShape, const void* data) {
   AlwaysAssert(type == TpBool || type == TpArrayBool || type == TpUChar || type == TpArrayUChar ||
                    type == TpShort || type == TpArrayShort || type == TpInt || type == TpArrayInt ||
@@ -144,7 +145,8 @@ void RecordRep::addDataField(const String& name, DataType type, const IPosition&
   addDataPtr(ptr);
 }
 
-void RecordRep::addField(const String& name, const Record& rec, RecordInterface::RecordType type) {
+void RecordRep::addField(const std::string& name, const Record& rec,
+                         RecordInterface::RecordType type) {
   // When the record is empty, it is variable structured.
   if (rec.nfields() == 0) {
     type = RecordInterface::Variable;
@@ -163,7 +165,7 @@ void RecordRep::addField(const String& name, const Record& rec, RecordInterface:
 }
 
 void RecordRep::checkShape(DataType type, const IPosition& shape, const void* value,
-                           const String& fieldName) {
+                           const std::string& fieldName) {
   IPosition arrShape;
   switch (type) {
     case TpArrayBool:
@@ -197,7 +199,7 @@ void RecordRep::checkShape(DataType type, const IPosition& shape, const void* va
       arrShape = static_cast<const Array<DComplex>*>(value)->shape();
       break;
     case TpArrayString:
-      arrShape = static_cast<const Array<String>*>(value)->shape();
+      arrShape = static_cast<const Array<std::string>*>(value)->shape();
       break;
     default:
       throw(AipsError("RecordRep::checkShape"));
@@ -288,7 +290,7 @@ void* RecordRep::createDataField(DataType type, const IPosition& shape) {
     case TpDComplex:
       return new DComplex;
     case TpString:
-      return new String;
+      return new std::string;
     case TpArrayBool: {
       Array<bool>* ptr = new Array<bool>(arrayShape);
       *ptr = false;
@@ -334,7 +336,7 @@ void* RecordRep::createDataField(DataType type, const IPosition& shape) {
     case TpArrayDComplex:
       return new Array<DComplex>(arrayShape);
     case TpArrayString:
-      return new Array<String>(arrayShape);
+      return new Array<std::string>(arrayShape);
     default:
       throw(
           AipsError("RecordRep::createDataField: unknown data type " + std::to_string(int(type))));
@@ -384,7 +386,7 @@ void RecordRep::makeDataVec(int whichField, DataType type) {
       break;
     case TpString:
       datavec_p[whichField] =
-          new Array<String>(shape, static_cast<String*>(data_p[whichField]), SHARE);
+          new Array<std::string>(shape, static_cast<std::string*>(data_p[whichField]), SHARE);
       break;
     default:
       throw(AipsError("RecordRep::makeDataVec: unknown data type"));
@@ -445,8 +447,8 @@ void RecordRep::deleteDataField(DataType type, void* ptr, void* vecptr) {
       delete static_cast<Array<DComplex>*>(vecptr);
       break;
     case TpString:
-      delete static_cast<String*>(ptr);
-      delete static_cast<Array<String>*>(vecptr);
+      delete static_cast<std::string*>(ptr);
+      delete static_cast<Array<std::string>*>(vecptr);
       break;
     case TpArrayBool:
       delete static_cast<Array<bool>*>(ptr);
@@ -479,7 +481,7 @@ void RecordRep::deleteDataField(DataType type, void* ptr, void* vecptr) {
       delete static_cast<Array<DComplex>*>(ptr);
       break;
     case TpArrayString:
-      delete static_cast<Array<String>*>(ptr);
+      delete static_cast<Array<std::string>*>(ptr);
       break;
     default:
       throw(AipsError("RecordRep::deleteDataField"));
@@ -559,7 +561,7 @@ void RecordRep::copyDataField(DataType type, void* ptr, const void* that) const 
       *static_cast<DComplex*>(ptr) = *static_cast<const DComplex*>(that);
       break;
     case TpString:
-      *static_cast<String*>(ptr) = *static_cast<const String*>(that);
+      *static_cast<std::string*>(ptr) = *static_cast<const std::string*>(that);
       break;
     case TpArrayBool:
       static_cast<Array<bool>*>(ptr)->resize(static_cast<const Array<bool>*>(that)->shape());
@@ -605,15 +607,16 @@ void RecordRep::copyDataField(DataType type, void* ptr, const void* that) const 
       *static_cast<Array<DComplex>*>(ptr) = *static_cast<const Array<DComplex>*>(that);
       break;
     case TpArrayString:
-      static_cast<Array<String>*>(ptr)->resize(static_cast<const Array<String>*>(that)->shape());
-      *static_cast<Array<String>*>(ptr) = *static_cast<const Array<String>*>(that);
+      static_cast<Array<std::string>*>(ptr)->resize(
+          static_cast<const Array<std::string>*>(that)->shape());
+      *static_cast<Array<std::string>*>(ptr) = *static_cast<const Array<std::string>*>(that);
       break;
     default:
       throw(AipsError("RecordRep::copyDataField"));
   }
 }
 
-void* RecordRep::get_pointer(int whichField, DataType type, const String& recordType) const {
+void* RecordRep::get_pointer(int whichField, DataType type, const std::string& recordType) const {
   AlwaysAssert(recordType == "Record", AipsError);
   return get_pointer(whichField, type);
 }
@@ -673,7 +676,7 @@ void RecordRep::merge(const RecordRep& other, RecordInterface::DuplicatesFlag fl
   }
 }
 
-void RecordRep::printDataField(std::ostream& os, DataType type, const String& indent,
+void RecordRep::printDataField(std::ostream& os, DataType type, const std::string& indent,
                                int maxNrValues, const void* ptr) const {
   switch (type) {
     case TpBool:
@@ -707,7 +710,7 @@ void RecordRep::printDataField(std::ostream& os, DataType type, const String& in
       os << "DComplex " << *static_cast<const DComplex*>(ptr);
       break;
     case TpString:
-      os << "String " << '"' << *static_cast<const String*>(ptr) << '"';
+      os << "String " << '"' << *static_cast<const std::string*>(ptr) << '"';
       break;
     case TpArrayBool:
       os << "Bool array with shape " << static_cast<const Array<bool>*>(ptr)->shape();
@@ -870,13 +873,13 @@ void RecordRep::printDataField(std::ostream& os, DataType type, const String& in
       }
       break;
     case TpArrayString:
-      os << "String array with shape " << static_cast<const Array<String>*>(ptr)->shape();
+      os << "String array with shape " << static_cast<const Array<std::string>*>(ptr)->shape();
       if (maxNrValues != 0) {
-        const Array<String>& arr = *static_cast<const Array<String>*>(ptr);
+        const Array<std::string>& arr = *static_cast<const Array<std::string>*>(ptr);
         if (maxNrValues < 0) {
           os << endl << arr;
         } else {
-          Vector<String> vec = arr.reform(IPosition(1, arr.nelements()));
+          Vector<std::string> vec = arr.reform(IPosition(1, arr.nelements()));
           if (static_cast<unsigned int>(maxNrValues + 1) >= vec.nelements()) {
             os << endl << indent << "  " << vec;
           } else {
@@ -890,7 +893,7 @@ void RecordRep::printDataField(std::ostream& os, DataType type, const String& in
   }
 }
 
-void RecordRep::print(std::ostream& os, int maxNrValues, const String& indent) const {
+void RecordRep::print(std::ostream& os, int maxNrValues, const std::string& indent) const {
   for (unsigned int i = 0; i < nused_p; i++) {
     os << indent << desc_p.name(i) << ": ";
     if (desc_p.type(i) == TpRecord) {
@@ -937,7 +940,7 @@ void RecordRep::putDataField(AipsIO& os, DataType type, const void* ptr) const {
       os << *static_cast<const DComplex*>(ptr);
       break;
     case TpString:
-      os << *static_cast<const String*>(ptr);
+      os << *static_cast<const std::string*>(ptr);
       break;
     case TpArrayBool:
       putArray(os, *static_cast<const Array<bool>*>(ptr), "Array<void>");
@@ -970,7 +973,7 @@ void RecordRep::putDataField(AipsIO& os, DataType type, const void* ptr) const {
       putArray(os, *static_cast<const Array<DComplex>*>(ptr), "Array<void>");
       break;
     case TpArrayString:
-      putArray(os, *static_cast<const Array<String>*>(ptr), "Array<String>");
+      putArray(os, *static_cast<const Array<std::string>*>(ptr), "Array<String>");
       break;
     default:
       throw(AipsError("RecordRep::putDataField"));
@@ -1010,7 +1013,7 @@ void RecordRep::getDataField(AipsIO& os, DataType type, void* ptr) {
       os >> *static_cast<DComplex*>(ptr);
       break;
     case TpString:
-      os >> *static_cast<String*>(ptr);
+      os >> *static_cast<std::string*>(ptr);
       break;
     case TpArrayBool:
       os >> *static_cast<Array<bool>*>(ptr);
@@ -1043,7 +1046,7 @@ void RecordRep::getDataField(AipsIO& os, DataType type, void* ptr) {
       os >> *static_cast<Array<DComplex>*>(ptr);
       break;
     case TpArrayString:
-      os >> *static_cast<Array<String>*>(ptr);
+      os >> *static_cast<Array<std::string>*>(ptr);
       break;
     default:
       throw(AipsError("RecordRep::getDataField"));
@@ -1079,7 +1082,7 @@ void RecordRep::getRecord(AipsIO& os, int& recordType) {
   // by Record. The code does not exist anymore, but theoretically such data
   // can exist in a very old table. Therefore it is still supported here.
   unsigned int version;
-  String type = os.getNextType();
+  std::string type = os.getNextType();
   if (type == "ScalarKeywordSet") {
     version = os.getstart("ScalarKeywordSet");
     getKeySet(os, version, 0);
@@ -1139,7 +1142,7 @@ void RecordRep::getKeyDesc(AipsIO& os, RecordDesc& desc) {
   // Start reading the Map of keyword names and attributes.
   os.getstart("Map<String,void>");
   int dt;
-  String name, comment;
+  std::string name, comment;
   // Get #names and the default attribute (datatype + comment).
   unsigned int i, n;
   os >> n;
@@ -1156,16 +1159,16 @@ void RecordRep::getKeyDesc(AipsIO& os, RecordDesc& desc) {
   os.getend();
   // Get the excluded data types and names.
   // Note that exNames was written as a Block<Regex>, but can be
-  // read as a Block<String>. This is a template instantiation less.
+  // read as a Block<std::string>. This is a template instantiation less.
   Block<int> exDtype;
-  Block<String> exNames;
+  Block<std::string> exNames;
   os >> exDtype;
   os >> exNames;
 }
 
 void RecordRep::getScalarKeys(AipsIO& os) {
   unsigned int i, n;
-  String name;
+  std::string name;
   // Read the values per type.
   os >> n;
   for (i = 0; i < n; i++) {
@@ -1211,7 +1214,7 @@ void RecordRep::getScalarKeys(AipsIO& os) {
 
 void RecordRep::getArrayKeys(AipsIO& os) {
   unsigned int i, n;
-  String name;
+  std::string name;
   // Read the values per type.
   os >> n;
   for (i = 0; i < n; i++) {

@@ -28,18 +28,19 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/stdlib.h>
 #include <cstring>  //# for strcpy with gcc-4.3
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-bool EnvironmentVariable::isDefined(const String& name) { return getenv(name.c_str()); }
+bool EnvironmentVariable::isDefined(const std::string& name) { return getenv(name.c_str()); }
 
-String EnvironmentVariable::get(const String& name) {
+std::string EnvironmentVariable::get(const std::string& name) {
   char* env = getenv(name.c_str());
-  if (env) return String(env);
-  return String();
+  if (env) return env;
+  return std::string();
 }
 
-void EnvironmentVariable::set(const String& name, const String& value) {
+void EnvironmentVariable::set(const std::string& name, const std::string& value) {
   AlwaysAssert(setenv(name.c_str(), value.c_str(), 1) == 0, AipsError);
 }
 

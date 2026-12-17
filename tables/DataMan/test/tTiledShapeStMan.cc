@@ -42,6 +42,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for the TiledShapeStMan class.
 // </summary>
@@ -147,7 +149,7 @@ void writeFixed(const TSMOption& tsmOpt) {
 }
 
 void testCacheSizing() {
-  String result = "passed";
+  std::string result = "passed";
   cout << "Testing cache sizing via accessor " << endl;
 
   // Open the temporary table and establish a storage manager accessor.

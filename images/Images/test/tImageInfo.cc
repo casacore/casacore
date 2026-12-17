@@ -38,6 +38,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 void equal(const ImageInfo& ii1, const ImageInfo& ii2) {
   const GaussianBeam& b1 = ii1.restoringBeam();
   const GaussianBeam& b2 = ii2.restoringBeam();
@@ -81,7 +83,7 @@ int main() {
         AlwaysAssertExit(type == mii.imageType());
       }
       {
-        String typeS = ImageInfo::imageType(type);
+        std::string typeS = ImageInfo::imageType(type);
         ImageInfo::ImageTypes type2 = ImageInfo::imageType(typeS);
         AlwaysAssertExit(type == type2);
       }
@@ -90,7 +92,7 @@ int main() {
     // ObjectName
     //
     {
-      String objectName("PKS133-33");
+      std::string objectName("PKS133-33");
       mii.setObjectName(objectName);
       AlwaysAssertExit(objectName == mii.objectName());
     }
@@ -99,7 +101,7 @@ int main() {
     //
     mii.setRestoringBeam(beam);
     mii.setImageType(ImageInfo::SpectralIndex);
-    mii.setObjectName(String("IC4296"));
+    mii.setObjectName(std::string("IC4296"));
     ImageInfo mii2(mii);
     equal(mii2, mii);
     //
@@ -107,14 +109,14 @@ int main() {
                        Quantum<double>(-90.0, "deg"));
     mii2.setRestoringBeam(beam2);
     mii2.setImageType(ImageInfo::Intensity);
-    mii.setObjectName(String("NGC1399"));
+    mii.setObjectName(std::string("NGC1399"));
     mii = mii2;
     equal(mii2, mii);
     //
     // Record conversion
     //
     Record rec;
-    String error;
+    std::string error;
     AlwaysAssertExit(mii.toRecord(error, rec));
     ImageInfo mii3;
     bool ok = mii3.fromRecord(error, rec);
@@ -141,7 +143,7 @@ int main() {
     RecordFieldPtr<double> bmajval(rbmaj, 0);
     RecordFieldPtr<double> bminval(rbmin, 0);
     RecordFieldPtr<double> bpaval(rbpa, 0);
-    RecordFieldPtr<String> objectval(robject, 0);
+    RecordFieldPtr<std::string> objectval(robject, 0);
     bmajval.define(0.002);
     bminval.define(0.001);
     bpaval.define(-90.);
@@ -152,7 +154,7 @@ int main() {
     headerb.defineRecord("object", robject);
     // now try to import it
     ImageInfo mii4;
-    Vector<String> error2;
+    Vector<std::string> error2;
     AlwaysAssertExit(mii4.fromFITS(error2, headerb));
     equal(mii4, mii3);
     // output stream
@@ -202,7 +204,7 @@ int main() {
       AlwaysAssert(beam.getMinor() == minAx, AipsError);
       AlwaysAssert(beam.getPA() == pa, AipsError);
       Record rec;
-      String err;
+      std::string err;
       // not all beams have been set
       AlwaysAssert(!myinfo.toRecord(error, rec), AipsError);
       myinfo.setBeam(1, 0, majAx, minAx, pa);
@@ -237,7 +239,7 @@ int main() {
                    GaussianBeam(Quantity(5, "arcsec"), Quantity(3, "arcsec"), Quantity(30, "deg")));
       myinfo.setBeams(bset);
       DirectionCoordinate dc;
-      dc.setWorldAxisUnits(Vector<String>(2, "arcsec"));
+      dc.setWorldAxisUnits(Vector<std::string>(2, "arcsec"));
       dc.setIncrement(Vector<double>(2, 0.7));
       for (unsigned int i = 0; i < 10; i++) {
         for (unsigned int j = 0; j < 4; j++) {

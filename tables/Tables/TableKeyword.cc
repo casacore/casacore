@@ -32,12 +32,14 @@
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/OS/Path.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TableKeyword::TableKeyword(const String& tableDescName)
+TableKeyword::TableKeyword(const std::string& tableDescName)
     : table_p(new Table), tableDescName_p(tableDescName) {}
 
-TableKeyword::TableKeyword(const Table& table, const String& tableDescName)
+TableKeyword::TableKeyword(const Table& table, const std::string& tableDescName)
     : table_p(new Table), attr_p(table), tableDescName_p(tableDescName) {
   // Only keep the Table object if not persistent.
   if (table.isMarkedForDelete()) {
@@ -77,7 +79,7 @@ TableKeyword& TableKeyword::operator=(const Table& table) {
 
 TableKeyword::~TableKeyword() { delete table_p; }
 
-void TableKeyword::set(const String& name, const TableAttr& parentAttr) {
+void TableKeyword::set(const std::string& name, const TableAttr& parentAttr) {
   attr_p = parentAttr;
   // If a directory was stripped off, add the directory of the parent.
   // Otherwise use the name as such.
@@ -102,9 +104,9 @@ bool TableKeyword::isMultiUsed(bool checkSubTables) const {
   return tab.isMultiUsed(checkSubTables);
 }
 
-void TableKeyword::renameTable(const String& newParentName, const String& oldParentName) {
+void TableKeyword::renameTable(const std::string& newParentName, const std::string& oldParentName) {
   // Remove common part of old name from subtable name.
-  String old = tableName(oldParentName);
+  std::string old = tableName(oldParentName);
   if (old != attr_p.name()) {
     attr_p.setName(Path::addDirectory(old, newParentName));
   }
@@ -113,7 +115,7 @@ void TableKeyword::renameTable(const String& newParentName, const String& oldPar
   // is not really renamed).
 }
 
-String TableKeyword::tableName(const String& parentName) const {
+std::string TableKeyword::tableName(const std::string& parentName) const {
   // Get the directory of the parent (with the trailing /).
   // If it is contained in this name, return name without it.
   return Path::stripDirectory(attr_p.name(), parentName);

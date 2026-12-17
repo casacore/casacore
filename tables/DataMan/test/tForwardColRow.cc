@@ -46,6 +46,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary> Test program for class ForwardColumnIndexedRow </summary>
 
 // This program tests the virtual column engine ForwardColumnIndexedRowEngine.
@@ -55,7 +57,7 @@
 TableDesc makeDesc();
 void a(const TableDesc&);
 void c(const TableDesc&);
-void check(const String& tableName, int abOffset, int acOffset);
+void check(const std::string& tableName, int abOffset, int acOffset);
 
 int main() {
   try {
@@ -89,7 +91,7 @@ TableDesc makeDesc() {
   td.addColumn(ScalarColumnDesc<int>("ac"));
   td.addColumn(ScalarColumnDesc<unsigned int>("ad", "comment for ad"));
   td.addColumn(ScalarColumnDesc<float>("ae"));
-  td.addColumn(ScalarColumnDesc<String>("af"));
+  td.addColumn(ScalarColumnDesc<std::string>("af"));
   td.addColumn(ScalarColumnDesc<DComplex>("ag"));
   td.addColumn(ArrayColumnDesc<float>("arr1", 3, ColumnDesc::Direct));
   td.addColumn(ArrayColumnDesc<float>("arr2", 0));
@@ -109,7 +111,7 @@ void a(const TableDesc& td) {
   ScalarColumn<int> ac(tab, "ac");
   ScalarColumn<unsigned int> ad(tab, "ad");
   ScalarColumn<float> ae(tab, "ae");
-  ScalarColumn<String> af(tab, "af");
+  ScalarColumn<std::string> af(tab, "af");
   TableColumn ag1(tab, "ag");
   ScalarColumn<DComplex> ag(tab, "ag");
   ArrayColumn<float> arr1(tab, "arr1");
@@ -184,7 +186,7 @@ void c(const TableDesc& tdin) {
   }
 }
 
-void check(const String& tableName, int abOffset, int acOffset) {
+void check(const std::string& tableName, int abOffset, int acOffset) {
   cout << "Checking table " << tableName << endl;
   // Read back the table and check the data.
   Table tab(tableName);
@@ -193,7 +195,7 @@ void check(const String& tableName, int abOffset, int acOffset) {
   ScalarColumn<int> ac(tab, "ac");
   ScalarColumn<unsigned int> ad(tab, "ad");
   ScalarColumn<float> ae(tab, "ae");
-  ScalarColumn<String> af(tab, "af");
+  ScalarColumn<std::string> af(tab, "af");
   ScalarColumn<DComplex> ag(tab, "ag");
   ArrayColumn<float> arr1(tab, "arr1");
   ArrayColumn<float> arr2(tab, "arr2");
@@ -202,7 +204,7 @@ void check(const String& tableName, int abOffset, int acOffset) {
   int abval, acval;
   unsigned int adval;
   float aeval;
-  String afval;
+  std::string afval;
   DComplex agval;
   char str[8];
   Cube<float> arrf(IPosition(3, 2, 3, 4));

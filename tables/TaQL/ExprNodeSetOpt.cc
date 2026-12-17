@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicSL/STLIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprNodeSetOptBase::TableExprNodeSetOptBase(const TableExprNodeRep& orig)
@@ -41,7 +43,7 @@ bool TableExprNodeSetOptBase::contains(const TableExprId&, int64_t value) {
 bool TableExprNodeSetOptBase::contains(const TableExprId&, double value) {
   return (find(value) >= 0);
 }
-bool TableExprNodeSetOptBase::contains(const TableExprId&, String value) {
+bool TableExprNodeSetOptBase::contains(const TableExprId&, std::string value) {
   return (find(value) >= 0);
 }
 MArray<bool> TableExprNodeSetOptBase::contains(const TableExprId&, const MArray<int64_t>& value) {
@@ -68,10 +70,11 @@ MArray<bool> TableExprNodeSetOptBase::contains(const TableExprId&, const MArray<
   result.putStorage(out, deleteOut);
   return MArray<bool>(result, value.mask());
 }
-MArray<bool> TableExprNodeSetOptBase::contains(const TableExprId&, const MArray<String>& value) {
+MArray<bool> TableExprNodeSetOptBase::contains(const TableExprId&,
+                                               const MArray<std::string>& value) {
   Array<bool> result(value.shape());
   bool deleteIn, deleteOut;
-  const String* in = value.array().getStorage(deleteIn);
+  const std::string* in = value.array().getStorage(deleteIn);
   bool* out = result.getStorage(deleteOut);
   for (size_t i = 0; i < value.size(); ++i) {
     out[i] = (find(in[i]) >= 0);
@@ -82,7 +85,7 @@ MArray<bool> TableExprNodeSetOptBase::contains(const TableExprId&, const MArray<
 }
 int64_t TableExprNodeSetOptBase::find(int64_t) const { return -1; }
 int64_t TableExprNodeSetOptBase::find(double) const { return -1; }
-int64_t TableExprNodeSetOptBase::find(String) const { return -1; }
+int64_t TableExprNodeSetOptBase::find(std::string) const { return -1; }
 
 template <typename T>
 TableExprNodeSetOptUSet<T>::TableExprNodeSetOptUSet(const TableExprNodeRep& orig,
@@ -283,7 +286,7 @@ int64_t TableExprNodeSetOptContSetMixOC<T>::find(T value) const {
 template <typename T, typename LeftComp, typename RightComp>
 TableExprNodeSetOptContSet<T, LeftComp, RightComp>::TableExprNodeSetOptContSet(
     const TableExprNodeSet& orig, const std::vector<T>& starts, const std::vector<T>& ends,
-    LeftComp leftCmp, RightComp rightCmp, const String& cmpType)
+    LeftComp leftCmp, RightComp rightCmp, const std::string& cmpType)
     : TableExprNodeSetOptContSetBase<T>(orig, starts, ends),
       itsLeftCmp(leftCmp),
       itsRightCmp(rightCmp),
@@ -314,18 +317,22 @@ int64_t TableExprNodeSetOptContSet<T, LeftComp, RightComp>::find(T value) const 
 // Bool, DComplex and Regex are not used in these operators.
 // std::less is for an open interval side, std::less_equal for a closed side.
 template class TableExprNodeSetOptUSet<int64_t>;
-template class TableExprNodeSetOptUSet<String>;
+template class TableExprNodeSetOptUSet<std::string>;
 template class TableExprNodeSetOptContSetBase<double>;
-template class TableExprNodeSetOptContSetBase<String>;
+template class TableExprNodeSetOptContSetBase<std::string>;
 template class TableExprNodeSetOptContSetMixOC<double>;
-template class TableExprNodeSetOptContSetMixOC<String>;
+template class TableExprNodeSetOptContSetMixOC<std::string>;
 template class TableExprNodeSetOptContSet<double, std::less_equal<double>, std::less_equal<double>>;
 template class TableExprNodeSetOptContSet<double, std::less_equal<double>, std::less<double>>;
 template class TableExprNodeSetOptContSet<double, std::less<double>, std::less_equal<double>>;
 template class TableExprNodeSetOptContSet<double, std::less<double>, std::less<double>>;
-template class TableExprNodeSetOptContSet<String, std::less_equal<String>, std::less_equal<String>>;
-template class TableExprNodeSetOptContSet<String, std::less_equal<String>, std::less<String>>;
-template class TableExprNodeSetOptContSet<String, std::less<String>, std::less_equal<String>>;
-template class TableExprNodeSetOptContSet<String, std::less<String>, std::less<String>>;
+template class TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>,
+                                          std::less_equal<std::string>>;
+template class TableExprNodeSetOptContSet<std::string, std::less_equal<std::string>,
+                                          std::less<std::string>>;
+template class TableExprNodeSetOptContSet<std::string, std::less<std::string>,
+                                          std::less_equal<std::string>>;
+template class TableExprNodeSetOptContSet<std::string, std::less<std::string>,
+                                          std::less<std::string>>;
 
 }  // namespace casacore

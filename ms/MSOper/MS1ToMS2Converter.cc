@@ -50,13 +50,15 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Arrays/ArrayLogical.h>
 #include <casacore/casa/Arrays/Slice.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/iostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-MS1ToMS2Converter::MS1ToMS2Converter(const String& ms2, const String& ms1, bool inPlace)
+MS1ToMS2Converter::MS1ToMS2Converter(const std::string& ms2, const std::string& ms1, bool inPlace)
     : ms1_p(ms1), ms2_p(ms2), inPlace_p(inPlace) {
   LogOrigin OR("MS1ToMS2Converter", "MS1ToMS2Converter()", WHERE);
   os_p = LogIO(OR);
@@ -67,7 +69,7 @@ MS1ToMS2Converter::MS1ToMS2Converter(const String& ms2, const String& ms1, bool 
 
 MS1ToMS2Converter::~MS1ToMS2Converter() {}
 
-void MS1ToMS2Converter::removeColumn(Table& t, const String& col) {
+void MS1ToMS2Converter::removeColumn(Table& t, const std::string& col) {
   if (t.canRemoveColumn(col)) {
     //    t.removeColumn(col);
     t.renameColumn("_OBSOLETE_" + col, col);
@@ -103,7 +105,7 @@ bool MS1ToMS2Converter::convert() {
     t.renameColumn("FLAG_CATEGORY", "FLAG_HISTORY");
     TableColumn flagc(t, "FLAG_CATEGORY");
     if (!flagc.keywordSet().isDefined("CATEGORY"))
-      flagc.rwKeywordSet().define("CATEGORY", Vector<String>());
+      flagc.rwKeywordSet().define("CATEGORY", Vector<std::string>());
   }
 
   removeColumn(t, "PULSAR_ID");
@@ -125,7 +127,7 @@ bool MS1ToMS2Converter::convert() {
 
   TableColumn flagc(t, "FLAG_CATEGORY");
   if (!flagc.keywordSet().isDefined("CATEGORY")) {
-    flagc.rwKeywordSet().define("CATEGORY", Vector<String>());
+    flagc.rwKeywordSet().define("CATEGORY", Vector<std::string>());
   }
 
   ScalarColumn<int> stateId(t, MS::columnName(MS::STATE_ID));
@@ -223,7 +225,7 @@ bool MS1ToMS2Converter::convert() {
     MSAntenna::addColumnToDesc(td, MSAntenna::FLAG_ROW);
     anTab.addColumn(td[0]);
     anTab.addColumn(td[1]);
-    ScalarColumn<String> type(anTab, "TYPE");
+    ScalarColumn<std::string> type(anTab, "TYPE");
     type.fillColumn("GROUND-BASED");
     ScalarColumn<bool> flagRow(anTab, "FLAG_ROW");
     flagRow.fillColumn(false);
@@ -481,8 +483,8 @@ bool MS1ToMS2Converter::convert() {
     obsTab.addColumn(td[6]);
 
     Table arrTab(ms2_p + "/ARRAY", Table::Old);
-    ScalarColumn<String> arrName(arrTab, "NAME");
-    ScalarColumn<String> telName(obsTab, "TELESCOPE_NAME");
+    ScalarColumn<std::string> arrName(arrTab, "NAME");
+    ScalarColumn<std::string> telName(obsTab, "TELESCOPE_NAME");
     ArrayColumn<double> timeRange(obsTab, "TIME_RANGE");
     ScalarColumn<bool> flagRow(obsTab, "FLAG_ROW");
     flagRow.fillColumn(false);
@@ -495,7 +497,7 @@ bool MS1ToMS2Converter::convert() {
     Vector<double> inter = interval.getColumn();
     Vector<int> obsid = observationid.getColumn();
     Vector<int> arrid = arrayid.getColumn();
-    Vector<String> arrnm = arrName.getColumn();
+    Vector<std::string> arrnm = arrName.getColumn();
 
     int nObs = obsTab.nrow();
     int startInd;

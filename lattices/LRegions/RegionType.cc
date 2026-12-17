@@ -24,13 +24,16 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/lattices/LRegions/RegionType.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {
 
-RegionType::AbsRelType RegionType::absRelTypeFromString(const String& absrel) {
-  String str(absrel);
+RegionType::AbsRelType RegionType::absRelTypeFromString(const std::string& absrel) {
+  std::string str(absrel);
   ToUpperCaseInPlace(str);
   if (StringContains(str, "ABS"))
     return RegionType::Abs;
@@ -39,7 +42,7 @@ RegionType::AbsRelType RegionType::absRelTypeFromString(const String& absrel) {
   else if (StringContains(str, "RELCEN"))
     return RegionType::RelCen;
   else
-    throw(AipsError(String("Undefined region type") + absrel));
+    throw(AipsError("Undefined region type" + absrel));
 }
 
 }  // namespace casacore

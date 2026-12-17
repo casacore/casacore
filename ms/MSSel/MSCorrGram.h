@@ -28,7 +28,8 @@
 
 // # Includes
 #include <casacore/casa/aips.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -67,7 +68,7 @@ class TableExprNode;
 // <group name=MSCorrGramFunctions>
 
 // Declare the bison parser (is implemented by bison command).
-int msCorrGramParseCommand(const MeasurementSet* ms, const String& command);
+int msCorrGramParseCommand(const MeasurementSet* ms, const std::string& command);
 
 // The yyerror function for the parser.
 // It throws an exception with the current token.
@@ -85,10 +86,10 @@ int& msCorrGramPosition();
 int msCorrGramInput(char* buf, int max_size);
 
 // A function to remove escaped characters.
-String msCorrGramRemoveEscapes(const String& in);
+std::string msCorrGramRemoveEscapes(const std::string& in);
 
 // A function to remove quotes from a quoted string.
-String msCorrGramRemoveQuotes(const String& in);
+std::string msCorrGramRemoveQuotes(const std::string& in);
 
 // </group>
 

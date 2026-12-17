@@ -28,6 +28,8 @@
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/iomanip.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -133,8 +135,8 @@ FuncExprData::FuncExprData() : una2_p(), una1_p(), bin2_p(), bin1_p(), spop_p(),
 // # Operators
 
 // # Member functions
-void FuncExprData::print(ostream &os, const map<String, FuncExprData::ExprOperator> &m) const {
-  for (map<String, FuncExprData::ExprOperator>::const_iterator pos = m.begin(); pos != m.end();
+void FuncExprData::print(ostream &os, const map<std::string, FuncExprData::ExprOperator> &m) const {
+  for (map<std::string, FuncExprData::ExprOperator>::const_iterator pos = m.begin(); pos != m.end();
        pos++)
     print(os, pos->second);
 }

@@ -32,6 +32,8 @@
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -90,7 +92,7 @@ class QualityCoordinate : public Coordinate {
   virtual Coordinate::Type type() const;
 
   // Always returns the String "Quality".
-  virtual String showType() const;
+  virtual std::string showType() const;
 
   // Always returns 1.
   // <group>
@@ -145,7 +147,7 @@ class QualityCoordinate : public Coordinate {
 
   // Report the value of the requested attribute.
   // <group>
-  virtual Vector<String> worldAxisNames() const;
+  virtual Vector<std::string> worldAxisNames() const;
   virtual Vector<double> referencePixel() const;
   virtual Matrix<double> linearTransform() const;
   virtual Vector<double> increment() const;
@@ -155,7 +157,7 @@ class QualityCoordinate : public Coordinate {
   // Set the value of the requested attribute.  For the QualityCoordinate,
   // these have no effect (always return true) except for setWorldAxisNames.
   // <group>
-  virtual bool setWorldAxisNames(const Vector<String> &names);
+  virtual bool setWorldAxisNames(const Vector<std::string> &names);
   virtual bool setReferencePixel(const Vector<double> &refPix);
   virtual bool setLinearTransform(const Matrix<double> &xform);
   virtual bool setIncrement(const Vector<double> &inc);
@@ -165,8 +167,8 @@ class QualityCoordinate : public Coordinate {
   // The set function has no effect as the units must be empty for a QualityCoordinate
   // Always returns true
   // <group>
-  virtual bool setWorldAxisUnits(const Vector<String> &units);
-  virtual Vector<String> worldAxisUnits() const;
+  virtual bool setWorldAxisUnits(const Vector<std::string> &units);
+  virtual Vector<std::string> worldAxisUnits() const;
   // </group>
 
   // Set the world min and max ranges, for use in function <src>toMix</src>,
@@ -193,9 +195,10 @@ class QualityCoordinate : public Coordinate {
   // <linkto class=Quality>Quality</linkto>.
   //
   // Thus, all other arguments to do with formatting and precision are ignored.
-  virtual String format(String &units, Coordinate::formatType format, double worldValue,
-                        unsigned int worldAxis, bool isAbsolute = true, bool showAsAbsolute = true,
-                        int precision = -1, bool usePrecForMixed = false) const;
+  virtual std::string format(std::string &units, Coordinate::formatType format, double worldValue,
+                             unsigned int worldAxis, bool isAbsolute = true,
+                             bool showAsAbsolute = true, int precision = -1,
+                             bool usePrecForMixed = false) const;
 
   // Comparison function. Any private Double data members are compared
   // with the specified fractional tolerance.  Don't compare on the specified
@@ -209,12 +212,12 @@ class QualityCoordinate : public Coordinate {
 
   // Save the QualityCoordinate into the supplied record using the supplied field name.
   // The field must not exist, otherwise <src>false</src> is returned.
-  virtual bool save(RecordInterface &container, const String &fieldName) const;
+  virtual bool save(RecordInterface &container, const std::string &fieldName) const;
 
   // Recover the QualityCoordinate from a record.
   // A null pointer means that the restoration did not succeed - probably
   // because fieldName doesn't exist or doesn't contain a CoordinateSystem.
-  static QualityCoordinate *restore(const RecordInterface &container, const String &fieldName);
+  static QualityCoordinate *restore(const RecordInterface &container, const std::string &fieldName);
 
   // Make a copy of the QualityCoordinate using new. The caller is responsible for calling
   // delete.
@@ -232,8 +235,8 @@ class QualityCoordinate : public Coordinate {
 
   // Keep these for subimaging purposes.
   double crval_p, crpix_p, matrix_p, cdelt_p;
-  String name_p;
-  String unit_p;
+  std::string name_p;
+  std::string unit_p;
   int nValues_p;
 
   // Undefined and inaccessible

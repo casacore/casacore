@@ -133,7 +133,7 @@ namespace casacore {  // #Begin casa namespace
 // Because arithmetic and logical functions are split out, it is possible
 // to create an Array<T> (and hence Vector<T> etc) for any type T that has
 // a default constructor, assignment operator, and copy constructor. In
-// particular, Array<String> works.
+// particular, Array<std::string> works.
 //
 // If compiled with the preprocessor symbol AIPS_DEBUG symbol, array
 // consistency ("invariants") will be checked in most member

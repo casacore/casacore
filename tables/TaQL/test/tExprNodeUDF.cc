@@ -36,12 +36,14 @@
 #include <casacore/tables/TaQL/ExprNodeUtil.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 using namespace casacore;
 
 class TestUDF : public UDFBase {
  public:
   TestUDF() {}
-  static UDFBase* makeObject(const String&) { return new TestUDF(); }
+  static UDFBase* makeObject(const std::string&) { return new TestUDF(); }
   virtual void setup(const Table&, const TaQLStyle&) {
     AlwaysAssert(operands().size() == 1, AipsError);
     AlwaysAssert(operands()[0]->dataType() == TableExprNodeRep::NTInt, AipsError);
@@ -55,7 +57,7 @@ class TestUDF : public UDFBase {
 class TestUDFAggr : public UDFBase {
  public:
   TestUDFAggr() {}
-  static UDFBase* makeObject(const String&) { return new TestUDFAggr(); }
+  static UDFBase* makeObject(const std::string&) { return new TestUDFAggr(); }
   virtual void setup(const Table&, const TaQLStyle&) {
     AlwaysAssert(operands().size() == 1, AipsError);
     AlwaysAssert(operands()[0]->dataType() == TableExprNodeRep::NTInt, AipsError);

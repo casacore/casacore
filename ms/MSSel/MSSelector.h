@@ -35,6 +35,8 @@
 #include <casacore/ms/MSOper/MSDerivedValues.h>
 #include <casacore/ms/MSSel/MSSelectionKeywords.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -73,7 +75,7 @@ class MSIter;
 // MSSelector msSelector(myMS);
 // // select data desc Id 1
 // msSelector.initSelection(1);
-// Vector<String> items(3);
+// Vector<std::string> items(3);
 // // fill in some fields
 // items(0)="field_id";
 // items(1)="time";
@@ -87,7 +89,7 @@ class MSIter;
 // Int nchan=10, start=3, width=1, incr=2;
 // msSelector.selectChannel(nchan,start,width,incr)
 // // get out some data
-// Vector<String> dataItems(3);
+// Vector<std::string> dataItems(3);
 // dataItems(0)="data";
 // dataItems(1)="antenna1";
 // dataItems(2)="antenna2";
@@ -159,7 +161,7 @@ class MSSelector {
   // This selection/conversion assumes that parallactic angle rotation
   // is taken care of elsewhere (i.e., results may only be correct for
   // CORRECTED_DATA and MODEL_DATA conversions, not for the observed DATA)
-  bool selectPolarization(const Vector<String>& wantedPol);
+  bool selectPolarization(const Vector<std::string>& wantedPol);
 
   // Select the MS based on the selections present in the input record.
   // The format of this record is the same as that returned by range.
@@ -168,7 +170,7 @@ class MSSelector {
   bool select(const Record& items, bool oneBased = false);
 
   // Select the MS based on the TaQL selection string
-  bool select(const String& msSelect);
+  bool select(const std::string& msSelect);
 
   // Return the data for the items requested, all returned values
   // will be arrays, the last dimension of these is the table row number.
@@ -186,7 +188,7 @@ class MSSelector {
   // channels together as well). Note that different interferometers will be
   // averaged together if ifrAxis is false.
   // Correct for one-based indexing if oneBased is true.
-  Record getData(const Vector<String>& items, bool ifrAxis, int ifrAxisGap = 0, int inc = 1,
+  Record getData(const Vector<std::string>& items, bool ifrAxis, int ifrAxisGap = 0, int inc = 1,
                  bool average = false, bool oneBased = false);
 
   // Put the data for the items provided. Note that only fields corresponding
@@ -201,7 +203,7 @@ class MSSelector {
   // optional time interval and maximum number of rows to return at once
   // (the default of zero returns all rows). To keep MSIter from adding
   // the default sort columns, specify addDefaultSortColumns=False
-  bool iterInit(const Vector<String>& columns, double interval, rownr_t maxRows = 0,
+  bool iterInit(const Vector<std::string>& columns, double interval, rownr_t maxRows = 0,
                 bool addDefaultSortColumns = true);
 
   // Step the iterator, sets the selection to the current table iteration.
@@ -298,7 +300,7 @@ class MSSelector {
   int wantedOne_p;
   bool convert_p, subSet_p;
   StokesConverter stokesConverter_p;
-  Vector<String> polSelection_p;
+  Vector<std::string> polSelection_p;
   Vector<int> ifrSelection_p, ifrAxis_p;
   Matrix<double> chanFreq_p, bandwidth_p;
   MSDerivedValues msd_p;

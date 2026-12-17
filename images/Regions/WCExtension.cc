@@ -33,6 +33,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 WCExtension::WCExtension(const ImageRegion& region, const WCBox& extendBox)
@@ -198,18 +200,18 @@ LCRegion* WCExtension::doToLCRegion(const CoordinateSystem& cSys, const IPositio
   return regptr;
 }
 
-String WCExtension::className() { return "WCExtension"; }
+std::string WCExtension::className() { return "WCExtension"; }
 
-String WCExtension::type() const { return className(); }
+std::string WCExtension::type() const { return className(); }
 
-TableRecord WCExtension::toRecord(const String& tableName) const {
+TableRecord WCExtension::toRecord(const std::string& tableName) const {
   TableRecord rec;
   defineRecordFields(rec, className());
   rec.defineRecord("regions", makeRecord(tableName));
   return rec;
 }
 
-WCExtension* WCExtension::fromRecord(const TableRecord& rec, const String& tableName) {
+WCExtension* WCExtension::fromRecord(const TableRecord& rec, const std::string& tableName) {
   Block<const WCRegion*> regions;
   unmakeRecord(regions, rec.asRecord("regions"), tableName);
   return new WCExtension(true, regions);

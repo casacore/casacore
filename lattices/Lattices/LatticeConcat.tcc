@@ -39,6 +39,8 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -219,7 +221,7 @@ unsigned int LatticeConcat<T>::latticeDim() const {
 // Public virtual functions
 
 template <class T>
-String LatticeConcat<T>::name(bool) const {
+std::string LatticeConcat<T>::name(bool) const {
   return "Concatenation :";
 }
 

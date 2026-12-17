@@ -26,6 +26,8 @@
 // # Includes
 #include <casacore/tables/Tables/ArrayColumn.h>
 
+#include <string>
+
 // # Instantiate extern templates for often used types.
 namespace casacore {
 template class ArrayColumn<bool>;
@@ -39,5 +41,5 @@ template class ArrayColumn<float>;
 template class ArrayColumn<double>;
 template class ArrayColumn<Complex>;
 template class ArrayColumn<DComplex>;
-template class ArrayColumn<String>;
+template class ArrayColumn<std::string>;
 }  // namespace casacore

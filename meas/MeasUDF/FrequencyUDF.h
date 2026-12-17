@@ -36,6 +36,8 @@
 #include <casacore/meas/MeasUDF/PositionEngine.h>
 #include <casacore/tables/TaQL/UDFBase.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -96,9 +98,9 @@ class FrequencyUDF : public UDFBase {
   explicit FrequencyUDF(FuncType);
 
   // Function to create an object.
-  static UDFBase* makeFREQ(const String&);
-  static UDFBase* makeREST(const String&);
-  static UDFBase* makeSHIFT(const String&);
+  static UDFBase* makeFREQ(const std::string&);
+  static UDFBase* makeREST(const std::string&);
+  static UDFBase* makeSHIFT(const std::string&);
 
   // Setup the object.
   virtual void setup(const Table&, const TaQLStyle&);

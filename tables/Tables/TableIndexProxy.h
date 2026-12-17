@@ -31,6 +31,8 @@
 #include <casacore/tables/Tables/ColumnsIndex.h>
 #include <casacore/tables/Tables/ColumnsIndexArray.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -65,7 +67,7 @@ class TableProxy;
 class TableIndexProxy {
  public:
   // Construct for the given columns in the table.
-  TableIndexProxy(const TableProxy& table, const Vector<String>& columnNames, bool noSort);
+  TableIndexProxy(const TableProxy& table, const Vector<std::string>& columnNames, bool noSort);
 
   // Copy constructor.
   TableIndexProxy(const TableIndexProxy&);
@@ -79,12 +81,12 @@ class TableIndexProxy {
   bool isUnique() const;
 
   // Return the names of the columns forming the index.
-  Vector<String> columnNames() const;
+  Vector<std::string> columnNames() const;
 
   // Something has changed in the table, so the index has to be recreated.
   // An empty vector means that all columns have changed, otherwise
   // only the given columns.
-  void setChanged(const Vector<String>& columnNames);
+  void setChanged(const Vector<std::string>& columnNames);
 
   // Find the row number matching the key. All keys have to be unique,
   // otherwise an exception is thrown.

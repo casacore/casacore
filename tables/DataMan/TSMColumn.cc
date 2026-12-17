@@ -30,9 +30,11 @@
 #include <casacore/tables/DataMan/TSMIdColumn.h>
 #include <casacore/casa/Utilities/ValType.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-TSMColumn::TSMColumn(TiledStMan* stman, int dataType, const String& columnName)
+TSMColumn::TSMColumn(TiledStMan* stman, int dataType, const std::string& columnName)
     : StManColumnBase(dataType),
       stmanPtr_p(stman),
       dtype_p(dataType),

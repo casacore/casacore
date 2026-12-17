@@ -43,6 +43,7 @@
 #include <istream>
 #include <fstream>
 #include <cassert>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -90,7 +91,7 @@ AipsIO &operator>>(AipsIO &ios, Array<T> &a) {
   // On 20-Nov-2000 use of the home-brew rtti was removed.
   // It meant that a name 'Array<int>' is now replaced by 'Array'.
   // In order to recognize those old names, we must do something special.
-  String type = ios.getNextType();
+  std::string type = ios.getNextType();
   int version;
   if (type.length() > 6 && type.starts_with("Array<")) {
     version = ios.getstart(type);
@@ -151,14 +152,14 @@ Vector<T> makeVector(const Block<T> &block) {
   return Vector<T>(block.begin(), block.end());
 }
 
-inline Vector<String> stringToVector(const String &string, char delim) {
+inline Vector<std::string> stringToVector(const std::string &string, char delim) {
   Vector<std::string> vec = strToVector(string, delim);
-  return Vector<String>(vec.begin(), vec.end());
+  return Vector<std::string>(vec.begin(), vec.end());
 }
 
-inline Vector<String> stringToVector(const String &string, const std::regex &delim) {
+inline Vector<std::string> stringToVector(const std::string &string, const std::regex &delim) {
   Vector<std::string> vec = strToVector(string, delim);
-  return Vector<String>(vec.begin(), vec.end());
+  return Vector<std::string>(vec.begin(), vec.end());
 }
 
 }  // namespace casacore

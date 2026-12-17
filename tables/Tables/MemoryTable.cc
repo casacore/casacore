@@ -31,8 +31,10 @@
 #include <casacore/tables/DataMan/MemoryStMan.h>
 #include <casacore/tables/Tables/TableError.h>
 #include <casacore/casa/Containers/Record.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/OS/HostInfo.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -109,20 +111,20 @@ unsigned int MemoryTable::getModifyCounter() const { return 0; }
 
 bool MemoryTable::isWritable() const { return true; }
 
-void MemoryTable::copy(const String& newName, int tableOption) const {
+void MemoryTable::copy(const std::string& newName, int tableOption) const {
   Record dmInfo = colSetPtr_p->dataManagerInfo();
   deepCopy(newName, dmInfo, StorageOption(), tableOption, true, Table::AipsrcEndian, false);
 }
 
-void MemoryTable::deepCopy(const String& newName, const Record& dataManagerInfo,
+void MemoryTable::deepCopy(const std::string& newName, const Record& dataManagerInfo,
                            const StorageOption& stopt, int tableOption, bool, int endianFormat,
                            bool noRows) const {
   trueDeepCopy(newName, dataManagerInfo, stopt, tableOption, endianFormat, noRows);
 }
 
-void MemoryTable::rename(const String& newName, int) {
+void MemoryTable::rename(const std::string& newName, int) {
   // # Rename the names of the subtables in the keywords.
-  String oldName = name_p;
+  std::string oldName = name_p;
   renameSubTables(newName, oldName);
   name_p = newName;
 }
@@ -142,7 +144,7 @@ void MemoryTable::flushTableInfo() {}
 BaseColumn* MemoryTable::getColumn(unsigned int columnIndex) const {
   return colSetPtr_p->getColumn(columnIndex);
 }
-BaseColumn* MemoryTable::getColumn(const String& columnName) const {
+BaseColumn* MemoryTable::getColumn(const std::string& columnName) const {
   return colSetPtr_p->getColumn(columnName);
 }
 
@@ -175,8 +177,8 @@ void MemoryTable::addColumn(const ColumnDesc& columnDesc, bool) {
   cold.dataManagerGroup() = "MSMTAB";
   colSetPtr_p->addColumn(cold, false, TSMOption(TSMOption::Cache, 0, 0), tab);
 }
-void MemoryTable::addColumn(const ColumnDesc& columnDesc, const String& dataManager, bool byName,
-                            bool) {
+void MemoryTable::addColumn(const ColumnDesc& columnDesc, const std::string& dataManager,
+                            bool byName, bool) {
   Table tab(this);
   if (byName) {
     colSetPtr_p->addColumn(columnDesc, dataManager, byName, false,
@@ -208,23 +210,23 @@ void MemoryTable::addColumn(const TableDesc& tableDesc, const DataManager& dataM
   }
 }
 
-bool MemoryTable::canRemoveColumn(const Vector<String>&) const { return true; }
+bool MemoryTable::canRemoveColumn(const Vector<std::string>&) const { return true; }
 
-void MemoryTable::removeColumn(const Vector<String>& columnNames) {
+void MemoryTable::removeColumn(const Vector<std::string>& columnNames) {
   colSetPtr_p->removeColumn(columnNames);
 }
 
-bool MemoryTable::canRenameColumn(const String&) const { return true; }
+bool MemoryTable::canRenameColumn(const std::string&) const { return true; }
 
-void MemoryTable::renameColumn(const String& newName, const String& oldName) {
+void MemoryTable::renameColumn(const std::string& newName, const std::string& oldName) {
   colSetPtr_p->renameColumn(newName, oldName);
 }
 
-void MemoryTable::renameHypercolumn(const String& newName, const String& oldName) {
+void MemoryTable::renameHypercolumn(const std::string& newName, const std::string& oldName) {
   tdescPtr_p->renameHypercolumn(newName, oldName);
 }
 
-DataManager* MemoryTable::findDataManager(const String& name, bool byColumn) const {
+DataManager* MemoryTable::findDataManager(const std::string& name, bool byColumn) const {
   return colSetPtr_p->findDataManager(name, byColumn);
 }
 

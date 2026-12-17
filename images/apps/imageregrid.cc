@@ -44,6 +44,8 @@
 #include <casacore/coordinates/Coordinates/DirectionCoordinate.h>
 #include <casacore/coordinates/Coordinates/CoordinateUtil.h>
 
+#include <string>
+
 // #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/measures/Measures/MDirection.h>
 #include <casacore/casa/Quanta/Quantum.h>
@@ -67,12 +69,12 @@ int main(int argc, const char* argv[]) {
                   "Interpolation method (linear, nearest, cubic,lanczos)");
     inputs.readArguments(argc, argv);
 
-    const String in = inputs.getString("in");
+    const std::string in = inputs.getString("in");
     if (in.empty()) {
       cerr << "Please specify input image name" << endl;
       exit(1);
     }
-    String out = inputs.getString("out");
+    std::string out = inputs.getString("out");
     if (out.empty()) {
       out = "regridded_" + in;
       cout << "No output name give using '" << out << "'." << endl;
@@ -80,15 +82,15 @@ int main(int argc, const char* argv[]) {
     const bool outisfits = downcase(out).ends_with(".fits");
 
     const int decimate = inputs.getInt("decimate");
-    const String dirref = inputs.getString("dirref");
+    const std::string dirref = inputs.getString("dirref");
     Block<int> outshape = inputs.getIntArray("shape");
     const Block<double> refval = inputs.getDoubleArray("refval");
     if (refval.size() != 2) {
       cerr << "Please specify valid reference value e.g. refval=0.0,0.0" << endl;
       exit(1);
     }
-    const String proj = inputs.getString("projection");
-    const String interpolation = inputs.getString("interpolation");
+    const std::string proj = inputs.getString("projection");
+    const std::string interpolation = inputs.getString("interpolation");
 
     FITSImage::registerOpenFunction();
     MIRIADImage::registerOpenFunction();
@@ -107,8 +109,8 @@ int main(int argc, const char* argv[]) {
     itsIr.disableReferenceConversions(false);
     itsIr.showDebugInfo(0);
     int itsDecimate = decimate;
-    String itsProj = proj;
-    String itsMDir = dirref;
+    std::string itsProj = proj;
+    std::string itsMDir = dirref;
 
     // bool changeRefFrame = false;
     // changeRefFrame = (itsProj != "" || itsMDir != "");
@@ -125,9 +127,9 @@ int main(int argc, const char* argv[]) {
     if (itsMDir != "") {
       MDirection::getType(mdirt, itsMDir);
     }
-    Vector<String> unitsFrom = dirCoordFrom.worldAxisUnits();
-    Vector<String> radUnits(2);
-    radUnits = String("rad");
+    Vector<std::string> unitsFrom = dirCoordFrom.worldAxisUnits();
+    Vector<std::string> radUnits(2);
+    radUnits = std::string("rad");
     if (!dirCoordFrom.setWorldAxisUnits(radUnits)) {
       cerr << "Failed to set radian units for DirectionCoordinate" << endl;
       delete itsImage;
@@ -166,7 +168,7 @@ int main(int argc, const char* argv[]) {
     itsIr.regrid(*itsTmp, itsMethod, outAxes, *itsImage, false, itsDecimate, false);
     cout << "Writing " << out << "..." << endl;
     if (outisfits) {
-      String errMsg;
+      std::string errMsg;
       bool res = ImageFITSConverter::ImageToFITS(errMsg, *itsTmp, out);
       if (!res) {
         cerr << errMsg << endl;

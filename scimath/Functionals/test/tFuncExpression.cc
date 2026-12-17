@@ -31,11 +31,12 @@
 #include <casacore/scimath/Functionals/CompiledFunction.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/scimath/Mathematics/AutoDiffIO.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     cout << "------------ test functional expressions ------------" << endl;
@@ -47,36 +48,36 @@ int main() {
 
     cout << "--- Check expression syntax ----" << endl;
     const unsigned int n = 27;
-    String exprlist[n] = {String("+-(25*30+2)--(75+2)"),
-                          String("1+2-3"),
-                          String("1+2/3"),
-                          String("2^2^3"),
-                          String("1+(2+3"),
-                          String("1"),
-                          String(""),
-                          String("pi"),
-                          String("sin(1)"),
-                          String("cop(1)"),
-                          String("pi(2)+1.5"),
-                          String("sin(1,2)"),
-                          String("2*p"),
-                          String("2*p1"),
-                          String("2*p[1]"),
-                          String("2*x0"),
-                          String("sin(sin(2))"),
-                          String("x==0"),
-                          String("(x==0)+1"),
-                          String("(x==0)+1"),
-                          String("((x==0) * 1)+((x!=0) * sin(x+(x==0)*1)/(x+(1)))"),
-                          String("1+(1==2)?5:8+20"),
-                          String("1+(2==2)?5:(8+20)"),
-                          String("1+((1==2)?5:8)+20"),
-                          String("1+((2==2)?5:(8+20))"),
-                          String("erf(1)"),
-                          String("erfc(1)")};
+    std::string exprlist[n] = {std::string("+-(25*30+2)--(75+2)"),
+                               std::string("1+2-3"),
+                               std::string("1+2/3"),
+                               std::string("2^2^3"),
+                               std::string("1+(2+3"),
+                               std::string("1"),
+                               std::string(""),
+                               std::string("pi"),
+                               std::string("sin(1)"),
+                               std::string("cop(1)"),
+                               std::string("pi(2)+1.5"),
+                               std::string("sin(1,2)"),
+                               std::string("2*p"),
+                               std::string("2*p1"),
+                               std::string("2*p[1]"),
+                               std::string("2*x0"),
+                               std::string("sin(sin(2))"),
+                               std::string("x==0"),
+                               std::string("(x==0)+1"),
+                               std::string("(x==0)+1"),
+                               std::string("((x==0) * 1)+((x!=0) * sin(x+(x==0)*1)/(x+(1)))"),
+                               std::string("1+(1==2)?5:8+20"),
+                               std::string("1+(2==2)?5:(8+20)"),
+                               std::string("1+((1==2)?5:8)+20"),
+                               std::string("1+((2==2)?5:(8+20))"),
+                               std::string("erf(1)"),
+                               std::string("erfc(1)")};
     for (unsigned int i = 0; i < n; ++i) {
       FuncExpression expr;
-      String myexpr = exprlist[i];
+      std::string myexpr = exprlist[i];
       cout << "Expression: '" << myexpr << "'" << endl;
       if (!expr.create(myexpr)) {
         cout << expr.errorMessage() << endl;
@@ -92,7 +93,7 @@ int main() {
     }
     for (unsigned int i = 0; i < n; ++i) {
       CompiledFunction<double> expr;
-      String myexpr = exprlist[i];
+      std::string myexpr = exprlist[i];
       cout << "Expression: '" << myexpr << "'" << endl;
       if (!expr.setFunction(myexpr)) {
         cout << expr.errorMessage() << endl;
@@ -105,7 +106,7 @@ int main() {
     }
     for (unsigned int i = 0; i < n; ++i) {
       CompiledFunction<AutoDiff<double>> expr;
-      String myexpr = exprlist[i];
+      std::string myexpr = exprlist[i];
       cout << "Expression: '" << myexpr << "'" << endl;
       if (!expr.setFunction(myexpr)) {
         cout << expr.errorMessage() << endl;

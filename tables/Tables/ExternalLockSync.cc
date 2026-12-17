@@ -26,6 +26,8 @@
 // # Includes
 #include <casacore/tables/Tables/ExternalLockSync.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 ExternalLockSync::ExternalLockSync(const TableLock& lockOptions)
@@ -33,7 +35,8 @@ ExternalLockSync::ExternalLockSync(const TableLock& lockOptions)
 
 ExternalLockSync::~ExternalLockSync() {}
 
-void ExternalLockSync::makeLock(const String& tableName, bool create, FileLocker::LockType type) {
+void ExternalLockSync::makeLock(const std::string& tableName, bool create,
+                                FileLocker::LockType type) {
   itsLock.makeLock(tableName, create, type);
 }
 

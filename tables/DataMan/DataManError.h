@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # This header file defines the error classes used in the
@@ -53,7 +55,7 @@ class DataManError : public AipsError {
   // The default constructor generates the message "Table DataManager error".
   DataManError();
   // Construct with given message.
-  DataManError(const String& message);
+  DataManError(const std::string& message);
   ~DataManError() noexcept;
 };
 
@@ -72,7 +74,7 @@ class DataManError : public AipsError {
 class DataManInternalError : public DataManError {
  public:
   // Add given message to string "Internal Table DataManager error: ".
-  DataManInternalError(const String& message);
+  DataManInternalError(const std::string& message);
   ~DataManInternalError() noexcept;
 };
 
@@ -92,7 +94,7 @@ class DataManUnknownCtor : public DataManError {
  public:
   // This constructor generates a message that a data manager
   // with the given name is unknown (i.e. not registered).
-  DataManUnknownCtor(const String& columnName);
+  DataManUnknownCtor(const std::string& columnName);
   ~DataManUnknownCtor() noexcept;
 };
 
@@ -114,7 +116,7 @@ class DataManInvDT : public DataManError {
   // The default constructor generates a generic "invalid data type" message.
   DataManInvDT();
   // Put the name of the offending column in the "invalid data type" message.
-  DataManInvDT(const String& columnName);
+  DataManInvDT(const std::string& columnName);
   ~DataManInvDT() noexcept;
 };
 
@@ -138,7 +140,7 @@ class DataManInvOper : public DataManError {
   // The default constructor generates a generic "invalid operation" message.
   DataManInvOper();
   // Add given message to string "Invalid DataMan operation: ".
-  DataManInvOper(const String& message);
+  DataManInvOper(const std::string& message);
   ~DataManInvOper() noexcept;
 };
 
@@ -158,7 +160,7 @@ class DataManInvOper : public DataManError {
 class DataManUnknownVirtualColumn : public DataManError {
  public:
   // Issue a message containing the column name.
-  DataManUnknownVirtualColumn(const String& columnName, const String& engineName);
+  DataManUnknownVirtualColumn(const std::string& columnName, const std::string& engineName);
   ~DataManUnknownVirtualColumn() noexcept;
 };
 
@@ -179,7 +181,7 @@ class DataManUnknownVirtualColumn : public DataManError {
 class TSMError : public DataManError {
  public:
   // Issue the message prefixed by "TiledStMan: ".
-  TSMError(const String& message);
+  TSMError(const std::string& message);
   ~TSMError() noexcept;
 };
 

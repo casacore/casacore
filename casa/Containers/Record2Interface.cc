@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 Array<bool> RecordInterface::toArrayBool(const RecordFieldId& id) const {
@@ -371,7 +373,7 @@ Array<Complex> RecordInterface::toArrayComplex(const RecordFieldId& id) const {
   return arr;
 }
 
-Array<String> RecordInterface::toArrayString(const RecordFieldId& id) const {
+Array<std::string> RecordInterface::toArrayString(const RecordFieldId& id) const {
   return asArrayString(id).copy();
 }
 

@@ -24,9 +24,11 @@
 // #                        Charlottesville, VA 22903-2475 USA
 #include <casacore/scimath/Functionals/FunctionFactoryErrors.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-const String InvalidSerializationError::preamble("Invalid function description in record: ");
+const std::string InvalidSerializationError::preamble("Invalid function description in record: ");
 
 FunctionFactoryError::~FunctionFactoryError() noexcept {}
 UnrecognizedFunctionError::~UnrecognizedFunctionError() noexcept {}

@@ -823,7 +823,7 @@ class TableExprNodeArrayINDComplex : public TableExprNodeArray {
 // Only the Bool get function is defined, because the result of a
 // compare is always a Bool.
 // The right hand side can be optimized if it contains a constant array which
-// can be replaced by an std::unordered_set<String>
+// can be replaced by an std::unordered_set<std::string>
 // </synopsis>
 
 class TableExprNodeArrayINString : public TableExprNodeArray {

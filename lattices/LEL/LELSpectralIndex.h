@@ -31,6 +31,8 @@
 #include <casacore/lattices/LEL/LELFunction.h>
 #include <casacore/casa/Containers/Block.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -90,7 +92,7 @@ class LELSpectralIndex : public LELInterface<T> {
   virtual bool prepareScalarExpr();
 
   // Get class name
-  virtual String className() const;
+  virtual std::string className() const;
 
   // Handle locking/syncing of a lattice in a lattice expression.
   // <group>

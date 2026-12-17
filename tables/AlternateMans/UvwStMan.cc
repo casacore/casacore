@@ -3,9 +3,11 @@
 
 #include "UvwStManColumn.h"
 
+#include <string>
+
 namespace casacore {
 
-UvwStMan::UvwStMan(const String &, const Record &) : DataManager() {}
+UvwStMan::UvwStMan(const std::string &, const Record &) : DataManager() {}
 
 UvwStMan::UvwStMan(const UvwStMan &source) : DataManager(), name_(source.name_) {}
 
@@ -18,8 +20,8 @@ rownr_t UvwStMan::open64(rownr_t /*n_row*/, AipsIO &) {
   return file_.NRows();
 }
 
-DataManagerColumn *UvwStMan::makeDirArrColumn(const String & /*name*/, int dataType,
-                                              const String & /*dataTypeID*/) {
+DataManagerColumn *UvwStMan::makeDirArrColumn(const std::string & /*name*/, int dataType,
+                                              const std::string & /*dataTypeID*/) {
   if (dataType == TpDouble) {
     column_ = std::make_unique<UvwStManColumn>(file_);
     return column_.get();

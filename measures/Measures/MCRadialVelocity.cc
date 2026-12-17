@@ -32,6 +32,8 @@
 #include <casacore/measures/Measures/MeasTable.h>
 #include <casacore/measures/Measures/MDoppler.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Statics
@@ -279,7 +281,7 @@ void MCRadialVelocity::doConvert(MVRadialVelocity &in, MRBase &inref, MRBase &ou
   }  // for
 }
 
-String MCRadialVelocity::showState() {
+std::string MCRadialVelocity::showState() {
   std::call_once(theirInitOnceFlag, doFillState);
   return MCBase::showState(MCRadialVelocity::FromTo_p[0], MRadialVelocity::N_Types,
                            MCRadialVelocity::N_Routes, MCRadialVelocity::ToRef_p);

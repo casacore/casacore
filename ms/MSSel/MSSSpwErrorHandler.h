@@ -33,6 +33,7 @@
 #include <casacore/ms/MSSel/MSSelectionErrorHandler.h>
 #include <casacore/ms/MSSel/MSSelectionErrorHandler.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -59,7 +60,7 @@ class MSSSpwErrorHandler : public MSSelectionErrorHandler {
   MSSSpwErrorHandler() : MSSelectionErrorHandler() {};
   virtual ~MSSSpwErrorHandler() {};
 
-  String constructMessage();
+  std::string constructMessage();
   void handleError(MSSelectionError& mssErrorType);
 };
 }  // namespace casacore

@@ -36,6 +36,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -92,14 +94,14 @@ class TableLogSink : public LogSinkInterface {
   // a table with that name. If the table exists, it must have all the
   // required columns defined by <src>logTableDescription()</src>.
   // <group>
-  TableLogSink(LogMessage::Priority filter, const String& fileName);
-  TableLogSink(const LogFilterInterface& filter, const String& fileName);
+  TableLogSink(LogMessage::Priority filter, const std::string& fileName);
+  TableLogSink(const LogFilterInterface& filter, const std::string& fileName);
   // </group>
 
   // Open the log table for readonly.
   // If needed, reopenRW can be used later to define a filter and
   // to open the logtable for writing.
-  explicit TableLogSink(const String& fileName);
+  explicit TableLogSink(const std::string& fileName);
 
   // After copying, both sinks will write to the same <src>Table</src>.
   // <group>
@@ -122,10 +124,10 @@ class TableLogSink : public LogSinkInterface {
   // Get given part of the i-th message from the sink.
   // <group>
   virtual double getTime(unsigned int i) const;
-  virtual String getPriority(unsigned int i) const;
-  virtual String getMessage(unsigned int i) const;
-  virtual String getLocation(unsigned int i) const;
-  virtual String getObjectID(unsigned int i) const;
+  virtual std::string getPriority(unsigned int i) const;
+  virtual std::string getMessage(unsigned int i) const;
+  virtual std::string getLocation(unsigned int i) const;
+  virtual std::string getObjectID(unsigned int i) const;
   // </group>
 
   // Access to the actual log table and its columns.
@@ -141,14 +143,14 @@ class TableLogSink : public LogSinkInterface {
   Table& table();
   const ScalarColumn<double>& roTime() const;
   ScalarColumn<double>& time();
-  const ScalarColumn<String>& roPriority() const;
-  ScalarColumn<String>& priority();
-  const ScalarColumn<String>& roMessage() const;
-  ScalarColumn<String>& message();
-  const ScalarColumn<String>& roLocation() const;
-  ScalarColumn<String>& location();
-  const ScalarColumn<String>& roObjectID() const;
-  ScalarColumn<String>& objectID();
+  const ScalarColumn<std::string>& roPriority() const;
+  ScalarColumn<std::string>& priority();
+  const ScalarColumn<std::string>& roMessage() const;
+  ScalarColumn<std::string>& message();
+  const ScalarColumn<std::string>& roLocation() const;
+  ScalarColumn<std::string>& location();
+  const ScalarColumn<std::string>& roObjectID() const;
+  ScalarColumn<std::string>& objectID();
   // </group>
 
   // Defines the minimal set of columns in the table (more may exist, but
@@ -171,7 +173,7 @@ class TableLogSink : public LogSinkInterface {
 
   // Turn the <src>Columns</src> enum into a String which is the actual
   // column name in the <src>Table</src>.
-  static String columnName(Columns which);
+  static std::string columnName(Columns which);
 
   // Description of the log table. You can use this if, e.g., you do not
   // want to use the storage managers that this class creates by default
@@ -182,23 +184,23 @@ class TableLogSink : public LogSinkInterface {
   virtual void flush(bool global = true);
 
   // Write a message (usually from another logsink) into the local one.
-  virtual void writeLocally(double time, const String& message, const String& priority,
-                            const String& location, const String& objectID);
+  virtual void writeLocally(double time, const std::string& message, const std::string& priority,
+                            const std::string& location, const std::string& objectID);
 
   // Clear the local sink (i.e. remove all messages from it).
   virtual void clearLocally();
 
   // Returns the id for this class.
-  static String localId();
+  static std::string localId();
   // Returns the id of the LogSink in use.
-  String id() const;
+  std::string id() const;
 
   // Make a LogSink for a TableLogSink with a new table.
   // Default filter is <src>NORMAL</src>.
   // <group>
-  static LogSink makeSink(const String& fileName);
-  static LogSink makeSink(LogMessage::Priority filter, const String& fileName);
-  static LogSink makeSink(const LogFilterInterface& filter, const String& fileName);
+  static LogSink makeSink(const std::string& fileName);
+  static LogSink makeSink(LogMessage::Priority filter, const std::string& fileName);
+  static LogSink makeSink(const LogFilterInterface& filter, const std::string& fileName);
   // </group>
 
  private:
@@ -209,16 +211,16 @@ class TableLogSink : public LogSinkInterface {
   // Attach the column objects and create unit keywor if needed.
   void attachCols();
   // Initialize the object.
-  void init(const String& fileName);
+  void init(const std::string& fileName);
 
   Table log_table_p;
   ScalarColumn<double> time_p;
-  ScalarColumn<String> priority_p;
-  ScalarColumn<String> message_p;
+  ScalarColumn<std::string> priority_p;
+  ScalarColumn<std::string> message_p;
   // Origin
-  ScalarColumn<String> location_p;
+  ScalarColumn<std::string> location_p;
   // ObjectID
-  ScalarColumn<String> id_p;
+  ScalarColumn<std::string> id_p;
 };
 
 // # Inlines
@@ -227,19 +229,19 @@ inline Table& TableLogSink::table() { return log_table_p; }
 
 inline const ScalarColumn<double>& TableLogSink::roTime() const { return time_p; }
 inline ScalarColumn<double>& TableLogSink::time() { return time_p; }
-inline const ScalarColumn<String>& TableLogSink::roPriority() const { return priority_p; }
-inline ScalarColumn<String>& TableLogSink::priority() { return priority_p; }
-inline const ScalarColumn<String>& TableLogSink::roLocation() const { return location_p; }
-inline ScalarColumn<String>& TableLogSink::location() { return location_p; }
-inline const ScalarColumn<String>& TableLogSink::roObjectID() const { return id_p; }
-inline ScalarColumn<String>& TableLogSink::objectID() { return id_p; }
-inline const ScalarColumn<String>& TableLogSink::roMessage() const { return message_p; }
-inline ScalarColumn<String>& TableLogSink::message() { return message_p; }
+inline const ScalarColumn<std::string>& TableLogSink::roPriority() const { return priority_p; }
+inline ScalarColumn<std::string>& TableLogSink::priority() { return priority_p; }
+inline const ScalarColumn<std::string>& TableLogSink::roLocation() const { return location_p; }
+inline ScalarColumn<std::string>& TableLogSink::location() { return location_p; }
+inline const ScalarColumn<std::string>& TableLogSink::roObjectID() const { return id_p; }
+inline ScalarColumn<std::string>& TableLogSink::objectID() { return id_p; }
+inline const ScalarColumn<std::string>& TableLogSink::roMessage() const { return message_p; }
+inline ScalarColumn<std::string>& TableLogSink::message() { return message_p; }
 
-inline LogSink TableLogSink::makeSink(const String& fileName) {
+inline LogSink TableLogSink::makeSink(const std::string& fileName) {
   return makeSink(LogFilter(), fileName);
 }
-inline LogSink TableLogSink::makeSink(LogMessage::Priority filter, const String& fileName) {
+inline LogSink TableLogSink::makeSink(LogMessage::Priority filter, const std::string& fileName) {
   return makeSink(LogFilter(filter), fileName);
 }
 

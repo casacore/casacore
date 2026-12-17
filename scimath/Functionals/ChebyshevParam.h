@@ -30,8 +30,9 @@
 
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Arrays/ArrayFwd.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/scimath/Functionals/Function1D.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -330,8 +331,8 @@ class ChebyshevParam : public Function1D<T> {
   static void powerToChebyshev(Vector<T> &coeffs);
 
   // Give name of function
-  virtual const String &name() const {
-    static String x("chebyshev");
+  virtual const std::string &name() const {
+    static std::string x("chebyshev");
     return x;
   }
 
@@ -345,7 +346,7 @@ class ChebyshevParam : public Function1D<T> {
   // Out-of-interval handling type
   ChebyshevEnums::OutOfIntervalMode mode_p;
 
-  static Vector<String> modes_s;
+  static Vector<std::string> modes_s;
 
   // # Make members of parent classes known.
  protected:

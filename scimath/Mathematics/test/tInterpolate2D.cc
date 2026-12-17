@@ -58,7 +58,7 @@ int main() {
     where(1) = 6.1;
 
     // Test for all implemented methods
-    std::vector<string> methods(4);
+    std::vector<std::string> methods(4);
     methods[0] = "linear";
     methods[1] = "cubic";
     methods[2] = "lanczos";

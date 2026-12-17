@@ -36,6 +36,8 @@
 #include <casacore/tables/TaQL/TableParse.h>  // routines used by bison actions
 #include <casacore/tables/Tables/TableError.h>
 
+#include <string>
+
 // # stdlib.h is needed for bison 1.28 and needs to be included here
 // # (before the flex/bison files).
 // # Bison defines WHERE, which is also defined in LogOrigin.h (which
@@ -68,7 +70,7 @@ static int posMSScanGram = 0;
 
 // # Parse the command.
 // # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-TableExprNode baseMSScanGramParseCommand(MSScanParse* parser, const String& command,
+TableExprNode baseMSScanGramParseCommand(MSScanParse* parser, const std::string& command,
                                          Vector<int>& selectedIDs, int maxScans) {
   try {
     MSScanGramrestart(MSScanGramin);
@@ -84,14 +86,14 @@ TableExprNode baseMSScanGramParseCommand(MSScanParse* parser, const String& comm
     selectedIDs = parser->selectedIDs();
     return parser->node();
   } catch (MSSelectionScanError& x) {
-    String newMesgs;
+    std::string newMesgs;
     newMesgs = constructMessage(msScanGramPosition(), command);
     x.addMessage(newMesgs);
     throw;
   }
 }
 
-TableExprNode msScanGramParseCommand(const MeasurementSet* ms, const String& command,
+TableExprNode msScanGramParseCommand(const MeasurementSet* ms, const std::string& command,
                                      Vector<int>& selectedIDs, int maxScans) {
   TableExprNode ret;
   MSScanParse* thisParser = new MSScanParse(ms);
@@ -106,7 +108,7 @@ TableExprNode msScanGramParseCommand(const MeasurementSet* ms, const String& com
 }
 
 TableExprNode msScanGramParseCommand(const MeasurementSet* ms, const TableExprNode& colAsTEN,
-                                     const String& command, Vector<int>& selectedIDs,
+                                     const std::string& command, Vector<int>& selectedIDs,
                                      int maxScans) {
   TableExprNode ret;
   MSScanParse* thisParser = new MSScanParse(ms, colAsTEN);
@@ -146,8 +148,8 @@ int msScanGramInput(char* buf, int max_size) {
 }
 
 void MSScanGramerror(const char*) {
-  throw(MSSelectionScanError("Scan Expression: Parse error at or near '" + String(MSScanGramtext) +
-                             "'"));
+  throw(MSSelectionScanError("Scan Expression: Parse error at or near '" +
+                             std::string(MSScanGramtext) + "'"));
 }
 
 // String msScanGramRemoveEscapes (const String& in)

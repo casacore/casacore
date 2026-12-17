@@ -43,6 +43,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   try {
     cout << "Test Earth Magnetic field" << endl;
@@ -201,7 +203,7 @@ int main() {
     cout << "Exercise all MEarthMagnetic function" << endl;
     {
       MEarthMagnetic mb(mvb0, MEarthMagnetic::B1950);
-      String s0("azel");
+      std::string s0("azel");
       MEarthMagnetic::Types tp;
       MEarthMagnetic::Ref mr;
       cout << "getType:        " << MEarthMagnetic::getType(tp, s0) << ", ";

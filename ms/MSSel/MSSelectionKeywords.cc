@@ -24,36 +24,36 @@
 // #                        Charlottesville, VA 22903-2475 USA
 #include <casacore/ms/MSSel/MSSelectionKeywords.h>
 #include <casacore/casa/Containers/Block.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-std::map<String, int>& MSSelectionKeywords::getMap() {
-  static std::map<String, int> fieldMap(initMap());
+std::map<std::string, int>& MSSelectionKeywords::getMap() {
+  static std::map<std::string, int> fieldMap(initMap());
   return fieldMap;
 }
 
-Block<String>& MSSelectionKeywords::getReverseMap() {
-  static Block<String> reverseMap(initReverseMap());
+Block<std::string>& MSSelectionKeywords::getReverseMap() {
+  static Block<std::string> reverseMap(initReverseMap());
   return reverseMap;
 }
 
-MSSelectionKeywords::Field MSSelectionKeywords::field(const String& itemName) {
-  std::map<String, int>& fieldMap = getMap();
-  std::map<String, int>::iterator iter = fieldMap.find(itemName);
+MSSelectionKeywords::Field MSSelectionKeywords::field(const std::string& itemName) {
+  std::map<std::string, int>& fieldMap = getMap();
+  std::map<std::string, int>::iterator iter = fieldMap.find(itemName);
   return iter == fieldMap.end() ? UNDEFINED : Field(iter->second);
 }
 
-const String& MSSelectionKeywords::keyword(Field fld) {
-  Block<String>& reverseMap = getReverseMap();
+const std::string& MSSelectionKeywords::keyword(Field fld) {
+  Block<std::string>& reverseMap = getReverseMap();
   return reverseMap[fld];
 }
 
-std::map<String, int> MSSelectionKeywords::initMap() {
-  std::map<String, int> fieldMap;
+std::map<std::string, int> MSSelectionKeywords::initMap() {
+  std::map<std::string, int> fieldMap;
   fieldMap.insert(std::make_pair("undefined", UNDEFINED));
   fieldMap.insert(std::make_pair("amplitude", AMPLITUDE));
   fieldMap.insert(std::make_pair("corrected_amplitude", CORRECTED_AMPLITUDE));
@@ -126,9 +126,9 @@ std::map<String, int> MSSelectionKeywords::initMap() {
   return fieldMap;
 }
 
-Block<String> MSSelectionKeywords::initReverseMap() {
-  std::map<String, int>& fieldMap = getMap();
-  Block<String> reverseMap(NUMBER_KEYWORDS);
+Block<std::string> MSSelectionKeywords::initReverseMap() {
+  std::map<std::string, int>& fieldMap = getMap();
+  Block<std::string> reverseMap(NUMBER_KEYWORDS);
   for (const auto& x : fieldMap) {
     AlwaysAssert(x.second < NUMBER_KEYWORDS, AipsError);
     reverseMap[x.second] = x.first;

@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/tables/TaQL/TableParseProject.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/TaQL/TableParseQuery.h>
 #include <casacore/tables/TaQL/TableParseGroupby.h>
 #include <casacore/tables/TaQL/TableParseUpdate.h>
@@ -43,6 +44,8 @@
 #include <casacore/casa/OS/Timer.h>
 #include <casacore/casa/ostream.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableParseProject::TableParseProject(const TableParseTableList& tableList)
@@ -52,9 +55,10 @@ TableParseProject::TableParseProject(const TableParseTableList& tableList)
 // # Only take the part beyond the period.
 // # Extend the block each time. Since there are only a few column names,
 // # this will not be too expensive.
-void TableParseProject::handleColumn(int stringType, const String& name, const TableExprNode& expr,
-                                     const String& newName, const String& newNameMask,
-                                     const String& newDtype, TableParseQuery& tpq) {
+void TableParseProject::handleColumn(int stringType, const std::string& name,
+                                     const TableExprNode& expr, const std::string& newName,
+                                     const std::string& newNameMask, const std::string& newDtype,
+                                     TableParseQuery& tpq) {
   if (expr.isNull() && stringType >= 0) {
     // A wildcarded column name is given.
     handleWildColumn(stringType, name);
@@ -69,8 +73,8 @@ void TableParseProject::handleColumn(int stringType, const String& name, const T
     columnKeywords_p.resize(nrcol + 1);
     if (expr.isNull()) {
       // A true column name is given.
-      String oldName;
-      String str = name;
+      std::string oldName;
+      std::string str = name;
       const size_t inx = str.find('.');
       if (inx == std::string::npos) {
         oldName = str;
@@ -118,15 +122,15 @@ void TableParseProject::handleColumn(int stringType, const String& name, const T
 
 // # Handle a wildcarded a column name.
 // # Add or remove to/from the block of column names as needed.
-void TableParseProject::handleWildColumn(int stringType, const String& name) {
+void TableParseProject::handleWildColumn(int stringType, const std::string& name) {
   int nrcol = columnNames_p.size();
-  String str = name.substr(2, name.size() - 3);  // remove delimiters
+  std::string str = name.substr(2, name.size() - 3);  // remove delimiters
   bool caseInsensitive = ((stringType & 1) != 0);
   bool negate = ((stringType & 2) != 0);
   Regex regex;
   size_t shInx = std::string::npos;
   // See if the wildcarded name has a table shorthand in it.
-  String shorthand;
+  std::string shorthand;
   if (name[0] == 'p') {
     if (!negate) {
       shInx = str.find('.');
@@ -164,21 +168,21 @@ void TableParseProject::handleWildColumn(int stringType, const String& name) {
       throw TableInvExpr("Shorthand " + shorthand + " in wildcarded column " + name +
                          " not defined in FROM clause");
     }
-    Vector<String> columns = tab.tableDesc().columnNames();
+    Vector<std::string> columns = tab.tableDesc().columnNames();
     // Add back the delimiting . if a shorthand is given.
     if (shInx != std::string::npos) {
       shorthand += '.';
     }
     int nr = 0;
     for (unsigned int i = 0; i < columns.size(); ++i) {
-      String col = columns[i];
+      std::string col = columns[i];
       if (caseInsensitive) {
         ToLowerCaseInPlace(col);
       }
       if (RegexMatches(col, regex)) {
         ++nr;
       } else {
-        columns[i] = String();
+        columns[i] = std::string();
       }
     }
     // Add them to the list of column names.
@@ -207,13 +211,13 @@ void TableParseProject::handleWildColumn(int stringType, const String& name) {
       if (!columnExpr_p[nrcol].isNull()) {
         break;
       }
-      String col = columnNames_p[nrcol];
+      std::string col = columnNames_p[nrcol];
       if (!col.empty()) {
         if (caseInsensitive) {
           ToLowerCaseInPlace(col);
         }
         if (RegexMatches(col, regex)) {
-          columnNames_p[nrcol] = String();
+          columnNames_p[nrcol] = std::string();
         }
       }
     }
@@ -233,11 +237,11 @@ Table TableParseProject::handleColumnFinish(bool distinct, bool hasResultSet,
           "Expressions can be given in SELECT or GIVING, "
           "not both");
     }
-    Block<String> names(nrcol);
-    Block<String> nameMasks(nrcol);
-    Block<String> oldNames(nrcol);
+    Block<std::string> names(nrcol);
+    Block<std::string> nameMasks(nrcol);
+    Block<std::string> oldNames(nrcol);
     Block<TableExprNode> exprs(nrcol);
-    Block<String> dtypes(nrcol);
+    Block<std::string> dtypes(nrcol);
     Block<TableRecord> keywords(nrcol);
     int nr = 0;
     for (int i = 0; i < nrcol; ++i) {
@@ -252,7 +256,7 @@ Table TableParseProject::handleColumnFinish(bool distinct, bool hasResultSet,
         if (exprs[nr].isNull()) {
           // That can only be the case if no old name is filled in.
           AlwaysAssert(oldNames[nr].empty(), AipsError);
-          String name = names[nr];
+          std::string name = names[nr];
           const size_t j = name.find('.');
           if (j != std::string::npos) {
             name = name.substr(j + 1);
@@ -294,17 +298,17 @@ Table TableParseProject::handleColumnFinish(bool distinct, bool hasResultSet,
 }
 
 // # Add a column specification.
-void TableParseProject::handleColSpec(const String& colName, const String& likeColName,
-                                      const String& dtstr, const Record& spec, bool isCOrder) {
+void TableParseProject::handleColSpec(const std::string& colName, const std::string& likeColName,
+                                      const std::string& dtstr, const Record& spec, bool isCOrder) {
   // Check if specific column info is given.
   DataType dtype = TpOther;
   int options = 0;
   int ndim = -1;
   IPosition shape;
-  String dmType;
-  String dmGroup;
-  String comment;
-  Vector<String> unit;
+  std::string dmType;
+  std::string dmGroup;
+  std::string comment;
+  Vector<std::string> unit;
   TableRecord keywords;
   // See if the column is like another column.
   if (likeColName.empty()) {
@@ -334,7 +338,7 @@ void TableParseProject::handleColSpec(const String& colName, const String& likeC
   }
   // Get the possible specifications (which override the LIKE column).
   for (unsigned int i = 0; i < spec.nfields(); i++) {
-    String name = spec.name(i);
+    std::string name = spec.name(i);
     ToUpperCaseInPlace(name);
     if (name == "NDIM") {
       ndim = spec.asInt(i);
@@ -364,7 +368,7 @@ void TableParseProject::handleColSpec(const String& colName, const String& likeC
       comment = spec.asString(i);
     } else if (name == "UNIT") {
       if (spec.dataType(i) == TpString) {
-        unit.reference(Vector<String>(1, spec.asString(i)));
+        unit.reference(Vector<std::string>(1, spec.asString(i)));
       } else {
         unit.reference(spec.asArrayString(i));
       }
@@ -402,7 +406,7 @@ Table TableParseProject::makeProjectExprTable(TableParseQuery& tpq) {
   TableDesc td;
   for (unsigned int i = 0; i < columnExpr_p.size(); i++) {
     // If no new name is given, make one (unique).
-    String newName = columnNames_p[i];
+    std::string newName = columnNames_p[i];
     if (newName.empty()) {
       const std::string nm = "Col_" + std::to_string(i + 1);
       int seqnr = 0;
@@ -425,12 +429,12 @@ Table TableParseProject::makeProjectExprTable(TableParseQuery& tpq) {
     addColumnDesc(td, dtype, newName, 0,
                   columnExpr_p[i].isScalar() ? -1 : 0,  // ndim
                   IPosition(), "", "", "", columnKeywords_p[i],
-                  Vector<String>(1, columnExpr_p[i].unit().getName()),
+                  Vector<std::string>(1, columnExpr_p[i].unit().getName()),
                   columnExpr_p[i].attributes());
     if (!columnNameMasks_p[i].empty()) {
       addColumnDesc(td, TpBool, columnNameMasks_p[i], 0,
                     columnExpr_p[i].isScalar() ? -1 : 0,  // ndim
-                    IPosition(), "", "", "", TableRecord(), Vector<String>(), Record());
+                    IPosition(), "", "", "", TableRecord(), Vector<std::string>(), Record());
     }
   }
   // Create the table.
@@ -462,8 +466,8 @@ void TableParseProject::initDescriptions(const TableDesc& desc, const Record& dm
   dminfo_p = dminfo;
 }
 
-DataType TableParseProject::makeDataType(DataType dtype, const String& dtstr,
-                                         const String& colName) {
+DataType TableParseProject::makeDataType(DataType dtype, const std::string& dtstr,
+                                         const std::string& colName) {
   if (!dtstr.empty()) {
     if (dtstr == "B") {
       if (dtype != TpOther && dtype != TpBool) {
@@ -519,11 +523,12 @@ DataType TableParseProject::makeDataType(DataType dtype, const String& dtstr,
   return dtype;
 }
 
-void TableParseProject::addColumnDesc(TableDesc& td, DataType dtype, const String& colName,
+void TableParseProject::addColumnDesc(TableDesc& td, DataType dtype, const std::string& colName,
                                       int options, int ndim, const IPosition& shape,
-                                      const String& dmType, const String& dmGroup,
-                                      const String& comment, const TableRecord& keywordSet,
-                                      const Vector<String>& unitName, const Record& attributes) {
+                                      const std::string& dmType, const std::string& dmGroup,
+                                      const std::string& comment, const TableRecord& keywordSet,
+                                      const Vector<std::string>& unitName,
+                                      const Record& attributes) {
   if (ndim < 0) {
     switch (dtype) {
       case TpBool:
@@ -563,7 +568,7 @@ void TableParseProject::addColumnDesc(TableDesc& td, DataType dtype, const Strin
         td.addColumn(ScalarColumnDesc<DComplex>(colName, comment, dmType, dmGroup, options));
         break;
       case TpString:
-        td.addColumn(ScalarColumnDesc<String>(colName, comment, dmType, dmGroup, options));
+        td.addColumn(ScalarColumnDesc<std::string>(colName, comment, dmType, dmGroup, options));
         break;
       default:
         AlwaysAssert(false, AipsError);
@@ -620,7 +625,7 @@ void TableParseProject::addColumnDesc(TableDesc& td, DataType dtype, const Strin
         break;
       case TpString:
         td.addColumn(
-            ArrayColumnDesc<String>(colName, comment, dmType, dmGroup, shape, options, ndim));
+            ArrayColumnDesc<std::string>(colName, comment, dmType, dmGroup, shape, options, ndim));
         break;
       default:
         AlwaysAssert(false, AipsError);
@@ -641,9 +646,9 @@ void TableParseProject::addColumnDesc(TableDesc& td, DataType dtype, const Strin
   cd.rwKeywordSet() = keys;
   // Write unit in column keywords (in TableMeasures compatible way).
   // Check if it is valid by constructing the Unit object.
-  Vector<String> unit(unitName);
+  Vector<std::string> unit(unitName);
   if (dtype == TpQuantity && (unit.empty() || unit[0].empty())) {
-    unit.reference(Vector<String>(1, "d"));
+    unit.reference(Vector<std::string>(1, "d"));
   }
   if (!unit.empty() && !unit[0].empty()) {
     if (!shape.empty()) {
@@ -655,10 +660,10 @@ void TableParseProject::addColumnDesc(TableDesc& td, DataType dtype, const Strin
   }
 }
 
-std::pair<ColumnDesc, Record> TableParseProject::findColumnInfo(const String& colName,
-                                                                const String& newColName) const {
-  String columnName, shorthand;
-  Vector<String> fieldNames;
+std::pair<ColumnDesc, Record> TableParseProject::findColumnInfo(
+    const std::string& colName, const std::string& newColName) const {
+  std::string columnName, shorthand;
+  Vector<std::string> fieldNames;
   if (TableParseUtil::splitName(shorthand, columnName, fieldNames, colName, true, false, true)) {
     throw TableInvExpr("Column name " + colName + " is a keyword, no column");
   }
@@ -673,9 +678,9 @@ std::pair<ColumnDesc, Record> TableParseProject::findColumnInfo(const String& co
   for (unsigned int i = 0; i < dminfo.nfields(); ++i) {
     Record dm(dminfo.subRecord(i));
     if (dm.isDefined("COLUMNS")) {
-      Vector<String> cols(dm.asArrayString("COLUMNS"));
+      Vector<std::string> cols(dm.asArrayString("COLUMNS"));
       if (std::find(cols.begin(), cols.end(), columnName) != cols.end()) {
-        dm.define("COLUMNS", Vector<String>(1, newColName));
+        dm.define("COLUMNS", Vector<std::string>(1, newColName));
         dmrec.defineRecord(0, dm);
         break;
       }
@@ -707,11 +712,11 @@ void TableParseProject::checkTableProjSizes() const {
 // # Lookup a field name in the table for which the shorthand is given.
 // # If no shorthand is given, use the first table.
 // # The shorthand and name are separated by a period.
-TableExprNode TableParseProject::handleKeyCol(const String& name, bool tryProj,
+TableExprNode TableParseProject::handleKeyCol(const std::string& name, bool tryProj,
                                               TableParseQuery& tpq) {
   // # Split the name into optional shorthand, column, and optional keyword.
-  String shand, columnName;
-  Vector<String> fieldNames;
+  std::string shand, columnName;
+  Vector<std::string> fieldNames;
   bool hasKey = TableParseUtil::splitName(shand, columnName, fieldNames, name, true, false, false);
   // # Use first table if there is no shorthand given.
   // # Otherwise find the table at the current level (no WITH tables).
@@ -757,8 +762,7 @@ TableExprNode TableParseProject::handleKeyCol(const String& name, bool tryProj,
       } else {
         if (tab.nrow() != firstColTable_p.nrow()) {
           throw TableInvExpr("Nr of rows (" + std::to_string(tab.nrow()) + ") in table column " +
-                             std::string(name) + " differs from column " +
-                             std::string(firstColName_p) + " (" +
+                             name + " differs from column " + firstColName_p + " (" +
                              std::to_string(firstColTable_p.nrow()) + ')');
         }
       }

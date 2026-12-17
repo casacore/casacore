@@ -30,6 +30,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 using namespace std;
 
 namespace casacore {
@@ -44,7 +46,7 @@ ImageAttrHandlerHDF5& ImageAttrHandlerHDF5::attachHid(const HDF5Object& hid, boo
   // If ATTRGROUPS is defined, get all groups in it.
   if (HDF5Group::exists(hid, "ATTRGROUPS")) {
     itsGroup = std::make_shared<HDF5Group>(hid, "ATTRGROUPS", true);
-    vector<String> names = HDF5Group::linkNames(*itsGroup);
+    vector<std::string> names = HDF5Group::linkNames(*itsGroup);
     for (unsigned int i = 0; i < names.size(); ++i) {
       // Add group to map, but with a null object. It gets filled once
       // the group gets used.
@@ -65,28 +67,28 @@ ImageAttrHandlerHDF5& ImageAttrHandlerHDF5::attachHid(const HDF5Object& hid, boo
 }
 
 void ImageAttrHandlerHDF5::flush() {
-  for (map<String, ImageAttrGroupHDF5>::iterator it = itsGroupMap.begin(); it != itsGroupMap.end();
-       ++it) {
+  for (map<std::string, ImageAttrGroupHDF5>::iterator it = itsGroupMap.begin();
+       it != itsGroupMap.end(); ++it) {
     it->second.flush(*itsGroup, it->first);
   }
 }
 
-bool ImageAttrHandlerHDF5::hasGroup(const String& groupName) {
+bool ImageAttrHandlerHDF5::hasGroup(const std::string& groupName) {
   return (itsGroupMap.find(groupName) != itsGroupMap.end());
 }
 
-Vector<String> ImageAttrHandlerHDF5::groupNames() const {
-  Vector<String> names(itsGroupMap.size());
+Vector<std::string> ImageAttrHandlerHDF5::groupNames() const {
+  Vector<std::string> names(itsGroupMap.size());
   unsigned int i = 0;
-  for (map<String, ImageAttrGroupHDF5>::const_iterator it = itsGroupMap.begin();
+  for (map<std::string, ImageAttrGroupHDF5>::const_iterator it = itsGroupMap.begin();
        it != itsGroupMap.end(); ++it) {
     names[i++] = it->first;
   }
   return names;
 }
 
-ImageAttrGroup& ImageAttrHandlerHDF5::openGroup(const String& groupName) {
-  map<String, ImageAttrGroupHDF5>::iterator pos = itsGroupMap.find(groupName);
+ImageAttrGroup& ImageAttrHandlerHDF5::openGroup(const std::string& groupName) {
+  map<std::string, ImageAttrGroupHDF5>::iterator pos = itsGroupMap.find(groupName);
   if (pos == itsGroupMap.end()) {
     throw AipsError("ImageAttrHandlerHDF5: group " + groupName + " does not exist");
   }
@@ -97,7 +99,7 @@ ImageAttrGroup& ImageAttrHandlerHDF5::openGroup(const String& groupName) {
   return pos->second;
 }
 
-ImageAttrGroup& ImageAttrHandlerHDF5::createGroup(const String& groupName) {
+ImageAttrGroup& ImageAttrHandlerHDF5::createGroup(const std::string& groupName) {
   if (hasGroup(groupName)) {
     throw AipsError("ImageAttrHandlerHDF5: group " + groupName +
                     " cannot be created; it already exists");
@@ -110,8 +112,8 @@ ImageAttrGroup& ImageAttrHandlerHDF5::createGroup(const String& groupName) {
   return itsGroupMap[groupName] = ImageAttrGroupHDF5(true);
 }
 
-void ImageAttrHandlerHDF5::closeGroup(const String& groupName) {
-  map<String, ImageAttrGroupHDF5>::iterator pos = itsGroupMap.find(groupName);
+void ImageAttrHandlerHDF5::closeGroup(const std::string& groupName) {
+  map<std::string, ImageAttrGroupHDF5>::iterator pos = itsGroupMap.find(groupName);
   if (pos != itsGroupMap.end()) {
     pos->second.flush(*itsGroup, groupName);
     pos->second = ImageAttrGroupHDF5();

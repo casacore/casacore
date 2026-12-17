@@ -30,6 +30,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/Tables/Table.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -59,12 +60,12 @@ namespace TableParseUtil {
 // If <src>alwaysOpen=False</src> the table will only be looked up,
 // but not opened if not found. This is meant for concatenated tables
 // in TaQLNodeHandler.
-Table getTable(int tabnr, const String& name, const Table& ftab,
+Table getTable(int tabnr, const std::string& name, const Table& ftab,
                const std::vector<const Table*>& tempTables,
                const std::vector<TableParseQuery*>& stack, bool alwaysOpen = true);
 
 // Open the parent table of a subtable.
-Table openParentTable(const String& fullName, const String& subTableName,
+Table openParentTable(const std::string& fullName, const std::string& subTableName,
                       const std::vector<const Table*>& tempTables,
                       const std::vector<TableParseQuery*>& stack);
 
@@ -84,19 +85,19 @@ Table openParentTable(const String& fullName, const String& subTableName,
 // If allowNoKey is true, a single :: is allowed, otherwise the name is invalid.
 // If the name is invalid, exceptions are only thrown if checkError=True.
 // Otherwise the name is treated as a normal name without keyword.
-bool splitName(String& shorthand, String& columnName, Vector<String>& fieldNames,
-               const String& name, bool checkError, bool isKeyword, bool allowNoKey);
+bool splitName(std::string& shorthand, std::string& columnName, Vector<std::string>& fieldNames,
+               const std::string& name, bool checkError, bool isKeyword, bool allowNoKey);
 
 // Define a field with the given data type in the Record.
-void setRecFld(RecordInterface& rec, const String& name, const String& dtype,
+void setRecFld(RecordInterface& rec, const std::string& name, const std::string& dtype,
                const ValueHolder& vh);
 
 // Get the type string. If empty, it is made from the given
 // data type.
-String getTypeString(const String& typeStr, DataType type);
+std::string getTypeString(const std::string& typeStr, DataType type);
 
 // Find the names of all stored columns in a table.
-Block<String> getStoredColumns(const Table& tab);
+Block<std::string> getStoredColumns(const Table& tab);
 
 // Make an array from the contents of a column in a subquery.
 TableExprNode getColSet(const Table& table);

@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/TaQL/ExprNodeRep.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # This file defines classes derived from TableExprNode representing
@@ -182,7 +184,7 @@ class TableExprNodePlusString : public TableExprNodePlus {
  public:
   TableExprNodePlusString(const TableExprNodeRep&);
   ~TableExprNodePlusString();
-  String getString(const TableExprId& id);
+  std::string getString(const TableExprId& id);
 };
 
 // <summary>

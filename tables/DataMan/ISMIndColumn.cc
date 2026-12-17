@@ -30,13 +30,14 @@
 #include <casacore/casa/Arrays/Array.h>
 #include <casacore/casa/Arrays/Slicer.h>
 #include <casacore/casa/BasicSL/Complex.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/OS/CanonicalConversion.h>
 #include <casacore/casa/OS/LECanonicalConversion.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
 #include <casacore/casa/stdio.h>  // for snprintf
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -134,7 +135,7 @@ StIndArray* ISMIndColumn::getArrayPtr(rownr_t rownr) {
 StIndArray* ISMIndColumn::getShape(rownr_t rownr) {
   StIndArray* ptr = getArrayPtr(rownr);
   if (ptr == nullptr) {
-    throw DataManInvOper("ISM: no array in row " + String(std::to_string(rownr)) + " in column " +
+    throw DataManInvOper("ISM: no array in row " + std::to_string(rownr) + " in column " +
                          columnName() + " of " + stmanPtr_p->fileName());
   }
   ptr->getShape(*iosfile_p);

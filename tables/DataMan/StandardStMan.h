@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/DataMan/SSMBase.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -165,7 +167,7 @@ class StandardStMan : public SSMBase {
   // and not too small for large tables.
   // <group>
   explicit StandardStMan(int bucketSize = 0, unsigned int cacheSize = 1);
-  explicit StandardStMan(const String& dataManagerName, int bucketSize = 0,
+  explicit StandardStMan(const std::string& dataManagerName, int bucketSize = 0,
                          unsigned int cacheSize = 1);
   // </group>
 

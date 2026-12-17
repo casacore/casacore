@@ -29,6 +29,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/TypeIO.h>
 #include <memory>
+#include <string>
 // # The following should be a declaration. But our Complex & DComplex classes
 // # are a typedef hence this does not work. Replace the following with
 // # forward declarations when Complex and DComplex are no longer typedefs.
@@ -38,7 +39,6 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class DataConversion;
 class ByteIO;
-class String;
 
 // <summary>Class for IO in a converted format.</summary>
 
@@ -107,7 +107,7 @@ class ConversionIO : public TypeIO {
   virtual size_t write(size_t nvalues, const double* data);
   virtual size_t write(size_t nvalues, const Complex* value);
   virtual size_t write(size_t nvalues, const DComplex* value);
-  virtual size_t write(size_t nvalues, const String* value);
+  virtual size_t write(size_t nvalues, const std::string* value);
   // </group>
 
   // Read the values from the ByteIO object and convert them.
@@ -126,7 +126,7 @@ class ConversionIO : public TypeIO {
   virtual size_t read(size_t nvalues, double* data);
   virtual size_t read(size_t nvalues, Complex* value);
   virtual size_t read(size_t nvalues, DComplex* value);
-  virtual size_t read(size_t nvalues, String* value);
+  virtual size_t read(size_t nvalues, std::string* value);
   // </group>
 
  private:

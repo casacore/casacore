@@ -24,7 +24,6 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/ms/MeasurementSets/MSProcessor.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/SetupNewTab.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/ColDescSet.h>
@@ -36,11 +35,13 @@
 #include <casacore/casa/Logging/LogIO.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 MSProcessor::MSProcessor() : hasBeenDestroyed_p(true) {}
 
-MSProcessor::MSProcessor(const String &tableName, TableOption option)
+MSProcessor::MSProcessor(const std::string &tableName, TableOption option)
     : MSTable<MSProcessorEnums>(tableName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -49,7 +50,8 @@ MSProcessor::MSProcessor(const String &tableName, TableOption option)
                   "table is not a valid MSProcessor"));
 }
 
-MSProcessor::MSProcessor(const String &tableName, const String &tableDescName, TableOption option)
+MSProcessor::MSProcessor(const std::string &tableName, const std::string &tableDescName,
+                         TableOption option)
     : MSTable<MSProcessorEnums>(tableName, tableDescName, option), hasBeenDestroyed_p(false) {
   // verify that the now opened table is valid
   if (!validate(this->tableDesc()))
@@ -138,8 +140,8 @@ MSTableMaps MSProcessor::initMaps() {
   return maps;
 }
 
-MSProcessor MSProcessor::referenceCopy(const String &newTableName,
-                                       const Block<String> &writableColumns) const {
+MSProcessor MSProcessor::referenceCopy(const std::string &newTableName,
+                                       const Block<std::string> &writableColumns) const {
   return MSProcessor(MSTable<MSProcessorEnums>::referenceCopy(newTableName, writableColumns));
 }
 

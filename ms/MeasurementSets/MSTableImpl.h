@@ -31,10 +31,10 @@
 #include <casacore/ms/MeasurementSets/MeasurementSet.h>
 #include <casacore/casa/Utilities/DataType.h>
 #include <casacore/tables/Tables/Table.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <map>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -90,10 +90,10 @@ class MSTableImpl {
   // <thrown>
   //   <li> AipsError
   // </thrown>
-  static void addColumnToDesc(TableDesc& td, const String& colName, int colDType,
-                              const String& colComment, const String& colUnit,
-                              const String& colMeasure, int ndim, const IPosition& shape,
-                              int option, const String& refCol);
+  static void addColumnToDesc(TableDesc& td, const std::string& colName, int colDType,
+                              const std::string& colComment, const std::string& colUnit,
+                              const std::string& colMeasure, int ndim, const IPosition& shape,
+                              int option, const std::string& refCol);
 
   // add a keyword to a TableDesc
   // An exception is thrown for an invalid data type.  This indicates a
@@ -101,31 +101,32 @@ class MSTableImpl {
   // <thrown>
   //   <li> AipsError
   // </thrown>
-  static void addKeyToDesc(TableDesc& td, const String& keyName, int keyDType,
-                           const String& keyComment);
+  static void addKeyToDesc(TableDesc& td, const std::string& keyName, int keyDType,
+                           const std::string& keyComment);
 
   // add a MeasureColumn for the specified Measure, with default reference
-  static void addMeasColumn(TableDesc& td, const String& colName, const String& colMeasure,
-                            const String& refCol);
+  static void addMeasColumn(TableDesc& td, const std::string& colName,
+                            const std::string& colMeasure, const std::string& refCol);
 
   // Add the compress option for the given column to the TableDesc.
-  static void addColumnCompression(TableDesc&, const String& colName, bool autoScale,
-                                   const String& type);
+  static void addColumnCompression(TableDesc&, const std::string& colName, bool autoScale,
+                                   const std::string& type);
 
   // Setup the compression data managers if needed.
   static SetupNewTable& setupCompression(SetupNewTable&);
 
   // Define an entry in the column maps
-  static void colMapDef(std::map<int, String>& colMap, std::map<int, int>& colDTypeMap,
-                        std::map<int, String>& colCommentMap, std::map<int, String>& colUnitMap,
-                        std::map<int, String>& colMeasureTypeMap, int col, const String& colName,
-                        int colType, const String& colComment, const String& colUnit,
-                        const String& colMeasureType);
+  static void colMapDef(std::map<int, std::string>& colMap, std::map<int, int>& colDTypeMap,
+                        std::map<int, std::string>& colCommentMap,
+                        std::map<int, std::string>& colUnitMap,
+                        std::map<int, std::string>& colMeasureTypeMap, int col,
+                        const std::string& colName, int colType, const std::string& colComment,
+                        const std::string& colUnit, const std::string& colMeasureType);
 
   // Define an entry in the keyword maps
-  static void keyMapDef(std::map<int, String>& keyMap, std::map<int, int>& keyDTypeMap,
-                        std::map<int, String>& keyCommentMap, int key, const String& keyName,
-                        int keyType, const String& keyComment);
+  static void keyMapDef(std::map<int, std::string>& keyMap, std::map<int, int>& keyDTypeMap,
+                        std::map<int, std::string>& keyCommentMap, int key,
+                        const std::string& keyName, int keyType, const std::string& keyComment);
 
   // tableDesc convenience functions
   // <group>
@@ -140,8 +141,8 @@ class MSTableImpl {
 
   // Return a table that references all columns in this table except for
   // those given in writableColumns, those are empty and writable.
-  static Table referenceCopy(const Table& tab, const String& newTableName,
-                             const Block<String>& writableColumns);
+  static Table referenceCopy(const Table& tab, const std::string& newTableName,
+                             const Block<std::string>& writableColumns);
 
   // Define the initialization function for each MS table type.
   // <group>

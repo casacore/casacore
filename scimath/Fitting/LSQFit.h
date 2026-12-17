@@ -759,15 +759,15 @@ class LSQFit {
   // returned if an invalid record is given. A valid record will return true.
   // Error messages are postfixed to error.
   // <group>
-  bool fromRecord(String &error, const RecordInterface &in);
+  bool fromRecord(std::string &error, const RecordInterface &in);
   // </group>
   // Create a record from an LSQFit object.
   // The return will be false and an error
   // message generated only if the object does not contain a valid object.
   // Error messages are postfixed to error.
-  bool toRecord(String &error, RecordInterface &out) const;
+  bool toRecord(std::string &error, RecordInterface &out) const;
   // Get identification of record
-  const String &ident() const;
+  const std::string &ident() const;
   //
   // Save or restore using AipsIO.
   // <group>
@@ -791,25 +791,25 @@ class LSQFit {
 
   // Record field names
   // <group>
-  static const String recid;
-  static const String state;
-  static const String nun;
-  static const String ncon;
-  static const String prec;
-  static const String startnon;
-  static const String nonlin;
-  static const String rank;
-  static const String nnc;
-  static const String piv;
-  static const String constr;
-  static const String known;
-  static const String errors;
-  static const String sol;
-  static const String lar;
-  static const String wsol;
-  static const String wcov;
-  static const String nceq;
-  static const String nar;
+  static const std::string recid;
+  static const std::string state;
+  static const std::string nun;
+  static const std::string ncon;
+  static const std::string prec;
+  static const std::string startnon;
+  static const std::string nonlin;
+  static const std::string rank;
+  static const std::string nnc;
+  static const std::string piv;
+  static const std::string constr;
+  static const std::string known;
+  static const std::string errors;
+  static const std::string sol;
+  static const std::string lar;
+  static const std::string wsol;
+  static const std::string wcov;
+  static const std::string nceq;
+  static const std::string nar;
   // </group>
 
   // # Data

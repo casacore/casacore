@@ -33,7 +33,6 @@
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
-class String;
 class Table;
 class TableMeasRefDesc;
 class TableMeasValueDesc;
@@ -206,7 +205,7 @@ class TableMeasValueDesc;
 //    ArrayColumnDesc<Double> cdOffset("OffsetCol", "Variable Offset col");
 //
 //    // A column for the variable reference code
-//    ScalarColumnDesc<String> cdRef("RefCol", "Variable reference column");
+//    ScalarColumnDesc<std::string> cdRef("RefCol", "Variable reference column");
 //
 //    // The main (value) column for the Measure column
 //    ArrayColumnDesc<Double> cdTime("Time", "MEpoch column");

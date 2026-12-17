@@ -26,7 +26,6 @@
 #include <casacore/casa/OS/Directory.h>
 #include <casacore/casa/OS/RegularFile.h>
 #include <casacore/casa/OS/SymLink.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/GenSort.h>
@@ -37,6 +36,8 @@
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary>
 // Test program for class Directory.
 // </summary>
@@ -63,10 +64,10 @@ void doIt(bool doExcp) {
 
   {
     // Directory::shellExpand
-    Vector<String> list(1);
+    Vector<std::string> list(1);
     list(0) = "tDirectory_tmp/*";
-    Vector<String> list2 = Directory::shellExpand(list, false);
-    Vector<String> list3 = Directory::shellExpand(list, true);
+    Vector<std::string> list2 = Directory::shellExpand(list, false);
+    Vector<std::string> list3 = Directory::shellExpand(list, true);
 
     genSort(list2);
     genSort(list3);
@@ -98,12 +99,12 @@ void doIt(bool doExcp) {
     }
     //
     AlwaysAssertExit(list3.nelements() == 6);
-    AlwaysAssertExit(list3(0) == String("linkDir"));
-    AlwaysAssertExit(list3(1) == String("test1"));
-    AlwaysAssertExit(list3(2) == String("test2"));
-    AlwaysAssertExit(list3(3) == String("test5"));
-    AlwaysAssertExit(list3(4) == String("testFile"));
-    AlwaysAssertExit(list3(5) == String("testLink"));
+    AlwaysAssertExit(list3(0) == "linkDir");
+    AlwaysAssertExit(list3(1) == "test1");
+    AlwaysAssertExit(list3(2) == "test2");
+    AlwaysAssertExit(list3(3) == "test5");
+    AlwaysAssertExit(list3(4) == "testFile");
+    AlwaysAssertExit(list3(5) == "testLink");
     //
     list2.resize(0);
     list3.resize(0);
@@ -136,11 +137,11 @@ void doIt(bool doExcp) {
     }
     //
     AlwaysAssertExit(list3.nelements() == 5);
-    AlwaysAssertExit(list3(0) == String("test1"));
-    AlwaysAssertExit(list3(1) == String("test2"));
-    AlwaysAssertExit(list3(2) == String("test5"));
-    AlwaysAssertExit(list3(3) == String("testFile"));
-    AlwaysAssertExit(list3(4) == String("testLink"));
+    AlwaysAssertExit(list3(0) == "test1");
+    AlwaysAssertExit(list3(1) == "test2");
+    AlwaysAssertExit(list3(2) == "test5");
+    AlwaysAssertExit(list3(3) == "testFile");
+    AlwaysAssertExit(list3(4) == "testLink");
     //
     list2.resize(0);
     list3.resize(0);
@@ -157,18 +158,18 @@ void doIt(bool doExcp) {
     }
     //
     AlwaysAssertExit(list3.nelements() == 1);
-    AlwaysAssertExit(list3(0) == String("linkDir"));
+    AlwaysAssertExit(list3(0) == "linkDir");
   }
 
   {
     // Directory::find
-    Vector<String> found = tmp.find(Regex(Regex::fromString("test1")));
+    Vector<std::string> found = tmp.find(Regex(Regex::fromString("test1")));
     genSort(found);
     cout << found << endl;
-    Vector<String> found1 = tmp.find(Regex("test[12]"), true);
+    Vector<std::string> found1 = tmp.find(Regex("test[12]"), true);
     genSort(found1);
     cout << found1 << endl;
-    Vector<String> found2 = tmp.find(Regex(".*"), true);
+    Vector<std::string> found2 = tmp.find(Regex(".*"), true);
     genSort(found2);
     cout << found2 << endl;
   }

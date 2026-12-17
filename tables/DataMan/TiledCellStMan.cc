@@ -33,21 +33,22 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Utilities/DataType.h>
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Utilities/BinarySearch.h>
 #include <casacore/casa/IO/AipsIO.h>
 #include <casacore/casa/IO/ArrayIO.h>
 #include <casacore/tables/DataMan/DataManError.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TiledCellStMan::TiledCellStMan() : TiledStMan() {}
 
-TiledCellStMan::TiledCellStMan(const String& hypercolumnName, const IPosition& defaultTileShape,
-                               uint64_t maximumCacheSize)
+TiledCellStMan::TiledCellStMan(const std::string& hypercolumnName,
+                               const IPosition& defaultTileShape, uint64_t maximumCacheSize)
     : TiledStMan(hypercolumnName, maximumCacheSize), defaultTileShape_p(defaultTileShape) {}
 
-TiledCellStMan::TiledCellStMan(const String& hypercolumnName, const Record& spec)
+TiledCellStMan::TiledCellStMan(const std::string& hypercolumnName, const Record& spec)
     : TiledStMan(hypercolumnName, 0) {
   if (spec.isDefined("DEFAULTTILESHAPE")) {
     defaultTileShape_p = IPosition(spec.toArrayInt("DEFAULTTILESHAPE"));
@@ -65,12 +66,12 @@ DataManager* TiledCellStMan::clone() const {
   return smp;
 }
 
-DataManager* TiledCellStMan::makeObject(const String& group, const Record& spec) {
+DataManager* TiledCellStMan::makeObject(const std::string& group, const Record& spec) {
   TiledCellStMan* smp = new TiledCellStMan(group, spec);
   return smp;
 }
 
-String TiledCellStMan::dataManagerType() const { return "TiledCellStMan"; }
+std::string TiledCellStMan::dataManagerType() const { return "TiledCellStMan"; }
 
 IPosition TiledCellStMan::defaultTileShape() const { return defaultTileShape_p; }
 
@@ -81,7 +82,8 @@ void TiledCellStMan::setShape(rownr_t, TSMCube* hypercube, const IPosition& shap
   hypercube->setShape(shape, tileShape);
 }
 
-void TiledCellStMan::setupCheck(const TableDesc& tableDesc, const Vector<String>& dataNames) const {
+void TiledCellStMan::setupCheck(const TableDesc& tableDesc,
+                                const Vector<std::string>& dataNames) const {
   // The data columns should only contain arrays matching the
   // dimensionality of the hypercolumn.
   for (unsigned int i = 0; i < dataNames.nelements(); i++) {

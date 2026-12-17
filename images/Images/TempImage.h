@@ -32,6 +32,8 @@
 #include <casacore/lattices/Lattices/TiledShape.h>
 #include <casacore/lattices/Lattices/TempLattice.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -120,7 +122,7 @@ class TempImage : public ImageInterface<T> {
   virtual ImageInterface<T>* cloneII() const;
 
   // Get the image type (returns name of derived class).
-  virtual String imageType() const;
+  virtual std::string imageType() const;
 
   // Is the TempImage paged to disk?
   virtual bool isPaged() const;
@@ -137,7 +139,7 @@ class TempImage : public ImageInterface<T> {
   // the name as a keyword.
   // If the given regionName is the empty string,
   // the default pixelmask is unset.
-  virtual void setDefaultMask(const String& maskName);
+  virtual void setDefaultMask(const std::string& maskName);
 
   // Delete the pixel mask attached to the TempImage.
   // Does nothing if there isn't one
@@ -151,7 +153,7 @@ class TempImage : public ImageInterface<T> {
   // (which can be Any).
   // If a mask removed is the default mask, the image gets unmasked.
   // <br>Optionally an exception is thrown if the region does not exist.
-  virtual void removeRegion(const String& name, RegionHandler::GroupType = RegionHandler::Any,
+  virtual void removeRegion(const std::string& name, RegionHandler::GroupType = RegionHandler::Any,
                             bool throwIfUnknown = true);
 
   // Attach a mask to the TempImage.
@@ -195,7 +197,7 @@ class TempImage : public ImageInterface<T> {
 
   // Return the name of the current TempImage object.
   // It is always "Temporary_Image"
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // Return the shape of the image
   virtual IPosition shape() const;
@@ -277,7 +279,7 @@ class TempImage : public ImageInterface<T> {
 
  private:
   void applyMaskSpecifier(const MaskSpecifier&);
-  void applyMask(const String& maskName);
+  void applyMask(const std::string& maskName);
 
   TempLattice<T>* mapPtr_p;
   Lattice<bool>* maskPtr_p;

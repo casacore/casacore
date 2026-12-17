@@ -30,6 +30,8 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Arrays/Vector.h>
 
+#include <string>
+
 using namespace std;
 
 namespace casacore {
@@ -39,8 +41,8 @@ ImageAttrHandlerCasa::ImageAttrHandlerCasa() : itsCanAdd(false) {}
 ImageAttrHandlerCasa::~ImageAttrHandlerCasa() {}
 
 void ImageAttrHandlerCasa::flush() {
-  for (map<String, ImageAttrGroupCasa>::iterator it = itsGroupMap.begin(); it != itsGroupMap.end();
-       ++it) {
+  for (map<std::string, ImageAttrGroupCasa>::iterator it = itsGroupMap.begin();
+       it != itsGroupMap.end(); ++it) {
     it->second.flush();
   }
 }
@@ -68,22 +70,22 @@ ImageAttrHandlerCasa& ImageAttrHandlerCasa::attachTable(const Table& image, bool
   return *this;
 }
 
-bool ImageAttrHandlerCasa::hasGroup(const String& groupName) {
+bool ImageAttrHandlerCasa::hasGroup(const std::string& groupName) {
   return (itsGroupMap.find(groupName) != itsGroupMap.end());
 }
 
-Vector<String> ImageAttrHandlerCasa::groupNames() const {
-  Vector<String> names(itsGroupMap.size());
+Vector<std::string> ImageAttrHandlerCasa::groupNames() const {
+  Vector<std::string> names(itsGroupMap.size());
   unsigned int i = 0;
-  for (map<String, ImageAttrGroupCasa>::const_iterator it = itsGroupMap.begin();
+  for (map<std::string, ImageAttrGroupCasa>::const_iterator it = itsGroupMap.begin();
        it != itsGroupMap.end(); ++it) {
     names[i++] = it->first;
   }
   return names;
 }
 
-ImageAttrGroup& ImageAttrHandlerCasa::openGroup(const String& groupName) {
-  map<String, ImageAttrGroupCasa>::iterator pos = itsGroupMap.find(groupName);
+ImageAttrGroup& ImageAttrHandlerCasa::openGroup(const std::string& groupName) {
+  map<std::string, ImageAttrGroupCasa>::iterator pos = itsGroupMap.find(groupName);
   if (pos == itsGroupMap.end()) {
     throw AipsError("ImageAttrHandlerCasa: group " + groupName + " does not exist");
   }
@@ -94,7 +96,7 @@ ImageAttrGroup& ImageAttrHandlerCasa::openGroup(const String& groupName) {
   return pos->second;
 }
 
-ImageAttrGroup& ImageAttrHandlerCasa::createGroup(const String& groupName) {
+ImageAttrGroup& ImageAttrHandlerCasa::createGroup(const std::string& groupName) {
   if (hasGroup(groupName)) {
     throw AipsError("ImageAttrHandlerCasa: group " + groupName +
                     " cannot be created; it already exists");
@@ -117,8 +119,8 @@ ImageAttrGroup& ImageAttrHandlerCasa::createGroup(const String& groupName) {
   return itsGroupMap[groupName] = ImageAttrGroupCasa(itsImageTable, groupName);
 }
 
-void ImageAttrHandlerCasa::closeGroup(const String& groupName) {
-  map<String, ImageAttrGroupCasa>::iterator pos = itsGroupMap.find(groupName);
+void ImageAttrHandlerCasa::closeGroup(const std::string& groupName) {
+  map<std::string, ImageAttrGroupCasa>::iterator pos = itsGroupMap.find(groupName);
   if (pos != itsGroupMap.end()) {
     pos->second.flush();
     pos->second = ImageAttrGroupCasa();

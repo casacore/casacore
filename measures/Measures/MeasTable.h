@@ -38,6 +38,7 @@
 
 #include <mutex>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -239,9 +240,9 @@ class MeasTable {
   // Called using theirObsInitOnce.
   static void initObservatories();
   // Get list of all observatories
-  static const Vector<String> &Observatories();
+  static const Vector<std::string> &Observatories();
   // Get position of observatory nam (false if not present)
-  static bool Observatory(MPosition &obs, const String &nam);
+  static bool Observatory(MPosition &obs, const std::string &nam);
 
   // Get _absolute_ path to AntennaResponses table of observatory
   // <src>nam</src>. It returns false if no _valid_ path can be found or the
@@ -250,7 +251,7 @@ class MeasTable {
   // Observatories table even if it doesn't describe a valid path; if the
   // entry is not an absolute path, the data directory name will be
   // prepended and validity verified.
-  static bool AntennaResponsesPath(String &antRespPath, const String &nam);
+  static bool AntennaResponsesPath(std::string &antRespPath, const std::string &nam);
   // </group>
 
   // Source list positions
@@ -259,9 +260,9 @@ class MeasTable {
   // Called using theirSrcInitOnce.
   static void initSources();
   // Get list of all sources
-  static const Vector<String> &Sources();
+  static const Vector<std::string> &Sources();
   // Get position of source <src>nam</src> (false if not present)
-  static bool Source(MDirection &obs, const String &nam);
+  static bool Source(MDirection &obs, const std::string &nam);
   // </group>
 
   // Rest frequencies
@@ -270,9 +271,9 @@ class MeasTable {
   // Called using theirLinesInitOnce.
   static void initLines();
   // Get list of all frequencies
-  static const Vector<String> &Lines();
+  static const Vector<std::string> &Lines();
   // Get frequency of line name (false if not present)
-  static bool Line(MFrequency &obs, const String &nam);
+  static bool Line(MFrequency &obs, const std::string &nam);
   // </group>
 
   // Initialise list of IGRF data
@@ -533,20 +534,20 @@ class MeasTable {
   // Observatories table data
   // <group>
   static std::once_flag theirObsInitOnceFlag;
-  static Vector<String> obsNams;
+  static Vector<std::string> obsNams;
   static Vector<MPosition> obsPos;
-  static Vector<String> antResponsesPath;
+  static Vector<std::string> antResponsesPath;
   // </group>
   // Spectral line table data
   // <group>
   static std::once_flag theirLinesInitOnceFlag;
-  static Vector<String> lineNams;
+  static Vector<std::string> lineNams;
   static Vector<MFrequency> linePos;
   // </group>
   // Sources table data
   // <group>
   static std::once_flag theirSrcInitOnceFlag;
-  static Vector<String> srcNams;
+  static Vector<std::string> srcNams;
   static Vector<MDirection> srcPos;
   // </group>
   // IGRF data

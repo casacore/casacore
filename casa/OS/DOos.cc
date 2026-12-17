@@ -32,12 +32,14 @@
 #include <casacore/casa/OS/DirectoryIterator.h>
 #include <casacore/casa/OS/SymLink.h>
 #include <casacore/casa/IO/LockFile.h>
-#include <casacore/casa/BasicSL/String.h>
+#include <algorithm>
 #include <casacore/casa/Exceptions/Error.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-Vector<bool> DOos::isValidPathName(const Vector<String>& pathName) {
+Vector<bool> DOos::isValidPathName(const Vector<std::string>& pathName) {
   Vector<bool> result(pathName.nelements());
   for (unsigned int i = 0; i < pathName.nelements(); i++) {
     if (pathName(i).empty()) {
@@ -50,7 +52,7 @@ Vector<bool> DOos::isValidPathName(const Vector<String>& pathName) {
   return result;
 }
 
-Vector<bool> DOos::fileExists(const Vector<String>& pathName, bool follow) {
+Vector<bool> DOos::fileExists(const Vector<std::string>& pathName, bool follow) {
   Vector<bool> result(pathName.nelements());
   for (unsigned int i = 0; i < pathName.nelements(); i++) {
     if (pathName(i).empty()) {
@@ -66,8 +68,8 @@ Vector<bool> DOos::fileExists(const Vector<String>& pathName, bool follow) {
   return result;
 }
 
-Vector<String> DOos::fileType(const Vector<String>& pathName, bool follow) {
-  Vector<String> result(pathName.nelements());
+Vector<std::string> DOos::fileType(const Vector<std::string>& pathName, bool follow) {
+  Vector<std::string> result(pathName.nelements());
   for (unsigned int i = 0; i < pathName.nelements(); i++) {
     File file(pathName(i));
     if (file.isRegular(follow)) {
@@ -90,8 +92,9 @@ Vector<String> DOos::fileType(const Vector<String>& pathName, bool follow) {
   return result;
 }
 
-Vector<String> DOos::fileNames(const String& directoryName, const String& fileNamePattern,
-                               const String& fileTypes, bool all, bool follow) {
+Vector<std::string> DOos::fileNames(const std::string& directoryName,
+                                    const std::string& fileNamePattern,
+                                    const std::string& fileTypes, bool all, bool follow) {
   // Determine if and how to select on file type.
   bool takeRegular = (fileTypes.find('r') != std::string::npos);
   bool takeDirectory = (fileTypes.find('d') != std::string::npos);
@@ -103,7 +106,7 @@ Vector<String> DOos::fileNames(const String& directoryName, const String& fileNa
   bool checkAcc = (takeReadable || takeWritable || takeExecutable);
   bool check = (checkType || checkAcc);
   // Set up the iterator. Default pattern is all.
-  Vector<String> result;
+  Vector<std::string> result;
   Directory dir(directoryName);
   unsigned int n = 0;
   DirectoryIterator iter(dir);
@@ -113,7 +116,7 @@ Vector<String> DOos::fileNames(const String& directoryName, const String& fileNa
   // Iterate through the directory and add matching name to result.
   // Skip names starting with . if all is false.
   for (; !iter.pastEnd(); iter++) {
-    String name = iter.name();
+    std::string name = iter.name();
     if (name[0] != '.' || all) {
       if (check) {
         File file(directoryName + '/' + name);
@@ -140,7 +143,7 @@ Vector<String> DOos::fileNames(const String& directoryName, const String& fileNa
   return result;
 }
 
-void DOos::makeDirectory(const Vector<String>& directoryName, bool makeParent) {
+void DOos::makeDirectory(const Vector<std::string>& directoryName, bool makeParent) {
   for (unsigned int i = 0; i < directoryName.nelements(); i++) {
     File file(directoryName(i));
     if (file.exists()) {
@@ -148,9 +151,9 @@ void DOos::makeDirectory(const Vector<String>& directoryName, bool makeParent) {
     }
     // First make parent directory if allowed and if needed.
     if (makeParent) {
-      String parent = Path(directoryName(i)).dirName();
+      std::string parent = Path(directoryName(i)).dirName();
       if (!File(parent).exists()) {
-        Vector<String> parName(1);
+        Vector<std::string> parName(1);
         parName(0) = parent;
         makeDirectory(parName, makeParent);
       }
@@ -160,31 +163,31 @@ void DOos::makeDirectory(const Vector<String>& directoryName, bool makeParent) {
   }
 }
 
-Vector<String> DOos::fullName(const Vector<String>& fileName) {
-  Vector<String> result(fileName.nelements());
+Vector<std::string> DOos::fullName(const Vector<std::string>& fileName) {
+  Vector<std::string> result(fileName.nelements());
   for (unsigned int i = 0; i < fileName.nelements(); i++) {
     result(i) = Path(fileName(i)).absoluteName();
   }
   return result;
 }
 
-Vector<String> DOos::dirName(const Vector<String>& fileName) {
-  Vector<String> result(fileName.nelements());
+Vector<std::string> DOos::dirName(const Vector<std::string>& fileName) {
+  Vector<std::string> result(fileName.nelements());
   for (unsigned int i = 0; i < fileName.nelements(); i++) {
     result(i) = Path(Path(fileName(i)).absoluteName()).dirName();
   }
   return result;
 }
 
-Vector<String> DOos::baseName(const Vector<String>& fileName) {
-  Vector<String> result(fileName.nelements());
+Vector<std::string> DOos::baseName(const Vector<std::string>& fileName) {
+  Vector<std::string> result(fileName.nelements());
   for (unsigned int i = 0; i < fileName.nelements(); i++) {
     result(i) = Path(Path(fileName(i)).absoluteName()).baseName();
   }
   return result;
 }
 
-Vector<double> DOos::fileTime(const Vector<String>& fileName, int whichTime, bool follow) {
+Vector<double> DOos::fileTime(const Vector<std::string>& fileName, int whichTime, bool follow) {
   Vector<double> result(fileName.nelements());
   for (unsigned int i = 0; i < fileName.nelements(); i++) {
     File file(fileName(i));
@@ -209,7 +212,7 @@ Vector<double> DOos::fileTime(const Vector<String>& fileName, int whichTime, boo
   return result;
 }
 
-Vector<double> DOos::totalSize(const Vector<String>& fileName, bool follow) {
+Vector<double> DOos::totalSize(const Vector<std::string>& fileName, bool follow) {
   Vector<double> result(fileName.nelements());
   for (unsigned int i = 0; i < fileName.nelements(); i++) {
     File file(fileName(i));
@@ -233,7 +236,7 @@ Vector<double> DOos::totalSize(const Vector<String>& fileName, bool follow) {
   return result;
 }
 
-double DOos::totalSize(const String& fileName, bool follow) {
+double DOos::totalSize(const std::string& fileName, bool follow) {
   File file(fileName);
   double size = 0;
   if (file.exists()) {
@@ -252,14 +255,14 @@ double DOos::totalSize(const String& fileName, bool follow) {
   return size;
 }
 
-Vector<double> DOos::freeSpace(const Vector<String>& fileName, bool follow) {
+Vector<double> DOos::freeSpace(const Vector<std::string>& fileName, bool follow) {
   Vector<double> result(fileName.nelements());
   for (unsigned int i = 0; i < fileName.nelements(); i++) {
     File file(fileName(i));
     if (file.isDirectory(follow)) {
       result(i) = Directory(file).freeSpace();
     } else if (file.isRegular(follow) || file.isSymLink()) {
-      String name = Path(Path(fileName(i)).absoluteName()).dirName();
+      std::string name = Path(Path(fileName(i)).absoluteName()).dirName();
       result(i) = Directory(name).freeSpace();
     } else {
       throw(AipsError("DOos::freeSpace - file " + fileName(i) + " does not exist"));
@@ -268,7 +271,7 @@ Vector<double> DOos::freeSpace(const Vector<String>& fileName, bool follow) {
   return result;
 }
 
-void DOos::copy(const String& to, const String& from, bool overwrite, bool follow) {
+void DOos::copy(const std::string& to, const std::string& from, bool overwrite, bool follow) {
   File file(from);
   if (!file.exists()) {
     throw(AipsError("DOos::copy - file " + from + " does not exist"));
@@ -286,7 +289,7 @@ void DOos::copy(const String& to, const String& from, bool overwrite, bool follo
   }
 }
 
-void DOos::move(const String& to, const String& from, bool overwrite, bool follow) {
+void DOos::move(const std::string& to, const std::string& from, bool overwrite, bool follow) {
   File file(from);
   if (!file.exists()) {
     throw(AipsError("DOos::move - file " + from + " does not exist"));
@@ -304,11 +307,12 @@ void DOos::move(const String& to, const String& from, bool overwrite, bool follo
   }
 }
 
-void DOos::remove(const String& fileName, bool recursive, bool mustExist, bool follow) {
-  remove(Vector<String>(1, fileName), recursive, mustExist, follow);
+void DOos::remove(const std::string& fileName, bool recursive, bool mustExist, bool follow) {
+  remove(Vector<std::string>(1, fileName), recursive, mustExist, follow);
 }
 
-void DOos::remove(const Vector<String>& fileNames, bool recursive, bool mustExist, bool follow) {
+void DOos::remove(const Vector<std::string>& fileNames, bool recursive, bool mustExist,
+                  bool follow) {
   unsigned int i;
   if (mustExist) {
     for (i = 0; i < fileNames.nelements(); i++) {
@@ -342,7 +346,7 @@ void DOos::remove(const Vector<String>& fileNames, bool recursive, bool mustExis
   }
 }
 
-Vector<int> DOos::lockInfo(const String& tableName) {
+Vector<int> DOos::lockInfo(const std::string& tableName) {
   Vector<int> result(3);
   unsigned int pid;
   bool permLocked;

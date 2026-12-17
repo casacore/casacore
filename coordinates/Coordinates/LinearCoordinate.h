@@ -31,6 +31,8 @@
 #include <casacore/casa/Arrays/Vector.h>
 #include <wcslib/wcs.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 template <class T>
@@ -77,8 +79,8 @@ class Quantum;
 //    Vector<Double> crval(1); crval = 100.0;
 //    Vector<Double> cdelt(1); cdelt = -10.0;
 //    Matrix<Double> pc(1,1); pc= 0; pc.diagonal() = 1.0;
-//    Vector<String> name(1);  name = "length";
-//    Vector<String> units(1); units = "km";
+//    Vector<std::string> name(1);  name = "length";
+//    Vector<std::string> units(1); units = "km";
 //
 //    LinearCoordinate lin(names, units, crval, cdelt, pc, crpix);
 // </srcblock>
@@ -120,7 +122,7 @@ class LinearCoordinate : public Coordinate {
   LinearCoordinate(unsigned int naxes = 1);
 
   // Construct the LinearCoordinate
-  LinearCoordinate(const Vector<String> &names, const Vector<String> &units,
+  LinearCoordinate(const Vector<std::string> &names, const Vector<std::string> &units,
                    const Vector<double> &refVal, const Vector<double> &inc,
                    const Matrix<double> &pc, const Vector<double> &refPix);
 
@@ -128,7 +130,7 @@ class LinearCoordinate : public Coordinate {
   // The units of the increment (<src>inc</src>) will be converted to
   // those of the reference value (<src>refVal</src>) which will
   // then serve as the units of the Coordinate.
-  LinearCoordinate(const Vector<String> &names, const Vector<Quantum<double>> &refVal,
+  LinearCoordinate(const Vector<std::string> &names, const Vector<Quantum<double>> &refVal,
                    const Vector<Quantum<double>> &inc, const Matrix<double> &pc,
                    const Vector<double> &refPix);
 
@@ -151,7 +153,7 @@ class LinearCoordinate : public Coordinate {
   virtual Coordinate::Type type() const;
 
   // Returns the String "Linear".
-  virtual String showType() const;
+  virtual std::string showType() const;
 
   // Returns the number of pixel/world axes. The number of axes is arbitrary,
   // however the number of world and pixel axes must at present be the same.
@@ -173,18 +175,18 @@ class LinearCoordinate : public Coordinate {
 
   // Return the requested attribute
   // <group>
-  virtual Vector<String> worldAxisNames() const;
+  virtual Vector<std::string> worldAxisNames() const;
   virtual Vector<double> referenceValue() const;
   virtual Vector<double> increment() const;
   virtual Matrix<double> linearTransform() const;
   virtual Vector<double> referencePixel() const;
-  virtual Vector<String> worldAxisUnits() const;
+  virtual Vector<std::string> worldAxisUnits() const;
   // </group>
 
   // Set the value of the requested attributed. Note that these just
   // change the internal values, they do not cause any recomputation.
   // <group>
-  virtual bool setWorldAxisNames(const Vector<String> &names);
+  virtual bool setWorldAxisNames(const Vector<std::string> &names);
   virtual bool setReferencePixel(const Vector<double> &refPix);
   virtual bool setLinearTransform(const Matrix<double> &pc);
   virtual bool setIncrement(const Vector<double> &inc);
@@ -194,11 +196,11 @@ class LinearCoordinate : public Coordinate {
   // Set the world axis units. Adjust the increment and
   // reference value by the ratio of the old and new units.
   // The units must be compatible with the current units.
-  virtual bool setWorldAxisUnits(const Vector<String> &units);
+  virtual bool setWorldAxisUnits(const Vector<std::string> &units);
 
   // Overwrite the world axis units with no compatibility
   // checks or adjustment.
-  bool overwriteWorldAxisUnits(const Vector<String> &units);
+  bool overwriteWorldAxisUnits(const Vector<std::string> &units);
 
   // Comparison function. Any private Double data members are compared
   // with the specified fractional tolerance.  Don't
@@ -222,12 +224,12 @@ class LinearCoordinate : public Coordinate {
 
   // Save the LinearCoordinate into the supplied record using the supplied field name.
   // The field must not already exist, otherwise <src>false</src> is returned.
-  virtual bool save(RecordInterface &container, const String &fieldName) const;
+  virtual bool save(RecordInterface &container, const std::string &fieldName) const;
 
   // Restore the LinearCoordinate from a record.
   // A null pointer means that the restoration did not succeed - probably
   // because fieldName doesn't exist or doesn't contain a CoordinateSystem.
-  static LinearCoordinate *restore(const RecordInterface &container, const String &fieldName);
+  static LinearCoordinate *restore(const RecordInterface &container, const std::string &fieldName);
 
   // Make a copy of the LinearCoordinate using new. The caller is responsible for calling
   // delete.
@@ -243,7 +245,7 @@ class LinearCoordinate : public Coordinate {
   // Make wcs structure
   void makeWCS(wcsprm &wcs, unsigned int naxis, const Vector<double> &refPix,
                const Vector<double> &refVal, const Vector<double> &incr, const Matrix<double> &pc,
-               const Vector<String> &units, const Vector<String> &names);
+               const Vector<std::string> &units, const Vector<std::string> &names);
 };
 
 }  // namespace casacore

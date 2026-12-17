@@ -31,6 +31,8 @@
 #include <casacore/casa/IO/FilebufIO.h>
 #include <casacore/casa/OS/RegularFile.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -95,7 +97,7 @@ class RegularFileIO : public FilebufIO {
   virtual void reopenRW();
 
   // Get the file name of the file attached.
-  virtual String fileName() const;
+  virtual std::string fileName() const;
 
   // Convenience function to open or create a file.
   // Optionally it is checked if the file does not exist yet.

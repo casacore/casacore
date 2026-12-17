@@ -32,12 +32,12 @@
 #include <casacore/casa/Utilities/RecordTransformable.h>
 #include <casacore/casa/BasicSL/Complexfwd.h>
 #include <memory>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
 class QBase;
-class String;
 class RecordInterface;
 class Record;
 template <class Qtype>
@@ -207,19 +207,19 @@ class QuantumHolder : public RecordTransformable {
   // value with a valid unit string.
   // Illegal values or units will return false and write an error message.
   // <group>
-  virtual bool fromRecord(String &error, const RecordInterface &in);
-  virtual bool fromString(String &error, const String &in);
+  virtual bool fromRecord(std::string &error, const RecordInterface &in);
+  virtual bool fromString(std::string &error, const std::string &in);
   // </group>
   // Create a record from a Quantum. A false return and an error message is
   // only generated if there is no valid Quantum in the holder.
-  virtual bool toRecord(String &error, RecordInterface &out) const;
+  virtual bool toRecord(std::string &error, RecordInterface &out) const;
   // this version throws an exception rather than returning false
   virtual void toRecord(RecordInterface &out) const;
   // this version throws an exception or returns the result Record.
   virtual Record toRecord() const;
 
   // Return identification
-  virtual const String &ident() const;
+  virtual const std::string &ident() const;
 
  private:
   // # Data Members

@@ -38,6 +38,8 @@
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // Set the default type getting function.
@@ -52,7 +54,7 @@ TableMeasRefDesc::TableMeasRefDesc(unsigned int referenceCode, const TableMeasOf
       itsHasRefTab(true),
       itsOffset(new TableMeasOffsetDesc(offset)) {}
 
-TableMeasRefDesc::TableMeasRefDesc(const TableDesc& td, const String& column)
+TableMeasRefDesc::TableMeasRefDesc(const TableDesc& td, const std::string& column)
     : itsRefCode(0),
       itsColumn(column),
       itsRefCodeColInt(false),
@@ -61,7 +63,7 @@ TableMeasRefDesc::TableMeasRefDesc(const TableDesc& td, const String& column)
   checkColumn(td);
 }
 
-TableMeasRefDesc::TableMeasRefDesc(const TableDesc& td, const String& column,
+TableMeasRefDesc::TableMeasRefDesc(const TableDesc& td, const std::string& column,
                                    const TableMeasOffsetDesc& offset)
     : itsRefCode(0),
       itsColumn(column),
@@ -127,11 +129,12 @@ TableMeasRefDesc::TableMeasRefDesc(const TableRecord& measInfo, const Table& tab
   itsOffset = TableMeasOffsetDesc::reconstruct(measInfo, "RefOff", tab);
 }
 
-void TableMeasRefDesc::defaultTypesFunc(Vector<String>& curTypes, Vector<unsigned int>& curCodes,
+void TableMeasRefDesc::defaultTypesFunc(Vector<std::string>& curTypes,
+                                        Vector<unsigned int>& curCodes,
                                         const MeasureHolder& measHolder) {
   int nall, nexact;
   const unsigned int* codes;
-  const String* types = measHolder.asMeasure().allTypes(nall, nexact, codes);
+  const std::string* types = measHolder.asMeasure().allTypes(nall, nexact, codes);
   // Remove the duplicates which are at the end of the arrays.
   bool found;
   while (nall > 0) {
@@ -141,7 +144,7 @@ void TableMeasRefDesc::defaultTypesFunc(Vector<String>& curTypes, Vector<unsigne
     nall--;
   }
   IPosition shp(1, nall);
-  curTypes = Vector<String>(shp, types);
+  curTypes = Vector<std::string>(shp, types);
   curCodes = Vector<unsigned int>(shp, codes);
 }
 
@@ -164,7 +167,7 @@ void TableMeasRefDesc::initTabRefMap() {
 }
 
 void TableMeasRefDesc::fillTabRefMap(const MeasureHolder& measHolder) {
-  Vector<String> curtyp;
+  Vector<std::string> curtyp;
   Vector<unsigned int> curcod;
   theirTypesFunc(curtyp, curcod, measHolder);
   if (curtyp.nelements() == itsTabRefTypes.nelements() && allEQ(curtyp, itsTabRefTypes) &&
@@ -182,8 +185,9 @@ void TableMeasRefDesc::fillTabRefMap(const MeasureHolder& measHolder) {
 }
 
 unsigned int TableMeasRefDesc::fillMap(Block<int>& f2t, const Vector<unsigned int>& codesf,
-                                       const Vector<String>& typesf, Vector<unsigned int>& codest,
-                                       Vector<String>& typest, int maxnr) {
+                                       const Vector<std::string>& typesf,
+                                       Vector<unsigned int>& codest, Vector<std::string>& typest,
+                                       int maxnr) {
   f2t = -1;
   unsigned int nt = typest.nelements();
   for (unsigned int i = 0; i < typesf.size(); i++) {

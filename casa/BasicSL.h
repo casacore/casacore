@@ -65,9 +65,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //  <li> Value <linkto class=Dummy_Constants_class:description>
 //       Constants</linkto>
 //       to offer mathematical and numerical constants.
-//  <li> Class <linkto class=String:description>
-//       String</linkto>
-//       for handling character strings.
+//  <li> String.h provides functions for working with <src>std::string</src>.
 //  <li> STLMath.h has some functions doing math on std::vector objects.
 //  <li> STLIO.h has some functions showing a container on std::ostream or LogIO.
 // </ul>

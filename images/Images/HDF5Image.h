@@ -32,6 +32,7 @@
 #include <casacore/images/Images/ImageAttrHandlerHDF5.h>
 #include <casacore/lattices/Lattices/HDF5Lattice.h>
 #include <memory>
+#include <string>
 
 // # Forward Declarations
 #include <casacore/casa/iosfwd.h>
@@ -124,11 +125,11 @@ class HDF5Image : public ImageInterface<T> {
   // Construct a new Image from shape and coordinate information. The image
   // will be stored in the named file.
   HDF5Image(const TiledShape& mapShape, const CoordinateSystem& coordinateInfo,
-            const String& nameOfNewFile);
+            const std::string& nameOfNewFile);
 
   // Reconstruct an image from a pre-existing file.
   // By default the default pixelmask (if available) is used.
-  explicit HDF5Image(const String& fileName, MaskSpecifier = MaskSpecifier());
+  explicit HDF5Image(const std::string& fileName, MaskSpecifier = MaskSpecifier());
 
   // Copy constructor (reference semantics).
   HDF5Image(const HDF5Image<T>& other);
@@ -142,11 +143,11 @@ class HDF5Image : public ImageInterface<T> {
   virtual ImageInterface<T>* cloneII() const;
 
   // Get the image type (returns name of derived class).
-  virtual String imageType() const;
+  virtual std::string imageType() const;
 
   // Return the current HDF5 file name. By default this includes the full path.
   // The path preceding the file name can be stripped off on request.
-  virtual String name(bool stripPath = false) const;
+  virtual std::string name(bool stripPath = false) const;
 
   // Function which changes the shape of the ImageExpr.
   // Throws an exception as an HDF5Image cannot be resized.
@@ -194,7 +195,7 @@ class HDF5Image : public ImageInterface<T> {
   // the name as a keyword.
   // If the given mask name is the empty string,
   // the default pixelmask is unset.
-  virtual void setDefaultMask(const String& maskName);
+  virtual void setDefaultMask(const std::string& maskName);
 
   // Use the mask as specified.
   // If a mask was already in use, it is replaced by the new one.
@@ -256,7 +257,7 @@ class HDF5Image : public ImageInterface<T> {
   // (which can be Any).
   // If a mask removed is the default mask, the image gets unmasked.
   // <br>Optionally an exception is thrown if the region does not exist.
-  virtual void removeRegion(const String& name, RegionHandler::GroupType = RegionHandler::Any,
+  virtual void removeRegion(const std::string& name, RegionHandler::GroupType = RegionHandler::Any,
                             bool throwIfUnknown = true);
 
   // This is the implementation of the letter for the envelope Iterator
@@ -288,7 +289,7 @@ class HDF5Image : public ImageInterface<T> {
 
   void check_conformance(const Lattice<T>& other);
   void applyMaskSpecifier(const MaskSpecifier&);
-  void applyMask(const String& maskName);
+  void applyMask(const std::string& maskName);
 
   // # Data members.
   HDF5Lattice<T> map_p;
@@ -320,9 +321,9 @@ inline bool canUseHDF5Image() { return HDF5Object::hasHDF5Support(); }
 // <src>fileName</src>.  If the file doesn't appear to be HDF5 or cannot
 // be opened, TpOther is returned.
 // <group name="pixeltype")
-DataType hdf5imagePixelType(const String& fileName);
+DataType hdf5imagePixelType(const std::string& fileName);
 // Check if this HDF5 file is an HDF5 image.
-bool isHDF5Image(const String& fileName);
+bool isHDF5Image(const std::string& fileName);
 // </group>
 
 }  // namespace casacore

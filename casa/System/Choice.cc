@@ -26,13 +26,14 @@
 #include <casacore/casa/System/Choice.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <iostream>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Default is no choice function, thus return first choice.
 Choice::ChoiceFunc* Choice::theirChoiceFunc = nullptr;
 
-String Choice::choice(const String& descriptiveText, const Vector<String>& choices) {
+std::string Choice::choice(const std::string& descriptiveText, const Vector<std::string>& choices) {
   if (choices.nelements() == 0) {
     return "";
   }
@@ -48,8 +49,8 @@ Choice::ChoiceFunc* Choice::setChoiceFunc(Choice::ChoiceFunc* func) {
   return tmp;
 }
 
-String Choice::ostreamChoice(std::ostream& os, const String& descriptiveText,
-                             const Vector<String>& choices) {
+std::string Choice::ostreamChoice(std::ostream& os, const std::string& descriptiveText,
+                                  const Vector<std::string>& choices) {
   if (choices.nelements() == 0) {
     return "";
   }
@@ -61,7 +62,7 @@ String Choice::ostreamChoice(std::ostream& os, const String& descriptiveText,
     }
     os << "): ";
     std::cin.getline(answer, sizeof(answer));
-    String str(answer);
+    std::string str(answer);
     if (str.size() == 0) {
       return choices[0];
     }

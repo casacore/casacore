@@ -37,6 +37,8 @@
 #include <casacore/casa/sstream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 // <summary> Test program for table iterators </summary>
 
 // This program tests the table iterators..
@@ -103,7 +105,7 @@ void cretab(unsigned int nr) {
 void doiter0() {
   Table t;
   Table tab("tTableIter_tmp.data");
-  Block<String> iv0;
+  Block<std::string> iv0;
   TableIterator iter0(tab, iv0);
   int nr = 0;
   while (!iter0.pastEnd()) {
@@ -128,7 +130,7 @@ void doiter0() {
 void doiter1() {
   Table t;
   Table tab("tTableIter_tmp.data");
-  Block<String> iv0(1);
+  Block<std::string> iv0(1);
   iv0[0] = "col1";
   TableIterator iter0(tab, iv0);
   int nr = 0;
@@ -173,7 +175,7 @@ void doiter1() {
 void doiter2() {
   Table tab1("tTableIter_tmp.data", Table::Update);
   Table t1;
-  Block<String> iv1(2);
+  Block<std::string> iv1(2);
   iv1[0] = "col2";
   iv1[1] = "col1";
   TableIterator iter1(tab1, iv1);
@@ -206,7 +208,7 @@ void doiter2() {
 void doiter3() {
   Table tab1("tTableIter_tmp.data");
   Table t1;
-  Block<String> iv1(1);
+  Block<std::string> iv1(1);
   iv1[0] = "col3";
   Block<std::shared_ptr<BaseCompare>> compObj(1);
   compObj[0].reset(new CompareIntervalReal<float>(10., 0.));
@@ -285,7 +287,7 @@ void test_cache_boundaries() {
   // and one that does not.
   Table tab1("tTableIter_tmp.data");
   Table t1;
-  Block<String> sortCols(2);
+  Block<std::string> sortCols(2);
   sortCols[0] = "col2";
   sortCols[1] = "col1";
   Block<std::shared_ptr<BaseCompare>> compObj(2);  // use default compares

@@ -25,9 +25,11 @@
 
 #include <casacore/ms/MeasurementSets/MSTable.tcc>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-int MSTableMaps::mapType(const std::map<int, String>& nameMap, const String& name) const {
+int MSTableMaps::mapType(const std::map<int, std::string>& nameMap, const std::string& name) const {
   // find first occurrence of name in the map (should be only occurrence)
   int type = 0;  // # 0=UNDEFINED_COLUMN for all enums
   for (const auto& kv : nameMap) {

@@ -29,6 +29,8 @@
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Quanta/MVTime.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableExprNodeArrayConstBool::TableExprNodeArrayConstBool(const Array<bool>& val)
@@ -164,12 +166,14 @@ MArray<DComplex> TableExprNodeArrayConstDComplex::getArrayDComplex(const TableEx
   return value_p;
 }
 
-TableExprNodeArrayConstString::TableExprNodeArrayConstString(const Array<String>& val)
+TableExprNodeArrayConstString::TableExprNodeArrayConstString(const Array<std::string>& val)
     : TableExprNodeArray(NTString, OtLiteral, val.shape()), value_p(val) {}
-TableExprNodeArrayConstString::TableExprNodeArrayConstString(const MArray<String>& val)
+TableExprNodeArrayConstString::TableExprNodeArrayConstString(const MArray<std::string>& val)
     : TableExprNodeArray(NTString, OtLiteral, val.shape()), value_p(val) {}
 TableExprNodeArrayConstString::~TableExprNodeArrayConstString() {}
-MArray<String> TableExprNodeArrayConstString::getArrayString(const TableExprId&) { return value_p; }
+MArray<std::string> TableExprNodeArrayConstString::getArrayString(const TableExprId&) {
+  return value_p;
+}
 
 TableExprNodeArrayConstDate::TableExprNodeArrayConstDate(const Array<MVTime>& val)
     : TableExprNodeArray(NTDate, OtLiteral, val.shape()), value_p(val) {}

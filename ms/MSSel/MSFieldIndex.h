@@ -32,7 +32,8 @@
 #include <casacore/ms/MSSel/MSSelectionError.h>
 #include <casacore/ms/MeasurementSets/MSFieldColumns.h>
 #include <casacore/casa/Arrays/Vector.h>
-#include <casacore/casa/BasicSL/String.h>
+
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -86,18 +87,18 @@ class MSFieldIndex {
   virtual ~MSFieldIndex() {}
 
   // Look up a single name in FIELD.NAME or FIELD.CODE
-  Vector<int> matchFieldNameOrCode(const String& name);
+  Vector<int> matchFieldNameOrCode(const std::string& name);
   // Look up FIELD_ID's for a given field name, or set of field names
-  Vector<int> matchFieldName(const String& name);
-  Vector<int> matchFieldName(const Vector<String>& names);
+  Vector<int> matchFieldName(const std::string& name);
+  Vector<int> matchFieldName(const Vector<std::string>& names);
 
   // ADD for file name wildcard selection
-  Vector<int> matchSubFieldName(const String& name);
+  Vector<int> matchSubFieldName(const std::string& name);
 
   // Look up FIELD_ID's for a given pattern/regex for source name/code
-  Vector<int> matchFieldRegexOrPattern(const String& pattern, const bool regex = false);
-  Vector<int> matchFieldNameRegexOrPattern(const String& pattern, const bool regex = false);
-  Vector<int> matchFieldCodeRegexOrPattern(const String& pattern, const bool regex = false);
+  Vector<int> matchFieldRegexOrPattern(const std::string& pattern, const bool regex = false);
+  Vector<int> matchFieldNameRegexOrPattern(const std::string& pattern, const bool regex = false);
+  Vector<int> matchFieldCodeRegexOrPattern(const std::string& pattern, const bool regex = false);
   // Look up FIELD_ID's for a given source id
   Vector<int> matchSourceId(const int& sourceId);
   Vector<int> matchSourceId(const Vector<int>& sourceIds);
@@ -105,7 +106,7 @@ class MSFieldIndex {
   Vector<int> validateIndices(const Vector<int>& sourceIds);
 
   // Add for field code selection
-  Vector<int> matchFieldCode(const String& code);
+  Vector<int> matchFieldCode(const std::string& code);
 
   Vector<int> maskFieldIDs(const Vector<int>& ids);
 

@@ -31,6 +31,8 @@
 #include <casacore/casa/sstream.h>
 #include <casacore/casa/stdmap.h>
 
+#include <string>
+
 using namespace casacore;
 
 int main() {
@@ -54,7 +56,7 @@ int main() {
   }
 
   // Test a map (and pair).
-  map<int, String> map1;
+  map<int, std::string> map1;
   map1[-1] = "str-1";
   map1[3] = "str3";
   {

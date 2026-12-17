@@ -25,13 +25,15 @@
 
 #include <casacore/tables/DataMan/IncrementalStMan.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 IncrementalStMan::IncrementalStMan(unsigned int bucketSize, bool checkBucketSize,
                                    unsigned int cacheSize)
     : ISMBase(bucketSize, checkBucketSize, cacheSize) {}
 
-IncrementalStMan::IncrementalStMan(const String& dataManagerName, unsigned int bucketSize,
+IncrementalStMan::IncrementalStMan(const std::string& dataManagerName, unsigned int bucketSize,
                                    bool checkBucketSize, unsigned int cacheSize)
     : ISMBase(dataManagerName, bucketSize, checkBucketSize, cacheSize) {}
 

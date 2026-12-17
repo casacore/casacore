@@ -24,6 +24,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/casa/Inputs/Input.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Quanta/MVTime.h>
 #include <casacore/casa/Quanta/MVAngle.h>
 #include <casacore/casa/Quanta/Quantum.h>
@@ -89,6 +90,7 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -176,9 +178,9 @@ Vector<double> myStartFreq;
 Vector<double> myStepFreq;
 double myStartTime;
 double myStepTime;
-String myMsName;
-String myAntennaTableName;
-String myFlagColumn;
+std::string myMsName;
+std::string myAntennaTableName;
+std::string myFlagColumn;
 int myUseMultiFile;    // # 0=not 1=multifile 2=multihdf5
 int myMultiBlockSize;  // # in bytes
 bool myWriteHDF5;
@@ -209,8 +211,8 @@ class MSCreate {
             bool calcUVW, bool writeAutoCorr, bool writeFloatData, bool writeWeightSpectrum,
             bool createImagerColumns, const Vector<int>& npol, const Vector<int>& nfreq,
             const Vector<double>& startFreq, const Vector<double>& stepFreq, int spw, int nspw,
-            int ntimeField, double startTime, double stepTime, const String& msName,
-            const String& antennaTableName, int nflagBits, const String& flagColumn,
+            int ntimeField, double startTime, double stepTime, const std::string& msName,
+            const std::string& antennaTableName, int nflagBits, const std::string& flagColumn,
             const IPosition& dataTileShape,
             int useMultiFile,  // # 0=not 1=multifile 2=multihdf5
             int multiBlockSize);
@@ -220,7 +222,8 @@ class MSCreate {
 
   // Fill the various subtables.
   // <group>
-  virtual void fillAntenna(const Block<MPosition>& antMPos, const String& antennaTableName) = 0;
+  virtual void fillAntenna(const Block<MPosition>& antMPos,
+                           const std::string& antennaTableName) = 0;
   virtual void fillSpwPol() = 0;
   virtual void fillField() = 0;
   virtual void fillFeed() = 0;
@@ -267,8 +270,9 @@ class MSCreate {
   // </group>
 
   // Create the MS and fill its subtables as much as possible.
-  virtual void createMS(const String& msName, int ntimeField, int useMultiFile, int multiBlockSize,
-                        bool createImagerColumns, const String& flagColumn, int flagBits) = 0;
+  virtual void createMS(const std::string& msName, int ntimeField, int useMultiFile,
+                        int multiBlockSize, bool createImagerColumns, const std::string& flagColumn,
+                        int flagBits) = 0;
 
   // Add a polarization to the subtable.
   // Return the row number where it is added.
@@ -298,7 +302,7 @@ class MSCreate {
   int itsNSpw;
   double itsStartTime;  // # start time of observation (sec)
   double itsStepTime;   // # duration of each exposure (sec)
-  String itsMsName;
+  std::string itsMsName;
   IPosition itsDataTileShape;
   vector<int> itsPolnr;           // # rownr in POL subtable for each band
   Block<MBaseline> itsAntBL;      // # Baseline vector for each antenna
@@ -340,8 +344,9 @@ class MSCreateCasa : public MSCreate {
   // </group>
 
   // Create the MS and fill its subtables as much as possible.
-  virtual void createMS(const String& msName, int ntimeField, int useMultiFile, int multiBlockSize,
-                        bool createImagerColumns, const String& flagColumn, int flagBits);
+  virtual void createMS(const std::string& msName, int ntimeField, int useMultiFile,
+                        int multiBlockSize, bool createImagerColumns, const std::string& flagColumn,
+                        int flagBits);
 
   // Close all subtables to limit the nr of open files.
   // This can be done once all subtables have been written.
@@ -370,7 +375,7 @@ class MSCreateCasa : public MSCreate {
 
   // Fill the various subtables.
   // <group>
-  virtual void fillAntenna(const Block<MPosition>& antMPos, const String& antennaTableName);
+  virtual void fillAntenna(const Block<MPosition>& antMPos, const std::string& antennaTableName);
   virtual void fillSpwPol();
   virtual void fillField();
   virtual void fillFeed();
@@ -418,8 +423,9 @@ class MSCreateHDF5 : public MSCreate {
   // </group>
 
   // Create the MS and fill its subtables as much as possible.
-  virtual void createMS(const String& msName, int ntimeField, int useMultiFile, int multiBlockSize,
-                        bool createImagerColumns, const String& flagColumn, int flagBits);
+  virtual void createMS(const std::string& msName, int ntimeField, int useMultiFile,
+                        int multiBlockSize, bool createImagerColumns, const std::string& flagColumn,
+                        int flagBits);
 
   // Close all subtables to limit the nr of open files.
   // This can be done once all subtables have been written.
@@ -434,7 +440,7 @@ class MSCreateHDF5 : public MSCreate {
 
   // Fill the various subtables.
   // <group>
-  virtual void fillAntenna(const Block<MPosition>& antMPos, const String& antennaTableName);
+  virtual void fillAntenna(const Block<MPosition>& antMPos, const std::string& antennaTableName);
   virtual void fillSpwPol();
   virtual void fillField();
   virtual void fillFeed();
@@ -465,8 +471,8 @@ void MSCreate::init(const vector<double>& ra, const vector<double>& dec,
                     const Vector<int>& npol, const Vector<int>& nfreq,
                     const Vector<double>& startFreq, const Vector<double>& stepFreq, int spw,
                     int nspw, int ntimeField, double startTime, double stepTime,
-                    const String& msName, const String& antennaTableName, int nflagBits,
-                    const String& flagColumn, const IPosition& dataTileShape, int useMultiFile,
+                    const std::string& msName, const std::string& antennaTableName, int nflagBits,
+                    const std::string& flagColumn, const IPosition& dataTileShape, int useMultiFile,
                     int multiBlockSize) {
   itsRa = ra;
   itsDec = dec;
@@ -590,9 +596,9 @@ MSCreateCasa::~MSCreateCasa() {
   delete itsMSCol;
 }
 
-void MSCreateCasa::createMS(const String& msName, int ntimeField, int useMultiFile,
-                            int multiBlockSize, bool createImagerColumns, const String& flagColumn,
-                            int nflagBits) {
+void MSCreateCasa::createMS(const std::string& msName, int ntimeField, int useMultiFile,
+                            int multiBlockSize, bool createImagerColumns,
+                            const std::string& flagColumn, int nflagBits) {
   // Create an integer flag column?
   if (flagColumn.empty()) {
     nflagBits = 0;
@@ -695,7 +701,7 @@ void MSCreateCasa::createMS(const String& msName, int ntimeField, int useMultiFi
     }
     // Create the FLAG column.
     // Only needed if bit flags engine is not used.
-    String dmName = "TiledFlag";
+    std::string dmName = "TiledFlag";
     if (nflagBits <= 1) {
       IPosition tileShape(itsDataTileShape);
       tileShape[2] *= 8;
@@ -786,7 +792,8 @@ void MSCreateCasa::closeSubTables() {
   itsMS.keywordSet().closeTables();
 }
 
-void MSCreateCasa::fillAntenna(const Block<MPosition>& antMPos, const String& antennaTableName) {
+void MSCreateCasa::fillAntenna(const Block<MPosition>& antMPos,
+                               const std::string& antennaTableName) {
   // If a column is contained in the input ANTENNA table, copy it from there.
   // Otherwise fill in a default value.
   // Only the array positions are written directly.
@@ -993,7 +1000,7 @@ void MSCreateCasa::fillFeed() {
   for (int rec = 0; rec < nRec; rec++) {
     feedResponse(rec, rec) = Complex(1.0, 0.0);
   }
-  Vector<String> feedType(nRec);
+  Vector<std::string> feedType(nRec);
   feedType(0) = "X";
   feedType(1) = "Y";
   Vector<double> feedPos(3);
@@ -1024,7 +1031,7 @@ void MSCreateCasa::fillFeed() {
 void MSCreateCasa::fillObservation() {
   MSObservation msobs = itsMS.observation();
   MSObservationColumns msobsCol(msobs);
-  Vector<String> corrSchedule(1);
+  Vector<std::string> corrSchedule(1);
   corrSchedule = "corrSchedule";
   Vector<double> timeRange(2);
   timeRange(0) = itsStartTime;
@@ -1245,7 +1252,7 @@ void MSCreateCasa::addImagerColumns() {
   // Find data shape from FLAG column.
   // Make tiles of appr. 1 MB.
   IPosition shape = TableColumn(itsMS, MS::columnName(MS::FLAG)).shapeColumn();
-  String colName = MS::columnName(MS::CORRECTED_DATA);
+  std::string colName = MS::columnName(MS::CORRECTED_DATA);
   if (!itsMS.tableDesc().isColumn(colName)) {
     TableDesc td;
     if (shape.empty()) {
@@ -1296,9 +1303,9 @@ MSCreateHDF5::MSCreateHDF5() : itsNrRow(0) {
 
 MSCreateHDF5::~MSCreateHDF5() {}
 
-void MSCreateHDF5::createMS(const String& msName, int ntimeField, int /*useMultiFile*/,
+void MSCreateHDF5::createMS(const std::string& msName, int ntimeField, int /*useMultiFile*/,
                             int /*multiBlockSize*/, bool createImagerColumns,
-                            const String& /*flagColumn*/, int /*nflagBits*/) {
+                            const std::string& /*flagColumn*/, int /*nflagBits*/) {
   Timer timer;
   // Create the file.
   itsFile = std::make_shared<HDF5File>(msName, ByteIO::New);
@@ -1356,7 +1363,7 @@ void MSCreateHDF5::createMS(const String& msName, int ntimeField, int /*useMulti
 void MSCreateHDF5::makeMetaType() {
   // Push the fields in the same order as defined in the HDF5MetaData struct.
   vector<HDF5DataType> types;
-  vector<String> names;
+  vector<std::string> names;
   types.push_back(HDF5DataType((double*)nullptr));
   names.push_back("time");
   types.push_back(HDF5DataType((double*)nullptr));
@@ -1528,7 +1535,7 @@ void MSCreateHDF5::writeTimeStepRows(int band, int field, const vector<Vector<do
 }
 
 void MSCreateHDF5::fillAntenna(const Block<MPosition>& /*antMPos*/,
-                               const String& /*antennaTableName*/) {}
+                               const std::string& /*antennaTableName*/) {}
 void MSCreateHDF5::fillSpwPol() {}
 void MSCreateHDF5::fillField() {}
 void MSCreateHDF5::fillFeed() {}
@@ -1573,15 +1580,16 @@ void showHelp() {
   cout << "Use   writems -h   to see the possible parameters." << std::endl;
 }
 
-int64_t parmInt(Input& params, const String& name, const Record& vars = Record()) {
+int64_t parmInt(Input& params, const std::string& name, const Record& vars = Record()) {
   return RecordGram::expr2Int(params.getString(name), vars);
 }
 
-Array<int64_t> parmArrayInt(Input& params, const String& name) {
+Array<int64_t> parmArrayInt(Input& params, const std::string& name) {
   return RecordGram::expr2ArrayInt(params.getString(name));
 }
 
-Array<double> parmArrayDouble(Input& params, const String& name, const String& unit = String()) {
+Array<double> parmArrayDouble(Input& params, const std::string& name,
+                              const std::string& unit = std::string()) {
   return RecordGram::expr2ArrayDouble(params.getString(name), Record(), unit);
 }
 
@@ -1655,12 +1663,12 @@ bool readParms(int argc, char* argv[]) {
   myStepFreq = Vector<double>(parmArrayDouble(params, "chanwidth", "Hz"));
   myStartFreq = Vector<double>(parmArrayDouble(params, "startfreq", "Hz"));
   myStepTime = params.getDouble("timestep");
-  String startTimeStr = params.getString("starttime");
+  std::string startTimeStr = params.getString("starttime");
   Quantity qn;
   AlwaysAssertExit(MVTime::read(qn, startTimeStr, true));
   myStartTime = qn.getValue("s");
-  Vector<String> raStr = stringToVector(params.getString("ra"));
-  Vector<String> decStr = stringToVector(params.getString("dec"));
+  Vector<std::string> raStr = stringToVector(params.getString("ra"));
+  Vector<std::string> decStr = stringToVector(params.getString("dec"));
   AlwaysAssertExit(raStr.size() > 0 && raStr.size() == decStr.size());
   for (uint i = 0; i < raStr.size(); ++i) {
     AlwaysAssertExit(MVAngle::read(qn, raStr[i], true));
@@ -1830,13 +1838,13 @@ void showParms() {
   }
 }
 
-String doOne(int seqnr, const String& msName) {
+std::string doOne(int seqnr, const std::string& msName) {
   int nbpp = myNBand / myNPart;
   // Form the MS name.
   // If it contains %d, use that to fill in the seqnr.
   // Otherwise append _seqnr to the name (unless a single part is done).
-  String name;
-  if (msName.find("%d") != String::npos) {
+  std::string name;
+  if (msName.find("%d") != std::string::npos) {
     name = FormatString(msName.c_str(), seqnr);
   } else {
     name = msName;
@@ -1871,7 +1879,7 @@ String doOne(int seqnr, const String& msName) {
     msmaker->writeTimeStep(myNTimeField, myWriteRowWise);
   }
   msmaker->flush();
-  timer.show("Wrote " + std::to_string(msmaker->nrow()) + " rows into MS " + std::string(msName));
+  timer.show("Wrote " + std::to_string(msmaker->nrow()) + " rows into MS " + msName);
   if (seqnr == 0 && !myUseAdios2) {
     msmaker->showCacheStatistics();
   }
@@ -1880,7 +1888,7 @@ String doOne(int seqnr, const String& msName) {
 
 void doAll() {
   int nthread = OMP::maxThreads();
-  Block<String> msnames(myNPart);
+  Block<std::string> msnames(myNPart);
 #ifdef _OPENMP
 #pragma omp parallel for schedule(dynamic)
 #endif

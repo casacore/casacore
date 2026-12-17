@@ -32,8 +32,6 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-class String;
-
 // <summary>Base class for random number generators</summary>
 //
 // <use visibility=export>
@@ -486,12 +484,12 @@ class Random {
   // </group>
 
   // Convert the enumerator to a lower-case string.
-  static String asString(Random::Types type);
+  static std::string asString(Random::Types type);
 
   // Convert the string to enumerator. The parsing of the string is case
   // insensitive. Returns the Random::UNKNOWN value if the string does not
   // cotrtrespond to any of the enumerators.
-  static Random::Types asType(const String& str);
+  static Random::Types asType(const std::string& str);
 
   // Convert the Random::Type enumerator to a specific object (derived from
   // Random but upcast to a Random object). Returns a null pointer if the

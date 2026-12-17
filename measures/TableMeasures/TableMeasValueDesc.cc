@@ -32,11 +32,13 @@
 #include <casacore/tables/Tables/TableRecord.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 TableMeasValueDesc::TableMeasValueDesc() {}
 
-TableMeasValueDesc::TableMeasValueDesc(const TableDesc& td, const String& columnName)
+TableMeasValueDesc::TableMeasValueDesc(const TableDesc& td, const std::string& columnName)
     : itsColumn(columnName) {
   checkColumn(td);
 }

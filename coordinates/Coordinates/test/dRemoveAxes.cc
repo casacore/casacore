@@ -28,7 +28,6 @@
 #include <casacore/coordinates/Coordinates.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Logging/LogIO.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/iostream.h>
 #include <casacore/casa/iomanip.h>

@@ -28,6 +28,8 @@
 #include <casacore/casa/Quanta/UnitName.h>
 #include <casacore/casa/iomanip.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 UnitName::UnitName() : basicKind(), basicTag(""), basicName("") {}
@@ -35,10 +37,11 @@ UnitName::UnitName() : basicKind(), basicTag(""), basicName("") {}
 UnitName::UnitName(const UnitName &other)
     : basicKind(other.basicKind), basicTag(other.basicTag), basicName(other.basicName) {}
 
-UnitName::UnitName(const String &tag, const UnitVal &kind, const String &name)
+UnitName::UnitName(const std::string &tag, const UnitVal &kind, const std::string &name)
     : basicKind(kind), basicTag(tag), basicName(name) {}
 
-UnitName::UnitName(const Unit &tag, const String &name) : basicKind(), basicTag(), basicName(name) {
+UnitName::UnitName(const Unit &tag, const std::string &name)
+    : basicKind(), basicTag(), basicName(name) {
   basicKind = tag.getValue();
   basicTag = tag.getName();
 }
@@ -55,7 +58,7 @@ UnitName &UnitName::operator=(const UnitName &other) {
 }
 
 ostream &operator<<(ostream &os, const UnitName &name) {
-  static String FillString("                                ");
+  static std::string FillString("                                ");
   int i = os.precision();
   os << name.basicTag << FillString.substr(0, 10 - name.basicTag.length()) << "(" << name.basicName
      << ")" << FillString.substr(0, 27 - name.basicName.length()) << setprecision(12)

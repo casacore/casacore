@@ -26,12 +26,16 @@
 //  Class Input: the user interface
 
 #include <casacore/casa/Inputs/Input.h>
+#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/OS/EnvVar.h>
 #include <casacore/casa/Arrays/Vector.h>
 #include <casacore/casa/Arrays/Slice.h>
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Utilities/Regex.h>
 #include <casacore/casa/iostream.h>
+
+#include <string>
+#include <string_view>
 
 #if defined(TESTBED)
 #define DEBUG 1
@@ -67,42 +71,44 @@ Input::~Input() {
   }
 }
 
-void Input::create(const String& key) { createPar(0, key, "", "", "", "", ""); }
+void Input::create(const std::string& key) { createPar(0, key, "", "", "", "", ""); }
 
-void Input::create(const String& key, const String& value) {
+void Input::create(const std::string& key, const std::string& value) {
   createPar(0, key, value, "", "", "", "");
 }
 
-void Input::create(const String& key, const String& value, const String& help) {
+void Input::create(const std::string& key, const std::string& value, const std::string& help) {
   createPar(0, key, value, help, "", "", "");
 }
 
-void Input::create(const String& key, const String& value, const String& help, const String& type) {
+void Input::create(const std::string& key, const std::string& value, const std::string& help,
+                   const std::string& type) {
   createPar(0, key, value, help, type, "", "");
 }
 
-void Input::create(const String& key, const String& value, const String& help, const String& type,
-                   const String& range) {
+void Input::create(const std::string& key, const std::string& value, const std::string& help,
+                   const std::string& type, const std::string& range) {
   createPar(0, key, value, help, type, range, "");
 }
 
-void Input::create(const String& key, const String& value, const String& help, const String& type,
-                   const String& range, const String& unit) {
+void Input::create(const std::string& key, const std::string& value, const std::string& help,
+                   const std::string& type, const std::string& range, const std::string& unit) {
   createPar(0, key, value, help, type, range, unit);
 }
 
 // CreatePar() is the workhorse function, it is a private member function
 
-void Input::createPar(int system, const String& key, const String& value, const String& help,
-                      const String& type, const String& range, const String& unit) {
+void Input::createPar(int system, const std::string& key, const std::string& value,
+                      const std::string& help, const std::string& type, const std::string& range,
+                      const std::string& unit) {
   if (is_closed) {
-    String msg = "Input::createPar: " + key + ": Cannot create any more Parameters";
+    std::string msg = "Input::createPar: " + key + ": Cannot create any more Parameters";
     throw(AipsError(msg));
   }
 
   int i = getParam(key);
   if (i >= 0) {
-    String msg = "Input:cCreatePar: " + key + ": Parameters already exists.";
+    std::string msg = "Input:cCreatePar: " + key + ": Parameters already exists.";
     throw(AipsError(msg));
   }
 
@@ -127,7 +133,7 @@ void Input::createPar(int system, const String& key, const String& value, const 
 
 void Input::close() {
   if (is_closed) {
-    String msg = "Input::Close: parameter creation is already closed.";
+    std::string msg = "Input::Close: parameter creation is already closed.";
     throw(AipsError(msg));
   } else {
     is_closed = true;
@@ -143,10 +149,10 @@ void Input::close() {
 }
 
 // Query functions
-double Input::getDouble(const String& key) {
+double Input::getDouble(const std::string& key) {
   int i = getParam(key);
   if (i < 0) {
-    String msg = "Input::GetDouble: Parameter " + key + " is unknown.";
+    std::string msg = "Input::GetDouble: Parameter " + key + " is unknown.";
     throw(AipsError(msg));
   }
   Param& x = parList_p[i];
@@ -156,10 +162,10 @@ double Input::getDouble(const String& key) {
   return x.getDouble();
 }
 
-Block<double> Input::getDoubleArray(const String& key) {
+Block<double> Input::getDoubleArray(const std::string& key) {
   int i = getParam(key);
   if (i < 0) {
-    String msg = "Input::GetDoubleArray: Parameter " + key + " is unknown.";
+    std::string msg = "Input::GetDoubleArray: Parameter " + key + " is unknown.";
     throw(AipsError(msg));
   }
   Param& x = parList_p[i];
@@ -169,10 +175,10 @@ Block<double> Input::getDoubleArray(const String& key) {
   return x.getDoubleArray();
 }
 
-int Input::getInt(const String& key) {
+int Input::getInt(const std::string& key) {
   int i = getParam(key);
   if (i < 0) {
-    String msg = "Input::GetInt: Parameter " + key + " is unknown.";
+    std::string msg = "Input::GetInt: Parameter " + key + " is unknown.";
     throw(AipsError(msg));
   }
   Param& x = parList_p[i];
@@ -182,10 +188,10 @@ int Input::getInt(const String& key) {
   return x.getInt();
 }
 
-Block<int> Input::getIntArray(const String& key) {
+Block<int> Input::getIntArray(const std::string& key) {
   int i = getParam(key);
   if (i < 0) {
-    String msg = "Input::GetIntArray: Parameter " + key + " is unknown.";
+    std::string msg = "Input::GetIntArray: Parameter " + key + " is unknown.";
     throw(AipsError(msg));
   }
   Param& x = parList_p[i];
@@ -195,10 +201,10 @@ Block<int> Input::getIntArray(const String& key) {
   return x.getIntArray();
 }
 
-String Input::getString(const String& key) {
+std::string Input::getString(const std::string& key) {
   int i = getParam(key);
   if (i < 0) {
-    String msg = "Input::GetString: Parameter " + key + " is unknown.";
+    std::string msg = "Input::GetString: Parameter " + key + " is unknown.";
     throw(AipsError(msg));
   }
   Param& x = parList_p[i];
@@ -208,10 +214,10 @@ String Input::getString(const String& key) {
   return x.getString();
 }
 
-bool Input::getBool(const String& key) {
+bool Input::getBool(const std::string& key) {
   int i = getParam(key);
   if (i < 0) {
-    String msg = "Input::GetBool: Parameter " + key + " is unknown.";
+    std::string msg = "Input::GetBool: Parameter " + key + " is unknown.";
     throw(AipsError(msg));
   }
   Param& x = parList_p[i];
@@ -222,15 +228,15 @@ bool Input::getBool(const String& key) {
 }
 
 // Modifiers
-bool Input::put(const String& key, const String& value) {
-  String akey, avalue;
+bool Input::put(const std::string& key, const std::string& value) {
+  std::string akey, avalue;
 
   if (debug(5)) {
     cout << "PUT> " << key << "=" << value << "\n";
   }
   int i = getParam(key);
   if (i < 0) {
-    String msg = "Input::Put: parameter " + key + " is unknown.";
+    std::string msg = "Input::Put: parameter " + key + " is unknown.";
     throw(AipsError(msg));
   }
   Param& x = parList_p[i];
@@ -238,11 +244,11 @@ bool Input::put(const String& key, const String& value) {
   return true;
 }
 
-bool Input::put(const String& key) {
-  String k = key;  // Need non-const string
+bool Input::put(const std::string& key) {
+  std::string k = key;  // Need non-const string
   const std::string::size_type inx = key.find('=');
   if (inx == std::string::npos) {
-    String msg = "Input::Put: " + key + " is not a valid parameter.";
+    std::string msg = "Input::Put: " + key + " is not a valid parameter.";
     throw(AipsError(msg));
   }
   return put(k.substr(0, inx), k.substr(inx + 1));
@@ -250,7 +256,7 @@ bool Input::put(const String& key) {
 
 int Input::count() const { return parList_p.size(); }
 
-void Input::version(const String& a_version) { version_id = a_version; }
+void Input::version(const std::string& a_version) { version_id = a_version; }
 
 void Input::announce() {
   if (debug(5)) {
@@ -283,7 +289,7 @@ void Input::announce() {
 // Move to the current named Parameter; return 0 if none found
 // A value >= 1 is the index (not used in K_ stuff)
 //
-int Input::getParam(const String& name) const {
+int Input::getParam(const std::string& name) const {
   for (unsigned int i = 0; i < parList_p.size(); ++i) {
     if (parList_p[i].getKey() == name) {
       return i;
@@ -294,7 +300,8 @@ int Input::getParam(const String& name) const {
 
 void Input::prompt(Param& x) const {
   if (x.getHelp().length() == 0) {
-    String msg = "Input::Prompt: keyword=" + x.getKey() + " doesn't have an associated help field.";
+    std::string msg =
+        "Input::Prompt: keyword=" + x.getKey() + " doesn't have an associated help field.";
     throw(AipsError(msg));
   }
   bool ok = false;
@@ -303,7 +310,7 @@ void Input::prompt(Param& x) const {
     cout << x.getHelp() << " [" << x.getString() << "]: " << x.getKey() << "=";
     cin.getline(input, 80);
     if (input[0] != 0) {
-      String s = input;
+      std::string s = input;
       ok = x.put(s);
     } else {
       ok = true;
@@ -311,8 +318,8 @@ void Input::prompt(Param& x) const {
   }
 }
 
-void Input::envCreate(const char* env, const String& key, const String& def) {
-  String s(EnvironmentVariable::get(env));
+void Input::envCreate(const char* env, const std::string& key, const std::string& def) {
+  std::string s(EnvironmentVariable::get(env));
   if (s.empty()) {
     s = def;
   }
@@ -321,7 +328,7 @@ void Input::envCreate(const char* env, const String& key, const String& def) {
 
 //      Show current key=val pairs, with program name
 void Input::keys() {
-  String p = getString("argv0");
+  std::string p = getString("argv0");
   cout << p;
 
   for (const auto& x : parList_p) {
@@ -344,22 +351,23 @@ void Input::readArguments(int ac, char const* const* av) {
   }
   close();  // close creation
 
+  const std::string_view option = av[1] ? av[1] : "";
   // Show version on screen if -v or --version is given.
-  if (av[1] && (String(av[1]) == "-v" || String(av[1]) == "--version")) {
+  if (option == "-v" || option == "--version") {
     cerr << av[0] << "  version " << version_id << endl;
     exit(1);
   }
   // Show parameters on screen if -h or --help given.
-  if (av[1] && (String(av[1]) == "-h" || String(av[1]) == "--help")) {
+  if (option == "-h" || option == "--help") {
     cerr << av[0] << "  version " << version_id << endl;
     for (const auto& x : parList_p) {
       if (x.getIndex() > 0) {
         cerr << x.getKey() << ", " << x.getType() << ", ";
-        if (String(x.get()) != "") {
+        if (!x.get().empty()) {
           cerr << '(' << x.get() << ')';
         }
         cerr << endl;
-        if (String(x.getHelp()) != "") {
+        if (!x.getHelp().empty()) {
           cerr << "    " << x.getHelp() << endl;
         }
       }
@@ -369,8 +377,8 @@ void Input::readArguments(int ac, char const* const* av) {
 
   // Turn command line style inputs into keyword=value inputs
   //     ' -channels 64'  becomes  'channels=64'
-  String thisarg;
-  String keyandval;
+  std::string thisarg;
+  std::string keyandval;
   // Pass through keyword=value and turn -keyword value into keyword=value
   for (i = 1; i < ac; i++) {
     thisarg = av[i];
@@ -398,7 +406,7 @@ void Input::readArguments(int ac, char const* const* av) {
   announce();  // Announce and possibly die here
 }
 
-Vector<bool> Input::makeMaskFromRanges(const String& ranges, unsigned int length,
+Vector<bool> Input::makeMaskFromRanges(const std::string& ranges, unsigned int length,
                                        bool oneRelative) {
   const std::regex single("^[ \t]*[0-9]+[ \t]*$", 1);
   const std::regex range("^[ \t]*[0-9]+[ \t]*-[ \t]*[0-9]+[ \t]*$", 1);
@@ -409,19 +417,20 @@ Vector<bool> Input::makeMaskFromRanges(const String& ranges, unsigned int length
   // Step through the string, comma separated expression by comma separated
   // expression.
   int numberOfCommas = std::count(ranges.begin(), ranges.end(), ',');
-  Block<String> expressions(numberOfCommas + 1);
+  Block<std::string> expressions(numberOfCommas + 1);
   split(ranges, expressions.storage(), numberOfCommas + 1, ",");
 
   for (unsigned int i = 0; i < expressions.nelements(); i++) {
     // Validate
     if (!std::regex_search(expressions[i], single) && !std::regex_search(expressions[i], range)) {
-      throw(AipsError(String("Input::makeMaskFromRanges - "
-                             "invalid range:") +
-                      expressions[i]));
+      throw(
+          AipsError("Input::makeMaskFromRanges - "
+                    "invalid range:" +
+                    expressions[i]));
     }
     int left, right;
-    String::size_type inx = expressions[i].find('-');
-    if (inx != String::npos) {
+    std::string::size_type inx = expressions[i].find('-');
+    if (inx != std::string::npos) {
       left = atoi(expressions[i].substr(0, inx).c_str());
       right = atoi(expressions[i].substr(inx + 1).c_str());
     } else {
@@ -432,9 +441,10 @@ Vector<bool> Input::makeMaskFromRanges(const String& ranges, unsigned int length
       right -= 1;
     }
     if (left + 1 > int(mask.nelements()) || right + 1 > int(mask.nelements()) || left > right) {
-      throw(AipsError(String("Input::makeMaskFromRanges - "
-                             "out of range or end<start ") +
-                      ranges));
+      throw(
+          AipsError("Input::makeMaskFromRanges - "
+                    "out of range or end<start " +
+                    ranges));
     }
     mask(Slice(int(left), int(right - left + 1))) = true;
   }

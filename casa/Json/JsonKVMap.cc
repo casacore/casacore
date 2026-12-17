@@ -28,6 +28,7 @@
 #include <casacore/casa/Containers/ValueHolder.h>
 #include <casacore/casa/Containers/Record.h>
 #include <iostream>
+#include <string>
 
 using namespace std;
 
@@ -35,18 +36,18 @@ namespace casacore {
 
 JsonKVMap::JsonKVMap() {}
 
-JsonKVMap::JsonKVMap(const JsonKVMap& that) : map<String, JsonValue>(that) {}
+JsonKVMap::JsonKVMap(const JsonKVMap& that) : map<std::string, JsonValue>(that) {}
 
 JsonKVMap::~JsonKVMap() {}
 
 JsonKVMap& JsonKVMap::operator=(const JsonKVMap& that) {
   if (this != &that) {
-    map<String, JsonValue>::operator=(that);
+    map<std::string, JsonValue>::operator=(that);
   }
   return *this;
 }
 
-const JsonValue& JsonKVMap::get(const String& name) const {
+const JsonValue& JsonKVMap::get(const std::string& name) const {
   const_iterator value = find(name);
   if (value == end()) {
     throw JsonError("JsonKVMap: unknown key " + name);
@@ -54,35 +55,35 @@ const JsonValue& JsonKVMap::get(const String& name) const {
   return value->second;
 }
 
-bool JsonKVMap::getBool(const String& name, bool defVal) const {
+bool JsonKVMap::getBool(const std::string& name, bool defVal) const {
   const_iterator value = find(name);
   if (value == end()) {
     return defVal;
   }
   return value->second.getBool();
 }
-int64_t JsonKVMap::getInt(const String& name, int64_t defVal) const {
+int64_t JsonKVMap::getInt(const std::string& name, int64_t defVal) const {
   const_iterator value = find(name);
   if (value == end()) {
     return defVal;
   }
   return value->second.getInt();
 }
-double JsonKVMap::getDouble(const String& name, double defVal) const {
+double JsonKVMap::getDouble(const std::string& name, double defVal) const {
   const_iterator value = find(name);
   if (value == end()) {
     return defVal;
   }
   return value->second.getDouble();
 }
-DComplex JsonKVMap::getDComplex(const String& name, const DComplex& defVal) const {
+DComplex JsonKVMap::getDComplex(const std::string& name, const DComplex& defVal) const {
   const_iterator value = find(name);
   if (value == end()) {
     return defVal;
   }
   return value->second.getDComplex();
 }
-const String& JsonKVMap::getString(const String& name, const String& defVal) const {
+const std::string& JsonKVMap::getString(const std::string& name, const std::string& defVal) const {
   const_iterator value = find(name);
   if (value == end()) {
     return defVal;

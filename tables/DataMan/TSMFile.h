@@ -30,6 +30,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/IO/BucketFile.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward Declarations
@@ -83,7 +85,7 @@ class TSMFile {
           const std::shared_ptr<MultiFileBase>& = std::shared_ptr<MultiFileBase>());
 
   // Create a TSMFile object for the given existing file.
-  TSMFile(const String& fileName, bool writable, const TSMOption&,
+  TSMFile(const std::string& fileName, bool writable, const TSMOption&,
           const std::shared_ptr<MultiFileBase>& = std::shared_ptr<MultiFileBase>());
 
   // Read the object back.

@@ -36,6 +36,7 @@
 #include <casacore/casa/OS/Timer.h>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 
 using namespace casacore;
 using namespace std;
@@ -46,12 +47,12 @@ void makeFile(int64_t blockSize, bool useODirect, bool useCRC) {
   mfile.show(cout);
 }
 
-void readFile(const String& name = "tMultiFile_tmp.dat") {
+void readFile(const std::string& name = "tMultiFile_tmp.dat") {
   MultiFile mfile(name, ByteIO::Old);
   AlwaysAssertExit(!mfile.isWritable());
   mfile.show(cout);
   for (unsigned int i = 0; i < mfile.info().size(); ++i) {
-    String nm = "file" + std::to_string(i);
+    std::string nm = "file" + std::to_string(i);
     cout << nm << ' ' << mfile.fileId(nm, false) << endl;
   }
 }
@@ -169,7 +170,7 @@ void writeFiles2() {
   mfile.closeFile(id2);
 }
 
-void checkFiles2(const String& name = "tMultiFile_tmp.dat") {
+void checkFiles2(const std::string& name = "tMultiFile_tmp.dat") {
   checkFiles1(false);
   MultiFile mfile(name, ByteIO::Old);
   int id2 = mfile.openFile("file2");

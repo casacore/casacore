@@ -32,6 +32,7 @@
 #include <casacore/casa/Containers/RecordField.h>
 #include <casacore/tables/DataMan/TSMColumn.h>
 #include <casacore/tables/DataMan/TSMCube.h>
+#include <casacore/tables/DataMan/TiledStMan.h>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 

@@ -39,12 +39,14 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for the ConcatTable class
 // </summary>
 
 // First build a description.
-void createTable(const String& name, int stval, int nrrow) {
+void createTable(const std::string& name, int stval, int nrrow) {
   // Build the table description.
   TableDesc td;
   td.addColumn(ScalarColumnDesc<int>("aint"));
@@ -85,11 +87,11 @@ void checkTable(int stval, unsigned int nrow)
 }
 
 void concatTables() {
-  Block<String> names(3);
+  Block<std::string> names(3);
   names[0] = "tConcatTable3_tmp.tab1";
   names[1] = "tConcatTable3_tmp.tab2";
   names[2] = "tConcatTable3_tmp.tab3";
-  Table concTab(names, Block<String>(), Table::Old, TSMOption(), "SUBDIR");
+  Table concTab(names, Block<std::string>(), Table::Old, TSMOption(), "SUBDIR");
   concTab.rename("tConcatTable3_tmp.conctab", Table::New);
 }
 

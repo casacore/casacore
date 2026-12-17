@@ -45,6 +45,8 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <string>
+
 // <summary>
 // Test program for class tConcatTable
 // </summary>
@@ -101,20 +103,20 @@ void doIt(const Table& tab) {
   ScalarColumn<int> ac(tab, "ac");
   ScalarColumn<unsigned int> ad(tab, "ad");
   ScalarColumn<float> ae(tab, "ae");
-  ScalarColumn<String> af(tab, "af");
+  ScalarColumn<std::string> af(tab, "af");
   ScalarColumn<DComplex> ag(tab, "ag");
   ArrayColumn<float> arr1(tab, "arr1");
   ArrayColumn<float> arr2(tab, "arr2");
   ArrayColumn<float> arr3(tab, "arr3");
   unsigned int i;
-  Vector<String> names = tab.tableDesc().columnNames();
+  Vector<std::string> names = tab.tableDesc().columnNames();
   for (i = 0; i < names.nelements(); i++) {
     cout << names(i) << endl;
   }
   int abval, acval;
   unsigned int adval;
   float aeval;
-  String afval;
+  std::string afval;
   DComplex agval;
   char str[8];
   Cube<float> arrf(IPosition(3, 2, 3, 4));
@@ -230,7 +232,7 @@ void doIt(const Table& tab) {
   cout << "#columns in seltab1: " << seltab1.tableDesc().ncolumn() << endl;
 
   // Project the table.
-  Block<String> projname(3);
+  Block<std::string> projname(3);
   projname[0] = "ae";
   projname[1] = "ab";
   projname[2] = "arr1";
@@ -296,7 +298,7 @@ void doIt(const Table& tab) {
   doAddColumn(tab);
 }
 
-void doIt1(const String& tableName) {
+void doIt1(const std::string& tableName) {
   cout << ">>> -------------------" << endl;
   cout << "start reading Tables: " << tableName << endl;
   cout << "<<<" << endl;
@@ -314,7 +316,7 @@ void doIt1(const String& tableName) {
   doIt(ctab);
 }
 
-void doItMult(const Block<String>& tableNames) {
+void doItMult(const Block<std::string>& tableNames) {
   cout << ">>> -------------------" << endl;
   cout << "start reading Tables: " << tableNames << endl;
   cout << "<<<" << endl;
@@ -330,7 +332,7 @@ int main(int argc, const char* argv[]) {
       if (argc == 2) {
         doIt1(argv[1]);
       } else {
-        Block<String> names(argc - 1);
+        Block<std::string> names(argc - 1);
         for (int i = 1; i < argc; i++) {
           names[i - 1] = argv[i];
         }

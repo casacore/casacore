@@ -32,6 +32,8 @@
 #include <casacore/casa/Arrays/IPosition.h>
 #include <casacore/casa/Containers/Block.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -105,10 +107,11 @@ class LCRegionMulti : public LCRegion {
   bool equals(const LCRegion& other) const override;
 
   // Store the contributing regions in a record.
-  TableRecord makeRecord(const String& tableName) const;
+  TableRecord makeRecord(const std::string& tableName) const;
 
   // Retrieve the contributing objects from the record.
-  static void unmakeRecord(Block<const LCRegion*>&, const TableRecord&, const String& tableName);
+  static void unmakeRecord(Block<const LCRegion*>&, const TableRecord&,
+                           const std::string& tableName);
 
   // Translate all regions.
   void multiTranslate(Block<const LCRegion*>&, const Vector<float>& translateVector,

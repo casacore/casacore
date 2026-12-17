@@ -28,9 +28,10 @@
 
 #include <casacore/casa/aips.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-class String;
 class RecordInterface;
 
 // <summary>Interface class for converting to/from records</summary>
@@ -112,7 +113,7 @@ class RecordTransformable {
   // then the error String is unchanged and the function returns
   // true. Otherwise the function returns false and appends an error message to
   // the supplied String giving the reason why the conversion failed.
-  virtual bool toRecord(String &error, RecordInterface &outRecord) const = 0;
+  virtual bool toRecord(std::string &error, RecordInterface &outRecord) const = 0;
 
   // Initialise the class from a Record representation. The input record should
   // contain the fields that are required by the class. Other fields will be
@@ -120,19 +121,19 @@ class RecordTransformable {
   // and the function returns true. Otherwise the function returns false and
   // appends an error message to the supplied String giving the reason why the
   // conversion failed.
-  virtual bool fromRecord(String &error, const RecordInterface &inRecord) = 0;
+  virtual bool fromRecord(std::string &error, const RecordInterface &inRecord) = 0;
 
-  // Initialise the class from a String representation. A string cannot
+  // Initialise the class from a std::string representation. A string cannot
   // contain enough information for many objects. Hence the default
   // implementation of this class returns false, indicating that the class
   // could not be initialised and an error message is appended to the supplied
   // string. If the class can be initialised from a string then this function
   // should be overridden.
-  virtual bool fromString(String &error, const String &inString);
+  virtual bool fromString(std::string &error, const std::string &inString);
 
   // Specify the identification of the record (e.g. 'meas', 'quant'). The
   // default implementation returns a empty string.
-  virtual const String &ident() const;
+  virtual const std::string &ident() const;
 };
 
 }  // namespace casacore

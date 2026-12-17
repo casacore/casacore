@@ -23,6 +23,7 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/images/Images/ImageBeamSet.h>
+#include <casacore/casa/BasicSL/String.h>
 
 #include <casacore/casa/Arrays/ArrayMath.h>
 #include <casacore/casa/Containers/Record.h>
@@ -33,10 +34,11 @@
 #include <casacore/coordinates/Coordinates/StokesCoordinate.h>
 
 #include <iomanip>
+#include <string>
 
 namespace casacore {
 
-const String ImageBeamSet::_DEFAULT_AREA_UNIT = "arcsec2";
+const std::string ImageBeamSet::_DEFAULT_AREA_UNIT = "arcsec2";
 
 ImageBeamSet::ImageBeamSet()
     : _beams(0, 0),
@@ -117,17 +119,17 @@ bool ImageBeamSet::operator!=(const ImageBeamSet& other) const { return !(*this 
 
 const GaussianBeam& ImageBeamSet::getBeam() const {
   if (size() > 1) {
-    throw AipsError(String(className()) + "::" + __FUNCTION__ +
+    throw AipsError(className() + "::" + __FUNCTION__ +
                     ": This object contains multiple beams, "
                     "not a single beam");
   } else if (empty()) {
-    throw AipsError(String(className()) + "::" + __FUNCTION__ + ": This object is empty.");
+    throw AipsError(className() + "::" + __FUNCTION__ + ": This object is empty.");
   }
   return _beams(0, 0);
 }
 
-const String& ImageBeamSet::className() {
-  static const String c = "ImageBeamSet";
+const std::string& ImageBeamSet::className() {
+  static const std::string c = "ImageBeamSet";
   return c;
 }
 
@@ -400,7 +402,7 @@ ImageBeamSet ImageBeamSet::fromRecord(const Record& rec) {
   Matrix<GaussianBeam> beams(nchan, nstokes);
   auto iterend = beams.end();
   for (auto iter = beams.begin(); iter != iterend; ++iter, ++count) {
-    String field = "*" + ValueToString(count);
+    std::string field = "*" + ValueToString(count);
     ThrowIf(!rec.isDefined(field), "Field " + field + " is not defined");
     *iter = GaussianBeam::fromRecord(rec.asRecord(field));
     if (++chan == nchan) {
@@ -530,14 +532,14 @@ void ImageBeamSet::summarize(LogIO& log, bool verbose, const CoordinateSystem& c
   } else {
     unsigned int mymax = hasStokes ? nstokes() : 1;
     for (unsigned int i = 0; i < mymax; i++) {
-      String stokesString;
+      std::string stokesString;
       if (hasStokes) {
         Stokes::StokesTypes stokes;
         polCoord->toWorld(stokes, i);
         stokesString = Stokes::name(stokes);
       }
       for (unsigned int j = 0; j < 3; j++) {
-        String aggType;
+        std::string aggType;
         GaussianBeam beam;
         IPosition pos;
         switch (j) {
@@ -576,7 +578,7 @@ const Quantum<Matrix<double>> ImageBeamSet::getAreas() const {
   return Quantum<Matrix<double>>(_areas, _areaUnit);
 }
 
-const std::map<String, Quantum<Matrix<double>>> ImageBeamSet::paramMatrices(
+const std::map<std::string, Quantum<Matrix<double>>> ImageBeamSet::paramMatrices(
     const Unit& majminUnit, const Unit& paUnit) const {
   const auto& beams = getBeams();
   IPosition shape(beams.shape());
@@ -595,7 +597,7 @@ const std::map<String, Quantum<Matrix<double>>> ImageBeamSet::paramMatrices(
     ++minIter;
     ++paIter;
   }
-  std::map<String, Quantum<Matrix<double>>> mymap;
+  std::map<std::string, Quantum<Matrix<double>>> mymap;
   mymap["major"] = Quantum<Matrix<double>>(mymaj, majminUnit);
   mymap["minor"] = Quantum<Matrix<double>>(mymin, majminUnit);
   mymap["pa"] = Quantum<Matrix<double>>(pa, paUnit);

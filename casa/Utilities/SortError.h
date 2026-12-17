@@ -29,6 +29,8 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Exceptions/Error.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary> Generic Sort exception </summary>
@@ -45,7 +47,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 class SortError : public AipsError {
  public:
   SortError(Category c = GENERAL);
-  SortError(const String&, Category c = GENERAL);
+  SortError(const std::string&, Category c = GENERAL);
   ~SortError() noexcept;
 };
 

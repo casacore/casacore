@@ -30,6 +30,8 @@
 #include <casacore/ms/MeasurementSets/MSProcessor.h>
 #include <casacore/tables/Tables/ScalarColumn.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 class MSProcessor;
@@ -78,9 +80,9 @@ class MSProcessorColumns {
   // <group>
   ScalarColumn<bool>& flagRow() { return flagRow_p; }
   ScalarColumn<int>& modeId() { return modeId_p; }
-  ScalarColumn<String>& type() { return type_p; }
+  ScalarColumn<std::string>& type() { return type_p; }
   ScalarColumn<int>& typeId() { return typeId_p; }
-  ScalarColumn<String>& subType() { return subType_p; }
+  ScalarColumn<std::string>& subType() { return subType_p; }
   // </group>
 
   // Access to optional columns
@@ -92,9 +94,9 @@ class MSProcessorColumns {
   // <group>
   const ScalarColumn<bool>& flagRow() const { return flagRow_p; }
   const ScalarColumn<int>& modeId() const { return modeId_p; }
-  const ScalarColumn<String>& type() const { return type_p; }
+  const ScalarColumn<std::string>& type() const { return type_p; }
   const ScalarColumn<int>& typeId() const { return typeId_p; }
-  const ScalarColumn<String>& subType() const { return subType_p; }
+  const ScalarColumn<std::string>& subType() const { return subType_p; }
   // </group>
 
   // Const access to optional columns
@@ -125,9 +127,9 @@ class MSProcessorColumns {
   // # required columns
   ScalarColumn<bool> flagRow_p;
   ScalarColumn<int> modeId_p;
-  ScalarColumn<String> type_p;
+  ScalarColumn<std::string> type_p;
   ScalarColumn<int> typeId_p;
-  ScalarColumn<String> subType_p;
+  ScalarColumn<std::string> subType_p;
   // # optional columns
   ScalarColumn<int> passId_p;
 };

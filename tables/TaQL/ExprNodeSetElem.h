@@ -30,6 +30,7 @@
 #include <casacore/casa/aips.h>
 #include <casacore/tables/TaQL/ExprNodeRep.h>
 #include <vector>
+#include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
@@ -118,7 +119,7 @@ class TableExprNodeSetElemBase : public TableExprNodeRep {
   virtual void fillVector(Vector<int64_t>& vec, int64_t& cnt, const TableExprId& id) const;
   virtual void fillVector(Vector<double>& vec, int64_t& cnt, const TableExprId& id) const;
   virtual void fillVector(Vector<DComplex>& vec, int64_t& cnt, const TableExprId& id) const;
-  virtual void fillVector(Vector<String>& vec, int64_t& cnt, const TableExprId& id) const;
+  virtual void fillVector(Vector<std::string>& vec, int64_t& cnt, const TableExprId& id) const;
   virtual void fillVector(Vector<MVTime>& vec, int64_t& cnt, const TableExprId& id) const;
   // </group>
 
@@ -135,7 +136,7 @@ class TableExprNodeSetElemBase : public TableExprNodeRep {
                            const TableExprId& id) const;
   virtual void matchDComplex(bool* match, const DComplex* value, size_t nval,
                              const TableExprId& id) const;
-  virtual void matchString(bool* match, const String* value, size_t nval,
+  virtual void matchString(bool* match, const std::string* value, size_t nval,
                            const TableExprId& id) const;
   virtual void matchDate(bool* match, const MVTime* value, size_t nval,
                          const TableExprId& id) const;
@@ -160,8 +161,8 @@ class TableExprNodeSetElemBase : public TableExprNodeRep {
 
   // Get the start or end value of a String interval.
   // <group>
-  void getStart(const TableExprId& id, String&) const;
-  void getEnd(const TableExprId& id, String&) const;
+  void getStart(const TableExprId& id, std::string&) const;
+  void getEnd(const TableExprId& id, std::string&) const;
   // </group>
 
  protected:
@@ -223,7 +224,7 @@ class TableExprNodeSetElemSingle : public TableExprNodeSetElemBase {
   void fillVector(Vector<int64_t>& vec, int64_t& cnt, const TableExprId& id) const override;
   void fillVector(Vector<double>& vec, int64_t& cnt, const TableExprId& id) const override;
   void fillVector(Vector<DComplex>& vec, int64_t& cnt, const TableExprId& id) const override;
-  void fillVector(Vector<String>& vec, int64_t& cnt, const TableExprId& id) const override;
+  void fillVector(Vector<std::string>& vec, int64_t& cnt, const TableExprId& id) const override;
   void fillVector(Vector<MVTime>& vec, int64_t& cnt, const TableExprId& id) const override;
   // </group>
 
@@ -240,7 +241,7 @@ class TableExprNodeSetElemSingle : public TableExprNodeSetElemBase {
                    const TableExprId& id) const override;
   void matchDComplex(bool* match, const DComplex* value, size_t nval,
                      const TableExprId& id) const override;
-  void matchString(bool* match, const String* value, size_t nval,
+  void matchString(bool* match, const std::string* value, size_t nval,
                    const TableExprId& id) const override;
   void matchDate(bool* match, const MVTime* value, size_t nval,
                  const TableExprId& id) const override;
@@ -406,7 +407,7 @@ class TableExprNodeSetElemCont : public TableExprNodeSetElemBase {
   // <group>
   void matchDouble(bool* match, const double* value, size_t nval,
                    const TableExprId& id) const override;
-  void matchString(bool* match, const String* value, size_t nval,
+  void matchString(bool* match, const std::string* value, size_t nval,
                    const TableExprId& id) const override;
   void matchDate(bool* match, const MVTime* value, size_t nval,
                  const TableExprId& id) const override;

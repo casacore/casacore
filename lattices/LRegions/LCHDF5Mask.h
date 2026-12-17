@@ -31,6 +31,8 @@
 #include <casacore/lattices/LRegions/LCBox.h>
 #include <casacore/lattices/Lattices/HDF5Lattice.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <summary>
@@ -63,9 +65,9 @@ class LCHDF5Mask : public LCRegionSingle {
   // The default mask shape is the lattice shape.
   // <group>
   LCHDF5Mask(const TiledShape& latticeShape, const std::shared_ptr<HDF5File>& file,
-             const String& maskName);
+             const std::string& maskName);
   LCHDF5Mask(const TiledShape& maskShape, const LCBox& box, const std::shared_ptr<HDF5File>& file,
-             const String& maskName);
+             const std::string& maskName);
   LCHDF5Mask(HDF5Lattice<bool>& mask, const LCBox& box);
   // </group>
 
@@ -98,16 +100,16 @@ class LCHDF5Mask : public LCRegionSingle {
   void flush() override;
 
   // Get the class name (to store in the record).
-  static String className();
+  static std::string className();
 
   // Region type. Returns class name.
-  String type() const override;
+  std::string type() const override;
 
   // Convert the (derived) object to a record.
-  TableRecord toRecord(const String& tableName) const override;
+  TableRecord toRecord(const std::string& tableName) const override;
 
   // Convert correct object from a record.
-  static LCHDF5Mask* fromRecord(const TableRecord&, const String& tablename);
+  static LCHDF5Mask* fromRecord(const TableRecord&, const std::string& tablename);
 
   // An LCHDF5Mask is writable if the underlying HDF5Lattice is.
   bool isWritable() const override;

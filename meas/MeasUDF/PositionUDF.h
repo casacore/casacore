@@ -32,6 +32,8 @@
 #include <casacore/tables/TaQL/UDFBase.h>
 #include <casacore/measures/Measures/MPosition.h>
 
+#include <string>
+
 namespace casacore {
 
 // <summary>
@@ -84,15 +86,15 @@ class PositionUDF : public UDFBase {
   explicit PositionUDF(FuncType);
 
   // Function to create an object.
-  static UDFBase* makePOS(const String&);
-  static UDFBase* makeITRFXYZ(const String&);
-  static UDFBase* makeITRFLLH(const String&);
-  static UDFBase* makeITRFLL(const String&);
-  static UDFBase* makeITRFH(const String&);
-  static UDFBase* makeWGSXYZ(const String&);
-  static UDFBase* makeWGSLLH(const String&);
-  static UDFBase* makeWGSLL(const String&);
-  static UDFBase* makeWGSH(const String&);
+  static UDFBase* makePOS(const std::string&);
+  static UDFBase* makeITRFXYZ(const std::string&);
+  static UDFBase* makeITRFLLH(const std::string&);
+  static UDFBase* makeITRFLL(const std::string&);
+  static UDFBase* makeITRFH(const std::string&);
+  static UDFBase* makeWGSXYZ(const std::string&);
+  static UDFBase* makeWGSLLH(const std::string&);
+  static UDFBase* makeWGSLL(const std::string&);
+  static UDFBase* makeWGSH(const std::string&);
 
   // Setup the object.
   virtual void setup(const Table&, const TaQLStyle&);

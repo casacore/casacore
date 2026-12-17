@@ -24,20 +24,20 @@
 // #                        Charlottesville, VA 22903-2475 USA
 
 #include <casacore/scimath/Functionals/FunctionOrder.h>
-
-#include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/casa/Utilities/Assert.h>
 
 #include <casacore/casa/iostream.h>
 
 #include <casacore/casa/namespace.h>
+
+#include <string>
 int main() {
   cout << "---------------- test FunctionOrder ---------------" << endl;
   {
     FunctionOrder<double> x;
     FunctionOrder<double> z;
-    String errormsg;
+    std::string errormsg;
     Record y;
     cout << "x: " << x << endl;
     cout << "To: " << x.toRecord(errormsg, y) << endl;

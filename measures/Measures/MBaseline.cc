@@ -31,6 +31,8 @@
 #include <casacore/casa/BasicMath/Math.h>
 #include <casacore/casa/Utilities/Assert.h>
 
+#include <string>
+
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Constructors
@@ -68,10 +70,10 @@ MBaseline::~MBaseline() {}
 
 // # Member functions
 
-const String &MBaseline::tellMe() const { return MBaseline::showMe(); }
+const std::string &MBaseline::tellMe() const { return MBaseline::showMe(); }
 
-const String &MBaseline::showMe() {
-  static const String name("Baseline");
+const std::string &MBaseline::showMe() {
+  static const std::string name("Baseline");
   return name;
 }
 
@@ -87,8 +89,8 @@ MBaseline::Types MBaseline::castType(unsigned int tp) {
   return static_cast<MBaseline::Types>(tp);
 }
 
-const String &MBaseline::showType(MBaseline::Types tp) {
-  static const String tname[MBaseline::N_Types] = {
+const std::string &MBaseline::showType(MBaseline::Types tp) {
+  static const std::string tname[MBaseline::N_Types] = {
       "J2000",     "JMEAN",     "JTRUE",    "APP",    "B1950",   "B1950_VLA", "BMEAN", "BTRUE",
       "GALACTIC",  "HADEC",     "AZEL",     "AZELSW", "AZELGEO", "AZELSWGEO", "JNAT",  "ECLIPTIC",
       "MECLIPTIC", "TECLIPTIC", "SUPERGAL", "ITRF",   "TOPO",    "ICRS"};
@@ -97,18 +99,18 @@ const String &MBaseline::showType(MBaseline::Types tp) {
   return tname[tp];
 }
 
-const String &MBaseline::showType(unsigned int tp) {
+const std::string &MBaseline::showType(unsigned int tp) {
   return MBaseline::showType(MBaseline::castType(tp));
 }
 
-const String *MBaseline::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
+const std::string *MBaseline::allMyTypes(int &nall, int &nextra, const unsigned int *&typ) {
   static const int N_name = 24;
   static const int N_extra = 0;
-  static const String tname[N_name] = {"J2000",     "JMEAN",  "JTRUE",    "APP",       "B1950",
-                                       "B1950_VLA", "BMEAN",  "BTRUE",    "GALACTIC",  "HADEC",
-                                       "AZEL",      "AZELSW", "AZELNE",   "AZELGEO",   "AZELSWGEO",
-                                       "AZELNEGEO", "JNAT",   "ECLIPTIC", "MECLIPTIC", "TECLIPTIC",
-                                       "SUPERGAL",  "ITRF",   "TOPO",     "ICRS"};
+  static const std::string tname[N_name] = {
+      "J2000",     "JMEAN",     "JTRUE",     "APP",       "B1950", "B1950_VLA",
+      "BMEAN",     "BTRUE",     "GALACTIC",  "HADEC",     "AZEL",  "AZELSW",
+      "AZELNE",    "AZELGEO",   "AZELSWGEO", "AZELNEGEO", "JNAT",  "ECLIPTIC",
+      "MECLIPTIC", "TECLIPTIC", "SUPERGAL",  "ITRF",      "TOPO",  "ICRS"};
 
   static const unsigned int oname[N_name] = {
       MBaseline::J2000,    MBaseline::JMEAN,     MBaseline::JTRUE,     MBaseline::APP,
@@ -125,7 +127,7 @@ const String *MBaseline::allMyTypes(int &nall, int &nextra, const unsigned int *
   return tname;
 }
 
-const String *MBaseline::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
+const std::string *MBaseline::allTypes(int &nall, int &nextra, const unsigned int *&typ) const {
   return MBaseline::allMyTypes(nall, nextra, typ);
 }
 
@@ -138,7 +140,7 @@ void MBaseline::checkMyTypes() {
     first = false;
     int nall, nex;
     const unsigned int *typ;
-    const String *const tps = MBaseline::allMyTypes(nall, nex, typ);
+    const std::string *const tps = MBaseline::allMyTypes(nall, nex, typ);
     MBaseline::Types tp;
     for (int i = 0; i < nall; i++) {
       AlwaysAssert(MBaseline::getType(tp, MBaseline::showType(typ[i])) && tp == int(typ[i]) &&
@@ -167,10 +169,10 @@ MDirection::Types MBaseline::toDirType(const MBaseline::Types in) {
   return static_cast<MDirection::Types>(static_cast<unsigned int>(in));
 }
 
-bool MBaseline::getType(MBaseline::Types &tp, const String &in) {
+bool MBaseline::getType(MBaseline::Types &tp, const std::string &in) {
   const unsigned int *oname;
   int nall, nex;
-  const String *tname = MBaseline::allMyTypes(nall, nex, oname);
+  const std::string *tname = MBaseline::allMyTypes(nall, nex, oname);
 
   int i = Measure::giveMe(in, nall, tname);
 
@@ -181,7 +183,7 @@ bool MBaseline::getType(MBaseline::Types &tp, const String &in) {
   return true;
 }
 
-bool MBaseline::giveMe(MBaseline::Ref &mr, const String &in) {
+bool MBaseline::giveMe(MBaseline::Ref &mr, const std::string &in) {
   MBaseline::Types tp;
   if (MBaseline::getType(tp, in))
     mr = MBaseline::Ref(tp);
@@ -198,7 +200,7 @@ bool MBaseline::setOffset(const Measure &in) {
   return true;
 }
 
-bool MBaseline::setRefString(const String &in) {
+bool MBaseline::setRefString(const std::string &in) {
   MBaseline::Types tp;
   if (MBaseline::getType(tp, in)) {
     ref.setType(tp);
@@ -208,9 +210,11 @@ bool MBaseline::setRefString(const String &in) {
   return false;
 }
 
-const String &MBaseline::getDefaultType() const { return MBaseline::showType(MBaseline::DEFAULT); }
+const std::string &MBaseline::getDefaultType() const {
+  return MBaseline::showType(MBaseline::DEFAULT);
+}
 
-String MBaseline::getRefString() const { return MBaseline::showType(ref.getType()); }
+std::string MBaseline::getRefString() const { return MBaseline::showType(ref.getType()); }
 
 Quantum<Vector<double>> MBaseline::get(const Unit &inunit) const {
   return Quantum<Vector<double>>(data.getValue(), "m").get(inunit);
