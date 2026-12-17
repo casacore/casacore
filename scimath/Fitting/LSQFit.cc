@@ -393,14 +393,14 @@ bool LSQFit::invert(unsigned int &nRank, bool doSVD) {
 
 void LSQFit::solveIt() {
   getWorkSOL();
-  if (state_p & INVERTED) {                      // constraints inverted
-    for (unsigned int i1 = 0; i1 < r_p; i1++) {  // all unknowns
+  if (state_p & INVERTED) {                        // constraints inverted
+    for (unsigned int i1 = 0; i1 < nnc_p; i1++) {  // all unknowns
       double *j0 = nceq_p->row(i1);
       sol_p[i1] = 0;
       for (unsigned int i2 = 0; i2 < i1; i2++) {
         sol_p[i1] += nceq_p->row(i2)[i1] * known_p[i2];
       }
-      for (unsigned int i2 = i1; i2 < r_p; i2++) {
+      for (unsigned int i2 = i1; i2 < nnc_p; i2++) {
         sol_p[i1] += j0[i2] * known_p[i2];
       }
     }
@@ -653,7 +653,7 @@ bool LSQFit::invertRect() {
   // invert cholesky
   for (unsigned int i = 0; i < r_p; i++) {
     for (unsigned int i1 = 0; i1 < r_p; i1++) {  // all unknowns
-      if (i == piv_p[i1]) {
+      if (i == i1) {
         sol_p[i1] = 1;
       } else {
         sol_p[i1] = 0;
