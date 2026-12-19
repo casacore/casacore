@@ -44,9 +44,6 @@
 #include <casacore/casa/OS/DataConversion.h>
 #include <casacore/casa/OS/CanonicalDataConversion.h>
 
-#include <casacore/casa/OS/Memory.h>
-#include <casacore/casa/OS/MemoryTrace.h>
-
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // <module>
