@@ -82,7 +82,7 @@ class UMaps;
 // <ul>
 //   <li> UnitVal()		creates an (non-dimensioned) value 1.
 //   <li> UnitVal(Double f)	creates an (non-dimensioned) value f.
-//   <li> UnitVal(Double f, String s) creates value f with unit s
+//   <li> UnitVal(Double f, std::string s) creates value f with unit s
 //   <li> UnitVal(Double f, Int i) (private) creates value f with unit
 //				at position i in dimension vector
 // </ul>

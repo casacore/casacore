@@ -29,6 +29,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cctype>
+#include <stdexcept>
 #include <sstream>
 #include <string>
 #include <string_view>

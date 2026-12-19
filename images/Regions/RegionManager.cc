@@ -89,8 +89,6 @@ std::string RegionManager::absreltype(const int absrelval) {
     return "relref";
   else if (absrelval == RegionType::RelCen)
     return "relcen";
-  //    else if(absrelval == RegionType::RelDir)
-  // return String("reldir");
 
   *itsLog << LogIO::WARN << "absrelvalue " << absrelval << " is not valid" << LogIO::POST;
   return "Unknown";

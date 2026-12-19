@@ -69,10 +69,6 @@ class TableExprNode;
 // <group name=MSFieldGramFunctions>
 
 // Declare the bison parser (is implemented by bison command).
-// TableExprNode msFieldGramParseCommand (const MeasurementSet *ms, const String& command);
-// TableExprNode msFieldGramParseCommand (MSSelectableTable *ms, const String&
-// command,Vector<Int>&); TableExprNode msFieldGramParseCommand (const MeasurementSet *ms, const
-// String& command,Vector<Int>&);
 TableExprNode msFieldGramParseCommand(const MSField& fieldSubTable, const TableExprNode& colAsTEN,
                                       const std::string& command, Vector<int>&);
 TableExprNode baseMSFieldGramParseCommand(MSFieldParse* parser, const std::string& command,
@@ -92,12 +88,6 @@ int& msFieldGramPosition();
 
 // Declare the input routine for flex/bison.
 int msFieldGramInput(char* buf, int max_size);
-
-// A function to remove escaped characters.
-// String msFieldGramRemoveEscapes (const String& in);
-
-// A function to remove quotes from a quoted string.
-// String msFieldGramRemoveQuotes (const String& in);
 
 // </group>
 

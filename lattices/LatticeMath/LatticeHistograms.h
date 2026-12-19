@@ -125,7 +125,7 @@ class PGPlotter;
 //// Set to list and plot mean, sigma and rms
 //
 //      if (!histo.setList(true)) return 1;
-//      String device = "/xs";
+//      std::string device = "/xs";
 //      Vector<Int> nxy(2);
 //      nxy(0) = 3;
 //      nxy(1) = 3;

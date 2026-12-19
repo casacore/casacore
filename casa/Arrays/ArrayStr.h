@@ -98,7 +98,7 @@ bool readArrayBlock(std::istream &s, bool &trans, IPosition &p, std::vector<T> &
 // <example>
 // <srcblock>
 //    Matrix<float> picture(256, 256); picture = 0.0;
-//    String fileName="picture.data";
+//    std::string fileName="picture.data";
 //
 //    // operations to populate picture
 //    // ...

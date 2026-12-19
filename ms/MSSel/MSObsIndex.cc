@@ -58,7 +58,7 @@ MSObservationIndex::MSObservationIndex(const MSObservation& observationTable)
 Vector<int> MSObservationIndex::matchProjectCode(const std::string& projectCode) {
   // Match a project code
   // Input:
-  //    projectCode        const String&            Project code
+  //    projectCode        const std::string&       Project code
   // Output:
   //    matchProjectCode   Vector<Int>              Matching observation id.'s
   //

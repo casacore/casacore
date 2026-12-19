@@ -164,7 +164,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // // check if a string is a valid unit
 // if ( !UnitVal::check("Km") ) { cout << "Invalid unit string " << "Km" << endl; }
 // // define some units
-// String unit1="km/Mpc";
+// std::string unit1="km/Mpc";
 // Unit unit2="uJy/Mpc";
 // // define your own unit name
 // UnitMap::putUser("my_univ", UnitVal( C::pi, unit2), "My universe param");

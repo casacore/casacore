@@ -81,11 +81,6 @@ int main() {
     // get an Block<Int> parameter value; prompt if switch is TRUE
     for (i = 0; i < 3; i++) AlwaysAssertExit(5 == deflt.getIntArray()[i]);
 
-    // this function doesn't work
-    // get a Block<std::string> parameter value; prompt if switch is TRUE
-    //    for (i=0;i<3;i++) cout << deflt.getStringArray()[i] << endl;
-    //    for (i=0;i<3;i++) AlwaysAssertExit(String("5") == deflt.getStringArray()[i]);
-
     // get a Boolean parameter value; prompt if switch is TRUE
     deflt.put("True");
     AlwaysAssertExit(deflt.getBool());

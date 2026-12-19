@@ -208,7 +208,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // exceed 1024*1024*4*256*4 (= 4 GBytes) in size.
 // <srcblock>
 // const IPosition arrayShape(4,1024,1024,4,256);
-// const String filename("myData_tmp.array");
+// const std::string filename("myData_tmp.array");
 // PagedArray<Float> diskArray(arrayShape, filename);
 // cout << "Created a PagedArray of shape " << diskArray.shape()
 //   << " (" << diskArray.shape().product()/1024/1024*sizeof(Float)

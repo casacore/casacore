@@ -86,12 +86,6 @@ int& msArrayGramPosition();
 // Declare the input routine for flex/bison.
 int msArrayGramInput(char* buf, int max_size);
 
-// A function to remove escaped characters.
-// String msArrayGramRemoveEscapes (const String& in);
-
-// A function to remove quotes from a quoted string.
-// String msArrayGramRemoveQuotes (const String& in);
-
 // </group>
 
 }  // namespace casacore

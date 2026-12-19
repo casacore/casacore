@@ -79,17 +79,17 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // <example>
 // <srcblock>
 // // we will create a Param which contains the boundary for an iteration loop.
-// String key("IterBound");
+// std::string key("IterBound");
 // // give "IterBound" a default value
-// String value("200");
+// std::string value("200");
 // // a help String for prompting
-// String help("The Boundary value for the chutzpah iterator.");
+// std::string help("The Boundary value for the chutzpah iterator.");
 // // The expected return type is an integer
-// String type("Int");
+// std::string type("Int");
 // // The range of "legal" values
-// String range("10-10000");
+// std::string range("10-10000");
 // // the units of the value
-// String unit("unitless"):
+// std::string unit("unitless"):
 // // Now we may build our Param
 // Param PleaseDontTouchMeThere(key, value, help, type, range, unit);
 // // to retrieve the value we use the GetInt function

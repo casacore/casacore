@@ -163,7 +163,7 @@ class LatticeNavigator;
 // of all of the elements. Imagine that the filename contains a PagedArray
 // with dimension 64 x 64 x 8.
 // <srcblock>
-// void demonstrateIterator (const String& filename)
+// void demonstrateIterator (const std::string& filename)
 // {
 //   PagedArray<Float> pagedArray(filename);
 //   IPosition latticeShape = pagedArray.shape();

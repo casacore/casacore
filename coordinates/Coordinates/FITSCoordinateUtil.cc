@@ -1085,9 +1085,6 @@ bool FITSCoordinateUtil::addSpectralCoordinate(CoordinateSystem& cSys, int& spec
       }
       Vector<double> frequencies(nc);
 
-      // cout << "crval " << cRval << " crpix " << cRpix << " pc " << cPc << " cdelt " << cDelt <<
-      // endl; cout << "restfrq " << restFrequency << " cunit " << String(wcsDest.cunit[0]) << endl;
-
       Unit uCunit(std::string(wcsDest.cunit[0]));
       Unit mps("m/s");
 
@@ -1576,7 +1573,6 @@ ObsInfo FITSCoordinateUtil::getObsInfo(LogIO& os, RecordInterface& header,
     MEpoch dateObs(Quantum<double>(mjdObs, "d"), timeSystem);
     oi.setObsDate(dateObs);
   } else if (dateObsDefined) {
-    //      String dateObsStr(wcs.dateobs[0]);
     std::string dateObsStr(wcs.dateobs);
     MVTime time;
     if (FITSDateUtil::fromFITS(time, timeSystem, dateObsStr, timeSysStr)) {
@@ -1926,8 +1922,6 @@ void FITSCoordinateUtil::cardsToRecord(LogIO& os, RecordInterface& rec, char* pH
         break;
       }
     }
-
-    //      subRec.define("value", String("TEST"));
 
     // If we managed to parse the keyword, then deal with Units and comments.
     // Units are in inline comment in the form [m/s] (we strip the [])

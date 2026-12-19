@@ -602,9 +602,6 @@ class MSSelection {
   // Check if record field exists and is not unset
   bool definedAndSet(const Record& inpRec, const std::string& fieldName);
 
-  // Convert an MS select string to TaQL
-  //   const String msToTaQL(const String& msSelect) {};
-
   TableExprNode fullTEN_p;
   const MeasurementSet* ms_p;
   // Selection expressions

@@ -970,42 +970,6 @@ bool LatticeCleaner<T>::destroyMasks() {
   return true;
 };
 
-// # Removed on 8-Apr-2004 by GvD because it is not used and add Tasking
-// # dependencies to Lattices
-//  template<class T>
-//  bool LatticeCleaner<T>::stopnow() {
-//    if(itsChoose) {
-//      LogIO os(LogOrigin("LatticeCleaner", "stopnow()", WHERE));
-//      bool stop = ApplicationEnvironment::stop();
-//      if(stop) {
-//        os << "Lattice clean stopped at user request" << LogIO::POST;
-//        return true;
-//      }
-//      Vector<std::string> choices(2);
-//      choices(0)="Continue";
-//      choices(1)="Stop Now";
-//      choices(2)="Don't ask again";
-//      String choice =
-//        ApplicationEnvironment::choice("Do you want to continue or stop?",
-//  				     choices);
-//      if (choice==choices(0)) {
-//        return false;
-//      }
-//      else if (choice==choices(2)) {
-//        itsChoose=False;
-//        os << "Continuing: won't ask again" << LogIO::POST;
-//        return false;
-//      }
-//      else {
-//        os << "Lattice clean stopped at user request" << LogIO::POST;
-//        return true;
-//      }
-//    }
-//    else {
-//      return false;
-//    }
-//  }
-
 // Set up the masks for the various scales
 // This really only works for well behaved (ie, non-concave) masks.
 // with only 1.0 or 0.0 values, and assuming the Scale images have

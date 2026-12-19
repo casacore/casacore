@@ -100,12 +100,6 @@ int& msAntennaGramPosition();
 // Declare the input routine for flex/bison.
 int msAntennaGramInput(char* buf, int max_size);
 
-// A function to remove escaped characters.
-// String msAntennaGramRemoveEscapes (const String& in);
-
-// A function to remove quotes from a quoted string.
-// String msAntennaGramRemoveQuotes (const String& in);
-
 // </group>
 
 }  // namespace casacore

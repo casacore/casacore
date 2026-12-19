@@ -185,7 +185,7 @@ class SortKey {
 // struct elements to the <src>sortKey</src> function.
 // <srcblock>
 //    struct Ts {
-//         String as;
+//         std::string as;
 //         double ad;
 //    }
 //    Vector<uInt> inx;
@@ -202,7 +202,7 @@ class SortKey {
 // to the <src>sortKey</src> function and use an increment:
 // <srcblock>
 //    struct Ts {
-//         String as;
+//         std::string as;
 //         double ad;
 //    }
 //    Vector<uInt> inx;
@@ -215,7 +215,7 @@ class SortKey {
 // Finally, we could provide a comparison object for the struct.
 // <srcblock>
 //    struct Ts {
-//         String as;
+//         std::string as;
 //         double ad;
 //    }
 //    class MyCompare: public BaseCompare {

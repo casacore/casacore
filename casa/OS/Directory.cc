@@ -303,13 +303,6 @@ void Directory::move(const Path& target, bool overwrite) {
   removeRecursive();
 }
 
-// Vector<std::string> Directory::find (const String& fileName,
-// 				Bool followSymLinks) const
-// {
-// //#//    return find ('^' + Regex::fromString (fileName) + '$', followSymLinks);
-//     return find (Regex (Regex::fromString (fileName)), followSymLinks);
-// }
-
 Vector<std::string> Directory::find(const Regex& regexp, bool followSymLinks,
                                     bool recursive) const {
   DirectoryIterator iter(*this);

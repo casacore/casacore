@@ -80,7 +80,7 @@ class RecordInterface;
 // This example is in the file tRecordTransformable.cc
 // <srcblock>
 // void printAsRecord(const RecordTransformable & myClass) {
-//   String errorMessage;
+//   std::string errorMessage;
 //   Record rec;
 //   if (!myClass.toRecord(errorMessage, rec)) {
 //     cout << "Cannot convert class to a Record. The reason is:" << endl;

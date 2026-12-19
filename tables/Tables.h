@@ -1635,7 +1635,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // <br>Here is some code showing this when creating a MeasurementSet.
 // The code should speak for itself.
 // <srcblock>
-// MS* createMS (const String& msName, int nrchan, int nrant)
+// MS* createMS (const std::string& msName, int nrchan, int nrant)
 // {
 //   // Get the MS main default table description.
 //   TableDesc td = MS::requiredTableDesc();

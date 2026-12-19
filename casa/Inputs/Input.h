@@ -135,7 +135,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // <ol> <li> specifying a version <src> inp.version("$ID:");</src>
 // will print at run time the version of the program being run.
 // <li> run time checking of ranges
-// <src> inp.makeMaskFromRanges(const String &ranges, uInt length,
+// <src> inp.makeMaskFromRanges(const std::string &ranges, uInt length,
 //					 bool oneRelative=false); </src>
 // </ol>
 // </synopsis>
@@ -167,7 +167,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //             "Double", "0-1.0");
 //  // Create a parameter with a unit String.  Note: checking must be done
 //  // by the user as this test isn't coded in.
-//  String help("The velocity of the Earth in the direction of the object.");
+//  std::string help("The velocity of the Earth in the direction of the object.");
 //  inp.create("velocity", "2.89e+05", help, "Double", "0-3.0e+06", "m/s");
 //  // Now we close parameter creation and get the values from the command line
 //  // arguments.

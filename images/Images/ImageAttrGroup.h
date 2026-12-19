@@ -104,7 +104,7 @@ namespace casacore {
 //   Vector<double> freqs(2);
 //   freqs[0]=4.5e7; freqs[1]=5.5e7;
 //   lofarSource.putData ("CENTER_FREQ", ValueHolder(freqs),
-//                        Vector<String(1,"Hz"));
+//                        Vector<std::string(1,"Hz"));
 // </srcblock>
 // </example>
 //

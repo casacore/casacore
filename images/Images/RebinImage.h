@@ -61,7 +61,7 @@ class LogIO;
 // <example>
 // <srcblock>
 //    IPosition factors(2,2,2);
-//    PagedImage<Float> imageIn(String("myImage")):
+//    PagedImage<Float> imageIn(std::string("myImage")):
 //    RebinLattice<Float> rb(imageIn, factors);
 //    IPosition shapeOut = rb.shape();
 //    TiledShape tShapeOut(shapeOut);

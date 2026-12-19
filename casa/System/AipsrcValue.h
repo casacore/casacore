@@ -61,8 +61,8 @@ class Unit;
 // The basic interaction with the class is with the static keyword match
 // functions:
 // <srcblock>
-// bool AipsrcValue<Type>::find(Type &result, const String &keyword)
-// bool AipsrcValue<Type>::find(Type &result, const String &keyword,
+// bool AipsrcValue<Type>::find(Type &result, const std::string &keyword)
+// bool AipsrcValue<Type>::find(Type &result, const std::string &keyword,
 //				const Type &deflt)
 // </srcblock>
 // comparable to the standard (String) <linkto class=Aipsrc>Aipsrc</linkto>
@@ -77,9 +77,9 @@ class Unit;
 // </srcblock>
 // In addition to the above finds, special finds:
 // <srcblock>
-// bool AipsrcValue<Type>::find(Type &result, const String &keyword,
+// bool AipsrcValue<Type>::find(Type &result, const std::string &keyword,
 //				const Unit &defun, const Unit &resun)
-// bool AipsrcValue<Type>::find(Type &result, const String &keyword,
+// bool AipsrcValue<Type>::find(Type &result, const std::string &keyword,
 //				const Unit &defun, const Unit &resun,
 //				const Type &deflt)
 // </srcblock>
@@ -115,7 +115,7 @@ class Unit;
 //
 // <example>
 // <srcblock>
-//  String tzoff;		// result of keyword find
+//  std::string tzoff;		// result of keyword find
 //  if (!AipsrcValue<Double>::find(tzoff, "time.zone.offset")) {	// look for key
 //    tzoff = -5;
 //  };

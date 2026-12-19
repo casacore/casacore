@@ -138,7 +138,7 @@ class AipsrcVector : public Aipsrc {
 
 #define AipsrcVector_String AipsrcVector
 
-// <summary> Specialization of AipsrcVector for String </summary>
+// <summary> Specialization of AipsrcVector for std::string </summary>
 
 // <synopsis>
 // <note role=warning>

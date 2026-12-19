@@ -267,7 +267,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //        { I_p=that.I_p; Q_p=that.Q_p; U_p=that.U_p; V_p=that.V_p;
 //          return *this; }
 //
-//     static String dataTypeId()
+//     static std::string dataTypeId()
 //         { return "StokesVector"; }
 //
 //     // A StokesVector is 1-dim and contains 4 elements.

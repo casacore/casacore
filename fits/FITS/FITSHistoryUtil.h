@@ -109,7 +109,7 @@ class FITSHistoryUtil {
   // <srcBlock>
   // uInt n;
   // Vector<std::string> group;
-  // String type;
+  // std::string type;
   // ConstFITSKeywordList keys(...);
   // ...
   // keys.first();

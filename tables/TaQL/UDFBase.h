@@ -164,7 +164,7 @@ namespace casacore {
 //   TestUDF() {}
 //   // Registered function to create the UDF object.
 //   // The name of the function is not important here.
-//   static UDFBase* makeObject (const String&)
+//   static UDFBase* makeObject (const std::string&)
 //     { return new TestUDF(); }
 //   // Setup and check the details; result is a bool scalar value.
 //   virtual void setup (const Table&, const TaQLStyle&)
@@ -196,7 +196,7 @@ namespace casacore {
 //   TestUDFAggr() {}
 //   // Registered function to create the UDF object.
 //   // The name of the function is not important here.
-//   static UDFBase* makeObject (const String&) { return new TestUDFAggr(); }
+//   static UDFBase* makeObject (const std::string&) { return new TestUDFAggr(); }
 //   // Setup and check the details; result is an integer scalar value.
 //   // It aggregates the values of multiple rows.
 //   virtual void setup (const Table&, const TaQLStyle&)

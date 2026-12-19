@@ -2750,21 +2750,6 @@ Block<unsigned int> MSConcat::copyAntennaAndFeed(const MSAntenna& otherAnt,
            << ") has changed its position between MSs." << std::endl
            << "    Moved antenna is on station " << otherAntCols.station()(a)
            << " and will have ID " << antMap[a] << "." << LogIO::POST;
-        // 	String newName = otherAntCols.name()(a)+"m";
-        // 	Int secondMovedAntId = -1;
-        // 	Int count = 1;
-        // 	while((secondMovedAntId=antCols.matchAntenna(newName,
-        // 						     otherAntCols.positionMeas()(a),
-        // Quantum<Double>(100, "AU")))
-        // 	      >= 0){ // append numbers starting at 2 until there is no match
-        // 	  newName = newName+String::toString(++count);
-        // 	  movedAntId = secondMovedAntId;
-        // 	}
-        // 	os << "Antenna " << antCols.name()(movedAntId)  << " (ID " << movedAntId << ") has
-        // changed its position between MSs."
-        // 	   << " Moved antenna will be named " << newName << " (ID " << antMap[a] << ")" <<
-        // LogIO::POST; 	antRecord.define(nameAnt, newName); // append an "m" to the name to
-        // make it unique
       }
 
       antRow.putMatchingFields(antMap[a], antRecord);

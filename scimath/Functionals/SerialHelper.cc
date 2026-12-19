@@ -291,11 +291,6 @@ void SerialHelper::get(std::string& val, const std::string& name, unsigned int i
   getArrayVal(val, SerialHelper::shtSTRING, gr, name, index);
 }
 
-//  void SerialHelper::get(Byte &val, const String& name, uInt index) const
-//  {
-//      getArrayVal(val, Array::BYTE, gr, name, index);
-//  }
-
 void SerialHelper::get(short& val, const std::string& name, unsigned int index) const {
   getArrayVal(val, SerialHelper::shtSHORT, gr, name, index);
 }
@@ -360,45 +355,5 @@ void SerialHelper::get(Record& val, const std::string& name) const {
                                     " found array)");
   val = gr.asRecord(RecordFieldId(name));
 }
-/*
-
-template <class V>
-void getArrayVal(V &val, int gtype, const Record& gr,
-                      const String& name, unsigned int index)
-{
-    if (! gr.isDefined(name)) throw FieldNotFoundError(name);
-    if (gr.dataType(RecordFieldId(name)) != TpArray)
-        throw InvalidSerializationError(String("Wrong type for ") + name +
-                                             " field (need array," +
-                                             " found record)");
-    Array gv = gr.get(RecordFieldId(name));
-    if (! gv.get(RecordFieldId(val), index))
-        throw InvalidSerializationError(String("Wrong type for ") +
-                                             name + " field (need " +
-                                             SerialHelper::gtype[gtype] +
-                                             "found " +
-                                   SerialHelper::gtype[gv.elementType()]);
-}
-*/
-
-/*
-template <class V>
-void getArray(Array<V> &val, int gtype, const Record& gr,
-                   const String& name)
-{
-    if (! gr.isDefined(name)) throw FieldNotFoundError(name);
-    if (gr.dataType(RecordFieldId(name)) != TpArray)
-        throw InvalidSerializationError(String("Wrong type for ") + name +
-                                             " field (need array," +
-                                             " found record)");
-    Array gv = gr.get(RecordFieldId(name));
-    if (! gv.get(RecordFieldId(val)))
-        throw InvalidSerializationError(String("Wrong type for ") +
-                                             name + " field (need " +
-                                             SerialHelper::gtype[gtype] +
-                                             "found " +
-                                   SerialHelper::gtype[gv.elementType()]);
-}
-*/
 
 }  // namespace casacore

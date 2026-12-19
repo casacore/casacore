@@ -292,16 +292,16 @@ MSSelection::MSSelection(const Record& selectionItem)
 {
   // Construct from a record representing a selection item
   // Output to private data:
-  //    antennaExpr_p             String   Antenna STaQL expression
-  //    polnExpr_p                String   Polarization STaQL expression
-  //    fieldExpr_p               String   Field STaQL expression
-  //    spwExpr_p                 String   SPW STaQL expression
-  //    scanExpr_p                String   Scan STaQL expression
-  //    arrayExpr_p               String   Array_ID STaQL expression
-  //    timeExpr_p                String   Time STaQL expression
-  //    uvDistExpr_p              String   UV Distribution STaQL expression
-  //    observation_p             String   Observation ID STaQL expression
-  //    taqlExpr_p                String   TaQL expression
+  //    antennaExpr_p             std::string Antenna STaQL expression
+  //    polnExpr_p                std::string Polarization STaQL expression
+  //    fieldExpr_p               std::string Field STaQL expression
+  //    spwExpr_p                 std::string SPW STaQL expression
+  //    scanExpr_p                std::string Scan STaQL expression
+  //    arrayExpr_p               std::string Array_ID STaQL expression
+  //    timeExpr_p                std::string Time STaQL expression
+  //    uvDistExpr_p              std::string UV Distribution STaQL expression
+  //    observation_p             std::string Observation ID STaQL expression
+  //    taqlExpr_p                std::string TaQL expression
   //
   // Extract fields from the selection item record
   fromSelectionItem(selectionItem);
@@ -982,9 +982,9 @@ bool MSSelection::setOrder(MSSelection::MSExprType type) {
 bool MSSelection::setAntennaExpr(const std::string& antennaExpr) {
   // Set the antenna
   // Input:
-  //    antennaExpr       const String&  Supplementary antenna expression
+  //    antennaExpr       const std::string&  Supplementary antenna expression
   // Output to private data:
-  //    antennaExpr_p     String         Supplementary antenna expression
+  //    antennaExpr_p     std::string    Supplementary antenna expression
   //
   if (setOrder(ANTENNA_EXPR)) {
     antennaExpr_p = antennaExpr;
@@ -1000,9 +1000,9 @@ bool MSSelection::setAntennaExpr(const std::string& antennaExpr) {
 bool MSSelection::setFeedExpr(const std::string& feedExpr) {
   // Set the feed
   // Input:
-  //    feedExpr       const String&  Supplementary feed expression
+  //    feedExpr       const std::string&  Supplementary feed expression
   // Output to private data:
-  //    feedExpr_p     String         Supplementary feed expression
+  //    feedExpr_p     std::string    Supplementary feed expression
   //
   if (setOrder(FEED_EXPR)) {
     feedExpr_p = feedExpr;
@@ -1018,9 +1018,9 @@ bool MSSelection::setFeedExpr(const std::string& feedExpr) {
 bool MSSelection::setFieldExpr(const std::string& fieldExpr) {
   // Set the field
   // Input:
-  //    fieldExpr         const String&  Supplementary field expression
+  //    fieldExpr         const std::string&  Supplementary field expression
   // Output to private data:
-  //    fieldExpr_p       String         Supplementary field expression
+  //    fieldExpr_p       std::string    Supplementary field expression
   //
   if (setOrder(FIELD_EXPR)) {
     fieldExpr_p = fieldExpr;
@@ -1036,9 +1036,9 @@ bool MSSelection::setFieldExpr(const std::string& fieldExpr) {
 bool MSSelection::setSpwExpr(const std::string& spwExpr) {
   // Set the SPW
   // Input:
-  //    spwExpr           const String&  Supplementary SPW expression
+  //    spwExpr           const std::string&  Supplementary SPW expression
   // Output to private data:
-  //    spwExpr_p         String         Supplementary SPW expression
+  //    spwExpr_p         std::string    Supplementary SPW expression
   //
   if (setOrder(SPW_EXPR)) {
     spwExpr_p = spwExpr;
@@ -1054,9 +1054,9 @@ bool MSSelection::setSpwExpr(const std::string& spwExpr) {
 bool MSSelection::setArrayExpr(const std::string& arrayExpr) {
   // Set the array
   // Input:
-  //    arrayExpr          const String&  Supplementary array expression
+  //    arrayExpr          const std::string&  Supplementary array expression
   // Output to private data:
-  //    arrayExpr_p        String         Supplementary array expression
+  //    arrayExpr_p        std::string    Supplementary array expression
   //
   if (setOrder(ARRAY_EXPR)) {
     arrayExpr_p = arrayExpr;
@@ -1072,9 +1072,9 @@ bool MSSelection::setArrayExpr(const std::string& arrayExpr) {
 bool MSSelection::setScanExpr(const std::string& scanExpr) {
   // Set the scan
   // Input:
-  //    scanExpr          const String&  Supplementary scan expression
+  //    scanExpr          const std::string&  Supplementary scan expression
   // Output to private data:
-  //    scanExpr_p        String         Supplementary scan expression
+  //    scanExpr_p        std::string    Supplementary scan expression
   //
   if (setOrder(SCAN_EXPR)) {
     scanExpr_p = scanExpr;
@@ -1090,9 +1090,9 @@ bool MSSelection::setScanExpr(const std::string& scanExpr) {
 bool MSSelection::setObservationExpr(const std::string& observationExpr) {
   // Set the scan
   // Input:
-  //    scanExpr          const String&  Supplementary scan expression
+  //    scanExpr          const std::string&  Supplementary scan expression
   // Output to private data:
-  //    scanExpr_p        String         Supplementary scan expression
+  //    scanExpr_p        std::string    Supplementary scan expression
   //
   if (setOrder(OBSERVATION_EXPR)) {
     observationExpr_p = observationExpr;
@@ -1108,9 +1108,9 @@ bool MSSelection::setObservationExpr(const std::string& observationExpr) {
 bool MSSelection::setTimeExpr(const std::string& timeExpr) {
   // Set the time
   // Input:
-  //    timeExpr          const String&  Supplementary time expression
+  //    timeExpr          const std::string&  Supplementary time expression
   // Output to private data:
-  //    timeExpr_p        String         Supplementary time expression
+  //    timeExpr_p        std::string    Supplementary time expression
   //
   if (setOrder(TIME_EXPR)) {
     timeExpr_p = timeExpr;
@@ -1126,9 +1126,9 @@ bool MSSelection::setTimeExpr(const std::string& timeExpr) {
 bool MSSelection::setUvDistExpr(const std::string& uvDistExpr) {
   // Set the UV distribution
   // Input:
-  //    uvdistExpr        const String&  Supplementary uvdist expression
+  //    uvdistExpr        const std::string&  Supplementary uvdist expression
   // Output to private data:
-  //    uvdistExpr_p      String         Supplementary uvdist expression
+  //    uvdistExpr_p      std::string    Supplementary uvdist expression
   //
   if (setOrder(UVDIST_EXPR)) {
     uvDistExpr_p = uvDistExpr;
@@ -1144,9 +1144,9 @@ bool MSSelection::setUvDistExpr(const std::string& uvDistExpr) {
 bool MSSelection::setStateExpr(const std::string& stateExpr) {
   // Set the state table Obs_mode selection expression
   // Input:
-  //    stateExpr        const String&  Supplementary state obs_mode expression
+  //    stateExpr        const std::string&  Supplementary state obs_mode expression
   // Output to private data:
-  //    stateExpr_p      String         Supplementary state obs_mode expression
+  //    stateExpr_p      std::string    Supplementary state obs_mode expression
   //
   if (setOrder(STATE_EXPR)) {
     stateExpr_p = stateExpr;
@@ -1162,9 +1162,9 @@ bool MSSelection::setStateExpr(const std::string& stateExpr) {
 bool MSSelection::setTaQLExpr(const std::string& taqlExpr) {
   // Set the TaQL expression
   // Input:
-  //    taqlExpr        const String&  Supplementary taql expression
+  //    taqlExpr        const std::string&  Supplementary taql expression
   // Output to private data:
-  //    taqlExpr_p      String         Supplementary taql expression
+  //    taqlExpr_p      std::string    Supplementary taql expression
   //
   if (setOrder(TAQL_EXPR)) {
     taqlExpr_p = taqlExpr;
@@ -1179,9 +1179,9 @@ bool MSSelection::setTaQLExpr(const std::string& taqlExpr) {
 bool MSSelection::setPolnExpr(const std::string& polnExpr) {
   // Set the Poln expression
   // Input:
-  //    polnExpr        const String&  Supplementary poln expression
+  //    polnExpr        const std::string&  Supplementary poln expression
   // Output to private data:
-  //    polnExpr_p      String         Supplementary poln expression
+  //    polnExpr_p      std::string    Supplementary poln expression
   //
   if (setOrder(POLN_EXPR)) {
     polnExpr_p = polnExpr;
@@ -1458,7 +1458,7 @@ bool MSSelection::definedAndSet(const Record& inpRec, const std::string& fieldNa
   // Check if a record field is defined and not unset
   // Input:
   //    inpRec          const Record&     Input Record
-  //    fieldName       const String&     Field name
+  //    fieldName       const std::string&     Field name
   // Ouput:
   //    definedAndSet   Bool              true if field defined and
   //                                      not unset

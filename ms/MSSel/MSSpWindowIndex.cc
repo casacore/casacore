@@ -95,7 +95,7 @@ Vector<int> MSSpWindowIndex::matchFreqGrp(const Vector<int>& freqGrps) {
 Vector<int> MSSpWindowIndex::matchFreqGrpName(const std::string& freqGrpName) {
   // Match a frequency goup name to a set of spectral window id's
   // Input:
-  //    freqGrpName         const String&            Freq group name to match
+  //    freqGrpName         const std::string&       Freq group name to match
   // Output:
   //    matchFreqGrpName    Vector<Int>              Matching spw. id.'s
   //

@@ -68,13 +68,12 @@ Vector<int> MSFieldIndex::matchFieldNameRegexOrPattern(const std::string& patter
                                                        const bool regex) {
   // Match a field name to a set of field id's
   // Input:
-  //    name             const String&            Field name to match
+  //    name             const std::string&       Field name to match
   // Output:
   //    matchFieldName   Vector<Int>              Matching field id's
   //
   int pos = 0;
   Regex reg;
-  //   String strippedPattern = stripWhite(pattern);
   const std::string& strippedPattern = pattern;
   try {
     if (regex)
@@ -113,7 +112,7 @@ Vector<int> MSFieldIndex::matchFieldCodeRegexOrPattern(const std::string& patter
                                                        const bool regex) {
   // Match a field name to a set of field id's
   // Input:
-  //    name             const String&            Field name to match
+  //    name             const std::string&       Field name to match
   // Output:
   //    matchFieldName   Vector<Int>              Matching field id's
   //
@@ -151,7 +150,7 @@ Vector<int> MSFieldIndex::matchFieldNameOrCode(const std::string& name) {
 Vector<int> MSFieldIndex::matchFieldName(const std::string& name) {
   // Match a field name to a set of field id's
   // Input:
-  //    name             const String&            Field name to match
+  //    name             const std::string&       Field name to match
   // Output:
   //    matchFieldName   Vector<Int>              Matching field id's
   //
@@ -173,7 +172,7 @@ Vector<int> MSFieldIndex::matchFieldName(const std::string& name) {
 Vector<int> MSFieldIndex::matchFieldCode(const std::string& code) {
   // Match a field code to a set of field id's
   // Input:
-  //    code             const String&            Field code to match
+  //    code             const std::string&       Field code to match
   // Output:
   //    matchFieldCode   Vector<Int>              Matching field id's
   //
@@ -195,7 +194,7 @@ Vector<int> MSFieldIndex::matchFieldCode(const std::string& code) {
 Vector<int> MSFieldIndex::matchSubFieldName(const std::string& name) {
   // Match a field name to a set of field id's
   // Input:
-  //    name             const String&            Field name to match
+  //    name             const std::string&       Field name to match
   // Output:
   //    matchFieldName   Vector<Int>              Matching field id's
   //

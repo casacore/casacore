@@ -28,8 +28,6 @@
 #include <casacore/scimath/Mathematics/StatAcc.h>
 
 #include <string>
-// #include <casacore/casa/Utilities/Assert.h>
-// #include <casacore/casa/BasicSL/String.h>
 #include <casacore/casa/Exceptions/Error.h>
 
 #include <casacore/casa/namespace.h>

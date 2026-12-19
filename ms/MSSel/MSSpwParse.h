@@ -101,8 +101,6 @@ class MSSpwParse : public MSParse {
   void selectChannelsFromDefaultList(Vector<int>& spwIds, Vector<int>& chanDefaultList);
   const TableExprNode* endOfCeremony(const TableExprNode& ten);
 
-  //    const TableExprNode *selectSpwOrSource(const String& fieldName);
-
   // Get table expression node object.
   static const TableExprNode* node();
   static MSSpwParse* thisMSSParser;

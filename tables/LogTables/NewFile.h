@@ -53,7 +53,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //
 // <example>
 // NewFile validFile;
-// String newFileName("bigone"), error;
+// std::string newFileName("bigone"), error;
 // bool ok = validFile.valueOK(newFileName, error);
 // if (!ok) {
 //    cout << error << endl;

@@ -76,30 +76,18 @@ void Unit::setName(const std::string &in) { uName = in; }
 
 // #  --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
 // #  The following functions are designed to replace (in two passes)
-// #  the following regular expression operations...
-// #  (written by Darrell Schiebel)
-// #  --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
-// #  static Regex f1("\\*\\*"); static String sf1("");
-// #  static Regex f2("\\^"); static String sf2("");
-// #  static Regex f3("\\*"); static String sf3(".");
-// #  static Regex f4(" */ *"); static String sf4("/");
-// #  static Regex f5("//"); static String sf5(".");
-// #  static Regex f6("\\.*/\\.*"); static String sf6("/");
-// #  static Regex sp(" +"); static String ssp(".");
-// #  static Regex pd("\\.+"); static String spd(".");
-// #  static Regex bp("^\\.+"); static String sbp("");
-// #  static Regex ep("\\.+$"); static String ebp("");
-// #  ...
-// #  uName.gsub(f1, sf1);
-// #  uName.gsub(f2, sf2);
-// #  uName.gsub(f3, sf3);
-// #  uName.gsub(f4, sf4);
-// #  uName.gsub(f5, sf5);
-// #  uName.gsub(f6, sf6);
-// #  uName.gsub(sp, ssp);
-// #  uName.gsub(pd, spd);
-// #  uName.gsub(bp, sbp);
-// #  uName.gsub(ep, ebp);
+// #  the following regular expression substitutions on the unit name
+// #  (written by Darrell Schiebel):
+// #    f1: "\\*\\*"      -> ""
+// #    f2: "\\^"         -> ""
+// #    f3: "\\*"         -> "."
+// #    f4: " */ *"       -> "/"
+// #    f5: "//"          -> "."
+// #    f6: "\\.*/\\.*"   -> "/"
+// #    sp: " +"          -> "."
+// #    pd: "\\.+"        -> "."
+// #    bp: "^\\.+"       -> ""
+// #    ep: "\\.+$"       -> ""
 // #  --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
 
 void pass_one(const char *source, char *dest) {

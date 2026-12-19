@@ -94,7 +94,7 @@ class Quantum;
 // <srcblock>
 //	TableRecord rec;		// an empty record
 //	Quantity x(12.5, "km/s");	// a Quantity
-//	String error;			// an error message
+//	std::string error;			// an error message
 //	if (!QuantumHolder(x).toRecord(error, rec)) {  // make record
 //		cout << error << endl;
 //	};

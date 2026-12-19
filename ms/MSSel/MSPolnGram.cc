@@ -106,9 +106,6 @@ int& msPolnGramPosition() { return posMSPolnGram; }
 //
 void MSPolnGramerror(char* msg) {
   throw(MSSelectionPolnParseError(std::string("Poln. expression error: ") + msg));
-
-  //     throw (MSSelectionPolnParseError("Poln Expression: Parse error at or near '" +
-  // 				     String(MSPolnGramtext) + "'"));
 }
 
 }  // namespace casacore

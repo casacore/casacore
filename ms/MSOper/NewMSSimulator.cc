@@ -1065,16 +1065,6 @@ void NewMSSimulator::observe(const Vector<std::string>& sourceNames,
   Matrix<int> corrProduct;
   polc.corrProduct().get(baseSpWID, corrProduct);
   int nCorr = corrProduct.ncolumn();
-  //  {
-  //    std::ostringstream oss;
-  //    oss << "Spectral window : "<<spWindowName<<std::endl
-  //	<< "     reference frequency : " << startFreq/1.0e9 << "GHz" << std::endl
-  //	<< "     number of channels : " << nChan << std::endl
-  //	<< "     total bandwidth : " << nChan*freqInc/1.0e9 << "GHz" << std::endl
-  //	<< "     number of correlations : " << nCorr << std::endl;
-  //    os<<String(oss)<<LogIO::DEBUG1;
-  //  }
-
   // (first) Field
   // if directions[0]==0 then we need to get the direction from the fieldName
 

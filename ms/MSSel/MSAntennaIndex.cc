@@ -82,7 +82,7 @@ Vector<int> MSAntennaIndex::matchAntennaRegexOrPattern(const std::string& patter
                                                        const bool regex) {
   // Match a regular expression or pattern to a set of antenna id's
   // Input:
-  //    pattern            const String&            Pattern/regular expression
+  //    pattern            const std::string&       Pattern/regular expression
   //                                                for Antenna name to match
   // Output:
   //    matchAntennaName   Vector<Int>              Matching antenna id's
@@ -122,7 +122,7 @@ Vector<int> MSAntennaIndex::matchAntennaRegexOrPattern(const std::string& patter
 Vector<int> MSAntennaIndex::matchAntennaName(const std::string& name) {
   // Match a antenna name to a set of antenna id's
   // Input:
-  //    name               const String&            Antenna name to match
+  //    name               const std::string&       Antenna name to match
   // Output:
   //    matchAntennaName   Vector<Int>              Matching antenna id's
   //
@@ -180,7 +180,7 @@ Vector<int> MSAntennaIndex::matchStationRegexOrPattern(const std::string& patter
                                                        const bool regex) {
   // Match a regular expression or pattern to a set of antenna id's
   // Input:
-  //    pattern            const String&            Pattern/regular expression
+  //    pattern            const std::string&       Pattern/regular expression
   //                                                for Station name to match
   // Output:
   //    matchStationName   Vector<Int>              Matching station id's
@@ -221,28 +221,10 @@ Vector<int> MSAntennaIndex::matchStationRegexOrPattern(const std::string& patter
 Vector<int> MSAntennaIndex::matchStationName(const std::string& station) {
   // Match a antenna station to a set of antenna id's
   // Input:
-  //    station               const String&         Antenna station to match
+  //    station               const std::string&    Antenna station to match
   // Output:
   //    matchAntennaStation   Vector<Int>              Matching antenna id's
   //
-  // if(station.contains('*'))
-  //   {
-  //     String subStationName = station.at(0, station.length()-1);
-  //     Vector<std::string> stationNames = msAntennaCols_p.station().getColumn();
-  //     uInt len = stationNames.nelements();
-  //     Vector<Bool> matchstationnames(len, false);
-  //     for(uInt j = 0; j < len; j++)
-  // 	{
-  // 	  if(stationNames[j].contains(subStationName))
-  // 	    matchstationnames(j) = true;
-  // 	}
-  //     LogicalArray maskArray( matchstationnames && (msAntennaCols_p.flagRow().getColumn()==
-  // 						    msAntennaCols_p.flagRow().getColumn()));
-  //     //!msAntennaCols_p.flagRow().getColumn());
-  //     MaskedArray<Int> maskStationId(stationIds_p, maskArray);
-  //     return maskAntennaId.getCompressedArray();
-  //   }
-  // else
   {
     LogicalArray maskArray = (msAntennaCols_p.station().getColumn() == station);
     //			      && !msAntennaCols_p.flagRow().getColumn());
@@ -280,8 +262,8 @@ Vector<int> MSAntennaIndex::matchAntennaNameAndStation(const std::string& name,
                                                        const std::string& station) {
   // Match a antenna and station name pair to a set of antenna id's
   // Input:
-  //    name                         const String&  Antenna name to match
-  //    station                      const String&  Station name to match
+  //    name                         const std::string&  Antenna name to match
+  //    station                      const std::string&  Station name to match
   // Output:
   //    matchAntennaNameAndStation   Vector<Int>    Matching antenna id's
   //
