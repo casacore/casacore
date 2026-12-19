@@ -30,11 +30,6 @@
 
 // Changes for SUN CC port - abs changed to fabs for double and float args.
 
-// the following is needed to get the finite function used in isInf
-#if defined(AIPS_SOLARIS) || defined(AIPS_IRIX)
-#include <ieeefp.h>
-#endif
-
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 bool near(unsigned int val1, unsigned int val2, double tol) {
@@ -163,8 +158,6 @@ bool isInf(float val) {
   return (std::isinf(double(val)));
 #elif defined(AIPS_DARWIN)
   return (std::isinf(double(val)));
-#elif defined(AIPS_SOLARIS) || defined(AIPS_IRIX)
-  return (!finite(double(val)) && !isnanf(val));
 #else  // Otherwise this is a default implementation.
   const unsigned char *uptr = (const unsigned char *)&val;
   unsigned int start, stop;
@@ -196,8 +189,6 @@ bool isInf(double val) {
   return (std::isinf(double(val)));
 #elif defined(AIPS_DARWIN)
   return (std::isinf(double(val)));
-#elif defined(AIPS_SOLARIS) || defined(AIPS_IRIX)
-  return (!finite(double(val)) && !isnanf(val));
 #else  // Otherwise this is a default implementation.
   const unsigned char *uptr = (const unsigned char *)&val;
   unsigned int start, stop;

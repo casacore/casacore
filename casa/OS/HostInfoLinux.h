@@ -199,7 +199,6 @@ HostMachineInfo::HostMachineInfo() : valid(1) {
     }
 #endif
   } else {
-#ifndef AIPS_CRAY_PGI
     /* make sure the proc filesystem is mounted */
     {
       struct statfs sb;
@@ -209,7 +208,6 @@ HostMachineInfo::HostMachineInfo() : valid(1) {
         return;
       }
     }
-#endif
 
     /* get number of CPUs */
     {

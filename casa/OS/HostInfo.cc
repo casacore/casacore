@@ -169,32 +169,6 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 HOSTINFO_IMPLEMENT_MEMBERS
 }  // namespace casacore
 
-#elif defined(AIPS_SOLARIS)
-#include <casacore/casa/OS/HostInfoSolaris.h>
-namespace casacore {  // # NAMESPACE CASACORE - BEGIN
-
-HOSTINFO_IMPLEMENT_MEMBERS
-}  // namespace casacore
-
-#elif defined(AIPS_IRIX)
-#include <casacore/casa/OS/HostInfoIrix.h>
-HOSTINFO_IMPLEMENT_MEMBERS
-}  // # NAMESPACE CASACORE - END
-
-#elif defined(AIPS_OSF)
-#include <casacore/casa/OS/HostInfoOsf1.h>
-namespace casacore {  // # NAMESPACE CASACORE - BEGIN
-
-HOSTINFO_IMPLEMENT_MEMBERS
-}  // namespace casacore
-
-#elif defined(AIPS_HPUX)
-#include <casacore/casa/OS/HostInfoHpux.h>
-namespace casacore {  // # NAMESPACE CASACORE - BEGIN
-
-HOSTINFO_IMPLEMENT_MEMBERS
-}  // namespace casacore
-
 #elif defined(__APPLE__)
 #include <casacore/casa/OS/HostInfoDarwin.h>
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN

@@ -28,20 +28,11 @@
 
 #include <casacore/casa/aips.h>
 
-#if defined(sun) && !defined(AIPS_SOLARIS)
-#include <sys/limits.h>
-#else
 #include <limits.h>
-#endif
 
 #include <float.h>
 #if !defined(AIPS_DARWIN) && !defined(AIPS_BSD)
 #include <values.h>
-#endif
-
-#if defined(AIPS_OSF)
-#define LN_MAXFLOAT (M_LN2 * FMAXEXP)
-#define LN_MINFLOAT (M_LN2 * (FMINEXP - 1))
 #endif
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN

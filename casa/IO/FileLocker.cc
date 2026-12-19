@@ -31,11 +31,6 @@
 #include <string>
 #include <casacore/casa/string.h>
 
-// # Locking is not supported on Cray compute nodes.
-#if defined(AIPS_CRAY_PGI) && !defined(AIPS_NOFILELOCK)
-#define AIPS_NOFILELOCK 1
-#endif
-
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 FileLocker::FileLocker()

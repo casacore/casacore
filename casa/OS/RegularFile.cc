@@ -117,9 +117,6 @@ void RegularFile::remove() {
 void RegularFile::copy(const Path& target, bool overwrite, bool setUserWritePermission) const {
   Path targetName(target);
   checkTarget(targetName, overwrite);
-#if defined(AIPS_CRAY_PGI)
-  manualCopy(itsFile.path().expandedName(), targetName.expandedName());
-#else
   // This function uses the system function cp.
   std::string call("cp '");
   call += itsFile.path().expandedName() + "' '" + targetName.expandedName() + "'";
@@ -130,7 +127,6 @@ void RegularFile::copy(const Path& target, bool overwrite, bool setUserWritePerm
       result.setPermissions(result.readPermissions() | 0200);
     }
   }
-#endif
 }
 
 void RegularFile::manualCopy(const std::string& source, const std::string& target) {

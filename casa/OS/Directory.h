@@ -174,7 +174,6 @@ class Directory : public File {
 
   // Copy a directory recursively in a manual way.
   // This is used in a copy using the system command is not possible
-  // (like on the Cray XT3).
   void copyRecursive(const std::string& target) const;
 
   // Move the directory to the target path using the system command mv.
