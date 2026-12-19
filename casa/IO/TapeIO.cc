@@ -34,7 +34,7 @@
 #include <string>
 
 #ifndef CASA_NOTAPE
-// No tape support on Cray XT3 and OS-X 10.6
+// No tape support on OS-X 10.6
 #if defined(__APPLE__)
 // MAC_OS_X_VERSION_MAX_ALLOWED reflects the version of the SDK being used
 #include <AvailabilityMacros.h>

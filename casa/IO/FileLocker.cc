@@ -31,8 +31,6 @@
 #include <string>
 #include <casacore/casa/string.h>
 
-// # Locking is not supported on Cray compute nodes.
-
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 FileLocker::FileLocker()

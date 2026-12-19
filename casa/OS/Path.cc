@@ -242,7 +242,8 @@ unsigned int Path::getMaxPathNameSize() {
   // pathMax is not defined(<0) then pathconf sets pathMax,
   // if this doesn't work pathMax will get the value of PATH_MAX_GUESS
   if (pathMax == 0) {
-    pathMax = pathconf("/", _PC_PATH_MAX) < 0 ? pathMax : PATH_MAX_GUESS;
+    const long v = pathconf("/", _PC_PATH_MAX);
+    pathMax = v < 0 ? PATH_MAX_GUESS : v;
   }
   return pathMax;
 }
@@ -251,7 +252,8 @@ unsigned int Path::getMaxNameSize() {
   // nameMax is not defined (<0) then pathconf sets nameMax,
   // if this doesn't work nameMax will get the value of PATH_MAX_GUESS
   if (nameMax == 0) {
-    nameMax = pathconf("/", _PC_NAME_MAX) < 0 ? nameMax : NAME_MAX_GUESS;
+    const long v = pathconf("/", _PC_NAME_MAX);
+    nameMax = v < 0 ? NAME_MAX_GUESS : v;
   }
   return nameMax;
 }

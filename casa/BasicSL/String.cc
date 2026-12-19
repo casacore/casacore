@@ -108,13 +108,13 @@ std::string reverse(const std::string &str) {
 
 std::string upcase(const std::string &str) {
   std::string s(str);
-  std::transform(s.begin(), s.end(), s.begin(), toupper);
+  std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return std::toupper(c); });
   return s;
 }
 
 std::string downcase(const std::string &str) {
   std::string s(str);
-  std::transform(s.begin(), s.end(), s.begin(), tolower);
+  std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return std::tolower(c); });
   return s;
 }
 
@@ -213,8 +213,8 @@ int fcompare(const std::string &x, const std::string &y) {
   }
   for (std::string::size_type i = 0; i < sz; ++i) {
     // Maybe it makes no sense to first test x[i] != y[i].
-    char xc = tolower(x[i]);
-    char yc = tolower(y[i]);
+    const char xc = tolower(static_cast<unsigned char>(x[i]));
+    const char yc = tolower(static_cast<unsigned char>(y[i]));
     if (xc < yc) {
       return -1;
     } else if (xc > yc) {
@@ -222,9 +222,6 @@ int fcompare(const std::string &x, const std::string &y) {
     }
   }
   return res;
-  ///  x.downcase();
-  ///  y.downcase();
-  ///  return x.compare(y);
 }
 
 }  // namespace casacore

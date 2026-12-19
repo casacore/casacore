@@ -1,4 +1,8 @@
-# 3.9.0 (...)
+# Next release (...)
+
+- The macros AIPS_GCC, AIPS_CXX11, AIPS_CXX14, AIPS_SOLARIS and a few older ones were removed.
+
+# 3.9.0 (14 December 2026)
 
 ## General
 

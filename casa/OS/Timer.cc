@@ -38,141 +38,54 @@
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
-void Timer::mark() {
-#if defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
-  real0 = times(&usage0);
-#else
-  getrusage(0, &usage0);
-  ftime(&real0);
-#endif
-}
+void Timer::mark() { real0 = times(&usage0); }
 
 double Timer::real() const {
-#if defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
   clock_t real1;  // current time
   tms usage1;     // current tms structure
   real1 = times(&usage1);
   return ((double)(real1 - real0)) / ((double)sysconf(_SC_CLK_TCK));
-#else
-  double s, ms;
-  timeb real1;  // current elapsed real time
-  int err;
-  long ls;
-
-  err = ftime(&real1);
-  ls = real1.time - real0.time;
-  s = ls;
-  ls = real1.millitm - real0.millitm;
-  ms = ls;
-  ms = ms * 0.001 + s;
-  return (ms);
-
-#endif
 }
 
 double Timer::user() const {
-#if defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
   tms usage1;  // current tms structure
   times(&usage1);
   return ((double)(usage1.tms_utime - usage0.tms_utime)) / ((double)sysconf(_SC_CLK_TCK));
-#else
-  double dsec, dusec;
-  rusage usage1;  // current rusage structure
-  getrusage(0, &usage1);
-  dsec = (double)usage1.ru_utime.tv_sec - (double)usage0.ru_utime.tv_sec;
-  dusec = (double)usage1.ru_utime.tv_usec - (double)usage0.ru_utime.tv_usec;
-  return (dsec + dusec * 0.000001);
-
-#endif
 }
 
 double Timer::system() const {
-#if defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
   tms usage1;  // current tms structure
   times(&usage1);
   return ((double)(usage1.tms_stime - usage0.tms_stime)) / ((double)sysconf(_SC_CLK_TCK));
-#else
-  register double dsec, dusec;
-  rusage usage1;  // current rusage structure
-  getrusage(0, &usage1);
-  dsec = usage1.ru_stime.tv_sec - usage0.ru_stime.tv_sec;
-  dusec = usage1.ru_stime.tv_usec - usage0.ru_stime.tv_usec;
-  return (dsec + dusec * 0.000001);
-
-#endif
 }
 
 double Timer::all() const {
-#if defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
   tms usage1;  // current tms structure
   times(&usage1);
   return ((double)((usage1.tms_utime - usage0.tms_utime) + (usage1.tms_stime - usage0.tms_stime))) /
          ((double)sysconf(_SC_CLK_TCK));
-#else
-  register double dsec, dusec;
-  rusage usage1;  // current rusage structure
-  getrusage(0, &usage1);
-  dsec = (usage1.ru_utime.tv_sec - usage0.ru_utime.tv_sec) +
-         (usage1.ru_stime.tv_sec - usage0.ru_stime.tv_sec);
-  dusec = (usage1.ru_utime.tv_usec - usage0.ru_utime.tv_usec) +
-          (usage1.ru_stime.tv_usec - usage0.ru_stime.tv_usec);
-  return (dsec + dusec * 0.000001);
-
-#endif
 }
 
 double Timer::user_usec() const {
-#if defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
   tms usage1;  // current tms structure
   times(&usage1);
   return 1000000.0 * ((double)(usage1.tms_utime - usage0.tms_utime)) /
          ((double)sysconf(_SC_CLK_TCK));
-#else
-  register double dsec, dusec;
-  rusage usage1;  // current rusage structure
-  getrusage(0, &usage1);
-  dsec = usage1.ru_utime.tv_sec - usage0.ru_utime.tv_sec;
-  dusec = usage1.ru_utime.tv_usec - usage0.ru_utime.tv_usec;
-  return (dsec * 1000000.0 + dusec);
-
-#endif
 }
 
 double Timer::system_usec() const {
-#if defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
   tms usage1;  // current tms structure
   times(&usage1);
   return 1000000.0 * ((double)(usage1.tms_stime - usage0.tms_stime)) /
          ((double)sysconf(_SC_CLK_TCK));
-#else
-  register double dsec, dusec;
-  rusage usage1;  // current rusage structure
-  getrusage(0, &usage1);
-  dsec = usage1.ru_stime.tv_sec - usage0.ru_stime.tv_sec;
-  dusec = usage1.ru_stime.tv_usec - usage0.ru_stime.tv_usec;
-  return (dsec * 1000000.0 + dusec);
-
-#endif
 }
 
 double Timer::all_usec() const {
-#if defined(AIPS_LINUX) || defined(AIPS_DARWIN) || defined(AIPS_BSD) || defined(__GLIBC__)
   tms usage1;  // current tms structure
   times(&usage1);
   return 1000000.0 *
          ((double)((usage1.tms_utime - usage0.tms_utime) + (usage1.tms_stime - usage0.tms_stime))) /
          ((double)sysconf(_SC_CLK_TCK));
-#else
-  register double dsec, dusec;
-  rusage usage1;  // current rusage structure
-  getrusage(0, &usage1);
-  dsec = (usage1.ru_utime.tv_sec - usage0.ru_utime.tv_sec) +
-         (usage1.ru_stime.tv_sec - usage0.ru_stime.tv_sec);
-  dusec = (usage1.ru_utime.tv_usec - usage0.ru_utime.tv_usec) +
-          (usage1.ru_stime.tv_usec - usage0.ru_stime.tv_usec);
-  return (dsec * 1000000.0 + dusec);
-
-#endif
 }
 
 void Timer::show() const { show(cout); }

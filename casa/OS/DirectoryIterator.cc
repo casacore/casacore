@@ -89,7 +89,6 @@ DirectoryIterator& DirectoryIterator::operator=(const DirectoryIterator& that) {
 }
 
 void DirectoryIterator::init() {
-  // Alas readdir is not supported on the compute nodes of the Cray XT3.
   // Set the private directory on the current working directory
   // Open the directory, if this is not possible throw an exception
   itsDirectoryDescriptor = opendir(itsDirectory.path().expandedName().c_str());

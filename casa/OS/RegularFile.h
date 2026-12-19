@@ -150,7 +150,6 @@ class RegularFile : public File {
   // </group>
 
   // Copy the file manually in case the cp command cannot be used.
-  // (like on the Cray XT3).
   static void manualCopy(const std::string& source, const std::string& target);
 
   // Move the file to the target path using the system command mv.

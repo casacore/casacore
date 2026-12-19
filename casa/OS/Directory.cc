@@ -131,21 +131,11 @@ bool Directory::isEmpty() const {
 
 double Directory::freeSpace() const {
   struct statfs buf;
-#if defined(AIPS_IRIX)
-  if (statfs(itsFile.path().expandedName().c_str(), &buf, sizeof(buf), 0) < 0) {
-#else
   if (statfs(itsFile.path().expandedName().c_str(), &buf) < 0) {
-#endif
     throw(AipsError("Directory::freeSpace error on " + itsFile.path().expandedName() + ": " +
                     strerror(errno)));
   }
   double bsize = buf.f_bsize;
-#if defined(AIPS_OSF)
-  // # The fragment size usually contains the true block size.
-  if (buf.f_frsize > 0) {
-    bsize = buf.f_frsize;
-  }
-#endif
   return bsize * buf.f_bavail;
 }
 
@@ -243,11 +233,7 @@ void Directory::copy(const Path& target, bool overwrite, bool setUserWritePermis
   }
   // Give write permission to user if needed.
   if (setUserWritePermission) {
-#if defined(__hpux__) || defined(AIPS_IRIX)
-    command = "chmod -R u+w '";
-#else
     command = "chmod -Rf u+w '";
-#endif
     command += targetName.expandedName() + "'";
     int result = system(command.c_str());
     if (result != 0)

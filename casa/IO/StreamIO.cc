@@ -28,7 +28,6 @@
 #include <casacore/casa/Utilities/Copy.h>
 #include <casacore/casa/Exceptions/Error.h>
 
-// # No socket support on Cray XT3 Catamount (yet)
 #include <netinet/in.h>
 #include <arpa/inet.h>   // Definition of sockaddr_in
 #include <sys/socket.h>  // Definition of sockaddr & socket function
