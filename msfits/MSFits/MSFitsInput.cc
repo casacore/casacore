@@ -3480,7 +3480,6 @@ void MSFitsInput::fillSourceTable() {
           }
           msc.restFrequency().put(j, restFreqs);
           msc.calibrationGroup().put(j, -1);
-          // String code = _msc->field().c.code().asString();
           msc.code().put(j, _msc->field().code()(fid));
         }
         // meter.update((i + 1) * 1.0);

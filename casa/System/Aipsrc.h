@@ -124,10 +124,10 @@ typedef AipsrcVector<std::string> AipsrcVString;
 // If AIPSPATH is not set in either way, it is set to the home directory.
 // <p>
 // The basic interaction with the class is with the static keyword match function
-// <srcblock>bool Aipsrc::find(String &result, const String &keyword)
+// <srcblock>bool Aipsrc::find(std::string &result, const std::string &keyword)
 // </srcblock>
 // A set of
-// <srcblock>bool AipsrcValue::find(Type &result, const String &keyword, ...)
+// <srcblock>bool AipsrcValue::find(Type &result, const std::string &keyword, ...)
 // </srcblock>
 // are available to interpret the string value found.
 // (see <linkto class="AipsrcValue">AipsrcValue</linkto>).<br>
@@ -144,11 +144,11 @@ typedef AipsrcVector<std::string> AipsrcVString;
 // to get the requested information (derived from <src>HOME</src> and
 // <src>AIPSPATH</src>, computer system information and/or aipsrc keywords):
 //  <ul>
-//   <li> const String &Aipsrc::aipsRoot()
-//   <li> const String &Aipsrc::aipsArch()
-//   <li> const String &Aipsrc::aipsSite()
-//   <li> const String &Aipsrc::aipsHost()
-//   <li> const String &Aipsrc::aipsHome()
+//   <li> const std::string &Aipsrc::aipsRoot()
+//   <li> const std::string &Aipsrc::aipsArch()
+//   <li> const std::string &Aipsrc::aipsSite()
+//   <li> const std::string &Aipsrc::aipsHost()
+//   <li> const std::string &Aipsrc::aipsHome()
 //  </ul>
 // Other, numeric, system information can be found in
 // <linkto class=AipsrcValue>AipsrcValue</linkto>.<br>
@@ -180,7 +180,7 @@ typedef AipsrcVector<std::string> AipsrcVString;
 //
 // <example>
 // <srcblock>
-//  String printerPage;		// result of keyword find
+//  std::string printerPage;		// result of keyword find
 //  if(!Aipsrc::find(printerPage, "printer.ps.page")) {	// look for keyword match
 //    printerPage = "notSet";
 //  };
@@ -195,7 +195,7 @@ typedef AipsrcVector<std::string> AipsrcVString;
 // value, you could do something like:
 // <srcblock>
 //	static uInt pp = Aipsrc::registerRC("printer.ps.page", "noSet");
-//	String printerPage = Aipsrc::get(pp);
+//	std::string printerPage = Aipsrc::get(pp);
 // // Processing, and maybe somewhere else:
 //	Aipsrc::set(pp, "nowSet");
 // // ...

@@ -368,35 +368,6 @@ cout << "first and third quartiles " << vals << endl;
             cout << "medabsdevmed " << std::setprecision(15)  << medabsdevmed << endl;
     }
     */
-    /*
-    {
-            String imageName2 = datadir +
-    "regression/unittest/stats/ngc4826.tutorial.16apr98.src.clean.model"; if (!
-    File(imageName2).exists()) { cout << "Cannot find image " << imageName2 << " so some tests
-    cannot be run" << endl; return 0;
-            }
-            casacore::PagedImage<float> im2(imageName2);
-            LatticeStatistics<float> lattStats(im2);
-            Array<double> res;
-            lattStats.getStatistic(res, LatticeStatsBase::MEDIAN);
-            AlwaysAssert(*res.begin() == 0, AipsError);
-    }
-            */
-    /*
-            {
-                    String imageName2 = datadir + "regression/unittest/stats/stats2G.im";
-                    if (! File(imageName2).exists()) {
-                            cout << "Cannot find image " << imageName2 << " so some tests cannot be
-       run" << endl; return 0;
-                    }
-                    casacore::PagedImage<float> im2(imageName2);
-                    Slicer slice(IPosition(im2.ndim(), 0), IPosition(im2.ndim(), 800));
-                    SubImage<float> x(im2, slice);
-                    LatticeStatistics<float> lattStats(x);
-                    Array<double> res;
-                    lattStats.getStatistic(res, LatticeStatsBase::MEAN);
-            }
-    */
 
   } catch (const std::exception& x) {
     cerr << "Exception caught: " << x.what() << endl;

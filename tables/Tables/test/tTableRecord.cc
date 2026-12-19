@@ -293,8 +293,8 @@ void doIt(bool doExcp) {
   AlwaysAssertExit(record.nfields() == rd.nfields() && record.nfields() == 22);
   AlwaysAssertExit(record.description() == rd);
 
-  //    void define (const String& name, value);
-  //    void define (const String& name, value, Bool fixedShape);
+  //    void define (const std::string& name, value);
+  //    void define (const std::string& name, value, Bool fixedShape);
   record.define("TpBool2", false);
   rd.addField("TpBool2a", TpBool);
   record.define("TpUChar2", static_cast<unsigned char>(1));
@@ -450,7 +450,7 @@ void doIt(bool doExcp) {
   *subref = 9.0;
 
   // TableRecord& rwSubRecord (Int whichField);
-  // defineRecordField (const String& name, const TableRecord&);
+  // defineRecordField (const std::string& name, const TableRecord&);
   // RecordFieldPtr::define (const TableRecord&);
   // RecordFieldPtr::operator= (const TableRecord&);
   TableRecord& subrec1 = record.rwSubRecord(record.fieldNumber("SubRecord1"));

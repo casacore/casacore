@@ -380,18 +380,6 @@ void MSLister::selectvis(const std::string& timerange, const std::string& spw,
       }
     }
     int selPolID = ddpolIDs(selDDID);
-    /* // Write the selected MS to disk
-    // This proved to be useful for investigating strange listvis output;
-    // it's easier to snoop inside a small subset of an MS than to snoop inside
-    // the whole thing.
-    String selectedMS = "MSLister.selected.ms";
-    logStream_p << LogIO::NORMAL1 << "Writing selected MS to disk (overwriting if necessary)." <<
-    LogIO::POST; cout << "Writing selected MS to disk (overwriting if necessary)." << std::endl;
-    pMSSel_p->deepCopy(selectedMS, Table::New);
-    logStream_p << LogIO::NORMAL1 << selectedMS << " written." << LogIO::POST;
-    cout << selectedMS << " written." << std::endl;
-    */
-
     // What channels are contained in the selected data?
     chanList_p = pMSSelection->getChanList();
     logStream_p << LogIO::DEBUG1 << "pMSSelection->getChanList() = " << std::endl

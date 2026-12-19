@@ -74,7 +74,7 @@ class TableColumn;
 //   const TableRecord& record = row.get (17);
 //   // column name is "Title", and automatically becomes the record
 //   // key for this field of the record:
-//   String row17title = record.asString ("Title");
+//   std::string row17title = record.asString ("Title");
 //   Int    row17count = record.asInt ("Count");
 // </srcblock>
 // The simplest constructor will include all columns in the TableRow object

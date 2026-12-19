@@ -130,27 +130,6 @@ int msTimeGramParseCommand(const MeasurementSet* ms, const std::string& command,
   }
   delete thisParser;
   return ret;
-  // Int ret;
-  // try
-  //   {
-  // 	MSTimeGramrestart (MSTimeGramin);
-  // 	yy_start = 1;
-  // 	strpMSTimeGram = command.chars();     // get pointer to command string
-  // 	posMSTimeGram  = 0;                   // initialize string position
-  // 	MSTimeParse parser(ms,otherTens);     // setup the parser and
-  // 	parser.reset();  		      // global pointer to it
-  // 	MSTimeParse::thisMSTParser = &parser;
-  // 	ret=MSTimeGramparse();                // parse command string
-  // 	selectedTimeList = parser.selectedTimes();
-  //   }
-  // catch (MSSelectionTimeError &x)
-  //   {
-  // 	String newMesgs;
-  // 	newMesgs = constructMessage(msTimeGramPosition()+1, command);
-  // 	x.addMessage(newMesgs);
-  // 	throw;
-  //   }
-  // return ret;
 }
 int msTimeGramParseCommand(const MeasurementSet* ms, const std::string& command,
                            const TableExprNode& otherTens) {
@@ -213,28 +192,6 @@ std::string msTimeGramRemoveEscapes(const std::string& in) {
   }
   return out;
 }
-
-//----------------------------------------------------------------------------
-//   String msTimeGramRemoveQuotes (const String& in)
-//   {
-//     //# A string is formed as "..."'...''...' etc.
-//     //# All ... parts will be extracted and concatenated into an output string.
-//     String out;
-//     String str = in;
-//     int leng = str.length();
-//     int pos = 0;
-//     while (pos < leng) {
-//       //# Find next occurrence of leading ' or ""
-//       int inx = str.index (str[pos], pos+1);
-//       if (inx < 0) {
-// 	throw (AipsError ("MSTimeParse - Ill-formed quoted string: " +
-// 			  str));
-//       }
-//       out += str.at (pos+1, inx-pos-1);             // add substring
-//       pos = inx+1;
-//     }
-//     return out;
-//   }
 
 //----------------------------------------------------------------------------
 void msTimeGramSetTimeFields(struct TimeFields& tf, int year, int month, int day, int hour,

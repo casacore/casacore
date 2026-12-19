@@ -72,9 +72,9 @@ class HeaderDataUnit;
 //    FITSImgParser fitsImg("in.fits");
 //    uInt numHDU    = fitsImg.get_numhdu();                // get the total number of HDU's
 //    uInt firstdata = fitsImg.get_firstdata_index();       // get the first HDU with data
-//    String allExts = fitsImg.get_extlist_string(String("\n"));  // get a string representation of
-//    all extensions String hasQual = fitsImg.has_qualityimg();            // check whether some of
-//    the extensions form quality image
+//    std::string allExts = fitsImg.get_extlist_string("\n");  // string representation of all
+//    extensions bool hasQual = fitsImg.has_qualityimg();  // whether some extensions form a quality
+//    image
 // </srcblock>
 // </example>
 

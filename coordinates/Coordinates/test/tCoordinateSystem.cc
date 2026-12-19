@@ -896,22 +896,6 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
 
     // Assigning cSys3 rather than leaving it empty will force testing of
     // more code in fromFITSHeader
-
-    // This part still needs to be fixed. At the moment it doesn't use fromFITSHeader
-    // correctly
-
-    //       CoordinateSystem cSys3 = CoordinateUtil::defaultCoords2D();
-    //       Vector<std::string> header;
-    //       Int stokesFITSValue = -1;
-    //       if (!CoordinateSystem::fromFITSHeader(stokesFITSValue, cSys3, rec, header,
-    // 					    shape, 0)) {
-    // 	  throw(AipsError("Failed to convert from FITS header (1)"));
-    //       }
-    //       if (!cSys2.near(cSys3)) {
-    // 	  msg = String("Failed to/fromFITS consistency test (1) because ") +
-    // 	      cSys2.errorMessage();
-    // 	  throw(AipsError(msg));
-    //       }
   }
 
   // Do lots of Stokes combinations to exercise as much code
@@ -935,21 +919,6 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     if (!cSys2.toFITSHeader(rec, shape, true, 'c', false, true, true)) {
       throw(AipsError(std::string("Failed to convert to FITS header (2)")));
     }
-
-    // This part still needs to be fixed. At the moment it doesn't use fromFITSHeader
-    // correctly
-
-    //       CoordinateSystem cSys3;
-    //       Vector<std::string> header;
-    //       Int stokesFITSValue = -1;
-    //       if (!CoordinateSystem::fromFITSHeader(stokesFITSValue, cSys3, rec, header, shape, 0)) {
-    // 	  throw(AipsError("Failed to convert from FITS header (2)"));
-    //       }
-    //       if (!cSys2.near(cSys3)) {
-    // 	  msg = String("Failed to/fromFITS consistency test (2) because ") +
-    // 	      cSys2.errorMessage();
-    // 	  throw(AipsError(msg));
-    //       }
   }
   {
     CoordinateSystem cSys2;
@@ -969,21 +938,6 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     if (!cSys2.toFITSHeader(rec, shape, true, 'c', false, true, true)) {
       throw(AipsError(std::string("Failed to convert to FITS header (3)")));
     }
-
-    // This part still needs to be fixed. At the moment it doesn't use fromFITSHeader
-    // correctly
-
-    //       CoordinateSystem cSys3;
-    //       Vector<std::string> header;
-    //       Int stokesFITSValue = -1;
-    //       if (!CoordinateSystem::fromFITSHeader(stokesFITSValue, cSys3, rec, header, shape, 0)) {
-    //          throw(AipsError("Failed to convert from FITS header (3)"));
-    //       }
-    //       if (!cSys2.near(cSys3)) {
-    //          msg = String("Failed to/fromFITS consistency test (3) because ") +
-    //                       cSys2.errorMessage();
-    //          throw(AipsError(msg));
-    //       }
   }
   {
     CoordinateSystem cSys2;
@@ -1003,21 +957,6 @@ void doit(CoordinateSystem& cSys, unsigned int nCoords, const Vector<int>& types
     if (!cSys2.toFITSHeader(rec, shape, true, 'c', false, true, true)) {
       throw(AipsError(std::string("Failed to convert to FITS header (4)")));
     }
-
-    // This part still needs to be fixed. At the moment it doesn't use fromFITSHeader
-    // correctly
-
-    //       CoordinateSystem cSys3;
-    //       Vector<std::string> header;
-    //       Int stokesFITSValue = -1;
-    //       if (!CoordinateSystem::fromFITSHeader(stokesFITSValue, cSys3, rec, header, shape, 0)) {
-    //          throw(AipsError("Failed to convert from FITS header (4)"));
-    //       }
-    //       if (!cSys2.near(cSys3)) {
-    //          msg = String("Failed to/fromFITS consistency test (4) because ") +
-    //                       cSys2.errorMessage();
-    //          throw(AipsError(msg));
-    //       }
   }
 
   //

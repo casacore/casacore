@@ -252,9 +252,6 @@ unsigned int tNonStatic(const std::string& sdmsName) {
   MeasurementSet sms(scratchSetup, 20);
   sms.createDefaultSubtables(Table::TableOption(sms.tableOption()));
 
-  //    String parentName = ms.tableName();
-  //    String subName = ms.keywordSet().asTable("ANTENNA").tableName();
-  //    cout << "Parent: "<<parentName<<", sub:"<<subName<<std::endl;
   ms.flush();
 
   // ok, use operator to convert ms to sms

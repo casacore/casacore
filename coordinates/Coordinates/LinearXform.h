@@ -76,7 +76,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //    cdelt(0) = 1.0; cdelt(1) = -1.0;
 //    LinearXform lxf(crpix, cdelt);
 //
-//    String errMsg;
+//    std::string errMsg;
 //    Vector<Double> world, pixel(2);
 //    pixel = 10.0;
 //    bool ok = lxf.reverse(world, pixel, errMsg);

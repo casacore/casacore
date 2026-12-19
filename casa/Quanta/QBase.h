@@ -61,8 +61,8 @@ class LogIO;
 // Quantities are values with a unit. Their basic specification can be one of
 // two forms:
 // <srcblock>
-// Quantity( Double value, String unit);	// or: Unit unit
-// Quantum<Type> ( Type value, String unit)	// or: Unit unit
+// Quantity( Double value, std::string unit);	// or: Unit unit
+// Quantum<Type> ( Type value, std::string unit)	// or: Unit unit
 // </srcblock>
 // See <linkto class=Quantum>Quantum</linkto> for details.
 // </synopsis>

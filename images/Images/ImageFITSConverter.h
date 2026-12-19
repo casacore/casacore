@@ -119,9 +119,9 @@ struct ImageFITSHeaderInfo {
 // A FITS to image conversion may be accomplished as follows:
 // <srcBlock>
 //    PagedImage<Float> *image = 0;
-//    String fitsName = "exists.fits";
-//    String imageName = "new.image";
-//    String error;
+//    std::string fitsName = "exists.fits";
+//    std::string imageName = "new.image";
+//    std::string error;
 //    bool ok = ImageFITSConverter::FITSToImage(image, error, imageName, fitsName);
 //    if (!image) ... error ...
 // </srcBlock>
@@ -137,10 +137,10 @@ struct ImageFITSHeaderInfo {
 // </ul>
 // Similarly, an image to FITS conversion may be accomplished as follows:
 // <srcBlock>
-//    String imageName = argv[1];
+//    std::string imageName = argv[1];
 //    PagedImage<Float> image = ...; // An existing image from somewhere
-//    String fitsName = "new.fits";
-//    String error;
+//    std::string fitsName = "new.fits";
+//    std::string error;
 //    bool ok = ImageFITSConverter::ImageToFITS(error, image, fitsName);
 // </srcBlock>
 // A couple of similar remarks can be made about this example:

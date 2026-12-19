@@ -55,16 +55,16 @@ void doIt(bool doExcp) {
   AlwaysAssertExit(!a.isStrictSuperset(b, equalDataTypes));
   AlwaysAssertExit(!a.isStrictSubset(b, equalDataTypes));
 
-  //    uInt addField(const String &fieldName, DataType type);
-  //    void setComment (uInt whichField, const String& comment);
+  //    uInt addField(const std::string &fieldName, DataType type);
+  //    void setComment (uInt whichField, const std::string& comment);
   a.addField("a", TpString);
   a.addField("b", TpArrayDComplex);
   a.setComment(1, "comment for field b");
-  //    Int fieldNumber(const String &fieldName);
+  //    Int fieldNumber(const std::string &fieldName);
   //    uInt nfields() const;
   //    DataType type(uInt whichField) const;
-  //    const String &comment (uInt whichField) const;
-  //    const String &name(uInt whichField) const;
+  //    const std::string &comment (uInt whichField) const;
+  //    const std::string &name(uInt whichField) const;
   //    const IPosition &shape(uInt whichField) const;
   //    bool isArray(uInt whichField) const;
   //    bool isScalar(uInt whichField) const;
@@ -145,7 +145,7 @@ void doIt(bool doExcp) {
   AlwaysAssertExit(equalDataTypes);
   AlwaysAssertExit(!a.isStrictSubset(b, equalDataTypes));
 
-  //    uInt addField(const String &fieldName, const RecordDesc &subDesc);
+  //    uInt addField(const std::string &fieldName, const RecordDesc &subDesc);
   b.addField("c", a);
   AlwaysAssertExit(b.nfields() == 4 && b.fieldNumber("c") == 3);
   //    const RecordDesc &subRecord(uInt i) const;
@@ -154,7 +154,7 @@ void doIt(bool doExcp) {
   b.removeField(2);
   AlwaysAssertExit(b.nfields() == 3);
 
-  //    uInt addField(const String &fieldName, DataType scalarOrArrayType,
+  //    uInt addField(const std::string &fieldName, DataType scalarOrArrayType,
   //		  const IPosition &shape);
   unsigned int whichField = b.addField("array", TpArrayInt, IPosition(2, 3, 4));
   whichField--;

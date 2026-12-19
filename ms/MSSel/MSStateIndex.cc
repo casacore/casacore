@@ -66,13 +66,12 @@ Vector<int> MSStateIndex::matchStateObsModeRegexOrPattern(const std::string& pat
                                                           const bool regex) {
   // Match a state name to a set of state id's
   // Input:
-  //    name             const String&            State name to match
+  //    name             const std::string&       State name to match
   // Output:
   //    matchStateName   Vector<Int>              Matching state id's
   //
   int pos = 0;
   Regex reg;
-  //   String strippedPattern = stripWhite(pattern);
   const std::string& strippedPattern = pattern;
   try {
     if (regex)
@@ -112,7 +111,7 @@ Vector<int> MSStateIndex::maskStateIDs(const Vector<int>& ids) {
 Vector<int> MSStateIndex::matchStateObsMode(const std::string& name) {
   // Match a state name to a set of state id's
   // Input:
-  //    name             const String&            State name to match
+  //    name             const std::string&       State name to match
   // Output:
   //    matchStateName   Vector<Int>              Matching state id's
   //

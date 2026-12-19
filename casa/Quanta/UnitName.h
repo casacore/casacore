@@ -93,7 +93,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // The following information can be obatined from a UnitName:
 // <ol>
 //   <li> UnitVal getVal() const	will return the unit definition value
-//   <li> String  getName() const	will return the unit name
+//   <li> std::string getName() const	will return the unit name
 // </ol>
 //
 //

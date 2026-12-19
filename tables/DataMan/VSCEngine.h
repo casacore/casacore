@@ -108,7 +108,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //      A(): x_p(0), y_p(0) {}
 //      A(Int x, float y) : x_p(x), y_p(y) {}
 //      A(const A& that): x_p(that.x_p), y_p(that.y_p) {}
-//      static String dataTypeId()
+//      static std::string dataTypeId()
 //          { return "A"; }
 //      Int x() const
 //          { return x_p; }
@@ -140,9 +140,9 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //      // Construct the engine for the given source column and storing
 //      // the result in the given target columns for the data members
 //      // x and y of class A.
-//      AVSCEngine (const String& sourceColumnName,
-//                  const String& xTargetColumnName,
-//                  const String& yTargetColumnname)
+//      AVSCEngine (const std::string& sourceColumnName,
+//                  const std::string& xTargetColumnName,
+//                  const std::string& yTargetColumnname)
 //      : VSCEngine<A>  (sourceColumnName),
 //        xTargetName_p (xTargetColumnName),
 //        yTargetName_p (yTargetColumnName)
@@ -218,8 +218,8 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //
 //
 //      // The target column names.
-//      String xTargetName_p;
-//      String yTargetName_p;
+//      std::string xTargetName_p;
+//      std::string yTargetName_p;
 //      // Objects for the target columns.
 //      ScalarColumn<Int>     colx;       // used by put
 //      ScalarColumn<Int>   rocolx;     // used by get
@@ -231,7 +231,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //      // table is read back.
 //      // This "constructor" has to be registered by the user of the engine.
 //      // Function registerClass() is doing that.
-//      static DataManager* makeObject (const String& dataManagerType)
+//      static DataManager* makeObject (const std::string& dataManagerType)
 //      {
 //          DataManager* dmPtr = new AVSCEngine();
 //          return dmPtr;

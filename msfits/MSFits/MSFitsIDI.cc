@@ -58,14 +58,14 @@ MSFitsIDI::MSFitsIDI(const Path& tapeDevice, const std::string& msOut, const boo
       itsSelectedFiles(0) {
   // Construct from a tape device and output MS file name
   // Input:
-  //    tapeDevice           const String&      Tape device name
-  //    msOut                const String&      Output MS name
+  //    tapeDevice           const std::string& Tape device name
+  //    msOut                const std::string& Output MS name
   //    overWrite            const bool&        true if existing MS is to
   //                                            be overwritten
   // Output to private data:
-  //    itsDataSource        String             Tape name or input file name
+  //    itsDataSource        std::string        Tape name or input file name
   //    itsDeviceType        FITS::DeviceType   FITS device type (disk or tape)
-  //    itsMSOut             String             Output MS name
+  //    itsMSOut             std::string        Output MS name
   // DP//    itsMS                MeasurementSet*    Pointer to output MS
   //    itsMSExists          Bool               true if output MS already exists
   // DP//    itsOverWrite         Bool               true if existing MS is to
@@ -90,14 +90,14 @@ MSFitsIDI::MSFitsIDI(const std::string& inFile, const std::string& msOut, const 
       itsSelectedFiles(0) {
   // Construct from an input FITS-IDI file name and an output MS file name
   // Input:
-  //    inFile               const String&      Input FITS-IDI file name
-  //    msOut                const String&      Output MS name
+  //    inFile               const std::string& Input FITS-IDI file name
+  //    msOut                const std::string& Output MS name
   //    overWrite            const bool&        true if existing MS is to
   //                                            be overwritten
   // Output to private data:
-  //    itsDataSource        String             Tape name or input file name
+  //    itsDataSource        std::string        Tape name or input file name
   //    itsDeviceType        FITS::DeviceType   FITS device type (disk or tape)
-  //    itsMSOut             String             Output MS name
+  //    itsMSOut             std::string        Output MS name
   // DP//    itsMS                MeasurementSet*    Pointer to output MS
   //    itsMSExists          Bool               true if output MS already exists
   // DP//    itsOverWrite         Bool               true if existing MS is to
@@ -202,15 +202,15 @@ void MSFitsIDI::init(const std::string& dataSource, const FITS::FitsDevice& devi
                      const std::string& msOut, const bool& overWrite, const int& obsType) {
   // Initialization (called by all constructors)
   // Input:
-  //    dataSource    const String&            Input file name or tape device
+  //    dataSource    const std::string&       Input file name or tape device
   //    deviceType    const FITS::FitsDevice   FITS device type (tape or disk)
-  //    msOut         const String&            Output MS name
+  //    msOut         const std::string&       Output MS name
   //    overWrite     const bool&              true if existing MS is to
   //                                           be overwritten
   // Output to private data:
-  //    itsDataSource        String             Tape name or input file name
+  //    itsDataSource        std::string        Tape name or input file name
   //    itsDeviceType        FITS::DeviceType   FITS device type (disk or tape)
-  //    itsMSOut             String             Output MS name
+  //    itsMSOut             std::string        Output MS name
   //    itsMS                MeasurementSet*    Pointer to output MS
   //    itsMSExists          Bool               true if output MS already exists
   //    itsOverWrite         Bool               true if existing MS is to

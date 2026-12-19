@@ -862,7 +862,6 @@ int MultiTermLatticeCleaner<T>::computeRHS() {
       AlwaysAssert(matR_p[IND2(taylor, scale)], AipsError);
       LatticeExpr<float> realWork2(real(*cWork_p));
       matR_p[IND2(taylor, scale)]->copyData(realWork2);
-      // String lab("_"+String::toString(taylor)+"_"+String::toString(scale));
     }
   }
 

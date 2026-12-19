@@ -147,7 +147,7 @@ class SerialHelper {
   // </ul>
   // <group>
   void get(bool& val, const std::string& name, unsigned int index = 0) const;
-  //      void get(uChar &val, const String& name, uInt index = 0) const;
+  //      void get(uChar &val, const std::string& name, uInt index = 0) const;
   void get(short& val, const std::string& name, unsigned int index = 0) const;
   void get(int& val, const std::string& name, unsigned int index = 0) const;
   void get(float& val, const std::string& name, unsigned int index = 0) const;
@@ -172,7 +172,7 @@ class SerialHelper {
   // </ul>
   // <group>
   void get(Array<bool>& val, const std::string& name) const;
-  //      void get(Array<uChar &val, const String& name) const;
+  //      void get(Array<uChar &val, const std::string& name) const;
   void get(Array<short>& val, const std::string& name) const;
   void get(Array<int>& val, const std::string& name) const;
   void get(Array<float>& val, const std::string& name) const;

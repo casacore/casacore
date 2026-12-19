@@ -688,8 +688,6 @@ bool SpectralCoordinate::setNativeType(const SpectralCoordinate::SpecType spcTyp
   return true;
 }
 
-// static bool stringtoSpecType(SpecType &specType, const String &stypeString) const;
-// String SpectralCoordinate::specTypetoString(SpecType specType)
 bool SpectralCoordinate::specTypetoString(std::string& stypeString, const SpecType& specType) {
   bool rvalue = true;
 
@@ -719,8 +717,6 @@ bool SpectralCoordinate::specTypetoString(std::string& stypeString, const SpecTy
   return rvalue;
 }
 
-// static bool stringtoSpecType(SpecType &specType, const String &stypeString) const;
-// SpectralCoordinate::SpecType SpectralCoordinate::stringtoSpecType(String stypeString)
 bool SpectralCoordinate::stringtoSpecType(SpecType& specType, const std::string& stypeString) {
   if (!stypeString.compare("frequency")) {
     specType = FREQ;
@@ -2112,11 +2108,6 @@ void SpectralCoordinate::makeWCS(::wcsprm& wcs, const std::string& ctype, double
   strcpy(wcs.ctype[0], ctype.c_str());
 
   // Unit currently ignored; Hz assumed
-
-  /*
-      String unit("Hz");
-      strcpy (wcs.cunit[0], unit.c_str());
-  */
 
   // Fill in the wcs structure
   set_wcs(wcs);

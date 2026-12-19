@@ -92,12 +92,6 @@ int& msScanGramPosition();
 // Declare the input routine for flex/bison.
 int msScanGramInput(char* buf, int max_size);
 
-// A function to remove escaped characters.
-// String msScanGramRemoveEscapes (const String& in);
-
-// A function to remove quotes from a quoted string.
-// String msScanGramRemoveQuotes (const String& in);
-
 // </group>
 
 }  // namespace casacore

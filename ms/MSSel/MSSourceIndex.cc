@@ -71,7 +71,7 @@ void MSSourceIndex::attachIds() {
 Vector<int> MSSourceIndex::matchSourceName(const std::string& name) {
   // Match a source name to a set of source id's
   // Input:
-  //    name             const String&            Source name to match
+  //    name             const std::string&       Source name to match
   // Output:
   //    matchSourceName  Vector<Int>              Matching source id's
   //
@@ -87,7 +87,7 @@ Vector<int> MSSourceIndex::matchSourceName(const std::string& name) {
 Vector<int> MSSourceIndex::matchSourceCode(const std::string& code) {
   // Match a source code to a set of source id's
   // Input:
-  //    code             const String&            Source code to match
+  //    code             const std::string&       Source code to match
   // Output:
   //    matchSourceCode  Vector<Int>              Matching source id's
   //

@@ -99,9 +99,6 @@ int msTimeGramInput(char* buf, int max_size);
 // A function to remove escaped characters.
 std::string msTimeGramRemoveEscapes(const std::string& in);
 
-// A function to remove quotes from a quoted string.
-// String msTimeGramRemoveQuotes (const String& in);
-
 // A function to set the fields of the TimeFields structure
 void msTimeGramSetTimeFields(struct TimeFields& tf, int year, int month, int day, int hour,
                              int minute, int sec, int fsec);

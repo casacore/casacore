@@ -1173,7 +1173,6 @@ void FITSIDItoMS1::describeColumns() {
       //
 
 
-      //String extname(FITSIDItoMS1::extname());
       if (extname == "UV_DATA") {
           //
           // Define the tiled hypercube for the data and flag columns.
@@ -2335,14 +2334,6 @@ void FITSIDItoMS1::fillObsTables() {
     }
     msObsCol.telescopeName().put(0, telescope);
     msObsCol.scheduleType().put(0, "");
-
-    // String date;
-    // date = (kwp=kw(FITS::DATE_OBS)) ? kwp->asString() : "";
-    // if (date=="") {
-    //  try FITS::DATE instead
-    //   (but this will find DATE-MAP which may not be correct...)
-    //  date = (kwp=kw(FITS::DATE)) ? kwp->asString() : "";
-    //}
 
     times(0) = startTime_p;
     times(1) = lastTime_p;  // time in the last record of the input data

@@ -167,30 +167,6 @@ TableExprNode msAntennaGramParseCommand(const MeasurementSet* ms, const std::str
   }
   delete thisParser;
   return antennaTEN;
-
-  // try
-  //   {
-  // 	MSAntennaGramrestart (MSAntennaGramin);
-  // 	yy_start = 1;
-  // 	strpMSAntennaGram = command.chars();     // get pointer to command string
-  // 	posMSAntennaGram  = 0;                   // initialize string position
-  // 	MSAntennaParse parser(ms);               // setup measurement set
-  // 	parser.setComplexity();
-  // 	MSAntennaParse::thisMSAParser = &parser; // The global pointer to the parser
-  // 	MSAntennaGramparse();                    // parse command string
-
-  // 	selectedAnts1.reference (parser.selectedAnt1());
-  // 	selectedAnts2.reference (parser.selectedAnt2());
-  // 	selectedBaselines.reference (parser.selectedBaselines());
-  // 	return parser.node();
-  //   }
-  // catch (MSSelectionAntennaError& x)
-  //   {
-  // 	String newMesgs;
-  // 	newMesgs = constructMessage(msAntennaGramPosition(),command);
-  // 	x.addMessage(newMesgs);
-  // 	throw;
-  //   }
 }
 
 // # Give the string position.
@@ -212,39 +188,5 @@ void MSAntennaGramerror(const char*) {
   throw(MSSelectionAntennaParseError("Antenna Expression: Parse error at or near '" +
                                      std::string(MSAntennaGramtext) + "'"));
 }
-
-// String msAntennaGramRemoveEscapes (const String& in)
-// {
-//     String out;
-//     int leng = in.length();
-//     for (int i=0; i<leng; i++) {
-// 	if (in[i] == '\\') {
-// 	    i++;
-// 	}
-// 	out += in[i];
-//     }
-//     return out;
-// }
-
-// String msAntennaGramRemoveQuotes (const String& in)
-// {
-//     //# A string is formed as "..."'...''...' etc.
-//     //# All ... parts will be extracted and concatenated into an output string.
-//     String out;
-//     String str = in;
-//     int leng = str.length();
-//     int pos = 0;
-//     while (pos < leng) {
-// 	//# Find next occurrence of leading ' or ""
-// 	int inx = str.index (str[pos], pos+1);
-// 	if (inx < 0) {
-// 	    throw (AipsError ("MSAntennaParse - Ill-formed quoted string: " +
-// 			      str));
-// 	}
-// 	out += str.at (pos+1, inx-pos-1);             // add substring
-// 	pos = inx+1;
-//     }
-//     return out;
-// }
 
 }  // namespace casacore

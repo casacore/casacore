@@ -109,34 +109,6 @@ TableExprNode msObservationGramParseCommand(const MeasurementSet* ms,
   return ret;
 }
 
-// TableExprNode msObservationGramParseCommand (const MeasurementSet* ms, const MSObservation&
-// obsSubTable, 					       const String& command,
-// Vector<Int>& selectedIDs, Int maxObsIDs)
-// {
-//   try
-//     {
-// 	MSObservationGramrestart (MSObservationGramin);
-// 	yy_start = 1;
-// 	strpMSObservationGram = command.chars();       // get pointer to command string
-// 	posMSObservationGram  = 0;                     // initialize string position
-// 	MSObservationParse parser(ms,obsSubTable);     // setup measurement set
-// 	MSObservationParse::thisMSObsParser = &parser; // The global pointer to the parser
-// 	parser.reset();
-// 	parser.setMaxObs(maxObsIDs);
-// 	MSObservationGramparse();                      // parse command string
-
-// 	selectedIDs=parser.selectedIDs();
-// 	return parser.node();
-//     }
-//   catch (MSSelectionObservationError &x)
-//     {
-// 	String newMesgs;
-// 	newMesgs = constructMessage(msObservationGramPosition(), command);
-// 	x.addMessage(newMesgs);
-// 	throw;
-//     }
-// }
-
 // # Give the table expression node
 //  const TableExprNode* msObservationGramParseNode()
 //  {
@@ -167,39 +139,5 @@ void MSObservationGramerror(const char*) {
   throw(MSSelectionObservationError("Scan Expression: Parse error at or near '" +
                                     std::string(MSObservationGramtext) + "'"));
 }
-
-// String msObservationGramRemoveEscapes (const String& in)
-// {
-//     String out;
-//     int leng = in.length();
-//     for (int i=0; i<leng; i++) {
-// 	if (in[i] == '\\') {
-// 	    i++;
-// 	}
-// 	out += in[i];
-//     }
-//     return out;
-// }
-
-// String msObservationGramRemoveQuotes (const String& in)
-// {
-//     //# A string is formed as "..."'...''...' etc.
-//     //# All ... parts will be extracted and concatenated into an output string.
-//     String out;
-//     String str = in;
-//     int leng = str.length();
-//     int pos = 0;
-//     while (pos < leng) {
-// 	//# Find next occurrence of leading ' or ""
-// 	int inx = str.index (str[pos], pos+1);
-// 	if (inx < 0) {
-// 	    throw (AipsError ("MSObservationParse - Ill-formed quoted string: " +
-// 			      str));
-// 	}
-// 	out += str.at (pos+1, inx-pos-1);             // add substring
-// 	pos = inx+1;
-//     }
-//     return out;
-// }
 
 }  // namespace casacore

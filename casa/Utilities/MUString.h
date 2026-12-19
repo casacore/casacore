@@ -128,7 +128,7 @@ class Regex;
 // but gives some idea of intricacies involved.
 // <srcblock>
 //  res = Quantity(0.0, "rad");	// result
-//  MUString tmp(in);		// Pointed non-const String
+//  MUString tmp(in);		// Pointed non-const std::string
 //  tmp.skipBlank();
 //  Double s = tmp.getSign();	// sign
 //  tmp.push();			// Save position to rescan
@@ -152,7 +152,7 @@ class Regex;
 //  };
 //  switch (tp) {
 // case 0: {
-//    UnitVal u; String us;
+//    UnitVal u; std::string us;
 //    if (!MVAngle::unitString(u,us,tmp)) return false;
 //    r *= s;
 //    if (u == UnitVal::NODIM) {	// check correct dimension

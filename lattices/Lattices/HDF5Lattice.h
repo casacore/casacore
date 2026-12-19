@@ -82,7 +82,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // called "myData_tmp.array" and initialize it to zero.
 // <srcblock>
 // const IPosition arrayShape(4,1024,1024,4,256);
-// const String filename("myData_tmp.array");
+// const std::string filename("myData_tmp.array");
 // HDF5Lattice<Float> diskArray(arrayShape, filename);
 // cout << "Created a HDF5Lattice of shape " << diskArray.shape()
 //   << " (" << diskArray.shape().product()/1024/1024*sizeof(Float)

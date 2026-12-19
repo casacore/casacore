@@ -540,11 +540,6 @@ class SpectralCoordinate : public Coordinate {
               bool oneRelative = true, bool preferVelocity = true, bool opticalVelDef = true,
               bool preferWavelength = false, bool airWaveDef = false) const;
 
-  // Old interface.  Handled by wcs in new interface in FITSCoordinateUtil.cc
-  //    static bool fromFITSOld(SpectralCoordinate &out, String &error,
-  //   			 const RecordInterface &header,
-  //			 uInt whichAxis,
-  //			 LogIO &logger, bool oneRelative=true);
   //</group>
 
   // Save the SpectralCoordinate into the supplied record using the supplied field name.

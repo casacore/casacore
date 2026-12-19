@@ -226,7 +226,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //  ArrayColumn<float> pol (table, "Pol");
 //  ScalarColumn<std::string> id (table, "Id");
 //  float fValue;
-//  String sValue;
+//  std::string sValue;
 //  for (rownr_t i=0; i<table.nrow(); i++) {
 //      data.get (i, array);
 //      weight.get (i, array);

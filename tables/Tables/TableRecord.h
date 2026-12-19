@@ -436,7 +436,7 @@ class TableRecord : public RecordInterface {
   // <br>However, it can also be used to achieve that all subtables of a
   // read/write table are opened as readonly. E.g.:
   // <srcblock>
-  //   TableAttr newAttr(String(), false, mainTable.lockOptions());
+  //   TableAttr newAttr(std::string(), false, mainTable.lockOptions());
   //   mainTable.keywordSet().setTableAttr (TableRecord(), newAttr);
   // </srcblock>
   void setTableAttr(const TableRecord& other, const TableAttr& defaultAttr);

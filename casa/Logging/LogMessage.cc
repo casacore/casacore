@@ -172,8 +172,6 @@ std::string LogMessage::toTermString() const {
 
   ostringstream os;
   os << header << "\n" << message;
-  // String pr = toString(priority());
-  // os << pr.resize(6, ' ') << "   " << message;
   return os.str();
 }
 

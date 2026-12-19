@@ -257,7 +257,6 @@ Record mssSelectedIndices(MSSelection& thisSelection, const MeasurementSet* ms) 
 int tokenize(const std::string& str, const std::string& sep, Vector<std::string>& tokens,
              bool upcase) {
   std::string tmpStr(str);
-  /* String::size_type tokpos,startpos=0; */
   if (upcase) ToUpperCaseInPlace(tmpStr);
   char* sep_p = (char*)sep.c_str();
 
@@ -274,22 +273,6 @@ int tokenize(const std::string& str, const std::string& sep, Vector<std::string>
     tokens(0) = tmpStr;
   }
   return tokens.nelements();
-  /*
-  while ((tokpos=tmpStr.index(sep,startpos)))
-    {
-      tokens.resize(tokens.nelements()+1,True);
-      if (tokpos==String::npos)
-        tokens(tokens.nelements()-1)=tmpStr.after(startpos-1);
-      else
-        tokens(tokens.nelements()-1)=tmpStr.before(sep,startpos);
-
-      if (tokpos==String::npos) break;
-
-      startpos=tokpos+1;
-    }
-
-  return (int)(tokens.nelements());
-  */
 }
 //
 //----------------------------------------------------------------------------

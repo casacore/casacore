@@ -122,7 +122,7 @@ class Block;
 //         throw AipsError();
 //       }
 //     }
-//   virtual String getString (const Block<Int>& fieldNrs) const
+//   virtual std::string getString (const Block<Int>& fieldNrs) const
 //     { switch (fieldNrs[0]) {
 //       case 1:
 //         return itsFld2(itsEntry);

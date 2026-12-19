@@ -142,7 +142,7 @@ class Unit;
 // I use these functions when creating test images.
 // <srcblock>
 // PagedImage(IPosition(4,256,256,4,32), CoordinateUtil::defaultCoords4D(),
-//            String("test.image"));
+//            std::string("test.image"));
 // </srcblock>
 // </example>
 //

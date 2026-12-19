@@ -154,7 +154,7 @@ class MSSelectableTable {
 // // Fill in the expression in the various strings that are passed for
 // // parsing to the MSSelection object later.
 // //
-// String fieldStr,timeStr,spwStr,baselineStr,
+// std::string fieldStr,timeStr,spwStr,baselineStr,
 //   uvdistStr,taqlStr,scanStr,arrayStr, polnStr,stateObsModeStr,
 //   observationStr;
 // baselineStr="1&2";

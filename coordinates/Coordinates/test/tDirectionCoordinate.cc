@@ -1347,14 +1347,6 @@ void doit10() {
     throw(AipsError("failed to set increment because " + dc.errorMessage()));
   }
   //
-  /*
-     Vector<double> refVal = dc.referenceValue().copy();
-     refVal(0) = 200;
-     if (!dc.setReferenceValue(refVal)) {
-       throw(AipsError(String("failed to set refVal because ") + dc.errorMessage()));
-     }
-  */
-  //
   Vector<double> refPix = dc.referencePixel().copy();
   refPix(0) = 200;
   if (!dc.setReferencePixel(refPix)) {

@@ -205,7 +205,6 @@ std::string FITSImage::get_fitsname(const std::string& fullname) {
       throw(AipsError(fullname_l + " has closing brace, but no opening brace."));
     } else {
       // separate the filename an the extension name
-      // extexpr_p = String(fullname_l, open_bracepos+1, fullname_length-open_bracepos-2);
       fitsname = std::string(fullname_l, 0, open_bracepos);
     }
   }
@@ -270,8 +269,6 @@ unsigned int FITSImage::get_hdunum(const std::string& fullname) {
       if (!correctly_parsed) {
         throw(AipsError(std::string(extstring, comma_pos + 1, extstring.length() - 1) +
                         " Extension version not an integer"));
-        // cerr << "Extension version not an Integer: " << String(extstring, comma_pos+1,
-        // extstring.length()-1)<< endl; exit(0);
       } else if (extver < 0) {
         throw(AipsError(extstring + " Extension version must be >0."));
         // cerr << "Extension version must be >0: " << extver << endl;

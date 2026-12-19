@@ -86,12 +86,6 @@ int& msStateGramPosition();
 // Declare the input routine for flex/bison.
 int msStateGramInput(char* buf, int max_size);
 
-// A function to remove escaped characters.
-// String msStateGramRemoveEscapes (const String& in);
-
-// A function to remove quotes from a quoted string.
-// String msStateGramRemoveQuotes (const String& in);
-
 // </group>
 
 }  // namespace casacore

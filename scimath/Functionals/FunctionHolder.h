@@ -68,7 +68,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //	TableRecord rec;
 //	MDirection dir(MVDirection(Quantity(12.5, 'deg'), Quantity(-2, 'deg')),
 //		       MDirection::J2000);
-//	String error;		// error message
+//	std::string error;		// error message
 //	if (!FunctionHolder(dir).toRecord(error, rec)) {
 //		cout << error << endl;
 //	}

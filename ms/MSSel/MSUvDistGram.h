@@ -89,12 +89,6 @@ int& msUvDistGramPosition();
 // Declare the input routine for flex/bison.
 int msUvDistGramInput(char* buf, int max_size);
 
-// A function to remove escaped characters.
-// String msUvDistGramRemoveEscapes (const String& in);
-
-// A function to remove quotes from a quoted string.
-// String msUvDistGramRemoveQuotes (const String& in);
-
 // </group>
 
 }  // namespace casacore

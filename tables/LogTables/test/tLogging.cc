@@ -82,7 +82,7 @@ void testLogFilter() {
   AlwaysAssertExit(low.pass(message) && normal.pass(message) && warn.pass(message) &&
                    !severe.pass(message));
 
-  // LogFilter(const String& expr);
+  // LogFilter(const std::string& expr);
   LogFilterTaql expr1("LOCATION=='::abc' && !(PRIORITY in ['INFO','DEBUGGING'])");
   LogFilterTaql expr2("LOCATION=='::abc' && PRIORITY in ['INFO','DEBUGGING']");
   LogFilterTaql expr(expr2);
@@ -99,7 +99,7 @@ void testLogFilter() {
 void testLogMessage() {
   // LogMessage(Priority=NORMAL);
   // Priority priority() const;
-  // const String &message() const;
+  // const std::string &message() const;
   {
     LogMessage m1;
     AlwaysAssertExit(m1.priority() == LogMessage::NORMAL);
@@ -109,7 +109,7 @@ void testLogMessage() {
   }
 
   // LogMessage(const LogOrigin &sourceLocation, Priority=NORMAL);
-  // LogMessage(const String &message, const LogOrigin &sourceLocation,
+  // LogMessage(const std::string &message, const LogOrigin &sourceLocation,
   //            Priority=NORMAL);
   // const LogOrigin &origin() const;
   // LogMessage(const LogMessage &other);
@@ -130,14 +130,14 @@ void testLogMessage() {
                      m4.origin().functionName() == m2.origin().functionName());
   }
 
-  // LogMessage &message(const String &message, bool keepLastTime = false);
+  // LogMessage &message(const std::string &message, bool keepLastTime = false);
   // const Time &messageTime() const;
   // uInt line() const;
   // LogMessage &line(uInt which);
   // LogMessage &origin(const LogOrigin &origin);
   // LogMessage &priority(Priority which);
-  // static const String &toString(Priority which);
-  // String toString() const;
+  // static const std::string &toString(Priority which);
+  // std::string toString() const;
   // global operator<<
   {
     LogMessage m;
@@ -169,11 +169,11 @@ void testLogMessage() {
 
 void testLogOrigin() {
   // LogOrigin();
-  // const String &functionName() const;
-  // const String &className() const;
+  // const std::string &functionName() const;
+  // const std::string &className() const;
   // const ObjectID &objectID() const;
   // uInt line() const;
-  // LogOrigin &fileName(const String &fileName);
+  // LogOrigin &fileName(const std::string &fileName);
   {
     LogOrigin empty;
     AlwaysAssertExit(empty.functionName() == "" && empty.className() == "" &&
@@ -185,7 +185,7 @@ void testLogOrigin() {
   location.fileName = "file";
   location.lineNumber = 10;
 
-  // LogOrigin(const String &globalFunctionName, const char *fileName=0,
+  // LogOrigin(const std::string &globalFunctionName, const char *fileName=0,
   //           uInt lineNumber = 0);
   {
     LogOrigin global("global", location);
@@ -194,7 +194,7 @@ void testLogOrigin() {
                      global.fileName() == "file");
   }
 
-  // LogOrigin(const String &className, const String &memberFuncName,
+  // LogOrigin(const std::string &className, const std::string &memberFuncName,
   // 	      const char *fileName=0, uInt lineNumber = 0);
   {
     LogOrigin member("class", "member", location);
@@ -203,17 +203,17 @@ void testLogOrigin() {
                      member.fileName() == "file");
   }
 
-  // LogOrigin(const String &className, const String &memberFuncName,
+  // LogOrigin(const std::string &className, const std::string &memberFuncName,
   //         const ObjectID &id, const char *fileName=0, uInt lineNumber = 0);
   // LogOrigin(const LogOrigin &other);
   // LogOrigin &operator=(const LogOrigin &other);
-  // String fullName() const;
-  // LogOrigin &functionName(const String &funcName);
-  // LogOrigin &className(const String &className);
+  // std::string fullName() const;
+  // LogOrigin &functionName(const std::string &funcName);
+  // LogOrigin &className(const std::string &className);
   // LogOrigin &objectID(const ObjectID &id);
   // LogOrigin &line(uInt which);
-  // const String &fileName() const;
-  // String toString() const;
+  // const std::string &fileName() const;
+  // std::string toString() const;
   // global ostream &operator<<(ostream &os, const LogOrigin &origin);
   {
     ObjectID id;
@@ -274,7 +274,7 @@ void testLogSink() {
   ostringstream os;
   // LogSink(const LogFilter &filter, ostream *os);
   LogSink sink2(LogMessage::SEVERE, &os);
-  // LogSink(const LogFilter &filter, const String &fileName);
+  // LogSink(const LogFilter &filter, const std::string &fileName);
   LogSink sink3 = TableLogSink::makeSink(LogMessage::SEVERE, tableNames[0]);
   LogSinkInterface* newGlobal = new TableLogSink(LogMessage::SEVERE, tableNames[1]);
   LogSinkInterface* copy = newGlobal;

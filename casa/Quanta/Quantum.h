@@ -64,8 +64,8 @@ typedef Quantum<double> Quantity;
 // Quantities are values with a unit. Their basic specification can be one of
 // two forms:
 // <srcblock>
-// Quantity( Double value, String unit);	// or: Unit unit
-// Quantum<Type> ( Type value, String unit)	// or: Unit unit
+// Quantity( Double value, std::string unit);	// or: Unit unit
+// Quantum<Type> ( Type value, std::string unit)	// or: Unit unit
 // </srcblock>
 //
 // A unit is a string of known unit fields separated
@@ -200,7 +200,7 @@ typedef Quantum<double> Quantity;
 //   <li> setUnit(Unit unit) 	replace the units of the quantum, leaving
 //				the value the same.
 //   <li> <src>setUnit(Quantum<Type> quant) ibid</src>
-//   <li> set(String quantity)	replace the value and unit as deduced from quantity
+//   <li> set(std::string quantity)	replace the value and unit as deduced from quantity
 // </ul>
 //
 // The output operator (<src><<</src>) will produce the value of the quantum and its

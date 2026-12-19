@@ -171,9 +171,9 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // specified as a Unit an automatic check (with exception if illegal) of
 // the format of the unit string is performed
 // <srcblock>
-// Unit a="km/Ms"; String b="Mm/Gs"; //produce 'identical' units a and b
+// Unit a="km/Ms"; std::string b="Mm/Gs"; //produce 'identical' units a and b
 // Unit a("KpH");      		// will produce exception
-// String a("KpH");		// will be accepted till some other action
+// std::string a("KpH");		// will be accepted till some other action
 //				// done on a
 // // The following will define a unit named 'tag' with a value identical
 // // to 5 mJy. After this definition tag can be used as any other unit,
@@ -215,8 +215,8 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 // for the (probably most common) <src>Quantum<Double></src>.
 // The basic specification of a Quantum is:
 // <srcblock>
-// Quantum<Type> ( Type value, Unit unit);	// or: String unit or: "unit"
-// Quantity( Double value, Unit unit);		// or: String unit or: "unit"
+// Quantum<Type> ( Type value, Unit unit);	// or: std::string unit or: "unit"
+// Quantity( Double value, Unit unit);		// or: std::string unit or: "unit"
 // </srcblock>
 //
 // E.g.

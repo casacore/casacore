@@ -158,7 +158,7 @@ class IPosition;
 //// Set to list and plot mean, sigma and rms
 //
 //      if (!stats.setList(true)) return 1;
-//      String device = "/xs";
+//      std::string device = "/xs";
 //      Vector<Int> nxy(2);
 //      nxy(0) = 1;
 //      nxy(1) = 1;

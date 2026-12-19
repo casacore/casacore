@@ -115,7 +115,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //      These functions could be expandedName or absoluteName.
 // <li> The function expandedName or absoluteName could map the filename to
 //      the native convention
-// <li> A (maybe static) function contractName(const String& pathName)
+// <li> A (maybe static) function contractName(const std::string& pathName)
 //      could be implemented to remove . and .. from the file name.
 // </todo>
 
@@ -194,12 +194,12 @@ class Path {
   // <br>To get the absolute dirname one could do:
   // <srcblock>
   //     Path tmpPath (myPath.dirName());
-  //     String absDir (tmpPath.absoluteName());
+  //     std::string absDir (tmpPath.absoluteName());
   // </srcblock>
   // or
   // <srcblock>
   //     Path tmpPath (myPath.absoluteName());
-  //     String absDir (tmpPath.dirName());
+  //     std::string absDir (tmpPath.dirName());
   // </srcblock>
   std::string dirName() const;
 

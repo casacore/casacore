@@ -97,12 +97,6 @@ int& msFeedGramPosition();
 // Declare the input routine for flex/bison.
 int msFeedGramInput(char* buf, int max_size);
 
-// A function to remove escaped characters.
-// String msFeedGramRemoveEscapes (const String& in);
-
-// A function to remove quotes from a quoted string.
-// String msFeedGramRemoveQuotes (const String& in);
-
 // </group>
 
 }  // namespace casacore

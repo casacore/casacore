@@ -777,10 +777,6 @@ class Table {
   // Project the given columns (i.e. select the columns).
   Table project(const Block<std::string>& columnNames) const;
 
-  // # Virtually concatenate all tables in this column.
-  // # The column cells must contain tables with the same description.
-  // #//    Table concatenate (const String& columnName) const;
-
   // Do logical operations on a table.
   // It can be used for row-selected or projected (i.e. column-selected)
   // tables. The tables involved must come from the same root table or

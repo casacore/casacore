@@ -117,13 +117,13 @@ class TableColumn;
 //        DataManager* clone() const;
 // </src>
 // <dt><src>
-//        String dataManagerType() const;
+//        std::string dataManagerType() const;
 // </src>
 // <dt><src>
 //        static void registerClass();
 // </src>
 // <dt><src>
-//        static DataManager* makeObject (const String& dataManagerType);
+//        static DataManager* makeObject (const std::string& dataManagerType);
 // </src>
 // <dt><src>
 //        void getArray (rownr_t rownr, Array<T>& data);
@@ -198,7 +198,7 @@ class TableColumn;
 // in derived classes unless it is a very special case.
 // <dl>
 // <dt><src>
-//    String dataManagerName() const;
+//    std::string dataManagerName() const;
 // </src>
 // <dt><src>
 //    bool canAddRow() const;
@@ -213,14 +213,14 @@ class TableColumn;
 //    void removeRow64 (rownr_t rownr);
 // </src>
 // <dt><src>
-//    DataManagerColumn* makeDirArrColumn (const String& columnName,
+//    DataManagerColumn* makeDirArrColumn (const std::string& columnName,
 //						 int dataType,
-//						 const String& dataTypeId);
+//						 const std::string& dataTypeId);
 // </src>
 // <dt><src>
-//    DataManagerColumn* makeIndArrColumn (const String& columnName,
+//    DataManagerColumn* makeIndArrColumn (const std::string& columnName,
 //						 int dataType,
-//						 const String& dataTypeId);
+//						 const std::string& dataTypeId);
 // </src>
 // <dt><src>
 //    bool isWritable() const;

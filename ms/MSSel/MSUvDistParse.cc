@@ -104,17 +104,6 @@ const TableExprNode* MSUvDistParse::selectUVRange(const double& startUV, const d
     //      TableExprNode uvwDist = sqrt(sumSquare(ms()->col(MS::columnName(MS::UVW))));
 
     //
-    // This computes only the 2D uv-distance (projection of the
-    // baseline on the uv-plane).  It's certainly more expensive to
-    // compute in TaQL and probably scientifically incorrect too.
-    //
-    // String colName = MS::columnName(MS::UVW);
-    // TableExprNode uvw = ms()->col(colName);
-    // TableExprNodeSet su = TableExprNodeSet(IPosition(1,0));
-    // TableExprNodeSet sv = TableExprNodeSet(IPosition(1,1));
-    // TableExprNode uvwDist = (uvw(su)*uvw(su) + uvw(sv)*uvw(sv));
-
-    //
     // Turns out that the above style of building the TEN is about
     // 2x slower than the one below.  It is also simpler to build a
     // const TEN via the parser below.

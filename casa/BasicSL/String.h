@@ -26,21 +26,10 @@
 #ifndef CASACORE_STRING_H_
 #define CASACORE_STRING_H_
 
-// Comment this out to suppress warnings for use of non-std::string functions
-#define CASACORE_DEPRECATE_STRING
-
-#ifdef CASACORE_DEPRECATE_STRING
-// Some of the (deprecated) code calls deprecated functions, so disable this
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
-#define DEPRECATED(X) [[deprecated(X)]]
-#else
-#define DEPRECATED(X)
-#endif
-
 #include <algorithm>
 #include <cassert>
 #include <cctype>
+#include <stdexcept>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -169,215 +158,6 @@ std::string RegexSubStr(const std::string &str, const Regex &r, size_t startpos 
 size_t RegexIndex(const std::string &str, const Regex &r, size_t startpos = 0);
 
 // <summary>
-// String: the storage and methods of handling collections of characters.
-// </summary>
-
-// <use visibility=export>
-
-// <reviewed reviewer="UNKNOWN" date="before2004/08/25" tests="tString.cc" demos="">
-// </reviewed>
-
-// <prerequisite>
-//   <li> Regex - the regular expressions class
-//   <li> the std string class
-// </prerequisite>
-//
-// <etymology>
-// The String class name is a continuation of the "C" language custom of
-// refering to collections of characters as "strings of characters".
-// </etymology>
-//
-// <synopsis>
-// The String class is the Casacore implementation of a string class. It is
-// from the standard library string class, and all operations
-// and behaviour of strings as defined in the standard are available for
-// a String. The only difference is the extension with additional functions
-// in the Casacore String class as compared to the standard string class.
-//
-// The String class may be instantiated in many ways:
-// <ol>
-// <li> A single character - <src>String myChar('C');</src>
-// <li> A char* argument - <src>String myWord("Yowza");</src>
-// <li> The first n chararcters of a pre-existing string -
-// <src>String myFoo("fooey", 3);</src>
-// </ol> As well as the copy and default constructors and iterator based ones.
-//
-// A String may be concatinated with another object (String, or
-// char*) with either prepending or postpending.  A search for the position
-// of a character within a String may return its position, a bool that it
-// is contained within or a bool confirming your guess at the character's
-// position is correct.  A check of the frequency of occurance of a string
-// within a String will return the number of occurances.
-//
-// Strings may be extracted from Strings at, before, through, from and
-// after a starting position within the String.  Deletion of characters is
-// possible after a given position within the String. Global substitution
-// of characters within a String is provided, as well.  Splitting of Strings
-// into a carray of Strings is possible, based upon a given separator
-// character, with a return value of the number of elements split.  The joining
-// together of the elements of an array of Strings into one String is possible.
-//
-// Finally, transformations of case and conversions of type are provided.
-//
-// The standard string class provides the following functionality:
-// <ol>
-// <li> Construction from (part of) String, (part of) char*,
-//		(repeating) Char, iterator pair.
-// <li> Assignment from String, char*, Char
-// <li> Iterators: begin() and end(); rbegin() and rend() (Note: gcc reverse
-//		iterators still weak)
-// <li> Capacity: size, length, max_size, resize, capacity, reserve, clear,
-//		empty
-// <li> Special size: String::size_type, with indicator: String::npos
-// <li> Element access: [pos] and at(pos) (both const and non-const)
-// <li> Modifiers: += of String, char*, Char; append of (part of) String,
-//		char*, char and iterator defined; assign() of (part of)
-//		String, char* and (repeating) char and iterator;
-//		insertion of same; replacing of same; erase of part of
-//		String; a copy and a swap.
-// <li> C-string: get char* with c_str() or data() and get the relevant
-//		Allocator used (Note: not fully supported in gcc)
-// <li> Operations: find, rfind, find_first_of, find_last_of, find_first_not_of,
-//		find_last_not_of; substr (Note only readable substring);
-//		compare with (part of) String, char*
-// <li> Globals: Addition operators for String, char*, Char; all comparison
-//		operators for String and char*; getline; input and output
-//		stream operators
-// <li> Typedef: All relevant typedefs for standard containers and iterator
-// 		handling
-// </ol>
-// The Casacore additions are:
-// <ol>
-// <li> To standard: some char function arguments where appropriate; Regex
-//		arguments in search like methods.
-// <li> Substring additions: at, before, after, from, through functions taking
-//		search String, char* as arguments can give (hidden) substrings
-//		which can be assigned (as in <src> at(1,2) = ";"</src>)
-// <li> Methods: prepend (in addition to standard append); del (as erase);
-//		global substitution of String and patterns;
-//		 freq (count of occurance); split/join of strings at separator
-//		or pattern; upcase, downcase, reverse;
-//		 common_suffix and _prefix; replicate; case insensitive
-//		compare; creation from stream
-// </ol>
-
-// </synopsis>
-//
-// <example>
-// <srcblock>
-// // Let's start with a simple string.
-// String myString("the time");
-// // add some more on the end...
-// myString += " for all good men";
-// // prepend some on the front...
-// myString.prepend("Now is ");
-// // do some concatination...
-// String evenMore;
-// evenMore += myString + " to come to";
-// // do some three way concatination
-// String allKeys, finishIt(" their country.");
-// allKeys = evenMore + "the aid of" + finishIt;
-// // find the spot where we put something earlier
-// String::size_type position = allKeys.index(finishIt);
-// // find if the word is in the String...
-// bool query = myString.contains("good men");
-// // ask if the position we think is true is correct...
-// bool answer = allKeys.matches(finishIt, position);
-// // How many spaces are in our phrase?
-// int spacesCount = allKeys.freq(" ");
-// </srcblock>
-// </example>
-//
-// <motivation>
-// The String class eases the handling of characters within the Casacore
-// environment.
-// </motivation>
-//
-// <todo asof=2000/12/05">
-//   <li> if old string disappeared; remove the alloc() call.
-//   <li> add more tests (for string methods) when old String disappears
-// </todo>
-
-class DEPRECATED("Use std::string instead of casacore::String") String : public std::string {
- public:
-  // # Constructors
-  //  Default constructor
-  String() = default;
-  // Construct from std::string
-  // Construct from (part of) other string: acts as copy constructor
-  // <thrown>
-  // <li> out_of_range if pos > str.size()
-  // </thrown>
-  String(const std::string &str, size_type pos = 0, size_type n = npos)
-      : std::string(str, pos, n) {}
-  // Construct from char* with given length
-  // <thrown>
-  // <li> length_error if n == npos
-  // </thrown>
-  String(const char *s, size_type n) : std::string(s, n) {}
-  // Construct from char array
-  String(const char *s) : std::string(s) {}
-  // Construct from a single char (repeated n times)
-  // <thrown>
-  // <li> length_error if n == npos
-  // </thrown>
-  String(size_type n, char c) : std::string(n, c) {}
-  // Construct from iterator
-  template <class InputIterator>
-  String(InputIterator begin, InputIterator end) : std::string(begin, end) {}
-
-  // # Destructor
-  //  Destructor
-  ~String() = default;
-
-  // # Operators
-  //  Assignments (they are all deep copies according to standard)
-  //  <group>
-  String &operator=(const std::string &str) {
-    return static_cast<String &>(std::string::operator=(str));
-  }
-  String &operator=(const char *s) { return static_cast<String &>(std::string::operator=(s)); }
-  String &operator=(char c) { return static_cast<String &>(std::string::operator=(c)); }
-  // </group>
-
- private:
-  // Helper function for fromString.
-  void throwFromStringError() const;
-};
-
-// <summary>
-// Global concatenation operators
-// </summary>
-
-// <group name=concatenator>
-inline String operator+(const String &lhs, const String &rhs) {
-  String str(lhs);
-  str.append(rhs);
-  return str;
-}
-inline String operator+(const char *lhs, const String &rhs) {
-  String str(lhs);
-  str.append(rhs);
-  return str;
-}
-inline String operator+(char lhs, const String &rhs) {
-  String str(1, lhs);
-  str.append(rhs);
-  return str;
-}
-inline String operator+(const String &lhs, const char *rhs) {
-  String str(lhs);
-  str.append(rhs);
-  return str;
-}
-inline String operator+(const String &lhs, char rhs) {
-  String str(lhs);
-  str.append(String(1, rhs));
-  return str;
-}
-// </group>
-
-// <summary>
 // Global comparison operators
 // </summary>
 
@@ -386,7 +166,7 @@ inline String operator+(const String &lhs, char rhs) {
 // <group>
 inline int compare(const std::string &x, const std::string &y) { return x.compare(y); }
 inline int compare(const std::string &x, const char *y) { return x.compare(y); }
-inline int compare(const std::string &x, const char y) { return x.compare(String(1, y)); }
+inline int compare(const std::string &x, const char y) { return x.compare(std::string(1, y)); }
 // this version ignores case. ** Casacore addition. Result is 0 if equal
 // strings of equal lengths; else lt or gt 0 to indicate differences.
 int fcompare(const std::string &x, const std::string &y);
@@ -619,11 +399,5 @@ inline constexpr bool StringContains(std::string_view str, std::string_view patt
 }
 
 }  // namespace casacore
-
-#ifdef CASACORE_DEPRECATE_STRING
-#pragma GCC diagnostic pop
-#endif
-
-#undef DEPRECATED
 
 #endif

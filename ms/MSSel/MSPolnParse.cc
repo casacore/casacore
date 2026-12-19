@@ -70,17 +70,6 @@ const TableExprNode MSPolnParse::selectFromIDList(const Vector<int>& ddIDs) {
   TableExprNode condition;
   if (ddIDs.nelements() > 0) condition = ms()->col(MS::columnName(MS::DATA_DESC_ID)).in(ddIDs);
 
-  // Int n=ddIDs.nelements();
-  // const String DATA_DESC_ID = MS::columnName(MS::DATA_DESC_ID);
-  // if (n > 0)
-  //   {
-  // 	for(Int i=0; i<n; i++)
-  // 	  if (condition.isNull())
-  // 	    condition = ((ms()->col(DATA_DESC_ID)==ddIDs[i]));
-  // 	  else
-  // 	    condition = condition || ((ms()->col(DATA_DESC_ID)==ddIDs[i]));
-  //   }
-
   if (condition.isNull())
     throw(MSSelectionPolnError(std::string("No match for the [SPW:]POLN specifications ")));
 

@@ -309,13 +309,13 @@ class Measure {
   // name (e.g. Epoch) or reference type (e.g. UTC):<br>
   // <srcblock>
   // // Show the Measure type (e.g. "Direction")
-  //    static const String &showMe();
+  //    static const std::string &showMe();
   // // Cast an integer to the appropriate reference type. Avaialable to provide
   // // a safe cast in cases where Measure type is not explicitly known.
   //    static Measure::Types castType(uInt tp);
   // // Show the reference type (e.g. MEpoch::showType(MEpoch::IAT) == "TAI")
-  //    static const String &showType(uInt tp);
-  //    static const String &showType(Measure::Types tp);
+  //    static const std::string &showType(uInt tp);
+  //    static const std::string &showType(Measure::Types tp);
   // </srcblock>
   // <group>
   virtual std::string getRefString() const = 0;
@@ -327,8 +327,8 @@ class Measure {
   // for the reference type. The routine returns false if unknown String (and
   // a default mr), else an appropiate mr reference.
   // <srcblock>
-  //	bool giveMe(Measure::Ref &mr, const String &in);
-  //	static bool getType(Measure::Types &tp, const String &in);
+  //	bool giveMe(Measure::Ref &mr, const std::string &in);
+  //	static bool getType(Measure::Types &tp, const std::string &in);
   // </srcblock>
   // <group>
   // Dummy for cxx2html
@@ -345,7 +345,7 @@ class Measure {
   // end of list). typ returns the list of corresponding types.
   // All should have
   // <srcblock>
-  //  static const String* allMyTypes(Int &nall, Int &nextra,
+  //  static const std::string* allMyTypes(Int &nall, Int &nextra,
   //			              const uInt *&typ);
   // </srcblock>
   // <group>

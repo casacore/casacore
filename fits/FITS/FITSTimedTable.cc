@@ -169,7 +169,6 @@ void FITSTimedTable::next() {
     hasChanged_p = true;
   }
   *row_now_p = table_p->currentRow();
-  //    String curName = name();
   table_p->next();
   if (table_p->hasChanged()) {
     initNextRecord(table_p->description());

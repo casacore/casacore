@@ -79,8 +79,8 @@ class LogIO;
 //    worldValues(1) = 2.1e6;
 //    worldValues(2) = 2.2e6;
 //
-//    String unit("km");
-//    String axisName("length");
+//    std::string unit("km");
+//    std::string axisName("length");
 //
 //    TabularCoordinate tc(pixelValues, worldValues, unit, axisName);
 //

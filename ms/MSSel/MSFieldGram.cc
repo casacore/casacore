@@ -73,43 +73,6 @@ static const char* strpMSFieldGram = nullptr;
 static int posMSFieldGram = 0;
 // MSFieldGramwrap out of namespace
 
-// # Parse the command.
-// # Do a yyrestart(yyin) first to make the flex scanner reentrant.
-//  TableExprNode msFieldGramParseCommand (const MeasurementSet* ms, const String& command)
-//  {
-//    try
-//      {
-//  	MSFieldGramrestart (MSFieldGramin);
-//  	yy_start = 1;
-//  	strpMSFieldGram = command.chars();     // get pointer to command string
-//  	posMSFieldGram  = 0;                   // initialize string position
-//  	MSFieldParse parser(ms);               // setup measurement set
-//  	MSFieldParse::thisMSFParser = &parser; // The global pointer to the parser
-//  	MSFieldParse::thisMSFParser->reset();
-//  	//      fieldError.reset();
-//  	MSFieldGramparse();                // parse command string
-//  	return parser.node();
-//      }
-//    catch (MSSelectionFieldError &x)
-//      {
-//  	String newMesgs;
-//  	newMesgs = constructMessage(msFieldGramPosition(), command);
-//  	x.addMessage(newMesgs);
-//  	throw;
-//      }
-//  }
-
-// TableExprNode msFieldGramParseCommand (const MeasurementSet* ms, const String& command,
-// Vector<Int>& selectedIDs)
-// {
-//   //    MSFieldParse *thisParser = new MSFieldParse(ms);
-//   TableExprNode dummy,ten;
-//   MSFieldParse *thisParser = new MSFieldParse(ms->field(),dummy);
-//   ten=baseMSFieldGramParseCommand(thisParser, command, selectedIDs);
-//   delete thisParser;
-//   return ten;
-// }
-
 TableExprNode msFieldGramParseCommand(const MSField& msFieldSubTable, const TableExprNode& ten,
                                       const std::string& command, Vector<int>& selectedIDs) {
   //    MSFieldParse *thisParser = new MSFieldParse(ms);
@@ -170,39 +133,5 @@ void MSFieldGramerror(const char*) {
   throw(MSSelectionFieldParseError("Field Expression: Parse error at or near '" +
                                    std::string(MSFieldGramtext) + "'"));
 }
-
-// String msFieldGramRemoveEscapes (const String& in)
-// {
-//     String out;
-//     int leng = in.length();
-//     for (int i=0; i<leng; i++) {
-// 	if (in[i] == '\\') {
-// 	    i++;
-// 	}
-// 	out += in[i];
-//     }
-//     return out;
-// }
-
-// String msFieldGramRemoveQuotes (const String& in)
-// {
-//     //# A string is formed as "..."'...''...' etc.
-//     //# All ... parts will be extracted and concatenated into an output string.
-//     String out;
-//     String str = in;
-//     int leng = str.length();
-//     int pos = 0;
-//     while (pos < leng) {
-// 	//# Find next occurrence of leading ' or ""
-// 	int inx = str.index (str[pos], pos+1);
-// 	if (inx < 0) {
-// 	    throw (AipsError ("MSFieldParse - Ill-formed quoted string: " +
-// 			      str));
-// 	}
-// 	out += str.at (pos+1, inx-pos-1);             // add substring
-// 	pos = inx+1;
-//     }
-//     return out;
-// }
 
 }  // namespace casacore

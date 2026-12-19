@@ -246,20 +246,6 @@ Table TableRecord::asTable(const RecordFieldId& id) const {
 Table TableRecord::asTable(const RecordFieldId& id, const TableLock& lockOptions) const {
   int whichField = idToNumber(id);
   const Table& tab = ((const TableKeyword*)get_pointer(whichField, TpTable))->table(&lockOptions);
-  /*
-  String name = tab.tableName();
-  int option = tab.tableOption();
-  if (option == Table::New || option == Table::NewNoReplace) {
-    option = Table::Update;
-  }
-  // Close the table in the record, otherwise the new lock options
-  // may have no effect.
-  // Only do this for a plain table.
-  if (tab.tableType() == Table::Plain) {
-      closeTable (id);
-      return Table (name, lockOptions, Table::TableOption(option));
-  }
-  */
   return tab;
 }
 

@@ -302,37 +302,6 @@ class ImageProxy {
   static IPosition adjustInc(const IPosition& inc, const IPosition& shp);
   // </group>
 
-  /*
-
-  ImageProxy rotate(const String& outfile,
-                    const IPosition& shape,
-                    const Quantity& pa, Record& region,
-                    const String& mask,
-                    const String& method = "cubic",
-                    int decimate = 0,
-                    Bool replicate = False,
-                    Bool dropdeg = False,
-                    Bool overwrite = False);
-
-
-  Bool setbrightnessunit (const String& unit);
-
-  Bool setcoordsys (const Record& csys);
-
-  Bool sethistory (const String& origin, const Vector<std::string>& history);
-
-  Bool setmiscinfo (const Record& info);
-
-  ImageProxy subimage(const String& outfile, Record& region,
-                      const String& mask,
-                      Bool dropdeg = False,
-                      Bool overwrite = False,
-                      Bool list = True);
-
-  Vector<double> topixel(Record& value);
-
-  */
-
   LatticeBase* getLattice() const { return itsLattice.operator->(); }
 
  private:

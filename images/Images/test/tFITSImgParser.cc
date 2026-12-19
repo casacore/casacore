@@ -161,23 +161,6 @@ int main(int argc, const char* argv[]) {
                            fitsImg2.get_extlist_string(std::string("<A>"), "", "", true),
                        AipsError);
 
-      /*
-      // this is the full call including a mask image
-      // retrieve all information on an extension expression
-      int data_HDU, error_HDU, mask_HDU, mask_value;
-      String error_type, mask_type;
-      fitsImg2.get_quality_data("[IFU3.SCI, IFU3.DQ]", data_HDU, error_HDU, error_type, mask_HDU,
-      mask_type, mask_value);
-
-      // check all return values
-      AlwaysAssert(data_HDU==7, AipsError);
-      AlwaysAssert(error_HDU==-1, AipsError);
-      AlwaysAssert(error_type=="", AipsError);
-      AlwaysAssert(mask_HDU==8, AipsError);
-      AlwaysAssert(mask_type=="MASKONE", AipsError);
-      AlwaysAssert(mask_value==0, AipsError);
-           */
-
       // retrieve all information on an extension expression
       int data_HDU, error_HDU, mask_HDU, mask_value;
       std::string error_type, mask_type;
