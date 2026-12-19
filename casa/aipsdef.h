@@ -30,7 +30,7 @@
 
 // # Defined the "aips_name2" macro which is used to join two tokens.
 
-#if defined(__STDC__) || defined(__ANSI_CPP__) || defined(__hpux)
+#if defined(__STDC__) || defined(__ANSI_CPP__)
 #define aips_name2(a, b) a##b
 #else
 #define aips_name2(a, b) a /**/ b
@@ -58,11 +58,6 @@ extern bool aips_debug_on;
 #define aips_debug aips_debug_on
 #endif
 
-// HP/UX
-#if defined(__hpux__)
-#define AIPS_HPUX
-#endif
-
 // The restrict keyword is supported by some compilers only.
 #if !defined(AIPS_INTELCC)
 #if !defined(restrict)
@@ -74,16 +69,6 @@ extern bool aips_debug_on;
 #define CASACORE_STRINGIFY(x) CASACORE_STRINGIFY_HELPER(x)
 #define CASACORE_STRINGIFY_HELPER(x) #x
 
-// A fallthrough attribute to avoid compiler warnings,
-// available only from C++17 onwards
-#if __cplusplus >= 201703L
 #define CASACORE_FALLTHROUGH [[fallthrough]]
-#elif defined(__GNUC__) && __GNUC__ >= 7
-#define CASACORE_FALLTHROUGH [[gnu::fallthrough]]
-#elif defined(__clang__)
-#define CASACORE_FALLTHROUGH [[clang::fallthrough]]
-#else
-#define CASACORE_FALLTHROUGH
-#endif
 
 #endif
