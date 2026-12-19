@@ -31,7 +31,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/Copy.h>
-#include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Containers/Allocator.h>
 #include <cstddef>    // for ptrdiff_t
 #include <algorithm>  // for std:min/max
