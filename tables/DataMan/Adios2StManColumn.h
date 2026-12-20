@@ -36,6 +36,35 @@
 
 namespace casacore {
 
+struct CacheValue {
+  std::vector<char> data;
+  std::uint64_t used;
+};
+
+struct BlockRange { 
+  rownr_t start; 
+  rownr_t rows; 
+};
+
+class Adios2StManCache {
+  public:
+    Adios2StManCache(std::vector<BlockRange> blocks, std::size_t budgetBytes);
+
+    bool readFromCache(rownr_t rownr, ArrayBase &data);
+    void writeToCache(rownr_t rownr, std::vector<char> &&chunk);
+    BlockRange getBlock(rownr_t rownr) const;
+
+  private:
+    std::vector<BlockRange> itsBlocks;                   
+    std::unordered_map<rownr_t, CacheValue> itsCache;
+    std::uint64_t itsTick = 0;     
+    std::size_t itsBudgetBytes;
+    std::size_t currentCacheSize = 0;
+    BlockRange itsLastBlock = {0, 0}; // Cache the last block start for faster lookups
+    bool itsWarnedOversize = false;
+    void evictLRU();
+};
+
 class Adios2StManColumn : public StManColumnBase {
  public:
   Adios2StManColumn(Adios2StMan::impl *aParent, int aDataType, std::string aColName,
@@ -106,6 +135,8 @@ class Adios2StManColumn : public StManColumnBase {
   virtual void fromAdios(ArrayBase *arrayPtr) = 0;
   virtual void toAdios(const void *dataPtr, std::size_t offset = 0) = 0;
   virtual void fromAdios(void *dataPtr, std::size_t offset = 0) = 0;
+  virtual std::vector<BlockRange> getBlocks() const = 0;
+  virtual std::size_t elemSize() const = 0;
 
  protected:
   /// Iterates over a RefRows object, adjusting an Adios2StManColumn's
@@ -134,6 +165,7 @@ class Adios2StManColumn : public StManColumnBase {
   void scalarColumnVToSelection();
   void scalarColumnCellsVToSelection(const RefRows &rownrs);
   void arrayVToSelection(rownr_t rownr);
+  void chunkToSelection(rownr_t rownr, rownr_t nRows);
   void arrayColumnVToSelection();
   void sliceVToSelection(rownr_t rownr, const Slicer &ns);
   void columnSliceVToSelection(const Slicer &ns);
@@ -153,6 +185,7 @@ class Adios2StManColumn : public StManColumnBase {
   adios2::Dims itsAdiosShape = {std::numeric_limits<rownr_t>::max()};
   adios2::Dims itsAdiosStart = {0};
   adios2::Dims itsAdiosCount = {1};
+  std::unique_ptr<Adios2StManCache> itsCache = nullptr;
 };  // class Adios2StManColumn
 
 template <class T>
@@ -198,6 +231,17 @@ class Adios2StManColumnT : public Adios2StManColumn {
     fromAdios(data, 0);
     arrayPtr->putVStorage(data, deleteIt);
   }
+
+  std::vector<BlockRange> getBlocks() const {
+    const auto blockInfo = itsAdiosEngine->BlocksInfo(itsAdiosVariable, 0);
+    std::vector<BlockRange> blocks;
+    for (const auto &block : blockInfo) {
+      blocks.push_back({block.Start[0], block.Count[0]});
+    }
+    return blocks;
+  }
+
+  std::size_t elemSize() const { return sizeof(T); }
 
 };  // class Adios2StManColumnT
 

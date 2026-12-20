@@ -87,6 +87,10 @@ class Adios2StMan : public DataManager {
   static DataManager *makeObject(const std::string &aDataManType, const Record &spec);
   Record dataManagerSpec() const;
   rownr_t getNrRows();
+  // Set the maximum cache size (in MiB) of the decoded-block cache. 0 means no explicit
+  // limit: up to a quarter of the machine's memory. Call it before the first read of a
+  // column: a cache that already exists keeps its size.
+  virtual void setMaximumCacheSize(unsigned int nMiB);
 
  private:
   class impl;

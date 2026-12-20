@@ -27,7 +27,8 @@
 #include "Adios2StManColumn.h"
 #include <casacore/casa/Containers/Record.h>
 #include <casacore/tables/DataMan/DataManError.h>
-
+#include <casacore/casa/System/AipsrcValue.h>
+#include <casacore/casa/OS/HostInfo.h>
 #include <string>
 
 namespace casacore {
@@ -123,11 +124,26 @@ void Adios2StMan::deleteManager() { pimpl->deleteManager(); }
 
 void Adios2StMan::addRow64(rownr_t aNrRows) { return pimpl->addRow64(aNrRows); }
 
+
+std::size_t Adios2StMan::impl::cacheBudgetBytes() const {
+  if (itsMaxCacheMiB > 0) {
+    return static_cast<std::size_t>(itsMaxCacheMiB) * 1024 * 1024;
+  }
+  // No explicit limit: use at most a quarter of the machine's memory (in KiB here).
+  const ptrdiff_t totalKiB = HostInfo::memoryTotal(true);
+  if (totalKiB <= 0) {
+    return 0;  // unknown: the cache then holds just the block being read
+  }
+  return static_cast<std::size_t>(totalKiB) * 1024 / 4;
+}
+
 DataManager *Adios2StMan::makeObject(const std::string &aDataManType, const Record &spec) {
   return impl::makeObject(aDataManType, spec);
 }
 
 Record Adios2StMan::dataManagerSpec() const { return pimpl->dataManagerSpec(); }
+
+void Adios2StMan::setMaximumCacheSize(unsigned int nMiB) { pimpl->setMaximumCacheSize(nMiB); }
 
 rownr_t Adios2StMan::getNrRows() { return pimpl->getNrRows(); }
 
@@ -172,6 +188,14 @@ Adios2StMan::impl::impl(Adios2StMan &parent, void *mpiComm, std::string engineTy
       itsAdiosTransportParamsVec(std::move(transportParams)),
       itsAdiosOperatorParamsVec(std::move(operatorParams)),
       itsAdiosConfigFile(std::move(configFile)) {
+  // Cache budget in MiB, from the aipsrc key table.adios2.maxcachesizemb.
+  // A negative value is ignored and the default is kept.
+  int cacheMiB = static_cast<int>(DEFAULT_CACHE_MIB);
+  AipsrcValue<int>::find(cacheMiB, "table.adios2.maxcachesizemb",
+                         static_cast<int>(DEFAULT_CACHE_MIB));
+  if (cacheMiB >= 0) {
+    itsMaxCacheMiB = static_cast<unsigned int>(cacheMiB);
+  }
   auto configureWithFile = !itsAdiosConfigFile.empty();
 #ifdef HAVE_MPI
   if (mpiComm) {
