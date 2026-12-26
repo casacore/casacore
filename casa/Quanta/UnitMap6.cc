@@ -51,15 +51,15 @@ void UnitMap::initUMCust2(UMaps& maps) {
   mapCust.insert(map<std::string, UnitName>::value_type(
       "statC", UnitName("statC", UnitVal((0.1 / C::c), "C", &maps), "statcoulomb")));
   mapCust.insert(map<std::string, UnitName>::value_type(
-      "statF", UnitName("statF", UnitVal(1.0 / (3.0e+3 * C::c), "F", &maps), "statfarad")));
+      "statF", UnitName("statF", UnitVal(1.0 / (C::c * C::c * 1.0e-5), "F", &maps), "statfarad")));
   mapCust.insert(map<std::string, UnitName>::value_type(
-      "statH", UnitName("statH", UnitVal((3.0e+3 * C::c), "H", &maps), "stathenry")));
+      "statH", UnitName("statH", UnitVal((C::c * C::c * 1.0e-5), "H", &maps), "stathenry")));
   mapCust.insert(map<std::string, UnitName>::value_type(
-      "statOhm", UnitName("statOhm", UnitVal((3.0e+3 * C::c), "Ohm", &maps), "statohm")));
+      "statOhm", UnitName("statOhm", UnitVal((C::c * C::c * 1.0e-5), "Ohm", &maps), "statohm")));
   mapCust.insert(map<std::string, UnitName>::value_type(
       "statV", UnitName("statV", UnitVal((C::c * 1.0e-6), "V", &maps), "statvolt")));
   mapCust.insert(map<std::string, UnitName>::value_type(
-      "debye", UnitName("debye", UnitVal(10e-18, "statC.cm", &maps), "statvolt")));
+      "debye", UnitName("debye", UnitVal(1.0e-18, "statC.cm", &maps), "debye")));
   mapCust.insert(map<std::string, UnitName>::value_type(
       "ac",
       UnitName("ac", UnitVal(4.0 * 40 * 16.5 * 12 * 2.54e-2 * 16.5 * 12 * 2.54e-2, "m2", &maps),

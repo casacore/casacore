@@ -2,6 +2,7 @@
 
 - The casacore::String class has been removed.
 - The macros AIPS_GCC, AIPS_CXX11, AIPS_CXX14, AIPS_SOLARIS and a few older ones were removed.
+- Fix the unit debye, which was a factor 10 too large, and make statF, statH and statOhm exact
 
 # 3.9.0 (14 December 2026)
 

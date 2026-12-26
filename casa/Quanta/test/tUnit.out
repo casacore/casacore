@@ -137,7 +137,7 @@ Customary unit table (78):
     cal       (calorie (Int))              4.1868 m2.kg.s-2
     count     (count)                      1 _
     cwt       (hundredweight)              50.80234544 kg
-    debye     (statvolt)                   3.33564095198e-29 m.s.A
+    debye     (debye)                      3.33564095198e-30 m.s.A
     deg_2     (square degree)              0.000304617419787 sr
     dyn       (dyne)                       1e-05 m.kg.s-2
     eV        (electron volt)              1.60217733e-19 m2.kg.s-2
@@ -165,9 +165,9 @@ Customary unit table (78):
     sq_deg    (square degree)              0.000304617419787 sr
     statA     (statampere)                 3.33564095198e-10 A
     statC     (statcoulomb)                3.33564095198e-10 s.A
-    statF     (statfarad)                  1.11188031733e-12 m-2.kg-1.s4.A2
-    statH     (stathenry)                  899377374000 m2.kg.s-2.A-2
-    statOhm   (statohm)                    899377374000 m2.kg.s-3.A-2
+    statF     (statfarad)                  1.11265005605e-12 m-2.kg-1.s4.A2
+    statH     (stathenry)                  898755178737 m2.kg.s-2.A-2
+    statOhm   (statohm)                    898755178737 m2.kg.s-3.A-2
     statV     (statvolt)                   299.792458 m2.kg.s-3.A-1
     u         (atomic mass unit)           1.661e-27 kg
     yd        (yard)                       0.9144 m
