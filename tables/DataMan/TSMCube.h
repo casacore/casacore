@@ -284,6 +284,12 @@ class TSMCube {
   void resizeTileSections();
 
  private:
+  // Use the exact byte limit for file and column access, even below 1 MiB.
+  static unsigned int calcCacheSizeWithByteLimit(
+      const IPosition& cubeShape, const IPosition& tileShape, bool extensible,
+      const IPosition& sliceShape, const IPosition& windowStart, const IPosition& windowLength,
+      const IPosition& axisPath, uint64_t maxBytes, unsigned int bucketSize);
+
   // Get the cache object.
   // This will construct the cache object if not present yet.
   BucketCache* getCache();

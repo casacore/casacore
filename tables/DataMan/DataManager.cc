@@ -52,6 +52,8 @@
 #include <casacore/tables/DataMan/DataManError.h>
 #include <casacore/casa/stdio.h>  // for snprintf
 
+#include <algorithm>
+#include <limits>
 #include <string>
 
 #ifdef HAVE_ADIOS2
@@ -148,6 +150,15 @@ void DataManager::resync(unsigned int) {
 void DataManager::reopenRW() {}
 
 void DataManager::setMaximumCacheSize(unsigned int) {}
+
+unsigned int DataManager::cacheSizeInMiB(uint64_t nbytes) {
+  const uint64_t mib = nbytes == 0 ? 0 : 1 + (nbytes - 1) / (1024 * 1024);
+  return std::min<uint64_t>(mib, std::numeric_limits<unsigned int>::max());
+}
+
+void DataManager::setMaximumCacheSizeBytes(uint64_t nbytes) {
+  setMaximumCacheSize(cacheSizeInMiB(nbytes));
+}
 
 void DataManager::showCacheStatistics(ostream&) const {}
 

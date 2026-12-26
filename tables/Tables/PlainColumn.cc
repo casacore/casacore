@@ -84,7 +84,7 @@ bool PlainColumn::isStored() const { return dataManPtr_p->isStorageManager(); }
 ColumnCache& PlainColumn::columnCache() { return dataColPtr_p->columnCache(); }
 
 void PlainColumn::setMaximumCacheSize(unsigned int nbytes) {
-  dataManPtr_p->setMaximumCacheSize(nbytes);
+  dataManPtr_p->setMaximumCacheSizeBytes(nbytes);
 }
 
 // # Read/write the column.

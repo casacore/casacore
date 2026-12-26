@@ -441,4 +441,19 @@ void extendOnly(const TSMOption& tsmOpt) {
   AlwaysAssertExit(accessor.getTileShape(0) == IPosition(3, 5, 6, 1));
   AlwaysAssertExit(accessor.getBucketSize(0) == accessor.bucketSize(2));
   AlwaysAssertExit(accessor.getCacheSize(0) == accessor.cacheSize(2));
+
+  // TableColumn takes bytes while the accessor takes MiB.
+  weight.setMaximumCacheSize(2 * accessor.bucketSize(0));
+  accessor.setCacheSize(0, 12);
+  AlwaysAssertExit(accessor.cacheSize(0) == 2);
+  const IPosition slice(3, 1);
+  const IPosition path(3, 0, 1, 2);
+  AlwaysAssertExit(accessor.calcCacheSize(0, slice, path) == 1);
+  accessor.setMaximumCacheSize(1);
+  AlwaysAssertExit(accessor.maximumCacheSizeBytes() == 1024 * 1024);
+  AlwaysAssertExit(accessor.calcCacheSize(0, slice, path) == 4);
+  accessor.setCacheSize(0, 12);
+  AlwaysAssertExit(accessor.cacheSize(0) == 12);
+  weight.setMaximumCacheSize(2 * 1024 * 1024);
+  AlwaysAssertExit(accessor.maximumCacheSize() == 2);
 }

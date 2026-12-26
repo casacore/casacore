@@ -421,7 +421,7 @@ unsigned int FITSImage::maximumCacheSize() const {
 
 void FITSImage::setMaximumCacheSize(unsigned int howManyPixels) {
   reopenIfNeeded();
-  const unsigned int sizeInBytes = howManyPixels * ValType::getTypeSize(dataType_p);
+  const uint64_t sizeInBytes = uint64_t{howManyPixels} * ValType::getTypeSize(dataType_p);
   pTiledFile_p->setMaximumCacheSize(sizeInBytes);
 }
 

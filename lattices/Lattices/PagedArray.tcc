@@ -286,14 +286,13 @@ IPosition PagedArray<T>::doNiceCursorShape(unsigned int maxPixels) const {
 template <class T>
 void PagedArray<T>::setMaximumCacheSize(unsigned int howManyPixels) {
   doReopen();
-  const unsigned int sizeInBytes = howManyPixels * sizeof(T);
-  itsAccessor.setMaximumCacheSize(sizeInBytes);
+  itsAccessor.setMaximumCacheSizeBytes(uint64_t{howManyPixels} * sizeof(T));
 }
 
 template <class T>
 unsigned int PagedArray<T>::maximumCacheSize() const {
   doReopen();
-  return itsAccessor.maximumCacheSize() / sizeof(T);
+  return itsAccessor.maximumCacheSizeBytes() / sizeof(T);
 }
 
 template <class T>

@@ -69,6 +69,22 @@ int main() {
       AlwaysAssertExit(allEQ(arr, tfa.getFloat(Slicer(IPosition(2, 0, 0), shape))));
       tfa.showCacheStatistics(cout);
       cout << tfa.cacheSize() << endl;
+
+      // Each tile holds 16 floats. Check how many tiles fit.
+      tfa.setMaximumCacheSize(2 * 16 * sizeof(float));
+      tfa.setCacheSize(12);
+      AlwaysAssertExit(tfa.cacheSize() == 2);
+      // Keep the existing 10% allowance at the boundary.
+      tfa.setMaximumCacheSize(10 * 16 * sizeof(float));
+      tfa.setCacheSize(11);
+      AlwaysAssertExit(tfa.cacheSize() == 11);
+      tfa.setCacheSize(12);
+      AlwaysAssertExit(tfa.cacheSize() == 10);
+      tfa.setMaximumCacheSize(0);
+      tfa.setCacheSize(12);
+      AlwaysAssertExit(tfa.cacheSize() == 12);
+      tfa.setMaximumCacheSize(uint64_t{1} << 32);
+      AlwaysAssertExit(tfa.maximumCacheSize() == (uint64_t{1} << 32));
     } catch (std::exception& x) {
       cout << "Exception: " << x.what() << endl;
       return 1;

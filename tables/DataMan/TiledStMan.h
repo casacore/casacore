@@ -169,8 +169,14 @@ class TiledStMan : public DataManager {
   // Set the maximum cache size (in MiB) in a non-persistent way.
   virtual void setMaximumCacheSize(unsigned int nMiB);
 
-  // Get the current maximum cache size (in MiB (MibiByte)).
+  // Get the current maximum cache size, rounded up to whole MiB.
   unsigned int maximumCacheSize() const;
+
+  // Set or get the exact non-persistent limit in bytes. Zero means unlimited.
+  // <group>
+  virtual void setMaximumCacheSizeBytes(uint64_t nbytes) { maxCacheSizeBytes_p = nbytes; }
+  uint64_t maximumCacheSizeBytes() const { return maxCacheSizeBytes_p; }
+  // </group>
 
   // Get the current cache size (in buckets) for the hypercube in
   // the given row.
@@ -495,8 +501,8 @@ class TiledStMan : public DataManager {
   Block<TSMCube*> cubeSet_p;
   // The persistent maximum cache size (in MiB) for a hypercube.
   unsigned int persMaxCacheSize_p;
-  // The actual maximum cache size for a hypercube (in MiB).
-  unsigned int maxCacheSize_p;
+  // Runtime limits can be smaller than the units used in table headers.
+  uint64_t maxCacheSizeBytes_p;
   // The dimensionality of the hypercolumn.
   unsigned int nrdim_p;
   // The number of vector coordinates.
@@ -507,7 +513,9 @@ class TiledStMan : public DataManager {
   bool dataChanged_p;
 };
 
-inline unsigned int TiledStMan::maximumCacheSize() const { return maxCacheSize_p; }
+inline unsigned int TiledStMan::maximumCacheSize() const {
+  return cacheSizeInMiB(maxCacheSizeBytes_p);
+}
 
 inline unsigned int TiledStMan::nrCoordVector() const { return nrCoordVector_p; }
 
@@ -529,7 +537,7 @@ inline const TSMCube* TiledStMan::getHypercube(rownr_t rownr) const {
 
 inline void TiledStMan::setPersMaxCacheSize(unsigned int nMiB) {
   persMaxCacheSize_p = nMiB;
-  maxCacheSize_p = nMiB;
+  TiledStMan::setMaximumCacheSize(nMiB);
 }
 
 }  // namespace casacore

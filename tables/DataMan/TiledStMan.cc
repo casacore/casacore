@@ -55,7 +55,7 @@ TiledStMan::TiledStMan()
       nrrow_p(0),
       fileSet_p(1, static_cast<TSMFile*>(nullptr)),
       persMaxCacheSize_p(0),
-      maxCacheSize_p(0),
+      maxCacheSizeBytes_p(0),
       nrdim_p(0),
       nrCoordVector_p(0),
       dataChanged_p(false) {}
@@ -66,7 +66,7 @@ TiledStMan::TiledStMan(const std::string& hypercolumnName, unsigned int maximumC
       nrrow_p(0),
       fileSet_p(1, static_cast<TSMFile*>(nullptr)),
       persMaxCacheSize_p(maximumCacheSize),
-      maxCacheSize_p(maximumCacheSize),
+      maxCacheSizeBytes_p(uint64_t{maximumCacheSize} * 1024 * 1024),
       nrdim_p(0),
       nrCoordVector_p(0),
       dataChanged_p(false) {}
@@ -296,7 +296,7 @@ Record TiledStMan::dataManagerSpec() const {
 
 Record TiledStMan::getProperties() const {
   Record rec;
-  rec.define("MaxCacheSize", int(maxCacheSize_p));
+  rec.define("MaxCacheSize", int(maximumCacheSize()));
   return rec;
 }
 
@@ -334,7 +334,9 @@ void TiledStMan::deleteManager() {
   DOos::remove(fileName(), false, false);
 }
 
-void TiledStMan::setMaximumCacheSize(unsigned int nMiB) { maxCacheSize_p = nMiB; }
+void TiledStMan::setMaximumCacheSize(unsigned int nMiB) {
+  maxCacheSizeBytes_p = uint64_t{nMiB} * 1024 * 1024;
+}
 
 bool TiledStMan::canChangeShape() const { return false; }
 
@@ -1002,7 +1004,7 @@ unsigned int TiledStMan::headerFileGet(AipsIO& headerFile, rownr_t tabNrrow, boo
     headerFile >> tmp;
     persMaxCacheSize_p = tmp;
   }
-  maxCacheSize_p = persMaxCacheSize_p;
+  TiledStMan::setMaximumCacheSize(persMaxCacheSize_p);
   if (firstTime) {
     // Setup the various things (i.e. initialize other variables).
     setup(extraNdim);

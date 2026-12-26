@@ -330,9 +330,13 @@ class DataManager {
   // Does the data manager allow to rename columns? (default yes)
   virtual bool canRenameColumn() const;
 
-  // Set the maximum cache size (in bytes) to be used by a storage manager.
+  // Set the maximum cache size (in MiB) to be used by a storage manager.
   // The default implementation does nothing.
   virtual void setMaximumCacheSize(unsigned int nMiB);
+
+  // Set a non-persistent limit in bytes. Managers supporting only whole
+  // MiB round up, so a small nonzero limit never means unlimited.
+  virtual void setMaximumCacheSizeBytes(uint64_t nbytes);
 
   // Show the data manager's IO statistics. By default it does nothing.
   virtual void showCacheStatistics(std::ostream&) const;
@@ -363,6 +367,9 @@ class DataManager {
   virtual void deleteManager() = 0;
 
  protected:
+  // Convert a byte limit to whole MiB for the legacy cache interface.
+  static unsigned int cacheSizeInMiB(uint64_t nbytes);
+
   // Decrement number of columns (in case a column is deleted).
   void decrementNcolumn() { nrcol_p--; }
 
