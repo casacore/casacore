@@ -6,7 +6,11 @@
 # MSTimeGram module.
 #-----------------------------------------------------------------------------
 
-  MS=$CASADEMO"mssel_test_small.ms"
+  MSNAME="mssel_test_small.ms"
+  # tMSSelection unpacks the same MS, so use a private directory in order
+  # to be able to run both tests at the same time.
+  WORKDIR="tMSTimeGram_tmp"
+  MS=$WORKDIR/$MSNAME
 
   runCmd(){
       # Uncomment following line to generate an output close to a
@@ -17,11 +21,12 @@
   }
 
   getTestMS() {
-      tar zxf $testsrcdir/$MS.tgz
+      mkdir -p $WORKDIR
+      tar zxf $testsrcdir/$MSNAME.tgz -C $WORKDIR
   }
 
   cleanup() {
-      \rm -rf $MS
+      \rm -rf $WORKDIR
   }
 
   # Get the test MS (un-tar it from $testsrcdir).

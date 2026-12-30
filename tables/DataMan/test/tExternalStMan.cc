@@ -587,7 +587,7 @@ void createTable() {
   td.addColumn(ArrayColumnDesc<bool>("FLAG"));
   td.addColumn(ArrayColumnDesc<bool>("FLAG_CATEGORY"));
   // Now create a new table from the description.
-  SetupNewTable newtab("tLofarStMan_tmp.data", td, Table::New);
+  SetupNewTable newtab("tExternalStMan_tmp.data", td, Table::New);
   // Create the storage manager and bind all columns to it.
   LofarStMan sm1;
   newtab.bindAll(sm1);
@@ -599,7 +599,7 @@ void createTable() {
 // (when nbytesPerSample is small).
 void readTable() {
   // Open the table and check if #rows is as expected.
-  Table tab("tLofarStMan_tmp.data");
+  Table tab("tExternalStMan_tmp.data");
   unsigned int nrow = tab.nrow();
   unsigned int nbasel = nant * nant;
   AlwaysAssertExit(ntime * nbasel == nrow);
@@ -710,7 +710,7 @@ void readTable() {
 
 void updateTable() {
   // Open the table for write.
-  Table tab("tLofarStMan_tmp.data", Table::Update);
+  Table tab("tExternalStMan_tmp.data", Table::Update);
   // Create object for DATA column.
   ArrayColumn<Complex> dataCol(tab, "DATA");
   // Check we can write the column, but not change the shape.
@@ -723,9 +723,9 @@ void updateTable() {
 }
 
 void copyTable() {
-  Table tab("tLofarStMan_tmp.data");
+  Table tab("tExternalStMan_tmp.data");
   // Deep copy the table.
-  tab.deepCopy("tLofarStMan_tmp.datcp", Table::New, true);
+  tab.deepCopy("tExternalStMan_tmp.datcp", Table::New, true);
 }
 
 int main() {
