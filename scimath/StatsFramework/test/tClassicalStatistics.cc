@@ -1904,6 +1904,26 @@ int main() {
       cout << "nvariance " << stats.nvariance << endl;
       cout << "nvar/n " << stats.nvariance / stats.npts << endl;
     }
+    {
+      // Weighted data larger than one block so multiple OpenMP threads advance their weights
+      // iterators to their respective starting blocks.
+      const size_t n = 12000;
+      vector<double> v(n), w(n);
+      double sumWeights = 0;
+      double weightedSum = 0;
+      for (size_t i = 0; i < n; ++i) {
+        v[i] = i;
+        w[i] = i < 4000 ? 1 : 3;
+        sumWeights += w[i];
+        weightedSum += w[i] * v[i];
+      }
+      ClassicalStatistics<double, vector<double>::const_iterator, vector<bool>::const_iterator,
+                          vector<double>::const_iterator>
+          wcs;
+      wcs.setData(v.cbegin(), w.cbegin(), n);
+      AlwaysAssert(near(wcs.getStatistics().sumweights, sumWeights), AipsError);
+      AlwaysAssert(near(wcs.getStatistics().mean, weightedSum / sumWeights), AipsError);
+    }
   } catch (const std::exception& x) {
     cout << x.what() << endl;
     return 1;
