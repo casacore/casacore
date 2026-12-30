@@ -346,7 +346,7 @@ void Nutation::calcNut(double time, bool calcDer) {
     deval_p = 0;
     switch (method_p) {
       case B1950: {
-        dval_p[0] = (MeasTable::fundArg1950(0).derivative())(t);
+        dval_p[0] = (MeasTable::fundArg1950(0).derivative())(t) / MeasData::JDCEN;
         for (unsigned int i = 0; i < 5; i++) {
           fa(i) = MeasTable::fundArg1950(i + 1)(t);
           dfa(i) = (MeasTable::fundArg1950(i + 1).derivative())(t);
@@ -442,7 +442,7 @@ void Nutation::calcNut(double time, bool calcDer) {
         break;
     }
     dval_p[1] = -dval_p[1] / MeasData::JDCEN;
-    dval_p[2] = (-dval_p[0] - dval_p[2]) / MeasData::JDCEN;
+    dval_p[2] = -dval_p[0] - dval_p[2] / MeasData::JDCEN;
     deqeq_p = -dval_p[1] * cos(nval_p[2]) + nval_p[1] * sin(nval_p[2]) * dval_p[2];
     // Complimentary terms equation of equinoxes
     switch (method_p) {

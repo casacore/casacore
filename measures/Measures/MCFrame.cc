@@ -111,9 +111,8 @@ void MCFrame::resetEpoch() {
   impl_->epUT1p.reset();
   impl_->epTTp.reset();
   impl_->epLASTp.reset();
-  impl_->appLongp.reset();
-  impl_->dirAppp.reset();
-  impl_->radLSRp.reset();
+  // The direction can depend on the epoch (e.g., AZEL or a planet).
+  resetDirection();
 }
 
 void MCFrame::resetPosition() {
@@ -122,6 +121,8 @@ void MCFrame::resetPosition() {
   impl_->posLongGeop.reset();
   impl_->posGeop.reset();
   impl_->epLASTp.reset();
+  // The direction can depend on the position (e.g., AZEL).
+  resetDirection();
 }
 
 void MCFrame::resetDirection() {
@@ -473,9 +474,7 @@ void MCFrame::makeEpoch(MeasFrame &frame) {
   impl_->epConvLAST = MEpoch::Convert(*(frame.epoch()), MEpoch::Ref(MEpoch::LAST, frame));
   frame.rep.Unfreeze(state);
   impl_->epLASTp.reset();
-  impl_->appLongp.reset();
-  impl_->dirAppp.reset();
-  impl_->radLSRp.reset();
+  resetDirection();
 }
 
 void MCFrame::makePosition(const MeasFrame &frame) {
@@ -484,7 +483,7 @@ void MCFrame::makePosition(const MeasFrame &frame) {
   impl_->posLongp.reset();
   impl_->posITRFp.reset();
   impl_->epLASTp.reset();
-  impl_->radLSRp.reset();
+  resetDirection();
   static const MPosition::Ref REFGEO = MPosition::Ref(MPosition::WGS84);
   impl_->posConvLongGeo = MPosition::Convert(*frame.position(), REFGEO);
   impl_->posLongGeop.reset();
