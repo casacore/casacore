@@ -4,4 +4,5 @@
 #  1. tConvert.py is not executable
 #  2. Do not use valgrind on it
 
-${PYTHON3_EXECUTABLE:-python3} tConvert.py
+# Do not buffer the output of Python, to keep it in order with that of C++.
+${PYTHON3_EXECUTABLE:-python3} -u tConvert.py
