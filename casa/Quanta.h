@@ -583,9 +583,9 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 //    sq_deg    (square degree)              0.000304617419787 sr
 //    statA     (statampere)                 3.33564095198e-10 A
 //    statC     (statcoulomb)                3.33564095198e-10 s.A
-//    statF     (statfarad)                  1.11188031733e-12 m-2.kg-1.s4.A2
-//    statH     (stathenry)                  899377374000 m2.kg.s-2.A-2
-//    statOhm   (statohm)                    899377374000 m2.kg.s-3.A-2
+//    statF     (statfarad)                  1.11265005605e-12 m-2.kg-1.s4.A2
+//    statH     (stathenry)                  898755178737 m2.kg.s-2.A-2
+//    statOhm   (statohm)                    898755178737 m2.kg.s-3.A-2
 //    statV     (statvolt)                   299.792458 m2.kg.s-3.A-1
 //    debye     (electric dipole moment)     10-18 statC.cm
 //    u         (atomic mass unit)           1.661e-27 kg
