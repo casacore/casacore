@@ -13,34 +13,36 @@
 
 #include <boost/test/unit_test.hpp>
 
+#include "MeasuresTestHelpers.h"
+
 #include <cmath>
 
-using namespace casacore;
-
-namespace {
-const double kArcsec = M_PI / 180.0 / 3600.0;
-
-MPosition vla() {
-  return MPosition(MVPosition(-1601185.4, -5041977.5, 3554875.9), MPosition::ITRF);
-}
-
-MEpoch utc(double mjd) { return MEpoch(MVEpoch(mjd), MEpoch::UTC); }
-
-MVDirection convert(const MDirection& in, MDirection::Types type, const MeasFrame& frame) {
-  return MDirection::Convert(in, MDirection::Ref(type, frame))().getValue();
-}
-}  // namespace
+using casacore::Euler;
+using casacore::MDirection;
+using casacore::MeasFrame;
+using casacore::MEpoch;
+using casacore::MFrequency;
+using casacore::MPosition;
+using casacore::MVDirection;
+using casacore::MVEpoch;
+using casacore::MVFrequency;
+using casacore::MVPosition;
+using casacore::Nutation;
+using casacore::measures_test::Convert;
+using casacore::measures_test::kArcsecToRadians;
+using casacore::measures_test::Utc;
+using casacore::measures_test::Vla;
 
 BOOST_AUTO_TEST_SUITE(measframe_nutation)
 
 BOOST_AUTO_TEST_CASE(frame_direction_after_reset) {
   const MDirection azel(MVDirection(1.7, 0.9), MDirection::Ref(MDirection::AZEL));
   for (const MDirection& direction : {azel, MDirection(MDirection::Ref(MDirection::SUN))}) {
-    MeasFrame frame(utc(59000.0), vla());
+    MeasFrame frame(Utc(59000.0), Vla());
     frame.set(direction);
     MVDirection j2000;
     frame.getJ2000(j2000);
-    MeasFrame expected_frame(utc(59000.3), vla());
+    MeasFrame expected_frame(Utc(59000.3), Vla());
     expected_frame.set(direction);
     MVDirection expected;
     expected_frame.getJ2000(expected);
@@ -50,14 +52,14 @@ BOOST_AUTO_TEST_CASE(frame_direction_after_reset) {
   }
   // Also verify TOPO->BARY frequency conversion after resetEpoch.
   {
-    const MDirection sun(MDirection::Ref(MDirection::SUN));
-    MeasFrame frame(utc(59000.0), vla());
+    const MDirection sun{MDirection::Ref(MDirection::SUN)};
+    MeasFrame frame(Utc(59000.0), Vla());
     frame.set(sun);
     MFrequency::Convert conv(MFrequency::TOPO, MFrequency::Ref(MFrequency::BARY, frame));
     conv(MVFrequency(1e9));
     frame.resetEpoch(MVEpoch(59030.2));
     const double reused = conv(MVFrequency(1e9)).getValue().getValue();
-    MeasFrame fresh_frame(utc(59030.2), vla());
+    MeasFrame fresh_frame(Utc(59030.2), Vla());
     fresh_frame.set(sun);
     const double fresh =
         MFrequency::Convert(MFrequency::TOPO,
@@ -68,13 +70,13 @@ BOOST_AUTO_TEST_CASE(frame_direction_after_reset) {
   }
   // The position matters as well for AZEL.
   const MPosition wsrt(MVPosition(3828763.1, 442449.1, 5064923.0), MPosition::ITRF);
-  MeasFrame frame(utc(59000.0), vla());
+  MeasFrame frame(Utc(59000.0), Vla());
   frame.set(azel);
   MVDirection j2000;
   frame.getJ2000(j2000);
   frame.resetPosition(wsrt.getValue());
   frame.getJ2000(j2000);
-  MeasFrame expected_frame(utc(59000.0), wsrt);
+  MeasFrame expected_frame(Utc(59000.0), wsrt);
   expected_frame.set(azel);
   MVDirection expected;
   expected_frame.getJ2000(expected);
@@ -83,13 +85,13 @@ BOOST_AUTO_TEST_CASE(frame_direction_after_reset) {
 
 BOOST_AUTO_TEST_CASE(b1950_nutation_interpolation) {
   const MDirection direction(MVDirection(0.7, 1.0), MDirection::B1950);
-  MeasFrame frame(utc(59000.0));
+  MeasFrame frame(Utc(59000.0));
   MDirection::Convert converter(direction, MDirection::Ref(MDirection::APP, frame));
   converter();
   // This is within the interval in which derivatives are used.
   frame.resetEpoch(MVEpoch(59000.039));
-  const MVDirection expected = convert(direction, MDirection::APP, MeasFrame(utc(59000.039)));
-  BOOST_CHECK_SMALL(converter().getValue().separation(expected), 1e-3 * kArcsec);
+  const MVDirection expected = Convert(direction, MDirection::APP, MeasFrame(Utc(59000.039)));
+  BOOST_CHECK_SMALL(converter().getValue().separation(expected), 1e-3 * kArcsecToRadians);
 
   // Check analytic derivatives against central finite differences for B1950 and STANDARD.
   const double epoch = 59000.0;
