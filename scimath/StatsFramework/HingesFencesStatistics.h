@@ -79,6 +79,12 @@ class HingesFencesStatistics : public ConstrainedRangeStatistics<CASA_STATP> {
   void setCalculateAsAdded(bool c);
 
  protected:
+  // The range depends on the data, so it has to be determined again.
+  virtual void _addData() {
+    _rangeIsSet = false;
+    ConstrainedRangeStatistics<CASA_STATP>::_addData();
+  }
+
   // <group>
   // scan through the data set to determine the number of good (unmasked,
   // weight > 0, within range) points. The first with no mask, no ranges, and

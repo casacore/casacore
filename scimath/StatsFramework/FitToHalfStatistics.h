@@ -163,6 +163,12 @@ class FitToHalfStatistics : public ConstrainedRangeStatistics<CASA_STATP> {
   virtual void setStatsToCalculate(std::set<StatisticsData::STATS>& stats);
 
  protected:
+  // The range depends on the data, so it has to be determined again.
+  virtual void _addData() {
+    _rangeIsSet = false;
+    ConstrainedRangeStatistics<CASA_STATP>::_addData();
+  }
+
   virtual StatsData<AccumType> _getInitialStats() const;
 
   virtual StatsData<AccumType> _getStatistics();

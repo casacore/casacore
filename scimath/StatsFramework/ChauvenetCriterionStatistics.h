@@ -91,6 +91,14 @@ class ChauvenetCriterionStatistics : public ConstrainedRangeStatistics<CASA_STAT
   // get the number of iterations
   unsigned int getNiter() const { return _niter; }
 
+ protected:
+  // The range depends on the data, so it has to be determined again.
+  virtual void _addData() {
+    _rangeIsSet = false;
+    _niter = 0;
+    ConstrainedRangeStatistics<CASA_STATP>::_addData();
+  }
+
  private:
   double _zscore{-1};
   int _maxIterations{0};

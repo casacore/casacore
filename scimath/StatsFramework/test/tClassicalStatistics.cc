@@ -1938,6 +1938,29 @@ int main() {
       AlwaysAssert(*cs.getStatistics().max == n - 2, AipsError);
       AlwaysAssert(near(cs.getMedian(), double(n / 2 - 1)), AipsError);
     }
+    {
+      // Results must not depend on call order, assignment, or adding datasets after queries.
+      using Stats =
+          ClassicalStatistics<double, vector<double>::const_iterator, vector<bool>::const_iterator>;
+      const vector<double> v0{1, 2, 3, 4, 5};
+      const vector<double> v1{10, 20, 30, 40, 50, 60};
+      Stats cs;
+      cs.addData(v0.cbegin(), v0.size());
+      AlwaysAssert(cs.getMedian() == 3, AipsError);
+      AlwaysAssert(cs.getMedianAbsDevMed() == 1, AipsError);
+      AlwaysAssert(cs.getStatistics().npts == 5, AipsError);
+      Stats assigned;
+      assigned = cs;
+      AlwaysAssert(assigned.getStatistics().npts == 5, AipsError);
+      AlwaysAssert(assigned.getStatistics().mean == 3, AipsError);
+      cs.addData(v1.cbegin(), v1.size());
+      AlwaysAssert(cs.getMedian() == 10, AipsError);
+      AlwaysAssert(cs.getMedianAbsDevMed() == 9, AipsError);
+      AlwaysAssert(cs.getStatistics().npts == 11, AipsError);
+      AlwaysAssert(near(cs.getStatistics().sum, 225.0), AipsError);
+      AlwaysAssert(cs.getStatisticIndex(StatisticsData::MAX) == (std::pair<int64_t, int64_t>(1, 5)),
+                   AipsError);
+    }
   } catch (const std::exception& x) {
     cout << x.what() << endl;
     return 1;
