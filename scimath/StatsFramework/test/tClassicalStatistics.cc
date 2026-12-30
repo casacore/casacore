@@ -1924,6 +1924,20 @@ int main() {
       AlwaysAssert(near(wcs.getStatistics().sumweights, sumWeights), AipsError);
       AlwaysAssert(near(wcs.getStatistics().mean, weightedSum / sumWeights), AipsError);
     }
+    {
+      // Stride > 1 with more than one block (4000 points).
+      const size_t n = 12000;
+      vector<double> v(n);
+      for (size_t i = 0; i < n; ++i) {
+        v[i] = i;
+      }
+      ClassicalStatistics<double, vector<double>::const_iterator, vector<bool>::const_iterator> cs;
+      cs.setData(v.cbegin(), n / 2, 2, true);
+      AlwaysAssert(cs.getStatistics().npts == n / 2, AipsError);
+      AlwaysAssert(near(cs.getStatistics().mean, double(n / 2 - 1)), AipsError);
+      AlwaysAssert(*cs.getStatistics().max == n - 2, AipsError);
+      AlwaysAssert(near(cs.getMedian(), double(n / 2 - 1)), AipsError);
+    }
   } catch (const std::exception& x) {
     cout << x.what() << endl;
     return 1;

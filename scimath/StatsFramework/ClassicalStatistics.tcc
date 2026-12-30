@@ -408,9 +408,10 @@ StatsData<AccumType> ClassicalStatistics<CASA_STATP>::_getStatistics() {
     for (unsigned int i = 0; i < nBlocks; ++i) {
       uint64_t ngood = 0;
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = (chunk.count - offset[idx8]) < ClassicalStatisticsData::BLOCK_SIZE
-                               ? extra
-                               : ClassicalStatisticsData::BLOCK_SIZE;
+      uint64_t dataCount =
+          (chunk.count - offset[idx8] / chunk.dataStride) < ClassicalStatisticsData::BLOCK_SIZE
+              ? extra
+              : ClassicalStatisticsData::BLOCK_SIZE;
       LocationType location(ds.iDataset(), offset[idx8]);
       _computeStats(tStats[idx8], ngood, location, dataIter[idx8], maskIter[idx8],
                     weightsIter[idx8], dataCount, chunk);
@@ -704,9 +705,10 @@ void ClassicalStatistics<CASA_STATP>::_doMinMax(AccumType& datamin, AccumType& d
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = (chunk.count - offset[idx8]) < ClassicalStatisticsData::BLOCK_SIZE
-                               ? extra
-                               : ClassicalStatisticsData::BLOCK_SIZE;
+      uint64_t dataCount =
+          (chunk.count - offset[idx8] / chunk.dataStride) < ClassicalStatisticsData::BLOCK_SIZE
+              ? extra
+              : ClassicalStatisticsData::BLOCK_SIZE;
       _computeMinMax(tmax[idx8], tmin[idx8], dataIter[idx8], maskIter[idx8], weightsIter[idx8],
                      dataCount, chunk);
       ds.incrementThreadIters(dataIter[idx8], maskIter[idx8], weightsIter[idx8], offset[idx8],
@@ -805,9 +807,10 @@ uint64_t ClassicalStatistics<CASA_STATP>::_doMinMaxNpts(AccumType& datamin, Accu
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = (chunk.count - offset[idx8]) < ClassicalStatisticsData::BLOCK_SIZE
-                               ? extra
-                               : ClassicalStatisticsData::BLOCK_SIZE;
+      uint64_t dataCount =
+          (chunk.count - offset[idx8] / chunk.dataStride) < ClassicalStatisticsData::BLOCK_SIZE
+              ? extra
+              : ClassicalStatisticsData::BLOCK_SIZE;
       _computeMinMaxNpts(npts[idx8], tmax[idx8], tmin[idx8], dataIter[idx8], maskIter[idx8],
                          weightsIter[idx8], dataCount, chunk);
       ds.incrementThreadIters(dataIter[idx8], maskIter[idx8], weightsIter[idx8], offset[idx8],
@@ -904,9 +907,10 @@ uint64_t ClassicalStatistics<CASA_STATP>::_doNpts() {
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = (chunk.count - offset[idx8]) < ClassicalStatisticsData::BLOCK_SIZE
-                               ? extra
-                               : ClassicalStatisticsData::BLOCK_SIZE;
+      uint64_t dataCount =
+          (chunk.count - offset[idx8] / chunk.dataStride) < ClassicalStatisticsData::BLOCK_SIZE
+              ? extra
+              : ClassicalStatisticsData::BLOCK_SIZE;
       _computeNpts(npts[idx8], dataIter[idx8], maskIter[idx8], weightsIter[idx8], dataCount, chunk);
       ds.incrementThreadIters(dataIter[idx8], maskIter[idx8], weightsIter[idx8], offset[idx8],
                               nthreads);

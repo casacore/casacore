@@ -262,9 +262,10 @@ CASA_STATD std::vector<std::vector<uint64_t>> ClassicalQuantileComputer<CASA_STA
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = (chunk.count - offset[idx8]) < ClassicalStatisticsData::BLOCK_SIZE
-                               ? extra
-                               : ClassicalStatisticsData::BLOCK_SIZE;
+      uint64_t dataCount =
+          (chunk.count - offset[idx8] / chunk.dataStride) < ClassicalStatisticsData::BLOCK_SIZE
+              ? extra
+              : ClassicalStatisticsData::BLOCK_SIZE;
       _computeBins(tBins[idx8], tSameVal[idx8], tAllSame[idx8], dataIter[idx8], maskIter[idx8],
                    weightsIter[idx8], dataCount, hist, maxLimit, chunk);
       ds->incrementThreadIters(dataIter[idx8], maskIter[idx8], weightsIter[idx8], offset[idx8],
@@ -346,9 +347,10 @@ void ClassicalQuantileComputer<CASA_STATP>::_createDataArray(DataArray& ary) {
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = (chunk.count - offset[idx8]) < ClassicalStatisticsData::BLOCK_SIZE
-                               ? extra
-                               : ClassicalStatisticsData::BLOCK_SIZE;
+      uint64_t dataCount =
+          (chunk.count - offset[idx8] / chunk.dataStride) < ClassicalStatisticsData::BLOCK_SIZE
+              ? extra
+              : ClassicalStatisticsData::BLOCK_SIZE;
       _computeDataArray(tAry[idx8], dataIter[idx8], maskIter[idx8], weightsIter[idx8], dataCount,
                         chunk);
       ds->incrementThreadIters(dataIter[idx8], maskIter[idx8], weightsIter[idx8], offset[idx8],
@@ -510,9 +512,10 @@ void ClassicalQuantileComputer<CASA_STATP>::_createDataArrays(std::vector<DataAr
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = (chunk.count - offset[idx8]) < ClassicalStatisticsData::BLOCK_SIZE
-                               ? extra
-                               : ClassicalStatisticsData::BLOCK_SIZE;
+      uint64_t dataCount =
+          (chunk.count - offset[idx8] / chunk.dataStride) < ClassicalStatisticsData::BLOCK_SIZE
+              ? extra
+              : ClassicalStatisticsData::BLOCK_SIZE;
       _computeDataArrays(tArys[idx8], tCurrentCount[idx8], dataIter[idx8], maskIter[idx8],
                          weightsIter[idx8], dataCount, includeLimits, maxCount, chunk);
       ds->incrementThreadIters(dataIter[idx8], maskIter[idx8], weightsIter[idx8], offset[idx8],
