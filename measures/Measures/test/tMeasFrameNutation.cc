@@ -1,4 +1,4 @@
-// Regression tests for MeasFrame direction cache invalidation.
+// Regression tests for MeasFrame direction cache invalidation and B1950 nutation interpolation.
 
 #include <casacore/measures/Measures.h>
 #include <casacore/measures/Measures/MCDirection.h>
@@ -9,17 +9,26 @@
 #include <casacore/measures/Measures/MPosition.h>
 #include <casacore/measures/Measures/MeasConvert.h>
 #include <casacore/measures/Measures/MeasFrame.h>
+#include <casacore/measures/Measures/Nutation.h>
 
 #include <boost/test/unit_test.hpp>
+
+#include <cmath>
 
 using namespace casacore;
 
 namespace {
+const double kArcsec = M_PI / 180.0 / 3600.0;
+
 MPosition vla() {
   return MPosition(MVPosition(-1601185.4, -5041977.5, 3554875.9), MPosition::ITRF);
 }
 
 MEpoch utc(double mjd) { return MEpoch(MVEpoch(mjd), MEpoch::UTC); }
+
+MVDirection convert(const MDirection& in, MDirection::Types type, const MeasFrame& frame) {
+  return MDirection::Convert(in, MDirection::Ref(type, frame))().getValue();
+}
 }  // namespace
 
 BOOST_AUTO_TEST_SUITE(measframe_nutation)
@@ -70,6 +79,33 @@ BOOST_AUTO_TEST_CASE(frame_direction_after_reset) {
   MVDirection expected;
   expected_frame.getJ2000(expected);
   BOOST_CHECK_SMALL(j2000.separation(expected), 1e-9);
+}
+
+BOOST_AUTO_TEST_CASE(b1950_nutation_interpolation) {
+  const MDirection direction(MVDirection(0.7, 1.0), MDirection::B1950);
+  MeasFrame frame(utc(59000.0));
+  MDirection::Convert converter(direction, MDirection::Ref(MDirection::APP, frame));
+  converter();
+  // This is within the interval in which derivatives are used.
+  frame.resetEpoch(MVEpoch(59000.039));
+  const MVDirection expected = convert(direction, MDirection::APP, MeasFrame(utc(59000.039)));
+  BOOST_CHECK_SMALL(converter().getValue().separation(expected), 1e-3 * kArcsec);
+
+  // Check analytic derivatives against central finite differences for B1950 and STANDARD.
+  const double epoch = 59000.0;
+  const double step = 0.05;
+  for (Nutation::NutationTypes type : {Nutation::B1950, Nutation::STANDARD}) {
+    Nutation nut_deriv(type);
+    const Euler deriv = nut_deriv.derivative(epoch);
+    Nutation nut_plus(type);
+    Nutation nut_minus(type);
+    const Euler plus = nut_plus(epoch + step);
+    const Euler minus = nut_minus(epoch - step);
+    for (unsigned int i = 0; i != 3; ++i) {
+      const double fd = (plus(i) - minus(i)) / (2.0 * step);
+      BOOST_CHECK_SMALL(deriv(i) - fd, 1e-9);
+    }
+  }
 }
 
 BOOST_AUTO_TEST_SUITE_END()
