@@ -440,15 +440,20 @@ void HingesFencesStatistics<CASA_STATP>::_setRange() {
   }
   _hasRange = _f >= 0;
   if (_hasRange) {
-    std::set<double> quantiles;
-    quantiles.insert(0.25);
-    quantiles.insert(0.75);
     ClassicalStatistics<CASA_STATP> cs(*this);
-    std::map<double, AccumType> quartiles = cs.getQuantiles(quantiles);
-    auto iqr = quartiles[0.75] - quartiles[0.25];
-    auto range = std::make_shared<std::pair<AccumType, AccumType>>(quartiles[0.25] - _f * iqr,
-                                                                   quartiles[0.75] + _f * iqr);
-    ConstrainedRangeStatistics<CASA_STATP>::_setRange(range);
+    if (cs.getNPts() == 0) {
+      // Without valid points there are no quartiles, thus there is no range.
+      _hasRange = false;
+    } else {
+      std::set<double> quantiles;
+      quantiles.insert(0.25);
+      quantiles.insert(0.75);
+      std::map<double, AccumType> quartiles = cs.getQuantiles(quantiles);
+      auto iqr = quartiles[0.75] - quartiles[0.25];
+      auto range = std::make_shared<std::pair<AccumType, AccumType>>(quartiles[0.25] - _f * iqr,
+                                                                     quartiles[0.75] + _f * iqr);
+      ConstrainedRangeStatistics<CASA_STATP>::_setRange(range);
+    }
   }
   _rangeIsSet = true;
   ((HingesFencesQuantileComputer<CASA_STATP>*)(this->_getQuantileComputer().get()))

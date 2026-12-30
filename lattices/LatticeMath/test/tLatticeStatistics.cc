@@ -53,10 +53,55 @@ void test1DFloat(LatticeStatistics<float>& stats, const Vector<float>& results,
 void test2DFloat(LatticeStatistics<float>& stats, const Vector<float>& results,
                  const Vector<bool>& hasResult, const IPosition& shape);
 
+// Check that a completely masked plane does not fail statistics for the remaining planes.
+void doTestMaskedPlane(LogIO& os) {
+  const IPosition shape(3, 6, 5, 3);
+  Array<float> data(shape);
+  indgen(data);
+  Array<bool> mask(shape);
+  mask = true;
+  mask(IPosition(3, 0, 0, 1), IPosition(3, 5, 4, 1)) = false;
+  ArrayLattice<float> lattice(data);
+  ArrayLattice<bool> maskLattice(mask);
+  SubLattice<float> subLattice(lattice, true);
+  subLattice.setPixelMask(maskLattice, false);
+  Vector<int> axes(2);
+  axes[0] = 0;
+  axes[1] = 1;
+  for (int algorithm = 0; algorithm < 5; ++algorithm) {
+    LatticeStatistics<float> stats(subLattice, os, false, true);
+    AlwaysAssert(stats.setAxes(axes), AipsError);
+    switch (algorithm) {
+      case 1:
+        stats.configureHingesFences(1.5);
+        break;
+      case 2:
+        stats.configureChauvenet(3.0, 2);
+        break;
+      case 3:
+        stats.configureFitToHalf();
+        break;
+      case 4:
+        stats.configureBiweight(3, 6.0);
+        break;
+      default:
+        break;
+    }
+    Array<double> npts, mean;
+    AlwaysAssert(stats.getStatistic(npts, LatticeStatsBase::NPTS), AipsError);
+    AlwaysAssert(stats.getStatistic(mean, LatticeStatsBase::MEAN), AipsError);
+    AlwaysAssert(npts(IPosition(1, 0)) == 30 && npts(IPosition(1, 2)) == 30, AipsError);
+    AlwaysAssert(npts(IPosition(1, 1)) == 0, AipsError);
+    AlwaysAssert(near(mean(IPosition(1, 0)), 14.5, 1e-6), AipsError);
+    AlwaysAssert(near(mean(IPosition(1, 2)), 74.5, 1e-6), AipsError);
+  }
+}
+
 int main() {
   try {
     LogOrigin lor("tLatticeStatistics", "main()", WHERE);
     LogIO os(lor);
+    doTestMaskedPlane(os);
     doitFloat(os);
 
     Vector<float> data(1000);

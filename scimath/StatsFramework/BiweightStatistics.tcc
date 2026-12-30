@@ -299,6 +299,10 @@ void BiweightStatistics<CASA_STATP>::_computeScaleSums(
 CASA_STATD
 void BiweightStatistics<CASA_STATP>::_computeStats() {
   ClassicalStatistics<CASA_STATP> cs(*this);
+  if (cs.getNPts() == 0) {
+    // As for the other algorithms, statistics without valid points are zero.
+    return;
+  }
   _location = cs.getMedian();
   _scale = C::probit_3_4 * cs.getMedianAbsDevMed();
   _npts = cs.getNPts();

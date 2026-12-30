@@ -2820,6 +2820,10 @@ int main() {
       AlwaysAssert(hfs.getStatistics().npts == 5, AipsError);
       hfs.addData(v1.cbegin(), v1.size());
       AlwaysAssert(hfs.getStatistics().npts == 11, AipsError);
+      // No valid data should give zero points.
+      const vector<bool> mask(v0.size(), false);
+      hfs.setData(v0.cbegin(), mask.cbegin(), v0.size());
+      AlwaysAssert(hfs.getStatistics().npts == 0, AipsError);
     }
   } catch (const std::exception& x) {
     cout << x.what() << endl;

@@ -402,6 +402,14 @@ void FitToHalfStatistics<CASA_STATP>::_setRange() {
   std::shared_ptr<ClassicalQuantileComputer<CASA_STATP>> qComputer(
       new ClassicalQuantileComputer<CASA_STATP>(&this->_getDataset()));
   cs.setQuantileComputer(qComputer);
+  if (cs.getNPts() == 0) {
+    // No valid points, so there is nothing to determine the center and range from.
+    _isNullSet = true;
+    _range.reset(new std::pair<AccumType, AccumType>(_centerValue, _centerValue));
+    ConstrainedRangeStatistics<CASA_STATP>::_setRange(_range);
+    _rangeIsSet = true;
+    return;
+  }
   if (_centerType == FitToHalfStatisticsData::CMEAN ||
       _centerType == FitToHalfStatisticsData::CMEDIAN) {
     _centerValue = _centerType == FitToHalfStatisticsData::CMEAN

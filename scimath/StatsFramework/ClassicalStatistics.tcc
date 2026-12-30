@@ -935,7 +935,6 @@ uint64_t ClassicalStatistics<CASA_STATP>::_doNpts() {
     unsigned int idx8 = i * ClassicalStatisticsData::CACHE_PADDING;
     myNpts += npts[idx8];
   }
-  ThrowIf(myNpts == 0, "No valid data found");
   return myNpts;
 }
 
