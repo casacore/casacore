@@ -22,7 +22,7 @@ ENV LIBDEFLATE=1.25
 ENV CASACORE_DATA=/usr/share/casacore/data
 
 # install rpms
-RUN yum install -y flex cfitsio-devel blas-devel lapack-devel ncurses-devel readline-devel fftw-devel wcslib-devel gsl-devel
+RUN yum install -y flex cfitsio-devel blas-devel lapack-devel ncurses-devel readline-devel fftw-devel wcslib-devel gsl-devel hdf5-devel
 
 # download other source code
 WORKDIR /tmp
@@ -86,6 +86,7 @@ RUN cmake .. \
     -DDATA_DIR=${CASACORE_DATA} \
     -DPORTABLE=TRUE \
     -DUSE_PCH=FALSE \
+    -DUSE_HDF5=ON \
     -DCMAKE_INSTALL_PREFIX=/usr/local
 RUN make -j${THREADS}
 USER root
