@@ -254,7 +254,9 @@ ValueHolder makeScalar(PyObject* obj_ptr, int type) {
 
 void register_convert_arrayscalars() {
   // Register as casa types.
-  // A type like ssize_t maps to Int or Long (depending on machine).
+  // Use the fundamental integer types instead of types like int64_t, because
+  // Boost.Python distinguishes long and long long. For example, on macOS int64_t
+  // is a long long, while ssize_t (as used by IPosition) is a long.
   array_scalar_from_python<bool>();
   array_scalar_from_python<char>();
   array_scalar_from_python<unsigned char>();
@@ -262,8 +264,10 @@ void register_convert_arrayscalars() {
   array_scalar_from_python<unsigned short>();
   array_scalar_from_python<int>();
   array_scalar_from_python<unsigned int>();
-  array_scalar_from_python<int64_t>();
-  array_scalar_from_python<uint64_t>();
+  array_scalar_from_python<long>();
+  array_scalar_from_python<unsigned long>();
+  array_scalar_from_python<long long>();
+  array_scalar_from_python<unsigned long long>();
   array_scalar_from_python<float>();
   array_scalar_from_python<double>();
   array_scalar_from_python<Complex>();

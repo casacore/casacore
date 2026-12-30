@@ -79,3 +79,7 @@ if (NOT BUILD_PYTHON)
     DESTINATION include/casacore/python
     )
 endif (NOT BUILD_PYTHON)
+
+if (BUILD_TESTING)
+    add_subdirectory (test ${EXCL_ALL})
+endif (BUILD_TESTING)
