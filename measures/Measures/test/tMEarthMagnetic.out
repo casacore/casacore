@@ -51,14 +51,14 @@ MEarthMagnetic state transition matrix:
 Date:      1998/05/18
 Position:  [6.36457e+06, 0.115264, 0.92034]
            [6.60417, 52.7316] deg
-Result:    [41652.3, 1805.43, 24913.3]
+Result:    [41652.3, 5157.65, 24913.3]
 ------------------------------------------
-In ITRF:   EarthMagnetic: [41652.3, 1805.43, 24913.3]
-           [2.48195, 30.861] deg
-In AZEL:   EarthMagnetic: [-18006.3, -2996.95, 45007]
-           [-170.55, 67.9235] deg
-In HADEC:  EarthMagnetic: [41583.5, 2996.95, 24913.3]
-           [4.12222, 30.861] deg
+In ITRF:   EarthMagnetic: [41652.3, 5157.65, 24913.3]
+           [7.0588, 30.693] deg
+In AZEL:   EarthMagnetic: [-18313.1, 333.026, 45240.5]
+           [178.958, 67.9589] deg
+In HADEC:  EarthMagnetic: [41969, -333.026, 24913.3]
+           [-0.454635, 30.693] deg
 ------------------------------------------
 In AZEL:   EarthMagnetic: [18312.1, -382.004, 45184.5]
            [-1.19506, 67.9342] deg
@@ -67,25 +67,25 @@ In HADEC:  EarthMagnetic: [12788.5, 382.004, 47047.1]
 In ITRF:   EarthMagnetic: [12747.6, 1091.33, 47047.1]
            [4.8932, 74.7866] deg
 ------------------------------------------
-Model ITRF:   EarthMagnetic: [41652.3, 1805.43, 24913.3]
-              [2.48195, 30.861] deg, 0.485679 G
-Model AZEL:   EarthMagnetic: [-18006.3, -2996.95, 45007]
-              [-170.55, 67.9235] deg, 0.485679 G
-Model HADEC:  EarthMagnetic: [41583.5, 2996.95, 24913.3]
-              [4.12222, 30.861] deg, 0.485679 G
+Model ITRF:   EarthMagnetic: [41652.3, 5157.65, 24913.3]
+              [7.0588, 30.693] deg, 0.488076 G
+Model AZEL:   EarthMagnetic: [-18313.1, 333.026, 45240.5]
+              [178.958, 67.9589] deg, 0.488076 G
+Model HADEC:  EarthMagnetic: [41969, -333.026, 24913.3]
+              [-0.454635, 30.693] deg, 0.488076 G
 --------------------------------------
 Testing all conversions forward/backward
 All forward/backward Magnetic conversions: ok
 --------------------------------------
 Exercise all MVEarthMagnetic function
 putValue:       [23 G, 23 G, 23 G], [2.3e+06, 2.3e+06, 2.3e+06]
-earthMagneticAngle:  -1.47878
-earthMagneticAngle:  -84.7277 deg
+earthMagneticAngle:  -1.52311
+earthMagneticAngle:  -87.2677 deg
 get:            [3.98372e+06, 0.785398, 0.61548]
 getRecordValue: [2.3e+06 nT, 2.3e+06 nT, 2.3e+06 nT]
 separation:     3.14159
 separation:     180 deg
-crossProduct:   [5.3148e+10, 3.84996e+10, -9.16477e+10]
+crossProduct:   [4.54379e+10, 3.84996e+10, -8.39376e+10]
 getAngle:       [0.785398, 0.61548] rad
 getAngle:       [45, 35.2644] deg
 getlength:      39.8372 G
@@ -119,11 +119,11 @@ All MVEarthMagnetic functions: ok
 Exercise all MEarthMagnetic function
 getType:        1, 9
 giveMe:         1, Reference for an EarthMagnetic with Type: AZEL
-setRefString:   1, EarthMagnetic: [41652.3, 1805.43, 24913.3]
+setRefString:   1, EarthMagnetic: [41652.3, 5157.65, 24913.3]
 assure:         ok
-clone:          EarthMagnetic: [41652.3, 1805.43, 24913.3]
-get:            [4.16523e+06, 180543, 2.49133e+06] cm.m-1.kg.s-2.A-1
-getAngle:       [2.48195, 30.861] deg
+clone:          EarthMagnetic: [41652.3, 5157.65, 24913.3]
+get:            [4.16523e+06, 515765, 2.49133e+06] cm.m-1.kg.s-2.A-1
+getAngle:       [7.0588, 30.693] deg
 getDefaultType: IGRF
 getRefString:   HADEC
 All MEarthMagnetic functions: ok

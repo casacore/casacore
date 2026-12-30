@@ -1,6 +1,8 @@
-// Checks of Moon distance and parallax against reference values calculated with astropy.
+// Checks of Moon distance/parallax and EarthField IGRF calculations against reference values
+// calculated with astropy (Moon distance) and ppigrf (IGRF-14).
 
 #include <casacore/measures/Measures.h>
+#include <casacore/measures/Measures/EarthField.h>
 #include <casacore/measures/Measures/MCDirection.h>
 #include <casacore/measures/Measures/MDirection.h>
 #include <casacore/measures/Measures/MEpoch.h>
@@ -43,6 +45,20 @@ BOOST_AUTO_TEST_CASE(moon_distance) {
   const MVDirection app = convert(direction, MDirection::APP, frame);
   const MVDirection topo = convert(direction, MDirection::TOPO, frame);
   BOOST_CHECK_CLOSE(app.separation(topo) / kArcsec, 3666.4, 0.05);
+}
+
+BOOST_AUTO_TEST_CASE(earth_field) {
+  // Minus the field is returned, i.e., it is positive towards the observer.
+  EarthField field(EarthField::IGRF, 57023.0);
+  const Vector<double> result = field(vla().getValue()).copy();
+  const double expected[3] = {-18222.0, -45003.0, 4620.0};
+  for (size_t i = 0; i != 3; ++i) BOOST_CHECK_SMALL(result[i] - expected[i], 10.0);
+  // Outside its sources a magnetic field has neither curl nor divergence.
+  const Vector<double>* derivative = field.derivative(vla().getValue());
+  BOOST_CHECK_SMALL(derivative[0][0] + derivative[1][1] + derivative[2][2], 1e-4);
+  BOOST_CHECK_SMALL(derivative[0][1] - derivative[1][0], 1e-4);
+  BOOST_CHECK_SMALL(derivative[0][2] - derivative[2][0], 1e-4);
+  BOOST_CHECK_SMALL(derivative[1][2] - derivative[2][1], 1e-4);
 }
 
 BOOST_AUTO_TEST_SUITE_END()
