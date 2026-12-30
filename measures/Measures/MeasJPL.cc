@@ -75,7 +75,8 @@ bool MeasJPL::get(Vector<double> &returnValue, MeasJPL::Files file, MeasJPL::Typ
     if (type == MeasJPL::EARTH) {
       for (unsigned int i = 0; i < 6; i++) res[i] -= res1[i] / emrat[file];
     } else {
-      for (unsigned int i = 0; i < 6; i++) res[i] += res1[i];
+      // The Moon is given geocentric, while res is the Earth-Moon barycentre.
+      for (unsigned int i = 0; i < 6; i++) res[i] += res1[i] - res1[i] / emrat[file];
     }
   } else if (type == MeasJPL::NUTATION) {
     if (idx[file][1][MeasJPL::BARYSOLAR - 1] == 0) return false;
