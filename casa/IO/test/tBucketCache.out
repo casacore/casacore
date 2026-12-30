@@ -7,3 +7,4 @@ read 50x115 buckets without swap
 115
 >>>        11.1 real         5.8 user        5.12 system
 <<<
+checked a file with missing buckets

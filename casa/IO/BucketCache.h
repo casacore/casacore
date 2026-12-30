@@ -224,7 +224,7 @@ class BucketCache {
   // Flush the cache from the given slot on.
   // By default the entire cache is flushed.
   // When the entire cache is flushed, possible remaining uninitialized
-  // buckets will be initialized first.
+  // buckets will be initialized first (unless the file is readonly).
   // A true status is returned when buckets had to be written.
   bool flush(unsigned int fromSlot = 0);
 

@@ -111,7 +111,9 @@ void BucketCache::clear(unsigned int fromSlot, bool doFlush) {
 
 bool BucketCache::flush(unsigned int fromSlot) {
   // Initialize remaining buckets when everything has to be flushed.
-  if (fromSlot == 0 && its_NewNrOfBuckets > 0) {
+  // A readonly file can have fewer buckets than expected if it is truncated.
+  // They cannot be added, so leave them out (getBucket gives an error for them).
+  if (fromSlot == 0 && its_NewNrOfBuckets > 0 && its_file->isWritable()) {
     initializeBuckets(its_NewNrOfBuckets - 1);
   }
   bool hasWritten = false;

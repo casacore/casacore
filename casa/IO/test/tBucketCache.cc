@@ -38,6 +38,7 @@ void a(bool);
 void b(bool);
 void c(unsigned int bufSize);
 void d(unsigned int bufSize);
+void e();
 
 int main(int argc, const char*[]) {
   try {
@@ -51,6 +52,7 @@ int main(int argc, const char*[]) {
     //	d (1024);
     //	d (32768);
     //	d (327680);
+    e();
   } catch (std::exception& x) {
     cout << "Caught an exception: " << x.what() << endl;
     return 1;
@@ -237,4 +239,32 @@ void d(unsigned int) {
   cout << ">>> ";
   timer.show();
   cout << "<<<" << endl;
+}
+
+// Open a readonly file containing fewer buckets than expected.
+void e() {
+  BucketFile file("tBucketCache_tmp.data", false);
+  file.open();
+  int rec[128];
+  file.read((char*)rec, 512);
+  const unsigned int nbucket = rec[0];
+  BucketCache cache(&file, 512, 32768, nbucket + 10, 5, nullptr, bToLocal, bFromLocal, aInitBuffer,
+                    aDeleteBuffer);
+  cache.getBucket(0);
+  bool caught = false;
+  try {
+    cache.getBucket(nbucket + 5);
+  } catch (const AipsError&) {
+    caught = true;
+  }
+  if (!caught) {
+    cout << "No error for a missing bucket" << endl;
+  }
+  // These should not try to add the missing buckets.
+  if (cache.flush()) {
+    cout << "Flushing a readonly file wrote data" << endl;
+  }
+  cache.clear();
+  cache.resize(0);
+  cout << "checked a file with missing buckets" << endl;
 }

@@ -46,6 +46,7 @@
 
 #include <casacore/casa/namespace.h>
 
+#include <filesystem>
 #include <string>
 
 // Remove the dirname from the table name in an error message.
@@ -89,6 +90,42 @@ void testTempClose() {
   scratch.putAt(7, IPosition(3, 7));
   AlwaysAssert(scratch.getAt(IPosition(3, 0)) == 0, AipsError);
   AlwaysAssert(scratch.getAt(IPosition(3, 7)) == 7, AipsError);
+}
+
+// Reading past the end of a truncated tile file must give a normal exception.
+// The iterator clears the tile cache in its destructor. For a readonly table
+// that should not try to add the missing tiles, because the exception thrown
+// by the failing write would terminate the program.
+void testTruncated() {
+  const std::string name("tPagedArray_tmp_trunc.table");
+  const IPosition shape(2, 16, 64);
+  const IPosition cursorShape(2, 16, 1);
+  {
+    SetupNewTable setup(name, TableDesc(), Table::New);
+    Table table(setup);
+    PagedArray<float> pa(TiledShape(shape, IPosition(2, 16, 16)), table);
+    pa.set(1);
+  }
+  const std::string tileFile(name + "/table.f0_TSM0");
+  std::filesystem::resize_file(tileFile, std::filesystem::file_size(tileFile) / 2);
+  Table table(name, Table::Old);
+  PagedArray<float> pa(table);
+  AlwaysAssertExit(!table.isWritable());
+  int nread = 0;
+  bool caught = false;
+  try {
+    RO_LatticeIterator<float> iter(pa, cursorShape);
+    for (iter.reset(); !iter.atEnd(); iter++) {
+      AlwaysAssertExit(allEQ(iter.cursor(), 1.0f));
+      nread++;
+    }
+  } catch (const AipsError&) {
+    caught = true;
+  }
+  AlwaysAssertExit(caught);
+  AlwaysAssertExit(nread == 32);
+  // The part which is present can still be read.
+  AlwaysAssertExit(allEQ(pa.getSlice(IPosition(2, 0), IPosition(2, 16, 32)), 1.0f));
 }
 
 int main() {
@@ -253,6 +290,7 @@ int main() {
       AlwaysAssertExit(allEQ(pa.get(), float(2) * arr));
     }
     testTempClose();
+    testTruncated();
   } catch (std::exception& x) {
     cerr << x.what() << endl;
     return 1;
