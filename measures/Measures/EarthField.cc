@@ -244,13 +244,13 @@ void EarthField::calcField(const MVPosition &pos) {
           // Rotate from local vertical/meridian to ITRF one
           if (lp == 0) {
             pval_p[0] = +x * slat * clong + z * clat * clong + y * slong;
-            pval_p[1] = -x * slat * slong + z * clat * slong - y * clong;
+            pval_p[1] = +x * slat * slong + z * clat * slong - y * clong;
             pval_p[2] = -x * clat + z * slat;
           } else {
             dval_p[lp - 1][0] =
                 (+x * slat * clong + z * clat * clong + y * slong - pval_p[0]) / DER_INTV;
             dval_p[lp - 1][1] =
-                (-x * slat * slong + z * clat * slong - y * clong - pval_p[1]) / DER_INTV;
+                (+x * slat * slong + z * clat * slong - y * clong - pval_p[1]) / DER_INTV;
             dval_p[lp - 1][2] = (-x * clat + z * slat - pval_p[2]) / DER_INTV;
           }
           if (lp < 3) {

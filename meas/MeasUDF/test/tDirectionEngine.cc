@@ -328,8 +328,8 @@ void testRiset() {
   AlwaysAssertExit(arr.shape() == IPosition(4, 2, 2, 1, 1));
   AlwaysAssertExit(arr.data()[0] == "2010/08/10/04:06:04");
   AlwaysAssertExit(arr.data()[1] == "2010/08/10/19:10:42");
-  AlwaysAssertExit(arr.data()[2] == "2010/08/10/04:29:35");
-  AlwaysAssertExit(arr.data()[3] == "2010/08/10/18:59:10");
+  AlwaysAssertExit(arr.data()[2] == "2010/08/10/04:29:38");
+  AlwaysAssertExit(arr.data()[3] == "2010/08/10/18:59:07");
 }
 
 int checkErr(const std::string& command) {
