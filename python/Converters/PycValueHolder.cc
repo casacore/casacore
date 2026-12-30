@@ -33,10 +33,6 @@
 
 #include <string>
 
-#if PY_MAJOR_VERSION >= 3
-#define IS_PY3K
-#endif
-
 namespace casacore {
 namespace python {
 
@@ -94,14 +90,11 @@ boost::python::object casa_value_to_python::makeobject(ValueHolder const& vh) {
 }
 
 void* casa_value_from_python::convertible(PyObject* obj_ptr) {
-  if (!(PyBool_Check(obj_ptr)
-#ifndef IS_PY3K
-        || PyInt_Check(obj_ptr) || PyString_Check(obj_ptr)
-#endif
-        || PyLong_Check(obj_ptr) || PyFloat_Check(obj_ptr) || PyComplex_Check(obj_ptr) ||
-        PyUnicode_Check(obj_ptr) || PyDict_Check(obj_ptr) || PyList_Check(obj_ptr) ||
-        PyTuple_Check(obj_ptr) || PyIter_Check(obj_ptr) || PyRange_Check(obj_ptr) ||
-        PySequence_Check(obj_ptr) || PycArrayCheck(obj_ptr) || PycArrayScalarCheck(obj_ptr))) {
+  if (!(PyBool_Check(obj_ptr) || PyLong_Check(obj_ptr) || PyFloat_Check(obj_ptr) ||
+        PyComplex_Check(obj_ptr) || PyUnicode_Check(obj_ptr) || PyDict_Check(obj_ptr) ||
+        PyList_Check(obj_ptr) || PyTuple_Check(obj_ptr) || PyIter_Check(obj_ptr) ||
+        PyRange_Check(obj_ptr) || PySequence_Check(obj_ptr) || PycArrayCheck(obj_ptr) ||
+        PycArrayScalarCheck(obj_ptr))) {
     // An empty numarray is Py_None, so accept that.
     if (obj_ptr != Py_None) {
       return nullptr;
@@ -128,7 +121,7 @@ ValueHolder casa_value_from_python::makeValueHolder(PyObject* obj_ptr) {
   if (obj_ptr == Py_None) {
     return ValueHolder(0, true);
   }
-  // First do array scalar check, otherwise PyInt_Check or so might
+  // First do array scalar check, otherwise PyLong_Check or so might
   // match depending on the machine type (32 or 64 bit).
   // In such a case an np.int64 is treated as Int instead of int64_t.
   if (PycArrayScalarCheck(obj_ptr)) {
@@ -137,23 +130,11 @@ ValueHolder casa_value_from_python::makeValueHolder(PyObject* obj_ptr) {
     return ValueHolder(extract<bool>(obj_ptr)());
   } else if (PyLong_Check(obj_ptr)) {
     return ValueHolder(extract<int64_t>(obj_ptr)());
-#ifndef IS_PY3K
-  } else if (PyInt_Check(obj_ptr)) {
-    int64_t v = extract<int64_t>(obj_ptr)();
-    if (int(v) == v) {
-      return ValueHolder(int(v));
-    }
-    return ValueHolder(v);
-#endif
   } else if (PyFloat_Check(obj_ptr)) {
     return ValueHolder(extract<double>(obj_ptr)());
   } else if (PyComplex_Check(obj_ptr)) {
     return ValueHolder(extract<std::complex<double>>(obj_ptr)());
-#ifdef IS_PY3K
   } else if (PyUnicode_Check(obj_ptr)) {
-#else
-  } else if (PyString_Check(obj_ptr) || PyUnicode_Check(obj_ptr)) {
-#endif
     return ValueHolder(extract<std::string>(obj_ptr)());
   } else if (PyDict_Check(obj_ptr)) {
     dict d = extract<dict>(obj_ptr)();
@@ -237,12 +218,6 @@ DataType casa_value_from_python::checkDataType(PyObject* obj_ptr) {
       dt = PycArrayScalarType(py_elem_obj.ptr());
     } else if (PyBool_Check(py_elem_obj.ptr())) {
       dt = TpBool;
-#ifndef IS_PY3K
-    } else if (PyInt_Check(py_elem_obj.ptr())) {
-      dt = TpInt;
-    } else if (PyString_Check(py_elem_obj.ptr())) {
-      dt = TpString;
-#endif
     } else if (PyLong_Check(py_elem_obj.ptr())) {
       dt = TpInt64;
     } else if (PyFloat_Check(py_elem_obj.ptr())) {

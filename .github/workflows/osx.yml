@@ -50,7 +50,6 @@ jobs:
             -DCMAKE_PREFIX_PATH=/usr/local/ \
             -DBoost_NO_BOOST_CMAKE=True \
             -DBUILD_TESTING=ON \
-            -DBUILD_PYTHON=OFF \
             -DBUILD_PYTHON3=ON \
             -DPython3_EXECUTABLE=$(which python3) \
             -DUSE_HDF5=ON \

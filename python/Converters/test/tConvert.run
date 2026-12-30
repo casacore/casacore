@@ -4,4 +4,4 @@
 #  1. tConvert.py is not executable
 #  2. Do not use valgrind on it
 
-python tConvert.py
+${PYTHON3_EXECUTABLE:-python3} tConvert.py

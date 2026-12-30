@@ -72,8 +72,8 @@ $ sudo apt-get install build-essential cmake gfortran g++ libncurses5-dev \
 
 and the optional libraries:
 ```
-$ sudo apt-get install libhdf5-serial-dev python-numpy \
-    libboost-python-dev libpython3.4-dev libpython2.7-dev
+$ sudo apt-get install libhdf5-serial-dev python3-numpy \
+    libboost-python-dev python3-dev
 ```
 
 On CentOS7 you can install these with:

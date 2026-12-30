@@ -1,6 +1,7 @@
 include_directories ("..")
 add_library(tConvert MODULE tConvert.cc)
 SET_TARGET_PROPERTIES(tConvert PROPERTIES PREFIX "_") 
-target_link_libraries (tConvert casa_python ${PYTHON_LIBRARIES})
+target_link_libraries (tConvert casa_python3)
 add_test (tConvert ${CMAKE_SOURCE_DIR}/cmake/cmake_assay ./tConvert)
+set_tests_properties (tConvert PROPERTIES ENVIRONMENT "PYTHON3_EXECUTABLE=${PYTHON3_EXECUTABLE}")
 add_dependencies(check tConvert)
