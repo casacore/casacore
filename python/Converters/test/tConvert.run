@@ -5,4 +5,4 @@
 #  2. Do not use valgrind on it
 
 # Do not buffer the output of Python, to keep it in order with that of C++.
-${PYTHON3_EXECUTABLE:-python3} -u tConvert.py
+python3 -u tConvert.py

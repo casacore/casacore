@@ -39,13 +39,13 @@ if (Python3_FOUND)
 endif(Python3_FOUND)
 
 add_library (casa_python3
-../python/Converters/PycArray.cc
-../python/Converters/PycArrayNP.cc
-../python/Converters/PycBasicData.cc
-../python/Converters/PycExcp.cc
-../python/Converters/PycImport.cc
-../python/Converters/PycRecord.cc
-../python/Converters/PycValueHolder.cc
+Converters/PycArray.cc
+Converters/PycArrayNP.cc
+Converters/PycBasicData.cc
+Converters/PycExcp.cc
+Converters/PycImport.cc
+Converters/PycRecord.cc
+Converters/PycValueHolder.cc
 )
 
 target_include_directories (casa_python3 SYSTEM PUBLIC ${PYTHON3_Boost_INCLUDE_DIRS} ${PYTHON3_NUMPY_INCLUDE_DIRS} ${PYTHON3_INCLUDE_DIRS})
@@ -60,24 +60,23 @@ LIBRARY PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUT
 )
 
 install (FILES
-../python/Converters/PycArray.h
-../python/Converters/PycArrayComCC.h
-../python/Converters/PycArrayComH.h
-../python/Converters/PycArrayNP.h
-../python/Converters/PycBasicData.h
-../python/Converters/PycExcp.h
-../python/Converters/PycRecord.h
-../python/Converters/PycValueHolder.h
-../python/Converters/PycArray.tcc
+Converters/PycArray.h
+Converters/PycArrayComCC.h
+Converters/PycArrayComH.h
+Converters/PycArrayNP.h
+Converters/PycBasicData.h
+Converters/PycExcp.h
+Converters/PycRecord.h
+Converters/PycValueHolder.h
+Converters/PycArray.tcc
 DESTINATION include/casacore/python/Converters
 )
 
 install (FILES
-../python/Converters.h
+Converters.h
 DESTINATION include/casacore/python
 )
 
 if (BUILD_TESTING)
-    add_subdirectory (test ${EXCL_ALL})
-    add_subdirectory (../python/Converters/test ${CMAKE_BINARY_DIR}/python/Converters/test ${EXCL_ALL})
+    add_subdirectory (Converters/test ${EXCL_ALL})
 endif (BUILD_TESTING)

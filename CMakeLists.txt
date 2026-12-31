@@ -39,9 +39,6 @@ set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Astronomical data processing library")
 
 set (CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
 
-if (BUILD_PYTHON)
-    message (FATAL_ERROR "BUILD_PYTHON built the python2 bindings, which have been removed. Use BUILD_PYTHON3 instead.")
-endif (BUILD_PYTHON)
 option (BUILD_PYTHON3 "Build the python3 bindings" YES)
 
 option (BUILD_DEPRECATED "build and install deprecated classes (such as Map)" NO)
@@ -247,7 +244,7 @@ endif()
 set (_modules ${_modules} ${_modules2})
 
 if (BUILD_PYTHON3)
-    set (_modules ${_modules} python3)
+    set (_modules ${_modules} python)
 endif (BUILD_PYTHON3)
 
 
@@ -509,8 +506,13 @@ endif( )
 add_subdirectory (build-tools)
 foreach (module ${_modules})
     add_subdirectory (${module})
+    if (${module} STREQUAL python)
+        set (_library casa_python3)
+    else()
+        set (_library casa_${module})
+    endif()
     set_target_properties(
-      casa_${module}
+      ${_library}
       PROPERTIES
           VERSION "${LIB_VERSION}"
           SOVERSION "${LIB_SOVERSION}"
@@ -520,7 +522,7 @@ foreach (module ${_modules})
             set_target_properties(casa_${module} PROPERTIES LINK_FLAGS -single_module)
         endif (${module} STREQUAL scimath_f OR ${module} STREQUAL fits OR ${module} STREQUAL mirlib OR ${module} STREQUAL coordinates)
     endif (APPLE)
-    set(PRIVATE_LIBS "${PRIVATE_LIBS} -lcasa_${module}")
+    set(PRIVATE_LIBS "${PRIVATE_LIBS} -l${_library}")
 endforeach (module)
 
 # Install pkg-config support file
@@ -607,6 +609,6 @@ endif (BUILD_PYTHON3)
 #  LAPACK       scimath
 #  BLAS         scimath
 #  FFTW         scimath
-#  BOOST        python3 (Boost-Python only)
-#  PYTHON       python3
-#  NUMPY        python3
+#  BOOST        python (Boost-Python only)
+#  PYTHON       python
+#  NUMPY        python
