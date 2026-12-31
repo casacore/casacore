@@ -1,6 +1,7 @@
 # Next release (...)
 
 - The casacore::String class has been removed.
+- Python 2 support has been removed, including the BUILD_PYTHON option and the casa_python library. Use BUILD_PYTHON3 and casa_python3.
 - The macros AIPS_GCC, AIPS_CXX11, AIPS_CXX14, AIPS_SOLARIS and a few older ones were removed.
 - Fix the unit debye, which was a factor 10 too large, and make statF, statH and statOhm exact
 

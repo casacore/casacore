@@ -27,7 +27,7 @@
 
 namespace casacore {
 
-// \defgroup python python package (libcasa_python)
+// \defgroup python python package (libcasa_python3)
 //
 // The python package contains converters for casacore data types to and from python
 

@@ -39,10 +39,6 @@
 #include <map>
 #include <string>
 
-#if PY_MAJOR_VERSION >= 3
-#define IS_PY3K
-#endif
-
 // Define classes and functions to convert the basic data types and
 // containers to and from Python.
 
@@ -275,11 +271,7 @@ struct from_python_sequence {
     incref(obj_ptr);  // incr refcount, because ~object decrements it
     // Accept single values.
     if (PyBool_Check(obj_ptr) || PyLong_Check(obj_ptr) || PyFloat_Check(obj_ptr) ||
-        PyComplex_Check(obj_ptr)
-#ifndef IS_PY3K
-        || PyInt_Check(obj_ptr) || PyString_Check(obj_ptr)
-#endif
-        || PyUnicode_Check(obj_ptr)) {
+        PyComplex_Check(obj_ptr) || PyUnicode_Check(obj_ptr)) {
       extract<container_element_type> elem_proxy(py_obj);
       if (!elem_proxy.check()) return nullptr;
       return obj_ptr;
@@ -317,11 +309,7 @@ struct from_python_sequence {
     data->convertible = storage;
     ContainerType& result = *((ContainerType*)storage);
     if (PyBool_Check(obj_ptr) || PyLong_Check(obj_ptr) || PyFloat_Check(obj_ptr) ||
-        PyComplex_Check(obj_ptr) || PyUnicode_Check(obj_ptr)
-#ifndef IS_PY3K
-        || PyString_Check(obj_ptr) || PyInt_Check(obj_ptr)
-#endif
-        || PycArrayScalarCheck(obj_ptr)) {
+        PyComplex_Check(obj_ptr) || PyUnicode_Check(obj_ptr) || PycArrayScalarCheck(obj_ptr)) {
       extract<container_element_type> elem_proxy(obj_ptr);
       ConversionPolicy::reserve(result, 1);
       ConversionPolicy::set_value(result, 0, elem_proxy());

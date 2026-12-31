@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 # This script counts the lines of code in various types of source files.
 # It has options to print summaries at various levels.

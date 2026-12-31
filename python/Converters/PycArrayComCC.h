@@ -28,10 +28,6 @@
 
 #include <string>
 
-#if PY_MAJOR_VERSION >= 3
-#define IS_PY3K
-#endif
-
 bool PycArrayCheck(PyObject* obj_ptr) {
   if (!PyArray_API) {
     if (!isImported()) return false;
@@ -240,11 +236,7 @@ Array<DComplex> ArrayCopy<DComplex>::toArray(const IPosition& shape, void* data,
 void ArrayCopy<std::string>::toPy(void* to, const std::string* from, size_t nr) {
   PyObject** dst = static_cast<PyObject**>(to);
   for (size_t i = 0; i < nr; i++) {
-#ifdef IS_PY3K
     dst[i] = PyUnicode_FromString(from[i].c_str());
-#else
-    dst[i] = PyString_FromString(from[i].c_str());
-#endif
   }
 }
 void ArrayCopy<std::string>::fromPy(std::string* to, const void* from, size_t nr) {

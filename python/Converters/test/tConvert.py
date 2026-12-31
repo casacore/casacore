@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 from _tConvert import *
 
 def dotest(t):
@@ -8,9 +8,9 @@ def dotest(t):
     print (t.testbool (True));
     print (t.testbool (False));
     print (t.testint (-1));
-    print (t.testint (10L));
-    print (t.testint64 (-123456789013L));
-    print (t.testint64 (123456789014L));
+    print (t.testint (10));
+    print (t.testint64 (-123456789013));
+    print (t.testint64 (123456789014));
     print (t.testssize (-2));
     print (t.testssize (11));
     print (t.testfloat (3.14));
@@ -48,7 +48,7 @@ def dotest(t):
 
     print (t.testvh (True));
     print (t.testvh (2));
-    print (t.testvh (1234567890123L));
+    print (t.testvh (1234567890123));
     print (t.testvh (1.3));
     print (t.testvh (10-11j));
     print (t.testvh ("str"));
@@ -102,7 +102,7 @@ def dotest(t):
 
     # On 64-bit machines the output also contains 'dtype=int32'
     # So leave it out.
-    a = t.testrecord({"int":1, "int64":123456789012L, "str":"bc",
+    a = t.testrecord({"int":1, "int64":123456789012, "str":"bc",
                       "ustr":"ubc", 'vecint':[1,2,3]})
     print ('>>>');
     print (a);
@@ -208,9 +208,7 @@ def testnp():
 
 if __name__ == "__main__":
     import numpy as NUM
-    from distutils.version import LooseVersion
-    if LooseVersion(NUM.version.version) >= LooseVersion("1.14"):
-        NUM.set_printoptions(legacy="1.13")
+    NUM.set_printoptions(legacy="1.13")
     t = tConvert();
     print ("Doing numpy/array test ...");
     testnp();
