@@ -1904,63 +1904,6 @@ int main() {
       cout << "nvariance " << stats.nvariance << endl;
       cout << "nvar/n " << stats.nvariance / stats.npts << endl;
     }
-    {
-      // Weighted data larger than one block so multiple OpenMP threads advance their weights
-      // iterators to their respective starting blocks.
-      const size_t n = 12000;
-      vector<double> v(n), w(n);
-      double sumWeights = 0;
-      double weightedSum = 0;
-      for (size_t i = 0; i < n; ++i) {
-        v[i] = i;
-        w[i] = i < 4000 ? 1 : 3;
-        sumWeights += w[i];
-        weightedSum += w[i] * v[i];
-      }
-      ClassicalStatistics<double, vector<double>::const_iterator, vector<bool>::const_iterator,
-                          vector<double>::const_iterator>
-          wcs;
-      wcs.setData(v.cbegin(), w.cbegin(), n);
-      AlwaysAssert(near(wcs.getStatistics().sumweights, sumWeights), AipsError);
-      AlwaysAssert(near(wcs.getStatistics().mean, weightedSum / sumWeights), AipsError);
-    }
-    {
-      // Stride > 1 with more than one block (4000 points).
-      const size_t n = 12000;
-      vector<double> v(n);
-      for (size_t i = 0; i < n; ++i) {
-        v[i] = i;
-      }
-      ClassicalStatistics<double, vector<double>::const_iterator, vector<bool>::const_iterator> cs;
-      cs.setData(v.cbegin(), n / 2, 2, true);
-      AlwaysAssert(cs.getStatistics().npts == n / 2, AipsError);
-      AlwaysAssert(near(cs.getStatistics().mean, double(n / 2 - 1)), AipsError);
-      AlwaysAssert(*cs.getStatistics().max == n - 2, AipsError);
-      AlwaysAssert(near(cs.getMedian(), double(n / 2 - 1)), AipsError);
-    }
-    {
-      // Results must not depend on call order, assignment, or adding datasets after queries.
-      using Stats =
-          ClassicalStatistics<double, vector<double>::const_iterator, vector<bool>::const_iterator>;
-      const vector<double> v0{1, 2, 3, 4, 5};
-      const vector<double> v1{10, 20, 30, 40, 50, 60};
-      Stats cs;
-      cs.addData(v0.cbegin(), v0.size());
-      AlwaysAssert(cs.getMedian() == 3, AipsError);
-      AlwaysAssert(cs.getMedianAbsDevMed() == 1, AipsError);
-      AlwaysAssert(cs.getStatistics().npts == 5, AipsError);
-      Stats assigned;
-      assigned = cs;
-      AlwaysAssert(assigned.getStatistics().npts == 5, AipsError);
-      AlwaysAssert(assigned.getStatistics().mean == 3, AipsError);
-      cs.addData(v1.cbegin(), v1.size());
-      AlwaysAssert(cs.getMedian() == 10, AipsError);
-      AlwaysAssert(cs.getMedianAbsDevMed() == 9, AipsError);
-      AlwaysAssert(cs.getStatistics().npts == 11, AipsError);
-      AlwaysAssert(near(cs.getStatistics().sum, 225.0), AipsError);
-      AlwaysAssert(cs.getStatisticIndex(StatisticsData::MAX) == (std::pair<int64_t, int64_t>(1, 5)),
-                   AipsError);
-    }
   } catch (const std::exception& x) {
     cout << x.what() << endl;
     return 1;

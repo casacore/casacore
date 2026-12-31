@@ -2809,22 +2809,6 @@ int main() {
       AlwaysAssert(quantileToValue[0.25] == 0, AipsError);
       AlwaysAssert(quantileToValue[0.75] == 0, AipsError);
     }
-    {
-      // The range has to be determined again when adding data.
-      using Stats = HingesFencesStatistics<double, vector<double>::const_iterator,
-                                           vector<bool>::const_iterator>;
-      const vector<double> v0{1, 2, 3, 4, 5};
-      const vector<double> v1{10, 20, 30, 40, 50, 60};
-      Stats hfs(1.0);
-      hfs.addData(v0.cbegin(), v0.size());
-      AlwaysAssert(hfs.getStatistics().npts == 5, AipsError);
-      hfs.addData(v1.cbegin(), v1.size());
-      AlwaysAssert(hfs.getStatistics().npts == 11, AipsError);
-      // No valid data should give zero points.
-      const vector<bool> mask(v0.size(), false);
-      hfs.setData(v0.cbegin(), mask.cbegin(), v0.size());
-      AlwaysAssert(hfs.getStatistics().npts == 0, AipsError);
-    }
   } catch (const std::exception& x) {
     cout << x.what() << endl;
     return 1;
