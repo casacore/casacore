@@ -47,7 +47,7 @@ struct TestTableFixture {
     DataManagerCtor dyscoConstructor = DataManager::getCtor("DyscoStMan");
     std::unique_ptr<DataManager> dysco(dyscoConstructor("DATA_dm", GetDyscoSpec()));
     // Values are dithered when they are written. With a random seed, a value is
-    // occasionally rounded to the wrong neighbour, which makes the tests fail.
+    // occasionally rounded to a different neighbour, which makes the tests fail.
     static_cast<DyscoStMan&>(*dysco).SetStaticSeed(true);
     setupNewTable.bindColumn("DATA", *dysco);
     casacore::Table newTable(setupNewTable);
