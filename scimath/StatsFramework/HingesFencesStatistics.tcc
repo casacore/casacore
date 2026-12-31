@@ -449,7 +449,7 @@ void HingesFencesStatistics<CASA_STATP>::_setRange() {
       quantiles.insert(0.25);
       quantiles.insert(0.75);
       std::map<double, AccumType> quartiles = cs.getQuantiles(quantiles);
-      auto iqr = quartiles[0.75] - quartiles[0.25];
+      const AccumType iqr = quartiles[0.75] - quartiles[0.25];
       auto range = std::make_shared<std::pair<AccumType, AccumType>>(quartiles[0.25] - _f * iqr,
                                                                      quartiles[0.75] + _f * iqr);
       ConstrainedRangeStatistics<CASA_STATP>::_setRange(range);
