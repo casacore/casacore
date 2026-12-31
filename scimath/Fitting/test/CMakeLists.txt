@@ -21,6 +21,7 @@ if(Boost_FOUND)
     add_executable (fittingtest
         test.cc
         tLSQFitLinear.cc
+        tLSQFitSVD.cc
     )
     add_pch_support(fittingtest)
     target_link_libraries(fittingtest PRIVATE casa_scimath Boost::unit_test_framework)
