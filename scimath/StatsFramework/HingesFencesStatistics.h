@@ -82,6 +82,7 @@ class HingesFencesStatistics : public ConstrainedRangeStatistics<CASA_STATP> {
   // The range depends on the data, so it has to be determined again.
   void _addData() override {
     _rangeIsSet = false;
+    _hasRange = false;
     ConstrainedRangeStatistics<CASA_STATP>::_addData();
   }
 

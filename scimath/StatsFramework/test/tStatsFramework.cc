@@ -1,14 +1,17 @@
 #include <casacore/scimath/StatsFramework/ClassicalStatistics.h>
+#include <casacore/scimath/StatsFramework/FitToHalfStatistics.h>
 #include <casacore/scimath/StatsFramework/HingesFencesStatistics.h>
 
 #include <boost/test/unit_test.hpp>
 
 #include <cstddef>
 #include <cstdint>
+#include <set>
 #include <utility>
 #include <vector>
 
 using casacore::ClassicalStatistics;
+using casacore::FitToHalfStatistics;
 using casacore::HingesFencesStatistics;
 using casacore::StatisticsData;
 
@@ -97,6 +100,33 @@ BOOST_AUTO_TEST_CASE(hinges_fences_add_data_and_all_masked) {
   const std::vector<bool> mask(v0.size(), false);
   hfs.setData(v0.cbegin(), mask.cbegin(), v0.size());
   BOOST_CHECK_EQUAL(hfs.getStatistics().npts, 0u);
+}
+
+BOOST_AUTO_TEST_CASE(fit_to_half_add_data_resets_real_min_max) {
+  // Adding data after getMinMax() or getStatistics() must invalidate cached
+  // _realMin/_realMax so subsequent quantile queries match a fresh instance.
+  using Stats = FitToHalfStatistics<double, std::vector<double>::const_iterator,
+                                    std::vector<bool>::const_iterator>;
+  const std::vector<double> v0{1, 2, 3, 4, 5};
+  const std::vector<double> v1{-100, 10, 20, 30, 40, 50, 60};
+  const std::set<double> fractions{0.25, 0.5, 0.75};
+
+  Stats ref;
+  ref.addData(v0.cbegin(), v0.size());
+  ref.addData(v1.cbegin(), v1.size());
+  const auto expectedQuantiles = ref.getQuantiles(fractions);
+
+  Stats fhs;
+  fhs.addData(v0.cbegin(), v0.size());
+  double minVal = 0;
+  double maxVal = 0;
+  fhs.getMinMax(minVal, maxVal);
+  fhs.addData(v1.cbegin(), v1.size());
+  const auto actualQuantiles = fhs.getQuantiles(fractions);
+
+  for (double q : fractions) {
+    BOOST_CHECK_CLOSE(actualQuantiles.at(q), expectedQuantiles.at(q), 1e-10);
+  }
 }
 
 BOOST_AUTO_TEST_SUITE_END()

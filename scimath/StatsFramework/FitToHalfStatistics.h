@@ -167,7 +167,10 @@ class FitToHalfStatistics : public ConstrainedRangeStatistics<CASA_STATP> {
  protected:
   // The range depends on the data, so it has to be determined again.
   void _addData() override {
+    _doMedAbsDevMed = false;
     _rangeIsSet = false;
+    _realMax.reset();
+    _realMin.reset();
     ConstrainedRangeStatistics<CASA_STATP>::_addData();
   }
 
