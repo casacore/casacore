@@ -231,7 +231,9 @@ void MultiFile::writeHeader() {
     CanonicalConversion::fromLocal(buf + 28, crc);
   }
   writeHeaderTest();  // hook for tMultiFileLarge.cc
-  std::fill(buf + mio->length(), buf + itsBlockSize, 0);
+  if (mio->length() < itsBlockSize) {
+    std::fill(buf + mio->length(), buf + itsBlockSize, 0);
+  }
   if (itsUseODirect) {
     char* iobuf = multi_file_buffer.data();
     std::copy_n(buf, itsBlockSize, iobuf);
