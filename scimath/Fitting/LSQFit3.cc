@@ -31,10 +31,25 @@
 #include <casacore/casa/Containers/RecordFieldId.h>
 #include <casacore/casa/Containers/RecordInterface.h>
 #include <casacore/casa/IO/AipsIO.h>
+#include <casacore/casa/Exceptions/Error.h>
+
+#include <algorithm>
+#include <climits>
+#include <cstdint>
+#include <string>
 
 #include <string>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
+
+static bool constraintCounts(std::uint64_t nun, std::uint64_t ncon, unsigned int &required,
+                             std::uint64_t &legacy) {
+  const auto count = nun * ncon;
+  if (count > UINT_MAX) return false;
+  required = count;
+  legacy = (nun + ncon) * ncon;
+  return true;
+}
 
 // Constants
 const std::string LSQFit::recid = std::string("recid");
@@ -69,7 +84,8 @@ bool LSQFit::toRecord(std::string &error, RecordInterface &out) const {
   out.define(RecordFieldId(nnc), static_cast<int>(nnc_p));
   if (!norm_p->toRecord(error, out)) return false;
   if (piv_p && !LSQMatrix::putCArray(error, out, piv, n_p, piv_p)) return false;
-  if (constr_p && !LSQMatrix::putCArray(error, out, constr, n_p * ncon_p, constr_p)) return false;
+  if (constr_p && !LSQMatrix::putCArray(error, out, constr, nun_p * ncon_p, constr_p)) return false;
+  if (!constr_p && out.isDefined(constr)) out.define(constr, Vector<double>());
   if (known_p && !LSQMatrix::putCArray(error, out, known, n_p, known_p)) return false;
   if (error_p && !LSQMatrix::putCArray(error, out, errors, N_ErrorField, error_p)) return false;
   if (sol_p && !LSQMatrix::putCArray(error, out, sol, n_p, sol_p)) return false;
@@ -109,6 +125,12 @@ bool LSQFit::fromRecord(std::string &error, const RecordInterface &in) {
     int rncon;
     in.get(RecordFieldId(nun), rnun);
     in.get(RecordFieldId(ncon), rncon);
+    unsigned int required;
+    std::uint64_t legacy;
+    if (rnun < 0 || rncon < 0 || !constraintCounts(rnun, rncon, required, legacy)) {
+      error += "Invalid fitting record constraint dimensions";
+      return false;
+    }
     set(static_cast<unsigned int>(rnun), static_cast<unsigned int>(rncon));
     in.get(RecordFieldId(prec), prec_p);
     in.get(RecordFieldId(startnon), startnon_p);
@@ -122,7 +144,19 @@ bool LSQFit::fromRecord(std::string &error, const RecordInterface &in) {
     state_p = tmp;
     if (!norm_p->fromRecord(error, in)) return false;
     if (in.isDefined(piv) && !LSQMatrix::getCArray(error, in, piv, n_p, piv_p)) return false;
-    if (in.isDefined(constr) && !LSQMatrix::getCArray(error, in, constr, 0, constr_p)) return false;
+    if (in.isDefined(constr)) {
+      if (in.dataType(constr) != TpArrayDouble) {
+        error += "Field constr of the fitting record is not a double array";
+        return false;
+      }
+      const auto &coef = in.asArrayDouble(constr);
+      if (coef.nelements() != required && coef.nelements() != legacy) {
+        error += "Fitting record has " + std::to_string(coef.nelements()) +
+                 " constraint coefficients, " + std::to_string(required) + " needed";
+        return false;
+      }
+      std::copy_n(coef.begin(), required, constr_p);
+    }
     if (in.isDefined(known) && !LSQMatrix::getCArray(error, in, known, n_p, known_p)) return false;
     if (in.isDefined(errors) && !LSQMatrix::getCArray(error, in, errors, N_ErrorField, error_p))
       return false;
@@ -166,7 +200,7 @@ void LSQFit::toAipsIO(AipsIO &out) const {
     out << false;
   }
   LSQMatrix::putCArray(out, n_p, piv_p);
-  LSQMatrix::putCArray(out, n_p * ncon_p, constr_p);
+  LSQMatrix::putCArray(out, nun_p * ncon_p, constr_p);
   LSQMatrix::putCArray(out, n_p, known_p);
   LSQMatrix::putCArray(out, N_ErrorField, error_p);
   LSQMatrix::putCArray(out, n_p, sol_p);
@@ -192,8 +226,12 @@ void LSQFit::toAipsIO(AipsIO &out) const {
 void LSQFit::fromAipsIO(AipsIO &in) {
   bool flag;
   in.getstart(ident());
-  in >> state_p >> nun_p >> ncon_p;
-  set(nun_p, ncon_p);
+  unsigned int savedState, unknowns, constraints, required;
+  std::uint64_t legacy;
+  in >> savedState >> unknowns >> constraints;
+  if (!constraintCounts(unknowns, constraints, required, legacy))
+    throw AipsError("LSQFit::fromAipsIO: constraint count exceeds 32 bits");
+  set(unknowns, constraints);
   in >> prec_p >> startnon_p >> nonlin_p >> r_p >> nnc_p;
   in >> flag;
   if (flag) {
@@ -201,7 +239,17 @@ void LSQFit::fromAipsIO(AipsIO &in) {
     norm_p->fromAipsIO(in);
   }
   LSQMatrix::getCArray(in, n_p, piv_p);
-  LSQMatrix::getCArray(in, n_p * ncon_p, constr_p);
+  in >> flag;
+  if (flag) {
+    unsigned int len;
+    in >> len;
+    if (len != required && len != legacy)
+      throw AipsError("LSQFit::fromAipsIO: " + std::to_string(len) + " constraint coefficients" +
+                      " in stream, " + std::to_string(required) + " expected");
+    in.get(required, constr_p);
+    double discard;
+    for (std::uint64_t i = required; i < len; ++i) in >> discard;
+  }
   LSQMatrix::getCArray(in, n_p, known_p);
   LSQMatrix::getCArray(in, N_ErrorField, error_p);
   LSQMatrix::getCArray(in, n_p, sol_p);
