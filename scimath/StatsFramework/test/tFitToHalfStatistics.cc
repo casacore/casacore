@@ -77,7 +77,7 @@ int main() {
           fh.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(fh.getStatistic(StatisticsData::NPTS) == npts, AipsError);
-      AlwaysAssert(fh.getStatistic(StatisticsData::RMS) == sqrt(sumsq / npts), AipsError);
+      AlwaysAssert(near(fh.getStatistic(StatisticsData::RMS), sqrt(sumsq / npts)), AipsError);
     }
     {
       // CAS-10760, test that setStatsToCalculate() works correctly
@@ -128,7 +128,7 @@ int main() {
           fh.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(-1, -1),
           AipsError);
       AlwaysAssert(fh.getStatistic(StatisticsData::NPTS) == npts, AipsError);
-      AlwaysAssert(fh.getStatistic(StatisticsData::RMS) == sqrt(sumsq / npts), AipsError);
+      AlwaysAssert(near(fh.getStatistic(StatisticsData::RMS), sqrt(sumsq / npts)), AipsError);
     }
     {
       FitToHalfStatistics<double, vector<double>::const_iterator, vector<bool>::const_iterator> fh(
@@ -160,7 +160,7 @@ int main() {
           fh.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(fh.getStatistic(StatisticsData::NPTS) == npts, AipsError);
-      AlwaysAssert(fh.getStatistic(StatisticsData::RMS) == sqrt(sumsq / npts), AipsError);
+      AlwaysAssert(near(fh.getStatistic(StatisticsData::RMS), sqrt(sumsq / npts)), AipsError);
     }
     {
       FitToHalfStatistics<double, vector<double>::const_iterator, vector<bool>::const_iterator> fh(
@@ -192,7 +192,7 @@ int main() {
           fh.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(-1, -1),
           AipsError);
       AlwaysAssert(fh.getStatistic(StatisticsData::NPTS) == npts, AipsError);
-      AlwaysAssert(fh.getStatistic(StatisticsData::RMS) == sqrt(sumsq / npts), AipsError);
+      AlwaysAssert(near(fh.getStatistic(StatisticsData::RMS), sqrt(sumsq / npts)), AipsError);
     }
     {
       FitToHalfStatistics<double, vector<double>::const_iterator, vector<bool>::const_iterator> fh(
@@ -224,7 +224,7 @@ int main() {
           fh.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(fh.getStatistic(StatisticsData::NPTS) == npts, AipsError);
-      AlwaysAssert(fh.getStatistic(StatisticsData::RMS) == sqrt(sumsq / npts), AipsError);
+      AlwaysAssert(near(fh.getStatistic(StatisticsData::RMS), sqrt(sumsq / npts)), AipsError);
     }
     {
       FitToHalfStatistics<double, vector<double>::const_iterator, vector<bool>::const_iterator> fh(
@@ -256,7 +256,7 @@ int main() {
           fh.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(-1, -1),
           AipsError);
       AlwaysAssert(fh.getStatistic(StatisticsData::NPTS) == npts, AipsError);
-      AlwaysAssert(fh.getStatistic(StatisticsData::RMS) == sqrt(sumsq / npts), AipsError);
+      AlwaysAssert(near(fh.getStatistic(StatisticsData::RMS), sqrt(sumsq / npts)), AipsError);
     }
     double k[] = {1.5, 1, 2, 4, 2.5};
     {
@@ -290,7 +290,7 @@ int main() {
           fh.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(fh.getStatistic(StatisticsData::NPTS) == npts, AipsError);
-      AlwaysAssert(fh.getStatistic(StatisticsData::RMS) == sqrt(sumsq / npts), AipsError);
+      AlwaysAssert(near(fh.getStatistic(StatisticsData::RMS), sqrt(sumsq / npts)), AipsError);
     }
     {
       // two datasets
@@ -327,7 +327,7 @@ int main() {
           fh.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(fh.getStatistic(StatisticsData::NPTS) == npts, AipsError);
-      AlwaysAssert(fh.getStatistic(StatisticsData::RMS) == sqrt(sumsq / npts), AipsError);
+      AlwaysAssert(near(fh.getStatistic(StatisticsData::RMS), sqrt(sumsq / npts)), AipsError);
       // Now reverse the order that the datasets were added. results
       // should be the same except for min dataset location
       fh.setData(v1.begin(), v1.size());

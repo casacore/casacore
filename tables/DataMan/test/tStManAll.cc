@@ -76,14 +76,14 @@
   funcName<std::string>(tab, prefix + "sf", FStringArrays);   \
   funcName<std::string>(tab, prefix + "sv", VStringArrays);
 
-#define updateTable(funcName)                        \
-  {                                                  \
-    Table tab(table);                                \
-    if (!keepTable) {                                \
-      tab = Table("tStMan_tmp.data", Table::Update); \
-    }                                                \
-    ExecFunc(funcName, tab, std::string());          \
-  }                                                  \
+#define updateTable(funcName)                           \
+  {                                                     \
+    Table tab(table);                                   \
+    if (!keepTable) {                                   \
+      tab = Table("tStManAll_tmp.data", Table::Update); \
+    }                                                   \
+    ExecFunc(funcName, tab, std::string());             \
+  }                                                     \
   checktab(table);
 
 // Define globally all data arrays (one array per column; outer axis is row).
@@ -556,7 +556,7 @@ void bindVirtual(SetupNewTable& newtab, const std::string& name) {
 }
 
 // Create a new table and fill a few cells with an empty array.
-// An empty table name defaults to tStMan_tmp.data.
+// An empty table name defaults to tStManAll_tmp.data.
 Table maketab(unsigned int nrrow, const DataManager& stman, bool tiled,
               const std::string& tabName = std::string(), bool addVirtual = false) {
   // Build the table description.
@@ -575,7 +575,7 @@ Table maketab(unsigned int nrrow, const DataManager& stman, bool tiled,
   addColDesc<std::string>(td, "sv", addVirtual);      // variable length string
   addColDesc<std::string>(td, "sf", addVirtual, 40);  // fixed length string
   // Now create a new table from the description.
-  std::string tname(tabName.empty() ? "tStMan_tmp.data" : tabName);
+  std::string tname(tabName.empty() ? "tStManAll_tmp.data" : tabName);
   SetupNewTable newtab(tname, td, Table::New);
   // Bind all columns to the storage manager and set the fixed shapes.
   newtab.bindAll(stman);
@@ -665,7 +665,7 @@ Table maketab(unsigned int nrrow, const DataManager& stman, bool tiled,
 void checknewtab(const Table& table, unsigned int nrrow, bool tiled) {
   Table tab(table);
   if (tab.isNull()) {
-    tab = Table("tStMan_tmp.data");
+    tab = Table("tStManAll_tmp.data");
   }
   AlwaysAssertExit(tab.nrow() == nrrow);
   // Make a subset of all except the last row, because the float and DComplex
@@ -699,7 +699,7 @@ void checknewtab(const Table& table, unsigned int nrrow, bool tiled) {
 void checktab(const Table& table) {
   Table tab(table);
   if (tab.isNull()) {
-    tab = Table("tStMan_tmp.data");
+    tab = Table("tStManAll_tmp.data");
   }
   ExecFunc(checkAll, tab, std::string());
 }
@@ -780,7 +780,7 @@ int main(int argc, const char* argv[]) {
       cout << "Testing ForwardColumnEngine ..." << endl;
       // Test ForwardColumn.
       StandardStMan stman(2000);
-      Table tab = maketab(nrrow, stman, false, "tStMan_tmp.datafc");
+      Table tab = maketab(nrrow, stman, false, "tStManAll_tmp.datafc");
       ForwardColumnEngine dataman(tab, "forwardcolumn");
       doTest(nrrow, dataman, true, false);
     }

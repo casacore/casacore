@@ -65,8 +65,8 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == 5, AipsError);
-      AlwaysAssert(sd.rms == sqrt(22.5 / 5.0), AipsError);
-      AlwaysAssert(sd.stddev == sqrt(0.625), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(22.5 / 5.0)), AipsError);
+      AlwaysAssert(near(sd.stddev, sqrt(0.625)), AipsError);
       AlwaysAssert(sd.sum == 10, AipsError);
       AlwaysAssert(sd.sumsq == 22.5, AipsError);
       AlwaysAssert(sd.variance == 0.625, AipsError);
@@ -77,7 +77,7 @@ int main() {
           cs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(cs.getStatistic(StatisticsData::NPTS) == 5, AipsError);
-      AlwaysAssert(cs.getStatistic(StatisticsData::RMS) == sqrt(22.5 / 5.0), AipsError);
+      AlwaysAssert(near(cs.getStatistic(StatisticsData::RMS), sqrt(22.5 / 5.0)), AipsError);
     }
     {
       // just another way of specifying the data
@@ -94,8 +94,8 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == 5, AipsError);
-      AlwaysAssert(sd.rms == sqrt(22.5 / 5.0), AipsError);
-      AlwaysAssert(sd.stddev == sqrt(0.625), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(22.5 / 5.0)), AipsError);
+      AlwaysAssert(near(sd.stddev, sqrt(0.625)), AipsError);
       AlwaysAssert(sd.sum == 10, AipsError);
       AlwaysAssert(sd.sumsq == 22.5, AipsError);
       AlwaysAssert(sd.variance == 0.625, AipsError);
@@ -106,7 +106,7 @@ int main() {
           cs1.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(cs1.getStatistic(StatisticsData::NPTS) == 5, AipsError);
-      AlwaysAssert(cs1.getStatistic(StatisticsData::RMS) == sqrt(22.5 / 5.0), AipsError);
+      AlwaysAssert(near(cs1.getStatistic(StatisticsData::RMS), sqrt(22.5 / 5.0)), AipsError);
     }
     {
       // two datasets
@@ -126,7 +126,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == 8, AipsError);
-      AlwaysAssert(sd.rms == sqrt(211.5 / 8.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(211.5 / 8.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 33, AipsError);
       AlwaysAssert(sd.sumsq == 211.5, AipsError);
@@ -138,7 +138,7 @@ int main() {
           cs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(cs.getStatistic(StatisticsData::NPTS) == 8, AipsError);
-      AlwaysAssert(cs.getStatistic(StatisticsData::RMS) == sqrt(211.5 / 8.0), AipsError);
+      AlwaysAssert(near(cs.getStatistic(StatisticsData::RMS), sqrt(211.5 / 8.0)), AipsError);
       // Now reverse the order that the datasets were added. results
       // should be the same except for min and max dataset locations
       cs.setData(v1.begin(), v1.size());
@@ -154,7 +154,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 1, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == 8, AipsError);
-      AlwaysAssert(sd.rms == sqrt(211.5 / 8.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(211.5 / 8.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 33, AipsError);
       AlwaysAssert(sd.sumsq == 211.5, AipsError);
@@ -166,7 +166,7 @@ int main() {
           cs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(1, 1),
           AipsError);
       AlwaysAssert(cs.getStatistic(StatisticsData::NPTS) == 8, AipsError);
-      AlwaysAssert(cs.getStatistic(StatisticsData::RMS) == sqrt(211.5 / 8.0), AipsError);
+      AlwaysAssert(near(cs.getStatistic(StatisticsData::RMS), sqrt(211.5 / 8.0)), AipsError);
     }
     {
       // Test accumulating as datasets are added.
@@ -239,7 +239,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 2, AipsError);
       AlwaysAssert(sd.npts == 6, AipsError);
-      AlwaysAssert(sd.rms == sqrt(201.5 / 6.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(201.5 / 6.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 29, AipsError);
       AlwaysAssert(sd.sumsq == 201.5, AipsError);
@@ -280,7 +280,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 4, AipsError);
       AlwaysAssert(sd.npts == 3, AipsError);
-      AlwaysAssert(sd.rms == sqrt(79.25 / 3.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(79.25 / 3.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 13.5, AipsError);
       AlwaysAssert(sd.sumsq == 79.25, AipsError);
@@ -314,7 +314,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 4, AipsError);
       AlwaysAssert(sd.npts == 3, AipsError);
-      AlwaysAssert(sd.rms == sqrt(79.25 / 3.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(79.25 / 3.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 13.5, AipsError);
       AlwaysAssert(sd.sumsq == 79.25, AipsError);
@@ -354,7 +354,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 4, AipsError);
       AlwaysAssert(sd.npts == 3, AipsError);
-      AlwaysAssert(sd.rms == sqrt(79.25 / 3.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(79.25 / 3.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 13.5, AipsError);
       AlwaysAssert(sd.sumsq == 79.25, AipsError);
@@ -388,7 +388,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == 7, AipsError);
-      AlwaysAssert(sd.rms == sqrt(529.0 / 20.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(529.0 / 20.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 82.0, AipsError);
       AlwaysAssert(sd.sumweights == 20.0, AipsError);
@@ -424,7 +424,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == 7, AipsError);
-      AlwaysAssert(sd.rms == sqrt(529.0 / 20.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(529.0 / 20.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 82.0, AipsError);
       AlwaysAssert(sd.sumweights == 20.0, AipsError);
@@ -465,7 +465,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 4, AipsError);
       AlwaysAssert(sd.npts == 3, AipsError);
-      AlwaysAssert(sd.rms == sqrt(195.25 / 11.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(195.25 / 11.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 40.5, AipsError);
       AlwaysAssert(sd.sumweights == 11.0, AipsError);
@@ -530,7 +530,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 4, AipsError);
       AlwaysAssert(sd.npts == 3, AipsError);
-      AlwaysAssert(sd.rms == sqrt(195.25 / 11.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(195.25 / 11.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 40.5, AipsError);
       AlwaysAssert(sd.sumweights == 11.0, AipsError);
@@ -581,7 +581,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 4, AipsError);
       AlwaysAssert(sd.npts == 3, AipsError);
-      AlwaysAssert(sd.rms == sqrt(195.25 / 11.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(195.25 / 11.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 40.5, AipsError);
       AlwaysAssert(sd.sumweights == 11.0, AipsError);
@@ -594,7 +594,7 @@ int main() {
           cs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 4),
           AipsError);
       AlwaysAssert(cs.getStatistic(StatisticsData::NPTS) == 3, AipsError);
-      AlwaysAssert(cs.getStatistic(StatisticsData::RMS) == sqrt(195.25 / 11.0), AipsError);
+      AlwaysAssert(near(cs.getStatistic(StatisticsData::RMS), sqrt(195.25 / 11.0)), AipsError);
     }
     {
       // integer weights, ranges, and masks
@@ -641,7 +641,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 4, AipsError);
       AlwaysAssert(sd.npts == 3, AipsError);
-      AlwaysAssert(sd.rms == sqrt(195.25 / 11.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(195.25 / 11.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 40.5, AipsError);
       AlwaysAssert(sd.sumweights == 11.0, AipsError);
@@ -654,7 +654,7 @@ int main() {
           cs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 4),
           AipsError);
       AlwaysAssert(cs.getStatistic(StatisticsData::NPTS) == 3, AipsError);
-      AlwaysAssert(cs.getStatistic(StatisticsData::RMS) == sqrt(195.25 / 11.0), AipsError);
+      AlwaysAssert(near(cs.getStatistic(StatisticsData::RMS), sqrt(195.25 / 11.0)), AipsError);
     }
     {
       // weights, masks
@@ -694,7 +694,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 4, AipsError);
       AlwaysAssert(sd.npts == 3, AipsError);
-      AlwaysAssert(sd.rms == sqrt(195.25 / 11.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(195.25 / 11.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 40.5, AipsError);
       AlwaysAssert(sd.sumweights == 11.0, AipsError);
@@ -740,7 +740,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 4, AipsError);
       AlwaysAssert(sd.npts == 3, AipsError);
-      AlwaysAssert(sd.rms == sqrt(195.25 / 11.0), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(195.25 / 11.0)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(variance)), AipsError);
       AlwaysAssert(sd.sum == 40.5, AipsError);
       AlwaysAssert(sd.sumweights == 11.0, AipsError);
@@ -1791,7 +1791,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eNpts)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -1803,7 +1803,7 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eNpts)), AipsError);
     }
     {
       // just another way of specifying the data
@@ -1825,7 +1825,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eNpts)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -1837,7 +1837,7 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eNpts)), AipsError);
     }
     {
       // two datasets
@@ -1860,7 +1860,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eNpts)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -1872,7 +1872,7 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eNpts)), AipsError);
       // Now reverse the order that the datasets were added. results
       // should be the same except for min and max dataset locations
       hfs.setData(v0.begin() + v0.size() / 2, v0.size() - v0.size() / 2);
@@ -1888,7 +1888,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 1, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eNpts)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -1900,7 +1900,7 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(1, 1),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eNpts)), AipsError);
     }
     {
       // verify that datasets cannot be accumulated as added
@@ -1937,8 +1937,8 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0 || sd.minpos.first == 1, AipsError);
       AlwaysAssert(sd.minpos.second == 2, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eNpts), AipsError);
-      AlwaysAssert(sd.stddev == sqrt(eVar), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eNpts)), AipsError);
+      AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
       AlwaysAssert(near(sd.variance, eVar), AipsError);
@@ -1950,7 +1950,7 @@ int main() {
               hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(1, 2),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eNpts)), AipsError);
     }
     {
       // data ranges
@@ -1995,7 +1995,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 0, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eNpts)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -2007,7 +2007,7 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 0),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eNpts)), AipsError);
     }
     {
       // mask
@@ -2048,7 +2048,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 3, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eNpts)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -2060,7 +2060,7 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 3),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eNpts)), AipsError);
     }
     {
       // mask and ranges
@@ -2110,7 +2110,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eNpts)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -2122,7 +2122,7 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eNpts), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eNpts)), AipsError);
     }
     {
       // weights
@@ -2170,7 +2170,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eSumWeights)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -2182,7 +2182,8 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eSumWeights)),
+                   AipsError);
     }
     {
       // integer weights
@@ -2231,7 +2232,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 1, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eSumWeights)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -2243,7 +2244,8 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 1),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eSumWeights)),
+                   AipsError);
     }
     {
       // weights and ranges
@@ -2301,7 +2303,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0 || sd.minpos.first == 1, AipsError);
       AlwaysAssert(sd.minpos.second == 2, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eSumWeights)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -2313,7 +2315,8 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 2),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eSumWeights)),
+                   AipsError);
     }
     {
       // integer weights and ranges
@@ -2372,7 +2375,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0 || sd.minpos.first == 1, AipsError);
       AlwaysAssert(sd.minpos.second == 2, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eSumWeights)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -2384,7 +2387,8 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 2),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eSumWeights)),
+                   AipsError);
     }
     {
       // weights, ranges, and masks
@@ -2446,7 +2450,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 2, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eSumWeights)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -2458,7 +2462,8 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 2),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eSumWeights)),
+                   AipsError);
     }
     {
       // integer weights, ranges, and masks
@@ -2521,7 +2526,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 2, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eSumWeights)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -2533,7 +2538,8 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 2),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eSumWeights)),
+                   AipsError);
     }
     {
       // weights, masks
@@ -2586,7 +2592,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 5, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eSumWeights)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -2598,7 +2604,8 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 5),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eSumWeights)),
+                   AipsError);
     }
     {
       // integer weights, masks
@@ -2652,7 +2659,7 @@ int main() {
       AlwaysAssert(sd.minpos.first == 0, AipsError);
       AlwaysAssert(sd.minpos.second == 5, AipsError);
       AlwaysAssert(sd.npts == eNpts, AipsError);
-      AlwaysAssert(sd.rms == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(sd.rms, sqrt(eSumSq / eSumWeights)), AipsError);
       AlwaysAssert(near(sd.stddev, sqrt(eVar)), AipsError);
       AlwaysAssert(sd.sum == eSum, AipsError);
       AlwaysAssert(sd.sumsq == eSumSq, AipsError);
@@ -2664,7 +2671,8 @@ int main() {
           hfs.getStatisticIndex(StatisticsData::MIN) == std::pair<int64_t COMMA int64_t>(0, 5),
           AipsError);
       AlwaysAssert(hfs.getStatistic(StatisticsData::NPTS) == eNpts, AipsError);
-      AlwaysAssert(hfs.getStatistic(StatisticsData::RMS) == sqrt(eSumSq / eSumWeights), AipsError);
+      AlwaysAssert(near(hfs.getStatistic(StatisticsData::RMS), sqrt(eSumSq / eSumWeights)),
+                   AipsError);
     }
     {
       // getMinMax(), two datasets
