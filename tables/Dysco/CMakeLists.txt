@@ -47,9 +47,9 @@ if(BUILD_TESTING)
       $<TARGET_OBJECTS:dyscostman-object>
       tests/runtests.cc
       tests/testbytepacking.cc
+      tests/testdictionary.cc
       tests/testdyscostman.cc
-      tests/testtimeblockencoder.cc
-      )
+      tests/testtimeblockencoder.cc)
     target_link_libraries(tDysco ${Boost_FILESYSTEM_LIBRARY} ${GSL_LIBRARIES} ${CMAKE_THREAD_LIBS_INIT} casa_tables casa_casa)
     add_test(tDysco tDysco)
   else()
