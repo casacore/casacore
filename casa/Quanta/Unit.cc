@@ -28,7 +28,6 @@
 #include <casacore/casa/Exceptions/Error.h>
 #include <casacore/casa/Quanta/Unit.h>
 #include <casacore/casa/Utilities/Regex.h>
-#include <casacore/casa/OS/malloc.h>
 #include <stdlib.h>
 #include <string.h>
 #include <string>

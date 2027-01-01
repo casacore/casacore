@@ -31,7 +31,6 @@
 #include <casacore/casa/aips.h>
 #include <casacore/casa/Utilities/Assert.h>
 #include <casacore/casa/Utilities/Copy.h>
-#include <casacore/casa/Utilities/DataType.h>
 #include <casacore/casa/Containers/Allocator.h>
 #include <cstddef>    // for ptrdiff_t
 #include <algorithm>  // for std:min/max
@@ -44,22 +43,6 @@
 #endif
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
-
-class BlockTrace {
- public:
-  // Set the trace size. The (de)allocation of Blocks with >= sz elements
-  // will be traced using the MemoryTrace class.
-  // A value 0 means no tracing.
-  static void setTraceSize(size_t sz);
-
- protected:
-  // Write alloc and free trace messages.
-  static void doTraceAlloc(const void *addr, size_t nelem, DataType type, size_t sz);
-  static void doTraceFree(const void *addr, size_t nelem, DataType type, size_t sz);
-
- protected:
-  static size_t itsTraceSize;
-};
 
 template <typename T>
 class Block;
@@ -137,7 +120,7 @@ class Block_internal_IsPointer {
 // </example>
 //
 template <class T>
-class Block : public BlockTrace {
+class Block {
  public:
   // Create a zero-length Block. Note that any index into this Block
   // is an error.
@@ -362,7 +345,6 @@ class Block : public BlockTrace {
       return;
     }
     T *tp = n > 0 ? allocator_p->allocate(n) : nullptr;
-    traceAlloc(tp, n);
     if (n > 0) {
       size_t start = 0;
       if (copyElements) {
@@ -371,7 +353,6 @@ class Block : public BlockTrace {
           try {
             allocator_p->construct(tp, nmin, array);
           } catch (...) {
-            traceFree(tp, n);
             allocator_p->deallocate(tp, n);
             throw;
           }
@@ -383,7 +364,6 @@ class Block : public BlockTrace {
           allocator_p->construct(&tp[start], n - start);
         } catch (...) {
           allocator_p->destroy(tp, start);
-          traceFree(tp, n);
           allocator_p->deallocate(tp, n);
           throw;
         }
@@ -424,12 +404,10 @@ class Block : public BlockTrace {
     size_t n = get_size() - 1;
     if (forceSmaller == true) {
       T *tp = n > 0 ? allocator_p->allocate(n) : nullptr;
-      traceAlloc(array, n);
       if (initPolicy == ArrayInitPolicies::INIT && n > 0) {
         try {
           allocator_p->construct(tp, n);
         } catch (...) {
-          traceFree(tp, n);
           allocator_p->deallocate(tp, n);
           throw;
         }
@@ -437,7 +415,6 @@ class Block : public BlockTrace {
       try {
         objcopy(tp, array, whichOne);
       } catch (...) {
-        traceFree(tp, n);
         allocator_p->deallocate(tp, n);
         throw;
       }
@@ -445,12 +422,10 @@ class Block : public BlockTrace {
         objcopy(tp + whichOne, array + whichOne + 1, get_size() - whichOne - 1);
       } catch (...) {
         allocator_p->destroy(tp, whichOne);
-        traceFree(tp, n);
         allocator_p->deallocate(tp, n);
         throw;
       }
       if (array && destroyPointer) {
-        traceFree(array, get_capacity());
         allocator_p->destroy(array, get_size());
         allocator_p->deallocate(array, get_capacity());
         array = nullptr;
@@ -486,7 +461,6 @@ class Block : public BlockTrace {
   void replaceStorage(size_t n, T *&storagePointer, bool takeOverStorage,
                       AllocSpec<Allocator> const &) {
     if (array && destroyPointer) {
-      traceFree(array, get_capacity());
       allocator_p->destroy(array, get_size());
       allocator_p->deallocate(array, get_capacity());
       array = nullptr;
@@ -604,17 +578,6 @@ class Block : public BlockTrace {
   // </group>
   // </group>
 
-  inline void traceAlloc(const void *addr, size_t sz) const {
-    if (itsTraceSize > 0 && sz >= itsTraceSize) {
-      doTraceAlloc(addr, sz, whatType<T>(), sizeof(T));
-    }
-  }
-  inline void traceFree(const void *addr, size_t sz) const {
-    if (itsTraceSize > 0 && sz >= itsTraceSize) {
-      doTraceFree(addr, sz, whatType<T>(), sizeof(T));
-    }
-  }
-
  private:
   static constexpr bool init_anyway() {
     return !(Block_internal_IsFundamental<T>::value || Block_internal_IsPointer<T>::value);
@@ -624,7 +587,6 @@ class Block : public BlockTrace {
     set_capacity(get_size());
     if (get_capacity() > 0) {
       array = allocator_p->allocate(get_capacity());
-      traceAlloc(array, get_capacity());
       if (initPolicy == ArrayInitPolicies::INIT) {
         try {
           allocator_p->construct(array, get_size());
@@ -646,7 +608,6 @@ class Block : public BlockTrace {
   }
   void dealloc() {
     if (array && destroyPointer) {
-      traceFree(array, get_capacity());
       allocator_p->deallocate(array, get_capacity());
       array = nullptr;
     }
