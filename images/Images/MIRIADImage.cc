@@ -271,7 +271,7 @@ unsigned int MIRIADImage::maximumCacheSize() const {
 
 void MIRIADImage::setMaximumCacheSize(unsigned int howManyPixels) {
   reopenIfNeeded();
-  const unsigned int sizeInBytes = howManyPixels * ValType::getTypeSize(dataType_p);
+  const uint64_t sizeInBytes = uint64_t{howManyPixels} * ValType::getTypeSize(dataType_p);
   pTiledFile_p->setMaximumCacheSize(sizeInBytes);
 }
 

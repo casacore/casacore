@@ -151,7 +151,12 @@ void TSMCube::showCacheStatistics(ostream& os) const {
     os << ">>> TSMCube cache statistics:" << endl;
     os << "cubeShape: " << cubeShape_p << endl;
     os << "tileShape: " << tileShape_p << endl;
-    os << "maxCacheSz:" << stmanPtr_p->maximumCacheSize() << " MiB" << endl;
+    const uint64_t maxBytes = stmanPtr_p->maximumCacheSizeBytes();
+    if (maxBytes % (1024 * 1024) == 0) {
+      os << "maxCacheSz:" << stmanPtr_p->maximumCacheSize() << " MiB" << endl;
+    } else {
+      os << "maxCacheSz:" << maxBytes << " bytes" << endl;
+    }
     cache_p->showStatistics(os);
     os << "<<<" << endl;
   }
@@ -641,21 +646,27 @@ unsigned int TSMCube::cacheSize() const {
   return cache_p->cacheSize();
 }
 
+// Keep at least one bucket and allow a 10% overdraft. Compare in 64 bits
+// before narrowing the bucket count, which can exceed UINT_MAX.
+static unsigned int limitCacheSize(unsigned int cacheSize, uint64_t maxBytes,
+                                   unsigned int bucketSize) {
+  if (maxBytes == 0) {
+    return cacheSize;
+  }
+  const uint64_t maxBuckets = std::max<uint64_t>(1, maxBytes / bucketSize);
+  if (cacheSize > maxBuckets && 10ULL * cacheSize > 11 * maxBuckets) {
+    return static_cast<unsigned int>(maxBuckets);
+  }
+  return cacheSize;
+}
+
 unsigned int TSMCube::validateCacheSize(unsigned int cacheSize) const {
-  return validateCacheSize(cacheSize, stmanPtr_p->maximumCacheSize(), bucketSize_p);
+  return limitCacheSize(cacheSize, stmanPtr_p->maximumCacheSizeBytes(), bucketSize_p);
 }
 
 unsigned int TSMCube::validateCacheSize(unsigned int cacheSize, unsigned int maxSizeMiB,
                                         unsigned int bucketSize) {
-  // An overdraft of 10% is allowed.
-  unsigned int maxnb =
-      std::max(1u, static_cast<unsigned int>(1024. * 1024. * maxSizeMiB / bucketSize));
-  if (maxSizeMiB > 0 && cacheSize > maxnb) {
-    if (10 * cacheSize > 11 * maxnb) {
-      return maxnb;
-    }
-  }
-  return cacheSize;
+  return limitCacheSize(cacheSize, uint64_t{maxSizeMiB} * 1024 * 1024, bucketSize);
 }
 
 void TSMCube::setCacheSize(unsigned int cacheSize, bool forceSmaller, bool userSet) {
@@ -692,15 +703,25 @@ void TSMCube::setCacheSize(const IPosition& sliceShape, const IPosition& windowS
 unsigned int TSMCube::calcCacheSize(const IPosition& sliceShape, const IPosition& windowStart,
                                     const IPosition& windowLength,
                                     const IPosition& axisPath) const {
-  return calcCacheSize(cubeShape_p, tileShape_p, extensible_p, sliceShape, windowStart,
-                       windowLength, axisPath, stmanPtr_p->maximumCacheSize(), bucketSize_p);
+  return calcCacheSizeWithByteLimit(cubeShape_p, tileShape_p, extensible_p, sliceShape, windowStart,
+                                    windowLength, axisPath, stmanPtr_p->maximumCacheSizeBytes(),
+                                    bucketSize_p);
 }
 
 unsigned int TSMCube::calcCacheSize(const IPosition& cubeShape, const IPosition& tileShape,
                                     bool extensible, const IPosition& sliceShape,
                                     const IPosition& windowStart, const IPosition& windowLength,
-                                    const IPosition& axisPath, unsigned int maxCacheSize,
+                                    const IPosition& axisPath, unsigned int maxCacheSizeMiB,
                                     unsigned int bucketSize) {
+  return calcCacheSizeWithByteLimit(cubeShape, tileShape, extensible, sliceShape, windowStart,
+                                    windowLength, axisPath, uint64_t{maxCacheSizeMiB} * 1024 * 1024,
+                                    bucketSize);
+}
+
+unsigned int TSMCube::calcCacheSizeWithByteLimit(
+    const IPosition& cubeShape, const IPosition& tileShape, bool extensible,
+    const IPosition& sliceShape, const IPosition& windowStart, const IPosition& windowLength,
+    const IPosition& axisPath, uint64_t maxBytes, unsigned int bucketSize) {
   unsigned int nrdim = cubeShape.nelements();
   if (sliceShape.nelements() > nrdim || windowStart.nelements() > nrdim ||
       windowLength.nelements() > nrdim || axisPath.nelements() > nrdim) {
@@ -789,7 +810,7 @@ unsigned int TSMCube::calcCacheSize(const IPosition& cubeShape, const IPosition&
         cacheSize *= sliceTiles(i);
       }
     }
-    if (cacheSize == validateCacheSize(cacheSize, maxCacheSize, bucketSize)) {
+    if (cacheSize == limitCacheSize(cacheSize, maxBytes, bucketSize)) {
       return cacheSize;
     }
     nrd = nr;

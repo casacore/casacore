@@ -184,6 +184,12 @@ int main() {
                                IPosition(4, 0, 1, 2, 3));
       pa1.getSlice(arr, sl);
       pa1.showCacheStatistics(cout);
+      pa1.setMaximumCacheSize(pa1.tileShape().product());
+      pa1.setCacheSizeInTiles(4);
+      AlwaysAssert(pa1.accessor().cacheSize(0) == 1, AipsError);
+      pa1.setMaximumCacheSize(1u << 30);
+      AlwaysAssert(pa1.maximumCacheSize() == (1u << 30), AipsError);
+      pa1.setMaximumCacheSize(0);
       pa = pa1;
       AlwaysAssert(pa.tileShape().isEqual(IPosition(4, 16, 16, 4, 32)), AipsError);
       arr = 9.0f;

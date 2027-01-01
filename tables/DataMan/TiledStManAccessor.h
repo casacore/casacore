@@ -144,7 +144,7 @@ class Record;
 //  // Set the maximum cache size of its tiled hypercube storage
 //  // manager TSMExample to 0.5 MiB.
 //  ROTiledStManAccessor accessor(table, "TSMExample");
-//  accessor.setMaximumCacheSize (512*1024);
+//  accessor.setMaximumCacheSizeBytes(512 * 1024);
 // </srcblock>
 // </example>
 
@@ -181,8 +181,14 @@ class ROTiledStManAccessor : public RODataManAccessor {
   // storage managers, is persistent.
   void setMaximumCacheSize(unsigned int nMiB);
 
-  // Get the maximum cache size (in MiB).
+  // Get the maximum cache size, rounded up to whole MiB.
   unsigned int maximumCacheSize() const;
+
+  // Set or get the exact non-persistent limit in bytes. Zero means unlimited.
+  // <group>
+  void setMaximumCacheSizeBytes(uint64_t nbytes);
+  uint64_t maximumCacheSizeBytes() const;
+  // </group>
 
   // Get the current cache size (in buckets) for the hypercube in
   // the given row.

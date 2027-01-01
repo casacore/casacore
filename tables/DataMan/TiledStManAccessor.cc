@@ -68,6 +68,13 @@ unsigned int ROTiledStManAccessor::maximumCacheSize() const {
   return dataManPtr_p->maximumCacheSize();
 }
 
+void ROTiledStManAccessor::setMaximumCacheSizeBytes(uint64_t nbytes) {
+  dataManPtr_p->setMaximumCacheSizeBytes(nbytes);
+}
+uint64_t ROTiledStManAccessor::maximumCacheSizeBytes() const {
+  return dataManPtr_p->maximumCacheSizeBytes();
+}
+
 unsigned int ROTiledStManAccessor::cacheSize(rownr_t rownr) const {
   return dataManPtr_p->cacheSize(rownr);
 }

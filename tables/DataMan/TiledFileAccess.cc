@@ -398,9 +398,11 @@ void TiledFileAccess::put(const Array<DComplex>& buffer, const Slicer& section) 
   buffer.freeStorage(dataPtr, deleteIt);
 }
 
-void TiledFileAccess::setMaximumCacheSize(uint64_t nbytes) { itsTSM->setMaximumCacheSize(nbytes); }
+void TiledFileAccess::setMaximumCacheSize(uint64_t nbytes) {
+  itsTSM->setMaximumCacheSizeBytes(nbytes);
+}
 
-uint64_t TiledFileAccess::maximumCacheSize() const { return itsTSM->maximumCacheSize(); }
+uint64_t TiledFileAccess::maximumCacheSize() const { return itsTSM->maximumCacheSizeBytes(); }
 
 IPosition TiledFileAccess::makeTileShape(const IPosition& arrayShape,
                                          unsigned int nrPixelsPerTile) {
