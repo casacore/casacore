@@ -27,6 +27,7 @@
 #define LATTICES_LATTICECONVOLVER_H
 
 // # Includes
+#include <memory>
 #include <casacore/casa/aips.h>
 #include <casacore/scimath/Mathematics/NumericTraits.h>
 #include <casacore/lattices/Lattices/TempLattice.h>
@@ -126,13 +127,13 @@ class LatticeConvolver {
                    bool doFast = false);
 
   // The copy constructor uses reference semantics
-  LatticeConvolver(const LatticeConvolver<T>& other);
+  LatticeConvolver(const LatticeConvolver<T>& other) = default;
 
   // The assignment operator also uses reference semantics
-  LatticeConvolver<T>& operator=(const LatticeConvolver<T>& other);
+  LatticeConvolver<T>& operator=(const LatticeConvolver<T>& other) = default;
 
   // The destructor does nothing special.
-  ~LatticeConvolver();
+  ~LatticeConvolver() = default;
 
   // Perform linear convolution of the model with the previously specified
   // psf. The supplied Lattices must be the same shape.
@@ -222,9 +223,9 @@ class LatticeConvolver {
   IPosition itsModelShape;
   ConvEnums::ConvType itsType;
   IPosition itsFFTShape;
-  TempLattice<typename NumericTraits<T>::ConjugateType>* itsXfr;
-  TempLattice<T>* itsPsf;
-  bool itsCachedPsf;
+  // Copies share the transforms. A const input keeps crfft from overwriting them.
+  std::shared_ptr<const TempLattice<typename NumericTraits<T>::ConjugateType>> itsXfr;
+  std::shared_ptr<const TempLattice<T>> itsPsf;
   bool doFast_p;
 };
 

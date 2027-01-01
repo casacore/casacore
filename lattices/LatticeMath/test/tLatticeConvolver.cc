@@ -66,6 +66,54 @@ int main() {
                    AipsError);
     }
     {
+      // Only the first axis is cropped. A second resize must keep the full PSF.
+      TempLattice<float> psf(IPosition(2, 11, 3));
+      psf.set(0.0f);
+      psf.putAt(1.0f, psf.shape() / 2);
+      psf.putAt(0.5f, IPosition(2, 0, 0));
+      TempLattice<float> recovered(psf.shape());
+      LatticeConvolver<float> c(psf, IPosition(2, 4, 8));
+      c.getPsf(recovered);
+      AlwaysAssert(allEQ(recovered.get(), psf.get()), AipsError);
+      c.resize(IPosition(2, 5, 8), ConvEnums::LINEAR);
+      c.getPsf(recovered);
+      AlwaysAssert(allEQ(recovered.get(), psf.get()), AipsError);
+      c.resize(psf.shape(), ConvEnums::CIRCULAR);
+      {
+        LatticeConvolver<float> copy(c);
+        copy.getPsf(recovered);
+        AlwaysAssert(allNearAbs(recovered.get(), psf.get(), 1e-6), AipsError);
+        copy.resize(IPosition(2, 4, 8), ConvEnums::LINEAR);
+        copy = c;
+      }
+      // Reading or replacing a copy's transfer function must leave c intact.
+      c.getPsf(recovered);
+      AlwaysAssert(allNearAbs(recovered.get(), psf.get(), 1e-6), AipsError);
+    }
+    {
+      // An impulse at the center reproduces an asymmetric PSF even
+      // with odd axes, before and after switching to fast convolution.
+      const IPosition shape(2, 5, 3);
+      TempLattice<float> psf(shape), model(shape), result(shape);
+      psf.set(0.0f);
+      psf.putAt(0.25f, IPosition(2, 0, 1));
+      psf.putAt(1.0f, shape / 2);
+      const Array<float> expected = psf.get().copy();
+      model.set(0.0f);
+      model.putAt(1.0f, shape / 2);
+      for (bool fast : {false, true}) {
+        LatticeConvolver<float> c(psf, fast);
+        c.convolve(result, model);
+        AlwaysAssert(allNearAbs(result.get(), expected, 1e-6), AipsError);
+        c.setFastConvolve();
+        c.getPsf(result);
+        AlwaysAssert(allNearAbs(result.get(), expected, 1e-6), AipsError);
+        c.linear(result, model);
+        AlwaysAssert(allNearAbs(result.get(), expected, 1e-6), AipsError);
+        AlwaysAssert(allEQ(psf.get(), expected), AipsError);
+      }
+    }
+    {
       // test 1-D convolution with a large variety of model/psf shapes
       const IPosition evenPsfShape(1, 10);
       TempLattice<float> evenPsf1D(evenPsfShape);
@@ -80,7 +128,7 @@ int main() {
         IPosition imageShape(1, 4);
         LatticeConvolver<float> c(evenPsf1D, imageShape);
         AlwaysAssert(c.shape() == imageShape, AipsError);
-        AlwaysAssert(c.fftShape() == IPosition(1, 7), AipsError);
+        AlwaysAssert(c.fftShape() == IPosition(1, 8), AipsError);
         AlwaysAssert(c.psfShape() == evenPsfShape, AipsError);
         AlwaysAssert(c.type() == ConvEnums::LINEAR, AipsError);
         {
@@ -308,7 +356,7 @@ int main() {
         IPosition imageShape(1, 4);
         LatticeConvolver<float> c(oddPsf1D, imageShape);
         AlwaysAssert(c.shape() == imageShape, AipsError);
-        AlwaysAssert(c.fftShape() == IPosition(1, 7), AipsError);
+        AlwaysAssert(c.fftShape() == IPosition(1, 8), AipsError);
         AlwaysAssert(c.psfShape() == oddPsfShape, AipsError);
         AlwaysAssert(c.type() == ConvEnums::LINEAR, AipsError);
         {
@@ -330,7 +378,7 @@ int main() {
         imageShape = IPosition(1, 5);
         c.resize(imageShape, ConvEnums::LINEAR);
         AlwaysAssert(c.shape() == imageShape, AipsError);
-        AlwaysAssert(c.fftShape() == IPosition(1, 9), AipsError);
+        AlwaysAssert(c.fftShape() == IPosition(1, 10), AipsError);
         AlwaysAssert(c.psfShape() == oddPsfShape, AipsError);
         AlwaysAssert(c.type() == ConvEnums::LINEAR, AipsError);
         {

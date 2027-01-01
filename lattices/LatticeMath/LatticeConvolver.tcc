@@ -48,11 +48,8 @@ LatticeConvolver<T>::LatticeConvolver(const Lattice<T>& psf, bool doFast)
       itsModelShape(itsPsfShape),
       itsType(ConvEnums::CIRCULAR),
       itsFFTShape(psf.ndim(), 0),
-      itsXfr(nullptr),
-      itsPsf(nullptr),
-      itsCachedPsf(false) {
+      doFast_p(doFast) {
   DebugAssert(itsPsfShape.product() != 0, AipsError);
-  doFast_p = doFast;
   makeXfr(psf);
 }
 
@@ -63,16 +60,13 @@ LatticeConvolver<T>::LatticeConvolver(const Lattice<T>& psf, const IPosition& mo
       itsModelShape(modelShape),
       itsType(ConvEnums::LINEAR),
       itsFFTShape(psf.ndim(), 0),
-      itsXfr(nullptr),
-      itsPsf(nullptr),
-      itsCachedPsf(false) {
+      doFast_p(doFast) {
   // Check that everything is the same dimension and that none of the
   // dimensions is zero length.
   DebugAssert(itsPsfShape.nelements() == itsModelShape.nelements(), AipsError);
   DebugAssert(itsPsfShape.product() != 0, AipsError);
   DebugAssert(itsModelShape.product() != 0, AipsError);
   // looks OK so make the transfer function
-  doFast_p = doFast;
   makeXfr(psf);
 }
 
@@ -83,61 +77,21 @@ LatticeConvolver<T>::LatticeConvolver(const Lattice<T>& psf, const IPosition& mo
       itsModelShape(modelShape),
       itsType(type),
       itsFFTShape(psf.ndim(), 0),
-      itsXfr(0),
-      itsPsf(0),
-      itsCachedPsf(false) {
+      doFast_p(doFast) {
   // Check that everything is the same dimension and that none of the
   // dimensions is zero length.
   DebugAssert(itsPsfShape.nelements() == itsModelShape.nelements(), AipsError);
   DebugAssert(itsPsfShape.product() != 0, AipsError);
   DebugAssert(itsModelShape.product() != 0, AipsError);
   // looks OK so make the psf
-  doFast_p = doFast;
   makeXfr(psf);
-}
-
-template <class T>
-LatticeConvolver<T>::LatticeConvolver(const LatticeConvolver<T>& other)
-    : itsPsfShape(other.itsPsfShape),
-      itsModelShape(other.itsModelShape),
-      itsType(other.itsType),
-      itsFFTShape(other.itsFFTShape),
-      itsXfr(other.itsXfr),
-      itsPsf(other.itsPsf),
-      itsCachedPsf(other.itsCachedPsf) {}
-
-template <class T>
-LatticeConvolver<T>& LatticeConvolver<T>::operator=(const LatticeConvolver<T>& other) {
-  if (this != &other) {
-    itsModelShape = other.itsModelShape;
-    itsPsfShape = other.itsPsfShape;
-    itsType = other.itsType;
-    itsFFTShape = other.itsFFTShape;
-    itsXfr = other.itsXfr;
-    itsPsf = other.itsPsf;
-    itsCachedPsf = other.itsCachedPsf;
-    doFast_p = other.doFast_p;
-  }
-  return *this;
-}
-
-template <class T>
-LatticeConvolver<T>::~LatticeConvolver() {
-  if (itsPsf) {
-    delete itsPsf;
-    itsPsf = nullptr;
-  }
-  if (itsXfr) {
-    delete itsXfr;
-    itsXfr = nullptr;
-  }
 }
 
 template <class T>
 void LatticeConvolver<T>::getPsf(Lattice<T>& psf) const {
   DebugAssert(psf.ndim() == itsPsfShape.nelements(), AipsError);
   DebugAssert(psf.shape() == itsPsfShape, AipsError);
-  if (itsCachedPsf) {  // used the cached Psf if possible
+  if (itsPsf) {
     itsPsf->copyDataTo(psf);
   } else {  // reconstruct the psf from the transfer function
     makePsf(psf);
@@ -210,7 +164,7 @@ void LatticeConvolver<T>::convolve(Lattice<T>& result, const Lattice<T>& model) 
     }
     // Do the forward transform
 
-    LatticeFFT::rcfft(fftModel, *modelPtr, true, doFast_p);
+    LatticeFFT::rcfft(fftModel, *modelPtr, !doFast_p);
     {  // Multiply the transformed model with the transfer function
       IPosition tileShape(itsXfr->niceCursorShape());
       const IPosition otherTileShape(fftModel.niceCursorShape());
@@ -226,10 +180,7 @@ void LatticeConvolver<T>::convolve(Lattice<T>& result, const Lattice<T>& model) 
       }
     }
     // Do the inverse transform
-    // We have done a fft with no shift to the psf and the incoming
-    // image to be convolved now we fft back and shift for the final
-    // image.
-    LatticeFFT::crfft(*resultPtr, fftModel, true, doFast_p);
+    LatticeFFT::crfft(*resultPtr, fftModel, !doFast_p);
     if (doPadding) {  // Unpad the result
       unpad(resultSlice, *resultPtr);
     }
@@ -278,7 +229,7 @@ void LatticeConvolver<T>::resize(const IPosition& modelShape, ConvEnums::ConvTyp
     if (newFFTShape == itsFFTShape) return;
   }
   // need to know the psf.
-  if (itsCachedPsf == false) {  // calculate the psf from the transfer function
+  if (!itsPsf) {  // calculate the psf from the transfer function
     TempLattice<T> psf(itsPsfShape, maxLatSize);
     makePsf(psf);
     makeXfr(psf);
@@ -342,8 +293,7 @@ void LatticeConvolver<T>::unpad(Lattice<T>& result, const Lattice<T>& paddedResu
 }
 
 // Requires that the itsType, itsPsfShape and itsModelShape data members are
-// initialised correctly and will initialise the itsFFTShape, itsXfr, itsPsf &
-// itsCachedPsf data members.
+// initialised correctly and will initialise the itsFFTShape, itsXfr and itsPsf.
 template <class T>
 void LatticeConvolver<T>::makeXfr(const Lattice<T>& psf) {
   //  cerr << "makeXfr" << endl;
@@ -367,36 +317,32 @@ void LatticeConvolver<T>::makeXfr(const Lattice<T>& psf) {
     IPosition XFRShape = itsFFTShape;
     XFRShape(0) = (XFRShape(0) + 2) / 2;
     //    XFRShape(1) = (XFRShape(1)/2+1)*2;
-    if (itsXfr) {
-      delete itsXfr;
-      itsXfr = nullptr;
-    }
-    itsXfr = new TempLattice<typename NumericTraits<T>::ConjugateType>(XFRShape, maxLatSize);
-    if (itsFFTShape == itsPsfShape) {  // no need to pad the psf
-      LatticeFFT::rcfft(*itsXfr, psf, true, doFast_p);
-    } else {  // need to pad the psf
+    auto xfr = std::make_shared<TempLattice<typename NumericTraits<T>::ConjugateType>>(
+        XFRShape, maxLatSize);
+    if (!doFast_p && itsFFTShape == itsPsfShape) {
+      LatticeFFT::rcfft(*xfr, psf);
+    } else {
       TempLattice<T> paddedPsf(itsFFTShape, maxLatSize);
       pad(paddedPsf, psf);
-      LatticeFFT::rcfft(*itsXfr, paddedPsf, true, doFast_p);
+      if (doFast_p) {
+        // Move the PSF center to the origin once so both model transforms
+        // can skip the shifts, even for odd lengths. myrcfft shifts its
+        // input in place, so always give it a private lattice.
+        LatticeFFT::myrcfft(*xfr, paddedPsf);
+      } else {
+        LatticeFFT::rcfft(*xfr, paddedPsf);
+      }
     }
+    itsXfr = xfr;
   }
-  // Only cache the psf if it cannot be reconstructed from the transfer
-  // function.
-  if (itsFFTShape < itsPsfShape) {
-    if (itsPsf) {
-      delete itsPsf;
-      itsPsf = nullptr;
-    }
-    itsPsf = new TempLattice<T>(itsPsfShape, 1);  // Prefer to put this on disk
-    itsPsf->copyData(psf);
-    itsCachedPsf = true;
-  } else {
-    if (itsPsf) {
-      delete itsPsf;
-      itsPsf = nullptr;
-    }
-    itsPsf = new TempLattice<T>();
-    itsCachedPsf = false;
+  // Cropping even one axis loses PSF samples. On resize, psf may already
+  // refer to the saved lattice, so keep it until the whole PSF fits.
+  if (itsPsfShape <= itsFFTShape) {
+    itsPsf.reset();
+  } else if (!itsPsf) {
+    auto saved = std::make_shared<TempLattice<T>>(itsPsfShape, 1);  // Prefer disk
+    saved->copyData(psf);
+    itsPsf = saved;
   }
   //  cerr << "makeXfr" << endl;
 }
@@ -451,7 +397,11 @@ IPosition LatticeConvolver<T>::calcFFTShape(const IPosition& psfShape, const IPo
 
 template <class T>
 void LatticeConvolver<T>::setFastConvolve() {
+  if (doFast_p) return;
+  TempLattice<T> psf(itsPsfShape, maxLatSize);
+  getPsf(psf);
   doFast_p = true;
+  makeXfr(psf);
 }
 
 // Local Variables:
