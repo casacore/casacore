@@ -48,20 +48,18 @@ AutoDiff<T> PoissonFunction<AutoDiff<T>>::eval(
   int xVal = static_cast<int>(x[0]);
   double lambdaVal = param_p[LAMBDA].value();
   double heightVal = param_p[HEIGHT].value();
-  tmp.value() =
-      heightVal * (pow(lambdaVal, xVal) * exp(-1 * lambdaVal) / Combinatorics::factorial(xVal));
+  const double probability = poissonProbability(xVal, lambdaVal);
+  tmp.value() = heightVal * probability;
   // get derivatives (assuming either all or none)
   if (tmp.nDerivatives() > 0) {
     for (unsigned int j = 0; j < tmp.nDerivatives(); j++) {
       tmp.deriv(j) = 0.0;
     }
     if (param_p.mask(LAMBDA)) {
-      tmp.deriv(LAMBDA) = heightVal * (xVal * pow(lambdaVal, xVal - 1) - pow(lambdaVal, xVal)) *
-                          exp(-1 * lambdaVal) / Combinatorics::factorial(xVal);
+      tmp.deriv(LAMBDA) = heightVal * (poissonProbability(xVal - 1, lambdaVal) - probability);
     }
     if (param_p.mask(HEIGHT)) {
-      tmp.deriv(HEIGHT) =
-          pow(lambdaVal, xVal) * exp(-1 * lambdaVal) / Combinatorics::factorial(xVal);
+      tmp.deriv(HEIGHT) = probability;
     }
   }
 

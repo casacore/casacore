@@ -34,6 +34,11 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 
 // # Forward declarations
 
+// Get the Poisson probability <src>lambda^x * exp(-lambda) / x!</src> of count
+// <src>x</src>. It is 0 if <src>x</src> is negative.
+template <class T>
+T poissonProbability(int x, const T &lambda);
+
 // <summary> A one dimensional Poisson function
 // </summary>
 

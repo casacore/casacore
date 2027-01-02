@@ -28,9 +28,19 @@
 #include <casacore/scimath/Functionals/PoissonFunction.h>
 #include <casacore/casa/BasicSL/Constants.h>
 #include <casacore/casa/BasicMath/Math.h>
-#include <casacore/scimath/Mathematics/Combinatorics.h>
+
+#include <cmath>
 
 namespace casacore {  // # NAMESPACE CASACORE - BEGIN
+
+template <class T>
+T poissonProbability(int x, const T &lambda) {
+  if (x < 0) return T(0);
+  if (x == 0) return exp(-1 * lambda);
+  // Scale lambda before taking the power, because lambda^x and x! overflow for large x.
+  const double count = x;
+  return pow(lambda * exp(-1 * (lambda + std::lgamma(count + 1)) / count), x);
+}
 
 // # Constructors
 
@@ -38,8 +48,7 @@ namespace casacore {  // # NAMESPACE CASACORE - BEGIN
 template <class T>
 T PoissonFunction<T>::eval(typename Function<T>::FunctionArg x) const {
   int xVal = static_cast<int>(x[0]);
-  return param_p[HEIGHT] *
-         (pow(param_p[LAMBDA], xVal) * exp(-1 * param_p[LAMBDA]) / Combinatorics::factorial(xVal));
+  return param_p[HEIGHT] * poissonProbability(xVal, param_p[LAMBDA]);
 }
 
 // # Member functions

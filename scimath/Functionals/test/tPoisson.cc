@@ -80,6 +80,20 @@ int main() {
   xvec = 7.0;
   AlwaysAssertExit(near(poisson1(xvec(0)), .043208063, ERROR_TOL));
 
+  // Counts whose factorial does not fit in an integer or a double
+  AlwaysAssertExit(near(PoissonFunction<double>(10.0)(13.0), 0.0729079462, ERROR_TOL));
+  AlwaysAssertExit(near(PoissonFunction<double>(30.0)(40.0), 0.0139434635, ERROR_TOL));
+  AlwaysAssertExit(near(PoissonFunction<double>(200.0)(200.0), 0.0281977277, ERROR_TOL));
+
+  // Derivatives at such a count
+  AutoDiff<double> lambda(30.0, 2, 0);
+  AutoDiff<double> height(2.0, 2, 1);
+  PoissonFunction<AutoDiff<double>> poissonAD(lambda, height);
+  AutoDiff<double> result = poissonAD(40.0);
+  AlwaysAssertExit(near(result.value(), 2 * 0.0139434635, ERROR_TOL));
+  AlwaysAssertExit(near(result.deriv(0), 2 * 0.00464782116, ERROR_TOL));
+  AlwaysAssertExit(near(result.deriv(1), 0.0139434635, ERROR_TOL));
+
   // Available parameters
   PoissonFunction<double> poisson2(poisson1);
   PoissonFunction<double> poisson3;
