@@ -34,11 +34,13 @@ quality high we have written down some guidelines for contributing, see below.
    compiler warnings introduced by adding it.
  * Use comments to explain intent, constraints, or surprising decisions.
    Omit comments that restate the code.
- * Use `constexpr` wherever possible.
+ * Use `constexpr` and `const` wherever possible.
  * Do not add `using namespace` directives to any file. Qualify names or
    import each symbol with its own declaration, such as `using myns::name;`.
    In public headers, qualify names or put individual using declarations
    inside the function that needs them.
+ * Use `std::` in front of classes such as std::string and std::vector,
+   and math functions such as std::cos. Don't use std:: in front of size_t.
   
 ## Contribution procedure
 
