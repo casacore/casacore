@@ -299,6 +299,10 @@ void BiweightStatistics<CASA_STATP>::_computeScaleSums(
 CASA_STATD
 void BiweightStatistics<CASA_STATP>::_computeStats() {
   ClassicalStatistics<CASA_STATP> cs(*this);
+  if (cs.getNPts() == 0) {
+    // As for the other algorithms, statistics without valid points are zero.
+    return;
+  }
   _location = cs.getMedian();
   _scale = C::probit_3_4 * cs.getMedianAbsDevMed();
   _npts = cs.getNPts();
@@ -371,7 +375,8 @@ void BiweightStatistics<CASA_STATP>::_doLocation() {
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = chunk.count - offset[idx8] < blockSize ? extra : blockSize;
+      uint64_t dataCount =
+          chunk.count - offset[idx8] / chunk.dataStride < blockSize ? extra : blockSize;
       _computeLocationSums(tsxw2[idx8], tsw2[idx8], dataIter[idx8], maskIter[idx8],
                            weightsIter[idx8], dataCount, chunk);
       ds.incrementThreadIters(dataIter[idx8], maskIter[idx8], weightsIter[idx8], offset[idx8],
@@ -422,7 +427,8 @@ void BiweightStatistics<CASA_STATP>::_doScale() {
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = chunk.count - offset[idx8] < blockSize ? extra : blockSize;
+      uint64_t dataCount =
+          chunk.count - offset[idx8] / chunk.dataStride < blockSize ? extra : blockSize;
       _computeScaleSums(tsx_M2w4[idx8], tww_4u2[idx8], dataIter[idx8], maskIter[idx8],
                         weightsIter[idx8], dataCount, chunk);
       ds.incrementThreadIters(dataIter[idx8], maskIter[idx8], weightsIter[idx8], offset[idx8],
@@ -479,7 +485,8 @@ void BiweightStatistics<CASA_STATP>::_doLocationAndScale() {
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = chunk.count - offset[idx8] < blockSize ? extra : blockSize;
+      uint64_t dataCount =
+          chunk.count - offset[idx8] / chunk.dataStride < blockSize ? extra : blockSize;
       _computeLocationAndScaleSums(tsxw2[idx8], tsw2[idx8], tsx_M2w4[idx8], tww_4u2[idx8],
                                    dataIter[idx8], maskIter[idx8], weightsIter[idx8], dataCount,
                                    chunk);

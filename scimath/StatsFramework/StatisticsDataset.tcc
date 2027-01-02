@@ -292,6 +292,7 @@ void StatisticsDataset<CASA_STATP>::initThreadVars(unsigned int& nBlocks, uint64
     std::advance(dataIter[idx8], offset[idx8]);
     if (_chunk.weights) {
       weightsIter[idx8] = *_chunk.weights;
+      std::advance(weightsIter[idx8], offset[idx8]);
     }
     if (_chunk.mask) {
       maskIter[idx8] = _chunk.mask->first;

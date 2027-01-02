@@ -57,186 +57,191 @@ class HingesFencesStatistics : public ConstrainedRangeStatistics<CASA_STATP> {
   // copy semantics
   HingesFencesStatistics(const HingesFencesStatistics<CASA_STATP>& other);
 
-  virtual ~HingesFencesStatistics();
+  ~HingesFencesStatistics() override;
 
   // copy semantics
   HingesFencesStatistics<CASA_STATP>& operator=(const HingesFencesStatistics<CASA_STATP>& other);
 
   // Clone this instance. Caller is responsible for deleting the returned
   // pointer.
-  virtual StatisticsAlgorithm<CASA_STATP>* clone() const;
+  StatisticsAlgorithm<CASA_STATP>* clone() const override;
 
   // get the algorithm that this object uses for computing stats
-  virtual StatisticsData::ALGORITHM algorithm() const { return StatisticsData::HINGESFENCES; };
+  StatisticsData::ALGORITHM algorithm() const override { return StatisticsData::HINGESFENCES; };
 
   // reset object to initial state. Clears all private fields including data,
   // accumulators, global range. It does not affect the fence factor (_f),
   // which was set at object construction.
-  virtual void reset();
+  void reset() override;
 
   // This class does not allow statistics to be calculated as datasets are
   // added, so an exception will be thrown if <src>c</src> is true.
-  void setCalculateAsAdded(bool c);
+  void setCalculateAsAdded(bool c) override;
 
  protected:
+  // The range depends on the data, so it has to be determined again.
+  void _addData() override {
+    _rangeIsSet = false;
+    _hasRange = false;
+    ConstrainedRangeStatistics<CASA_STATP>::_addData();
+  }
+
   // <group>
   // scan through the data set to determine the number of good (unmasked,
   // weight > 0, within range) points. The first with no mask, no ranges, and
   // no weights is trivial with npts = nr in this class, but is implemented
   // here so that derived classes may override it.
-  virtual void _accumNpts(uint64_t& npts, const DataIterator& dataStart, uint64_t nr,
-                          unsigned int dataStride) const;
+  void _accumNpts(uint64_t& npts, const DataIterator& dataStart, uint64_t nr,
+                  unsigned int dataStride) const override;
 
-  virtual void _accumNpts(uint64_t& npts, const DataIterator& dataStart, uint64_t nr,
-                          unsigned int dataStride, const DataRanges& ranges, bool isInclude) const;
+  void _accumNpts(uint64_t& npts, const DataIterator& dataStart, uint64_t nr,
+                  unsigned int dataStride, const DataRanges& ranges, bool isInclude) const override;
 
-  virtual void _accumNpts(uint64_t& npts, const DataIterator& dataBegin, uint64_t nr,
-                          unsigned int dataStride, const MaskIterator& maskBegin,
-                          unsigned int maskStride) const;
+  void _accumNpts(uint64_t& npts, const DataIterator& dataBegin, uint64_t nr,
+                  unsigned int dataStride, const MaskIterator& maskBegin,
+                  unsigned int maskStride) const override;
 
-  virtual void _accumNpts(uint64_t& npts, const DataIterator& dataBegin, uint64_t nr,
-                          unsigned int dataStride, const MaskIterator& maskBegin,
-                          unsigned int maskStride, const DataRanges& ranges, bool isInclude) const;
+  void _accumNpts(uint64_t& npts, const DataIterator& dataBegin, uint64_t nr,
+                  unsigned int dataStride, const MaskIterator& maskBegin, unsigned int maskStride,
+                  const DataRanges& ranges, bool isInclude) const override;
 
-  virtual void _accumNpts(uint64_t& npts, const DataIterator& dataBegin,
-                          const WeightsIterator& weightsBegin, uint64_t nr,
-                          unsigned int dataStride) const;
+  void _accumNpts(uint64_t& npts, const DataIterator& dataBegin,
+                  const WeightsIterator& weightsBegin, uint64_t nr,
+                  unsigned int dataStride) const override;
 
-  virtual void _accumNpts(uint64_t& npts, const DataIterator& dataBegin,
-                          const WeightsIterator& weightsBegin, uint64_t nr, unsigned int dataStride,
-                          const DataRanges& ranges, bool isInclude) const;
+  void _accumNpts(uint64_t& npts, const DataIterator& dataBegin,
+                  const WeightsIterator& weightsBegin, uint64_t nr, unsigned int dataStride,
+                  const DataRanges& ranges, bool isInclude) const override;
 
-  virtual void _accumNpts(uint64_t& npts, const DataIterator& dataBegin,
-                          const WeightsIterator& weightsBegin, uint64_t nr, unsigned int dataStride,
-                          const MaskIterator& maskBegin, unsigned int maskStride,
-                          const DataRanges& ranges, bool isInclude) const;
+  void _accumNpts(uint64_t& npts, const DataIterator& dataBegin,
+                  const WeightsIterator& weightsBegin, uint64_t nr, unsigned int dataStride,
+                  const MaskIterator& maskBegin, unsigned int maskStride, const DataRanges& ranges,
+                  bool isInclude) const override;
 
-  virtual void _accumNpts(uint64_t& npts, const DataIterator& dataBegin,
-                          const WeightsIterator& weightBegin, uint64_t nr, unsigned int dataStride,
-                          const MaskIterator& maskBegin, unsigned int maskStride) const;
+  void _accumNpts(uint64_t& npts, const DataIterator& dataBegin, const WeightsIterator& weightBegin,
+                  uint64_t nr, unsigned int dataStride, const MaskIterator& maskBegin,
+                  unsigned int maskStride) const override;
   // </group>
 
   // <group>
-  virtual void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
-                       const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride) const;
+  void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
+               const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride) const override;
 
-  virtual void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
-                       const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
-                       const DataRanges& ranges, bool isInclude) const;
+  void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
+               const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
+               const DataRanges& ranges, bool isInclude) const override;
 
-  virtual void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
-                       const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
-                       const MaskIterator& maskBegin, unsigned int maskStride) const;
+  void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
+               const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
+               const MaskIterator& maskBegin, unsigned int maskStride) const override;
 
-  virtual void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
-                       const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
-                       const MaskIterator& maskBegin, unsigned int maskStride,
-                       const DataRanges& ranges, bool isInclude) const;
+  void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
+               const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
+               const MaskIterator& maskBegin, unsigned int maskStride, const DataRanges& ranges,
+               bool isInclude) const override;
 
-  virtual void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
-                       const DataIterator& dataBegin, const WeightsIterator& weightsBegin,
-                       uint64_t nr, unsigned int dataStride) const;
+  void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
+               const DataIterator& dataBegin, const WeightsIterator& weightsBegin, uint64_t nr,
+               unsigned int dataStride) const override;
 
-  virtual void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
-                       const DataIterator& dataBegin, const WeightsIterator& weightsBegin,
-                       uint64_t nr, unsigned int dataStride, const DataRanges& ranges,
-                       bool isInclude) const;
+  void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
+               const DataIterator& dataBegin, const WeightsIterator& weightsBegin, uint64_t nr,
+               unsigned int dataStride, const DataRanges& ranges, bool isInclude) const override;
 
-  virtual void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
-                       const DataIterator& dataBegin, const WeightsIterator& weightsBegin,
-                       uint64_t nr, unsigned int dataStride, const MaskIterator& maskBegin,
-                       unsigned int maskStride, const DataRanges& ranges, bool isInclude) const;
+  void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
+               const DataIterator& dataBegin, const WeightsIterator& weightsBegin, uint64_t nr,
+               unsigned int dataStride, const MaskIterator& maskBegin, unsigned int maskStride,
+               const DataRanges& ranges, bool isInclude) const override;
 
-  virtual void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
-                       const DataIterator& dataBegin, const WeightsIterator& weightBegin,
-                       uint64_t nr, unsigned int dataStride, const MaskIterator& maskBegin,
-                       unsigned int maskStride) const;
+  void _minMax(std::shared_ptr<AccumType>& mymin, std::shared_ptr<AccumType>& mymax,
+               const DataIterator& dataBegin, const WeightsIterator& weightBegin, uint64_t nr,
+               unsigned int dataStride, const MaskIterator& maskBegin,
+               unsigned int maskStride) const override;
 
   // <group>
   // Sometimes we want the min, max, and npts all in one scan.
-  virtual void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
-                           std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
-                           uint64_t nr, unsigned int dataStride) const;
+  void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
+                   std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin, uint64_t nr,
+                   unsigned int dataStride) const override;
 
-  virtual void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
-                           std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
-                           uint64_t nr, unsigned int dataStride, const DataRanges& ranges,
-                           bool isInclude) const;
+  void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
+                   std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin, uint64_t nr,
+                   unsigned int dataStride, const DataRanges& ranges,
+                   bool isInclude) const override;
 
-  virtual void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
-                           std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
-                           uint64_t nr, unsigned int dataStride, const MaskIterator& maskBegin,
-                           unsigned int maskStride) const;
+  void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
+                   std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin, uint64_t nr,
+                   unsigned int dataStride, const MaskIterator& maskBegin,
+                   unsigned int maskStride) const override;
 
-  virtual void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
-                           std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
-                           uint64_t nr, unsigned int dataStride, const MaskIterator& maskBegin,
-                           unsigned int maskStride, const DataRanges& ranges, bool isInclude) const;
+  void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
+                   std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin, uint64_t nr,
+                   unsigned int dataStride, const MaskIterator& maskBegin, unsigned int maskStride,
+                   const DataRanges& ranges, bool isInclude) const override;
 
-  virtual void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
-                           std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
-                           const WeightsIterator& weightsBegin, uint64_t nr,
-                           unsigned int dataStride) const;
+  void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
+                   std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
+                   const WeightsIterator& weightsBegin, uint64_t nr,
+                   unsigned int dataStride) const override;
 
-  virtual void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
-                           std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
-                           const WeightsIterator& weightsBegin, uint64_t nr,
-                           unsigned int dataStride, const DataRanges& ranges, bool isInclude) const;
+  void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
+                   std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
+                   const WeightsIterator& weightsBegin, uint64_t nr, unsigned int dataStride,
+                   const DataRanges& ranges, bool isInclude) const override;
 
-  virtual void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
-                           std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
-                           const WeightsIterator& weightsBegin, uint64_t nr,
-                           unsigned int dataStride, const MaskIterator& maskBegin,
-                           unsigned int maskStride, const DataRanges& ranges, bool isInclude) const;
+  void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
+                   std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
+                   const WeightsIterator& weightsBegin, uint64_t nr, unsigned int dataStride,
+                   const MaskIterator& maskBegin, unsigned int maskStride, const DataRanges& ranges,
+                   bool isInclude) const override;
 
-  virtual void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
-                           std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
-                           const WeightsIterator& weightBegin, uint64_t nr, unsigned int dataStride,
-                           const MaskIterator& maskBegin, unsigned int maskStride) const;
+  void _minMaxNpts(uint64_t& npts, std::shared_ptr<AccumType>& mymin,
+                   std::shared_ptr<AccumType>& mymax, const DataIterator& dataBegin,
+                   const WeightsIterator& weightBegin, uint64_t nr, unsigned int dataStride,
+                   const MaskIterator& maskBegin, unsigned int maskStride) const override;
   // </group>
 
   // <group>
   // no weights, no mask, no ranges
-  virtual void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood,
-                                LocationType& location, const DataIterator& dataBegin, uint64_t nr,
-                                unsigned int dataStride);
+  void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood, LocationType& location,
+                        const DataIterator& dataBegin, uint64_t nr,
+                        unsigned int dataStride) override;
 
   // no weights, no mask
-  virtual void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood,
-                                LocationType& location, const DataIterator& dataBegin, uint64_t nr,
-                                unsigned int dataStride, const DataRanges& ranges, bool isInclude);
+  void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood, LocationType& location,
+                        const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
+                        const DataRanges& ranges, bool isInclude) override;
 
-  virtual void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood,
-                                LocationType& location, const DataIterator& dataBegin, uint64_t nr,
-                                unsigned int dataStride, const MaskIterator& maskBegin,
-                                unsigned int maskStride);
+  void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood, LocationType& location,
+                        const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
+                        const MaskIterator& maskBegin, unsigned int maskStride) override;
 
-  virtual void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood,
-                                LocationType& location, const DataIterator& dataBegin, uint64_t nr,
-                                unsigned int dataStride, const MaskIterator& maskBegin,
-                                unsigned int maskStride, const DataRanges& ranges, bool isInclude);
+  void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood, LocationType& location,
+                        const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
+                        const MaskIterator& maskBegin, unsigned int maskStride,
+                        const DataRanges& ranges, bool isInclude) override;
   // </group>
 
   // <group>
   // has weights, but no mask, no ranges
-  virtual void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
-                              const DataIterator& dataBegin, const WeightsIterator& weightsBegin,
-                              uint64_t nr, unsigned int dataStride);
+  void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
+                      const DataIterator& dataBegin, const WeightsIterator& weightsBegin,
+                      uint64_t nr, unsigned int dataStride) override;
 
-  virtual void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
-                              const DataIterator& dataBegin, const WeightsIterator& weightsBegin,
-                              uint64_t nr, unsigned int dataStride, const DataRanges& ranges,
-                              bool isInclude);
+  void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
+                      const DataIterator& dataBegin, const WeightsIterator& weightsBegin,
+                      uint64_t nr, unsigned int dataStride, const DataRanges& ranges,
+                      bool isInclude) override;
 
-  virtual void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
-                              const DataIterator& dataBegin, const WeightsIterator& weightBegin,
-                              uint64_t nr, unsigned int dataStride, const MaskIterator& maskBegin,
-                              unsigned int maskStride);
+  void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
+                      const DataIterator& dataBegin, const WeightsIterator& weightBegin,
+                      uint64_t nr, unsigned int dataStride, const MaskIterator& maskBegin,
+                      unsigned int maskStride) override;
 
-  virtual void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
-                              const DataIterator& dataBegin, const WeightsIterator& weightBegin,
-                              uint64_t nr, unsigned int dataStride, const MaskIterator& maskBegin,
-                              unsigned int maskStride, const DataRanges& ranges, bool isInclude);
+  void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
+                      const DataIterator& dataBegin, const WeightsIterator& weightBegin,
+                      uint64_t nr, unsigned int dataStride, const MaskIterator& maskBegin,
+                      unsigned int maskStride, const DataRanges& ranges, bool isInclude) override;
   // </group>
 
  private:
@@ -245,7 +250,7 @@ class HingesFencesStatistics : public ConstrainedRangeStatistics<CASA_STATP> {
   double _f;
   bool _rangeIsSet{false}, _hasRange{false};
 
-  void _setRange();
+  void _setRange() override;
 };
 
 }  // namespace casacore

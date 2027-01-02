@@ -62,17 +62,17 @@ class FitToHalfStatistics : public ConstrainedRangeStatistics<CASA_STATP> {
   // copy semantics
   FitToHalfStatistics(const FitToHalfStatistics<CASA_STATP>& other);
 
-  virtual ~FitToHalfStatistics();
+  ~FitToHalfStatistics() override;
 
   // copy semantics
   FitToHalfStatistics<CASA_STATP>& operator=(const FitToHalfStatistics<CASA_STATP>& other);
 
   // Clone this instance. Caller is responsible for deleting the returned
   // pointer.
-  virtual StatisticsAlgorithm<CASA_STATP>* clone() const;
+  StatisticsAlgorithm<CASA_STATP>* clone() const override;
 
   // get the algorithm that this object uses for computing stats
-  virtual StatisticsData::ALGORITHM algorithm() const { return StatisticsData::FITTOHALF; };
+  StatisticsData::ALGORITHM algorithm() const override { return StatisticsData::FITTOHALF; };
 
   // The median is just the center value, so none of the parameters to this
   // method are used.
@@ -80,7 +80,7 @@ class FitToHalfStatistics : public ConstrainedRangeStatistics<CASA_STATP> {
                       std::shared_ptr<AccumType> knownMin = nullptr,
                       std::shared_ptr<AccumType> knownMax = nullptr,
                       unsigned int binningThreshholdSizeBytes = 4096 * 4096,
-                      bool persistSortedArray = false, unsigned int nBins = 10000);
+                      bool persistSortedArray = false, unsigned int nBins = 10000) override;
 
   // <group>
   // In the following group of methods, if the size of the composite dataset
@@ -117,14 +117,16 @@ class FitToHalfStatistics : public ConstrainedRangeStatistics<CASA_STATP> {
                                   std::shared_ptr<AccumType> knownMin = nullptr,
                                   std::shared_ptr<AccumType> knownMax = nullptr,
                                   unsigned int binningThreshholdSizeBytes = 4096 * 4096,
-                                  bool persistSortedArray = false, unsigned int nBins = 10000);
+                                  bool persistSortedArray = false,
+                                  unsigned int nBins = 10000) override;
 
   // get the median of the absolute deviation about the median of the data.
   AccumType getMedianAbsDevMed(std::shared_ptr<uint64_t> knownNpts = nullptr,
                                std::shared_ptr<AccumType> knownMin = nullptr,
                                std::shared_ptr<AccumType> knownMax = nullptr,
                                unsigned int binningThreshholdSizeBytes = 4096 * 4096,
-                               bool persistSortedArray = false, unsigned int nBins = 10000);
+                               bool persistSortedArray = false,
+                               unsigned int nBins = 10000) override;
 
   // Get the specified quantiles. <src>fractions</src> must be between 0 and
   // 1, noninclusive.
@@ -134,85 +136,95 @@ class FitToHalfStatistics : public ConstrainedRangeStatistics<CASA_STATP> {
                                            std::shared_ptr<AccumType> knownMax = nullptr,
                                            unsigned int binningThreshholdSizeBytes = 4096 * 4096,
                                            bool persistSortedArray = false,
-                                           unsigned int nBins = 10000);
+                                           unsigned int nBins = 10000) override;
   // </group>
 
   // scan the dataset(s) that have been added, and find the min and max.
   // This method may be called even if setStatsToCaclulate has been called and
   // MAX and MIN has been excluded.
-  virtual void getMinMax(AccumType& mymin, AccumType& mymax);
+  void getMinMax(AccumType& mymin, AccumType& mymax) override;
 
   // scan the dataset(s) that have been added, and find the number of good
   // points. This method may be called even if setStatsToCaclulate has been
   // called and NPTS has been excluded. If setCalculateAsAdded(true) has
   // previously been called after this object has been (re)initialized, an
   // exception will be thrown.
-  uint64_t getNPts();
+  uint64_t getNPts() override;
 
   // reset object to initial state. Clears all private fields including data,
   // accumulators, global range. It does not affect the center type, center
   // value, or which "side" to use which were set at construction.
-  virtual void reset();
+  void reset() override;
 
   // This class does not allow statistics to be calculated as datasets are
   // added, so an exception will be thrown if <src>c</src> is true.
-  void setCalculateAsAdded(bool c);
+  void setCalculateAsAdded(bool c) override;
 
   // Override base class method by requiring mean to be computed in addition
   // to what is added in stats if the requested center value is CMEAN.
-  virtual void setStatsToCalculate(std::set<StatisticsData::STATS>& stats);
+  void setStatsToCalculate(std::set<StatisticsData::STATS>& stats) override;
 
  protected:
-  virtual StatsData<AccumType> _getInitialStats() const;
+  // The range depends on the data, so it has to be determined again.
+  void _addData() override {
+    _doMedAbsDevMed = false;
+    _rangeIsSet = false;
+    _realMax.reset();
+    _realMin.reset();
+    ConstrainedRangeStatistics<CASA_STATP>::_addData();
+  }
 
-  virtual StatsData<AccumType> _getStatistics();
+  StatsData<AccumType> _getInitialStats() const override;
 
-  inline StatsData<AccumType>& _getStatsData() { return _statsData; }
+  StatsData<AccumType> _getStatistics() override;
 
-  inline const StatsData<AccumType>& _getStatsData() const { return _statsData; }
+  inline StatsData<AccumType>& _getStatsData() override { return _statsData; }
+
+  inline const StatsData<AccumType>& _getStatsData() const override { return _statsData; }
 
   // <group>
   // no weights, no mask, no ranges
   void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood, LocationType& location,
-                        const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride);
+                        const DataIterator& dataBegin, uint64_t nr,
+                        unsigned int dataStride) override;
 
   // no weights, no mask
   void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood, LocationType& location,
                         const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
-                        const DataRanges& ranges, bool isInclude);
+                        const DataRanges& ranges, bool isInclude) override;
 
   void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood, LocationType& location,
                         const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
-                        const MaskIterator& maskBegin, unsigned int maskStride);
+                        const MaskIterator& maskBegin, unsigned int maskStride) override;
 
   void _unweightedStats(StatsData<AccumType>& stats, uint64_t& ngood, LocationType& location,
                         const DataIterator& dataBegin, uint64_t nr, unsigned int dataStride,
                         const MaskIterator& maskBegin, unsigned int maskStride,
-                        const DataRanges& ranges, bool isInclude);
+                        const DataRanges& ranges, bool isInclude) override;
   // </group>
 
-  void _updateDataProviderMaxMin(const StatsData<AccumType>& threadStats);
+  void _updateDataProviderMaxMin(const StatsData<AccumType>& threadStats) override;
 
   // <group>
   // has weights, but no mask, no ranges
   void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
                       const DataIterator& dataBegin, const WeightsIterator& weightsBegin,
-                      uint64_t nr, unsigned int dataStride);
+                      uint64_t nr, unsigned int dataStride) override;
 
   void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
                       const DataIterator& dataBegin, const WeightsIterator& weightsBegin,
                       uint64_t nr, unsigned int dataStride, const DataRanges& ranges,
-                      bool isInclude);
+                      bool isInclude) override;
 
   void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
                       const DataIterator& dataBegin, const WeightsIterator& weightBegin,
                       uint64_t nr, unsigned int dataStride, const MaskIterator& maskBegin,
-                      unsigned int maskStride);
+                      unsigned int maskStride) override;
 
   void _weightedStats(StatsData<AccumType>& stats, LocationType& location,
                       const DataIterator& dataBegin, const WeightsIterator& weightBegin,
                       uint64_t nr, unsigned int dataStride, const MaskIterator& maskBegin,
-                      unsigned int maskStride, const DataRanges& ranges, bool isInclude);
+                      unsigned int maskStride, const DataRanges& ranges, bool isInclude) override;
   // </group>
 
  private:
@@ -237,7 +249,7 @@ class FitToHalfStatistics : public ConstrainedRangeStatistics<CASA_STATP> {
   // get the min/max of the real portion only of the dataset
   void _getRealMinMax(AccumType& realMin, AccumType& realMax);
 
-  void _setRange();
+  void _setRange() override;
 };
 
 }  // namespace casacore

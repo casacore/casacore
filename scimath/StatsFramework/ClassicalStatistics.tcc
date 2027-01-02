@@ -78,7 +78,7 @@ ClassicalStatistics<CASA_STATP>& ClassicalStatistics<CASA_STATP>::operator=(
     return *this;
   }
   StatisticsAlgorithm<CASA_STATP>::operator=(other);
-  _statsData = copy(_statsData);
+  _statsData = copy(other._statsData);
   _calculateAsAdded = other._calculateAsAdded;
   _doMaxMin = other._doMaxMin;
   _mustAccumulate = other._mustAccumulate;
@@ -275,14 +275,20 @@ void ClassicalStatistics<CASA_STATP>::setStatsToCalculate(std::set<StatisticsDat
 
 CASA_STATD
 void ClassicalStatistics<CASA_STATP>::_addData() {
-  _qComputer->_setSortedArray(std::vector<AccumType>());
-  _getStatsData().median = NULL;
+  if (!_calculateAsAdded) {
+    // Values obtained for the data sets added before are not valid anymore.
+    _getStatsData().npts = 0;
+    _getStatsData().min.reset();
+    _getStatsData().max.reset();
+  }
+  _qComputer->reset();
+  _getStatsData().median.reset();
+  _getStatsData().medAbsDevMed.reset();
   _mustAccumulate = true;
   if (_calculateAsAdded) {
     // just need to call it, don't need the return value here
     _getStatistics();
     StatisticsAlgorithm<CASA_STATP>::reset();
-    _qComputer->reset();
   }
 }
 
@@ -374,6 +380,10 @@ StatsData<AccumType> ClassicalStatistics<CASA_STATP>::_getStatistics() {
     return copy(stats);
   }
   auto& ds = this->_getDataset();
+  if (!_calculateAsAdded) {
+    // All data sets are accumulated, so start counting at the first one.
+    ds.resetIDataset();
+  }
   ds.initIterators();
   unsigned int nThreadsMax = StatisticsUtilities<AccumType>::nThreadsMax(ds.getDataProvider());
   std::unique_ptr<StatsData<AccumType>[]> tStats(
@@ -408,9 +418,10 @@ StatsData<AccumType> ClassicalStatistics<CASA_STATP>::_getStatistics() {
     for (unsigned int i = 0; i < nBlocks; ++i) {
       uint64_t ngood = 0;
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = (chunk.count - offset[idx8]) < ClassicalStatisticsData::BLOCK_SIZE
-                               ? extra
-                               : ClassicalStatisticsData::BLOCK_SIZE;
+      uint64_t dataCount =
+          (chunk.count - offset[idx8] / chunk.dataStride) < ClassicalStatisticsData::BLOCK_SIZE
+              ? extra
+              : ClassicalStatisticsData::BLOCK_SIZE;
       LocationType location(ds.iDataset(), offset[idx8]);
       _computeStats(tStats[idx8], ngood, location, dataIter[idx8], maskIter[idx8],
                     weightsIter[idx8], dataCount, chunk);
@@ -442,9 +453,10 @@ StatsData<AccumType> ClassicalStatistics<CASA_STATP>::_getStatistics() {
       xstats.push_back(s);
     }
   }
-  if (stats.npts > 0) {
+  if (_calculateAsAdded && stats.npts > 0) {
     // we've accumulated some stats previously so we must
-    // account for that here
+    // account for that here. If not calculating as added, all data sets
+    // have been accumulated again above, so nothing has to be added.
     xstats.push_back(stats);
   }
   auto vstats = StatisticsUtilities<AccumType>::combine(xstats);
@@ -704,9 +716,10 @@ void ClassicalStatistics<CASA_STATP>::_doMinMax(AccumType& datamin, AccumType& d
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = (chunk.count - offset[idx8]) < ClassicalStatisticsData::BLOCK_SIZE
-                               ? extra
-                               : ClassicalStatisticsData::BLOCK_SIZE;
+      uint64_t dataCount =
+          (chunk.count - offset[idx8] / chunk.dataStride) < ClassicalStatisticsData::BLOCK_SIZE
+              ? extra
+              : ClassicalStatisticsData::BLOCK_SIZE;
       _computeMinMax(tmax[idx8], tmin[idx8], dataIter[idx8], maskIter[idx8], weightsIter[idx8],
                      dataCount, chunk);
       ds.incrementThreadIters(dataIter[idx8], maskIter[idx8], weightsIter[idx8], offset[idx8],
@@ -805,9 +818,10 @@ uint64_t ClassicalStatistics<CASA_STATP>::_doMinMaxNpts(AccumType& datamin, Accu
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = (chunk.count - offset[idx8]) < ClassicalStatisticsData::BLOCK_SIZE
-                               ? extra
-                               : ClassicalStatisticsData::BLOCK_SIZE;
+      uint64_t dataCount =
+          (chunk.count - offset[idx8] / chunk.dataStride) < ClassicalStatisticsData::BLOCK_SIZE
+              ? extra
+              : ClassicalStatisticsData::BLOCK_SIZE;
       _computeMinMaxNpts(npts[idx8], tmax[idx8], tmin[idx8], dataIter[idx8], maskIter[idx8],
                          weightsIter[idx8], dataCount, chunk);
       ds.incrementThreadIters(dataIter[idx8], maskIter[idx8], weightsIter[idx8], offset[idx8],
@@ -904,9 +918,10 @@ uint64_t ClassicalStatistics<CASA_STATP>::_doNpts() {
 #endif
     for (unsigned int i = 0; i < nBlocks; ++i) {
       unsigned int idx8 = StatisticsUtilities<AccumType>::threadIdx();
-      uint64_t dataCount = (chunk.count - offset[idx8]) < ClassicalStatisticsData::BLOCK_SIZE
-                               ? extra
-                               : ClassicalStatisticsData::BLOCK_SIZE;
+      uint64_t dataCount =
+          (chunk.count - offset[idx8] / chunk.dataStride) < ClassicalStatisticsData::BLOCK_SIZE
+              ? extra
+              : ClassicalStatisticsData::BLOCK_SIZE;
       _computeNpts(npts[idx8], dataIter[idx8], maskIter[idx8], weightsIter[idx8], dataCount, chunk);
       ds.incrementThreadIters(dataIter[idx8], maskIter[idx8], weightsIter[idx8], offset[idx8],
                               nthreads);
@@ -920,7 +935,6 @@ uint64_t ClassicalStatistics<CASA_STATP>::_doNpts() {
     unsigned int idx8 = i * ClassicalStatisticsData::CACHE_PADDING;
     myNpts += npts[idx8];
   }
-  ThrowIf(myNpts == 0, "No valid data found");
   return myNpts;
 }
 

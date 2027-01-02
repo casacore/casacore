@@ -65,31 +65,39 @@ class ChauvenetCriterionStatistics : public ConstrainedRangeStatistics<CASA_STAT
 
   ChauvenetCriterionStatistics(const ChauvenetCriterionStatistics<CASA_STATP>& other);
 
-  virtual ~ChauvenetCriterionStatistics();
+  ~ChauvenetCriterionStatistics() override;
 
   // copy semantics
   ChauvenetCriterionStatistics<CASA_STATP>& operator=(
       const ChauvenetCriterionStatistics<CASA_STATP>& other);
 
   // Clone this instance
-  virtual StatisticsAlgorithm<CASA_STATP>* clone() const;
+  StatisticsAlgorithm<CASA_STATP>* clone() const override;
 
   // get the algorithm that this object uses for computing stats
-  virtual StatisticsData::ALGORITHM algorithm() const {
+  StatisticsData::ALGORITHM algorithm() const override {
     return StatisticsData::CHAUVENETCRITERION;
   };
 
   // reset object to initial state. Clears all private fields including data,
   // accumulators, global range. It does not affect the fence factor (_f),
   // which was set at object construction.
-  virtual void reset();
+  void reset() override;
 
   // This class does not allow statistics to be calculated as datasets are
   // added, so an exception will be thrown if <src>c</src> is true.
-  void setCalculateAsAdded(bool c);
+  void setCalculateAsAdded(bool c) override;
 
   // get the number of iterations
   unsigned int getNiter() const { return _niter; }
+
+ protected:
+  // The range depends on the data, so it has to be determined again.
+  void _addData() override {
+    _rangeIsSet = false;
+    _niter = 0;
+    ConstrainedRangeStatistics<CASA_STATP>::_addData();
+  }
 
  private:
   double _zscore{-1};
@@ -97,7 +105,7 @@ class ChauvenetCriterionStatistics : public ConstrainedRangeStatistics<CASA_STAT
   bool _rangeIsSet{false};
   unsigned int _niter{0};
 
-  void _setRange();
+  void _setRange() override;
 };
 
 }  // namespace casacore
