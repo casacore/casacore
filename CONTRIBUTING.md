@@ -17,8 +17,31 @@ quality high we have written down some guidelines for contributing, see below.
  * If you add a function or method, add a test for it add it to the doxygen
    documentation.
  * The tested code coverage line count should increase, not decrease.
- * Follow the google style code as much as possible [2].
 
+## Rules for new C++ code and tests
+
+ * Write all new tests with Boost.Test. Do not add test cases to the legacy
+   casacore test framework. See [tString.cc](casa/BasicSL/test/tString.cc)
+   for an example and [casa/CMakeLists.txt](casa/CMakeLists.txt) for how it is
+   registered.
+ * C++20 is the minimum supported standard. You may use C++20 features.
+ * Follow the Google C++ Style Guide [2] for naming and style in new code.
+   Use the repository's [.clang-format](.clang-format) for formatting.
+ * Prefer explicit types. Use `auto` when type deduction is needed or when
+   the type is already clear and spelling it out would repeat information,
+   as in `auto count = std::make_unique<int>(0);`.
+ * Mark every overriding virtual function with `override` and fix any
+   compiler warnings introduced by adding it.
+ * Use comments to explain intent, constraints, or surprising decisions.
+   Omit comments that restate the code.
+ * Use `constexpr` and `const` wherever possible.
+ * Do not add `using namespace` directives to any file. Qualify names or
+   import each symbol with its own declaration, such as `using myns::name;`.
+   In public headers, qualify names or put individual using declarations
+   inside the function that needs them.
+ * Use `std::` in front of classes such as std::string and std::vector,
+   and math functions such as std::cos. Don't use std:: in front of size_t.
+  
 ## Contribution procedure
 
  1. Create a github account, setup SSH keys.
