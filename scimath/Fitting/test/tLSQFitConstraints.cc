@@ -18,7 +18,7 @@ namespace {
 struct ConstrainedFit {
   LSQFit fit{2, 1};
   Record record;
-  String error;
+  std::string error;
 
   ConstrainedFit() {
     const double constraint[] = {1, -1}, first[] = {1, 0}, second[] = {0, 1};
@@ -39,7 +39,7 @@ void checkSolution(LSQFit &fit) {
 }
 
 void checkStreamError(unsigned int nun, unsigned int ncon, unsigned int count,
-                      unsigned int available, const String &expected) {
+                      unsigned int available, const std::string &expected) {
   AipsIO stream(std::make_shared<MemoryIO>());
   stream.putstart("lfit", 1);
   stream << 0u << nun << ncon << 1e-12 << 1e-3 << 1.0 << 0u << 0u;
@@ -78,7 +78,7 @@ BOOST_FIXTURE_TEST_CASE(record_count, ConstrainedFit) {
     LSQFit loaded;
     error.clear();
     BOOST_CHECK(!loaded.fromRecord(error, record));
-    const String expected =
+    const std::string expected =
         "Fitting record has " + std::to_string(count) + " constraint coefficients, 2 needed";
     BOOST_CHECK_EQUAL(error, expected);
   }
@@ -148,7 +148,7 @@ BOOST_AUTO_TEST_CASE(legacy_stream_two_constraints) {
   LSQFit loaded;
   loaded.fromAipsIO(stream);
   Record record;
-  String error;
+  std::string error;
   BOOST_REQUIRE(loaded.toRecord(error, record));
   const auto &coefficients = record.asArrayDouble("constr");
   const Vector<double> expected{1, -1, 2, 3};
@@ -197,7 +197,7 @@ BOOST_FIXTURE_TEST_CASE(record_count_two_constraints, ConstrainedFit) {
     LSQFit loaded;
     error.clear();
     BOOST_CHECK(!loaded.fromRecord(error, record));
-    const String expected =
+    const std::string expected =
         "Fitting record has " + std::to_string(count) + " constraint coefficients, 4 needed";
     BOOST_CHECK_EQUAL(error, expected);
   }
@@ -211,7 +211,7 @@ BOOST_AUTO_TEST_CASE(stream_count_two_constraints) {
 BOOST_AUTO_TEST_CASE(large_fit_round_trip) {
   LSQFit fit(2, 65536);
   Record record;
-  String error;
+  std::string error;
   BOOST_REQUIRE(fit.toRecord(error, record));
   BOOST_CHECK_EQUAL(record.asArrayDouble("constr").nelements(), 131072u);
   LSQFit fromRecord;
@@ -236,7 +236,7 @@ BOOST_AUTO_TEST_CASE(stream_large_legacy_count_ending_early) {
 
 BOOST_AUTO_TEST_CASE(record_reused_without_constraints) {
   Record record;
-  String error;
+  std::string error;
   LSQFit constrained(2, 1), plain(2);
   BOOST_REQUIRE(constrained.toRecord(error, record));
   BOOST_REQUIRE(plain.toRecord(error, record));
@@ -250,7 +250,7 @@ BOOST_AUTO_TEST_CASE(record_reused_without_constraints) {
 
 BOOST_AUTO_TEST_CASE(fixed_record_without_constraints) {
   Record record;
-  String error;
+  std::string error;
   BOOST_REQUIRE(LSQFit(2, 1).toRecord(error, record));
   Record fixed(record.description());
   BOOST_REQUIRE(LSQFit(2).toRecord(error, fixed));
